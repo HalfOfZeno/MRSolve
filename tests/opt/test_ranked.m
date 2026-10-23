@@ -114,7 +114,11 @@ verifyEqual(testCase, src, 'default');
 names = {T.front.corner.metric};
 verifyEqual(testCase, names(1:5), {'rollCamber', 'rcHeight', 'bumpSteer', 'rcMigration', 'anti'});
 verifyEqual(testCase, names(6:end), {'kpi', 'scrub', 'caster', 'trail', 'ackermann'});
-verifyEqual(testCase, {T.rear.corner.metric}, {'rollCamber', 'rcHeight', 'bumpSteer', 'rcMigration', 'anti', 'kpi', 'scrub'});
+% 24 Oct 2026 decision: the rear toe link is designed FIRST (car.design.rearBumpSteerFirst)
+verifyEqual(testCase, {T.rear.corner.metric}, {'bumpSteer', 'rollCamber', 'rcHeight', 'rcMigration', 'anti', 'kpi', 'scrub'});
+c2 = s.car; c2.design.rearBumpSteerFirst = false;
+T2 = rankedTargets(c2, '');
+verifyEqual(testCase, {T2.rear.corner.metric}, {'rollCamber', 'rcHeight', 'bumpSteer', 'rcMigration', 'anti', 'kpi', 'scrub'});
 verifyEqual(testCase, {T.front.actuation.metric}, {'motionRatio', 'progression'});
 mr = T.front.actuation(1).target;
 verifyTrue(testCase, mr > 0.3 && mr <= 0.99);

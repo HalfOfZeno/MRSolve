@@ -65,9 +65,12 @@ car = carDefault(); car.aero.map = aeroMapExample(car.aero);
 out = runEvent(car, 'Skidpad', struct('V_grid', 0:1:45));
 verifyTrue(testCase, isfinite(out.res.lap_time) && out.res.lap_time > 3 && out.res.lap_time < 6);
 verifyTrue(testCase, isfield(out.ggv, 'rideHeight_mm') && all(isfinite(out.ggv.rideHeight_mm(:))));
-% flat map: identical to the pre-map suite (same car, 8 Oct numbers)
+% flat map: identical to the constants-only path (24 Oct 2026: the tyre prior moved
+% the absolute time, so compare the two paths instead of a hard-coded 4.353 s)
 out0 = runEvent(carDefault(), 'Skidpad', struct('V_grid', 0:1:45));
-verifyEqual(testCase, out0.res.lap_time, 4.353, 'AbsTol', 0.05);
+carC = carDefault(); carC.aero.map.enabled = false;
+outC = runEvent(carC, 'Skidpad', struct('V_grid', 0:1:45));
+verifyEqual(testCase, out0.res.lap_time, outC.res.lap_time, 'AbsTol', 1e-6);
 end
 
 function testAeroChartDraws(testCase)

@@ -91,7 +91,7 @@ rows = {
 'brakes.MCBore_in',                     'Master cylinder bore',             'in',     'PLACEHOLDER','Brakes',   0.5,   1.0,   true,  ''
 'brakes.padMu',                         'Pad friction coefficient',         '-',      'PLACEHOLDER','Brakes',   0.3,   0.6,   true,  ''
 'brakes.rotorDiam_in',                  'Rotor diameter',                   'in',     'PLACEHOLDER','Brakes',   7,     11.5,  true,  'Wilwood GP200 mounting table 8.00-11.00 in.'
-'steering.rackTravel_mm',               'Rack travel, lock to lock',        'mm',     'PLACEHOLDER','Steering', 40,    180,   true,  'Narrco 15T: 87.88 mm per handwheel turn; turns lock-to-lock not yet known.'
+'steering.rackTravel_mm',               'Rack travel, lock to lock',        'mm',     'TARGET',     'Steering', 40,    180,   true,  'Narrco 15T: 87.88 mm per handwheel turn; 1.2 turns lock-to-lock (24 Oct 2026 decision, FSAE practice 0.9-1.5 turns; Smith ch.3).'
 'steering.steerOuterDegPerG',           'Target outer steer per g',         'deg/g',  'PLACEHOLDER','Steering', 5,     30,    false, 'Illustrative law for the whole-car cornering view only.'
 'steering.rackMmPerTurn',               'Rack travel per handwheel turn',   'mm/turn','REAL',       'Steering', 40,    120,   false, 'Narrco 15T: 87.88 mm per turn. Sets the lock-to-lock turns and the overall ratio (steering/steeringSystem.m).'
 'steering.wheelDiameter_mm',            'Handwheel diameter',               'mm',     'PLACEHOLDER','Steering', 200,   330,   false, 'Rim force = handwheel torque / radius.'

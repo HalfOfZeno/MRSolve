@@ -1,0 +1,169 @@
+FSAE_SimSuite tests  2026-10-24 00:40:40  (429.2 s)
+PASSED 40  FAILED 3  INCOMPLETE 0  of 43
+
+--- test_tire_prior/testEnsembleSpansTheBox
+Verification failed in test_tire_prior/testEnsembleSpansTheBox.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    lambdaMu-lo
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\tires\test_tire_prior.m (testEnsembleSpansTheBox) at 21
+Verification failed in test_tire_prior/testEnsembleSpansTheBox.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    pDy2-lo
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\tires\test_tire_prior.m (testEnsembleSpansTheBox) at 21
+Verification failed in test_tire_prior/testEnsembleSpansTheBox.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    LHS-03
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\tires\test_tire_prior.m (testEnsembleSpansTheBox) at 21
+Verification failed in test_tire_prior/testEnsembleSpansTheBox.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    LHS-04
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\tires\test_tire_prior.m (testEnsembleSpansTheBox) at 21
+
+--- test_design_modules/testMassLayoutUsesBoxesAndMap
+Verification failed in test_design_modules/testMassLayoutUsesBoxesAndMap.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Rear wing x
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\sweep\test_design_modules.m (testMassLayoutUsesBoxesAndMap) at 44
+
+--- test_aeroMap/testLapSimRunsWithTheExampleMap
+Verification failed in test_aeroMap/testLapSimRunsWithTheExampleMap.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+                 Actual         Expected          Error            RelativeError       AbsoluteTolerance
+            ________________    ________    _________________    __________________    _________________
+                                                                                                        
+            4.68693185203491     4.353      0.333931852034911    0.0767130374534599          0.05       
+    
+    Actual Value:
+       4.686931852034911
+    Expected Value:
+       4.353000000000000
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\lapsim\test_aeroMap.m (testLapSimRunsWithTheExampleMap) at 70
+
+All tests:
+true      0.17s  test_tire_prior/testPriorPassesPhysicsChecks
+false     5.16s  test_tire_prior/testEnsembleSpansTheBox
+true      0.90s  test_tire_prior/testCarDefaultUsesThePrior
+true     16.88s  test_design_modules/testBenchFromCar
+true     83.63s  test_design_modules/testTyreRobustnessRankingSurvives
+true     12.23s  test_design_modules/testDesignAeroSmoke
+false    15.43s  test_design_modules/testMassLayoutUsesBoxesAndMap
+true      0.03s  test_tire_model/testDefaultSetPassesAllChecks
+true      0.02s  test_tire_model/testPeakForceNeverSaturatesInEnvelope
+true      0.17s  test_tire_model/testPeakEqualsAnalyticD
+true      0.03s  test_tire_model/testCamberOptimumNearThreeDegrees
+true      0.03s  test_tire_model/testValidityClamps
+true      1.99s  test_tire_model/testQssPipelineWithMFTyres
+true      0.93s  test_tire_model/testFitRecoversParameters
+true      0.38s  test_steering/testRackRatiosAndHairpin
+true      0.18s  test_steering/testHairpinReachableWithALongerRack
+true      0.20s  test_steering/testEffortChain
+true      0.21s  test_steering/testColumnAndRuleRows
+true      0.61s  test_ranked/testSolverMatchesSuiteSolver
+true      0.23s  test_ranked/testMetricsAgreeWithTheSuiteSweep
+true      0.20s  test_ranked/testCornerHardpointRoundTrip
+true      0.29s  test_ranked/testSeedAndEvaluationAreFinite
+true      0.49s  test_ranked/testTargetsOrderAndSpringSetup
+true     46.34s  test_ranked/testJointPolishTradesTheKinematicTargets
+true     10.91s  test_ranked/testShortRankedRunImprovesTheFirstStage
+true      7.11s  test_ranked/testOptimizeCornerRankedHook
+true      0.25s  test_fixed/testSpecParsesEveryForm
+true      2.12s  test_fixed/testCornerPsoHoldsPoints
+true      6.53s  test_fixed/testRankedHoldsPointsAtTheCarsValues
+true     70.08s  test_fixed/testSetupDampersDrivelineHold
+true    112.40s  test_fixed/testWholeCarPassesTheListDown
+true      0.04s  test_massModel/testDefaultsReproduceTheTargets
+true      0.04s  test_massModel/testParallelAxisOnTwoPointMasses
+true      0.02s  test_massModel/testDriverRowFollowsDriverMass
+true      0.02s  test_massModel/testScalarEditWins
+true      0.34s  test_massModel/testVehicleModelUsesTheDerivedNumbers
+true      9.70s  test_massModel/testLayoutChartDraws
+true      0.38s  test_aeroMap/testFlatMapReproducesTheConstants
+true      0.09s  test_aeroMap/testExampleMapConvergesAndAddsDownforce
+true      0.29s  test_aeroMap/testRearWingAngleIsLinear
+true      0.09s  test_aeroMap/testVectorCentreOfPressureInTheLoadTransfer
+false     4.94s  test_aeroMap/testLapSimRunsWithTheExampleMap
+true      5.07s  test_aeroMap/testAeroChartDraws

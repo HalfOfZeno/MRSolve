@@ -75,13 +75,29 @@ for axle = {'front', 'rear'}
     rest = [rest; num2cell(steering)];
     for q = 1:numel(rest), rest{q}.hold = false; end
     T.(a).corner = [geometry(order, 1); rest];
+    % DECISION 24 Oct 2026 - rear bump steer ranks ABOVE the priced geometry
+    % stages (car.design.rearBumpSteerFirst, default true). The ranking study
+    % prices roll camber at ~19 points because the QSS lap sim sees camber but
+    % is a point-mass that cannot see toe, so rear bump steer has NO price in
+    % the ranking even though it is the roll-steer term that sets stability
+    % (v6's +0.05 deg/mm rear toe gave K = -2 deg/g on the transient model;
+    % Smith, Tune to Win ch. 3: rear toe change is the stability item; Milliken
+    % ch. 17 roll steer). Holding roll camber at its tolerance (0.01 deg/deg)
+    % capped the rear toe link at ~6 deg of bump steer (23 Oct diagnostic), so
+    % at the rear the toe link is designed first and roll camber is minimised
+    % in the room that leaves. The front keeps the points order (steering
+    % geometry is designed with the tie rod anyway).
+    if strcmp(a, 'rear') && getfield_or(car.design, 'rearBumpSteerFirst', true)
+        ib = find(strcmp(cellfun(@(c) c.metric, T.(a).corner, 'UniformOutput', false), 'bumpSteer'), 1);
+        T.(a).corner = [T.(a).corner(ib); T.(a).corner([1:ib-1, ib+1:end])];
+    end
     T.(a).corner = [T.(a).corner{:}].';
     % the variables each metric physically depends on, in rankedCornerVariables'
     % layout (upper bj 1:3, mf 4:6, mr 7:9; lower bj 10:12, mf 13:15, mr 16:18;
     % tie outer 19:21, inner 22:24): lexOptimize tries a subspace SQP on them
     % first (16 Oct 2026)
     bj = [1:3, 10:12]; mounts = [4:9, 13:18]; tie = 19:24;
-    hint = struct('bumpSteer', tie, 'ackermann', tie, 'kpi', bj, 'scrub', bj, 'caster', bj, 'trail', bj, 'anti', mounts, ...
+    hint = struct('bumpSteer', [tie, 13:18], 'ackermann', tie, 'kpi', bj, 'scrub', bj, 'caster', bj, 'trail', bj, 'anti', mounts, ...
         'rcHeight', [bj mounts], 'rcMigration', [bj mounts], 'rollCamber', [bj mounts]);
     for q = 1:numel(T.(a).corner), T.(a).corner(q).vars = hint.(T.(a).corner(q).metric); end
     spring = springSetupR(rp, a, 1);

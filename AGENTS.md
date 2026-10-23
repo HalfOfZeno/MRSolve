@@ -4,7 +4,7 @@
 > **Purpose:** one document that lets you understand the whole suite — what it is,
 > how it is built, how to run it, exactly where it was left off, and what to do next —
 > without re-reading the entire tree.
-> **Last reconstructed:** 2026-10-23. **Code state on disk:** 2026-10-23.
+> **Last reconstructed:** 2026-10-24. **Code state on disk:** 2026-10-24.
 > **Repo root:** `C:\Users\yoges\Documents\FSAE_SimSuite\`
 > **Team:** Midnight Racing, RIT Dubai. **Regulations:** FSAE 2027 (V1.0).
 
@@ -141,11 +141,11 @@ SI units in the struct (m, kg, N, deg, Hz) **except** where a suffix says otherw
 | `car.geometry` | `hpFront`, `hpRear` (left-corner hardpoints, mm), wheelbase/track (DERIVED from wheel centres), wheel radius, rim radius, widths | also home of `hpFront/Rear.compliance.*` elastokinematic coeffs |
 | `car.mass` | `components` table + `useComponents` flag; DERIVED scalars: car_kg, driver_kg, frontFraction, cgHeight_m, unsprung, Izz/Ixx/Iyy, wheelInertia | **edit the component table, not the scalars** — an explicit scalar edit switches the table off for that car |
 | `car.setup` | springs, ARBs (+ARB hardware), static camber/toe, brake bias, ride-height, **damper** (Ohlins TTX25, REAL vendor data), spring catalogue | what the team adjusts at the track |
-| `car.tires` | MF 5.2 representative set (`tire_params_mf52`) + muyAssumed, verticalRate, rolling resistance, `thermal` sub-struct (OFF by default) | **representative, NOT team TTC data** |
+| `car.tires` | MF 5.2 set from `tire_params_prior` (asphalt-anchored Hoosier-class PRIOR with an uncertainty box `tires.unc`) + muyAssumed, verticalRate, rolling resistance, `thermal` sub-struct (OFF by default) | **a prior, NOT team TTC data** — design decisions are checked across `tires.unc` with `tyreRobustness` |
 | `car.aero` | CL·A / CD·A / CoP (flat); ride-height `map`, `rearWing` deltas | `aero_params_default`; flat until CFD/tunnel data |
 | `car.powertrain` | `engine` (REAL restricted dyno, β=0.86), `driveline` (REAL gearbox + sprockets/chain), layout | chain final drive is the one chosen number |
 | `car.brakes` | caliper (Wilwood GP200, REAL), pedal/MC/rotor/pad, MC layout (`balance_bar`) | mostly PLACEHOLDER |
-| `car.steering` | rack (Narrco 15T, 87.88 mm/turn REAL), `rackTravel_mm` (PLACEHOLDER 80 — **key open decision**), handwheel, efficiency, free play, `rackAheadOfFrontHoop` | |
+| `car.steering` | rack (Narrco 15T, 87.88 mm/turn REAL), `rackTravel_mm` (TARGET 105.5 = **1.2 turns lock-to-lock, decided 24 Oct**), handwheel, efficiency, free play, `rackAheadOfFrontHoop` | |
 | `car.chassis` | envelope planes (front/main hoop X, side walls, SIS heights), CV angle | PLACEHOLDER until chassis CAD |
 | `car.design` | ranked-optimizer design limits: apex angle, pivot inclination, kingpin length, heave camber, clearances, travel window, ride-freq target, roll-gradient target | the geometry buildability envelope |
 | `car.structure` | `structureDefaults()` — load factors, SF, buckling K, 4130 tube catalogue | drives tube sizing |
@@ -198,21 +198,21 @@ the summary below is what each folder *is*.
 - **`lapsim/transient/` (20)** — 7-DOF two-track time-domain model: `transientDerivs`/`BuildModel`/`LapSim`/`Compile`(MEX)/`Step`,
   the yaw-moment diagram (`yawMomentDiagram`, `steadyStateTurn`, `trimSteer`), manoeuvres (`maneuverStepSteer`,
   `maneuverSlalom`, `maneuverTrailBrake`, `maneuverSim`), `stabilitySuite`, `driverSteerGuard`.
-- **`tires/` (13)** — MF 5.2 model (`tire_params_mf52`, `tireForces`, `pacejka_fx/fy`, `tire_peak_forces`,
-  `tireValidity`, `tireModelChecks`, `fitTireModel`), camber/heave helpers, older placeholder model.
-- **`aero/` (5)** — `aero_params_default`, `aero_forces`, `aeroMap` + `aeroMapExample`, `aero_converged` (downforce↔ride-height fixed point).
+- **`tires/` (15)** — MF 5.2 model (`tire_params_mf52`, `tireForces`, `pacejka_fx/fy`, `tire_peak_forces`,
+  `tireValidity`, `tireModelChecks`, `fitTireModel`), **`tire_params_prior` (the no-TTC prior + uncertainty box) and `tireEnsemble` (scenario set over the box)**, camber/heave helpers, older placeholder model.
+- **`aero/` (6)** — `aero_params_default`, `aero_forces`, `aeroMap` + `aeroMapExample`, `aero_converged` (downforce↔ride-height fixed point), **`designAero` (solver-driven ClA / CdA / CoP targets and T.7 wing sizing before CFD)**.
 - **`powertrain/` (2 + driveline/7 + engine/7)** — `drivelineSpec`, `optimizeDriveline`; `driveline/` (chainDrive, diff,
   gear ratios, rpm/speed, wheel force, engine-torque cache); `engine/` (restricted CBR600RR dyno, restrictor model, friction, fit).
 - **`brakes/` (2)** — `brake_torque_capacity`, `wilwood_gp200_caliper`.
 - **`steering/` (1)** — `steeringSystem.m` (rack/ratios/effort/column/rule checks).
 - **`structure/` (5)** — `structureDefaults`, `loadCases`, `cornerMemberForces`, `sizeTubes`, `suspensionStructure`.
-- **`mass/` (2)** — `massComponents` (the lump table), `massProperties` (totals/CG/inertias/unsprung).
+- **`mass/` (4)** — `massComponents` (the lump table), `massProperties` (totals/CG/inertias/unsprung), **`layoutEnvelope` (packaging boxes per component) + `optimizeMassLayout` (masses in, positions out)**.
 - **`rules/` (3)** — `checkRules` (the one checker), `printRules`, `hairpinSteerNeed`.
-- **`scoring/` (8)** — FSAE points per event (`points_acceleration/skidpad/autocross/endurance`), time-score laws, efficiency, total.
+- **`scoring/` (9)** — `benchFromCar` (relative benchmark), FSAE points per event (`points_acceleration/skidpad/autocross/endurance`), time-score laws, efficiency, total.
 - **`track/` (8)** — `generateRuleTrack` (rule-feature course generator), `trackEnsemble`, `dubinsCSC`, `build_track`,
   `tracks_fsae`, `import_gps_track`, `optimize_racing_line`, endurance-laps helper.
-- **`sweep/` (6)** — `carSensitivity` (OFAT tornado), `carSweep2D`, `carGlobalSensitivity` (LHS/Sobol), `monteCarloTracks`,
-  `sweepMetric`, legacy `sensitivity_sweep`.
+- **`sweep/` (7)** — `carSensitivity` (OFAT tornado), `carSweep2D`, `carGlobalSensitivity` (LHS/Sobol), `monteCarloTracks`,
+  **`tyreRobustness` (designs through the tyre uncertainty box: worst case, tornado, win rate)**, `sweepMetric`, legacy `sensitivity_sweep`.
 - **`opt/` (12 + ranked/19 + private/4)** — `optimizeCorner`/`optimizeCornerRanked`, `optimizeSetup`, `tuneDampers`,
   `optimizeCar`, `optimizeDriveline`(in powertrain), `rankingStudy`, `kinematicTargets`, the fixed-param machinery
   (`fixedSpec`/`fixedMask`/`reduceFixed`), free-variable mappers; `ranked/` = the lexicographic optimizer
@@ -294,6 +294,14 @@ most accept `opts.progress = @(frac,msg)`. A `[]` car means `carDefault()`.
   result: `corner, metrics, actuation, cornerStages/actuationStages, history, feasible, gMax, targets, time_s`.
 - `fixedSpec(fixed, car) -> F` — parses the shared `opts.fixed` list. returns: `paths, points{corner,field,coord}, tilt, raw`.
 
+### Design-under-uncertainty (24 Oct 2026)
+- `tyreRobustness(car | {name, car; ...}, opts) -> R` — every design through `tireEnsemble(car.tires)` (OAT lo/hi + `opts.nLHS` joint samples).
+  returns: `table` (design x scenario: points, event times, balance), `summary` (nominal/mean/sd/worst/worstScenario/meanRegret), `tornado`, `winRate`, `bench`, `ensemble`.
+- `designAero(car, opts) -> D` — ClA sweep per L/D (`opts.ClA`, `opts.LD`, `opts.CdA_body`), CoP sweep (`bestCoP`, `neutralCoP`, `massBalanceCoP`), grip-robustness (`pointsGripLo/Hi`), T.7 box (`achievableClA`), `targetClA`, `wings` (front/rear/floor ClA, area, span, chord, `rulesBox`, `checks`), `lines`.
+- `optimizeMassLayout(car, opts) -> [carOut, R]` — positions of the boxed components (`layoutEnvelope(car)`) on the (frontFraction, cgHeight) points map; `opts.map` reuses `R.map`, `opts.fixed` (default the wings), `opts.wIzz` (0.15 pts per kg m^2).
+  returns: `map, vars, x0, x, J0, J, before/after (massProperties), points0/points, moves (table), lines`.
+- `benchFromCar(car, margin=0.97) -> bench` — a relative scoring benchmark (the car itself, `margin` quicker).
+
 ### Powertrain
 - `optimizeDriveline(car, opts) -> [carOut, result]` — chain final drive as integer sprockets on event points.
   opts: `events, bench, nRatio(9), front(12:15), rear(32:56), V_grid, tracks, fixed`.
@@ -370,6 +378,10 @@ most accept `opts.progress = @(frac,msg)`. A `[]` car means `carDefault()`.
   - Rule-feature course generation (`generateRuleTrack`), Monte-Carlo-over-courses, "robust" objective (theory §12).
   - Ranked optimizer robustness rework (`lexOptimize` subspace-SQP pre-step + whole-box restarts; `jointPolish` reworked).
   - **61 stale files retired** to `archive/superseded_2026-10-16/`.
+- **24 Oct 2026 — design under uncertainty.** No-TTC tyre prior + uncertainty box + `tyreRobustness`; `designAero` (solver sets ClA/CdA/CoP
+  targets and T.7 wing sizes before CFD); `optimizeMassLayout` (masses in, positions out, boxed by `layoutEnvelope`); the steering
+  lock-to-lock DECISION (1.2 turns = 105.5 mm, TARGET); the rear bump-steer DOF fix in `rankedTargets`; both corners re-designed from the
+  generic seed (`tests/dev/dev_ranked_fresh.m` → `reports/design_2026-10-24/`). See CHANGELOG 2026-10-24.
 - **23 Oct 2026 — version control + handoff.** Added this `AGENTS.md` (mirrored to the claude.ai project as
   `AGENT_GUIDE.md`); **initialized git** (`main`, first commit `ab75f03`, 718 files, `.gitignore` for caches/MEX/temp).
   See CHANGELOG 2026-10-23.
@@ -382,6 +394,10 @@ folder holds the raw per-session entries (working pattern; keep it).
 ## 11. Pending / in-flight work (priority 2)
 
 ### The ranked optimizer has not fully converged (the #1 pending fix)
+
+**UPDATE 2026-10-24: FIXED the DOF side** — `rankedTargets` `hint.bumpSteer` is now `[tie, lower-arm mounts]`; the rack travel is set
+(1.2 turns). The fresh two-corner run from the generic seed is in `reports/design_2026-10-24/` (see its `ranked_fresh.log` in
+`tests/results/`); read the stage table there before touching the optimizer again. The 23 Oct diagnostic below is kept for the reasoning.
 
 **UPDATE 2026-10-23 (diagnostic; needs a team decision, not a code fix).** The rear bump-steer miss is a *hold-dominance tradeoff, not a convergence bug*. Froze the ranked run's rear wishbone and minimised bump steer over the DOFs: **tie rod alone -> 6.00 deg** (the optimizer got 6.59), **tie + lower mounts (no holds) -> 0.003 deg**, but **tie + lower mounts WITH the rollCamber<=0.58 / rcHeight>=8 holds the earlier high-point stages set -> only 5.85 deg**. Two coupled facts: (1) the `bumpSteer` stage's `stage.vars` is `tie` only, yet bump steer is physically set by the tie rod AND the lower-arm instant centre (the mounts) -- the tie rod alone cannot null it for the frozen wishbone; (2) even freeing the mounts, the rollCamber (~19 pts rear) and rcHeight holds mathematically cap bump steer at ~5.85 deg. So `lexOptimize` and `jointPolish` are behaving correctly (the rear polish is a legitimate no-op), and the rear simply cannot hit low rollCamber + the rcHeight band + near-zero bump steer at once on the generic-seed packaging. **This is a design-priority call (see section 12):** to buy low rear bump steer, loosen the rollCamber/rcHeight hold tolerances or demote them below bumpSteer in the rank order (costing their event points), and/or widen the rear toe-link packaging box. When that is decided, the matching code change is to add the lower-arm mounts to `rankedTargets`' `hint.bumpSteer` (currently `tie`) so the subspace-SQP pre-step moves the DOFs that actually set bump steer. Same reasoning covers the rear rcMigration (16 mm) and kpi (15 deg) misses: their DOFs are frozen by the same holds.
 
@@ -424,13 +440,16 @@ mapping and a whole-box restart path; it reads as un-optimized rather than merel
 ## 12. Open design decisions (waiting on the team, not bugs)
 
 These are surfaced BY the suite; they block design progress, not the code:
-- **Rack travel / lock-to-lock turns (`car.steering.rackTravel_mm`).** v6 front steering reaches only ~9° outer-wheel
-  steer in 80 mm; the 9 m hairpin (D.11.1.1.d) needs ~21.4°. The optimizer shows **140 mm lock-to-lock (1.6 turns of the
-  Narrco 15T)** gives 23.1°/22.1° with bump steer down to −0.033 deg/mm (130 mm would also do). **Team decision owed.**
+- **Rack travel / lock-to-lock — DECIDED 24 Oct 2026: 1.2 turns (105.5 mm), tag TARGET.** Basis: FSAE practice 0.9–1.5 turns; Smith ch. 3
+  (~2 turns / 16:1 the slowest workable, faster is better); hairpin D.11.1.1.d ~22°. The ranked optimizer sizes the steering arm to it.
+  Revisit only if the fresh geometry cannot reach the hairpin within it (the run's rules table says).
 - **`Suspension Hardpoints.xlsx` is internally inconsistent** — coordinate table vs SolidWorks variable block disagree on
   the front tie-rod Z (outboard 160 vs 270, inboard 160 vs 293 mm). Tie-rod height *is* the bump-steer variable, so settle in CAD first.
-- **Replace PLACEHOLDER data with real data** (the main "finish the suite" lever): tyre TTC fit (`fitTireModel`),
-  aero CFD/tunnel map, CAD mass properties, ARB hardware, brake system numbers, chassis envelope.
+- **Replace PLACEHOLDER data with real data** (the main "finish the suite" lever): tyre TTC fit (`fitTireModel`; until then
+  `tire_params_prior` + `tyreRobustness` is the workflow — a decision is trusted only when its ranking holds across `tires.unc`),
+  aero CFD/tunnel map (the CFD must hit `designAero`'s targets: ClA ~4.6 at L/D ≥3.5, CoP 0.35–0.40 front), CAD mass properties
+  (then re-run `optimizeMassLayout` with the real `layoutEnvelope` boxes — the placeholder main hoop at 1350 mm leaves no engine bay),
+  ARB hardware, brake system numbers, chassis envelope.
 - **Balance target:** understeer gradient K should be +0.5…+1.5 deg/g — an `optimizeSetup` job (with the trail-braking
   constraint) after the rack decision.
 

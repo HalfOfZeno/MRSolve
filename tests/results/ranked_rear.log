@@ -1,0 +1,54 @@
+rear     stage  1  bumpSteer         0.0001   error 0.0001
+rear     stage  2  rollCamber        0.5893   error 0.5893
+rear     stage  3  rcHeight         10.7997   error 0.0000
+rear     stage  4  rcMigration      22.1986   error 22.1986
+rear     stage  5  anti             24.2937   error 0.0000
+rear     stage  6  kpi               7.6360   error 0.0000
+rear     stage  7  scrub             0.6374   error 0.0000
+rear     polish   bumpSteer, rcMigration traded (rollCamber, rcHeight, anti, kpi, scrub kept): objective 147.379 -> 133.879 (improved)
+rear act stage  1  motionRatio       0.9313   error 0.0000
+rear act stage  2  progression       1.0500   error 0.0000
+
+==== rear (bump steer first): feasible=1 gMax=1.05e-06 cost=168.8 time 259s
+  bumpSteer    value    0.02235 target 0              err  0.02235 tol 0.02 miss
+  rollCamber   value     0.6087 target 0              err   0.6087 tol 0.0194161 miss
+  rcHeight     value          8 target [10 100]       err        2 tol 2 miss
+  rcMigration  value      23.03 target 0              err    23.03 tol 2 miss
+  anti         value         14 target [15 25]        err        1 tol 1 miss
+  kpi          value      6.484 target [0 8]          err        0 tol 0.25 MET
+  scrub        value         -1 target [0 30]         err        1 tol 1 miss
+
+rules allPass=1 nFailed=0
+    status                rule                                                                               check                                                                     value      limit                                    note                                    kind 
+    _______    __________________________    _____________________________________________________________________________________________________________________________________    ________    ______    __________________________________________________________________    ______
+
+    "PASS"     "V.1.2"                       "Wheelbase"                                                                                                                                  1535      1525    "mm, must be >="                                                      "gate"
+    "PASS"     "V.1.3.2"                     "Track ratio (smaller/larger)"                                                                                                             96.721        75    "%, must be >="                                                       "gate"
+    "PASS"     "V.1.3.1 / IN.11.2.2"         "CG height vs 60-deg tilt test (rigid-body pivot about the downhill contact line)"                                                         259.94    340.64    "mm, must be <="                                                      "gate"
+    "PASS"     "V.3.1.1"                     "Front usable wheel travel (stroke-limited)"                                                                                               76.866        50    "mm, must be >="                                                      "gate"
+    "PASS"     "V.3.1.1"                     "Rear usable wheel travel (stroke-limited)"                                                                                                62.143        50    "mm, must be >="                                                      "gate"
+    "PASS"     "V.3.1.1"                     "Front damper compresses in bump (dL_damper/dz_wheel at ride; engineering reading of "fully operational suspension")"                     -0.7463         0    "must be <"                                                           "gate"
+    "PASS"     "V.3.1.1"                     "Rear damper compresses in bump (dL_damper/dz_wheel at ride; engineering reading of "fully operational suspension")"                     -0.93155         0    "must be <"                                                           "gate"
+    "PASS"     "V.1.4.2"                     "Lower Side Impact Structure height above ground (chassis input)"                                                                              75        90    "mm, must be <= (should be <= 75)"                                    "gate"
+    "PASS"     "packaging"                   "Lowest suspension-linkage point (ground-strike/packaging check for the LINKAGE itself - NOT a V.1.4.2 compliance check, see header)"      102.58        25    "mm above the (moving) ground, informal target >="                    "info"
+    "PASS"     "V.4.1"                       "Wheel (rim) diameter"                                                                                                                        254     203.2    "mm, must be >="                                                      "gate"
+    "PASS"     "IC.1.1.1.b"                  "Engine displacement"                                                                                                                         599       710    "cc, must be <="                                                      "gate"
+    "PASS"     "IC.2.4.3.a"                  "Restrictor diameter (gasoline)"                                                                                                               20        20    "mm, must be <="                                                      "gate"
+    "PASS"     "T.3.1.2.c"                   "Front brake hardware lock margin at max pedal force"                                                                                      86.398         0    "%, must be >= (hardware force over tyre capacity)"                   "gate"
+    "PASS"     "T.3.1.2.c"                   "Rear brake hardware lock margin at max pedal force"                                                                                       116.74         0    "%, must be >="                                                       "gate"
+    "PASS"     "F.6.4.4 / F.7.5 (screen)"    "Side-impact keep-out clearance, worst fixed pickup (front damper chassis mount)"                                                          11.871         0    "mm outside the zone, want >="                                        "info"
+    "PASS"     "packaging"                   "Front link-to-tyre clearance (lower wishbone)"                                                                                            86.603         0    "mm centreline-to-tyre, want >"                                       "info"
+    "PASS"     "packaging"                   "Rear link-to-tyre clearance (lower wishbone)"                                                                                             26.571         0    "mm centreline-to-tyre, want >"                                       "info"
+    "CHECK"    "D.11.1.1.d (design)"         "Outer-wheel steer at full lock vs the 9 m hairpin"                                                                                        21.442    21.442    "deg, want >= (20.4 no-slip + 1 margin; inner wheel reaches 25.4)"    "info"
+
+Rack: 489 mm between inner pivots, centre at X -33 / Z 146 mm (ahead of the front hoop), 105 mm lock to lock = 1.20 turns at 87.88 mm/turn.
+Ratio: 0.444 deg of road wheel per mm of rack, 9.2:1 overall; outer / inner at full lock 21.4 / 25.4 deg; the hairpin needs 21.4 deg = NOT reachable within the lock.
+Effort at 1.51 g: kingpin torque 40.6 / 10.4 N m (outer / inner; pneumatic trail 4 mm, mechanical 21.0 mm), tie rod 346 / 89 N on a 117 mm arm, rack 375 N, handwheel 6.2 N m = 49 N at the rim.
+Column: 568 mm long, 57 deg from horizontal, 0 mm lateral offset -> 2 U-joint(s).
+    accel_s    skidpad_s    autocross_s    endurance_lap_s    endurance_laps    endurance_total_s    fuel_L_per_lap    CO2_kg_per_lap    points_available
+    _______    _________    ___________    _______________    ______________    _________________    ______________    ______________    ________________
+
+    3.7721      4.7506        67.751           70.652               23                1625              0.17472           0.40361               0        
+
+rollSteer front -0.001245 rear -0.01037 deg/deg; rollCamber front 0.608 rear 0.609; rc heights 33.2 / 8.0 mm
+DONE

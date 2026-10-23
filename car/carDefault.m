@@ -101,7 +101,7 @@ car.setup.damper.dynoDataPath         = '';    % optional digitized dyno CSV (me
 car.setup.springCatalog_lbin = [150 175 200 225 250 300 350 400 450 500 550 600 650];  % REAL Ohlins 13-step range
 
 %% Tires ------------------------------------------------------------------
-car.tires = tire_params_mf52();          % REPRESENTATIVE MF 5.2-style slick (not team TTC data) - Phase 2
+car.tires = tire_params_prior();          % PRIOR (24 Oct 2026): Hoosier-class slick on asphalt with an explicit uncertainty box (tp.unc) - NOT team TTC data; see tires/tire_params_prior.m, sweep/tyreRobustness.m
 car.tires.muyAssumed        = 1.4;       % PLACEHOLDER peak lateral mu used by the kinematics compliance estimate
 car.tires.verticalRate_Npmm = 140;       % PLACEHOLDER tyre radial rate (in series with the wheel rate)
 car.tires.rollingResistanceCoeff = 0.015; % PLACEHOLDER
@@ -141,7 +141,11 @@ car.brakes.rearInboard        = false;  % PLACEHOLDER (T.3.1.5 would also allow 
 
 %% Steering ---------------------------------------------------------------
 car.steering.rackModel        = 'Narrco 15T';   % REAL identity
-car.steering.rackTravel_mm    = 80;             % PLACEHOLDER lock-to-lock (87.88 mm/turn known, turns not yet)
+car.steering.rackTravel_mm    = 1.2 * 87.88;    % DECISION 24 Oct 2026: 1.2 handwheel turns lock-to-lock (105.5 mm) - FSAE practice
+                                                % sits at 0.9-1.5 turns; Smith (Tune to Win, ch.3) calls ~2 turns / 16:1 the workable
+                                                % slowest for a formula car and says faster is better; the 9 m hairpin (D.11.1.1.d)
+                                                % needs ~22 deg so 1.2 turns gives an overall ratio ~432/44 = 9.8:1. The ranked
+                                                % optimizer sizes the steering arm (tie outer) to reach the hairpin in this travel.
 car.steering.steerOuterDegPerG = 25 / 1.5;      % PLACEHOLDER illustrative target outer-wheel steer vs lateral g
 % 14 Oct 2026 - the steering system (steering/steeringSystem.m)
 car.steering.rackMmPerTurn    = 87.88;          % REAL (Narrco 15T)
@@ -172,6 +176,7 @@ car.design.tyreClearance_mm     = 5;        % links to tyre / rim over steer and
 car.design.travelDesign_mm      = [-30 30]; % droop / bump at the wheel centre the corner is designed over
 car.design.rideFreqTarget_Hz    = [2.5 2.8];% front, rear: sets the motion ratio for the lightest catalogue spring
 car.design.rollGradientTarget_degPerG = 0.8;% bars sized to this with the points-optimal roll-stiffness split
+car.design.rearBumpSteerFirst   = true;     % DECISION 24 Oct 2026: rear toe link designed before the priced camber stages (opt/ranked/rankedTargets.m)
 car.geometry.rimRadius_m        = 0.127;    % 10 in wheel (V.4.1 >= 203.2 mm diameter)
 
 %% Suspension structure (14 Oct 2026) -------------------------------------

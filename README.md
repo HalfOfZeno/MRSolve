@@ -39,6 +39,21 @@ car = hardpointsFromXlsx('hardpoints.xlsx', car);      % ...and back (also reads
 
 Every parameter is listed in `car/carRegistry.m` with its units, bounds, source tag (REAL / DERIVED / TARGET / PLACEHOLDER / FIXED) and a one-line explanation; the app's tables, the sweeps and (Phase 3) the optimizer all read that registry.
 
+## Designing without the data (24 Oct 2026)
+
+No TTC, no CFD, no chassis CAD yet - so the suite designs *around* the gaps instead of waiting for them:
+
+```matlab
+car = carDefault();                                   % tyres = tire_params_prior(): asphalt-anchored prior + uncertainty box car.tires.unc
+R = tyreRobustness({'A', carA; 'B', carB});           % both designs through 23 tyre scenarios: R.summary, R.tornado, R.winRate
+D = designAero(car); fprintf('%s\n', D.lines{:});    % ClA / CoP / drag targets and T.7 wing sizes the CFD must hit
+[car2, R2] = optimizeMassLayout(car);                 % component masses in, positions out (boxes: mass/layoutEnvelope.m)
+runInBackground('tests/dev/dev_ranked_fresh.m');     % both corners from the generic seed with the 1.2-turn rack
+```
+
+Rule of thumb the robustness study teaches: the tyre grip level moves the score by +-120 points and nothing else in the tyre
+box moves it by more than 8, so never compare designs on absolute points - compare their *ranking* across the box (`R.winRate`).
+
 ## Solve for the most optimal corner (8 Oct 2026)
 
 Besides simulating whatever car you give it, the suite can design a corner from scratch: `optimizeCorner(car, 'front', struct('method', 'ranked'))` runs the lexicographic optimizer (`opt/ranked/`, ported from the rebuilt FSAE_Suspension_Sim) from a generic seed, satisfying every design target in order of the points it is worth under hard buildability constraints (apex angles, pivot inclination, kingpin length, upright points inside the rim, heave camber, tyre and ground clearance, cockpit zone, V.3.1.1 travel, the D.11.1.1.d hairpin steer), then places the pushrod / rocker / damper for the lightest catalogue spring at the ride-frequency target. `rankingStudy(car)` (run it in the background: `runInBackground('tests/dev/dev_ranking_full.m')`) measures what each geometry quantity is worth in event points on your car and sets the stage order. In the app: Optimizer > Method `ranked`, Optimizer > mode `Ranking study`, Suspension > `Render` (shaded design review views, exportable) and `Steering` (inner / outer steer vs rack with ideal Ackermann and the hairpin line). The design report carries the render, the steering chart, the ranked stages and the ranking table.

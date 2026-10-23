@@ -57,7 +57,7 @@ for k = 2:numel(racks)
     end
 end
 ok = isfinite(outer);
-if nnz(ok) > 2 && max(outer(ok)) >= S.ratio.hairpinNeed_deg
+if nnz(ok) > 2 && max(outer(ok)) >= S.ratio.hairpinNeed_deg - 1e-6   % 24 Oct 2026: the ranked optimizer sizes the arm to the need exactly - no float-equality miss
     S.ratio.rackForHairpin_mm = interp1(outer(ok), racks(ok), S.ratio.hairpinNeed_deg, 'linear');
 else
     S.ratio.rackForHairpin_mm = NaN;                          % not reachable within the lock
