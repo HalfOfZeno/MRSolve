@@ -21,9 +21,12 @@ This is the map, not the territory. Authoritative sources, in order:
 
 If this document and the code disagree, **the code wins** — and fix this document.
 
-**There is no git repository.** Versioning is by (a) timestamped folders under `reports/`,
-and (b) an `archive/` tree holding every superseded file (off the MATLAB path, restorable).
-Treat `archive/` as read-only history. When you retire code, move it there; never delete.
+**Version control: git, initialized 2026-10-23** (first commit `ab75f03` on `main`). Commit your work as
+you go. Before git, the project versioned by (a) timestamped folders under `reports/` and (b) an `archive/`
+tree of superseded files (off the MATLAB path); both are retained and tracked as legacy history — `archive/`
+is still read-only history you can restore from, and new retirements can be git-removed (or moved to
+`archive/` if you want them to stay on disk but off the path). `.gitignore` excludes the regenerable
+`car/cache/`, compiled MEX, editor temp and `archive/_to_delete/`.
 
 ---
 
@@ -243,7 +246,7 @@ the summary below is what each folder *is*.
 - **`opts.fixed`** is the universal "hold these" list understood by every optimizer (`opt/fixedSpec.m` parses it):
   registry paths, hardpoint names (`tie.inner0`, one coord `tie.inner0(3)`, `front:`/`rear:` prefix), axis tilts, ranked
   names, and `'FIXED'` = every FIXED-tagged parameter. Held entries leave the search vector entirely (not pinned by bounds).
-- **Not git.** Snapshots are `reports/<timestamp>/`; retired code is `archive/` (and `setup.m` keeps `archive/` off the path).
+- **Git, since 2026-10-23** (`main`, first commit `ab75f03`). `reports/<timestamp>/` snapshots and the `archive/` tree remain as legacy history and are tracked in the repo; `setup.m` still keeps `archive/` off the MATLAB path.
 - **Tyre/aero/mass/brake/chassis numbers are mostly PLACEHOLDER** — absolute grip and downforce levels are not yet trustworthy.
 - **Rules checker cites rules.** Every `checkRules` row carries its FSAE 2027 rule number; keep that discipline when extending it.
 
@@ -367,6 +370,9 @@ most accept `opts.progress = @(frac,msg)`. A `[]` car means `carDefault()`.
   - Rule-feature course generation (`generateRuleTrack`), Monte-Carlo-over-courses, "robust" objective (theory §12).
   - Ranked optimizer robustness rework (`lexOptimize` subspace-SQP pre-step + whole-box restarts; `jointPolish` reworked).
   - **61 stale files retired** to `archive/superseded_2026-10-16/`.
+- **23 Oct 2026 — version control + handoff.** Added this `AGENTS.md` (mirrored to the claude.ai project as
+  `AGENT_GUIDE.md`); **initialized git** (`main`, first commit `ab75f03`, 718 files, `.gitignore` for caches/MEX/temp).
+  See CHANGELOG 2026-10-23.
 
 **Docs are coherent and merged** through 16 Oct (CHANGELOG, README, both theory guides). The `docs/_snippets/`
 folder holds the raw per-session entries (working pattern; keep it).
@@ -476,3 +482,4 @@ When you finish a work session:
 2. Update `README.md` if a user-facing workflow changed.
 3. Update this file's §10 (done), §11 (pending), §12 (decisions) so the next agent starts from truth.
 4. If you changed the `car` schema or added a parameter, update `carDefault.m` **and** `carRegistry.m` (and §5/§6 here).
+5. Commit to git with a descriptive message (the repo is on `main`); the next agent reads history from there.
