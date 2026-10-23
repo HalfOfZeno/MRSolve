@@ -1,0 +1,30 @@
+run 60.9 s, rows 26, usedMex 1
+Understeer gradient @ 10 m/s                                   -1.96 deg/g    oversteer
+Trimmed lateral limit @ 10 m/s                                  1.69 g        front-limited (push)
+Static stability dN/dbeta @ 10 m/s                           1704.61 N m/deg  statically stable
+Understeer gradient @ 15 m/s                                   -2.04 deg/g    oversteer
+Trimmed lateral limit @ 15 m/s                                  1.85 g        front-limited (push)
+Static stability dN/dbeta @ 15 m/s                            581.56 N m/deg  statically stable
+Understeer gradient @ 20 m/s                                   -2.10 deg/g    oversteer
+Trimmed lateral limit @ 20 m/s                                  1.96 g        rear-limited (spin)
+Static stability dN/dbeta @ 20 m/s                             21.56 N m/deg  statically stable
+Step steer 0.7 deg @ 15 m/s: yaw-rate overshoot                 0.25 %        sluggish: slow yaw-rate response
+   response time (50 % steer -> 90 % yaw rate)                  0.60 s        
+   equivalent damping ratio                                     0.89 -        
+Step steer 2.8 deg (1.18 g): yaw-rate overshoot                 0.20 %        sluggish: slow yaw-rate response
+   peak sideslip                                                0.96 deg      
+   rear grip margin                                            41.38 %        
+Slalom 9.14 m @ 12 m/s: yaw-rate lag                           18.47 deg      clean (max path error 0.43 m, yaw lag 18 deg)
+   peak sideslip                                                0.94 deg      
+   sideslip growth (last/first gate)                            0.96 x        
+   peak steer                                                   8.53 deg      within rack
+   maximum slalom speed                                        15.75 m/s      limited by diverging sideslip
+Trail-brake entry R = 12 m: braking overlap                     8.62 m        oversteer entry: 35 % yaw-rate overshoot, 4.5 deg sideslip
+   yaw-rate overshoot                                          35.19 %        
+   peak sideslip                                                4.47 deg      
+   rear grip margin                                            -5.14 %        
+   inner-rear minimum load                                    285.65 N        
+   late-braking margin before a spin                            2.12 m        
+* Oversteer in the linear range (K = -2.0 deg/g): the yaw mode goes neutrally stable near 21 m/s (critical speed). Check the bump-steer (toe vs travel) curves first - roll steer is the usual cause.
+* Trail-braking entry: 35 % yaw-rate overshoot with 4.5 deg sideslip - the rear loses combined-slip grip under braking (brake bias 0.65 front, anti-dive 27 %).
+* Braking only 2.1 m later than the friction-limited profile spins the car: a small trail-braking margin.

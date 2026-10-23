@@ -1,0 +1,101 @@
+Running test_ranked
+.
+================================================================================
+Verification failed in test_ranked/testMetricsAgreeWithTheSuiteSweep.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+                 Actual             Expected             Error            RelativeError       AbsoluteTolerance
+            ________________    ________________    ________________    __________________    _________________
+                                                                                                               
+            27.6645851814745    26.4295338586331    1.23505132284149    0.0467299699437591            1        
+    
+    Actual Value:
+      27.664585181474550
+    Expected Value:
+      26.429533858633064
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\opt\test_ranked.m (testMetricsAgreeWithTheSuiteSweep) at 63
+================================================================================
+
+================================================================================
+Verification failed in test_ranked/testMetricsAgreeWithTheSuiteSweep.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+                 Actual             Expected             Error            RelativeError       AbsoluteTolerance
+            ________________    ________________    ________________    __________________    _________________
+                                                                                                               
+            21.1428206662744    19.2960391730299    1.84678149324453    0.0957078018283557            1        
+    
+    Actual Value:
+      21.142820666274446
+    Expected Value:
+      19.296039173029911
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\opt\test_ranked.m (testMetricsAgreeWithTheSuiteSweep) at 63
+================================================================================
+
+================================================================================
+Verification failed in test_ranked/testMetricsAgreeWithTheSuiteSweep.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+                 Actual             Expected             Error            RelativeError      AbsoluteTolerance
+            ________________    ________________    ________________    _________________    _________________
+                                                                                                              
+            15.1944930833121    12.9142270291922    2.28026605411996    0.176570076471901            1        
+    
+    Actual Value:
+      15.194493083312146
+    Expected Value:
+      12.914227029192190
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\opt\test_ranked.m (testMetricsAgreeWithTheSuiteSweep) at 63
+================================================================================
+....front    stage  1  rollCamber        0.5750   error 0.5750
+front    stage  2  rcHeight         44.3873   error 0.0000
+.rear     stage  1  rollCamber        0.6104   error 0.6104
+rear act stage  1  motionRatio       0.9306   error 0.0000
+[Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).] 
+[> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In checkRules (line 62)
+In optimizeCorner (line 123)
+In test_ranked>testOptimizeCornerRankedHook (line 174)]
+[Warning: ep.redline_rpm (15500) exceeds the dyno curve's max RPM (14400): the top of the operating range this simulation actually uses is a CLAMPED extrapolation, not measured
+data (this warning fires once per MATLAB session).] 
+[> In cbr600rr_torque_unrestricted (line 68)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In checkRules (line 62)
+In optimizeCorner (line 123)
+In test_ranked>testOptimizeCornerRankedHook (line 174)]
+.
+Done test_ranked
+__________
+
+Failure Summary:
+
+     Name                                           Failed  Incomplete  Reason(s)
+    ============================================================================================
+     test_ranked/testMetricsAgreeWithTheSuiteSweep    X                 Failed by verification.

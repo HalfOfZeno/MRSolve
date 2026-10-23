@@ -1,0 +1,11 @@
+FSAE_SimSuite tests  2026-10-16 03:50:52  (54.0 s)
+PASSED 7  FAILED 0  INCOMPLETE 0  of 7
+
+All tests:
+true      0.82s  test_ruleTracks/testDubinsClosesByIntegration
+true      2.06s  test_ruleTracks/testEveryFeatureInsideItsBand
+true      0.09s  test_ruleTracks/testReproducibleAndSelfClearance
+true      0.07s  test_ruleTracks/testSlalomIsZeroNet
+true     12.68s  test_ruleTracks/testCalibrationPutsTheCarInTheBand
+true     12.34s  test_ruleTracks/testEnsembleAndMonteCarlo
+true     22.37s  test_ruleTracks/testRobustObjective

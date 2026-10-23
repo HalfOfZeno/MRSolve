@@ -1,0 +1,34 @@
+FSAE_SimSuite tests  2026-10-16 03:42:11  (70.5 s)
+PASSED 6  FAILED 1  INCOMPLETE 0  of 7
+
+--- test_ruleTracks/testEnsembleAndMonteCarlo
+Verification failed in test_ruleTracks/testEnsembleAndMonteCarlo.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+                 Actual          Expected           Error               RelativeError        AbsoluteTolerance
+            _________________    ________    ____________________    ____________________    _________________
+                                                                                                              
+            0.996545309264121       1        -0.00345469073587901    -0.00345469073587901          1e-06      
+    
+    Actual Value:
+       0.996545309264121
+    Expected Value:
+         1
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\lapsim\test_ruleTracks.m (testEnsembleAndMonteCarlo) at 104
+
+All tests:
+true      0.98s  test_ruleTracks/testDubinsClosesByIntegration
+true      2.28s  test_ruleTracks/testEveryFeatureInsideItsBand
+true      0.07s  test_ruleTracks/testReproducibleAndSelfClearance
+true      0.08s  test_ruleTracks/testSlalomIsZeroNet
+true     15.31s  test_ruleTracks/testCalibrationPutsTheCarInTheBand
+false    18.49s  test_ruleTracks/testEnsembleAndMonteCarlo
+true     25.96s  test_ruleTracks/testRobustObjective

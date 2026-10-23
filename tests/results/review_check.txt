@@ -1,0 +1,9 @@
+compile 42 s
+useMex 1 nStates 24
+rest: zdd -5.10e-07 phidd 0.00e+00 thdd -1.48e-07 sumFz 2943.000 (mg 2943.000)
+1g @14: delta 2.37 beta -0.68 ay 9.810 N 0.00 | transient Fz [400 1043  560 1204] | QSS [403 1040  563 1201] | kappa [1.3e-16  0.0e+00 -1.3e-16  1.2e-16]
+MMM V10 (7.2s): limit 1.574 g (QSS 1.754) K -1.95 stabOrigin 2085 ctrl -427 stabLimit 324 asym 7.8e-09 nan 0
+MMM V14 (5.4s): limit 1.721 g (QSS 1.807) K -2.04 stabOrigin 820 ctrl 177 stabLimit 154 asym 2.6e-09 nan 0
+MMM V20 (5.5s): limit 1.893 g (QSS 1.914) K -2.16 stabOrigin -2 ctrl 580 stabLimit 98 asym 2.5e-09 nan 0
+SKIDPAD (13.1s): 4.690 vs qss 4.355 (ratio 1.077) pathRms 0.109 max 0.194 steer 11.6
+ACCEL (12.7s): 3.986 vs qss 3.646 (ratio 1.093) top 29.8 (qss 31.5) maxSideslip 0.03

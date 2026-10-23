@@ -1,0 +1,31 @@
+[Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).] 
+[> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In checkRules (line 62)
+In optimizeCar>assess (line 120)
+In optimizeCar (line 37)
+In dev_opt_car2 (line 12)
+In run (line 100)] 
+[Warning: ep.redline_rpm (15500) exceeds the dyno curve's max RPM (14400): the top of the operating range this simulation actually uses is a CLAMPED extrapolation, not measured
+data (this warning fires once per MATLAB session).] 
+[> In cbr600rr_torque_unrestricted (line 68)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In checkRules (line 62)
+In optimizeCar>assess (line 120)
+In optimizeCar (line 37)
+In dev_opt_car2 (line 12)
+In run (line 100)] 
+[Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.] 
+[> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ay_limit/feasible (line 81)
+In solve_ay_limit (line 59)
+In build_ggv (line 77)
+In runAllEvents (line 24)
+In optimizeCar>assess (line 121)
+In optimizeCar (line 37)
+In dev_opt_car2 (line 12)
+In run (line 100)] 

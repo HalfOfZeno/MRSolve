@@ -1,0 +1,114 @@
+FSAE_SimSuite tests  2026-09-28 15:10:06  (47.8 s)
+PASSED 49  FAILED 2  INCOMPLETE 0  of 51
+
+--- test_transient/testStaticEquilibrium
+Verification failed in test_transient/testStaticEquilibrium.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+            Index         Actual         Expected         Error          RelativeError    AbsoluteTolerance
+            _____    ________________    ________    ________________    _____________    _________________
+                                                                                                           
+              3      2.85645964505874       0        2.85645964505874         Inf               1e-06      
+    
+    Actual Value:
+      -0.000000510416667
+                       0
+       2.856459645058737
+    Expected Value:
+         0
+         0
+         0
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\lapsim\test_transient.m (testStaticEquilibrium) at 22
+
+--- test_transient/testSkidpadWithinTenPercentOfQss
+Verification failed in test_transient/testSkidpadWithinTenPercentOfQss.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThan failed.
+    --> The value must be less than the maximum value.
+    
+    Actual Value:
+       0.577092529174013
+    Maximum Value (Exclusive):
+       0.300000000000000
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\lapsim\test_transient.m (testSkidpadWithinTenPercentOfQss) at 70
+Verification failed in test_transient/testSkidpadWithinTenPercentOfQss.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThan failed.
+    --> The value must be less than the maximum value.
+    
+    Actual Value:
+       1.123693946411017
+    Maximum Value (Exclusive):
+       1.100000000000000
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\lapsim\test_transient.m (testSkidpadWithinTenPercentOfQss) at 72
+
+All tests:
+true      3.98s  test_kinematic_coupling/testRollCurvesExistAndAreSane
+true      3.51s  test_kinematic_coupling/testLapSimUsesTheCurves
+true      0.52s  test_kinematic_coupling/testRollCentreMigrationEntersLoadTransfer
+true      0.26s  test_kinematic_coupling/testStaticCamberChangePropagatesThroughKinematics
+true      1.47s  test_solver_physics/testLateralLimitIsYawBalanced
+true      0.02s  test_solver_physics/testSurfaceMatchesEnvelopeAtZeroLateral
+true      0.00s  test_solver_physics/testLongitudinalLimitsAreMonotoneInLateral
+true      0.40s  test_solver_physics/testBrakingLimitIsBinding
+true      0.04s  test_solver_physics/testFourCornerLoadsConserveLoadWithWheelLift
+true      0.02s  test_solver_physics/testBrakeBalanceBarSplitsRodForce
+true      0.23s  test_solver_physics/testWheelForceVectorMatchesScalar
+true      0.60s  test_solver_physics/testAccelTimingStartsAtTheLine
+true      0.05s  test_solver_physics/testSkidpadPathHugsInnerCircle
+true      0.01s  test_solver_physics/testEndurancePenaltiesApplyToTotalTime
+true      0.03s  test_solver_physics/testEfficiencyPaysDragAtConstantSpeed
+true      1.26s  test_solver_physics/testRacingLineIsFeasibleOptimalAndFaster
+true      0.38s  test_solver_physics/testRacingLineIsNotRidgeDriven
+true      0.01s  test_solver_physics/testLateralTransferReactsFullRollMoment
+true      0.01s  test_solver_physics/testWheelLiftPassesMomentToOtherAxle
+true      0.20s  test_solver_physics/testTotalLLTDIsReported
+true      0.00s  test_solver_physics/testEqualLinePressureLimitsCorneringBraking
+true      0.03s  test_solver_physics/testScoresNeverExceedEventMaximum
+true      0.04s  test_solver_physics/testRevLimiterStopsThrust
+true      0.03s  test_solver_physics/testOpenTracksReachTheFinishLine
+true      0.01s  test_solver_physics/testEfficiencyScoreGatedByEligibility
+true      0.14s  test_solver_physics/testSuspensionExportImport
+true      0.14s  test_solver_physics/testLapTimeIsMeshIndependent
+true      0.01s  test_solver_physics/testEfficiencyBenchUsesTotalEnduranceTime
+true      0.42s  test_solver_physics/testBuildVehicleRejectsDerivedAndFlagsUnknown
+true      0.35s  test_solver_physics/testTorqueCacheMatchesDirectEvaluation
+true      0.15s  test_solver_physics/testOpenGpsImportKeepsFinish
+true      1.46s  test_solver_physics/testEventRunnerMatchesDirectPipeline
+true      2.88s  test_solver_physics/testSensitivitySweepRanksAndSigns
+true      0.37s  test_solver_physics/testGpsImportRecoversNoisyCircle
+true      1.09s  test_solver_physics/testProceduralTrackIsMeshIndependent
+true      0.11s  test_solver_physics/testCurvatureTransitionsKeepHeadingAndCreateCombinedPhases
+true      0.02s  test_solver_physics/testCamberHelpsOuterHurtsInnerWheel
+true      0.07s  test_solver_physics/testCoastDownAboveTerminalSpeed
+true      0.09s  test_suite_merge/testOneCarFeedsBothSolvers
+true      0.06s  test_suite_merge/testDerivedIsCachedAndStable
+true      0.14s  test_suite_merge/testMergedLoadTransferReducesToTwoTerm
+true      0.06s  test_suite_merge/testMergedLoadTransferConservesLoadAndMoment
+true      0.06s  test_suite_merge/testMergedLoadTransferMatchesKinematicsSide
+true      1.56s  test_suite_merge/testRunEventAllFour
+false     3.29s  test_transient/testStaticEquilibrium
+true      0.94s  test_transient/testMexMatchesMatlab
+true      0.03s  test_transient/testSteadyCorneringMatchesLoadTransfer
+false    11.36s  test_transient/testSkidpadWithinTenPercentOfQss
+true      0.97s  test_transient/testAccelerationWithinTenPercentOfQss
+true      2.64s  test_transient/testYawMomentDiagramProperties
+true      1.91s  test_transient/testRunEventModelSwitch

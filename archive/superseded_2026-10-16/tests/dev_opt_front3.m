@@ -1,0 +1,28 @@
+cd('C:\Users\yoges\Documents\FSAE_SimSuite'); clear functions; setup;
+logf = 'tests/results/opt_front3.txt'; fid = fopen(logf, 'w'); fprintf(fid, 'start %s\n', char(datetime('now'))); fclose(fid);
+lg = @(s) writelines(string(s), logf, 'WriteMode', 'append');
+try
+car = carDerive(carDefault(), 'standard'); vp = carToVp(car); [hpF, ~] = carHardpoints(car);
+[c0, d0] = computeCornerDesignTargets(car.derived.sweepFront, 'front', vp, struct('hp', hpF));
+lg(sprintf('baseline cost %.2f: bumpSteer %.3f (score %.1f) steer %.1f (score %.1f) camber %.1f rc %.1f mr %.1f bal %.1f anti %.1f', c0, d0.bumpSteerDegPerMm, d0.scoreBumpSteer, d0.maxSteerOuterDeg, d0.scoreSteer, d0.scoreCamber, d0.scoreRC, d0.scoreMR, d0.scoreBalance, d0.scoreAntiGeo));
+t0 = tic;
+runs = {struct('rackTravelMm', []), struct('rackTravelMm', 140)};
+for ir = 1:numel(runs)
+lg(sprintf('=== run %d: rack travel %s mm ===', ir, mat2str(runs{ir}.rackTravelMm)));
+t0 = tic;
+[car2, r] = optimizeCorner(car, 'front', struct('swarmSize', 30, 'swarmIters', 30, 'rng', 2, 'rackTravelMm', runs{ir}.rackTravelMm, 'progress', @(m) writelines(string(m), logf, 'WriteMode', 'append')));
+d = r.diag;
+lg(sprintf('steer: max outer %.1f deg using %.0f mm of rack; %.0f mm lock-to-lock needed for %.0f deg', d.maxSteerOuterDeg, d.rackTravelUsed_mm, d.rackTravelForTarget_mm, 22));
+lg(sprintf('RESULT %.0f s: cost %.2f -> %.2f | bumpSteer %.3f -> %.3f | steer %.1f -> %.1f | rules %d feasible %d', toc(t0), c0, r.cost, d0.bumpSteerDegPerMm, d.bumpSteerDegPerMm, d0.maxSteerOuterDeg, d.maxSteerOuterDeg, r.rules.allPass, d.feasible));
+lg(sprintf('scores: camber %.1f rc %.1f rcMig %.1f mr %.1f prog %.1f scrub %.1f caster %.1f kpi %.1f bal %.1f anti %.1f bump %.1f steer %.1f', d.scoreCamber, d.scoreRC, d.scoreRCMigration, d.scoreMR, d.scoreProgressivity, d.scoreScrub, d.scoreCaster, d.scoreKPI, d.scoreBalance, d.scoreAntiGeo, d.scoreBumpSteer, d.scoreSteer));
+hp = r.hp; lg(sprintf('tie inner %s -> %s ; tie outer %s -> %s', mat2str(hpF.tie.inner0, 5), mat2str(hp.tie.inner0, 5), mat2str(hpF.tie.outer0, 5), mat2str(hp.tie.outer0, 5)));
+lg(sprintf('UBJ %s -> %s ; LBJ %s -> %s', mat2str(hpF.upper.ballJoint0, 5), mat2str(hp.upper.ballJoint0, 5), mat2str(hpF.lower.ballJoint0, 5), mat2str(hp.lower.ballJoint0, 5)));
+save(sprintf('tests/results/opt_front3_run%d.mat', ir), 'car2', 'r', 'c0', 'd0');
+c2 = carDerive(car2, 'standard'); veh = build_vehicle(c2); M = transientBuildModel(c2, veh); M.useMex = transientMexOk(M);
+m15 = yawMomentDiagram(c2, 15, struct('veh', veh, 'M', M));
+lg(sprintf('optimized car @15: K %.2f deg/g (was -2.06), trimmed limit %.3f g, static margin %.0f', m15.understeerGradient_degPerG, m15.ayMaxTrim_g, m15.stabilityMoment_NmPerDeg));
+end
+catch ME
+lg(['ERROR: ' ME.message]); for k = 1:numel(ME.stack), lg(sprintf('  %s line %d', ME.stack(k).name, ME.stack(k).line)); end
+end
+lg(['DONE ' char(datetime('now'))]);

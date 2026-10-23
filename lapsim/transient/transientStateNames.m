@@ -1,0 +1,6 @@
+function names = transientStateNames()
+%TRANSIENTSTATENAMES Names of the 28 states of the transient model.
+names = {'X', 'Y', 'psi', 'u', 'v', 'r', 'z', 'phi', 'theta', 'zdot', 'phidot', 'thetadot', ...
+    'omega_FL', 'omega_FR', 'omega_RL', 'omega_RR', 'Fy_FL', 'Fy_FR', 'Fy_RL', 'Fy_RR', ...
+    'kappa_FL', 'kappa_FR', 'kappa_RL', 'kappa_RR', 'T_FL', 'T_FR', 'T_RL', 'T_RR'};
+end

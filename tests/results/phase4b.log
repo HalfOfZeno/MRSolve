@@ -1,0 +1,308 @@
+Running test_ackermann
+...
+Done test_ackermann
+__________
+
+Running test_carDynamics
+.....
+Done test_carDynamics
+__________
+
+Running test_chassisCandidate
+.....
+Done test_chassisCandidate
+__________
+
+Running test_chassisPackaging
+......
+Done test_chassisPackaging
+__________
+
+Running test_closedForm
+.....
+Done test_closedForm
+__________
+
+Running test_compareChassisCandidates
+
+==============================================================================
+CHASSIS CANDIDATE COMPARISON
+==============================================================================
+Comparing 2 candidate chassis geometries. Each candidate reuses the
+SAME internal suspension linkage design (motion ratios, bellcrank,
+pushrod geometry) rigidly relocated to the candidate's wheelbase/track/
+CG - see config/makeChassisCandidate.m's header for exactly what that
+does and does not model. "Rules" below is the hard V.1.2/V.1.3.2/V.3.1.1/V.1.4.2
+gate (metrics/checkRulesGate.m); "ChassisClr" is the placeholder Side-
+Impact-Structure keep-out screen (metrics/computeChassisPackaging.m) -
+both explained in full in their own function headers.
+
+  [ 1] baseline              WB=1535.0mm  TF=1220.0mm  TR=1180.0mm  Rules:PASS  FrontRoll%= 56.0  RC F/R=  21.1/  53.2 mm  LinkClr=   9.8mm  ChassisClr=   0.7mm                DamperUtil= 70%
+        LLT front 50.3%  roll 0.93 deg/g  inner-front load 181 N at 1.5 g  ride 2.54/2.61 Hz
+  [ 2] WB+15                 WB=1550.0mm  TF=1220.0mm  TR=1180.0mm  Rules:PASS  FrontRoll%= 56.0  RC F/R=  21.1/  53.2 mm  LinkClr=   9.8mm  ChassisClr=   0.7mm                DamperUtil= 70%
+        LLT front 50.3%  roll 0.93 deg/g  inner-front load 181 N at 1.5 g  ride 2.54/2.61 Hz
+
+==============================================================================
+END OF CHASSIS CANDIDATE COMPARISON
+==============================================================================
+.
+==============================================================================
+CHASSIS CANDIDATE COMPARISON
+==============================================================================
+Comparing 1 candidate chassis geometries. Each candidate reuses the
+SAME internal suspension linkage design (motion ratios, bellcrank,
+pushrod geometry) rigidly relocated to the candidate's wheelbase/track/
+CG - see config/makeChassisCandidate.m's header for exactly what that
+does and does not model. "Rules" below is the hard V.1.2/V.1.3.2/V.3.1.1/V.1.4.2
+gate (metrics/checkRulesGate.m); "ChassisClr" is the placeholder Side-
+Impact-Structure keep-out screen (metrics/computeChassisPackaging.m) -
+both explained in full in their own function headers.
+
+  [ 1] tooShort              WB=1435.0mm  TF=1220.0mm  TR=1180.0mm  Rules:FAIL  FrontRoll%= 56.0  RC F/R=  21.1/  53.2 mm  LinkClr=   9.8mm  ChassisClr= -40.0mm  *IN SIS ZONE*  DamperUtil= 70%
+        LLT front 50.3%  roll 0.93 deg/g  inner-front load 181 N at 1.5 g  ride 2.54/2.61 Hz
+        FAIL reason: V.1.2 Wheelbase: 1435.00 (mm, must be >= 1525.00)
+
+==============================================================================
+END OF CHASSIS CANDIDATE COMPARISON
+==============================================================================
+.
+Done test_compareChassisCandidates
+__________
+
+Running test_complianceWiring
+....
+Done test_complianceWiring
+__________
+
+Running test_core
+........
+Done test_core
+__________
+
+Running test_cornerSolve
+.....
+Done test_cornerSolve
+__________
+
+Running test_damperForce
+.........
+Done test_damperForce
+__________
+
+Running test_designAnalysis
+.........
+Done test_designAnalysis
+__________
+
+Running test_drawChassisEnvelope
+...
+Done test_drawChassisEnvelope
+__________
+
+Running test_instantAxis
+...
+Done test_instantAxis
+__________
+
+Running test_loadDamperDynoCurve
+........
+Done test_loadDamperDynoCurve
+__________
+
+Running test_ltsExport
+.....[Warning: Damper extends in bump (motion ratio front +0.443, rear +0.443) -- the exported LLTD_front and roll_gradient_deg_per_g are NOT valid until the bellcrank/pushrod geometry
+is fixed (V.3.1.1 check fails).] 
+[> In exportVehicleDynamicsForLTS (line 144)
+In test_ltsExport>testExportFlagsInvalidMotionRatioAndRollCamber (line 84)]
+.
+Done test_ltsExport
+__________
+
+Running test_pushrodAttachment
+...
+Done test_pushrodAttachment
+__________
+
+Running test_reviewFixes
+.......... .........
+Done test_reviewFixes
+__________
+
+Running test_rulesGate
+.....
+Done test_rulesGate
+__________
+
+Running test_signConventions
+.....
+Done test_signConventions
+__________
+
+Running test_singularity
+..[SINGULARITY CHECK] 2 / 4 sweep steps flagged (over-articulation or non-convergence):
+  thetaL=500.00 deg (step 2): Upper wishbone: kingpin length not reachable at thetaL=500.00 deg (over-articulation).; Kingpin axis tilted 114 deg from its reference at thetaL=500.00 deg (flipped/over-rotated assembly branch) - not a physical pose of this linkage.
+  thetaL=-500.00 deg (step 3): Upper wishbone: kingpin length not reachable at thetaL=-500.00 deg (over-articulation).
+.
+Done test_singularity
+__________
+
+Running test_steeringDOF
+......
+Done test_steeringDOF
+__________
+
+Running test_steeringRackConfig
+..
+Done test_steeringRackConfig
+__________
+
+Running test_camber_model
+[Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).] 
+[> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In test_camber_model>fixture (line 9)
+In test_camber_model>testReducesToRollOnlyWithoutAeroPitchOrCompliance (line 14)]
+[Warning: ep.redline_rpm (15500) exceeds the dyno curve's max RPM (14400): the top of the operating range this simulation actually uses is a CLAMPED extrapolation, not measured
+data (this warning fires once per MATLAB session).] 
+[> In cbr600rr_torque_unrestricted (line 68)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In test_camber_model>fixture (line 9)
+In test_camber_model>testReducesToRollOnlyWithoutAeroPitchOrCompliance (line 14)]
+....[Warning: Tyre model evaluated outside its validity envelope (camber outside [-6, 6] deg) - inputs were clamped. Shown once per session; see tire_params_mf52.m.] 
+[> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ax_limits/axleCaps (line 165)
+In solve_ax_limits/brakeOK (line 195)
+In solve_ax_limits>widenBracket (line 216)
+In solve_ax_limits (line 143)
+In build_ggv (line 80)
+In test_camber_model>testGgvStillBuildsAndAeroCamberCostsALittleGrip (line 68)]
+.
+Done test_camber_model
+__________
+
+Running test_kinematic_coupling
+....
+Done test_kinematic_coupling
+__________
+
+Running test_solver_physics
+.......... .......... .[Warning: Wheelbase 1.520 m is below the FSAE minimum of 1.525 m (rule V.1.2). The default comes from the suspension hardpoints' wheel centres -- move the rear pickups back (or the
+front forward) by at least 5 mm. Shown once per session.] 
+[> In build_vehicle (line 104)
+In test_solver_physics>testSuspensionExportImport (line 265)]
+[Warning: The export flags its damper installation as invalid (damper extends in bump): LLTD_front and roll_gradient_deg_per_g were NOT imported.] 
+[> In import_susp_sim_export (line 66)
+In test_solver_physics>testSuspensionExportImport (line 277)]
+.....import_gps_track: 201 raw points (200 m) -> 201 resampled nodes (200 m), ds=1.00 m, smoothing cutoff 26.3 m
+  curvature range: [-0.0000, -0.0000] 1/m  (min radius seen: none (straight))
+.... ....
+Done test_solver_physics
+__________
+
+Running test_suite_merge
+......
+Done test_suite_merge
+__________
+
+Running test_transient
+.......... ...
+Done test_transient
+__________
+
+Running test_transient_review
+.........
+Done test_transient_review
+__________
+
+Running test_transient_thermal
+......
+Done test_transient_thermal
+__________
+
+Running test_tire_model
+.......
+Done test_tire_model
+__________
+
+Running test_sweeps
+......
+Done test_sweeps
+__________
+
+Running test_optimizers
+......
+Done test_optimizers
+__________
+
+Running test_ranked
+.....front    stage  1  rollCamber        0.5750   error 0.5750
+front    stage  2  rcHeight         44.3873   error 0.0000
+.rear     stage  1  rollCamber        0.6104   error 0.6104
+rear act stage  1  motionRatio       0.9306   error 0.0000
+.
+Done test_ranked
+__________
+
+Running test_stability_gate
+.....
+Done test_stability_gate
+__________
+
+Running test_app_smoke
+
+================================================================================
+test_app_smoke/testBuildAndDrivePages was filtered.
+    Test Diagnostic: needs an interactive desktop
+================================================================================
+.
+Done test_app_smoke
+__________
+
+Running test_viz_ranked
+.....Roll-stiffness split, LLTD front   optimum   0.6500    24.33 points at stake (24.33 with LLTD fixed)
+Roll gradient (deg/g)              optimum   0.6000    11.25 points at stake (11.25 with LLTD fixed)
+Roll camber coefficient, front     optimum   0.3000     1.09 points at stake (1.09 with LLTD fixed)
+Roll camber coefficient, rear      optimum   0.3000    18.99 points at stake (18.99 with LLTD fixed)
+Roll centre height, front (m)      optimum   0.0750     6.99 points at stake (6.99 with LLTD fixed)
+Roll centre height, rear (m)       optimum   0.0100    13.83 points at stake (13.83 with LLTD fixed)
+Ranking saved to C:\Users\yoges\AppData\Local\Temp\tp7510cec1_ac36_44bc_bf97_4fac13fb1980.mat (16 s)
+                  Quantity                             LTSField               Optimum    PointsAtStake    Skidpad    Autocross    Endurance    PointsAtStakeFixedLLTD
+    ____________________________________    ______________________________    _______    _____________    _______    _________    _________    ______________________
+
+    {'Roll-stiffness split, LLTD front'}    {'LLTD_front'                }      0.65        24.329         6.4125      5.4718       12.445             24.329        
+    {'Roll camber coefficient, rear'   }    {'roll_camber_coeff_rear'    }       0.3        18.992         5.4158      4.2275       9.3485             18.992        
+    {'Roll centre height, rear (m)'    }    {'roll_center_height_rear_m' }      0.01        13.835         3.7919      3.1328       6.9099             13.835        
+    {'Roll gradient (deg/g)'           }    {'roll_gradient_deg_per_g'   }       0.6        11.249         3.1429      2.5471        5.559             11.249        
+    {'Roll centre height, front (m)'   }    {'roll_center_height_front_m'}     0.075        6.9924         1.9229      1.5834       3.4861             6.9924        
+    {'Roll camber coefficient, front'  }    {'roll_camber_coeff_front'   }       0.3        1.0921        0.19392     0.34088      0.55733             1.0921        
+
+.
+Done test_viz_ranked
+__________
+
+Failure Summary:
+
+     Name                                   Failed  Incomplete  Reason(s)
+    ====================================================================================
+     test_app_smoke/testBuildAndDrivePages              X       Filtered by assumption.
+Wrote C:\Users\yoges\Documents\FSAE_SimSuite\tests\results\phase4b.txt: 238 passed, 0 failed
+
+ans = 
+
+  1ž239 TestResult array with properties:
+
+    Name
+    Passed
+    Failed
+    Incomplete
+    Duration
+    Details
+
+Totals:
+   238 Passed, 0 Failed, 1 Incomplete.
+   532.8118 seconds testing time.
+

@@ -1,0 +1,7 @@
+start 04-Oct-2026 12:28:06
+nStates 28
+compile done in 57 s
+mexOk 1
+mex vs m: max|dFySS| 0, max|dFz| 0, gripT [1 1 1 1]
+step ok, dT [0 0 0 0]
+DONE 04-Oct-2026 12:29:10

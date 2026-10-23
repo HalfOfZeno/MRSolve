@@ -1,0 +1,75 @@
+p5f tests  16-Oct-2026 02:46:08  (553.4 s)
+PASSED 50  FAILED 1  INCOMPLETE 1  of 51
+true      5.41s  test_fixed/testSpecParsesEveryForm
+true     10.93s  test_fixed/testCornerPsoHoldsPoints
+true      6.71s  test_fixed/testRankedHoldsPointsAtTheCarsValues
+true     74.87s  test_fixed/testSetupDampersDrivelineHold
+true     70.10s  test_fixed/testWholeCarPassesTheListDown
+true      0.03s  test_driveline/testChainFormulae
+true      0.10s  test_driveline/testSpecSheet
+true     12.80s  test_driveline/testOptimizerShortBudget
+true     10.99s  test_manufacturing/testCornerDrawingBuilds
+true      4.38s  test_manufacturing/testDrawingsWithTubeSchedule
+true     29.33s  test_manufacturing/testExportDrawingsWritesFiles
+true      3.44s  test_manufacturing/testSetupSheet
+true      0.16s  test_structure/testUprightAndWishboneEquilibrium
+true      0.04s  test_structure/testVerticalLoadCompressesThePushrodAndSpreadsToBothLegs
+true      2.28s  test_structure/testLoadCasesConserveTheVehicleForces
+true      0.06s  test_structure/testTubeSizingObeysItsCriteria
+true      1.63s  test_structure/testStructureRunsOnTheDefaultCar
+true      0.27s  test_steering/testRackRatiosAndHairpin
+true      0.59s  test_steering/testHairpinReachableWithALongerRack
+true      0.18s  test_steering/testEffortChain
+true      0.21s  test_steering/testColumnAndRuleRows
+true      0.06s  test_massModel/testDefaultsReproduceTheTargets
+true      0.03s  test_massModel/testParallelAxisOnTwoPointMasses
+true      0.03s  test_massModel/testDriverRowFollowsDriverMass
+true      0.03s  test_massModel/testScalarEditWins
+true      0.21s  test_massModel/testVehicleModelUsesTheDerivedNumbers
+true      2.78s  test_massModel/testLayoutChartDraws
+true      0.94s  test_cad_roundtrip/testExportWritesThreeSheets
+true      2.10s  test_cad_roundtrip/testRoundTripIsExact
+true      1.33s  test_cad_roundtrip/testImportedCarSolvesTheSame
+true      0.49s  test_cad_roundtrip/testLegOrderIsEnforced
+true      0.65s  test_cad_roundtrip/testTeamSheetLayoutImports
+true      0.40s  test_aeroMap/testFlatMapReproducesTheConstants
+true      0.16s  test_aeroMap/testExampleMapConvergesAndAddsDownforce
+true      0.39s  test_aeroMap/testRearWingAngleIsLinear
+true      0.11s  test_aeroMap/testVectorCentreOfPressureInTheLoadTransfer
+true      4.79s  test_aeroMap/testLapSimRunsWithTheExampleMap
+true      3.68s  test_aeroMap/testAeroChartDraws
+true      0.16s  test_optimizers/testGeometryObjectiveScoresBumpSteerAndSteer
+true     42.86s  test_optimizers/testSetupOptimizerImprovesOrKeeps
+true     35.62s  test_optimizers/testSetupOptimizerRejectsRuleBreakers
+true     25.16s  test_optimizers/testDamperTunerGrid
+true     63.21s  test_optimizers/testWholeCarOptimizerGate
+true     91.82s  test_optimizers/testDesignReportWritesMarkdownAndFigures
+true      0.71s  test_ranked/testSolverMatchesSuiteSolver
+true      0.21s  test_ranked/testMetricsAgreeWithTheSuiteSweep
+true      0.18s  test_ranked/testCornerHardpointRoundTrip
+true      0.09s  test_ranked/testSeedAndEvaluationAreFinite
+true      0.30s  test_ranked/testTargetsOrderAndSpringSetup
+true     12.80s  test_ranked/testShortRankedRunImprovesTheFirstStage
+false     0.03s  test_ranked/testOptimizeCornerRankedHook
+    Error occurred in test_ranked/testOptimizeCornerRankedHook and it did not run to completion.
+        ---------
+        Error ID:
+        ---------
+        'MATLAB:invalidConversion'
+        --------------
+        Error Details:
+        --------------
+        Error using string
+        Conversion to string from struct is not possible.
+        
+        Error in fixedSpec (line 39)
+        fixed = cellstr(string(fixed));
+        
+        Error in optimizeCornerRanked (line 68)
+        F = fixedSpec(getfield_or(opts, 'fixed', {}));
+        
+        Error in optimizeCorner (line 109)
+                [hpOut, ranked] = optimizeCornerRanked(carSeed, corner, ro);
+        
+        Error in test_ranked>testOptimizeCornerRankedHook (line 174)
+        [carOut, res] = optimizeCorner(s.car, 'rear', struct('method', 'ranked', 'ranked', ro));

@@ -1,0 +1,97 @@
+p5i tests  16-Oct-2026 03:34:21  (305.2 s)
+PASSED 44  FAILED 3  INCOMPLETE 2  of 47
+true      0.50s  test_ruleTracks/testDubinsClosesByIntegration
+false     1.63s  test_ruleTracks/testEveryFeatureInsideItsBand
+    Error occurred in test_ruleTracks/testEveryFeatureInsideItsBand and it did not run to completion.
+        ---------
+        Error ID:
+        ---------
+        'MATLAB:nonExistentField'
+        --------------
+        Error Details:
+        --------------
+        Unrecognized field name "timing_start_s".
+        
+        Error in test_ruleTracks>testEveryFeatureInsideItsBand (line 52)
+                verifyEqual(testCase, T.s0(1), getfield_or(t, 'timing_start_s', 0), 'AbsTol', 1e-9);
+true      0.26s  test_ruleTracks/testReproducibleAndSelfClearance
+true      0.11s  test_ruleTracks/testSlalomIsZeroNet
+true     11.18s  test_ruleTracks/testCalibrationPutsTheCarInTheBand
+false     4.06s  test_ruleTracks/testEnsembleAndMonteCarlo
+    Error occurred in test_ruleTracks/testEnsembleAndMonteCarlo and it did not run to completion.
+        ---------
+        Error ID:
+        ---------
+        'MATLAB:structRefFromNonStruct'
+        --------------
+        Error Details:
+        --------------
+        Dot indexing is not supported for variables of type cell.
+        
+        Error in monteCarloTracks (line 60)
+                    'progress', @(f, m) prog((e - 1 + 0.3 * f) / numel(events), m)));
+        
+        Error in test_ruleTracks>testEnsembleAndMonteCarlo (line 101)
+        mc = monteCarloTracks(s.car, struct('n', 3, 'events', {{'Autocross'}}, 'compare', struct('name', 'bias 0.60', 'car', c2), 'tracks', struct('autocross', {trs})));
+false    21.42s  test_ruleTracks/testRobustObjective
+    Verification failed in test_ruleTracks/testRobustObjective.
+        ---------------------
+        Framework Diagnostic:
+        ---------------------
+        verifyEqual failed.
+        --> The numeric values are not equal using "isequaln".
+        --> The error was not within absolute tolerance.
+        --> Failure table:
+                     Actual             Expected              Error              RelativeError        AbsoluteTolerance
+                ________________    ________________    __________________    ____________________    _________________
+                                                                                                                       
+                64.3084519102885    64.2939465215296    0.0145053887589484    0.000225610489691919          1e-06      
+        
+        Actual Value:
+          64.308451910288511
+        Expected Value:
+          64.293946521529563
+        ------------------
+        Stack Information:
+        ------------------
+        In C:\Users\yoges\Documents\FSAE_SimSuite\tests\lapsim\test_ruleTracks.m (testRobustObjective) at 120
+true      2.76s  test_solver_physics/testLateralLimitIsYawBalanced
+true      0.02s  test_solver_physics/testSurfaceMatchesEnvelopeAtZeroLateral
+true      0.01s  test_solver_physics/testLongitudinalLimitsAreMonotoneInLateral
+true      1.71s  test_solver_physics/testBrakingLimitIsBinding
+true      0.10s  test_solver_physics/testFourCornerLoadsConserveLoadWithWheelLift
+true      0.02s  test_solver_physics/testBrakeBalanceBarSplitsRodForce
+true      0.25s  test_solver_physics/testWheelForceVectorMatchesScalar
+true      0.32s  test_solver_physics/testAccelTimingStartsAtTheLine
+true      0.02s  test_solver_physics/testSkidpadPathHugsInnerCircle
+true      0.02s  test_solver_physics/testEndurancePenaltiesApplyToTotalTime
+true      0.04s  test_solver_physics/testEfficiencyPaysDragAtConstantSpeed
+true      1.44s  test_solver_physics/testRacingLineIsFeasibleOptimalAndFaster
+true      1.40s  test_solver_physics/testRacingLineIsNotRidgeDriven
+true      0.02s  test_solver_physics/testLateralTransferReactsFullRollMoment
+true      0.02s  test_solver_physics/testWheelLiftPassesMomentToOtherAxle
+true      1.08s  test_solver_physics/testTotalLLTDIsReported
+true      0.00s  test_solver_physics/testEqualLinePressureLimitsCorneringBraking
+true      0.02s  test_solver_physics/testScoresNeverExceedEventMaximum
+true      0.04s  test_solver_physics/testRevLimiterStopsThrust
+true      0.03s  test_solver_physics/testOpenTracksReachTheFinishLine
+true      0.01s  test_solver_physics/testEfficiencyScoreGatedByEligibility
+true      0.21s  test_solver_physics/testSuspensionExportImport
+true      0.17s  test_solver_physics/testLapTimeIsMeshIndependent
+true      0.01s  test_solver_physics/testEfficiencyBenchUsesTotalEnduranceTime
+true      0.63s  test_solver_physics/testBuildVehicleRejectsDerivedAndFlagsUnknown
+true      0.47s  test_solver_physics/testTorqueCacheMatchesDirectEvaluation
+true      0.24s  test_solver_physics/testOpenGpsImportKeepsFinish
+true      4.50s  test_solver_physics/testEventRunnerMatchesDirectPipeline
+true      8.56s  test_solver_physics/testSensitivitySweepRanksAndSigns
+true      1.03s  test_solver_physics/testGpsImportRecoversNoisyCircle
+true      0.56s  test_solver_physics/testProceduralTrackIsMeshIndependent
+true      0.08s  test_solver_physics/testCurvatureTransitionsKeepHeadingAndCreateCombinedPhases
+true      0.02s  test_solver_physics/testCamberHelpsOuterHurtsInnerWheel
+true      0.26s  test_solver_physics/testCoastDownAboveTerminalSpeed
+true      0.10s  test_optimizers/testGeometryObjectiveScoresBumpSteerAndSteer
+true     33.39s  test_optimizers/testSetupOptimizerImprovesOrKeeps
+true     29.67s  test_optimizers/testSetupOptimizerRejectsRuleBreakers
+true     19.45s  test_optimizers/testDamperTunerGrid
+true     56.61s  test_optimizers/testWholeCarOptimizerGate
+true     90.63s  test_optimizers/testDesignReportWritesMarkdownAndFigures

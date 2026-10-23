@@ -1,0 +1,116 @@
+function [d, g] = evaluateCornerR(c, rp)
+%EVALUATECORNERR Design metrics d and constraint values g (feasible when
+% every g <= 0) for one ranked left corner over heave, roll and steer.
+% Anti-dive assumes outboard front brakes (contact-patch line); anti-squat
+% assumes inboard rear drive (wheel-centre line). Roll camber coefficient:
+% camber to ground per degree of body roll (1 = wheel rigid to body).
+% Caster, KPI, scrub, trail and anti-geometry are held inside broad
+% plausibility envelopes at every stage so early stages cannot wander into
+% unbuildable geometry; rankedTargets then refines them. Front trail is held
+% positive throughout (steering self-centring) and the outer wheel must
+% reach the hairpin steer (rules/hairpinSteerNeed.m, D.11.1.1.d).
+isFront = strcmp(c.axle, 'front');
+track = rp.trackRear;
+if isFront, track = rp.trackFront; end
+rollDeg = 1;
+zRoll = track/2 * tand(rollDeg);
+z = [(rp.travelDesign(1):5:rp.travelDesign(2)).'; -zRoll; zRoll];
+heave = solveTravelR(c, z, 0);
+mh = cornerMetricsR(c, heave);
+i0 = find(z == 0, 1);
+in25 = abs(z) <= 25;
+[iDn, iUp] = deal(numel(z) - 1, numel(z));
+d.rcHeight = mh.rcHeight(i0);
+d.rcMigration = rms(mh.rcHeight(in25) - d.rcHeight);
+d.camberGain = (mh.camber(iUp) - mh.camber(iDn)) / (2*zRoll);
+d.rollCamber = 1 + (mh.camber(iUp) - mh.camber(iDn)) / (2*rollDeg);
+d.bumpSteer = rms(mh.toe(in25) - mh.toe(i0));
+d.heaveCamber = max(abs(mh.camber(abs(z) == 25) - mh.camber(i0)));
+d.caster = mh.caster(i0);
+d.kpi = mh.kpi(i0);
+d.scrub = mh.scrub(i0);
+d.trail = mh.trail(i0);
+if isFront
+    d.anti = 100 * mh.svSlopeCP(i0) * rp.wheelbase / rp.cgHeight * rp.frontBrakeBias;
+else
+    d.anti = -100 * mh.svSlopeWC(i0) * rp.wheelbase / rp.cgHeight;
+end
+d.kingpinLength = norm(c.upper.bj - c.lower.bj);
+d.apex = [apexAngle(c.upper), apexAngle(c.lower)];
+d.pivotInclination = [inclination(c.upper), inclination(c.lower)];
+poses = heave;
+if isFront
+    rack = linspace(-rp.rackTravel/2, rp.rackTravel/2, 9);
+    steer = solveTravelR(c, [rp.travelDesign(1); 0; rp.travelDesign(2)], rack);
+    ms = cornerMetricsR(c, steer);
+    toe = ms.toe(steer.targetTravel == 0);
+    left = rack < 0;
+    inner = -toe(left);
+    outer = flipud(toe(~left & rack ~= 0));
+    idealInner = atand(1 ./ (cotd(outer) - rp.trackFront / rp.wheelbase));
+    d.ackermann = 100 * mean((inner - outer) ./ (idealInner - outer));
+    d.outerLock = toe(end);
+    d.innerLock = -toe(1);
+    poses = mergePoses(heave, steer);
+end
+links = {poses.UBJ, c.upper.mf; poses.UBJ, c.upper.mr; poses.LBJ, c.lower.mf; ...
+         poses.LBJ, c.lower.mr; poses.TRO, poses.TRI};
+d.tyreClearance = tyreClearanceR(c, poses, links);
+d.groundClearance = groundClearance(c, poses);
+rim = @(p) radialAxial(p, c.wheel.center, c.wheel.spin);
+[rU, aU] = rim(c.upper.bj);
+[rL, aL] = rim(c.lower.bj);
+[rT, aT] = rim(c.tie.outer);
+uprightR = [rU rL rT] - (c.wheel.rimRadius - 20);
+uprightA = [[aU aL aT] + 20, -([aU aL aT] + c.wheel.width/2 + 40)];
+g = [sum(~poses.valid)
+     rp.apexAngleRange(1) - d.apex(:)
+     d.apex(:) - rp.apexAngleRange(2)
+     c.upper.mf(1) - c.upper.mr(1) + 50
+     c.lower.mf(1) - c.lower.mr(1) + 50
+     abs(d.pivotInclination(:)) - rp.maxPivotInclination
+     uprightR(:)
+     uprightA(:)
+     rp.kingpinLengthMin - d.kingpinLength
+     abs([d.caster; d.kpi] - 5) - 10
+     abs([d.scrub; d.trail]) - 60
+     abs(d.anti - 30) - 50
+     d.heaveCamber - rp.maxHeaveCamber
+     rp.tyreClearance - d.tyreClearance
+     rp.minGroundClearance - d.groundClearance
+     cockpitIntrusionR([c.upper.mf; c.upper.mr; c.lower.mf; c.lower.mr; c.tie.inner], rp)];
+if isFront
+    g = [g; rp.hairpinOuterSteer - d.outerLock; -d.trail];
+end
+end
+
+function a = apexAngle(arm)
+u = arm.mf - arm.bj;
+v = arm.mr - arm.bj;
+a = atan2d(norm(cross(u, v)), dot(u, v));
+end
+
+function a = inclination(arm)
+v = arm.mr - arm.mf;
+a = atan2d(v(3), v(1));
+end
+
+function [r, a] = radialAxial(p, cc, s)
+v = p - cc;
+a = v * s.';
+r = norm(v - a * s);
+end
+
+function cl = groundClearance(c, pose)
+cp = pose.WC(:,3) - c.wheel.radius;
+pts = [pose.UBJ(:,3), pose.LBJ(:,3), pose.TRO(:,3), pose.TRI(:,3), ...
+       repmat([c.upper.mf(3), c.upper.mr(3), c.lower.mf(3), c.lower.mr(3)], numel(cp), 1)];
+cl = min(pts - cp, [], 'all');
+end
+
+function p = mergePoses(a, b)
+f = fieldnames(a);
+for k = 1:numel(f)
+    p.(f{k}) = [a.(f{k}); b.(f{k})];
+end
+end

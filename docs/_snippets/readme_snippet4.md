@@ -1,0 +1,4 @@
+
+## Courses the team may meet (16 Oct 2026)
+
+The Autocross and Endurance layouts are not published, only their features and bands (D.11.1.1, D.12.2.2). `generateRuleTrack('autocross', struct('seed', 7, 'veh', veh))` draws one from those features — straights with the hairpin / wide-turn limits, 23–45 m turns, 9 m hairpins, slaloms at the rule spacing, chicanes, decreasing-radius turns — calibrated so this car averages what the rule says a course should (40–48 km/h; 48–57 for Endurance), with every feature's rule check in `track.features`. `trackEnsemble` makes n of them; `monteCarloTracks(car, struct('compare', struct('name', 'optimized', 'car', car2)))` runs both cars on all of them and says where the time goes and on how many courses the change wins (app: Track › Monte Carlo); the optimizers' "robust" option scores on such an ensemble instead of the one example layout.

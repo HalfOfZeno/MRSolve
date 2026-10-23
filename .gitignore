@@ -1,0 +1,30 @@
+# FSAE_SimSuite .gitignore
+# Source, docs, tests, reports/ and archive/ ARE tracked. Only regenerable,
+# machine-built, or editor-temp artifacts are excluded.
+
+# --- Regenerable kinematics cache (rebuilt on demand by carDerive) ---
+car/cache/
+
+# --- Compiled MEX binaries (rebuild with transientCompile) ---
+*.mexw64
+*.mexa64
+*.mexmaci64
+*.mexmaca64
+
+# --- MATLAB editor / autosave / temp ---
+*.asv
+*.m~
+*.autosave
+slprj/
+codegen/
+*.slxc
+
+# --- Flagged-for-deletion scratch (see AGENTS.md §11) ---
+archive/_to_delete/
+
+# --- OS cruft ---
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.DS_Store
+$RECYCLE.BIN/

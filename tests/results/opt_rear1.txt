@@ -1,0 +1,11 @@
+start 05-Oct-2026 22:57:01
+baseline cost 15.07: bumpSteer 0.053 (score 2.7) camber 1.3 rc 0.0 rcMig 2.2 mr 1.5 bal 0.0 anti 0.0 (anti-squat 22 %)
+Optimizing rear corner (pso, tilt 1, swarm 30 x 30, box 30 / tie 120 mm)
+rear corner done in 138 s: cost 7.707, rules PASS
+RESULT 139 s: cost 15.07 -> 7.71 | bumpSteer 0.053 -> 0.019 | anti-squat 22 -> 22 % | rules 1 feasible 1
+scores: camber 1.1 rc 0.2 rcMig 2.7 mr 1.1 prog 0.0 scrub 0.1 caster 2.6 kpi 0.1 bal 0.0 anti 0.0 bump 0.0
+tie inner [1748.8 237.04 100.68] -> [1729.4 201.79 113.42] ; tie outer [1604.9 544.41 153.24] -> [1719.1 424.41 152.28]
+UBJ [1585.7 500.06 289.05] -> [1596.8 502.78 286.17] ; LBJ [1562.9 532.77 130.42] -> [1561.2 534.32 129.47]
+rear-optimized car @15: K -1.66 deg/g (was -2.06), trimmed limit 1.741 g, static margin 876
+front(140 mm)+rear optimized @15: K -0.13 deg/g, limit 1.716 g, static margin 1003; @20 static margin 599
+DONE 05-Oct-2026 22:59:39

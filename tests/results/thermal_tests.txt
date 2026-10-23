@@ -1,0 +1,9 @@
+start 05-Oct-2026 22:56:37
+1    5.85s  test_transient_thermal/testDefaultsAreOffAndInert
+1    0.36s  test_transient_thermal/testWarmTyresMatchThermalOff
+1    0.24s  test_transient_thermal/testColdTyresHaveLessGripAndHeatUp
+1    1.12s  test_transient_thermal/testThermalLapStartsColdAndWarmsUp
+1    2.26s  test_transient_thermal/testRearComplianceShiftsUndersteer
+1    0.12s  test_transient_thermal/testCamberComplianceChangesCamberOnly
+TOTAL 6 passed / 0 failed
+DONE 05-Oct-2026 22:56:52

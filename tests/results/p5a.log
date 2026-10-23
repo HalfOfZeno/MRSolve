@@ -1,0 +1,52 @@
+Running test_massModel
+....[Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).] 
+[> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In test_massModel>testVehicleModelUsesTheDerivedNumbers (line 57)]
+[Warning: ep.redline_rpm (15500) exceeds the dyno curve's max RPM (14400): the top of the operating range this simulation actually uses is a CLAMPED extrapolation, not measured
+data (this warning fires once per MATLAB session).] 
+[> In cbr600rr_torque_unrestricted (line 68)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In test_massModel>testVehicleModelUsesTheDerivedNumbers (line 57)]
+..
+Done test_massModel
+__________
+
+Running test_structure
+..[Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.] 
+[> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ax_limits/axleCaps (line 168)
+In solve_ax_limits/accelOK (line 184)
+In solve_ax_limits>widenBracket (line 216)
+In solve_ax_limits (line 118)
+In build_ggv_surface (line 63)
+In build_ggv (line 114)
+In loadCases (line 30)
+In test_structure>testLoadCasesConserveTheVehicleForces (line 56)]
+...
+Done test_structure
+__________
+
+Running test_ranked
+.....front    stage  1  rollCamber        0.6287   error 0.6287
+front    stage  2  rcHeight         25.1343   error 0.0000
+.rear     stage  1  rollCamber        0.6104   error 0.6104
+rear act stage  1  motionRatio       0.9313   error 0.0000
+.
+Done test_ranked
+__________
+
+Running test_suite_merge
+......
+Done test_suite_merge
+__________
+
+Running test_instantAxis
+...
+Done test_instantAxis
+__________
+

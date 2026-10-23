@@ -1,0 +1,167 @@
+Running test_kinematic_coupling
+.[Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).] 
+[> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In test_kinematic_coupling>testLapSimUsesTheCurves (line 23)]
+[Warning: ep.redline_rpm (15500) exceeds the dyno curve's max RPM (14400): the top of the operating range this simulation actually uses is a CLAMPED extrapolation, not measured
+data (this warning fires once per MATLAB session).] 
+[> In cbr600rr_torque_unrestricted (line 68)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In test_kinematic_coupling>testLapSimUsesTheCurves (line 23)]
+...
+Done test_kinematic_coupling
+__________
+
+Running test_solver_physics
+[Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.] 
+[> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ay_limit/feasible (line 81)
+In solve_ay_limit (line 59)
+In build_ggv (line 77)
+In test_solver_physics>fixture (line 17)
+In test_solver_physics>testLateralLimitIsYawBalanced (line 25)]
+.......... .......... .[Warning: Wheelbase 1.520 m is below the FSAE minimum of 1.525 m (rule V.1.2). The default comes from the suspension hardpoints' wheel centres -- move the rear pickups back (or the
+front forward) by at least 5 mm. Shown once per session.] 
+[> In build_vehicle (line 104)
+In test_solver_physics>testSuspensionExportImport (line 265)]
+[Warning: The export flags its damper installation as invalid (damper extends in bump): LLTD_front and roll_gradient_deg_per_g were NOT imported.] 
+[> In import_susp_sim_export (line 66)
+In test_solver_physics>testSuspensionExportImport (line 277)]
+.....import_gps_track: 201 raw points (200 m) -> 201 resampled nodes (200 m), ds=1.00 m, smoothing cutoff 26.3 m
+  curvature range: [-0.0000, -0.0000] 1/m  (min radius seen: none (straight))
+.... ....
+Done test_solver_physics
+__________
+
+Running test_suite_merge
+......
+Done test_suite_merge
+__________
+
+Running test_transient
+.......... ...
+Done test_transient
+__________
+
+Running test_transient_review
+....
+================================================================================
+Verification failed in test_transient_review/testEngineInertiaCouplesDrivenWheelsOnly.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyNotEqual failed.
+    --> The numeric values are equal using "isequaln".
+    
+    Actual Value:
+     -42.981992635825151
+    Prohibited Value:
+     -42.981992635825151
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\lapsim\test_transient_review.m (testEngineInertiaCouplesDrivenWheelsOnly) at 78
+================================================================================
+
+================================================================================
+Verification failed in test_transient_review/testEngineInertiaCouplesDrivenWheelsOnly.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyNotEqual failed.
+    --> The numeric values are equal using "isequaln".
+    
+    Actual Value:
+     -42.981992635825129
+    Prohibited Value:
+     -42.981992635825129
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\lapsim\test_transient_review.m (testEngineInertiaCouplesDrivenWheelsOnly) at 79
+================================================================================
+.
+================================================================================
+Verification failed in test_transient_review/testSlipRatioRelaxes.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within relative tolerance.
+    --> Failure table:
+            Index    Actual        Expected              Error          RelativeError    RelativeTolerance
+            _____    ______    ________________    _________________    _____________    _________________
+                                                                                                          
+              1       3.5      3.17460317460317    0.325396825396826       0.1025              1e-06      
+              2       3.5      3.17460317460317    0.325396825396826       0.1025              1e-06      
+              3       3.5      3.17460317460317    0.325396825396826       0.1025              1e-06      
+              4       3.5      3.17460317460317    0.325396825396826       0.1025              1e-06      
+    
+    Actual Value:
+       3.500000000000000
+       3.500000000000000
+       3.500000000000000
+       3.500000000000000
+    Expected Value:
+       3.174603174603174
+       3.174603174603174
+       3.174603174603174
+       3.174603174603174
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\lapsim\test_transient_review.m (testSlipRatioRelaxes) at 88
+================================================================================
+..
+================================================================================
+Verification failed in test_transient_review/testCounterSteerFollowsVelocityVector.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThan failed.
+    --> The value must be less than the maximum value.
+    
+    Actual Value:
+      -0.354194886032050
+    Maximum Value (Exclusive):
+      -0.500000000000000
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\lapsim\test_transient_review.m (testCounterSteerFollowsVelocityVector) at 111
+================================================================================
+..
+Done test_transient_review
+__________
+
+Failure Summary:
+
+     Name                                                            Failed  Incomplete  Reason(s)
+    =============================================================================================================
+     test_transient_review/testEngineInertiaCouplesDrivenWheelsOnly    X                 Failed by verification.
+    -------------------------------------------------------------------------------------------------------------
+     test_transient_review/testSlipRatioRelaxes                        X                 Failed by verification.
+    -------------------------------------------------------------------------------------------------------------
+     test_transient_review/testCounterSteerFollowsVelocityVector       X                 Failed by verification.
+Wrote C:\Users\yoges\Documents\FSAE_SimSuite\tests\results\review1.txt: 63 passed, 3 failed
+
+ans = 
+
+  1ž66 TestResult array with properties:
+
+    Name
+    Passed
+    Failed
+    Incomplete
+    Duration
+    Details
+
+Totals:
+   63 Passed, 3 Failed, 0 Incomplete.
+   72.4204 seconds testing time.
+

@@ -1,0 +1,255 @@
+FSAE_SimSuite tests  2026-10-06 00:00:31  (232.0 s)
+PASSED 211  FAILED 1  INCOMPLETE 1  of 213
+
+--- test_suite_merge/testDerivedIsCachedAndStable
+Verification failed in test_suite_merge/testDerivedIsCachedAndStable.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The character arrays are not equal.
+    
+    Actual char:
+        8d64a9ca75d82a03
+    Expected char:
+        676617256ab36652
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\lapsim\test_suite_merge.m (testDerivedIsCachedAndStable) at 40
+
+--- test_app_smoke/testBuildAndDrivePages
+An assumption was not met in test_app_smoke/testBuildAndDrivePages and it filtered the remainder of the test.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    needs an interactive desktop
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    assumeTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\app\test_app_smoke.m (testBuildAndDrivePages) at 8
+
+All tests:
+true      0.67s  test_ackermann/testOuterWheelFollowsTurnDirection
+true      0.04s  test_ackermann/testPctAckermannSignMatchesInnerVsOuter
+true      0.06s  test_ackermann/testAckermannIdealInnerMatchesFormula
+true      0.12s  test_carDynamics/testRollAngleDegZeroAtZeroLatAccel
+true      0.05s  test_carDynamics/testRollAngleDegSignMatchesLatAccel
+true      0.61s  test_carDynamics/testLateralGSweepIsRideHeightAtZeroAyG
+true      0.31s  test_carDynamics/testLateralGSweepRollDirectionConsistentAcrossAxles
+true      6.79s  test_carDynamics/testPlotCarAssembly3DDrawsSubsetOfCorners
+true      0.29s  test_chassisCandidate/testTranslateShiftsPointsNotDirections
+true      0.08s  test_chassisCandidate/testTranslationIsKinematicallyInvisible
+true      0.05s  test_chassisCandidate/testMakeChassisCandidateWheelbaseDelta
+true      0.01s  test_chassisCandidate/testMakeChassisCandidateTrackDelta
+true      0.02s  test_chassisCandidate/testMakeChassisCandidateDefaultsToNoChange
+true      0.18s  test_chassisPackaging/testReturnsOneRowPerCheckedPoint
+true      0.02s  test_chassisPackaging/testWorstClearanceMatchesMinAcrossPoints
+true      0.04s  test_chassisPackaging/testAnyInsideZoneMatchesPerPointFlags
+true      0.02s  test_chassisPackaging/testPointInsideZoneIsFlaggedCorrectly
+true      0.02s  test_chassisPackaging/testPointFarOutsideZoneHasPositiveClearance
+true      0.01s  test_chassisPackaging/testBandIsMeasuredFromLowerSISNotGround
+true      2.36s  test_compareChassisCandidates/testComparesTwoCandidatesAndReturnsOneRowEach
+true      1.01s  test_compareChassisCandidates/testCandidateWithIllegalWheelbaseFailsRulesGate
+true      0.16s  test_complianceWiring/testEstimateCornerLateralForceScalesWithAssumedMu
+true      0.01s  test_complianceWiring/testEstimateCornerLateralForceDefaultsToVehicleParams
+true      0.01s  test_complianceWiring/testShippedHardpointComplianceIsAnExactNoOp
+true      0.01s  test_complianceWiring/testNonzeroCoefficientsProduceCorrectlySignedNonzeroDelta
+true      0.14s  test_core/testRotationPreservesDistance
+true      0.00s  test_core/testRotationAboutXKeepsX
+true      0.00s  test_core/testRotationZeroIsIdentity
+true      0.08s  test_core/testAlignVectors
+true      0.03s  test_core/testAlignVectorsIdentity
+true      0.01s  test_core/testAlignVectorsOpposite
+true      0.01s  test_core/testLineIntersect
+true      0.00s  test_core/testLineIntersectParallel
+true      0.17s  test_cornerSolve/testZeroTravelMatchesReference
+true      0.05s  test_cornerSolve/testKingpinAndTieRodLengthConserved
+true      0.01s  test_cornerSolve/testRearCornerSolves
+true      0.01s  test_cornerSolve/testMirrorHardpointsNegatesY
+true      0.01s  test_cornerSolve/testBellcrankSolvesAtReferencePose
+true      0.16s  test_damperForce/testZeroVelocityIsZeroForce
+true      0.01s  test_damperForce/testSignMatchesCompressionVsRebound
+true      0.02s  test_damperForce/testForceMagnitudeIsMonotonicInVelocity
+true      0.01s  test_damperForce/testAnchorPointMatchesStiffestSettingCalibration
+true      0.00s  test_damperForce/testCompressionStifferThanReboundAtSameSpeed
+true      0.00s  test_damperForce/testSofterAdjusterSettingReducesForce
+true      0.01s  test_damperForce/testVectorizedInputMatchesElementwise
+true      0.17s  test_damperForce/testRealDetentSettingProducesNoWarning
+true      0.21s  test_damperForce/testNonDetentSettingWarns
+true      0.17s  test_designAnalysis/testRollSweepSignConvention
+true      0.01s  test_designAnalysis/testRollCenterPairedMatchesSingleSideAtRideHeight
+true      0.01s  test_designAnalysis/testPointToCylinderClearanceAnnulus
+true      0.02s  test_designAnalysis/testWheelRateAndRideFrequency
+true      0.01s  test_designAnalysis/testRollStiffnessArbIsAdditive
+true      0.02s  test_designAnalysis/testLoadTransferZeroAtZeroLatAccel
+true      0.01s  test_designAnalysis/testHalfShaftAnglePureLateralIsZero
+true      0.01s  test_designAnalysis/testMotionRatioMatchesGradientWhenFullyConverged
+true      0.02s  test_designAnalysis/testMotionRatioNonConvergedStepDoesNotPoisonNeighbours
+true      0.40s  test_drawChassisEnvelope/testDrawsWithoutErrorIntoExistingAxes
+true      1.56s  test_drawChassisEnvelope/testPlotAssembly3DAcceptsOptionalVpWithoutError
+true      1.26s  test_drawChassisEnvelope/testPlotCarAssembly3DAcceptsOptionalVpWithoutError
+true      0.19s  test_loadDamperDynoCurve/testMissingPathReturnsNotOk
+true      0.01s  test_loadDamperDynoCurve/testEmptyPathReturnsNotOk
+true      2.16s  test_loadDamperDynoCurve/testValidCsvParsesAndInterpolatesExactly
+true      0.30s  test_loadDamperDynoCurve/testMissingColumnDetected
+true      0.24s  test_loadDamperDynoCurve/testNegativeVelocityRejected
+true      0.02s  test_loadDamperDynoCurve/testComputeDamperForceFallsBackWhenPathUnset
+true      0.49s  test_loadDamperDynoCurve/testComputeDamperForceUsesRealDataWhenPathSet
+true      0.02s  test_loadDamperDynoCurve/testComputeDamperForceFallsBackOnBadPath
+true      1.14s  test_ltsExport/testExportMatchesRunDesignAnalysisFormulas
+true      0.50s  test_ltsExport/testDefaultArgumentsWork
+true      1.04s  test_ltsExport/testCsvExportWritesTwoWellFormedFiles
+true      0.56s  test_ltsExport/testCurveLengthsMatchSweepResolution
+true      0.55s  test_ltsExport/testExportUnitsMatchLTSInputs
+true      0.53s  test_ltsExport/testExportFlagsInvalidMotionRatioAndRollCamber
+true      0.27s  test_pushrodAttachment/testUprightAttachmentMatchesReferenceAtZeroTravel
+true      0.04s  test_pushrodAttachment/testUprightAttachmentPreservesRigidDistanceToBallJoint
+true      0.01s  test_pushrodAttachment/testLowerAttachmentMatchesLowerWishboneRotation
+true      0.20s  test_reviewFixes/testRollCentreMeasuredFromMovingGround
+true      0.02s  test_reviewFixes/testAntiDiveParallelArmsMatchesMilliken
+true      0.01s  test_reviewFixes/testAntiDiveFiniteInstantCentre
+true      0.02s  test_reviewFixes/testShippedGeometryAntiIsStillZero
+true      0.03s  test_reviewFixes/testUsableTravelFromStroke
+true      0.01s  test_reviewFixes/testRobustFzeroPicksRootNearestGuess
+true      0.02s  test_reviewFixes/testLoadTransferMomentBalance
+true      0.01s  test_reviewFixes/testHalfShaftOutboardAngle
+true      0.02s  test_reviewFixes/testCandidateKeepsDiffOnCentreline
+true      0.02s  test_reviewFixes/testDerivedGeometryMatchesHardpoints
+true      0.24s  test_reviewFixes/testSweepIsDirectionIndependent
+true      0.02s  test_reviewFixes/testRearWishboneLegsAtRealPivots
+true      0.01s  test_reviewFixes/testRideFrequencyTyreInSeries
+true      0.01s  test_reviewFixes/testLoadTransferWheelLiftRedistributes
+true      0.01s  test_reviewFixes/testFreshSolveRejectsFlippedAssembly
+true      0.63s  test_reviewFixes/testLateralSweepHitsSteerTargetAndRoll
+true      0.05s  test_reviewFixes/testRollCamberCoefficient
+true      0.14s  test_reviewFixes/testRollSweepIsDirectionIndependent
+true      0.35s  test_reviewFixes/testCamberIsExactOnSteeredWheels
+true      0.31s  test_rulesGate/testGateReflectsUnderlyingReport
+true      0.15s  test_rulesGate/testGateFailsWhenWheelbaseBelowMinimum
+true      0.20s  test_rulesGate/testGateChecksHardpointDerivedWheelbase
+true      0.20s  test_rulesGate/testGatePassesForLegalCandidate
+true      0.07s  test_rulesGate/testGateFailsWhenDamperExtendsInBump
+true      0.15s  test_signConventions/testCamberSignMatchesWheelTopPosition
+true      0.02s  test_signConventions/testLeftAndRightAgreeForSamePhysicalState
+true      0.01s  test_signConventions/testToeOutPositiveAndSteerAngleSameSignBothSides
+true      0.01s  test_signConventions/testKpiAndScrubPositiveForConventionalGeometry
+true      0.01s  test_signConventions/testStaticCamberReportedWithSameSignBothSides
+true      0.14s  test_singularity/testOverArticulationDetected
+true      0.00s  test_singularity/testModerateTravelConverges
+true      0.02s  test_singularity/testSingularityReportCountsFlags
+true      0.52s  test_steeringDOF/testZeroAyGGivesZeroRackAndZeroSteer
+true      0.46s  test_steeringDOF/testOuterWheelIsOnTheOutsideOfTheTurn
+true      0.43s  test_steeringDOF/testSteerMagnitudeGrowsMonotonicallyWithAyG
+true      0.42s  test_steeringDOF/testRackDispIsZeroOnlyAtZeroAyG
+true      0.46s  test_steeringDOF/testOutputFieldsPresentAndCorrectlyShaped
+true      0.45s  test_steeringDOF/testRearAxleNeverGetsRackInput
+true      0.15s  test_steeringRackConfig/testVehicleParamsHasNarrcoRackFields
+true      0.84s  test_steeringRackConfig/testLateralGSweepUsesConfiguredRackTravel
+true      2.86s  test_kinematic_coupling/testRollCurvesExistAndAreSane
+true      0.77s  test_kinematic_coupling/testLapSimUsesTheCurves
+true      0.18s  test_kinematic_coupling/testRollCentreMigrationEntersLoadTransfer
+true      1.09s  test_kinematic_coupling/testStaticCamberChangePropagatesThroughKinematics
+true      1.36s  test_solver_physics/testLateralLimitIsYawBalanced
+true      0.01s  test_solver_physics/testSurfaceMatchesEnvelopeAtZeroLateral
+true      0.00s  test_solver_physics/testLongitudinalLimitsAreMonotoneInLateral
+true      0.28s  test_solver_physics/testBrakingLimitIsBinding
+true      0.02s  test_solver_physics/testFourCornerLoadsConserveLoadWithWheelLift
+true      0.01s  test_solver_physics/testBrakeBalanceBarSplitsRodForce
+true      0.20s  test_solver_physics/testWheelForceVectorMatchesScalar
+true      0.38s  test_solver_physics/testAccelTimingStartsAtTheLine
+true      0.03s  test_solver_physics/testSkidpadPathHugsInnerCircle
+true      0.01s  test_solver_physics/testEndurancePenaltiesApplyToTotalTime
+true      0.02s  test_solver_physics/testEfficiencyPaysDragAtConstantSpeed
+true      1.62s  test_solver_physics/testRacingLineIsFeasibleOptimalAndFaster
+true      0.37s  test_solver_physics/testRacingLineIsNotRidgeDriven
+true      0.01s  test_solver_physics/testLateralTransferReactsFullRollMoment
+true      0.01s  test_solver_physics/testWheelLiftPassesMomentToOtherAxle
+true      0.18s  test_solver_physics/testTotalLLTDIsReported
+true      0.00s  test_solver_physics/testEqualLinePressureLimitsCorneringBraking
+true      0.06s  test_solver_physics/testScoresNeverExceedEventMaximum
+true      0.03s  test_solver_physics/testRevLimiterStopsThrust
+true      0.02s  test_solver_physics/testOpenTracksReachTheFinishLine
+true      0.01s  test_solver_physics/testEfficiencyScoreGatedByEligibility
+true      0.13s  test_solver_physics/testSuspensionExportImport
+true      0.13s  test_solver_physics/testLapTimeIsMeshIndependent
+true      0.01s  test_solver_physics/testEfficiencyBenchUsesTotalEnduranceTime
+true      0.20s  test_solver_physics/testBuildVehicleRejectsDerivedAndFlagsUnknown
+true      0.29s  test_solver_physics/testTorqueCacheMatchesDirectEvaluation
+true      0.15s  test_solver_physics/testOpenGpsImportKeepsFinish
+true      1.24s  test_solver_physics/testEventRunnerMatchesDirectPipeline
+true      2.58s  test_solver_physics/testSensitivitySweepRanksAndSigns
+true      0.33s  test_solver_physics/testGpsImportRecoversNoisyCircle
+true      1.04s  test_solver_physics/testProceduralTrackIsMeshIndependent
+true      0.11s  test_solver_physics/testCurvatureTransitionsKeepHeadingAndCreateCombinedPhases
+true      0.02s  test_solver_physics/testCamberHelpsOuterHurtsInnerWheel
+true      0.07s  test_solver_physics/testCoastDownAboveTerminalSpeed
+true      0.08s  test_suite_merge/testOneCarFeedsBothSolvers
+false     3.36s  test_suite_merge/testDerivedIsCachedAndStable
+true      0.25s  test_suite_merge/testMergedLoadTransferReducesToTwoTerm
+true      0.08s  test_suite_merge/testMergedLoadTransferConservesLoadAndMoment
+true      0.07s  test_suite_merge/testMergedLoadTransferMatchesKinematicsSide
+true      1.41s  test_suite_merge/testRunEventAllFour
+true      0.70s  test_transient/testStaticEquilibrium
+true      0.96s  test_transient/testMexMatchesMatlab
+true      0.03s  test_transient/testSteadyCorneringMatchesLoadTransfer
+true      9.60s  test_transient/testSkidpadWithinTenPercentOfQss
+true      0.53s  test_transient/testAccelerationWithinTenPercentOfQss
+true      2.55s  test_transient/testYawMomentDiagramProperties
+true      1.23s  test_transient/testRunEventModelSwitch
+true      0.03s  test_transient/testSteadyStateTurnIsAnEquilibrium
+true      0.06s  test_transient/testTrimSteerHoldsTheTargetAcceleration
+true      0.65s  test_transient/testStepSteerResponseIsPhysical
+true      2.10s  test_transient/testSlalomAtRulesSpacing
+true      2.07s  test_transient/testTrailBrakeEntryOverlapsBrakingAndCornering
+true     14.94s  test_transient/testStabilitySuiteSummary
+true      0.37s  test_transient_review/testSteadyCornerLoadsMatchQss
+true      0.01s  test_transient_review/testLiftedWheelConservesVerticalForce
+true      0.02s  test_transient_review/testSpringForceIsIntegralOfWheelRate
+true      0.01s  test_transient_review/testHoldFlagRemovesLongitudinalTransfer
+true      0.02s  test_transient_review/testEngineInertiaCouplesDrivenWheelsOnly
+true      0.01s  test_transient_review/testSlipRatioRelaxes
+true      0.01s  test_transient_review/testCamberEnvelopeIsSymmetric
+true      0.19s  test_transient_review/testCounterSteerFollowsVelocityVector
+true      0.10s  test_transient_review/testSweepMetricRederivesTotals
+true      0.20s  test_transient_thermal/testDefaultsAreOffAndInert
+true      0.12s  test_transient_thermal/testWarmTyresMatchThermalOff
+true      0.14s  test_transient_thermal/testColdTyresHaveLessGripAndHeatUp
+true      0.75s  test_transient_thermal/testThermalLapStartsColdAndWarmsUp
+true      1.60s  test_transient_thermal/testRearComplianceShiftsUndersteer
+true      0.11s  test_transient_thermal/testCamberComplianceChangesCamberOnly
+true      0.05s  test_tire_model/testDefaultSetPassesAllChecks
+true      0.01s  test_tire_model/testPeakForceNeverSaturatesInEnvelope
+true      0.04s  test_tire_model/testPeakEqualsAnalyticD
+true      0.00s  test_tire_model/testCamberOptimumNearThreeDegrees
+true      0.01s  test_tire_model/testValidityClamps
+true      0.42s  test_tire_model/testQssPipelineWithMFTyres
+true      1.43s  test_tire_model/testFitRecoversParameters
+true      0.18s  test_sweeps/testNestedIndexPaths
+true      1.27s  test_sweeps/testHardpointRegistryResolves
+true      9.33s  test_sweeps/testSweep2DShapeAndMonotonicMass
+true     12.73s  test_sweeps/testGlobalSensitivitySignsLHS
+true     10.65s  test_sweeps/testGlobalSensitivitySobolIndices
+true      2.74s  test_sweeps/testSweepMetricStabilityAndHandle
+true      0.06s  test_optimizers/testGeometryObjectiveScoresBumpSteerAndSteer
+true     14.67s  test_optimizers/testSetupOptimizerImprovesOrKeeps
+true     11.25s  test_optimizers/testSetupOptimizerRejectsRuleBreakers
+true     13.64s  test_optimizers/testDamperTunerGrid
+true     24.85s  test_optimizers/testWholeCarOptimizerGate
+true     26.52s  test_optimizers/testDesignReportWritesMarkdownAndFigures
+true      0.09s  test_stability_gate/testUnchangedIsNotWorse
+true      0.05s  test_stability_gate/testSmallDropInsideTheGoodZoneIsFine
+true      0.07s  test_stability_gate/testStableToUnstableIsRejected
+true      0.09s  test_stability_gate/testNaNAfterIsRejected
+true      0.10s  test_stability_gate/testTrailBrakingTerms
+false     0.56s  test_app_smoke/testBuildAndDrivePages

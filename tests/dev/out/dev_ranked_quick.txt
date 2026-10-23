@@ -1,0 +1,24 @@
+front th -12  conv 1 valid 1  dUBJ 2.84e-14 dTRO 8.53e-14 dWC 4.02e-14  L 265.7816 vs 265.7816
+front th  -5  conv 1 valid 1  dUBJ 8.53e-14 dTRO 2.86e-13 dWC 0.00e+00  L 239.9669 vs 239.9669
+front th   0  conv 1 valid 1  dUBJ 0.00e+00 dTRO 8.99e-14 dWC 1.14e-13  L 220.6660 vs 220.6660
+front th   5  conv 1 valid 1  dUBJ 1.78e-15 dTRO 2.07e-13 dWC 6.07e-14  L 200.8869 vs 200.8869
+front th  12  conv 1 valid 1  dUBJ 1.14e-13 dTRO 1.61e-13 dWC 2.55e-13  L 173.7835 vs 173.7835
+front v6 metrics: rc 21.2 mig 4.83 rollCam 0.381 bumpSteer 2.1071 heaveCam 1.81 caster 0.91 kpi 12.75 scrub 27.3 trail 50.8 anti 25.1 kp 93 apex 14.9/8.5 incl -2.7/-0.2 tyreCl 31.1 gnd 81.1
+   ackermann 25.5 outerLock 8.6 innerLock 8.9
+   g > 0: [2 3 12 18 19 25 33]
+   actuation: mr 0.804 prog 1.006 usable 60.0 droop 30.0 bump 30.0 sweep 20.2  g>0: [2 13 15]
+front seed: rc -2.9 rollCam 0.629 bumpSteer 1.8629 caster 0.00 kpi 3.01 scrub 34.0 trail 40.0 anti 0.0 kp 190 apex 56.5/57.3  g>0: [26 32]
+   evaluateCornerR: 4.5 ms
+rear th -12  conv 1 valid 1  dUBJ 5.68e-14 dTRO 2.31e-13 dWC 2.27e-13  L 347.8972 vs 347.8972
+rear th  -5  conv 1 valid 1  dUBJ 0.00e+00 dTRO 2.84e-14 dWC 2.84e-14  L 324.8141 vs 324.8141
+rear th   0  conv 1 valid 1  dUBJ 5.68e-14 dTRO 0.00e+00 dWC 2.84e-14  L 305.3974 vs 305.3974
+rear th   5  conv 1 valid 1  dUBJ 5.68e-14 dTRO 5.68e-14 dWC 5.68e-14  L 283.0619 vs 283.0619
+rear th  12  conv 1 valid 1  dUBJ 1.61e-13 dTRO 1.61e-13 dWC 2.60e-13  L 245.8152 vs 245.8152
+rear v6 metrics: rc 53.3 mig 6.28 rollCam 0.354 bumpSteer 0.7951 heaveCam 1.85 caster 8.17 kpi 11.65 scrub 36.3 trail 30.8 anti 25.2 kp 164 apex 16.4/47.5 incl -1.2/-3.8 tyreCl 25.9 gnd 67.6
+   g > 0: [2 3 25]
+   actuation: mr 0.657 prog 1.211 usable 60.0 droop 30.0 bump 30.0 sweep 15.1  g>0: [2 7]
+rear seed: rc -2.8 rollCam 0.610 bumpSteer 1.4382 caster 0.00 kpi 3.01 scrub 34.0 trail 40.0 anti -0.0 kp 190 apex 56.3/57.3  g>0: 26
+   evaluateCornerR: 1.4 ms
+targets (default): front rollCamber,rcHeight,bumpSteer,rcMigration,anti,kpi,scrub,caster,trail,ackermann | act mr 0.741 ; rear rollCamber,rcHeight,bumpSteer,rcMigration,anti,kpi,scrub
+spring front mr1: wheelRate 14.43 N/mm -> 150 lb/in, 3.37 Hz
+rollSetup: K 440/346 arb 221/87 lltd 0.56 grad 0.80

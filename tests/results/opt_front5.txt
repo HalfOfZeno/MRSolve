@@ -1,0 +1,13 @@
+start 06-Oct-2026 00:04:45
+baseline cost 147.29: bumpSteer -0.152 (score 43.9) outer steer 8.6 / inner 8.9 (score 6.6) camber 0.8 rc 0.2 mr 0.2 bal 0.0 anti 0.0
+=== run 1: rack travel 140 mm ===
+Optimizing front corner (pso, tilt 1, swarm 40 x 40, box 30 / tie 120 mm)
+front corner done in 356 s: cost 9.983, rules PASS
+steer: OUTER 23.1 / inner 22.1 deg using 140 mm of rack (full lock converged 1); 130 mm lock-to-lock needed for the 21.4 deg target; constraints ok 1 (max margin -0.10)
+RESULT 356 s: cost 147.29 -> 9.98 | bumpSteer -0.152 -> -0.033 | steer 8.6 -> 23.1 | rules 1 feasible 1
+scores: camber 0.2 rc 1.2 rcMig 2.1 mr 0.0 prog 0.0 scrub 0.0 caster 0.0 kpi 0.4 bal 0.5 anti 1.4 bump 0.5 steer 0.0 ackermann 2.2 (-10 % at full lock)
+tie inner [49.275 261.56 349.16] -> [-11.925 152.48 286.98] ; tie outer [184.72 415.42 246.92] -> [155.8 454.11 342.55]
+UBJ [-7.0914 535.45 235.29] -> [-4.331 526.06 255.68] ; LBJ [-8.5373 556.01 144.41] -> [-15.162 549.54 149.74]
+optimized car @15: K -0.59 deg/g (was -2.06), trimmed limit 1.734 g, static margin 824
+front(140, Ackermann band)+rear @15: K -0.23 deg/g, limit 1.724 g, static margin 995; @20 static margin 577; outer steer 23.1 inner 22.1
+DONE 06-Oct-2026 00:11:07

@@ -1,0 +1,9 @@
+start 29-Sep-2026 21:03:45
+app built
+setup mode 20 s: J 0.000 -> -4.347 accepted 1
+shot setup
+damper mode 64 s: LS 25 HS 0.0 score 4.09 -> 3.55
+shot dampers
+corner mode 18 s: cost 147.856 -> 143.480 bumpSteer -0.152 -> -0.150 steer 8.9 -> 8.9
+shot corner
+DONE 29-Sep-2026 21:12:15

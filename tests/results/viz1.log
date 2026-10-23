@@ -1,0 +1,40 @@
+Running test_viz_ranked
+.....[Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).] 
+[> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In rankingStudy (line 52)
+In test_viz_ranked>testRankingStudyTinyBudget (line 91)]
+[Warning: ep.redline_rpm (15500) exceeds the dyno curve's max RPM (14400): the top of the operating range this simulation actually uses is a CLAMPED extrapolation, not
+measured data (this warning fires once per MATLAB session).] 
+[> In cbr600rr_torque_unrestricted (line 68)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In rankingStudy (line 52)
+In test_viz_ranked>testRankingStudyTinyBudget (line 91)]
+Roll-stiffness split, LLTD front   optimum   0.6500    25.25 points at stake (25.25 with LLTD fixed)
+Roll gradient (deg/g)              optimum   0.6000    11.21 points at stake (11.21 with LLTD fixed)
+Roll camber coefficient, front     optimum   0.3000     0.71 points at stake (0.71 with LLTD fixed)
+Roll camber coefficient, rear      optimum   0.3000    18.95 points at stake (18.95 with LLTD fixed)
+Roll centre height, front (m)      optimum   0.0750     7.01 points at stake (7.01 with LLTD fixed)
+Roll centre height, rear (m)       optimum   0.0100    13.88 points at stake (13.88 with LLTD fixed)
+Ranking saved to C:\Users\yoges\AppData\Local\Temp\tp2e9ce529_9d6f_48fd_a236_92e06d5e20c5.mat (10 s)
+                  Quantity                             LTSField               Optimum    PointsAtStake    Skidpad     Autocross    Endurance    PointsAtStakeFixedLLTD
+    ____________________________________    ______________________________    _______    _____________    ________    _________    _________    ______________________
+
+    {'Roll-stiffness split, LLTD front'}    {'LLTD_front'                }      0.65         25.252         6.6607      5.6827       12.908             25.252        
+    {'Roll camber coefficient, rear'   }    {'roll_camber_coeff_rear'    }       0.3         18.948         5.4025      4.2194       9.3264             18.948        
+    {'Roll centre height, rear (m)'    }    {'roll_center_height_rear_m' }      0.01         13.881         3.8033      3.1441       6.9332             13.881        
+    {'Roll gradient (deg/g)'           }    {'roll_gradient_deg_per_g'   }       0.6         11.208         3.1312      2.5381       5.5383             11.208        
+    {'Roll centre height, front (m)'   }    {'roll_center_height_front_m'}     0.075         7.0133         1.9286      1.5882       3.4964             7.0133        
+    {'Roll camber coefficient, front'  }    {'roll_camber_coeff_front'   }       0.3        0.70825       0.025604     0.26964      0.41301            0.70825        
+
+.
+Done test_viz_ranked
+__________
+
+Running test_cad_roundtrip
+.....
+Done test_cad_roundtrip
+__________
+

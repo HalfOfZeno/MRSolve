@@ -1,0 +1,274 @@
+FSAE_SimSuite tests  2026-10-04 12:30:49  (73.1 s)
+PASSED 69  FAILED 3  INCOMPLETE 0  of 72
+
+--- test_transient_thermal/testColdTyresHaveLessGripAndHeatUp
+Verification failed in test_transient_thermal/testColdTyresHaveLessGripAndHeatUp.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+            Index    Actual    Expected    Error       RelativeError      AbsoluteTolerance
+            _____    ______    ________    ______    _________________    _________________
+                                                                                           
+              1        1        0.6875     0.3125    0.454545454545455          1e-12      
+              2        1        0.6875     0.3125    0.454545454545455          1e-12      
+              3        1        0.6875     0.3125    0.454545454545455          1e-12      
+              4        1        0.6875     0.3125    0.454545454545455          1e-12      
+    
+    Actual Value:
+         1     1     1     1
+    Expected Value:
+       0.687500000000000   0.687500000000000   0.687500000000000   0.687500000000000
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\lapsim\test_transient_thermal.m (testColdTyresHaveLessGripAndHeatUp) at 64
+Verification failed in test_transient_thermal/testColdTyresHaveLessGripAndHeatUp.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within relative tolerance.
+    --> Failure table:
+            Index         Actual             Expected             Error            RelativeError      RelativeTolerance
+            _____    ________________    ________________    ________________    _________________    _________________
+                                                                                                                       
+              1      606.42128769247     416.914635288573    189.506652403897    0.454545454545455          1e-09      
+              2      775.291831142747    533.013133910639    242.278697232108    0.454545454545455          1e-09      
+              3      777.705188559357    534.672317134558    243.032871424799    0.454545454545454          1e-09      
+              4      936.710700081336    643.988606305918    292.722093775417    0.454545454545455          1e-09      
+    
+    Actual Value:
+       1.0e+02 *
+    
+       6.064212876924703   7.752918311427470   7.777051885593571   9.367107000813355
+    Expected Value:
+       1.0e+02 *
+    
+       4.169146352885734   5.330131339106385   5.346723171345580   6.439886063059182
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\lapsim\test_transient_thermal.m (testColdTyresHaveLessGripAndHeatUp) at 65
+Verification failed in test_transient_thermal/testColdTyresHaveLessGripAndHeatUp.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within relative tolerance.
+    --> Failure table:
+            Index         Actual             Expected             Error            RelativeError      RelativeTolerance
+            _____    ________________    ________________    ________________    _________________    _________________
+                                                                                                                       
+              1      27663.4024829575    19018.5892070333    8644.81327592421    0.454545454545455          1e-09      
+              2      36941.1150452656    25397.0165936201    11544.0984516455    0.454545454545455          1e-09      
+              3      35528.16536402      24425.6136877637    11102.5516762562    0.454545454545455          1e-09      
+              4      44634.2648588756    30686.057090477     13948.2077683986    0.454545454545455          1e-09      
+    
+    Actual Value:
+       1.0e+04 *
+    
+       2.766340248295746
+       3.694111504526564
+       3.552816536401997
+       4.463426485887564
+    Expected Value:
+       1.0e+04 *
+    
+       1.901858920703326
+       2.539701659362013
+       2.442561368776373
+       3.068605709047700
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\lapsim\test_transient_thermal.m (testColdTyresHaveLessGripAndHeatUp) at 66
+Verification failed in test_transient_thermal/testColdTyresHaveLessGripAndHeatUp.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\lapsim\test_transient_thermal.m (testColdTyresHaveLessGripAndHeatUp) at 67
+Verification failed in test_transient_thermal/testColdTyresHaveLessGripAndHeatUp.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+            Index    Actual    Expected    Error      RelativeError      AbsoluteTolerance
+            _____    ______    ________    _____    _________________    _________________
+                                                                                          
+              1        1         0.6        0.4     0.666666666666667          1e-12      
+              2        1         0.6        0.4     0.666666666666667          1e-12      
+              3        1         0.6        0.4     0.666666666666667          1e-12      
+              4        1         0.6        0.4     0.666666666666667          1e-12      
+    
+    Actual Value:
+         1     1     1     1
+    Expected Value:
+       0.600000000000000   0.600000000000000   0.600000000000000   0.600000000000000
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\lapsim\test_transient_thermal.m (testColdTyresHaveLessGripAndHeatUp) at 70
+
+--- test_transient_thermal/testRearComplianceShiftsUndersteer
+Verification failed in test_transient_thermal/testRearComplianceShiftsUndersteer.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyGreaterThan failed.
+    --> The value must be greater than the minimum value.
+    
+    Actual Value:
+       1.778322750832389
+    Minimum Value (Exclusive):
+       1.978322750832389
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\lapsim\test_transient_thermal.m (testRearComplianceShiftsUndersteer) at 102
+Verification failed in test_transient_thermal/testRearComplianceShiftsUndersteer.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThan failed.
+    --> The value must be less than the maximum value.
+    
+    Actual Value:
+       1.778322750832389
+    Maximum Value (Exclusive):
+       1.578322750832389
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\lapsim\test_transient_thermal.m (testRearComplianceShiftsUndersteer) at 103
+Verification failed in test_transient_thermal/testRearComplianceShiftsUndersteer.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThan failed.
+    --> The value must be less than the maximum value.
+    
+    Actual Value:
+       1.778322750832389
+    Maximum Value (Exclusive):
+       1.578322750832389
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\lapsim\test_transient_thermal.m (testRearComplianceShiftsUndersteer) at 105
+
+--- test_transient_thermal/testCamberComplianceChangesCamberOnly
+Verification failed in test_transient_thermal/testCamberComplianceChangesCamberOnly.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+            Index    Actual    Expected    Error    RelativeError    AbsoluteTolerance
+            _____    ______    ________    _____    _____________    _________________
+                                                                                      
+              1        0         1          -1           -1                1e-09      
+              2        0         -1.5       1.5          -1                1e-09      
+    
+    Actual Value:
+         0     0
+    Expected Value:
+       1.000000000000000  -1.500000000000000
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\lapsim\test_transient_thermal.m (testCamberComplianceChangesCamberOnly) at 117
+
+All tests:
+true      2.71s  test_kinematic_coupling/testRollCurvesExistAndAreSane
+true      2.13s  test_kinematic_coupling/testLapSimUsesTheCurves
+true      0.50s  test_kinematic_coupling/testRollCentreMigrationEntersLoadTransfer
+true      0.32s  test_kinematic_coupling/testStaticCamberChangePropagatesThroughKinematics
+true      1.64s  test_solver_physics/testLateralLimitIsYawBalanced
+true      0.03s  test_solver_physics/testSurfaceMatchesEnvelopeAtZeroLateral
+true      0.01s  test_solver_physics/testLongitudinalLimitsAreMonotoneInLateral
+true      0.64s  test_solver_physics/testBrakingLimitIsBinding
+true      0.06s  test_solver_physics/testFourCornerLoadsConserveLoadWithWheelLift
+true      0.03s  test_solver_physics/testBrakeBalanceBarSplitsRodForce
+true      0.37s  test_solver_physics/testWheelForceVectorMatchesScalar
+true      0.51s  test_solver_physics/testAccelTimingStartsAtTheLine
+true      0.03s  test_solver_physics/testSkidpadPathHugsInnerCircle
+true      0.01s  test_solver_physics/testEndurancePenaltiesApplyToTotalTime
+true      0.03s  test_solver_physics/testEfficiencyPaysDragAtConstantSpeed
+true      2.48s  test_solver_physics/testRacingLineIsFeasibleOptimalAndFaster
+true      0.39s  test_solver_physics/testRacingLineIsNotRidgeDriven
+true      0.01s  test_solver_physics/testLateralTransferReactsFullRollMoment
+true      0.01s  test_solver_physics/testWheelLiftPassesMomentToOtherAxle
+true      0.20s  test_solver_physics/testTotalLLTDIsReported
+true      0.00s  test_solver_physics/testEqualLinePressureLimitsCorneringBraking
+true      0.02s  test_solver_physics/testScoresNeverExceedEventMaximum
+true      0.03s  test_solver_physics/testRevLimiterStopsThrust
+true      0.04s  test_solver_physics/testOpenTracksReachTheFinishLine
+true      0.01s  test_solver_physics/testEfficiencyScoreGatedByEligibility
+true      0.18s  test_solver_physics/testSuspensionExportImport
+true      0.16s  test_solver_physics/testLapTimeIsMeshIndependent
+true      0.01s  test_solver_physics/testEfficiencyBenchUsesTotalEnduranceTime
+true      0.65s  test_solver_physics/testBuildVehicleRejectsDerivedAndFlagsUnknown
+true      0.48s  test_solver_physics/testTorqueCacheMatchesDirectEvaluation
+true      0.18s  test_solver_physics/testOpenGpsImportKeepsFinish
+true      1.59s  test_solver_physics/testEventRunnerMatchesDirectPipeline
+true      3.01s  test_solver_physics/testSensitivitySweepRanksAndSigns
+true      0.46s  test_solver_physics/testGpsImportRecoversNoisyCircle
+true      1.16s  test_solver_physics/testProceduralTrackIsMeshIndependent
+true      0.13s  test_solver_physics/testCurvatureTransitionsKeepHeadingAndCreateCombinedPhases
+true      0.02s  test_solver_physics/testCamberHelpsOuterHurtsInnerWheel
+true      0.07s  test_solver_physics/testCoastDownAboveTerminalSpeed
+true      0.09s  test_suite_merge/testOneCarFeedsBothSolvers
+true      0.23s  test_suite_merge/testDerivedIsCachedAndStable
+true      0.14s  test_suite_merge/testMergedLoadTransferReducesToTwoTerm
+true      0.07s  test_suite_merge/testMergedLoadTransferConservesLoadAndMoment
+true      0.06s  test_suite_merge/testMergedLoadTransferMatchesKinematicsSide
+true      2.39s  test_suite_merge/testRunEventAllFour
+true      1.08s  test_transient/testStaticEquilibrium
+true      0.99s  test_transient/testMexMatchesMatlab
+true      0.03s  test_transient/testSteadyCorneringMatchesLoadTransfer
+true     12.12s  test_transient/testSkidpadWithinTenPercentOfQss
+true      0.56s  test_transient/testAccelerationWithinTenPercentOfQss
+true      2.37s  test_transient/testYawMomentDiagramProperties
+true      1.14s  test_transient/testRunEventModelSwitch
+true      0.03s  test_transient/testSteadyStateTurnIsAnEquilibrium
+true      0.06s  test_transient/testTrimSteerHoldsTheTargetAcceleration
+true      0.74s  test_transient/testStepSteerResponseIsPhysical
+true      2.64s  test_transient/testSlalomAtRulesSpacing
+true      1.83s  test_transient/testTrailBrakeEntryOverlapsBrakingAndCornering
+true     11.69s  test_transient/testStabilitySuiteSummary
+true      0.41s  test_transient_review/testSteadyCornerLoadsMatchQss
+true      0.01s  test_transient_review/testLiftedWheelConservesVerticalForce
+true      0.04s  test_transient_review/testSpringForceIsIntegralOfWheelRate
+true      0.01s  test_transient_review/testHoldFlagRemovesLongitudinalTransfer
+true      0.03s  test_transient_review/testEngineInertiaCouplesDrivenWheelsOnly
+true      0.01s  test_transient_review/testSlipRatioRelaxes
+true      0.01s  test_transient_review/testCamberEnvelopeIsSymmetric
+true      0.19s  test_transient_review/testCounterSteerFollowsVelocityVector
+true      0.11s  test_transient_review/testSweepMetricRederivesTotals
+true      0.19s  test_transient_thermal/testDefaultsAreOffAndInert
+true      0.12s  test_transient_thermal/testWarmTyresMatchThermalOff
+false     4.21s  test_transient_thermal/testColdTyresHaveLessGripAndHeatUp
+true      1.02s  test_transient_thermal/testThermalLapStartsColdAndWarmsUp
+false     1.74s  test_transient_thermal/testRearComplianceShiftsUndersteer
+false     0.38s  test_transient_thermal/testCamberComplianceChangesCamberOnly

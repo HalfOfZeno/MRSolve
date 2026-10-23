@@ -1,0 +1,193 @@
+Running test_aeroMap
+[Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).] 
+[> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In test_aeroMap>testFlatMapReproducesTheConstants (line 11)]
+[Warning: ep.redline_rpm (15500) exceeds the dyno curve's max RPM (14400): the top of the operating range this simulation actually uses is a CLAMPED extrapolation, not measured
+data (this warning fires once per MATLAB session).] 
+[> In cbr600rr_torque_unrestricted (line 68)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In test_aeroMap>testFlatMapReproducesTheConstants (line 11)]
+.
+================================================================================
+Verification failed in test_aeroMap/testExampleMapConvergesAndAddsDownforce.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+            Index         Actual             Expected                Error                RelativeError        AbsoluteTolerance
+            _____    ________________    ________________    _____________________    _____________________    _________________
+                                                                                                                                
+              1      4.18317976130104    4.18318713380691    -7.37250586446692e-06    -1.76241359247e-06             1e-09      
+              2      19.2748344088436    19.2840666667284    -0.00923225788479698     -0.000478750568764926          1e-09      
+    
+    Actual Value:
+       4.183179761301042  19.274834408843624
+    Expected Value:
+       4.183187133806906  19.284066666728421
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\lapsim\test_aeroMap.m (testExampleMapConvergesAndAddsDownforce) at 35
+================================================================================
+
+================================================================================
+Verification failed in test_aeroMap/testExampleMapConvergesAndAddsDownforce.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+            Index         Actual             Expected                Error                RelativeError        AbsoluteTolerance
+            _____    ________________    ________________    _____________________    _____________________    _________________
+                                                                                                                                
+              1      3.70748030738559    3.70748052776629    -2.20380702131706e-07    -5.94421738647627e-08          1e-09      
+              2      15.1419410398071    15.1416100341926    0.000331005614533808     2.18606616988772e-05           1e-09      
+    
+    Actual Value:
+       3.707480307385590  15.141941039807106
+    Expected Value:
+       3.707480527766292  15.141610034192572
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\lapsim\test_aeroMap.m (testExampleMapConvergesAndAddsDownforce) at 35
+================================================================================
+...[Warning: Tyre model evaluated outside its validity envelope (camber outside [-6, 6] deg) - inputs were clamped. Shown once per session; see tire_params_mf52.m.] 
+[> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ax_limits/axleCaps (line 168)
+In solve_ax_limits/accelOK (line 185)
+In solve_ax_limits>widenBracket (line 217)
+In solve_ax_limits (line 118)
+In build_ggv (line 80)
+In runEvent (line 50)
+In test_aeroMap>testLapSimRunsWithTheExampleMap (line 65)]
+..
+Done test_aeroMap
+__________
+
+Failure Summary:
+
+     Name                                                  Failed  Incomplete  Reason(s)
+    ===================================================================================================
+     test_aeroMap/testExampleMapConvergesAndAddsDownforce    X                 Failed by verification.
+Running test_steering
+.
+================================================================================
+Verification failed in test_steering/testHairpinReachableWithALongerRack.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\kinematics\test_steering.m (testHairpinReachableWithALongerRack) at 27
+================================================================================
+
+================================================================================
+Verification failed in test_steering/testHairpinReachableWithALongerRack.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyGreaterThan failed.
+    --> The value must be greater than the minimum value.
+    
+    Actual Value:
+       NaN
+    Minimum Value (Exclusive):
+         0
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\kinematics\test_steering.m (testHairpinReachableWithALongerRack) at 28
+================================================================================
+
+================================================================================
+Verification failed in test_steering/testHairpinReachableWithALongerRack.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+       NaN
+    Maximum Value (Inclusive):
+      80.000000999999997
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\kinematics\test_steering.m (testHairpinReachableWithALongerRack) at 28
+================================================================================
+
+================================================================================
+Verification failed in test_steering/testHairpinReachableWithALongerRack.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\kinematics\test_steering.m (testHairpinReachableWithALongerRack) at 30
+================================================================================
+...
+Done test_steering
+__________
+
+Failure Summary:
+
+     Name                                               Failed  Incomplete  Reason(s)
+    ================================================================================================
+     test_steering/testHairpinReachableWithALongerRack    X                 Failed by verification.
+Running test_camber_model
+.....
+Done test_camber_model
+__________
+
+Running test_solver_physics
+.......... .......... .[Warning: Wheelbase 1.520 m is below the FSAE minimum of 1.525 m (rule V.1.2). The default comes from the suspension hardpoints' wheel centres -- move the rear pickups back (or the
+front forward) by at least 5 mm. Shown once per session.] 
+[> In build_vehicle (line 104)
+In test_solver_physics>testSuspensionExportImport (line 265)]
+[Warning: The export flags its damper installation as invalid (damper extends in bump): LLTD_front and roll_gradient_deg_per_g were NOT imported.] 
+[> In import_susp_sim_export (line 66)
+In test_solver_physics>testSuspensionExportImport (line 277)]
+.....import_gps_track: 201 raw points (200 m) -> 201 resampled nodes (200 m), ds=1.00 m, smoothing cutoff 26.3 m
+  curvature range: [-0.0000, -0.0000] 1/m  (min radius seen: none (straight))
+.... ....
+Done test_solver_physics
+__________
+
+Running test_suite_merge
+......
+Done test_suite_merge
+__________
+
+Running test_massModel
+......
+Done test_massModel
+__________
+

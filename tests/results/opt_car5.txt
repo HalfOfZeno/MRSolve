@@ -1,0 +1,142 @@
+start 06-Oct-2026 01:06:22
+  2.0%  Baseline: events, rules, stability
+ 35.7%  Setup: Baseline events
+ 36.8%  Setup: Baseline J = 0.00; optimizing 7 variables with surrogateopt (100 evaluations)
+ 37.0%  Setup: eval 1 / 100: J = 0.00 (best 0.00)
+ 37.3%  Setup: eval 2 / 100: J = 34.79 (best 0.00)
+ 37.6%  Setup: eval 3 / 100: J = -9.64 (best -9.64)
+ 37.9%  Setup: eval 4 / 100: J = 14.95 (best -9.64)
+ 38.1%  Setup: eval 5 / 100: J = 23.86 (best -9.64)
+ 38.4%  Setup: eval 6 / 100: J = 13.66 (best -9.64)
+ 38.7%  Setup: eval 7 / 100: J = 35.37 (best -9.64)
+ 39.0%  Setup: eval 8 / 100: J = 49.87 (best -9.64)
+ 39.3%  Setup: eval 9 / 100: J = 18.26 (best -9.64)
+ 39.5%  Setup: eval 10 / 100: J = 51.16 (best -9.64)
+ 39.8%  Setup: eval 11 / 100: J = 65.88 (best -9.64)
+ 40.1%  Setup: eval 12 / 100: J = 4.26 (best -9.64)
+ 40.4%  Setup: eval 13 / 100: J = 16.65 (best -9.64)
+ 40.7%  Setup: eval 14 / 100: J = 14.06 (best -9.64)
+ 40.9%  Setup: eval 15 / 100: J = 46.36 (best -9.64)
+ 41.2%  Setup: eval 16 / 100: J = -0.66 (best -9.64)
+ 41.5%  Setup: eval 17 / 100: J = 26.86 (best -9.64)
+ 41.8%  Setup: eval 18 / 100: J = 3.88 (best -9.64)
+ 42.1%  Setup: eval 19 / 100: J = -3.16 (best -9.64)
+ 42.4%  Setup: eval 20 / 100: J = 25.38 (best -9.64)
+ 42.6%  Setup: eval 21 / 100: J = 33.65 (best -9.64)
+ 42.9%  Setup: eval 22 / 100: J = 5.15 (best -9.64)
+ 43.2%  Setup: eval 23 / 100: J = -9.90 (best -9.90)
+ 43.5%  Setup: eval 24 / 100: J = -10.05 (best -10.05)
+ 43.8%  Setup: eval 25 / 100: J = -2.83 (best -10.05)
+ 44.0%  Setup: eval 26 / 100: J = 0.47 (best -10.05)
+ 44.3%  Setup: eval 27 / 100: J = -10.81 (best -10.81)
+ 44.6%  Setup: eval 28 / 100: J = -11.25 (best -11.25)
+ 44.9%  Setup: eval 29 / 100: J = 2.12 (best -11.25)
+ 45.1%  Setup: eval 30 / 100: J = -7.12 (best -11.25)
+ 45.4%  Setup: eval 31 / 100: J = -9.55 (best -11.25)
+ 45.7%  Setup: eval 32 / 100: J = -8.44 (best -11.25)
+ 46.0%  Setup: eval 33 / 100: J = -2.59 (best -11.25)
+ 46.3%  Setup: eval 34 / 100: J = -1.54 (best -11.25)
+ 46.5%  Setup: eval 35 / 100: J = -8.27 (best -11.25)
+ 46.8%  Setup: eval 36 / 100: J = -11.00 (best -11.25)
+ 47.1%  Setup: eval 37 / 100: J = -4.14 (best -11.25)
+ 47.4%  Setup: eval 38 / 100: J = -10.44 (best -11.25)
+ 47.7%  Setup: eval 39 / 100: J = -9.41 (best -11.25)
+ 47.9%  Setup: eval 40 / 100: J = -11.68 (best -11.68)
+ 48.2%  Setup: eval 41 / 100: J = -5.47 (best -11.68)
+ 48.5%  Setup: eval 42 / 100: J = -9.62 (best -11.68)
+ 48.8%  Setup: eval 43 / 100: J = -12.16 (best -12.16)
+ 49.1%  Setup: eval 44 / 100: J = -13.06 (best -13.06)
+ 49.3%  Setup: eval 45 / 100: J = -9.63 (best -13.06)
+ 49.6%  Setup: eval 46 / 100: J = -12.68 (best -13.06)
+ 49.9%  Setup: eval 47 / 100: J = -13.20 (best -13.20)
+ 50.2%  Setup: eval 48 / 100: J = -13.72 (best -13.72)
+ 50.5%  Setup: eval 49 / 100: J = -10.65 (best -13.72)
+ 50.7%  Setup: eval 50 / 100: J = -7.36 (best -13.72)
+ 51.0%  Setup: eval 51 / 100: J = -14.17 (best -14.17)
+ 51.3%  Setup: eval 52 / 100: J = -15.01 (best -15.01)
+ 51.6%  Setup: eval 53 / 100: J = -15.85 (best -15.85)
+ 51.9%  Setup: eval 54 / 100: J = -6.11 (best -15.85)
+ 52.1%  Setup: eval 55 / 100: J = -16.44 (best -16.44)
+ 52.4%  Setup: eval 56 / 100: J = -16.43 (best -16.44)
+ 52.7%  Setup: eval 57 / 100: J = -7.72 (best -16.44)
+ 53.0%  Setup: eval 58 / 100: J = -9.60 (best -16.44)
+ 53.3%  Setup: eval 59 / 100: J = -15.41 (best -16.44)
+ 53.5%  Setup: eval 60 / 100: J = -16.04 (best -16.44)
+ 53.8%  Setup: eval 61 / 100: J = 59.93 (best -16.44)
+ 54.1%  Setup: eval 62 / 100: J = -13.33 (best -16.44)
+ 54.4%  Setup: eval 63 / 100: J = -16.53 (best -16.53)
+ 54.7%  Setup: eval 64 / 100: J = -15.39 (best -16.53)
+ 54.9%  Setup: eval 65 / 100: J = -12.55 (best -16.53)
+ 55.2%  Setup: eval 66 / 100: J = -13.01 (best -16.53)
+ 55.5%  Setup: eval 67 / 100: J = -16.30 (best -16.53)
+ 55.8%  Setup: eval 68 / 100: J = -16.46 (best -16.53)
+ 56.1%  Setup: eval 69 / 100: J = -14.88 (best -16.53)
+ 56.4%  Setup: eval 70 / 100: J = -8.65 (best -16.53)
+ 56.6%  Setup: eval 71 / 100: J = -16.51 (best -16.53)
+ 56.9%  Setup: eval 72 / 100: J = -16.69 (best -16.69)
+ 57.2%  Setup: eval 73 / 100: J = -16.49 (best -16.69)
+ 57.5%  Setup: eval 74 / 100: J = -15.51 (best -16.69)
+ 57.8%  Setup: eval 75 / 100: J = -16.30 (best -16.69)
+ 58.0%  Setup: eval 76 / 100: J = -16.67 (best -16.69)
+ 58.3%  Setup: eval 77 / 100: J = -15.88 (best -16.69)
+ 58.6%  Setup: eval 78 / 100: J = -12.92 (best -16.69)
+ 58.9%  Setup: eval 79 / 100: J = -16.42 (best -16.69)
+ 59.2%  Setup: eval 80 / 100: J = -16.77 (best -16.77)
+ 59.4%  Setup: eval 81 / 100: J = -16.11 (best -16.77)
+ 59.7%  Setup: eval 82 / 100: J = -17.03 (best -17.03)
+ 60.0%  Setup: eval 83 / 100: J = -17.10 (best -17.10)
+ 60.3%  Setup: eval 84 / 100: J = -17.12 (best -17.12)
+ 60.5%  Setup: eval 85 / 100: J = -16.38 (best -17.12)
+ 60.8%  Setup: eval 86 / 100: J = -14.69 (best -17.12)
+ 61.1%  Setup: eval 87 / 100: J = -17.29 (best -17.29)
+ 61.4%  Setup: eval 88 / 100: J = -17.02 (best -17.29)
+ 61.7%  Setup: eval 89 / 100: J = -16.00 (best -17.29)
+ 61.9%  Setup: eval 90 / 100: J = -16.44 (best -17.29)
+ 62.2%  Setup: eval 91 / 100: J = -17.30 (best -17.30)
+ 62.5%  Setup: eval 92 / 100: J = -17.00 (best -17.30)
+ 62.8%  Setup: eval 93 / 100: J = -15.69 (best -17.30)
+ 63.1%  Setup: eval 94 / 100: J = -14.03 (best -17.30)
+ 63.3%  Setup: eval 95 / 100: J = -16.91 (best -17.30)
+ 63.6%  Setup: eval 96 / 100: J = -17.15 (best -17.30)
+ 63.9%  Setup: eval 97 / 100: J = -11.79 (best -17.30)
+ 64.2%  Setup: eval 98 / 100: J = -16.08 (best -17.30)
+ 64.5%  Setup: eval 99 / 100: J = -17.07 (best -17.30)
+ 64.8%  Setup: eval 100 / 100: J = -17.20 (best -17.30)
+ 65.8%  Setup: Stability re-check (transient model)
+ 70.0%  Setup: Done: J 0.00 -> -16.62 (REJECTED by the stability re-check)
+ 72.6%  Dampers: LS 0 clicks, HS 0.0 turns: score 2.42
+ 73.2%  Dampers: LS 4 clicks, HS 0.0 turns: score 2.43
+ 73.8%  Dampers: LS 10 clicks, HS 0.0 turns: score 2.46
+ 74.4%  Dampers: LS 15 clicks, HS 0.0 turns: score 2.49
+ 75.0%  Dampers: LS 25 clicks, HS 0.0 turns: score 2.54
+ 75.6%  Dampers: LS 0 clicks, HS 1.0 turns: score 2.39
+ 76.2%  Dampers: LS 4 clicks, HS 1.0 turns: score 2.41
+ 76.8%  Dampers: LS 10 clicks, HS 1.0 turns: score 2.44
+ 77.4%  Dampers: LS 15 clicks, HS 1.0 turns: score 2.45
+ 78.0%  Dampers: LS 25 clicks, HS 1.0 turns: score 2.51
+ 78.6%  Dampers: LS 0 clicks, HS 2.0 turns: score 2.37
+ 79.2%  Dampers: LS 4 clicks, HS 2.0 turns: score 2.39
+ 79.8%  Dampers: LS 10 clicks, HS 2.0 turns: score 2.41
+ 80.4%  Dampers: LS 15 clicks, HS 2.0 turns: score 2.43
+ 81.0%  Dampers: LS 25 clicks, HS 2.0 turns: score 2.47
+ 81.6%  Dampers: LS 0 clicks, HS 3.0 turns: score 2.35
+ 82.2%  Dampers: LS 4 clicks, HS 3.0 turns: score 2.37
+ 82.8%  Dampers: LS 10 clicks, HS 3.0 turns: score 2.39
+ 83.4%  Dampers: LS 15 clicks, HS 3.0 turns: score 2.41
+ 84.0%  Dampers: LS 25 clicks, HS 3.0 turns: score 2.45
+ 84.6%  Dampers: LS 0 clicks, HS 4.3 turns: score 2.32
+ 85.2%  Dampers: LS 4 clicks, HS 4.3 turns: score 2.34
+ 85.8%  Dampers: LS 10 clicks, HS 4.3 turns: score 2.36
+ 86.4%  Dampers: LS 15 clicks, HS 4.3 turns: score 2.37
+ 87.0%  Dampers: LS 25 clicks, HS 4.3 turns: score 2.42
+ 87.0%  Dampers: Done: best LS 0 clicks / HS 4.3 turns (score 2.32 vs 2.41 now)
+ 90.0%  Re-check: events, rules, stability of the optimized car
+100.0%  ACCEPTED: events 136.06 -> 136.06 s total, K -0.23 -> -0.23 deg/g, static margin @20 577 -> 577 N m/deg, trail-brake overshoot 25 -> 25 %, late-brake margin 1.9 -> 2.2 m, rules pass
+--- optimizeCar done in 825 s, accepted 1
+setup: optimizer result NOT applied (trail-braking late-brake margin lost (1.9 m -> no clean entry))
+dampers: LS 10 -> 0 clicks, HS 2.0 -> 4.3 turns (score 2.41 -> 2.32)
+ACCEPTED: events 136.06 -> 136.06 s total, K -0.23 -> -0.23 deg/g, static margin @20 577 -> 577 N m/deg, trail-brake overshoot 25 -> 25 %, late-brake margin 1.9 -> 2.2 m, rules pass
+events before [3.647 4.347 62.69 65.37] | after [3.647 4.347 62.69 65.37]
+K15 -0.23 -> -0.23 deg/g | ayMaxTrim15 1.724 -> 1.724 g | static margin 20 577 -> 577 | trail overshoot 25.3 -> 24.8 % | late limit 1.9 -> 2.2 m
+setup vars: Spring rate, front 26.3 -> 96.32; Spring rate, rear 52.5 -> 70.05; Anti-roll bar, front 130 -> 203.1; Anti-roll bar, rear 0 -> 274.8; Brake bias, front 0.65 -> 0.6802; Static camber, front -1.5 -> -2.777; Static camber, rear -1.5 -> -1.757
+DONE 06-Oct-2026 01:20:07

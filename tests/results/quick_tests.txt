@@ -1,0 +1,22 @@
+start 05-Oct-2026 23:55:48
+1    0.06s  test_stability_gate/testUnchangedIsNotWorse
+1    0.04s  test_stability_gate/testSmallDropInsideTheGoodZoneIsFine
+1    0.07s  test_stability_gate/testStableToUnstableIsRejected
+1    0.08s  test_stability_gate/testNaNAfterIsRejected
+1    0.09s  test_stability_gate/testTrailBrakingTerms
+1    1.55s  test_cad_roundtrip/testExportWritesThreeSheets
+1    2.38s  test_cad_roundtrip/testRoundTripIsExact
+1    1.51s  test_cad_roundtrip/testImportedCarSolvesTheSame
+1    0.21s  test_cad_roundtrip/testLegOrderIsEnforced
+1    0.29s  test_cad_roundtrip/testTeamSheetLayoutImports
+1    1.26s  test_transient_thermal/testDefaultsAreOffAndInert
+1    0.11s  test_transient_thermal/testWarmTyresMatchThermalOff
+1    0.12s  test_transient_thermal/testColdTyresHaveLessGripAndHeatUp
+1    0.61s  test_transient_thermal/testThermalLapStartsColdAndWarmsUp
+1    1.07s  test_transient_thermal/testRearComplianceShiftsUndersteer
+1    0.07s  test_transient_thermal/testCamberComplianceChangesCamberOnly
+TOTAL 16 passed / 0 failed
+v6 at 80 mm: outer 8.58 inner 8.87 deg (full lock converged 1); toe at [-h 0 h] = [8.867 0 -8.581]
+hairpin need 21.44 (outer no-slip 20.44, inner Ackermann 27.91)
+rules row: Outer-wheel steer at full lock vs the 9 m hairpin = 8.58 vs 21.44 (false) | deg, want >= (20.4 no-slip + 1 margin; inner wheel reaches 8.9)
+DONE 05-Oct-2026 23:56:03

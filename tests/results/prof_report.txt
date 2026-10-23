@@ -1,0 +1,14 @@
+start 05-Oct-2026 23:17:12
+car name: FSAE 2027 car - v6 hardpoints
+designReport done 157 s: C:\Users\yoges\Documents\FSAE_SimSuite\reports\professor_20261005\report.md
+summary vars: 
+accel_s, skidpad_s, autocross_s, endurance_lap_s, endurance_laps, endurance_total_s, fuel_L_per_lap, CO2_kg_per_lap, points_available
+    <strong>accel_s</strong>    <strong>skidpad_s</strong>    <strong>autocross_s</strong>    <strong>endurance_lap_s</strong>    <strong>endurance_laps</strong>    <strong>endurance_total_s</strong>    <strong>fuel_L_per_lap</strong>    <strong>CO2_kg_per_lap</strong>    <strong>points_available</strong>
+    <strong>_______</strong>    <strong>_________</strong>    <strong>___________</strong>    <strong>_______________</strong>    <strong>______________</strong>    <strong>_________________</strong>    <strong>______________</strong>    <strong>______________</strong>    <strong>________________</strong>
+
+    3.6466      4.3553        62.782           65.467               23               1505.7             0.17756           0.41016               0        
+
+
+TRANSIENT Skidpad: lap_time 4.690 s (20 s wall)
+TRANSIENT Acceleration: lap_time 3.794 s (17 s wall)
+DONE 05-Oct-2026 23:20:29

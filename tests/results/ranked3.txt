@@ -1,0 +1,111 @@
+instant axis + ranked + review + design tests  14-Oct-2026 08:29:31  (46.5 s)
+PASSED 36  FAILED 2  INCOMPLETE 0  of 38
+false     3.99s  test_instantAxis/testXParallelAxisUnchanged
+Verification failed in test_instantAxis/testXParallelAxisUnchanged.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+            Index         Actual             Expected             Error            RelativeError       AbsoluteTolerance
+            _____    ________________    ________________    ________________    __________________    _________________
+                                                                                                                        
+              2      366.367509431494    344.867662698973    21.4998467325212    0.0623423099871442          1e-09      
+    
+    Actual Value:
+       1.0e+02 *
+    
+       0.150000000000000   3.663675094314939
+    Expected Value:
+       1.0e+02 *
+    
+       0.150000000000000   3.448676626989727
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\kinematics\test_instantAxis.m (testXParallelAxisUnchanged) at 20
+Verification failed in test_instantAxis/testXParallelAxisUnchanged.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+            Index         Actual             Expected             Error           RelativeError      AbsoluteTolerance
+            _____    ________________    ________________    _______________    _________________    _________________
+                                                                                                                      
+              2      416.437500294518    344.867662698973    71.569837595545    0.207528409696147          1e-09      
+    
+    Actual Value:
+       1.0e+02 *
+    
+       0.150000000000000   4.164375002945177
+    Expected Value:
+       1.0e+02 *
+    
+       0.150000000000000   3.448676626989727
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\kinematics\test_instantAxis.m (testXParallelAxisUnchanged) at 20
+true      0.11s  test_instantAxis/testTracesMeetOnTheInstantAxis
+true      4.37s  test_instantAxis/testRankedAndSuiteAgreeOnRollCentreAndAnti
+true      0.49s  test_ranked/testSolverMatchesSuiteSolver
+true      0.18s  test_ranked/testMetricsAgreeWithTheSuiteSweep
+true      0.17s  test_ranked/testCornerHardpointRoundTrip
+true      0.26s  test_ranked/testSeedAndEvaluationAreFinite
+true      0.55s  test_ranked/testTargetsOrderAndSpringSetup
+true      9.70s  test_ranked/testShortRankedRunImprovesTheFirstStage
+true      8.67s  test_ranked/testOptimizeCornerRankedHook
+true      0.20s  test_reviewFixes/testRollCentreMeasuredFromMovingGround
+true      0.04s  test_reviewFixes/testAntiDiveParallelArmsMatchesMilliken
+false     0.55s  test_reviewFixes/testAntiDiveFiniteInstantCentre
+Verification failed in test_reviewFixes/testAntiDiveFiniteInstantCentre.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within relative tolerance.
+    --> Failure table:
+                 Actual             Expected             Error            RelativeError       RelativeTolerance
+            ________________    ________________    ________________    __________________    _________________
+                                                                                                               
+            120.430496261017    118.334747937385    2.09574832363155    0.0177103374973214          1e-06      
+    
+    Actual Value:
+         1.204304962610170e+02
+    Expected Value:
+         1.183347479373855e+02
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\kinematics\test_reviewFixes.m (testAntiDiveFiniteInstantCentre) at 57
+true      0.07s  test_reviewFixes/testShippedGeometryAntiIsStillZero
+true      0.04s  test_reviewFixes/testUsableTravelFromStroke
+true      0.01s  test_reviewFixes/testRobustFzeroPicksRootNearestGuess
+true      0.02s  test_reviewFixes/testLoadTransferMomentBalance
+true      0.02s  test_reviewFixes/testHalfShaftOutboardAngle
+true      0.11s  test_reviewFixes/testCandidateKeepsDiffOnCentreline
+true      0.02s  test_reviewFixes/testDerivedGeometryMatchesHardpoints
+true      0.11s  test_reviewFixes/testSweepIsDirectionIndependent
+true      0.05s  test_reviewFixes/testRearWishboneLegsAtRealPivots
+true      0.01s  test_reviewFixes/testRideFrequencyTyreInSeries
+true      0.01s  test_reviewFixes/testLoadTransferWheelLiftRedistributes
+true      0.00s  test_reviewFixes/testFreshSolveRejectsFlippedAssembly
+true      0.23s  test_reviewFixes/testLateralSweepHitsSteerTargetAndRoll
+true      0.03s  test_reviewFixes/testRollCamberCoefficient
+true      0.03s  test_reviewFixes/testRollSweepIsDirectionIndependent
+true      0.23s  test_reviewFixes/testCamberIsExactOnSteeredWheels
+true      0.18s  test_designAnalysis/testRollSweepSignConvention
+true      0.01s  test_designAnalysis/testRollCenterPairedMatchesSingleSideAtRideHeight
+true      0.01s  test_designAnalysis/testPointToCylinderClearanceAnnulus
+true      0.01s  test_designAnalysis/testWheelRateAndRideFrequency
+true      0.01s  test_designAnalysis/testRollStiffnessArbIsAdditive
+true      0.02s  test_designAnalysis/testLoadTransferZeroAtZeroLatAccel
+true      0.01s  test_designAnalysis/testHalfShaftAnglePureLateralIsZero
+true      0.01s  test_designAnalysis/testMotionRatioMatchesGradientWhenFullyConverged
+true      0.02s  test_designAnalysis/testMotionRatioNonConvergedStepDoesNotPoisonNeighbours

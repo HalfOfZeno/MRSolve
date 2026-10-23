@@ -1,0 +1,10 @@
+start 04-Oct-2026 12:11:46
+baseline cost 147.86: bumpSteer -0.152 (score 43.9) steer 8.9 (score 6.9) camber 0.8 rc 0.2 mr 0.2 bal 0.0 anti 0.0
+Optimizing front corner (pso, tilt 1, swarm 24 x 20, box 30 / tie 120 mm)
+front corner done in 104 s: cost 37.667, rules PASS
+RESULT 105 s: cost 147.86 -> 37.67 | bumpSteer -0.152 -> -0.033 | steer 8.9 -> 3.2 | rules 1 feasible 1
+scores: camber 1.9 rc 0.0 rcMig 2.9 mr 0.8 prog 0.0 scrub 2.7 caster 0.0 kpi 0.4 bal 0.3 anti 0.0 bump 0.4 steer 14.1
+tie inner [49.275 261.56 349.16] -> [-68.615 236.48 384.14] ; tie outer [184.72 415.42 246.92] -> [210.59 345.18 339.37]
+UBJ [-7.0914 535.45 235.29] -> [-3.7857 562.51 223.5] ; LBJ [-8.5373 556.01 144.41] -> [-6.7991 561.74 150.65]
+optimized car @15: K -0.99 deg/g (was -2.06), trimmed limit 1.773 g, static margin 766
+DONE 04-Oct-2026 12:13:42
