@@ -18,6 +18,11 @@ Running test_chassisPackaging
 Done test_chassisPackaging
 __________
 
+Running test_closedForm
+.....
+Done test_closedForm
+__________
+
 Running test_compareChassisCandidates
 
 ==============================================================================
@@ -32,10 +37,10 @@ gate (metrics/checkRulesGate.m); "ChassisClr" is the placeholder Side-
 Impact-Structure keep-out screen (metrics/computeChassisPackaging.m) -
 both explained in full in their own function headers.
 
-  [ 1] baseline              WB=1535.0mm  TF=1220.0mm  TR=1180.0mm  Rules:PASS  FrontRoll%= 56.0  RC F/R=  19.3/  54.3 mm  LinkClr=   9.8mm  ChassisClr=   0.7mm                DamperUtil= 70%
-        LLT front 50.1%  roll 0.93 deg/g  inner-front load 183 N at 1.5 g  ride 2.54/2.61 Hz
-  [ 2] WB+15                 WB=1550.0mm  TF=1220.0mm  TR=1180.0mm  Rules:PASS  FrontRoll%= 56.0  RC F/R=  19.3/  54.3 mm  LinkClr=   9.8mm  ChassisClr=   0.7mm                DamperUtil= 70%
-        LLT front 50.1%  roll 0.93 deg/g  inner-front load 183 N at 1.5 g  ride 2.54/2.61 Hz
+  [ 1] baseline              WB=1535.0mm  TF=1220.0mm  TR=1180.0mm  Rules:PASS  FrontRoll%= 56.0  RC F/R=  21.1/  53.2 mm  LinkClr=   9.8mm  ChassisClr=   0.7mm                DamperUtil= 70%
+        LLT front 50.3%  roll 0.93 deg/g  inner-front load 180 N at 1.5 g  ride 2.55/2.61 Hz
+  [ 2] WB+15                 WB=1550.0mm  TF=1220.0mm  TR=1180.0mm  Rules:PASS  FrontRoll%= 56.0  RC F/R=  21.1/  53.2 mm  LinkClr=   9.8mm  ChassisClr=   0.7mm                DamperUtil= 70%
+        LLT front 50.3%  roll 0.93 deg/g  inner-front load 180 N at 1.5 g  ride 2.55/2.61 Hz
 
 ==============================================================================
 END OF CHASSIS CANDIDATE COMPARISON
@@ -53,8 +58,8 @@ gate (metrics/checkRulesGate.m); "ChassisClr" is the placeholder Side-
 Impact-Structure keep-out screen (metrics/computeChassisPackaging.m) -
 both explained in full in their own function headers.
 
-  [ 1] tooShort              WB=1435.0mm  TF=1220.0mm  TR=1180.0mm  Rules:FAIL  FrontRoll%= 56.0  RC F/R=  19.3/  54.3 mm  LinkClr=   9.8mm  ChassisClr= -40.0mm  *IN SIS ZONE*  DamperUtil= 70%
-        LLT front 50.1%  roll 0.93 deg/g  inner-front load 183 N at 1.5 g  ride 2.54/2.61 Hz
+  [ 1] tooShort              WB=1435.0mm  TF=1220.0mm  TR=1180.0mm  Rules:FAIL  FrontRoll%= 56.0  RC F/R=  21.1/  53.2 mm  LinkClr=   9.8mm  ChassisClr= -40.0mm  *IN SIS ZONE*  DamperUtil= 70%
+        LLT front 50.3%  roll 0.93 deg/g  inner-front load 180 N at 1.5 g  ride 2.55/2.61 Hz
         FAIL reason: V.1.2 Wheelbase: 1435.00 (mm, must be >= 1525.00)
 
 ==============================================================================
@@ -94,6 +99,11 @@ Running test_drawChassisEnvelope
 Done test_drawChassisEnvelope
 __________
 
+Running test_instantAxis
+...
+Done test_instantAxis
+__________
+
 Running test_loadDamperDynoCurve
 ........
 Done test_loadDamperDynoCurve
@@ -130,10 +140,36 @@ __________
 
 Running test_singularity
 ..[SINGULARITY CHECK] 2 / 4 sweep steps flagged (over-articulation or non-convergence):
-  thetaL=500.00 deg (step 2): Upper wishbone: kingpin length not reachable at thetaL=500.00 deg (over-articulation).; Kingpin axis tilted 87 deg from its reference at thetaL=500.00 deg (flipped/over-rotated assembly branch) - not a physical pose of this linkage.; Tie rod/toe link: length not reachable at thetaL=500.00 deg, rack=0.00 mm.
-  thetaL=-500.00 deg (step 3): Upper wishbone: kingpin length not reachable at thetaL=-500.00 deg (over-articulation).; Kingpin axis tilted 80 deg from its reference at thetaL=-500.00 deg (flipped/over-rotated assembly branch) - not a physical pose of this linkage.
+  thetaL=500.00 deg (step 2): Upper wishbone: kingpin length not reachable at thetaL=500.00 deg (over-articulation).; Kingpin axis tilted 114 deg from its reference at thetaL=500.00 deg (flipped/over-rotated assembly branch) - not a physical pose of this linkage.
+  thetaL=-500.00 deg (step 3): Upper wishbone: kingpin length not reachable at thetaL=-500.00 deg (over-articulation).
 .
 Done test_singularity
+__________
+
+Running test_steering
+[Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).] 
+[> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In steeringSystem (line 69)
+In test_steering>testRackRatiosAndHairpin (line 11)]
+[Warning: ep.redline_rpm (15500) exceeds the dyno curve's max RPM (14400): the top of the operating range this simulation actually uses is a CLAMPED extrapolation, not measured
+data (this warning fires once per MATLAB session).] 
+[> In cbr600rr_torque_unrestricted (line 68)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In steeringSystem (line 69)
+In test_steering>testRackRatiosAndHairpin (line 11)]
+[Warning: Tyre model evaluated outside its validity envelope (|slip angle| > 15 deg) - inputs were clamped. Shown once per session; see tire_params_mf52.m.] 
+[> In tireValidity (line 25)
+In tireForces (line 33)
+In steeringSystem>@(a)tireForces(a,0,Fz(k),cam,tp) (line 84)
+In steeringSystem>@(a)-fy(a) (line 85)
+In fminbnd (line 279)
+In steeringSystem (line 85)
+In test_steering>testRackRatiosAndHairpin (line 11)]
+....
+Done test_steering
 __________
 
 Running test_steeringDOF
@@ -146,32 +182,42 @@ Running test_steeringRackConfig
 Done test_steeringRackConfig
 __________
 
-Running test_kinematic_coupling
-.[Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).] 
-[> In cbr600rr_torque_unrestricted (line 56)
-In engine_torque_restricted (line 83)
-In build_vehicle (line 87)
-In test_kinematic_coupling>testLapSimUsesTheCurves (line 23)]
-[Warning: ep.redline_rpm (15500) exceeds the dyno curve's max RPM (14400): the top of the operating range this simulation actually uses is a CLAMPED extrapolation, not measured
-data (this warning fires once per MATLAB session).] 
-[> In cbr600rr_torque_unrestricted (line 68)
-In engine_torque_restricted (line 83)
-In build_vehicle (line 87)
-In test_kinematic_coupling>testLapSimUsesTheCurves (line 23)]
+Running test_structure
+.....
+Done test_structure
+__________
+
+Running test_aeroMap
+......
+Done test_aeroMap
+__________
+
+Running test_camber_model
+.....
+Done test_camber_model
+__________
+
+Running test_driveline
 ...
+Done test_driveline
+__________
+
+Running test_kinematic_coupling
+....
 Done test_kinematic_coupling
 __________
 
+Running test_massModel
+......
+Done test_massModel
+__________
+
+Running test_ruleTracks
+.......
+Done test_ruleTracks
+__________
+
 Running test_solver_physics
-[Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.] 
-[> In tireValidity (line 25)
-In tireForces (line 33)
-In tire_peak_forces (line 35)
-In solve_ay_limit/feasible (line 81)
-In solve_ay_limit (line 59)
-In build_ggv (line 77)
-In test_solver_physics>fixture (line 17)
-In test_solver_physics>testLateralLimitIsYawBalanced (line 25)]
 .......... .......... .[Warning: Wheelbase 1.520 m is below the FSAE minimum of 1.525 m (rule V.1.2). The default comes from the suspension hardpoints' wheel centres -- move the rear pickups back (or the
 front forward) by at least 5 mm. Shown once per session.] 
 [> In build_vehicle (line 104)
@@ -191,7 +237,22 @@ Done test_suite_merge
 __________
 
 Running test_transient
-.......... ...
+.
+================================================================================
+Error occurred in test_transient/testMexMatchesMatlab and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:mex:ErrInvalidMEXFile'
+    --------------
+    Error Details:
+    --------------
+    Invalid MEX-file 'C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\transient\transientStep_mex.mexw64': An Application Control policy has blocked this file.
+    
+    Error in test_transient>testMexMatchesMatlab (line 32)
+    [a1, o1] = transientStep(x, ctrl, M, 0.002); [a2, o2] = transientStep_mex(x, ctrl, M, 0.002);
+================================================================================
+......... ...
 Done test_transient
 __________
 
@@ -215,14 +276,47 @@ Running test_sweeps
 Done test_sweeps
 __________
 
+Running test_fixed
+..front    stage  1  rollCamber        0.6337   error 0.6337
+...
+Done test_fixed
+__________
+
 Running test_optimizers
 ......
 Done test_optimizers
 __________
 
+Running test_ranked
+.....front    stage  1  rollCamber        0.6287   error 0.6287
+front    stage  2  bumpSteer         1.7625   error 1.7625
+front    stage  3  kpi               6.5225   error 0.0000
+front    stage  1  rollCamber        0.6287   error 0.6287
+front    stage  2  bumpSteer         1.7625   error 1.7625
+front    stage  3  kpi               6.5225   error 0.0000
+front    polish   bumpSteer traded (rollCamber, kpi kept): objective 1010.974 -> 0.003 (improved)
+.front    stage  1  rollCamber        0.5745   error 0.5745
+front    stage  2  rcHeight         25.5011   error 0.0000
+.rear     stage  1  rollCamber        0.5892   error 0.5892
+rear     polish   nothing unmet to trade
+rear act stage  1  motionRatio       0.9313   error 0.0000
+.
+Done test_ranked
+__________
+
 Running test_stability_gate
 .....
 Done test_stability_gate
+__________
+
+Running test_cad_roundtrip
+.....
+Done test_cad_roundtrip
+__________
+
+Running test_manufacturing
+....
+Done test_manufacturing
 __________
 
 Running test_app_smoke
@@ -235,25 +329,33 @@ test_app_smoke/testBuildAndDrivePages was filtered.
 Done test_app_smoke
 __________
 
+Running test_viz_ranked
+.....Roll-stiffness split, LLTD front   optimum   0.6500    24.62 points at stake (24.62 with LLTD fixed)
+Roll gradient (deg/g)              optimum   0.6000    11.25 points at stake (11.25 with LLTD fixed)
+Roll camber coefficient, front     optimum   0.3000     0.85 points at stake (0.85 with LLTD fixed)
+Roll camber coefficient, rear      optimum   0.3000    18.98 points at stake (18.98 with LLTD fixed)
+Roll centre height, front (m)      optimum   0.0750     6.97 points at stake (6.97 with LLTD fixed)
+Roll centre height, rear (m)       optimum   0.0100    13.83 points at stake (13.83 with LLTD fixed)
+Ranking saved to C:\Users\yoges\AppData\Local\Temp\tp9d356730_0ec2_4493_a11e_a303ea6e7392.mat (22 s)
+                  Quantity                             LTSField               Optimum    PointsAtStake    Skidpad     Autocross    Endurance    PointsAtStakeFixedLLTD
+    ____________________________________    ______________________________    _______    _____________    ________    _________    _________    ______________________
+
+    {'Roll-stiffness split, LLTD front'}    {'LLTD_front'                }      0.65         24.624          6.501      5.5308       12.592             24.624        
+    {'Roll camber coefficient, rear'   }    {'roll_camber_coeff_rear'    }       0.3         18.982         5.4131      4.2256       9.3438             18.982        
+    {'Roll centre height, rear (m)'    }    {'roll_center_height_rear_m' }      0.01         13.826         3.7907      3.1306        6.905             13.826        
+    {'Roll gradient (deg/g)'           }    {'roll_gradient_deg_per_g'   }       0.6         11.254         3.1447      2.5481       5.5614             11.254        
+    {'Roll centre height, front (m)'   }    {'roll_center_height_front_m'}     0.075         6.9651         1.9156      1.5773       3.4721             6.9651        
+    {'Roll camber coefficient, front'  }    {'roll_camber_coeff_front'   }       0.3        0.85314       0.086854     0.29907      0.46722            0.85314        
+
+.
+Done test_viz_ranked
+__________
+
 Failure Summary:
 
      Name                                   Failed  Incomplete  Reason(s)
     ====================================================================================
+     test_transient/testMexMatchesMatlab      X         X       Errored.
+    ------------------------------------------------------------------------------------
      test_app_smoke/testBuildAndDrivePages              X       Filtered by assumption.
-Wrote C:\Users\yoges\Documents\FSAE_SimSuite\tests\results\last.txt: 212 passed, 0 failed
-
-ans = 
-
-  1ž213 TestResult array with properties:
-
-    Name
-    Passed
-    Failed
-    Incomplete
-    Duration
-    Details
-
-Totals:
-   212 Passed, 0 Failed, 1 Incomplete.
-   198.6502 seconds testing time.
-
+Wrote C:\Users\yoges\Documents\FSAE_SimSuite\tests\results\last.txt: 283 passed, 1 failed
