@@ -14,5 +14,5 @@ d = carDerive(car2).derived; fprintf('ride freq F %.2f R %.2f Hz; LLTD front %.3
 R = tyreRobustness({'fresh geometry, old setup', car; 'fresh geometry, optimized setup', car2}, struct('nLHS', 6));
 disp(R.summary); fprintf('win rate: %s\n', mat2str(R.winRate, 3));
 car = car2; save(fullfile(out, 'setup_fresh.mat'), 'car', 'r', 'R');
-setupSheet(car, fullfile(out, 'setup_sheet_2026-10-24.md'));
+setupSheet(car, fullfile(out, 'setup_sheet_2026-10-24.xlsx'));
 disp('DONE');

@@ -23,5 +23,9 @@ The team has no TTC data, no CFD and no chassis CAD yet. This session turns each
 - `rankedTargets`: the `bumpSteer` stage's variable hint is now `[tie, lower-arm mounts]` — bump steer is set by the tie rod **and** the lower-arm instant centre, so the subspace-SQP pre-step now moves the DOFs that physically set it (the 23 Oct diagnostic showed the tie rod alone bottoms out at ~6°).
 - `tests/dev/dev_ranked_fresh.m`: both corners designed from the **generic seed** (no v6 coordinates), results in `reports/design_2026-10-24/` (hardpoint spreadsheet, drawings, `ranked_fresh.mat`).
 
+### Setup on the fresh geometry — `tests/dev/dev_setup_fresh.m` / `dev_setup_apply.m`
+- `optimizeSetup` with the trail-brake constraint (38 min, accepted): springs F 26.3→39.4, R 52.5→26.3 N/mm (2.85 / 2.61 Hz), front ARB to its 400 N·m/deg ceiling (LLTD 0.71), bias 0.65→0.59, camber F −3.2° / R −0.9°. `tyreRobustness` old-vs-new: the new setup wins **all 19 tyre scenarios** (+18 pts nominal, +18 worst-case) — a tyre-robust decision. K is ≈ −0.1 deg/g (target +0.5…+1.5) → next session.
+- Results: `reports/design_2026-10-24/` — `ranked_fresh.mat` (geometry), `setup_fresh.mat` (geometry + setup), `Suspension_Hardpoints_2026-10-24.xlsx`, `setup_sheet_2026-10-24.xlsx`, `drawing_front/rear.png/pdf`, `aero_design.mat`, `mass_layout.mat`.
+
 ### Tests
-- `tests/tires/test_tire_prior.m`, `tests/sweep/test_design_modules.m` (benchFromCar, robustness ranking, designAero smoke, mass layout boxes/map).
+- `tests/tires/test_tire_prior.m`, `tests/sweep/test_design_modules.m` (benchFromCar, robustness ranking, designAero smoke, mass layout boxes/map). Full suite 2026-10-24: **289 passed**, 1 fail (MEX blocked by Windows Application Control), 2 incomplete (desktop).

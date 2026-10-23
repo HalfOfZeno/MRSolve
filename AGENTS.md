@@ -450,8 +450,11 @@ These are surfaced BY the suite; they block design progress, not the code:
   aero CFD/tunnel map (the CFD must hit `designAero`'s targets: ClA ~4.6 at L/D ≥3.5, CoP 0.35–0.40 front), CAD mass properties
   (then re-run `optimizeMassLayout` with the real `layoutEnvelope` boxes — the placeholder main hoop at 1350 mm leaves no engine bay),
   ARB hardware, brake system numbers, chassis envelope.
-- **Balance target:** understeer gradient K should be +0.5…+1.5 deg/g — an `optimizeSetup` job (with the trail-braking
-  constraint) after the rack decision.
+- **Balance target:** understeer gradient K should be +0.5…+1.5 deg/g. The 24 Oct `optimizeSetup` pass on the fresh geometry
+  (`reports/design_2026-10-24/setup_fresh.mat`, `setup_sheet_2026-10-24.xlsx`) is accepted and tyre-robust (wins all 19 scenarios,
+  +18 pts) but left K ≈ −0.1 deg/g and the front ARB on its registry ceiling (400 N·m/deg, LLTD 0.71). Next: raise the
+  `setup.arbFront_NmPerDeg` bound (or add a rear bar), re-run with `stability = 'constrain'`, and check rcMigration (23 mm on both
+  axles, tol 2 — loosen to ~10 mm or add the mounts' travel to `jointPolish`).
 
 ---
 

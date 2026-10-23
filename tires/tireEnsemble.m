@@ -16,6 +16,9 @@ nLHS = getfield_or(opts, 'nLHS', 0);
 seed = getfield_or(opts, 'seed', 1);
 if ~isfield(tp0, 'unc'), error('tireEnsemble:noBox', 'The tyre has no uncertainty box (tp.unc); use tire_params_prior().'); end
 u = tp0.unc;
+if ~isfield(u, 'loadSens')     % a car saved with the pre-24-Oct box (absolute pDy2): use the current prior's box
+    u = tire_params_prior().unc;
+end
 names = {'lambdaMu', 'loadSens', 'pKy1scale', 'pDy3', 'pKx1scale', 'sigmaScale'};
 nom = struct('lambdaMu', 1, 'loadSens', tp0.pDy2 / tp0.pDy1, 'pKy1scale', 1, 'pDy3', tp0.pDy3, 'pKx1scale', 1, 'sigmaScale', 1);
 lo = cellfun(@(n) u.(n)(1), names); hi = cellfun(@(n) u.(n)(2), names);
