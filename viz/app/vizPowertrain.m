@@ -15,7 +15,7 @@ ylabel(ax1, 'torque [N m]');
 yyaxis(ax1, 'right');
 plot(ax1, rpm, Tr .* rpm * 2*pi/60 / 1000, '-', 'Color', c.rear, 'LineWidth', 1.4, 'DisplayName', 'power, restricted');
 ylabel(ax1, 'power [kW]');
-xline(ax1, ep.launch_rpm, ':', 'Label', 'launch rpm', 'Color', c.neutral);
+xline(ax1, ep.launch_rpm, ':', 'Label', 'launch rpm', 'Color', c.neutral, 'HandleVisibility', 'off');
 xlabel(ax1, 'engine speed [rpm]'); legend(ax1, 'Location', 'southeast');
 title(ax1, sprintf('CBR600RR: %.1f kW restricted peak', max(Tr .* rpm * 2*pi/60 / 1000)), 'FontWeight', 'normal');
 ax2 = nexttile(tl); hold(ax2, 'on'); grid(ax2, 'on'); box(ax2, 'on');

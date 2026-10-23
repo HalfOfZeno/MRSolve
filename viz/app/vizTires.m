@@ -30,11 +30,11 @@ FzV = linspace(100, 2600, 200);
 yyaxis(ax3, 'left'); plot(ax3, FzV, muy, '-', 'Color', c.front, 'LineWidth', 1.6, 'DisplayName', '\mu_y'); plot(ax3, FzV, mux, '--', 'Color', c.front, 'LineWidth', 1.2, 'DisplayName', '\mu_x'); ylabel(ax3, 'peak friction coefficient [-]');
 yyaxis(ax3, 'right'); plot(ax3, FzV, muy .* FzV, '-', 'Color', c.rear, 'LineWidth', 1.6, 'DisplayName', 'peak F_y'); ylabel(ax3, 'peak lateral force [N]');
 if isMF
-    xline(ax3, tp.valid.Fz(2), ':', 'Color', c.warn, 'Label', 'validity limit', 'LabelOrientation', 'horizontal');
+    xline(ax3, tp.valid.Fz(2), ':', 'Color', c.warn, 'Label', 'validity limit', 'LabelOrientation', 'horizontal', 'HandleVisibility', 'off');
     title(ax3, 'Load sensitivity (MF 5.2, representative)', 'FontWeight', 'normal');
 else
     FzSat = tp.Fz0 * (1 + tp.muy_sens) / (2 * tp.muy_sens);
-    xline(ax3, FzSat, ':', 'Color', c.warn, 'Label', sprintf('peak force saturates (%.0f N)', FzSat), 'LabelOrientation', 'horizontal');
+    xline(ax3, FzSat, ':', 'Color', c.warn, 'Label', sprintf('peak force saturates (%.0f N)', FzSat), 'LabelOrientation', 'horizontal', 'HandleVisibility', 'off');
     title(ax3, 'Load sensitivity (legacy linear model)', 'FontWeight', 'normal');
 end
 xlabel(ax3, 'vertical load [N]'); legend(ax3, 'Location', 'southwest');

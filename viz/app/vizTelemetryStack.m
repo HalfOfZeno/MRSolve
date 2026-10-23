@@ -25,9 +25,9 @@ if nargin >= 3 && ~isempty(veh)
     tp = veh.tire;
     if isfield(tp, 'muy_sens')
         FzSat = tp.Fz0 * (1 + tp.muy_sens) / (2 * tp.muy_sens);
-        yline(ax5, FzSat, ':', 'Color', c.neutral, 'Label', 'tyre model peak-force saturation');
+        yline(ax5, FzSat, ':', 'Color', c.neutral, 'Label', 'tyre model peak-force saturation', 'HandleVisibility', 'off');
     elseif isfield(tp, 'valid')
-        yline(ax5, tp.valid.Fz(2), ':', 'Color', c.neutral, 'Label', 'tyre model validity limit');
+        yline(ax5, tp.valid.Fz(2), ':', 'Color', c.neutral, 'Label', 'tyre model validity limit', 'HandleVisibility', 'off');
     end
 end
 linkaxes([ax1 ax2 ax3 ax4 ax5], 'x'); xlim(ax1, [s(1) s(end)]);

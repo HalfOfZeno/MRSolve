@@ -1,0 +1,20 @@
+OK   01_kinematics
+OK   02_renderDesign
+OK   03_carScene_1p5g
+OK   04_clearance
+OK   05_steerSweep
+FAIL 06_trackMap_autocross: Unknown quantity 'V'.
+OK   07_telemetry_endurance
+OK   08_GG
+OK   09_GGV
+OK   10_balance
+OK   11_points
+OK   12_powertrain
+OK   13_tires
+OK   14_massLayout
+OK   15_aero
+OK   16_yawMoment
+OK   17_stepSteer
+OK   18_tornado
+frames in C:\Users\yoges\Documents\FSAE_SimSuite\reports\design_2026-10-24\viz_audit
+DONE
