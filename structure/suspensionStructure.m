@@ -39,7 +39,7 @@ for c = {'front', 'rear'}
     bad = T(~T.ok, :);
     S.summary{end+1} = sprintf('%s: heaviest member %s (%.0f N compression / %.0f N tension), tube schedule %s; %d of %d members need a tube beyond the catalogue', ...
         c{1}, char(T.Member(find(T.Compression_N == max(T.Compression_N), 1))), max(T.Compression_N), max(T.Tension_N), ...
-        strjoin(arrayfun(@(k) sprintf('%s %.1fx%.2f', char(T.Member(k)), T.OD_mm(k), T.Wall_mm(k)), 1:height(T), 'UniformOutput', false), ', '), height(bad), height(T)); %#ok<AGROW>
+        strjoin(arrayfun(@(k) sprintf('%s %.1fx%.2f', char(T.Member(k)), T.OD_mm(k), T.Wall_mm(k)), 1:height(T), 'UniformOutput', false), ', '), height(bad), height(T));
 end
 
     function R = evalCorner(hp, sweep, wheelRate, d, which)
@@ -86,12 +86,12 @@ end
                 end
                 [pose, flags] = solveCornerPose(hp, dC, th, rack);
                 if ~flags.converged
-                    R.note{end+1} = sprintf('%s / %s: pose did not converge at %.0f mm travel, %.0f mm rack - loads taken at ride', c.name, side, travel, rack); %#ok<AGROW>
+                    R.note{end+1} = sprintf('%s / %s: pose did not converge at %.0f mm travel, %.0f mm rack - loads taken at ride', c.name, side, travel, rack);
                     pose = solveCornerPose(hp, dC, 0, 0);
                 end
                 Fm = cornerMemberForces(hp, dC, pose, f, struct('FxAtWheelCentre', c.FxAtWheelCentre && ~isFront));
-                if ~Fm.ok, R.note{end+1} = sprintf('%s / %s: upright equilibrium ill-conditioned (near-parallel legs)', c.name, side); end %#ok<AGROW>
-                R.evaluations(end+1) = struct('case', c.name, 'side', side, 'tyreForce', f, 'travel_mm', travel, 'rack_mm', rack, 'thetaL', th, 'converged', flags.converged, 'forces', Fm); %#ok<AGROW>
+                if ~Fm.ok, R.note{end+1} = sprintf('%s / %s: upright equilibrium ill-conditioned (near-parallel legs)', c.name, side); end
+                R.evaluations(end+1) = struct('case', c.name, 'side', side, 'tyreForce', f, 'travel_mm', travel, 'rack_mm', rack, 'thetaL', th, 'converged', flags.converged, 'forces', Fm);
             end
         end
         % per-case table and the worst loads per member
@@ -104,7 +104,7 @@ end
         for j = 1:numel(memberNames)
             [t, it] = max(M(:, j)); [cmp, icmp] = min(M(:, j));
             R.members(end+1) = struct('name', memberNames{j}, 'length_mm', E(1).forces.members.lengths_mm.(memberNames{j}), ...
-                'tension_N', max(t, 0), 'compression_N', max(-cmp, 0), 'tensionCase', [E(it).case ' / ' E(it).side], 'compressionCase', [E(icmp).case ' / ' E(icmp).side]); %#ok<AGROW>
+                'tension_N', max(t, 0), 'compression_N', max(-cmp, 0), 'tensionCase', [E(it).case ' / ' E(it).side], 'compressionCase', [E(icmp).case ' / ' E(icmp).side]);
         end
         tubeMembers = R.members(~strcmp({R.members.name}, 'damper'));           % the damper is a bought part
         R.tubes = sizeTubes(tubeMembers, st);

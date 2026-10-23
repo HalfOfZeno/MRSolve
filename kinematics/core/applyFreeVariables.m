@@ -20,7 +20,7 @@ s = setNestedFieldRecurse(s, parts, value);
 end
 
 function s = setNestedFieldRecurse(s, parts, value)
-if numel(parts) == 1
+if isscalar(parts)
     s.(parts{1}) = value;
 else
     s.(parts{1}) = setNestedFieldRecurse(s.(parts{1}), parts(2:end), value);

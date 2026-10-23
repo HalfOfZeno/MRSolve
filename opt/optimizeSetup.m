@@ -149,7 +149,7 @@ nEval = 0;
             pen = stabilityPenalty(out.veh, out.ggv);
             J = J + pen;
         end
-        history(end+1, :) = [num2cell(x), {J, pen, ~isfield(out, 'rules') || out.rules.allPass}]; %#ok<AGROW>
+        history(end+1, :) = [num2cell(x), {J, pen, ~isfield(out, 'rules') || out.rules.allPass}];
         prog(0.05 + 0.8 * min(nEval / maxEvals, 1), sprintf('eval %d / %d: J = %.2f (best %.2f)', nEval, maxEvals, J, min(history.J)));
     end
 

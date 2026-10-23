@@ -133,7 +133,7 @@ verifyEqual(testCase, rs.lltd, 0.56, 'AbsTol', 1e-9);
 verifyLessThan(testCase, rs.rollGradient, 0.8 + 1e-9);
 % a ranking file reorders the first two stages and sets the RC band
 rk = fakeRanking();
-f = [tempname '.mat']; ranking = rk; save(f, 'ranking'); %#ok<NASGU>
+f = [tempname '.mat']; ranking = rk; save(f, 'ranking');
 T2 = rankedTargets(s.car, f); delete(f);
 verifyEqual(testCase, {T2.front.corner(1:2).metric}, {'rcHeight', 'rollCamber'});
 verifyEqual(testCase, T2.front.corner(1).target, [10 60]);

@@ -147,7 +147,7 @@ end
 
 function lltd = bestLLTD(veh, points)
 % points-optimal elastic front roll-stiffness share
-lltd = fminbnd(@(x) -sum(points(setfield(veh, 'LLTD_front', x))), 0.35, 0.75, optimset('TolX', 0.005)); %#ok<SFLD>
+lltd = fminbnd(@(x) -sum(points(setfield(veh, 'LLTD_front', x))), 0.35, 0.75, optimset('TolX', 0.005));
 end
 
 function r = suiteRoot()

@@ -151,13 +151,13 @@ d.steerPerRackMm_degPerMm = (d.steerAtFullRack_deg(1) - d.steerAtFullRack_deg(3)
 % rules gate (kinematics-side rules; suite-level checkRules.m adds the rest)
 d.rules = checkRulesGate(vp, sweepF, sweepR, d.packagingFront);
 d.solveTime_s = toc(t0);
-d.timestamp = datestr(now, 'yyyy-mm-dd HH:MM:SS');
+d.timestamp = char(datetime('now', 'Format', 'yyyy-MM-dd HH:mm:ss'));
 
 car.derived = d;
 memo(key) = d;
 try
     if ~exist(cacheDir, 'dir'), mkdir(cacheDir); end
-    derived = d; %#ok<NASGU>
+    derived = d;
     save(cacheFile, 'derived');
 catch ME
     warning('carDerive:cacheWrite', 'Could not write the kinematics cache (%s).', ME.message);

@@ -13,7 +13,7 @@ function [ClA, CdA, cop] = aeroMap(ap, hF_mm, hR_mm)
 %   and size depend on the undertray); aeroMapExample(ap) builds a typical
 %   one to see what the machinery does. Replace with CFD / wind-tunnel data.
 ClA0 = ap.CL * ap.A; CdA0 = ap.CD * ap.A; cop0 = ap.CoP_front_frac;
-sz = size(hF_mm + hR_mm);
+sz = size(hF_mm + hR_mm);   %#ok<ELARLOG> common (broadcast) size of the two ride-height inputs
 if isfield(ap, 'map') && isstruct(ap.map) && getfield_or(ap.map, 'enabled', true) && numel(ap.map.hF_mm) > 1 && numel(ap.map.hR_mm) > 1
     mp = ap.map;
     hF = min(max(hF_mm, min(mp.hF_mm)), max(mp.hF_mm)); hR = min(max(hR_mm, min(mp.hR_mm)), max(mp.hR_mm));

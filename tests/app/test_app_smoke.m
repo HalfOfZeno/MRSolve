@@ -7,7 +7,7 @@ end
 function testBuildAndDrivePages(testCase)
 assumeTrue(testCase, usejava('desktop') && feature('ShowFigureWindows'), 'needs an interactive desktop');
 app = FSAE_SimSuite(carDefault());
-cleaner = onCleanup(@() delete(app)); %#ok<NASGU>
+cleaner = onCleanup(@() delete(app));
 verifyTrue(testCase, isvalid(app.fig));
 app.onSolveKinematics('quick');
 verifyTrue(testCase, isfield(app.car, 'derived'));

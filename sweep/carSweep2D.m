@@ -69,7 +69,7 @@ try
     v = sweepMetric(c, metric, eo);
 catch ME
     warning('carSweep2D:point', '%s', ME.message);
-    if numel(names) == 1 && strcmp(names{1}, 'value'), v = NaN;
+    if isscalar(names) && strcmp(names{1}, 'value'), v = NaN;
     else, v = struct(); for m = 1:numel(names), v.(names{m}) = NaN; end
     end
 end

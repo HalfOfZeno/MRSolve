@@ -87,8 +87,8 @@ function testYawMomentDiagramProperties(testCase)
 mmd = yawMomentDiagram(car, 14, struct('veh', veh, 'M', M, 'beta_deg', -8:2:8, 'delta_deg', -24:4:24));
 verifyTrue(testCase, all(isfinite(mmd.ay_g(:))) && all(isfinite(mmd.N(:))));
 % odd symmetry: (beta, delta) -> (-beta, -delta) mirrors ay and N
-verifyEqual(testCase, mmd.ay_g, -flipud(fliplr(mmd.ay_g)), 'AbsTol', 1e-5);
-verifyEqual(testCase, mmd.N, -flipud(fliplr(mmd.N)), 'AbsTol', 0.05);
+verifyEqual(testCase, mmd.ay_g, -rot90(mmd.ay_g, 2), 'AbsTol', 1e-5);
+verifyEqual(testCase, mmd.N, -rot90(mmd.N, 2), 'AbsTol', 0.05);
 [aq, ~, ~] = ggv_lookup(14, ggv);
 % the trimmed (slip-angle-compatible) limit sits close to the QSS
 % yaw-balanced all-tyres-at-peak limit: the two use the same tyres and

@@ -4,7 +4,7 @@
 > **Purpose:** one document that lets you understand the whole suite — what it is,
 > how it is built, how to run it, exactly where it was left off, and what to do next —
 > without re-reading the entire tree.
-> **Last reconstructed:** 2026-10-23. **Code state on disk:** 2026-10-16.
+> **Last reconstructed:** 2026-10-23. **Code state on disk:** 2026-10-23.
 > **Repo root:** `C:\Users\yoges\Documents\FSAE_SimSuite\`
 > **Team:** Midnight Racing, RIT Dubai. **Regulations:** FSAE 2027 (V1.0).
 
@@ -413,11 +413,8 @@ mapping and a whole-box restart path; it reads as un-optimized rather than merel
 `opt/ranked/jointPolish.m`, `opt/ranked/lexOptimize.m`, `opt/ranked/rankedTargets.m`.
 
 ### Other concrete loose ends:
-- **Full test suite is stale in aggregate.** `tests/results/last.txt` is the **6 Oct** run; every 14/16 Oct module shipped
-  with its own test (`test_massModel`, `test_structure`, `test_steering`, `test_aeroMap`, `test_driveline`,
-  `test_manufacturing`, `test_fixed`, `test_ruleTracks`) but the suite has not been re-run as one since. **Re-run it first.**
-- **`archive/_to_delete/`** holds temporary sync copies the last session flagged as safe to delete ("nothing references them").
-  It was never removed. Confirm nothing references it, then delete (deletion needs explicit permission — see device tooling).
+- **Full test suite re-run 2026-10-23 -> `tests/results/last.txt`: 283 passed / 1 failed / 2 incomplete of 285** (the 6 Oct "212" predates the 8-16 Oct test modules). The one failure is `test_transient/testMexMatchesMatlab`: Windows **Application Control policy is blocking** the pre-compiled `transientStep_mex.mexw64`, so the MEX-vs-MATLAB comparison cannot run (the pure-MATLAB transient path passes). Fix: allow/re-sign the MEX under the machine policy, or re-run `transientCompile`. `test_app_smoke` stays incomplete (needs a desktop).
+- **`archive/_to_delete/` -- DELETED 2026-10-23.** The four stale sync copies were removed after `git grep` confirmed nothing in tracked source references them (only docs/config mention the path); the folder was git-ignored, so no tracked change.
 - **App smoke test** (`test_app_smoke/testBuildAndDrivePages`) is INCOMPLETE without an interactive desktop — expected, not a failure.
 
 ---

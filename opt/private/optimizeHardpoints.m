@@ -144,8 +144,8 @@ cacheX = []; cacheEval = [];
             cVec = [];
             iRideC = findClosestLocal(sweepCand.thetaL, 0);
             shock = computeShockStrokeUsage(sweepCand.damperLength, vp.shockStrokeMax, sweepCand.wheelTravel, vp);
-            cVec(end+1) = 50 - shock.usableTotalMm;                 %#ok<AGROW> V.3.1.1 usable travel >= 50mm
-            cVec(end+1) = sweepCand.motionRatio(iRideC) + 0.01;     %#ok<AGROW> must compress in bump (MR < 0)
+            cVec(end+1) = 50 - shock.usableTotalMm;                 % V.3.1.1 usable travel >= 50mm
+            cVec(end+1) = sweepCand.motionRatio(iRideC) + 0.01;     % must compress in bump (MR < 0)
 
             if strcmpi(corner, 'front')
                 hpF = hpCand; hpR = hpOpposite;
@@ -153,7 +153,7 @@ cacheX = []; cacheEval = [];
                 hpF = hpOpposite; hpR = hpCand;
             end
             chassisPkg = computeChassisPackaging(hpF, hpR, vp);
-            cVec(end+1) = -chassisPkg.worstClearanceMm;   %#ok<AGROW> must clear the SIS keep-out zone
+            cVec(end+1) = -chassisPkg.worstClearanceMm;   % must clear the SIS keep-out zone
 
             if opts.checkPackagingClearance
                 travelWin = [-shock.usableDroopMm, shock.usableBumpMm];
@@ -163,10 +163,10 @@ cacheX = []; cacheEval = [];
                     grid = runSteerBumpGrid(hpCand, dCand, opts.pkgThetaLvec, 0);
                 end
                 pkgClr = computePackagingClearance(hpCand, grid, travelWin);
-                cVec(end+1) = opts.pkgClearanceMarginMm - pkgClr.minClearanceMm; %#ok<AGROW>
+                cVec(end+1) = opts.pkgClearanceMarginMm - pkgClr.minClearanceMm;
                 diag.minLinkClearanceMm = pkgClr.minClearanceMm;
             end
-            cVec(end+1) = 0.90 - diag.fracConverged; %#ok<AGROW>
+            cVec(end+1) = 0.90 - diag.fracConverged;
         else
             % Non-converged candidates are already penalised heavily in
             % cost; report them as maximally infeasible too so

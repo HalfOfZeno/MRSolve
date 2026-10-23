@@ -380,7 +380,7 @@ methods
 
     function onSaveCar(app)
         [f, pth] = uiputfile('*.mat', 'Save car', 'car.mat'); if isequal(f, 0), return, end
-        car = app.car; if isfield(car, 'derived'), car = rmfield(car, 'derived'); end %#ok<PROPLC,NASGU>
+        car = app.car; if isfield(car, 'derived'), car = rmfield(car, 'derived'); end
         save(fullfile(pth, f), 'car');
         app.setStatus(['Saved ' fullfile(pth, f)]);
     end
@@ -705,7 +705,7 @@ methods
         if app.ui.mcCompare.Value && ~isempty(app.optResult) && isfield(app.optResult, 'car')
             o.compare = struct('name', 'optimizer result', 'car', app.optResult.car);
         end
-        mc = app.runWithProgress(@(prog) monteCarloTracks(app.car, setfield(o, 'progress', prog)), 'Monte Carlo over rule courses'); %#ok<SFLD>
+        mc = app.runWithProgress(@(prog) monteCarloTracks(app.car, setfield(o, 'progress', prog)), 'Monte Carlo over rule courses');
         if isempty(mc), return, end
         app.monteCarlo = mc;
         delete(app.ui.mcPanel.Children);

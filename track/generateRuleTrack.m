@@ -51,7 +51,7 @@ o = struct('seed', [], 'ds_mesh', 1.0, 'transition_m', 0, 'width_m', R.widthMin,
     'maxTries', 12, 'veh', [], 'ggv', [], 'staging_m', 0.30, 'progress', @(m) [], 'noCheck', false, 'severity', 0.6, 'calibrate', true);
 fn = fieldnames(opts); for k = 1:numel(fn), o.(fn{k}) = opts.(fn{k}); end
 if isempty(o.seed), o.seed = randi(2^31 - 1); end
-rngSaved = rng; cleanup = onCleanup(@() rng(rngSaved)); %#ok<NASGU>
+rngSaved = rng; cleanup = onCleanup(@() rng(rngSaved));
 seed = o.seed;
 for attempt = 1:o.maxTries
     rng(seed, 'twister');

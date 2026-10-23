@@ -57,7 +57,7 @@ ro = struct('nStarts', 4, 'targets', T, 'stages', 'corner', 'rng', 1, 'fixed', {
     'budget', struct('swarmSize', 12, 'swarmIters', 5, 'maxSwarms', 1, 'polishEvals', 150), 'progress', @(m) []);
 [hp, r] = optimizeCornerRanked(car, 'front', ro);
 verifyEqual(testCase, hp.tie.inner0(:)', hpF0.tie.inner0(:)', 'AbsTol', 1e-9);
-verifyTrue(testCase, isfield(r, 'fixed') && numel(r.fixed.points) == 1);
+verifyTrue(testCase, isfield(r, 'fixed') && isscalar(r.fixed.points));
 verifyGreaterThan(testCase, norm(hp.upper.ballJoint0 - hpF0.upper.ballJoint0), 1);     % the free points did move off the car
 verifyEqual(testCase, numel(r.history(1).x), 24);                                       % history carries the full vector
 end

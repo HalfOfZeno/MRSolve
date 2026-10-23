@@ -18,7 +18,7 @@ names = {'LSL', 'RSR', 'LSR', 'RSL'}; cand = cell(1, 4); len = inf(1, 4);
 tmp0 = d + sa - sb; psq = 2 + d^2 - 2*cab + 2*d*(sa - sb);
 if psq >= 0
     tmp1 = atan2(cb - ca, tmp0); t = mod(-a + tmp1, 2*pi); p = sqrt(psq); q = mod(b - tmp1, 2*pi);
-    cand{1} = [1 t; 1 q]; len(1) = t + p + q; ls(1) = p; %#ok<AGROW>
+    cand{1} = [1 t; 1 q]; len(1) = t + p + q; ls(1) = p;
 end
 % RSR
 tmp0 = d - sa + sb; psq = 2 + d^2 - 2*cab + 2*d*(sb - sa);

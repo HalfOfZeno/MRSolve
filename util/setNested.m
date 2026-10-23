@@ -7,7 +7,7 @@ s = setRec(s, parts, value);
 end
 function s = setRec(s, parts, value)
 [name, idx] = splitIndex(parts{1});
-if numel(parts) == 1
+if isscalar(parts)
     if isempty(idx)
         s.(name) = value;
     else

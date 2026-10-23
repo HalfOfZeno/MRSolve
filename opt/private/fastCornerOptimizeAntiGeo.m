@@ -28,14 +28,14 @@ oppositeMR = sweepOpp.motionRatio(iRideOpp);
         if diag.feasible
             [~, iR] = min(abs(sweep.thetaL));
             shock = computeShockStrokeUsage(sweep.damperLength, vp.shockStrokeMax, sweep.wheelTravel, vp);
-            cVec(end+1) = 50 - shock.usableTotalMm; %#ok<AGROW>
-            cVec(end+1) = sweep.motionRatio(iR) + 0.01; %#ok<AGROW>
+            cVec(end+1) = 50 - shock.usableTotalMm;
+            cVec(end+1) = sweep.motionRatio(iR) + 0.01;
             if strcmpi(corner,'front')
                 chassisPkg = computeChassisPackaging(hp, hpOpp, vp);
             else
                 chassisPkg = computeChassisPackaging(hpOpp, hp, vp);
             end
-            cVec(end+1) = -chassisPkg.worstClearanceMm; %#ok<AGROW>
+            cVec(end+1) = -chassisPkg.worstClearanceMm;
             if checkPackaging
                 travelWin = [-shock.usableDroopMm, shock.usableBumpMm];
                 if strcmpi(corner,'front')
@@ -44,19 +44,19 @@ oppositeMR = sweepOpp.motionRatio(iRideOpp);
                     grid = runSteerBumpGrid(hp, d, pkgThetaLvec, 0);
                 end
                 pkgClr = computePackagingClearance(hp, grid, travelWin);
-                cVec(end+1) = pkgClearanceMarginMm - pkgClr.minClearanceMm; %#ok<AGROW>
+                cVec(end+1) = pkgClearanceMarginMm - pkgClr.minClearanceMm;
             end
-            cVec(end+1) = 0.90 - diag.fracConverged; %#ok<AGROW>
+            cVec(end+1) = 0.90 - diag.fracConverged;
             % buildability (8 Oct 2026): kingpin length, apex angles, pivot
             % inclination, heave camber, ground clearance, front trail > 0
-            cVec = [cVec, getfield_or(diag, 'hardMargins', [])]; %#ok<AGROW>
+            cVec = [cVec, getfield_or(diag, 'hardMargins', [])];
             % steer authority as a HARD constraint on the front (Phase 3, 2026-10-04): the
             % soft term alone let the swarm trade it away for bump steer (8.9 -> 3.2 deg)
             if strcmpi(corner, 'front')
                 Tk = kinematicTargets('front', vp);
                 sAuth = diag.maxSteerOuterDeg;                                  % OUTER wheel at full lock
                 if ~isfinite(sAuth) || ~getfield_or(diag, 'steerFullLockConverged', true), sAuth = 0; end   % cannot reach full lock = no authority
-                cVec(end+1) = (Tk.maxSteerOuterMin_deg - sAuth) / 2; %#ok<AGROW>   % 1 deg short = 50 at weight 200 (was /5: 8)
+                cVec(end+1) = (Tk.maxSteerOuterMin_deg - sAuth) / 2; % 1 deg short = 50 at weight 200 (was /5: 8)
             end
         else
             cVec = 1e3*ones(1, 5 + double(checkPackaging));

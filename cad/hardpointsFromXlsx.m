@@ -151,5 +151,5 @@ end
 
 function hp = setPath(hp, path, v)
 parts = split(path, '.');
-hp = setfield(hp, parts{:}, v(:).'); %#ok<SFLD>
+hp = setfield(hp, parts{:}, v(:).');
 end
