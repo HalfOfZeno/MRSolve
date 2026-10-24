@@ -1,0 +1,85 @@
+FSAE_SimSuite tests  2026-10-24 17:01:16  (26.8 s)
+PASSED 3  FAILED 2  INCOMPLETE 1  of 5
+
+--- test_cad_viewer/testPoseCarZeroAndTravel
+Verification failed in test_cad_viewer/testPoseCarZeroAndTravel.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+            Index    Actual    Expected    Error    RelativeError    AbsoluteTolerance
+            _____    ______    ________    _____    _____________    _________________
+                                                                                      
+              1       -40         40        -80          -2                1e-06      
+    
+    Actual Value:
+       1.0e+02 *
+    
+      -0.400000000000000   6.100000000000000   2.286000000000001
+    Expected Value:
+       1.0e+02 *
+    
+       0.400000000000000   6.100000000000000   2.286000000000000
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\viz\test_cad_viewer.m (testPoseCarZeroAndTravel) at 31
+Verification failed in test_cad_viewer/testPoseCarZeroAndTravel.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+            Index    Actual    Expected    Error    RelativeError    AbsoluteTolerance
+            _____    ______    ________    _____    _____________    _________________
+                                                                                      
+              1       -40         40        -80          -2                1e-06      
+    
+    Actual Value:
+       1.0e+02 *
+    
+      -0.400000000000000  -6.100000000000000   2.286000000000001
+    Expected Value:
+       1.0e+02 *
+    
+       0.400000000000000  -6.100000000000000   2.286000000000000
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\viz\test_cad_viewer.m (testPoseCarZeroAndTravel) at 32
+
+--- test_cad_viewer/testAnimateStepSteerHeadless
+Error occurred in test_cad_viewer/testAnimateStepSteerHeadless and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:maxrhs'
+    --------------
+    Error Details:
+    --------------
+    Error using isempty
+    Too many input arguments.
+    
+    Error in getfield_or (line 10)
+    if isstruct(s) && isfield(s, field) && ~isempty(s.(field))
+    
+    Error in cadViewer (line 60)
+    show = getfield_or(opts, 'show', {'forces', 'gripUse', 'rollCentre'});
+    
+    Error in animateEvent (line 86)
+    H = cadViewer(axCar, car, struct('show', show, 'title', name));
+    
+    Error in test_cad_viewer>testAnimateStepSteerHeadless (line 52)
+    out = animateEvent(car, 'stepSteer', struct('headless', true, 'fps', 5, 'maxFrames', 10, 'show', {{'gripUse', 'forces'}}));
+
+All tests:
+true      3.03s  test_cad_viewer/testPlaceholderModelCoversTheCar
+false     2.21s  test_cad_viewer/testPoseCarZeroAndTravel
+true      6.90s  test_cad_viewer/testViewerDrawsAndUpdates
+false     6.22s  test_cad_viewer/testAnimateStepSteerHeadless
+true      6.00s  test_cad_viewer/testKinematicSweepTable

@@ -83,7 +83,7 @@ if numel(idx) > maxFrames, idx = idx(round(linspace(1, numel(idx), maxFrames)));
 pal = vizPalette();
 fig = figure('Color', pal.bg, 'Visible', ternary(headless, 'off', 'on'), 'Position', [60 60 1500 800], 'Name', ['animateEvent: ' name]);
 axCar = axes('Parent', fig, 'Position', [0.02 0.05 0.62 0.9]);
-H = cadViewer(axCar, car, struct('show', show, 'title', name));
+H = cadViewer(axCar, car, struct('show', {show}, 'title', name));
 axGG = axes('Parent', fig, 'Position', [0.70 0.56 0.27 0.38]); hold(axGG, 'on'); grid(axGG, 'on'); axis(axGG, 'equal');
 styleAx(axGG, pal); xlabel(axGG, 'lateral g', 'Color', pal.axisLine); ylabel(axGG, 'longitudinal g', 'Color', pal.axisLine);
 title(axGG, 'G-G (trail = last 1 s)', 'Color', pal.text, 'FontWeight', 'normal');

@@ -54,6 +54,15 @@ D = designAero(car); fprintf('%s\n', D.lines{:});    % ClA / CoP / drag targets 
 runInBackground('tests/dev/dev_ranked_fresh.m');     % both corners from the generic seed with the 1.2-turn rack
 ```
 
+Everything at once, on the deforming car, with the diminishing-returns and the racing line inside:
+
+```matlab
+[car2, R] = optimizeEverything(car, struct('robust', struct('n', 6), 'compliance', 'derived'));   % mass -> geometry -> aero -> setup -> chassis -> steering -> brakes -> driveline -> dampers
+R = marginalReturns(car, 'chassis.torsionalStiffness_NmPerDeg', [], struct('costPerUnit', 0.004, 'costName', 'kg'));   % where stiffness stops paying
+car.sim.racingLine.enabled = true; out = runEvent(car, 'Autocross');                                 % optimal line inside the lane
+animateEvent(car, 'slalom', struct('file', 'slalom.mp4'));                                            % the CAD car through the event, grip use per tyre
+```
+
 Rule of thumb the robustness study teaches: the tyre grip level moves the score by +-120 points and nothing else in the tyre
 box moves it by more than 8, so never compare designs on absolute points - compare their *ranking* across the box (`R.winRate`).
 

@@ -226,6 +226,7 @@ the summary below is what each folder *is*.
 - **`viz/` (13) + `viz/app/` (28)** — 3-D renderers and the app's axes-based dashboards (kinematics, clearance,
   track map, telemetry, GG, balance, points, tornado, powertrain, tyres, mass layout, aero balance, yaw-moment,
   manoeuvre traces, steer sweep, ranking, stages, shaded design render, sweep map, Monte Carlo …).
+- **`viz/cad/` (5)** — the posed-CAD event viewer: `cadModel` (STL + hardpoint placeholders), `poseCar`, `cadViewer` (+ `update`), `animateEvent` (transient manoeuvre → animation + grip insight), `cadKinematicSweep`. STL files go in `cad/models/`.
 - **`util/` (4)** — `getNested`/`setNested`/`getfield_or` (dotted-path access), `structHash` (the cache key).
 - **`app/` (1)** — `FSAE_SimSuite.m`: the whole app (pages: Vehicle, Mass, Suspension, Tires, Powertrain, Aero, Track,
   Lap Sim, Stability, Sweeps, Optimizer, Rules).
@@ -305,6 +306,10 @@ most accept `opts.progress = @(frac,msg)`. A `[]` car means `carDefault()`.
   opts: `nStarts(12), seed('generic'|'car'), targets, stages('corner'|'actuation'|'both'), rng(0), budget, jointPolish, fixed`.
   result: `corner, metrics, actuation, cornerStages/actuationStages, history, feasible, gMax, targets, time_s`.
 - `fixedSpec(fixed, car) -> F` — parses the shared `opts.fixed` list. returns: `paths, points{corner,field,coord}, tilt, raw`.
+
+### CAD viewer (24 Oct 2026, viz/cad/)
+- `animateEvent(car, event, opts) -> out` — event 'stepSteer'|'slalom'|'trailBrake'|'skidpad'|'lap' (or a result struct); opts show/camera/fps/speed/file/headless/maxFrames; out.frames, insight (lines), limits (table), res.
+- `cadViewer(ax, car, opts) -> H`, `H.update(state, loads)`; `poseCar(car, state, M)`; `cadModel(car, opts)`; `cadKinematicSweep(car, corner, opts)`.
 
 ### Deformation (24 Oct 2026)
 - `carCompliance(car) -> [cF, cR, src]` — the compliance both solvers use: `car.structure.compliance.model` 'derived' (structure/linkCompliance.m, in car.derived.complianceFront/Rear) | 'manual' (hp.compliance) | 'rigid'. Default 'manual' (byte-identical); `optimizeEverything` sets 'derived'.
