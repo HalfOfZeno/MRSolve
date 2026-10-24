@@ -1,0 +1,114 @@
+FSAE_SimSuite tests  2026-10-24 16:05:13  (528.8 s)
+PASSED 48  FAILED 2  INCOMPLETE 1  of 50
+
+--- test_marginal_returns/testMarginalReturnsRankedFromSyntheticRanking
+Verification failed in test_marginal_returns/testMarginalReturnsRankedFromSyntheticRanking.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+                Actual         Expected         Error           RelativeError      AbsoluteTolerance
+            _______________    ________    _______________    _________________    _________________
+                                                                                                    
+            5.0469483568075       4        1.0469483568075    0.261737089201876           0.6       
+    
+    Actual Value:
+       5.046948356807505
+    Expected Value:
+         4
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\sweep\test_marginal_returns.m (testMarginalReturnsRankedFromSyntheticRanking) at 128
+Verification failed in test_marginal_returns/testMarginalReturnsRankedFromSyntheticRanking.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+                  Actual          Expected          Error             RelativeError      AbsoluteTolerance
+            __________________    ________    __________________    _________________    _________________
+                                                                                                          
+            0.0510768997299884     0.032      0.0190768997299884    0.596153116562138          0.01       
+    
+    Actual Value:
+       0.051076899729988
+    Expected Value:
+       0.032000000000000
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\sweep\test_marginal_returns.m (testMarginalReturnsRankedFromSyntheticRanking) at 129
+
+--- test_transient/testMexMatchesMatlab
+Error occurred in test_transient/testMexMatchesMatlab and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'EMLRT:runTime:MATLABExprIsNotCorrectNumFields'
+    --------------
+    Error Details:
+    --------------
+    Incorrect number of fields in expression 'M.tp': expected 51 but found 53.
+    
+    Error in transientStep_mex
+    
+    Error in test_transient>testMexMatchesMatlab (line 32)
+    [a1, o1] = transientStep(x, ctrl, M, 0.002); [a2, o2] = transientStep_mex(x, ctrl, M, 0.002);
+
+All tests:
+true      1.40s  test_marginal_returns/testChassisComplianceLimits
+true     26.41s  test_marginal_returns/testDefaultCarUnchangedAndSoftFrameMovesBalance
+true      1.94s  test_marginal_returns/testMarginalReturnsSyntheticKnee
+true      0.81s  test_marginal_returns/testMarginalReturnsTornadoTwoPaths
+false     8.93s  test_marginal_returns/testMarginalReturnsRankedFromSyntheticRanking
+true     19.66s  test_marginal_returns/testVizMarginalReturnsDraws
+true     17.68s  test_marginal_returns/testMarginalReturnsOneShortLapSim
+true     13.76s  test_racing_line/testLineStaysInsideTheLane
+true      0.16s  test_racing_line/testLineIsStrictlyFasterSomewhere
+true      1.90s  test_racing_line/testCurvatureMethodAlsoInsideTheLane
+true      5.30s  test_racing_line/testDisabledIsByteIdentical
+true      1.66s  test_racing_line/testEnabledRunsTheLine
+true      4.12s  test_racing_line/testSkillSlowsTheCar
+true     32.07s  test_racing_line/testReportRuns
+true      0.68s  test_sweeps/testNestedIndexPaths
+true      1.16s  test_sweeps/testHardpointRegistryResolves
+true     17.35s  test_sweeps/testSweep2DShapeAndMonotonicMass
+true     39.47s  test_sweeps/testGlobalSensitivitySignsLHS
+true     39.89s  test_sweeps/testGlobalSensitivitySobolIndices
+true     13.97s  test_sweeps/testSweepMetricStabilityAndHandle
+true      8.19s  test_design_modules/testBenchFromCar
+true     91.23s  test_design_modules/testTyreRobustnessRankingSurvives
+true     11.04s  test_design_modules/testDesignAeroSmoke
+true     17.21s  test_design_modules/testMassLayoutUsesBoxesAndMap
+true      2.81s  test_transient/testStaticEquilibrium
+false     0.05s  test_transient/testMexMatchesMatlab
+true      0.06s  test_transient/testSteadyCorneringMatchesLoadTransfer
+true     26.54s  test_transient/testSkidpadWithinTenPercentOfQss
+true      3.21s  test_transient/testAccelerationWithinTenPercentOfQss
+true      3.06s  test_transient/testYawMomentDiagramProperties
+true      5.56s  test_transient/testRunEventModelSwitch
+true      0.09s  test_transient/testSteadyStateTurnIsAnEquilibrium
+true      0.16s  test_transient/testTrimSteerHoldsTheTargetAcceleration
+true      4.50s  test_transient/testStepSteerResponseIsPhysical
+true      8.97s  test_transient/testSlalomAtRulesSpacing
+true      8.02s  test_transient/testTrailBrakeEntryOverlapsBrakingAndCornering
+true     31.35s  test_transient/testStabilitySuiteSummary
+true      0.22s  test_ruleTracks/testDubinsClosesByIntegration
+true      1.11s  test_ruleTracks/testEveryFeatureInsideItsBand
+true      0.12s  test_ruleTracks/testReproducibleAndSelfClearance
+true      0.07s  test_ruleTracks/testSlalomIsZeroNet
+true      3.09s  test_ruleTracks/testCalibrationPutsTheCarInTheBand
+true      7.03s  test_ruleTracks/testEnsembleAndMonteCarlo
+true     26.34s  test_ruleTracks/testRobustObjective
+true      0.11s  test_suite_merge/testOneCarFeedsBothSolvers
+true      0.92s  test_suite_merge/testDerivedIsCachedAndStable
+true      0.20s  test_suite_merge/testMergedLoadTransferReducesToTwoTerm
+true      0.11s  test_suite_merge/testMergedLoadTransferConservesLoadAndMoment
+true      0.08s  test_suite_merge/testMergedLoadTransferMatchesKinematicsSide
+true      3.21s  test_suite_merge/testRunEventAllFour

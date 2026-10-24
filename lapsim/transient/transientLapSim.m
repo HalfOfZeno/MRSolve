@@ -13,6 +13,20 @@ function res = transientLapSim(track, car, opts)
 %     opts.maxTimeFactor  abort after factor * QSS lap time (default 2.5)
 %     opts.maxSteer_deg  driver steer limit (default max(kinematic rack limit, 20))
 %     opts.useMex      use transientStep_mex when available (default true; see transientCompile.m)
+%   car.driver (24 Oct 2026, car/carDefault.m; every field optional, the
+%   defaults are the values that were hard-coded here before):
+%     .previewTime_s     steering preview = previewTime * speed, clamped to
+%                        1.5-8 m (default 0.25 s)
+%     .reactionDelay_s   first-order lag of the driver's arm on the steer
+%                        command (default 0.04 s)
+%     .steerRateMax_degps HANDWHEEL rate limit, deg/s (default 1000); applied
+%                        at the road wheel through the overall steering ratio
+%                        (rack travel / mm-per-turn over the driver's lock)
+%                        and never above the model's own 600 deg/s road-wheel
+%                        limit (transientBuildModel.m)
+%     .skill             fraction of the GGV envelope the driver uses; acts on
+%                        the QSS target speeds through build_ggv (the physical
+%                        tyre limits of the 7-DOF model are untouched)
 %
 %   res : the same fields as lap_sim.m's result on the TRACK grid (s, V, t,
 %         lat_g, long_g, ax, throttle, brake, rpm, gear, Fz_FL..RR, lap_time,
@@ -46,6 +60,17 @@ M = transientBuildModel(car, veh);
 % saturates first). Correct the target speed in corners by the ratio of the
 % trimmed MMM limit to the QSS limit at a few speeds (opts.gripCorrection).
 if isfield(opts, 'maxSteer_deg') && ~isempty(opts.maxSteer_deg), M.maxSteer = deg2rad(opts.maxSteer_deg); end
+% ---- driver model parameters (car.driver; defaults = the former hard-coded values)
+drv = getfield_or(car, 'driver', struct());
+prevT = getfield_or(drv, 'previewTime_s', 0.25);
+reactT = max(getfield_or(drv, 'reactionDelay_s', 0.04), dt);
+hwRate = getfield_or(drv, 'steerRateMax_degps', Inf);
+if isfinite(hwRate) && hwRate > 0
+    st = getfield_or(car, 'steering', struct());
+    hwLockToLock = getfield_or(st, 'rackTravel_mm', 105.5) / getfield_or(st, 'rackMmPerTurn', 87.88) * 360;   % handwheel deg
+    ratioOverall = hwLockToLock / max(2 * rad2deg(M.maxSteer), 1);                                            % handwheel deg per road-wheel deg at the driver's lock
+    M.maxSteerRate = min(M.maxSteerRate, deg2rad(hwRate / ratioOverall));
+end
 M.useMex = getfield_or(opts, 'useMex', true) && transientMexOk(M);
 gripCorr = getfield_or(opts, 'gripCorrection', true);
 if gripCorr
@@ -118,7 +143,7 @@ while ~lapDone && t < tMax
     u = x(4);
     % ---- driver: steering = curvature feed-forward at a short preview
     % + heading error + Stanley cross-track term + integral + counter-steer ----
-    Lp = min(max(0.25 * u, 1.5), 8);
+    Lp = min(max(prevT * u, 1.5), 8);
     kap = refAt(sC + Lp, sT, kT, Ltr, closed);
     dFF = atan(M.L * kap);
     psiE = hdg - x(3); psiE = atan2(sin(psiE), cos(psiE));
@@ -132,7 +157,7 @@ while ~lapDone && t < tMax
     [dCmd, frontLimited] = driverSteerGuard(dCmd, delta, aF, alphaPk, M.maxSteer);
     % driver arm: first-order lag (40 ms) plus a rate limit - removes the
     % step-to-step chatter a raw feedback law would put into the tyres
-    dFilt = dFilt + (dCmd - dFilt) * dt / 0.04;
+    dFilt = dFilt + (dCmd - dFilt) * dt / reactT;
     dRate = max(min((dFilt - delta) / dt, M.maxSteerRate), -M.maxSteerRate);
     delta = delta + dRate * dt;
     % ---- driver: speed ----
@@ -231,6 +256,8 @@ summ = struct('usedMex', M.useMex, 'maxYawRate_degps', rad2deg(max(abs(L.r))), '
     'maxSteer_deg', max(abs(L.delta_deg)), 'steerExceedsRack', max(abs(L.delta_deg)) > rad2deg(M.maxSteerKinematic) + 1e-6, ...
     'rackSteerLimit_deg', rad2deg(M.maxSteerKinematic), 'steps', nSteps, 'dt', dt, 'qssLapTime', qss.lap_time, ...
     'speedMargin', margin, 'thermalOn', M.thermalOn > 0.5, 'tyreTopt_C', M.tyreTopt, ...
+    'driverPreviewTime_s', prevT, 'driverReactionDelay_s', reactT, 'driverSteerRateMax_degps', hwRate, ...
+    'driverRoadWheelRateLimit_degps', rad2deg(M.maxSteerRate), 'driverSkill', getfield_or(drv, 'skill', 1), ...
     'tyreTmax_C', max(L.tyreT_C(:)), 'tyreTend_C', L.tyreT_C(:, end).');
 L.summary = summ;
 L.M = struct('thermalOn', M.thermalOn, 'tyreTopt', M.tyreTopt);   % the two model fields the trace viz needs (not the whole M: keeps results small)

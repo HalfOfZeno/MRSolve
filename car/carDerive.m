@@ -77,6 +77,22 @@ d.wheelRateFront_Npmm = pkg.wheelRateFrontNpmm;  d.wheelRateRear_Npmm = pkg.whee
 d.KphiFront_NmPerDeg = pkg.KphiFrontNmPerDeg;    d.KphiRear_NmPerDeg = pkg.KphiRearNmPerDeg;
 d.pctRollStiffnessFront = pkg.pctRollStiffnessFront;
 d.LLTD_front = pkg.LLTD_front;
+% 24 Oct 2026 - chassis torsional stiffness in series with the axle roll
+% stiffnesses (vd/chassisComplianceLLTD.m): a finite car.chassis.
+% torsionalStiffness_NmPerDeg pulls the elastic split from Kf/(Kf+Kr) toward
+% the sprung-mass roll-moment split; absent or inf leaves it exactly as above
+d.LLTD_front_rigid = pkg.LLTD_front;
+Kc = getfield_or(getfield_or(car, 'chassis', struct()), 'torsionalStiffness_NmPerDeg', inf);
+if isscalar(Kc) && isfinite(Kc)
+    a_f = car.mass.frontFraction;
+    if getfield_or(car.mass, 'useComponents', false) && isfield(car.mass, 'components')
+        P = massProperties(car);
+        a_f = 1 - P.sprungCg_mm(1) / (1000 * car.geometry.wheelbase_m);
+    end
+    [d.LLTD_front, d.chassisCompliance] = chassisComplianceLLTD(d.KphiFront_NmPerDeg, d.KphiRear_NmPerDeg, Kc, a_f);
+else
+    d.chassisCompliance = struct('Kc_NmPerDeg', inf, 'LLTD_rigid', pkg.LLTD_front, 'a_f', car.mass.frontFraction, 'twist', 0);
+end
 d.rollGradient_degPerG = pkg.roll_gradient_deg_per_g;
 d.rcHeightFront_m = pkg.roll_center_height_front_m;
 d.rcHeightRear_m  = pkg.roll_center_height_rear_m;
@@ -176,6 +192,14 @@ k.mass = [car.mass.total_kg, car.mass.frontFraction, car.mass.cgHeight_m, ...
           car.mass.unsprungPerCorner_kg, car.mass.unsprungCgHeight_m];
 k.tire = car.tires.verticalRate_Npmm;
 k.chassis = car.chassis;
+% (2026-10-24) the chassis torsional stiffness corrects LLTD_front (chassisComplianceLLTD);
+% the sprung-mass front fraction it uses comes from the component table
+k.chassisTorsion = getfield_or(getfield_or(car, 'chassis', struct()), 'torsionalStiffness_NmPerDeg', inf);
+k.sprungFrontFraction = NaN;
+if isscalar(k.chassisTorsion) && isfinite(k.chassisTorsion) && getfield_or(car.mass, 'useComponents', false) && isfield(car.mass, 'components')
+    P = massProperties(car);
+    k.sprungFrontFraction = 1 - P.sprungCg_mm(1) / (1000 * car.geometry.wheelbase_m);
+end
 k.theta = [car.sim.kinThetaVec_deg([1 end]) numel(car.sim.kinThetaVec_deg)];
 k.steering = car.steering.rackTravel_mm;   % (2026-10-05) the full-lock steer depends on it; it was missing from the key
 % the anti-geometry percentages depend on the brake bias, the inboard /
@@ -183,7 +207,7 @@ k.steering = car.steering.rackTravel_mm;   % (2026-10-05) the full-lock steer de
 % reads them from vp) - (2026-10-05 review) they were missing from the key, so
 % a brake-bias sweep reused the first bias's anti-dive
 k.anti = [car.setup.brakeBiasFront, car.powertrain.rearDriveBias, double(car.brakes.frontInboard), double(car.brakes.rearInboard), double(car.powertrain.rearDriveInboard)];
-k.codeVersion = 9;   % bump whenever the derivation code changes, so stale cache files are ignored (9: instant-axis roll centre / anti-geometry for inclined axes)
+k.codeVersion = 10;   % bump whenever the derivation code changes, so stale cache files are ignored (9: instant-axis roll centre / anti-geometry for inclined axes; 10: chassis torsional compliance in LLTD_front, 24 Oct 2026)
 key = structHash(k);
 end
 

@@ -146,10 +146,12 @@ SI units in the struct (m, kg, N, deg, Hz) **except** where a suffix says otherw
 | `car.powertrain` | `engine` (REAL restricted dyno, β=0.86), `driveline` (REAL gearbox + sprockets/chain), layout | chain final drive is the one chosen number |
 | `car.brakes` | caliper (Wilwood GP200, REAL), pedal/MC/rotor/pad, MC layout (`balance_bar`) | mostly PLACEHOLDER |
 | `car.steering` | rack (Narrco 15T, 87.88 mm/turn REAL), `rackTravel_mm` (TARGET 105.5 = **1.2 turns lock-to-lock, decided 24 Oct**), handwheel, efficiency, free play, `rackAheadOfFrontHoop` | |
-| `car.chassis` | envelope planes (front/main hoop X, side walls, SIS heights), CV angle | PLACEHOLDER until chassis CAD |
+| `car.chassis` | envelope planes (front/main hoop X, side walls, SIS heights), CV angle, `torsionalStiffness_NmPerDeg` (default `inf` = rigid; a finite value pulls `derived.LLTD_front` toward the sprung-mass split via `vd/chassisComplianceLLTD.m`, 24 Oct 2026) | PLACEHOLDER until chassis CAD / a frame twist test |
 | `car.design` | ranked-optimizer design limits: apex angle, pivot inclination, kingpin length, heave camber, clearances, travel window, ride-freq target, roll-gradient target | the geometry buildability envelope |
 | `car.structure` | `structureDefaults()` — load factors, SF, buckling K, 4130 tube catalogue | drives tube sizing |
 | `car.ref`, `car.sim` | reference cornering condition; GGV speed grid, loop count, mesh, kinematic sweep vector | solver numerics |
+| `car.sim.racingLine` | **optimal driving, part 2 (24 Oct 2026):** `enabled` (false — every stored number is a centreline number), `method` (`'time'` \| `'curvature'`), `maxIter` 3, `smoothing` 0, `margin_m` = 0.3 + overallWidth/2 (the CG path's distance from each cone line — the car has a width, the point mass does not), `cache` | `lapsim/computeRacingLine.m`, consumed by `runEvent` (Autocross / Endurance only) |
+| `car.driver` | **optimal driving, part 3:** `skill` 1.0 (fraction of the GGV used, scales `ay_max` / braking in `build_ggv` via `applyDriverSkill`), `previewTime_s` 0.25, `steerRateMax_degps` 1000 (handwheel), `reactionDelay_s` 0.04 | the transient preview driver (`transientLapSim`); all PLACEHOLDER; defaults = the former hard-coded values |
 
 `car = carRederiveTotals(car)` runs at the end of `carDefault` to populate the mass scalars from the component table.
 
@@ -240,7 +242,7 @@ the summary below is what each folder *is*.
 - **Hardpoints are the left corner**; the right is `mirrorHardpoints` (Y → −Y). Lateral cases are a left turn, mirrored.
 - **`carDerive` is cached** by a content hash of the kinematic inputs (memory + `car/cache/*.mat`). It recomputes only
   when a kinematic input changes. `codeVersion` in `carDerive` bumps the cache when the derivation logic itself changes
-  (currently 9, after the 14 Oct instant-axis construction). If you change kinematics math, bump it.
+  (currently 10: 9 = the 14 Oct instant-axis construction, 10 = the 24 Oct chassis torsional compliance in `LLTD_front`). If you change kinematics math, bump it.
 - **Adapters hold no numbers.** Never put a value in `carToVp`/`build_vehicle`/`carVehicleParams`; put it in `car` + registry.
 - **Mass model:** edit `car.mass.components`, not the scalars — an explicit scalar edit silently switches the component model off.
 - **`opts.fixed`** is the universal "hold these" list understood by every optimizer (`opt/fixedSpec.m` parses it):
@@ -260,8 +262,18 @@ most accept `opts.progress = @(frac,msg)`. A `[]` car means `carDefault()`.
 
 ### Lap sim
 - `runEvent(car, eventName, opts) -> out` — one dynamic event; `eventName` ∈ `'Acceleration'|'Skidpad'|'Autocross'|'Endurance'`.
-  opts: `bench, track, veh, ggv, V_grid, n_loops, mesh_m, model('qss'|'transient'; transient adds dt/speedMargin/maxSteer_deg/useMex)`.
-  returns: `event, veh, ggv, track, res, pts, (Endurance) n_laps/total_time_s/eff, timing`.
+  opts: `bench, track, veh, ggv, V_grid, n_loops, mesh_m, model('qss'|'transient'; transient adds dt/speedMargin/maxSteer_deg/useMex),
+  racingLine (true | false | struct of car.sim.racingLine overrides — drive the optimal line inside the lane instead of the centreline; default car.sim.racingLine.enabled = false)`.
+  returns: `event, veh, ggv, track, res, pts, (Endurance) n_laps/total_time_s/eff, timing`; with the racing line also `trackCentreline`,
+  `res.racingLine (x, y, s, kappa, offset_m, lapTimeCentreline_s, lapTime_s, gain_s, method, margin_m, fellBackToCentreline)`;
+  Skidpad / Acceleration skip the line with `racingLineNote` (fixed rule geometry).
+- `computeRacingLine(track, veh, ggv, rl, opts) -> [trackRL, info]` — the optimal line for THIS car on THIS track (24 Oct 2026): `track/optimize_racing_line`
+  (min-curvature QP, open or closed) in `'curvature'` mode, or the `'time'` fixed point (line → `lap_sim` speeds → speed-weighted curvature cost → line, `rl.maxIter` passes);
+  the centreline is a feasible candidate so `info.gain_s >= 0`. Cached in-session by `structHash` (track + corridor + GGV). `rl` = `car.sim.racingLine`.
+- `optimalDrivingReport(car, track, opts) -> R` — centreline vs racing line (QSS) and, with `opts.transient`, the transient driver on the line.
+  opts: `veh, ggv, racingLine (overrides), transient, transientOpts, n_loops, file (PNG), title`.
+  returns: `lapTimeCentreline_s, lapTimeRacingLine_s, gain_s, gainPct, lapTimeTransient_s, driverLoss_s, features (table per track feature), byType, speed, fig (invisible), lines`.
+- `applyDriverSkill(ggv, skill) -> ggv` — scales `ay_max`, `ax_brake_max` and the (V, ay) surface by `car.driver.skill` (called by `build_ggv` when < 1; full throttle takes no skill).
 - `runAllEvents(car, bench, opts) -> all` — all four events + D.9–D.13 points. `bench.<event>.Tmin`, `bench.efficiency`.
   returns: `veh, ggv, accel, skidpad, autocross, endurance, scores, total, summary(table)`.
 - `build_ggv(veh, V_grid, build_surface) -> ggv` — G-G-V envelope vs speed.
@@ -301,6 +313,11 @@ most accept `opts.progress = @(frac,msg)`. A `[]` car means `carDefault()`.
 - `optimizeMassLayout(car, opts) -> [carOut, R]` — positions of the boxed components (`layoutEnvelope(car)`) on the (frontFraction, cgHeight) points map; `opts.map` reuses `R.map`, `opts.fixed` (default the wings), `opts.wIzz` (0.15 pts per kg m^2).
   returns: `map, vars, x0, x, J0, J, before/after (massProperties), points0/points, moves (table), lines`.
 - `benchFromCar(car, margin=0.97) -> bench` — a relative scoring benchmark (the car itself, `margin` quicker).
+- `marginalReturns(car, path, range, opts) -> R` — diminishing returns of ANY registry path (hardpoint coordinates included): sweeps `range` ([lo hi], a vector, or the registry row) in `opts.n` (9) steps on `opts.metric` ('Points' default via `benchFromCar` once; an event time; `@(car, eo)`), and reports `knee` (slope < `kneeFrac` 0.10 x peak), `plateau` (within `plateauPts` 0.5 of the best), `gainToKnee/gainBeyondKnee`, `direction`, `marginal/marginalPerPct/peakMarginal`; `opts.costPerUnit/costName/minPointsPerCost` -> `pointsPerCost`, `breakEven`; `opts.monteCarlo = n` -> `band.mean/sd/perCourse`, `kneePerCourse`, `kneeSpread` over n rule courses per event; `opts.tyreBox` -> `kneeGripLo/Hi`; `lines`.
+- `marginalReturnsTornado(car, results | paths, opts) -> T` — `marginalReturns` on the top `opts.k` (5) bars of a `carSensitivity` result: table `path, impact, knee, plateau, gainToKnee, gainBeyondKnee, direction`.
+- `marginalReturnsRanked(car, corner, opts) -> T` — recommended tolerance per ranked stage from the ranking study's `Points(Value)` sweeps (`recommendedTol` = distance from the optimum inside which the marginal cost stays < `kneeFrac` x peak; `pointsWithinTol`); without `reports/ranking/ranking.mat` the `kinematicTargets` bands with note 'no ranking study on disk'.
+- `vizMarginalReturns(ax, R) -> H` — the curve with knee / plateau / break-even lines, the course band (right axis) and the grip lo / hi curves.
+- `chassisComplianceLLTD(Kf, Kr, Kc, a_f) -> [LLTD_front_eff, info]` — three-spring chassis-in-series model (vd/); `inf` -> `Kf/(Kf+Kr)`, `0` -> `a_f`; used by `carDerive` (`derived.LLTD_front` vs `derived.LLTD_front_rigid`, `derived.chassisCompliance`).
 
 ### Powertrain
 - `optimizeDriveline(car, opts) -> [carOut, result]` — chain final drive as integer sprockets on event points.

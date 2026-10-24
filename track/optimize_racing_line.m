@@ -1,17 +1,19 @@
 function [track_opt, info] = optimize_racing_line(track, veh, opts)
 %OPTIMIZE_RACING_LINE Compute a minimum-curvature racing line within a
-%closed track corridor, in place of driving the raw centerline.
+%track corridor (closed loop OR open point-to-point course), in place of
+%driving the raw centerline.
 %
 %   track_opt = optimize_racing_line(track, veh)
 %   track_opt = optimize_racing_line(track, veh, opts)
 %   [track_opt, info] = optimize_racing_line(track, veh, opts)
 %
-%   track : closed track struct from generate_procedural_track.m (or any
-%           struct with the same schema: s, x, y, heading, kappa, ds,
-%           closed=true, width). Only meaningful for Autocross/Endurance
-%           -- Skidpad and Acceleration have fixed rule geometry with no
-%           real freedom to optimize, so pass those straight to lap_sim
-%           unmodified.
+%   track : track struct in the build_track.m schema (s, x, y, heading,
+%           kappa, ds, closed, width). Closed loops (Endurance) use
+%           periodic operators; open courses (Autocross, standing start)
+%           use one-sided operators with the first nodes pinned to the
+%           centreline (the car is staged on the line's centre) and a free
+%           finish. Skidpad and Acceleration have fixed rule geometry with
+%           no real freedom to optimize -- pass those straight to lap_sim.
 %   veh   : vehicle struct from build_vehicle.m (needs overall_width_m)
 %   opts.ridge_weight    : tie-breaker weight on sum(n^2), relative to the
 %                          curvature operator's own scale (default 1e-8).
@@ -27,6 +29,22 @@ function [track_opt, info] = optimize_racing_line(track, veh, opts)
 %                          0 = classic linearised minimum curvature)
 %   opts.safety_margin_m : extra clearance beyond the car's physical
 %                          width on each side, m (default 0.10)
+%   opts.margin_m        : TOTAL distance kept from each track edge, m.
+%                          When given it REPLACES the car-width + safety
+%                          computation: n_max = width/2 - margin_m. The
+%                          suite's events pass car.sim.racingLine.margin_m
+%                          (default 0.3 + overallWidth/2) here (24 Oct 2026).
+%   opts.node_weights    : N-vector of per-node multipliers on the
+%                          curvature cost (default ones). The 'time' mode
+%                          of lapsim/computeRacingLine.m passes speed-based
+%                          weights: where the car is fast, curvature is
+%                          expensive (it costs lateral grip the car is
+%                          using); where it is slow, less so.
+%   opts.smoothing_m     : moving-average window on the offset profile
+%                          n(s) after the solve, m (default 0 = none);
+%                          clipped back into the bounds afterwards
+%   opts.pin_start       : open tracks only: pin the first two nodes to
+%                          the centreline (default true)
 %   opts.max_qp_iter     : iteration cap for the box-constrained QP
 %                          (default 20*N)
 %   opts.verbose         : print convergence info (default false)
@@ -38,7 +56,9 @@ function [track_opt, info] = optimize_racing_line(track, veh, opts)
 %               track_opt.n_offset (the lateral offset profile, m,
 %               positive = left of the original centerline's direction
 %               of travel) and track_opt.centerline (the original input
-%               track, kept for comparison/plotting).
+%               track, kept for comparison/plotting). Every other field of
+%               the input (width, timing_start_s, features, event ...) is
+%               copied through unchanged.
 %   info      : struct with J_before, J_after (integral of squared
 %               curvature over the lap, EXACT offset-curve curvature, a proxy
 %               for "how hard the whole lap corners"), max_offset_m, n_max_m,
@@ -55,19 +75,18 @@ function [track_opt, info] = optimize_racing_line(track, veh, opts)
 % at the cornering-force limit. This function computes that better line
 % and returns a track struct that plugs into lap_sim exactly like any
 % other -- so you can directly compare "centerline lap time" vs.
-% "optimized racing line lap time" for the same underlying track (see
-% demo_racing_line.m for a worked example). The gap between the two is a
-% genuinely useful design number: it is the time a perfect driver on an
-% ideal line could find purely from LINE CHOICE, with the current tires
-% and setup -- useful context when comparing simulated lap times to a
-% team's real on-track results.
+% "optimized racing line lap time" for the same underlying track. The gap
+% between the two is a genuinely useful design number: it is the time a
+% perfect driver on an ideal line could find purely from LINE CHOICE, with
+% the current tires and setup -- useful context when comparing simulated
+% lap times to a team's real on-track results.
 %
 % THEORY -- linearized minimum-curvature optimization (full derivation
-% in docs/THEORY_AND_DESIGN_GUIDE.md; this header is a summary). This is
-% the same method (in simplified, toolbox-free form) used by several
-% published FSAE/FS-Driverless race-line optimizers, e.g. Heilmeier et
-% al., "Minimum Curvature Trajectory Planning and Control for an
-% Autonomous Race Car" (2019), and originating from Braghin et al. (2008).
+% in docs/lapsim_THEORY_AND_DESIGN_GUIDE.md Part H; this header is a
+% summary). This is the same method (in simplified, toolbox-free form)
+% used by several published FSAE/FS-Driverless race-line optimizers, e.g.
+% Heilmeier et al., "Minimum Curvature Trajectory Planning and Control for
+% an Autonomous Race Car" (2019), and originating from Braghin et al. (2008).
 %
 % 1. PARAMETERIZE the racing line as a signed lateral offset n(s) from
 %    the given track's centerline, measured along the centerline's local
@@ -89,18 +108,24 @@ function [track_opt, info] = optimize_racing_line(track, veh, opts)
 %    (n' terms dropped in the Jacobian, kept in the evaluation).
 %
 % 3. MINIMISE the integral of squared curvature over the lap, weighted by
-%    arc length (so a non-uniform mesh does not bias it):
-%        J(n) = sum_i w_i*kappa_p(i)^2 + ridge*sum_i w_i*n(i)^2,  w = ds/mean(ds)
-%    D2 is the periodic finite-difference second-derivative operator on
-%    the actual (possibly non-uniform) node spacing. The tiny ridge only
-%    removes the flat direction (a constant shift n + c has zero linear
-%    curvature cost); with the box constraints below the problem is
-%    bounded anyway.
+%    arc length (so a non-uniform mesh does not bias it) and by the
+%    optional per-node weights:
+%        J(n) = sum_i w_i*kappa_p(i)^2 + ridge*sum_i w_i*n(i)^2,
+%        w = ds/mean(ds) .* node_weights
+%    D2 is the finite-difference second-derivative operator on the actual
+%    (possibly non-uniform) node spacing -- periodic for a closed loop,
+%    one-sided (zero curvature cost at the two end nodes) for an open
+%    course. The tiny ridge only removes the flat direction (a constant
+%    shift n + c has zero linear curvature cost); with the box constraints
+%    below the problem is bounded anyway.
 %
 % 4. CONSTRAIN n(s) to stay on the track: -n_max <= n(i) <= +n_max,
-%    where n_max = track.width/2 - veh.overall_width_m/2 -
-%    opts.safety_margin_m (i.e. the car's own half-width and a safety
-%    margin are kept off the track edge on both sides).
+%    where n_max = track.width/2 - margin, margin = opts.margin_m when
+%    given, else veh.overall_width_m/2 + opts.safety_margin_m (i.e. the
+%    car's own half-width and a safety margin are kept off the track edge
+%    on both sides). The point mass has no width; the car does -- and in
+%    FSAE the cones ARE the edges (D.11.1.1 / D.12.2.2), so the CG path
+%    must stay a half car-width inside them.
 %
 % 5. SOLVE each quadratic subproblem as a proper BOX-CONSTRAINED QP with a
 %    primal active-set method (local function box_qp below): equality-
@@ -131,20 +156,26 @@ function [track_opt, info] = optimize_racing_line(track, veh, opts)
 % traction-circle coupling between longitudinal and lateral grip -- see
 % the more advanced "minimum time" trajectory optimization literature).
 % Minimum-curvature is the standard, much simpler and very effective
-% first step used across the field, and is what is implemented here.
+% first step used across the field, and is what is implemented here. The
+% speed-weighted fixed-point iteration in lapsim/computeRacingLine.m
+% ('time' mode: line -> QSS speed profile -> re-weighted line, after
+% Kapania et al. 2016 / Braghin et al. 2008) closes most of the gap.
+%
+% 24 Oct 2026: open-track support, opts.margin_m / node_weights /
+% smoothing_m / pin_start added for the events' racing-line mode
+% (lapsim/runEvent.m, car.sim.racingLine). Closed-track results with the
+% default options are unchanged.
 
 if nargin < 3, opts = struct(); end
-if ~isfield(track, 'closed') || ~track.closed
-    error('optimize_racing_line:notClosed', ...
-        ['Racing-line optimization only applies to closed-loop tracks ' ...
-         '(Autocross/Endurance). Skidpad and Acceleration have fixed ' ...
-         'rule geometry with no real line-choice freedom -- run lap_sim ' ...
-         'on them directly.']);
-end
+closed = isfield(track, 'closed') && ~isempty(track.closed) && track.closed;
 N = numel(track.s);
 defaults.ridge_weight     = 1e-8;
 defaults.exact_iterations = 2;
 defaults.safety_margin_m  = 0.10;
+defaults.margin_m         = [];
+defaults.node_weights     = [];
+defaults.smoothing_m      = 0;
+defaults.pin_start        = true;
 defaults.max_qp_iter      = 20 * N;
 defaults.verbose          = false;
 fn = fieldnames(defaults);
@@ -154,30 +185,58 @@ for i = 1:numel(fn)
     end
 end
 
-%% --- 1. Periodic first/second-derivative operators on the real spacing ---
-ds = track.ds(:);    % ds(i): node i -> next(i)
-idx_im1 = mod((1:N)' - 2, N) + 1;
-idx_ip1 = mod((1:N)',     N) + 1;
-h1 = ds(idx_im1);    % spacing INTO node i
-h2 = ds;             % spacing OUT of node i
-rows = [(1:N)'; (1:N)'; (1:N)'];
-cols = [idx_im1; (1:N)'; idx_ip1];
-D2 = sparse(rows, cols, [2./(h1.*(h1+h2)); -2./(h1.*h2); 2./(h2.*(h1+h2))], N, N);
-D1 = sparse(rows, cols, [-h2./(h1.*(h1+h2)); (h2-h1)./(h1.*h2); h1./(h2.*(h1+h2))], N, N);
+%% --- 1. First/second-derivative operators on the real spacing ---
+ds = track.ds(:);    % ds(i): node i -> next(i)   (open track: ds(N) = 0, the finish node)
+if closed
+    idx_im1 = mod((1:N)' - 2, N) + 1;
+    idx_ip1 = mod((1:N)',     N) + 1;
+    h1 = ds(idx_im1);    % spacing INTO node i
+    h2 = ds;             % spacing OUT of node i
+    rows = [(1:N)'; (1:N)'; (1:N)'];
+    cols = [idx_im1; (1:N)'; idx_ip1];
+    D2 = sparse(rows, cols, [2./(h1.*(h1+h2)); -2./(h1.*h2); 2./(h2.*(h1+h2))], N, N);
+    D1 = sparse(rows, cols, [-h2./(h1.*(h1+h2)); (h2-h1)./(h1.*h2); h1./(h2.*(h1+h2))], N, N);
+else
+    % open course: interior nodes as above, zero curvature cost at the two
+    % end nodes (no neighbour on one side), one-sided first derivatives
+    idx_im1 = [1; (1:N-1)'];
+    idx_ip1 = [(2:N)'; N];
+    dsPos = ds; dsPos(dsPos <= 0) = max(ds(ds > 0));          % the finish node's ds = 0: use the last real spacing
+    h1 = dsPos(idx_im1); h1(1) = dsPos(1);
+    h2 = dsPos;
+    ii = (2:N-1)';
+    rows = [ii; ii; ii];
+    cols = [idx_im1(ii); ii; idx_ip1(ii)];
+    a1 = h1(ii); a2 = h2(ii);
+    D2 = sparse(rows, cols, [2./(a1.*(a1+a2)); -2./(a1.*a2); 2./(a2.*(a1+a2))], N, N);
+    D1 = sparse(rows, cols, [-a2./(a1.*(a1+a2)); (a2-a1)./(a1.*a2); a1./(a2.*(a1+a2))], N, N);
+    D1 = D1 + sparse([1 1 N N], [1 2 N-1 N], [-1/h2(1), 1/h2(1), -1/h1(N), 1/h1(N)], N, N);
+end
 
 kappa_ref  = track.kappa(:);
 dkappa_ref = D1 * kappa_ref;
-w  = ds / mean(ds);                  % arc-length weights
+w  = ds / mean(ds);                  % arc-length weights (open track: the finish node weighs 0)
+if ~isempty(opts.node_weights)
+    nw = opts.node_weights(:);
+    if numel(nw) ~= N, error('optimize_racing_line:nodeWeights', 'opts.node_weights must have one entry per track node (%d).', N); end
+    nw = max(nw, 0); nw = nw / max(mean(nw), eps);
+    w = w .* nw;
+end
 Wd = spdiags(w, 0, N, N);
 
 %% --- 2. Track-limit bounds on the lateral offset ---
-n_max = track.width/2 - veh.overall_width_m/2 - opts.safety_margin_m;
+if ~isempty(opts.margin_m)
+    margin = opts.margin_m;
+else
+    margin = veh.overall_width_m/2 + opts.safety_margin_m;
+end
+n_max = track.width/2 - margin;
 if n_max <= 0
     warning('optimize_racing_line:noRoom', ...
         ['Track width leaves no room for the car plus margin (track.width ' ...
-         '= %.2f m, car = %.2f m, margin = %.2f m) -- clamping to a token ' ...
+         '= %.2f m, margin = %.2f m each side) -- clamping to a token ' ...
          '2 cm of freedom. Widen the track or reduce the margin.'], ...
-        track.width, veh.overall_width_m, opts.safety_margin_m);
+        track.width, margin);
     n_max = 0.02;
 end
 % never offset past a corner's centre of curvature (q = 1 - n*kappa > 0.2)
@@ -187,6 +246,11 @@ n_geo = 0.8 ./ max(abs(kappa_ref), eps);
 pos = kappa_ref > 0;  neg = kappa_ref < 0;
 ub(pos) = min(ub(pos),  n_geo(pos));      % left turn: centre of curvature is to the left
 lb(neg) = max(lb(neg), -n_geo(neg));
+if ~closed && opts.pin_start
+    % standing start: the car is staged on the centre of the lane
+    kPin = 1:min(2, N);
+    lb(kPin) = 0; ub(kPin) = 0;
+end
 
 %% --- 3. Linear minimum-curvature QP, then Gauss-Newton on exact curvature ---
 ridge = opts.ridge_weight * full(max(abs(diag(D2' * Wd * D2))));
@@ -215,6 +279,19 @@ for pass = 0:opts.exact_iterations
     end
     n = n_new;  qp_ok = qi.converged;  kkt = qi.kkt_residual;
 end
+% optional smoothing of the offset profile (a driver cannot follow a
+% node-to-node wiggle); clipped back inside the corridor
+if opts.smoothing_m > 0
+    win = max(3, round(opts.smoothing_m / mean(ds(ds > 0))));
+    if closed
+        nn = [n(end-win+1:end); n; n(1:win)];
+        nn = movmean(nn, win);
+        n = nn(win+1:win+N);
+    else
+        n = movmean(n, win, 'Endpoints', 'shrink');
+    end
+    n = min(max(n, lb), ub);
+end
 J_after = exactJ(n);
 is_active = (n <= lb + 1e-9) | (n >= ub - 1e-9);
 n_clipped = nnz(is_active);
@@ -233,8 +310,11 @@ end
 [kappa_opt, q, dn] = exactCurvature(n, kappa_ref, dkappa_ref, D1, D2);
 n_seg  = 0.5 * (n + n(idx_ip1));                    % segment i -> i+1
 k_seg  = 0.5 * (kappa_ref + kappa_ref(idx_ip1));
-dn_seg = (n(idx_ip1) - n) ./ ds;
+dn_seg = zeros(N, 1);
+okSeg = ds > 0;
+dn_seg(okSeg) = (n(idx_ip1(okSeg)) - n(okSeg)) ./ ds(okSeg);
 ds_opt = ds .* sqrt((1 - n_seg .* k_seg).^2 + dn_seg.^2);
+ds_opt(~okSeg) = 0;                                  % open track: the finish node keeps ds = 0
 heading_opt = track.heading(:) + atan2(dn, q);
 
 n_row = n(:)';
@@ -256,16 +336,24 @@ track_opt.kappa          = shape(kappa_opt);
 track_opt.is_racing_line = true;
 track_opt.n_offset       = n_row;
 track_opt.centerline     = track;
+if closed
+    % closure diagnostics in the plane, as build_track.m reports them
+    xe = x_opt(end) + ds_opt(end) * cos(heading_opt(end) + kappa_opt(end) * ds_opt(end) / 2);
+    ye = y_opt(end) + ds_opt(end) * sin(heading_opt(end) + kappa_opt(end) * ds_opt(end) / 2);
+    track_opt.closure_gap_m = hypot(xe - x_opt(1), ye - y_opt(1));
+end
 
 info = struct();
 info.J_before      = J_before;
 info.J_after       = J_after;
 info.max_offset_m  = max(abs(n_row));
 info.n_max_m       = n_max;
+info.margin_m      = margin;
 info.n_clipped     = n_clipped;
 info.qp_iterations = qp_iter;
 info.qp_converged  = qp_ok;
 info.kkt_residual  = kkt;
+info.closed        = closed;
 
 end
 
@@ -307,6 +395,9 @@ while it < maxIter
         viol = zeros(size(x));
         viol(atL) = max(-g(atL), 0);        % at lower bound, need g >= 0
         viol(atU) = max( g(atU), 0);        % at upper bound, need g <= 0
+        % a node pinned by lb == ub (the staged start) is never released
+        pinned = lb >= ub - tolB;
+        viol(pinned) = 0;
         if max(viol) <= tolG
             info.converged = true;
             break

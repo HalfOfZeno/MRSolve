@@ -163,6 +163,9 @@ car.chassis.sideHalfWidth_mm  = 280;    % PLACEHOLDER
 car.chassis.sideWallDepth_mm  = 40;     % PLACEHOLDER
 car.chassis.lowerSISHeight_mm = 75;     % PLACEHOLDER (V.1.4.2: must be <= 90, should be <= 75)
 car.chassis.cvMaxAngle_deg    = 22;     % PLACEHOLDER half-shaft CV joint rating
+% 24 Oct 2026 - chassis torsional stiffness in series with the axle roll stiffnesses
+% (vd/chassisComplianceLLTD.m): carDerive sets derived.LLTD_front from it
+car.chassis.torsionalStiffness_NmPerDeg = inf;   % rigid until the team measures the frame; a typical FSAE steel spaceframe is 800-3000 N·m/deg - set e.g. 1200 to see the effect
 % chassis envelope and the geometry design limits of the ranked optimizer
 % (from the rebuilt FSAE_Suspension_Sim, 29 Sep 2026; adopted 8 Oct 2026)
 car.chassis.sisHeight_mm        = 345;      % PLACEHOLDER side-impact structure height band above the lower SIS (F.6.4.4.b / F.7.5.3)
@@ -189,5 +192,20 @@ car.sim.V_grid_mps = 0:0.25:45;       % GGV speed grid
 car.sim.n_loops    = 3;               % backward/forward passes on closed tracks
 car.sim.mesh_m     = 1.0;             % track mesh
 car.sim.kinThetaVec_deg = linspace(-25, 25, 101);   % lower-wishbone sweep for the kinematic curves
+% 24 Oct 2026 - optimal driving, part 2: the racing LINE (lapsim/computeRacingLine.m, runEvent opts.racingLine).
+% OFF by default: every event / test / sweep number in the suite is a centreline number; switch it on to
+% see what a perfect driver finds from line choice alone (res.racingLine.gain_s).
+car.sim.racingLine.enabled   = false;    % drive the optimal line inside the lane (Autocross / Endurance only)
+car.sim.racingLine.method    = 'time';   % 'curvature' = one min-curvature solve | 'time' = speed-weighted fixed point (2-3 passes)
+car.sim.racingLine.maxIter   = 3;        % path solves in 'time' mode (incl. the min-curvature start)
+car.sim.racingLine.smoothing = 0;        % moving-average window on the offset profile, m (0 = none)
+car.sim.racingLine.margin_m  = 0.3 + car.geometry.overallWidth_m / 2;   % kept from each cone line: the CG path of a car with WIDTH (DERIVED)
+car.sim.racingLine.cache     = true;     % reuse a line computed for the same track + car within the session
+% 24 Oct 2026 - optimal driving, part 3: the DRIVER (lapsim/transient/transientLapSim.m preview driver; skill also
+% scales the QSS envelope in build_ggv). Defaults reproduce the former hard-coded values - all PLACEHOLDER.
+car.driver.skill             = 1.0;      % fraction of the G-G-V envelope used (1 = the perfect QSS driver; a good amateur ~0.95)
+car.driver.previewTime_s     = 0.25;     % steering look-ahead = previewTime x speed (clamped 1.5-8 m)
+car.driver.steerRateMax_degps = 1000;    % handwheel rate limit (typical human peak ~1000 deg/s); applied at the road wheel via the overall ratio
+car.driver.reactionDelay_s   = 0.04;     % first-order lag of the driver's arm on the steer command
 car = carRederiveTotals(car);         % the mass model's scalars (14 Oct 2026)
 end

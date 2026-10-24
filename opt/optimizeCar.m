@@ -16,8 +16,14 @@ function [carOut, result] = optimizeCar(car, opts)
 %
 %   [carOut, result] = optimizeCar(car)
 %   [carOut, result] = optimizeCar(car, opts)
-%     opts.stages     cellstr subset of {'geometry', 'setup', 'dampers', 'driveline'}
-%                     (default the first three)
+%     opts.stages     cellstr subset of {'geometry', 'setup', 'dampers', 'driveline',
+%                     'mass', 'aero', 'steering', 'brakes'} (default the first
+%                     three; the last four are the 24 Oct 2026 whole-car stages
+%                     shared with opt/optimizeEverything.m - opt/private/stageMass,
+%                     stageAero, stageSteering, stageBrakes - and run, when
+%                     listed, in the order mass -> geometry -> aero -> setup ->
+%                     steering -> brakes -> driveline -> dampers; see
+%                     optimizeEverything for why that order)
 %     opts.quick      true: small budgets for a first look (default false)
 %     opts.corner     options struct passed to optimizeCorner (.method
 %                     'ranked' runs the lexicographic optimizer of 8 Oct
@@ -39,6 +45,11 @@ function [carOut, result] = optimizeCar(car, opts)
 %                     - each stage takes what applies to it (opt/fixedSpec.m);
 %                     result.fixed lists what was held and by which stage
 %     opts.bench      benchmark Tmin struct (real points objective)
+%     opts.robust     struct('n', k): the aero stage's objective is the mean
+%                     points over k rule courses per event (default 0 = the
+%                     fixed layouts; opt/private/pointsContext.m)
+%     opts.aeroEvals, opts.LD, opts.CdA_body, opts.massFixed, opts.steeringTurns,
+%     opts.maxHandwheelTorque_Nm, opts.brakeBores, opts.brakeRatios  (the new stages)
 %     opts.progress   @(frac, msg)
 %   result.stages (per-stage results), .before / .after (events, rules,
 %   stability summaries), .accepted, .report (cellstr of plain-language
@@ -51,11 +62,21 @@ t0 = tic;
 car = carRederiveTotals(car); car.model = 'qss';
 result = struct('stages', struct(), 'report', {{}});
 fixed = fixedSpec(getfield_or(opts, 'fixed', {}), car);
-result.fixed = struct('spec', fixed, 'geometry', {{}}, 'setup', {{}}, 'dampers', {{}}, 'driveline', {{}}, 'unused', {{}});
+result.fixed = struct('spec', fixed, 'geometry', {{}}, 'setup', {{}}, 'dampers', {{}}, 'driveline', {{}}, 'aero', {{}}, 'steering', {{}}, 'brakes', {{}}, 'unused', {{}});
 if ~isempty(fixed.raw), result.report{end+1} = ['held (opts.fixed): ' strjoin(fixed.raw, ', ')]; end
 prog(0.02, 'Baseline: events, rules, stability');
 result.before = assess(car, quick);
 c = car;
+% ---- 0. mass layout (24 Oct 2026, opt-in): the statics before the kinematics ----
+if any(strcmp(stages, 'mass'))
+    mo = struct('fixed', {fixed.raw}, 'quick', quick, 'progress', @(f, m) prog(0.03 + 0.02 * f, ['Mass layout: ' m]));
+    if isfield(opts, 'bench'), mo.bench = opts.bench; end
+    if isfield(opts, 'massFixed'), mo.massFixed = opts.massFixed; end
+    [c2, r] = stageMass(c, mo);
+    result.stages.mass = r;
+    if r.accepted, c = c2; end
+    result.report{end+1} = ['mass: ' r.note];
+end
 % ---- 1. geometry ----
 if any(strcmp(stages, 'geometry'))
     co = getfield_or(opts, 'corner', struct());
@@ -95,6 +116,20 @@ if any(strcmp(stages, 'geometry'))
         end
     end
 end
+% ---- 1b. aero (24 Oct 2026, opt-in): the downforce the setup is tuned with ----
+if any(strcmp(stages, 'aero'))
+    po = struct('robust', getfield_or(opts, 'robust', struct('n', 0)), 'progress', @(f, m) prog(0.3 + 0.02 * f, ['Aero objective: ' m]));
+    if isfield(opts, 'bench'), po.bench = opts.bench; end
+    ctx = pointsContext(c, po);
+    ao = struct('fixed', {fixed.raw}, 'quick', quick, 'progress', @(f, m) prog(0.32 + 0.03 * f, ['Aero: ' m]));
+    for f = {'aeroEvals', 'LD', 'CdA_body', 'aeroBox'}
+        if isfield(opts, f{1}), ao.(f{1}) = opts.(f{1}); end
+    end
+    [c2, r] = stageAero(c, ctx, ao);
+    result.stages.aero = r; result.fixed.aero = getfield_or(r, 'held', {});
+    if r.accepted, c = c2; end
+    result.report = [result.report, r.lines(:)'];
+end
 % ---- 2. setup ----
 if any(strcmp(stages, 'setup'))
     so = getfield_or(opts, 'setup', struct());
@@ -115,6 +150,27 @@ if any(strcmp(stages, 'setup'))
     else
         result.report{end+1} = sprintf('setup: optimizer result NOT applied (%s)', strjoin(getfield_or(r, 'stabilityReasons', {'rejected'}), '; '));
     end
+end
+% ---- 2b. steering and brakes (24 Oct 2026, opt-in): judged by their own physics, not lap time ----
+if any(strcmp(stages, 'steering'))
+    so2 = struct('fixed', {fixed.raw}, 'progress', @(f, m) prog(0.70 + 0.01 * f, ['Steering: ' m]));
+    for f = {'steeringTurns', 'maxHandwheelTorque_Nm'}
+        if isfield(opts, f{1}), so2.(f{1}) = opts.(f{1}); end
+    end
+    [c2, r] = stageSteering(c, so2);
+    result.stages.steering = r; result.fixed.steering = getfield_or(r, 'held', {});
+    if r.accepted, c = c2; end
+    result.report = [result.report, r.lines(:)'];
+end
+if any(strcmp(stages, 'brakes'))
+    bo = struct('fixed', {fixed.raw}, 'progress', @(f, m) prog(0.71 + 0.01 * f, ['Brakes: ' m]));
+    for f = {'brakeBores', 'brakeRatios', 'brakeMarginPct', 'brakeLockForce_N'}
+        if isfield(opts, f{1}), bo.(f{1}) = opts.(f{1}); end
+    end
+    [c2, r] = stageBrakes(c, bo);
+    result.stages.brakes = r; result.fixed.brakes = getfield_or(r, 'held', {});
+    if r.accepted, c = c2; end
+    result.report = [result.report, r.lines(:)'];
 end
 % ---- 3. dampers ----
 if any(strcmp(stages, 'dampers'))
@@ -142,7 +198,8 @@ if any(strcmp(stages, 'driveline'))
     result.report{end+1} = ['driveline: ' r.report];
 end
 % what nothing consumed
-used = [result.fixed.setup(:); result.fixed.dampers(:); result.fixed.driveline(:)];
+used = [result.fixed.setup(:); result.fixed.dampers(:); result.fixed.driveline(:); ...
+    result.fixed.aero(:); result.fixed.steering(:); result.fixed.brakes(:)];
 result.fixed.unused = fixed.paths(~ismember(fixed.paths, used));
 if ~isempty(result.fixed.unused), result.report{end+1} = ['held but no stage uses them (kept as the car has them): ' strjoin(result.fixed.unused, ', ')]; end
 % ---- 4. robustness re-check ----

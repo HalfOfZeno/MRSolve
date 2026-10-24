@@ -115,6 +115,14 @@ if build_surface
     ggv.surface = build_ggv_surface(veh, V_grid, [], db.engine, ggv.ay_max);
 end
 
+% ---- Driver skill (24 Oct 2026): the fraction of the envelope the driver
+% uses (car.driver.skill, 1 = the perfect QSS driver). Applied here so every
+% consumer of the envelope sees the same driver; a no-op at skill = 1.
+if isfield(veh, 'car') && isstruct(veh.car) && isfield(veh.car, 'driver')
+    skill = getfield_or(veh.car.driver, 'skill', 1);
+    if skill < 1, ggv = applyDriverSkill(ggv, skill); end
+end
+
 end
 
 function margin = brakeLockMargin(veh, Fhw, b0)

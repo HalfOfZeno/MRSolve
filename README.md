@@ -35,6 +35,9 @@ car.tires.thermal.enabled = true; car.model = 'transient'; t = runEvent(car, 'Au
 car.geometry.hpRear.compliance.toePerFy = 5e-4;        % elastokinematic toe per N of outboard force (transient solver; rig data needed)
 hardpointsToXlsx(car, 'hardpoints.xlsx');              % CAD round trip: the team's Suspension Hardpoints.xlsx layout + SolidWorks global variables
 car = hardpointsFromXlsx('hardpoints.xlsx', car);      % ...and back (also reads the team's hand-made sheet)
+out = runEvent(car, 'Autocross', struct('racingLine', true));   % optimal driving (24 Oct 2026): the line inside the lane, not the centreline -> out.res.racingLine.gain_s
+R = optimalDrivingReport(car, generateRuleTrack('endurance', struct('seed', 12)));   % centreline vs racing line, gain per feature, map + speed figure (R.fig, R.lines)
+car.driver.skill = 0.95; t = runEvent(car, 'Endurance');        % a 95 % driver: uses 95 % of the lateral / braking envelope (car.driver also sets the transient preview driver)
 ```
 
 Every parameter is listed in `car/carRegistry.m` with its units, bounds, source tag (REAL / DERIVED / TARGET / PLACEHOLDER / FIXED) and a one-line explanation; the app's tables, the sweeps and (Phase 3) the optimizer all read that registry.
