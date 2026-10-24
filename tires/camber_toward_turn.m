@@ -27,8 +27,9 @@ if isfield(veh, 'kin') && veh.kin.useRollCurves
     % (car/carDerive.m rollCurves), instead of static + coeff*roll. Beyond the
     % swept roll range the curve is extrapolated linearly.
     k = veh.kin;
-    camOF = interp1(k.rollF, k.camberOuterF, phi, 'linear', 'extrap');  camIF = interp1(k.rollF, k.camberInnerF, phi, 'linear', 'extrap');
-    camOR = interp1(k.rollR, k.camberOuterR, phi, 'linear', 'extrap');  camIR = interp1(k.rollR, k.camberInnerR, phi, 'linear', 'extrap');
+    phiF = phi * getfield_or(k, 'rollFactorFront', 1); phiR = phi * getfield_or(k, 'rollFactorRear', 1);   % the frame twist (24 Oct 2026)
+    camOF = interp1(k.rollF, k.camberOuterF, phiF, 'linear', 'extrap');  camIF = interp1(k.rollF, k.camberInnerF, phiF, 'linear', 'extrap');
+    camOR = interp1(k.rollR, k.camberOuterR, phiR, 'linear', 'extrap');  camIR = interp1(k.rollR, k.camberInnerR, phiR, 'linear', 'extrap');
     outF = -camOF;  inF = camIF;     % toward-turn camber: negative SAE camber on the outer wheel helps,
     outR = -camOR;  inR = camIR;     % negative SAE camber on the inner wheel leans it AWAY from the turn
     rightOuter = ay >= 0;

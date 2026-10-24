@@ -11,7 +11,10 @@ function [carOut, R] = optimizeEverything(car, opts)
 %   [carOut, R] = optimizeEverything(car)
 %   [carOut, R] = optimizeEverything(car, opts)
 %     opts.stages    cellstr, default {'mass', 'geometry', 'aero', 'setup',
-%                    'steering', 'brakes', 'driveline', 'dampers'} IN THAT ORDER
+%                    'chassis', 'steering', 'brakes', 'driveline', 'dampers'} IN THAT ORDER
+%                    ('chassis' = torsional stiffness vs its mass, after the setup
+%                    that the frame twist unbalances; opts.compliance = 'derived' (default)
+%                    | 'manual' | 'rigid' - the deformation model every stage runs on)
 %     opts.fixed     the universal list (opt/fixedSpec.m): registry paths,
 %                    hardpoint names, 'FIXED'; PLUS a whole group name
 %                    ('aero', 'mass', 'geometry', 'setup', 'dampers',
@@ -85,7 +88,7 @@ if nargin < 2 || isempty(opts), opts = struct(); end
 prog = getfield_or(opts, 'progress', @(f, m) []);
 quick = getfield_or(opts, 'quick', false);
 groups = {'mass', 'geometry', 'aero', 'setup', 'steering', 'brakes', 'driveline', 'dampers', 'chassis'};
-stages = cellstr(getfield_or(opts, 'stages', {'mass', 'geometry', 'aero', 'setup', 'steering', 'brakes', 'driveline', 'dampers'}));
+stages = cellstr(getfield_or(opts, 'stages', {'mass', 'geometry', 'aero', 'setup', 'chassis', 'steering', 'brakes', 'driveline', 'dampers'}));
 passes = getfield_or(opts, 'passes', 1);
 stabMode = getfield_or(opts, 'stability', ternary(quick, 'off', 'check'));
 tyreBox = getfield_or(opts, 'tyreBox', false);
@@ -98,8 +101,24 @@ heldGroups = fixedIn(ismember(lower(fixedIn), groups));
 fixedList = fixedIn(~ismember(lower(fixedIn), groups));
 F = fixedSpec(fixedList, car);
 car = carRederiveTotals(car); car.model = 'qss';
+% ---- deformation effects ON for the whole optimization (24 Oct 2026) ----
+% opts.compliance 'derived' (default) | 'manual' | 'rigid': the elastokinematic
+% toe / camber compliance of the links, rod ends, pickup tabs, upright and
+% steering (structure/linkCompliance.m via car/carCompliance.m) and the frame
+% twist (chassis.torsionalStiffness_NmPerDeg -> LLTD + per-axle roll) are
+% part of every stage's physics, so the geometry, setup and chassis stages
+% are judged on the car that deflects, not the rigid drawing.
+compMode = getfield_or(opts, 'compliance', 'derived');
+car.structure.compliance = setfield(getfield_or(car.structure, 'compliance', struct()), 'model', compMode); %#ok<SFLD>
+if isfield(car, 'derived'), car = rmfield(car, 'derived'); end
+car = carDerive(car);
+R0 = struct('compliance', compMode);
 R = struct('report', {{}}, 'detail', struct(), 'fixed', struct('spec', F, 'groups', {heldGroups}, 'raw', {fixedIn}), 'tyreBox', struct());
 if ~isempty(fixedIn), R.report{end+1} = ['held (opts.fixed): ' strjoin(fixedIn, ', ')]; end
+[cF0, cR0, cSrc] = carCompliance(car); R.compliance = struct('model', R0.compliance, 'source', cSrc, 'front', cF0, 'rear', cR0);
+R.report{end+1} = sprintf('compliance model: %s (front toe %+.2f / camber %+.2f, rear toe %+.2f / camber %+.2f deg at 1.5 kN on the loaded wheel; frame %s)', cSrc, ...
+    -1500 * cF0.toePerFy, -1500 * cF0.camberPerFy, -1500 * cR0.toePerFy, -1500 * cR0.camberPerFy, ...
+    ternary(isfinite(car.chassis.torsionalStiffness_NmPerDeg), sprintf('%.0f N m/deg', car.chassis.torsionalStiffness_NmPerDeg), 'rigid'));
 % ---- the objective (built once) ----
 prog(0.0, 'Objective: benchmark and rule courses');
 po = struct('progress', @(f, m) prog(0.05 * f, m));
@@ -301,6 +320,12 @@ switch st
             if isfield(opts, f{1}), bo.(f{1}) = opts.(f{1}); end
         end
         [c2, S] = stageBrakes(c, bo);
+    case 'chassis'
+        co = struct('fixed', {fixedList}, 'quick', quick, 'progress', sp);
+        for f = {'chassisGrid', 'massPerStiffness', 'kneeFrac'}
+            if isfield(opts, f{1}), co.(f{1}) = opts.(f{1}); end
+        end
+        [c2, S] = stageChassis(c, ctx, co);
     case 'driveline'
         dlo = getfield_or(opts, 'driveline', struct());
         dlo.fixed = fixedList; dlo.bench = ctx.bench;

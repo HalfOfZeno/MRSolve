@@ -65,8 +65,12 @@ uP = max(u, 0.01);
 mUax = M.mu(1) + M.mu(2); mUr = M.mu(3) + M.mu(4);        % unsprung mass per axle
 
 % ---- suspension deflection and forces (up on the body) ----
-w  = z - xs * th - yi * phi;
-wd = zd - xs * thd - yi * phd;
+% the frame twist (24 Oct 2026): each axle sees the body roll scaled by its
+% rollFactor (front end rolls more than the rear when the rear is the stiffer
+% end and the frame is finite; both 1 for a rigid frame) - see carDerive
+rf = [M.rollFactorF M.rollFactorF M.rollFactorR M.rollFactorR];
+w  = z - xs * th - yi .* rf * phi;
+wd = zd - xs * thd - yi .* rf * phd;
 trv = -w; vtrv = -wd;
 trvMm = trv * 1000;
 Fk = lut1m(M.trvGrid0, M.trvGridD, M.FkTab, trvMm);        % integral of the wheel rate
@@ -94,7 +98,7 @@ FyOut = sg .* FyLag;
 toe = toe + M.compToeFy .* FyOut;
 camCh = camCh + M.compCamFy .* FyOut;
 dlt = [delta delta 0 0] + sg .* (toe * pi/180);
-gam = camCh + sg * (phi * 180/pi);                         % camber to ground [deg], SAE per-wheel sign
+gam = camCh + sg .* rf * (phi * 180/pi);                   % camber to ground [deg], SAE per-wheel sign (axle roll = body roll x frame factor)
 Vx0 = u - yi * r;  Vy0 = v + xi * r;
 cd = cos(dlt); sd = sin(dlt);
 Vx = Vx0 .* cd + Vy0 .* sd;

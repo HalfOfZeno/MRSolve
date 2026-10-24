@@ -21,7 +21,8 @@ function [T, V] = designVariables(car, opts)
 %           'info'   catalogued, not moved (no stage yet, or a derived
 %                    scalar the component table owns)
 %   Groups: geometry, aero, mass, setup, dampers, driveline, brakes,
-%   steering (+ chassis when car.chassis.torsionalStiffness_NmPerDeg exists)
+%   steering, chassis (torsional stiffness vs mass), structure (the link /
+%   tab / upright / steering stiffnesses behind the derived compliance)
 %
 % Bounds come from car/carRegistry.m (lo / hi) - the ONE place parameter
 % ranges live - except the aero lift area (capped by what the T.7 box can
@@ -111,13 +112,16 @@ mmPerTurn = getfield_or(car.steering, 'rackMmPerTurn', 87.88);
 addReg('Rack travel, lock to lock', 'steering', 'steering.rackTravel_mm', 'direct', 'stageSteering', ...
     sprintf('0.9-1.5 handwheel turns x %.2f mm/turn; the smallest travel that reaches the D.11.1.1.d hairpin within the effort cap (a design preference the QSS cannot see)', mmPerTurn), 0.9 * mmPerTurn, 1.5 * mmPerTurn);
 % ---- chassis (when the torsional-stiffness field exists) -------------------
-ts = getNested(car, 'chassis.torsionalStiffness_NmPerDeg', NaN);
-if isnumeric(ts) && isscalar(ts) && isfinite(ts)
-    j = find(R.path == "chassis.torsionalStiffness_NmPerDeg", 1);
-    if isempty(j), lo = 500; hi = 5000; else, lo = R.lo(j); hi = R.hi(j); end
-    addReg('Chassis torsional stiffness', 'chassis', 'chassis.torsionalStiffness_NmPerDeg', 'info', 'marginalReturns', ...
-        'no whole-car stage: priced by sweep/marginalReturns (chassis compliance vs the LLTD the setup can reach, vd/chassisComplianceLLTD.m)', lo, hi);
-end
+% ---- chassis + structure: the deformation parameters (24 Oct 2026) ------------
+j = find(R.path == "chassis.torsionalStiffness_NmPerDeg", 1);
+if isempty(j), lo = 500; hi = 5000; else, lo = R.lo(j); hi = R.hi(j); end
+addReg('Chassis torsional stiffness', 'chassis', 'chassis.torsionalStiffness_NmPerDeg', 'direct', 'stageChassis', ...
+    'swept on the robust points with its mass (chassis.massPerStiffness_kgPerNmDeg) charged to the frame; vd/chassisComplianceLLTD.m sets the LLTD and the per-axle roll it buys; the knee is reported', lo, hi);
+addReg('Frame mass per stiffness', 'chassis', 'chassis.massPerStiffness_kgPerNmDeg', 'info', '', 'the price of stiffness (PLACEHOLDER until the frame is weighed at two designs)');
+addReg('Steering system stiffness', 'structure', 'steering.stiffness_NmPerDeg', 'info', 'linkCompliance', 'compliant steering (Guiggiani 6.18): the loaded outer wheel steers less - understeer; measure on the car, then size the column / rack mounts');
+addReg('Pickup tab stiffness', 'structure', 'structure.compliance.pickupStiffness_Npmm', 'info', 'linkCompliance', 'usually the softest item in the link chain - the main source of deflection steer; sweep it with marginalReturns to size the tabs');
+addReg('Rod-end stiffness', 'structure', 'structure.compliance.rodEndStiffness_Npmm', 'info', 'linkCompliance', 'two per link in series with the tube');
+addReg('Upright stiffness', 'structure', 'structure.compliance.uprightStiffness_Npmm', 'info', 'linkCompliance', 'per ball joint');
 % ---- table -----------------------------------------------------------------
 n = numel(V);
 pathStr = cell(n, 1);

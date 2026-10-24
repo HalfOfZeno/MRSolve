@@ -1,0 +1,81 @@
+FSAE_SimSuite tests  2026-10-24 16:58:15  (190.8 s)
+PASSED 30  FAILED 3  INCOMPLETE 3  of 33
+
+--- test_compliance/testDerivedComplianceIsPhysical
+Error occurred in test_compliance/testDerivedComplianceIsPhysical and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:nonExistentField'
+    --------------
+    Error Details:
+    --------------
+    Unrecognized field name "stiffness_NmPerDeg".
+    
+    Error in test_compliance>testDerivedComplianceIsPhysical (line 46)
+    % 1.5 kN below 2 deg for a sane linkage
+
+--- test_compliance/testChassisStagePicksAndPricesStiffness
+Error occurred in test_compliance/testChassisStagePicksAndPricesStiffness and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:UndefinedFunction'
+    --------------
+    Error Details:
+    --------------
+    Undefined function 'pointsContext' for input arguments of type 'struct'.
+    
+    Error in test_compliance>testChassisStagePicksAndPricesStiffness (line 90)
+    [cFL2, ~, cRL2] = camber_to_ground(veh, 1.2, 0, 0);
+
+--- test_transient/testMexMatchesMatlab
+Error occurred in test_transient/testMexMatchesMatlab and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'EMLRT:runTime:MATLABExprIsNotCorrectNumFields'
+    --------------
+    Error Details:
+    --------------
+    Incorrect number of fields in expression 'M': expected 105 but found 107.
+    
+    Error in transientStep_mex
+    
+    Error in test_transient>testMexMatchesMatlab (line 32)
+    [a1, o1] = transientStep(x, ctrl, M, 0.002); [a2, o2] = transientStep_mex(x, ctrl, M, 0.002);
+
+All tests:
+true      6.33s  test_compliance/testManualDefaultIsByteIdentical
+false     0.16s  test_compliance/testDerivedComplianceIsPhysical
+true      1.57s  test_compliance/testFrameTwistSplitsTheRoll
+false     0.06s  test_compliance/testChassisStagePicksAndPricesStiffness
+true      0.71s  test_everything/testCatalogueResolvesOnTheCar
+true     15.37s  test_everything/testSteeringAndBrakesStages
+true     38.48s  test_everything/testAeroStageStaysInTheBoxAndOnTheDragRule
+true      8.95s  test_everything/testGroupHoldSkipsTheStage
+true      1.72s  test_transient/testStaticEquilibrium
+false     3.32s  test_transient/testMexMatchesMatlab
+true      0.08s  test_transient/testSteadyCorneringMatchesLoadTransfer
+true     20.60s  test_transient/testSkidpadWithinTenPercentOfQss
+true      1.49s  test_transient/testAccelerationWithinTenPercentOfQss
+true      1.96s  test_transient/testYawMomentDiagramProperties
+true      2.80s  test_transient/testRunEventModelSwitch
+true      0.06s  test_transient/testSteadyStateTurnIsAnEquilibrium
+true      0.09s  test_transient/testTrimSteerHoldsTheTargetAcceleration
+true      2.78s  test_transient/testStepSteerResponseIsPhysical
+true      4.99s  test_transient/testSlalomAtRulesSpacing
+true      4.27s  test_transient/testTrailBrakeEntryOverlapsBrakingAndCornering
+true     21.04s  test_transient/testStabilitySuiteSummary
+true      0.18s  test_suite_merge/testOneCarFeedsBothSolvers
+true      0.92s  test_suite_merge/testDerivedIsCachedAndStable
+true      0.21s  test_suite_merge/testMergedLoadTransferReducesToTwoTerm
+true      0.19s  test_suite_merge/testMergedLoadTransferConservesLoadAndMoment
+true      0.09s  test_suite_merge/testMergedLoadTransferMatchesKinematicsSide
+true      2.86s  test_suite_merge/testRunEventAllFour
+true      0.28s  test_sweeps/testNestedIndexPaths
+true      0.72s  test_sweeps/testHardpointRegistryResolves
+true      7.65s  test_sweeps/testSweep2DShapeAndMonotonicMass
+true     12.84s  test_sweeps/testGlobalSensitivitySignsLHS
+true     18.76s  test_sweeps/testGlobalSensitivitySobolIndices
+true      3.79s  test_sweeps/testSweepMetricStabilityAndHandle

@@ -168,10 +168,12 @@ M.vMin = 0.5;                                          % m/s floor for slip defi
 % transientDerivs.m). hp.compliance.toePerMz is NOT used: the aligning
 % moment is an algebraic output of the same tyre call, so a toe-per-Mz term
 % would need its own relaxed state - left for when the team has rig data.
-cF = getfield_or(car.geometry.hpFront, 'compliance', struct('toePerFy', 0, 'camberPerFy', 0));
-cR = getfield_or(car.geometry.hpRear,  'compliance', struct('toePerFy', 0, 'camberPerFy', 0));
+[cF, cR] = carCompliance(car);          % (24 Oct 2026) derived from the structure by default, car/carCompliance.m
 M.compToeFy  = [cF.toePerFy    cF.toePerFy    cR.toePerFy    cR.toePerFy];      % deg / N
 M.compCamFy  = [cF.camberPerFy cF.camberPerFy cR.camberPerFy cR.camberPerFy];   % deg / N
+% the frame twist: each axle rolls phi * rollFactor (car/carDerive.m, 24 Oct 2026)
+dd = getfield_or(car, 'derived', struct());
+M.rollFactorF = getfield_or(dd, 'rollFactorFront', 1); M.rollFactorR = getfield_or(dd, 'rollFactorRear', 1);
 % ---- tyre thermal model (car.tires.thermal, off by default) ----
 th = getfield_or(car.tires, 'thermal', struct());
 M.thermalOn = double(getfield_or(th, 'enabled', false));

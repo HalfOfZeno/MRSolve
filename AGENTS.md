@@ -207,7 +207,7 @@ the summary below is what each folder *is*.
   gear ratios, rpm/speed, wheel force, engine-torque cache); `engine/` (restricted CBR600RR dyno, restrictor model, friction, fit).
 - **`brakes/` (2)** — `brake_torque_capacity`, `wilwood_gp200_caliper`.
 - **`steering/` (1)** — `steeringSystem.m` (rack/ratios/effort/column/rule checks).
-- **`structure/` (5)** — `structureDefaults`, `loadCases`, `cornerMemberForces`, `sizeTubes`, `suspensionStructure`.
+- **`structure/` (6)** — `structureDefaults`, `loadCases`, `cornerMemberForces`, `sizeTubes`, `suspensionStructure`, **`linkCompliance` (toe / camber compliance derived from links, rod ends, tabs, upright, steering)**.
 - **`mass/` (4)** — `massComponents` (the lump table), `massProperties` (totals/CG/inertias/unsprung), **`layoutEnvelope` (packaging boxes per component) + `optimizeMassLayout` (masses in, positions out)**.
 - **`rules/` (3)** — `checkRules` (the one checker), `printRules`, `hairpinSteerNeed`.
 - **`scoring/` (9)** — `benchFromCar` (relative benchmark), FSAE points per event (`points_acceleration/skidpad/autocross/endurance`), time-score laws, efficiency, total.
@@ -306,6 +306,12 @@ most accept `opts.progress = @(frac,msg)`. A `[]` car means `carDefault()`.
   result: `corner, metrics, actuation, cornerStages/actuationStages, history, feasible, gMax, targets, time_s`.
 - `fixedSpec(fixed, car) -> F` — parses the shared `opts.fixed` list. returns: `paths, points{corner,field,coord}, tilt, raw`.
 
+### Deformation (24 Oct 2026)
+- `carCompliance(car) -> [cF, cR, src]` — the compliance both solvers use: `car.structure.compliance.model` 'derived' (structure/linkCompliance.m, in car.derived.complianceFront/Rear) | 'manual' (hp.compliance) | 'rigid'. Default 'manual' (byte-identical); `optimizeEverything` sets 'derived'.
+- `linkCompliance(hp, d, car, axle) -> [C, info]` — toePerFy, camberPerFy, toePerFx, camberPerFx, toePerMz (front: steering stiffness term); info.members / unitLoads.
+- `carDerive` adds `complianceFront/Rear`, `rollFactorFront/Rear` (frame twist: per-axle roll = body roll x factor), `chassisCompliance`, `LLTD_front_rigid`.
+- `stageChassis(car, ctx, opts)` (opt/private) — torsional stiffness vs its mass on the robust points, knee from marginalReturns; the 'chassis' stage of optimizeEverything.
+
 ### Design-under-uncertainty (24 Oct 2026)
 - `tyreRobustness(car | {name, car; ...}, opts) -> R` — every design through `tireEnsemble(car.tires)` (OAT lo/hi + `opts.nLHS` joint samples).
   returns: `table` (design x scenario: points, event times, balance), `summary` (nominal/mean/sd/worst/worstScenario/meanRegret), `tornado`, `winRate`, `bench`, `ensemble`.
@@ -395,6 +401,7 @@ most accept `opts.progress = @(frac,msg)`. A `[]` car means `carDefault()`.
   - Rule-feature course generation (`generateRuleTrack`), Monte-Carlo-over-courses, "robust" objective (theory §12).
   - Ranked optimizer robustness rework (`lexOptimize` subspace-SQP pre-step + whole-box restarts; `jointPolish` reworked).
   - **61 stale files retired** to `archive/superseded_2026-10-16/`.
+- **24 Oct 2026 (later) — deformation + whole-car optimizer + optimal driving + marginal returns + CAD viewer.** See the 2026-10-24 CHANGELOG sections.
 - **24 Oct 2026 — design under uncertainty.** No-TTC tyre prior + uncertainty box + `tyreRobustness`; `designAero` (solver sets ClA/CdA/CoP
   targets and T.7 wing sizes before CFD); `optimizeMassLayout` (masses in, positions out, boxed by `layoutEnvelope`); the steering
   lock-to-lock DECISION (1.2 turns = 105.5 mm, TARGET); the rear bump-steer DOF fix in `rankedTargets`; both corners re-designed from the

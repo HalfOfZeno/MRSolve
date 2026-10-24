@@ -165,6 +165,29 @@ rel = d.steerAtFullRack_deg([1 3]) - d.steerAtFullRack_deg(2);
 d.maxSteerOuter_deg = max(-rel); d.maxSteerInner_deg = max(rel);
 d.steerPerRackMm_degPerMm = (d.steerAtFullRack_deg(1) - d.steerAtFullRack_deg(3)) / (2*half);
 % rules gate (kinematics-side rules; suite-level checkRules.m adds the rest)
+% ---- deformation effects (24 Oct 2026) -----------------------------------
+% (a) elastokinematic compliance DERIVED from the links, rod ends, pickup tabs,
+%     upright and (front) steering stiffness: structure/linkCompliance.m.
+%     Read through car/carCompliance.m by both solvers (model 'derived' |
+%     'manual' = hp.compliance | 'rigid').
+try
+    d.complianceFront = linkCompliance(hpF, dF, car, 'front');
+    d.complianceRear  = linkCompliance(hpR, dR, car, 'rear');
+catch ME
+    warning('carDerive:compliance', 'Link compliance not derived (%s); the solvers fall back to hp.compliance.', ME.message);
+end
+% (b) the frame twist splits the body roll between the axles: with a finite
+%     torsional stiffness the end carrying the softer roll stiffness rolls
+%     more than the other (chassisComplianceLLTD gives phi_f / phi_r per unit
+%     moment); the body roll the lap sim uses is the CG-weighted roll, so each
+%     axle's camber / roll-steer curves are entered at phi * rollFactor.
+cc = d.chassisCompliance;
+if isfinite(getfield_or(cc, 'Kc_NmPerDeg', inf)) && all(isfield(cc, {'phi_f', 'phi_r', 'a_f'}))
+    phiCG = cc.a_f * cc.phi_f + (1 - cc.a_f) * cc.phi_r;
+    d.rollFactorFront = cc.phi_f / phiCG; d.rollFactorRear = cc.phi_r / phiCG;
+else
+    d.rollFactorFront = 1; d.rollFactorRear = 1;
+end
 d.rules = checkRulesGate(vp, sweepF, sweepR, d.packagingFront);
 d.solveTime_s = toc(t0);
 d.timestamp = char(datetime('now', 'Format', 'yyyy-MM-dd HH:mm:ss'));
@@ -207,7 +230,10 @@ k.steering = car.steering.rackTravel_mm;   % (2026-10-05) the full-lock steer de
 % reads them from vp) - (2026-10-05 review) they were missing from the key, so
 % a brake-bias sweep reused the first bias's anti-dive
 k.anti = [car.setup.brakeBiasFront, car.powertrain.rearDriveBias, double(car.brakes.frontInboard), double(car.brakes.rearInboard), double(car.powertrain.rearDriveInboard)];
-k.codeVersion = 10;   % bump whenever the derivation code changes, so stale cache files are ignored (9: instant-axis roll centre / anti-geometry for inclined axes; 10: chassis torsional compliance in LLTD_front, 24 Oct 2026)
+sc = getfield_or(car.structure, 'compliance', struct());
+k.compliance = {getfield_or(sc, 'model', 'derived'), getfield_or(sc, 'linkTube_mm', [15.875 1.245]), getfield_or(sc, 'rodEndStiffness_Npmm', 25000), ...
+    getfield_or(sc, 'pickupStiffness_Npmm', 15000), getfield_or(sc, 'uprightStiffness_Npmm', 40000), getfield_or(car.steering, 'stiffness_NmPerDeg', 40), car.tires.qDz1, car.tires.R0};
+k.codeVersion = 11;   % 11: derived link / steering compliance + roll split through the frame (24 Oct 2026)   % bump whenever the derivation code changes, so stale cache files are ignored (9: instant-axis roll centre / anti-geometry for inclined axes; 10: chassis torsional compliance in LLTD_front, 24 Oct 2026)
 key = structHash(k);
 end
 

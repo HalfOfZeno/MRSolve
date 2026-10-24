@@ -154,6 +154,7 @@ car.steering.wheelCentre_mm   = [280 0 620];    % PLACEHOLDER handwheel centre, 
 car.steering.pinion_mm        = [];             % [] = the rack centre (tie-rod inner X / Z on the centreline)
 car.steering.efficiency       = 0.85;           % PLACEHOLDER rack + column mechanical efficiency
 car.steering.freePlay_deg     = 3;              % PLACEHOLDER declared free play at the handwheel (V.3.2.5 < 7 deg)
+car.steering.stiffness_NmPerDeg   = 40;             % PLACEHOLDER torsional stiffness of the steering system about the kingpin (column + rack + tie rod); the Guiggiani 6.18 compliant-steering term (structure/linkCompliance.m)
 car.steering.rackAheadOfFrontHoop = true;       % packaging decision: the rack (tie-rod inner) ahead of the front hoop (ranked optimizer box)
 
 %% Chassis envelope (no chassis CAD yet) ----------------------------------
@@ -166,6 +167,7 @@ car.chassis.cvMaxAngle_deg    = 22;     % PLACEHOLDER half-shaft CV joint rating
 % 24 Oct 2026 - chassis torsional stiffness in series with the axle roll stiffnesses
 % (vd/chassisComplianceLLTD.m): carDerive sets derived.LLTD_front from it
 car.chassis.torsionalStiffness_NmPerDeg = inf;   % rigid until the team measures the frame; a typical FSAE steel spaceframe is 800-3000 N·m/deg - set e.g. 1200 to see the effect
+car.chassis.massPerStiffness_kgPerNmDeg = 0.004; % PLACEHOLDER: the frame mass each N m/deg of torsional stiffness costs (+1000 N m/deg ~ +4 kg of tube; Deakin 2000) - the trade optimizeEverything's 'chassis' stage and marginalReturns price
 % chassis envelope and the geometry design limits of the ranked optimizer
 % (from the rebuilt FSAE_Suspension_Sim, 29 Sep 2026; adopted 8 Oct 2026)
 car.chassis.sisHeight_mm        = 345;      % PLACEHOLDER side-impact structure height band above the lower SIS (F.6.4.4.b / F.7.5.3)
@@ -184,6 +186,15 @@ car.geometry.rimRadius_m        = 0.127;    % 10 in wheel (V.4.1 >= 203.2 mm dia
 
 %% Suspension structure (14 Oct 2026) -------------------------------------
 car.structure = structureDefaults();   % design load factors, safety factor, tube material + catalogue (structure/)
+% 24 Oct 2026 - deformation of the suspension itself (structure/linkCompliance.m):
+% the toe / camber compliance both solvers use is DERIVED from these
+% stiffnesses when model = 'derived' (the optimizer's default); 'manual' uses hp.compliance (rig data),
+% 'rigid' zeros it (what a kinematics program shows, not what the car does)
+car.structure.compliance = struct('model', 'manual', ...   % 'manual' keeps every existing number (zeros); optimizeEverything / designAero switch to 'derived'; v6's 21-deg wishbone apex makes its derived compliance huge - the fresh geometry's is sane
+    'linkTube_mm', [15.875 1.245], ...   % REAL candidate: 5/8 x 0.049 in 4130 for the wishbone legs / tie rod
+    'rodEndStiffness_Npmm', 25000, ...   % PLACEHOLDER radial stiffness of a 5/16 in rod end (two per link)
+    'pickupStiffness_Npmm', 15000, ...   % PLACEHOLDER chassis pickup tab (usually the softest item - measure it)
+    'uprightStiffness_Npmm', 40000);     % PLACEHOLDER upright at the ball joints
 
 %% Reference conditions and solver numerics --------------------------------
 car.ref.latAccel_g          = 1.5;    % reference cornering condition for the kinematics reports
