@@ -1,6 +1,6 @@
 {
   "iteration": "MR001",
-  "written": "2026-10-25 18:52",
+  "written": "2026-10-25 19:09",
   "rows": [
     {
       "order": 1,
@@ -8,11 +8,11 @@
       "path": "tires.identity",
       "label": "Tyre (make / size / compound)",
       "units": "-",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "No TTC data: the prior tires/tire_params_prior.m is a Hoosier-class slick. Confirm the tyre the team will run.",
-      "date": ""
+      "value": "\"Hoosier 20.0x7.5-13 R35B (H43167R35B), 13 in\"",
+      "status": "confirmed",
+      "source": "team (user, 25 Oct 2026)",
+      "note": "R35B is Hoosier's current FSAE compound for this carcass (R20 is the other). No TTC data for R35B: the prior + tyre box stays the grip model.",
+      "date": "2026-10-25"
     },
     {
       "order": 2,
@@ -32,11 +32,11 @@
       "path": "setup.damper.model",
       "label": "Damper",
       "units": "-",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "Ohlins TTX25 MkII FSAE 200/57 (vendor data in the suite).",
-      "date": ""
+      "value": "\"Ohlins TTX25 MkII (2015)\"",
+      "status": "confirmed",
+      "source": "team (user, 25 Oct 2026)",
+      "note": "Keep: Ohlins TTX25 MkII FSAE 200/57.",
+      "date": "2026-10-25"
     },
     {
       "order": 4,
@@ -44,11 +44,11 @@
       "path": "steering.rackModel",
       "label": "Steering rack",
       "units": "-",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "Narrco 15T (87.88 mm/turn) in the suite.",
-      "date": ""
+      "value": "\"Narrco 15T\"",
+      "status": "confirmed",
+      "source": "team (user, 25 Oct 2026)",
+      "note": "Keep: Narrco 15T, 87.88 mm/turn.",
+      "date": "2026-10-25"
     },
     {
       "order": 5,
@@ -80,11 +80,11 @@
       "path": "geometry.hpRear.driveshaft.inboardPoint",
       "label": "Differential output (half-shaft inboard joint)",
       "units": "mm",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "Packaging input: [X Y Z] car frame, left side. Sets the half-shaft plunge / angle checks.",
-      "date": ""
+      "value": "[1505,60,156.05]",
+      "status": "output",
+      "source": "team (user, 25 Oct 2026)",
+      "note": "DESIGNED relative to the engine / differential position once the mass layout places the engine.",
+      "date": "2026-10-25"
     },
     {
       "order": 8,
@@ -92,11 +92,11 @@
       "path": "geometry.wheelbase_m",
       "label": "Wheelbase",
       "units": "m",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "Team-confirmed 1.535 m; derived from the wheel centres. V.1.2: >= 1.525 m.",
-      "date": ""
+      "value": "1.535",
+      "status": "output",
+      "source": "team (user, 25 Oct 2026)",
+      "note": "DESIGN VARIABLE, not an input: to be optimized; V.1.2 sets the floor at 1.525 m. 1.535 m is the starting value of the seed.",
+      "date": "2026-10-25"
     },
     {
       "order": 9,
@@ -104,11 +104,11 @@
       "path": "geometry.trackFront_m",
       "label": "Track, front",
       "units": "m",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "Team-confirmed 1.220 m (derived from hardpoints).",
-      "date": ""
+      "value": "1.22",
+      "status": "output",
+      "source": "team (user, 25 Oct 2026)",
+      "note": "DESIGN VARIABLE, as the wheelbase. Rules: V.1.3.2 smaller track >= 75 % of the larger. 1.220 m start.",
+      "date": "2026-10-25"
     },
     {
       "order": 10,
@@ -116,11 +116,11 @@
       "path": "geometry.trackRear_m",
       "label": "Track, rear",
       "units": "m",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "Team-confirmed 1.180 m. V.1.3.2: >= 75 % of the larger track.",
-      "date": ""
+      "value": "1.18",
+      "status": "output",
+      "source": "team (user, 25 Oct 2026)",
+      "note": "DESIGN VARIABLE, as the wheelbase. 1.180 m start.",
+      "date": "2026-10-25"
     },
     {
       "order": 11,
@@ -128,11 +128,11 @@
       "path": "geometry.wheelRadius_m",
       "label": "Tyre loaded radius",
       "units": "m",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "0.2286 m = 18 in OD (10 in wheel class). Confirm the tyre: a 13 in Hoosier is ~0.25-0.26 m. Drives gearing and brake torque.",
-      "date": ""
+      "value": "0.25605",
+      "status": "output",
+      "source": "DERIVED in carMR001: unloaded radius - static corner load / vertical rate",
+      "note": "Not an input any more: r = 523/2 - Fz_static / k_t.",
+      "date": "2026-10-25"
     },
     {
       "order": 12,
@@ -140,11 +140,11 @@
       "path": "geometry.tireSectionWidth_m",
       "label": "Tyre section width",
       "units": "m",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "Sets the tyre cylinder used by the packaging screens and the bodywork width proxy.",
-      "date": ""
+      "value": "0.239",
+      "status": "confirmed",
+      "source": "Hoosier 2026 Spec Tire Catalog (metric), item 43167 row",
+      "note": "Section width 239 mm on the 8 in measured rim (the nominal 7.5 in = 190 mm is the TREAD, not the section).",
+      "date": "2026-10-25"
     },
     {
       "order": 13,
@@ -200,14 +200,50 @@
       "path": "geometry.rimRadius_m",
       "label": "Rim radius",
       "units": "m",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "10 in wheel: ball joints and the steering arm must sit inside it.",
-      "date": ""
+      "value": "0.1651",
+      "status": "confirmed",
+      "source": "team (user, 25 Oct 2026)",
+      "note": "13 in wheel: the ball joints and the steering arm must sit inside 165 mm.",
+      "date": "2026-10-25"
     },
     {
       "order": 18,
+      "group": "Geometry",
+      "path": "tires.unloadedDiameter_mm",
+      "label": "Tyre unloaded diameter",
+      "units": "mm",
+      "value": "523",
+      "status": "confirmed",
+      "source": "Hoosier 2026 Spec Tire Catalog (metric), item 43167 row",
+      "note": "Nominal \"20.0 in\" = 508 mm; the catalogue measured diameter is 523 mm (unloaded radius 261.5 mm).",
+      "date": "2026-10-25"
+    },
+    {
+      "order": 19,
+      "group": "Geometry",
+      "path": "tires.treadWidth_mm",
+      "label": "Tyre tread width",
+      "units": "mm",
+      "value": "203",
+      "status": "confirmed",
+      "source": "Hoosier 2026 Spec Tire Catalog (metric), item 43167 row",
+      "note": "Catalogue tread width (contact-patch width proxy).",
+      "date": "2026-10-25"
+    },
+    {
+      "order": 20,
+      "group": "Geometry",
+      "path": "tires.rimWidth_in",
+      "label": "Rim width",
+      "units": "in",
+      "value": "8",
+      "status": "candidate",
+      "source": "Hoosier 2026 Spec Tire Catalog (metric), item 43167 row",
+      "note": "Measured rim 8 in; recommended range 7-9 in. Team to confirm the wheel they buy.",
+      "date": "2026-10-25"
+    },
+    {
+      "order": 21,
       "group": "Mass",
       "path": "mass.components(1).mass_kg",
       "label": "Mass: Chassis frame (steel spaceframe)",
@@ -219,7 +255,7 @@
       "date": ""
     },
     {
-      "order": 19,
+      "order": 22,
       "group": "Mass",
       "path": "mass.components(2).mass_kg",
       "label": "Mass: Engine + gearbox (CBR600RR, dry)",
@@ -231,7 +267,7 @@
       "date": ""
     },
     {
-      "order": 20,
+      "order": 23,
       "group": "Mass",
       "path": "mass.components(3).mass_kg",
       "label": "Mass: Driver",
@@ -243,7 +279,7 @@
       "date": ""
     },
     {
-      "order": 21,
+      "order": 24,
       "group": "Mass",
       "path": "mass.components(4).mass_kg",
       "label": "Mass: Fuel + tank (full)",
@@ -255,7 +291,7 @@
       "date": ""
     },
     {
-      "order": 22,
+      "order": 25,
       "group": "Mass",
       "path": "mass.components(5).mass_kg",
       "label": "Mass: Seat, pedals, controls, steering",
@@ -267,7 +303,7 @@
       "date": ""
     },
     {
-      "order": 23,
+      "order": 26,
       "group": "Mass",
       "path": "mass.components(6).mass_kg",
       "label": "Mass: Front wing",
@@ -279,7 +315,7 @@
       "date": ""
     },
     {
-      "order": 24,
+      "order": 27,
       "group": "Mass",
       "path": "mass.components(7).mass_kg",
       "label": "Mass: Rear wing",
@@ -291,7 +327,7 @@
       "date": ""
     },
     {
-      "order": 25,
+      "order": 28,
       "group": "Mass",
       "path": "mass.components(8).mass_kg",
       "label": "Mass: Undertray, sidepods, bodywork",
@@ -303,7 +339,7 @@
       "date": ""
     },
     {
-      "order": 26,
+      "order": 29,
       "group": "Mass",
       "path": "mass.components(9).mass_kg",
       "label": "Mass: Radiator + cooling",
@@ -315,7 +351,7 @@
       "date": ""
     },
     {
-      "order": 27,
+      "order": 30,
       "group": "Mass",
       "path": "mass.components(10).mass_kg",
       "label": "Mass: Electrics + battery",
@@ -327,7 +363,7 @@
       "date": ""
     },
     {
-      "order": 28,
+      "order": 31,
       "group": "Mass",
       "path": "mass.components(11).mass_kg",
       "label": "Mass: Exhaust",
@@ -339,7 +375,7 @@
       "date": ""
     },
     {
-      "order": 29,
+      "order": 32,
       "group": "Mass",
       "path": "mass.components(12).mass_kg",
       "label": "Mass: Differential, sprockets, mounts",
@@ -351,7 +387,7 @@
       "date": ""
     },
     {
-      "order": 30,
+      "order": 33,
       "group": "Mass",
       "path": "mass.components(13).mass_kg",
       "label": "Mass: Half shafts",
@@ -363,7 +399,7 @@
       "date": ""
     },
     {
-      "order": 31,
+      "order": 34,
       "group": "Mass",
       "path": "mass.components(14).mass_kg",
       "label": "Mass: Brake hydraulics, pedal box",
@@ -375,7 +411,7 @@
       "date": ""
     },
     {
-      "order": 32,
+      "order": 35,
       "group": "Mass",
       "path": "mass.components(15).mass_kg",
       "label": "Mass: Suspension links, rockers, dampers (sprung share)",
@@ -387,7 +423,7 @@
       "date": ""
     },
     {
-      "order": 33,
+      "order": 36,
       "group": "Mass",
       "path": "mass.components(16).mass_kg",
       "label": "Mass: Misc: fasteners, looms, ballast allowance",
@@ -399,7 +435,7 @@
       "date": ""
     },
     {
-      "order": 34,
+      "order": 37,
       "group": "Mass",
       "path": "mass.components(17).mass_kg",
       "label": "Mass: Wheel assembly FL (wheel, tyre, upright, hub, brake)",
@@ -411,7 +447,7 @@
       "date": ""
     },
     {
-      "order": 35,
+      "order": 38,
       "group": "Mass",
       "path": "mass.components(18).mass_kg",
       "label": "Mass: Wheel assembly FR",
@@ -423,7 +459,7 @@
       "date": ""
     },
     {
-      "order": 36,
+      "order": 39,
       "group": "Mass",
       "path": "mass.components(19).mass_kg",
       "label": "Mass: Wheel assembly RL",
@@ -435,7 +471,7 @@
       "date": ""
     },
     {
-      "order": 37,
+      "order": 40,
       "group": "Mass",
       "path": "mass.components(20).mass_kg",
       "label": "Mass: Wheel assembly RR",
@@ -447,7 +483,7 @@
       "date": ""
     },
     {
-      "order": 38,
+      "order": 41,
       "group": "Mass",
       "path": "mass.car_kg",
       "label": "Car mass (no driver)",
@@ -459,7 +495,7 @@
       "date": ""
     },
     {
-      "order": 39,
+      "order": 42,
       "group": "Mass",
       "path": "mass.driver_kg",
       "label": "Driver mass",
@@ -471,7 +507,7 @@
       "date": ""
     },
     {
-      "order": 40,
+      "order": 43,
       "group": "Mass",
       "path": "mass.frontFraction",
       "label": "Static front weight fraction",
@@ -483,7 +519,7 @@
       "date": ""
     },
     {
-      "order": 41,
+      "order": 44,
       "group": "Mass",
       "path": "mass.cgHeight_m",
       "label": "CG height",
@@ -495,7 +531,7 @@
       "date": ""
     },
     {
-      "order": 42,
+      "order": 45,
       "group": "Mass",
       "path": "mass.unsprungPerCorner_kg",
       "label": "Unsprung mass per corner",
@@ -507,7 +543,7 @@
       "date": ""
     },
     {
-      "order": 43,
+      "order": 46,
       "group": "Mass",
       "path": "mass.unsprungCgHeight_m",
       "label": "Unsprung CG height",
@@ -519,7 +555,7 @@
       "date": ""
     },
     {
-      "order": 44,
+      "order": 47,
       "group": "Mass",
       "path": "mass.Izz_kgm2",
       "label": "Yaw inertia Izz",
@@ -531,7 +567,7 @@
       "date": ""
     },
     {
-      "order": 45,
+      "order": 48,
       "group": "Mass",
       "path": "mass.Ixx_kgm2",
       "label": "Roll inertia Ixx (sprung)",
@@ -543,7 +579,7 @@
       "date": ""
     },
     {
-      "order": 46,
+      "order": 49,
       "group": "Mass",
       "path": "mass.Iyy_kgm2",
       "label": "Pitch inertia Iyy (sprung)",
@@ -555,7 +591,7 @@
       "date": ""
     },
     {
-      "order": 47,
+      "order": 50,
       "group": "Mass",
       "path": "mass.wheelInertia_kgm2",
       "label": "Wheel assembly spin inertia",
@@ -567,7 +603,7 @@
       "date": ""
     },
     {
-      "order": 48,
+      "order": 51,
       "group": "Mass",
       "path": "mass.useComponents",
       "label": "Mass model from the component table",
@@ -579,7 +615,19 @@
       "date": ""
     },
     {
-      "order": 49,
+      "order": 52,
+      "group": "Mass",
+      "path": "tires.mass_kg",
+      "label": "Tyre mass (each)",
+      "units": "kg",
+      "value": "5.44308",
+      "status": "confirmed",
+      "source": "Hoosier 2026 Spec Tire Catalog (metric), item 43167 row",
+      "note": "12 lb per tyre.",
+      "date": "2026-10-25"
+    },
+    {
+      "order": 53,
       "group": "Powertrain",
       "path": "powertrain.engine.dynoCsv",
       "label": "Unrestricted dyno curve (file)",
@@ -591,7 +639,7 @@
       "date": ""
     },
     {
-      "order": 50,
+      "order": 54,
       "group": "Powertrain",
       "path": "powertrain.driveline.primary_reduction",
       "label": "Primary reduction",
@@ -603,7 +651,7 @@
       "date": "2026-10-25"
     },
     {
-      "order": 51,
+      "order": 55,
       "group": "Powertrain",
       "path": "powertrain.driveline.gear_ratios(1)",
       "label": "Gear ratio, 1st",
@@ -615,7 +663,7 @@
       "date": "2026-10-25"
     },
     {
-      "order": 52,
+      "order": 56,
       "group": "Powertrain",
       "path": "powertrain.driveline.gear_ratios(2)",
       "label": "Gear ratio, 2nd",
@@ -627,7 +675,7 @@
       "date": "2026-10-25"
     },
     {
-      "order": 53,
+      "order": 57,
       "group": "Powertrain",
       "path": "powertrain.driveline.gear_ratios(3)",
       "label": "Gear ratio, 3rd",
@@ -639,7 +687,7 @@
       "date": "2026-10-25"
     },
     {
-      "order": 54,
+      "order": 58,
       "group": "Powertrain",
       "path": "powertrain.driveline.gear_ratios(4)",
       "label": "Gear ratio, 4th",
@@ -651,7 +699,7 @@
       "date": "2026-10-25"
     },
     {
-      "order": 55,
+      "order": 59,
       "group": "Powertrain",
       "path": "powertrain.driveline.gear_ratios(5)",
       "label": "Gear ratio, 5th",
@@ -663,7 +711,7 @@
       "date": "2026-10-25"
     },
     {
-      "order": 56,
+      "order": 60,
       "group": "Powertrain",
       "path": "powertrain.driveline.gear_ratios(6)",
       "label": "Gear ratio, 6th",
@@ -675,7 +723,7 @@
       "date": "2026-10-25"
     },
     {
-      "order": 57,
+      "order": 61,
       "group": "Powertrain",
       "path": "powertrain.engine.redline_rpm",
       "label": "Redline",
@@ -687,7 +735,7 @@
       "date": "2026-10-25"
     },
     {
-      "order": 58,
+      "order": 62,
       "group": "Powertrain",
       "path": "powertrain.engine.launch_rpm",
       "label": "Launch rpm (clutch slip)",
@@ -699,7 +747,7 @@
       "date": ""
     },
     {
-      "order": 59,
+      "order": 63,
       "group": "Powertrain",
       "path": "powertrain.driveline.final_drive",
       "label": "Final drive (chain)",
@@ -711,7 +759,7 @@
       "date": ""
     },
     {
-      "order": 60,
+      "order": 64,
       "group": "Powertrain",
       "path": "powertrain.engine.restrictor_d_mm",
       "label": "Restrictor diameter",
@@ -723,7 +771,7 @@
       "date": ""
     },
     {
-      "order": 61,
+      "order": 65,
       "group": "Powertrain",
       "path": "powertrain.engine.beta",
       "label": "Breathing factor beta",
@@ -735,7 +783,7 @@
       "date": ""
     },
     {
-      "order": 62,
+      "order": 66,
       "group": "Powertrain",
       "path": "powertrain.engine.restrictor_Cd",
       "label": "Restrictor discharge coefficient",
@@ -747,7 +795,7 @@
       "date": ""
     },
     {
-      "order": 63,
+      "order": 67,
       "group": "Powertrain",
       "path": "powertrain.engine.eta_rec",
       "label": "Diffuser pressure recovery",
@@ -759,7 +807,7 @@
       "date": ""
     },
     {
-      "order": 64,
+      "order": 68,
       "group": "Powertrain",
       "path": "powertrain.engine.pulse_factor",
       "label": "Pulsating-flow factor",
@@ -771,7 +819,7 @@
       "date": ""
     },
     {
-      "order": 65,
+      "order": 69,
       "group": "Powertrain",
       "path": "powertrain.driveline.final_drive",
       "label": "Final drive ratio",
@@ -783,7 +831,7 @@
       "date": ""
     },
     {
-      "order": 66,
+      "order": 70,
       "group": "Powertrain",
       "path": "powertrain.driveline.diff_torque_bias_ratio",
       "label": "Differential torque bias ratio",
@@ -795,7 +843,7 @@
       "date": ""
     },
     {
-      "order": 67,
+      "order": 71,
       "group": "Powertrain",
       "path": "powertrain.driveline.frontSprocketTeeth",
       "label": "Front sprocket teeth",
@@ -807,7 +855,7 @@
       "date": ""
     },
     {
-      "order": 68,
+      "order": 72,
       "group": "Powertrain",
       "path": "powertrain.driveline.rearSprocketTeeth",
       "label": "Rear sprocket teeth",
@@ -819,7 +867,7 @@
       "date": ""
     },
     {
-      "order": 69,
+      "order": 73,
       "group": "Powertrain",
       "path": "powertrain.driveline.chainPitch_mm",
       "label": "Chain pitch",
@@ -831,7 +879,7 @@
       "date": ""
     },
     {
-      "order": 70,
+      "order": 74,
       "group": "Powertrain",
       "path": "powertrain.driveline.chainCentreTarget_mm",
       "label": "Sprocket centre distance (target)",
@@ -843,7 +891,7 @@
       "date": ""
     },
     {
-      "order": 71,
+      "order": 75,
       "group": "Powertrain",
       "path": "powertrain.driveline.shift_cut_s",
       "label": "Gearshift torque cut",
@@ -855,7 +903,7 @@
       "date": ""
     },
     {
-      "order": 72,
+      "order": 76,
       "group": "Powertrain",
       "path": "powertrain.driveline.driveline_efficiency",
       "label": "Driveline efficiency",
@@ -867,7 +915,7 @@
       "date": ""
     },
     {
-      "order": 73,
+      "order": 77,
       "group": "Tires",
       "path": "tires.pDy1",
       "label": "Tyre peak lateral mu at Fz0",
@@ -879,7 +927,7 @@
       "date": ""
     },
     {
-      "order": 74,
+      "order": 78,
       "group": "Tires",
       "path": "tires.pDy2",
       "label": "Tyre lateral load sensitivity",
@@ -891,7 +939,7 @@
       "date": ""
     },
     {
-      "order": 75,
+      "order": 79,
       "group": "Tires",
       "path": "tires.pDx1",
       "label": "Tyre peak longitudinal mu at Fz0",
@@ -903,7 +951,7 @@
       "date": ""
     },
     {
-      "order": 76,
+      "order": 80,
       "group": "Tires",
       "path": "tires.pDx2",
       "label": "Tyre longitudinal load sensitivity",
@@ -915,7 +963,7 @@
       "date": ""
     },
     {
-      "order": 77,
+      "order": 81,
       "group": "Tires",
       "path": "tires.pKy1",
       "label": "Tyre cornering stiffness factor",
@@ -927,7 +975,7 @@
       "date": ""
     },
     {
-      "order": 78,
+      "order": 82,
       "group": "Tires",
       "path": "tires.pVy3",
       "label": "Tyre camber thrust coefficient",
@@ -939,7 +987,7 @@
       "date": ""
     },
     {
-      "order": 79,
+      "order": 83,
       "group": "Tires",
       "path": "tires.Fz0",
       "label": "Tyre nominal load",
@@ -951,19 +999,19 @@
       "date": ""
     },
     {
-      "order": 80,
+      "order": 84,
       "group": "Tires",
       "path": "tires.verticalRate_Npmm",
       "label": "Tyre vertical rate",
       "units": "N/mm",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "In series with the wheel rate for ride frequency.",
-      "date": ""
+      "value": "135",
+      "status": "candidate",
+      "source": "Hoosier spring-rate data, 20.0x7.5-13 (43167) R20 on a 7 in rim, preload 0",
+      "note": "Static spring rate 738 / 786 / 827 lb/in at 14 / 16 / 18 psi under 200 lb (129 / 138 / 145 N/mm); 816-905 lb/in under 300 lb. 135 N/mm = ~15 psi at an FSAE corner load. Same carcass as R35B.",
+      "date": "2026-10-25"
     },
     {
-      "order": 81,
+      "order": 85,
       "group": "Tires",
       "path": "tires.rollingResistanceCoeff",
       "label": "Rolling resistance coefficient",
@@ -975,7 +1023,7 @@
       "date": ""
     },
     {
-      "order": 82,
+      "order": 86,
       "group": "Tires",
       "path": "tires.thermal.optimum_C",
       "label": "Tyre optimum temperature",
@@ -987,7 +1035,7 @@
       "date": ""
     },
     {
-      "order": 83,
+      "order": 87,
       "group": "Tires",
       "path": "tires.thermal.width_C",
       "label": "Tyre grip bell half-width",
@@ -999,7 +1047,7 @@
       "date": ""
     },
     {
-      "order": 84,
+      "order": 88,
       "group": "Tires",
       "path": "tires.thermal.gripLoss",
       "label": "Tyre grip loss at +- width",
@@ -1011,7 +1059,7 @@
       "date": ""
     },
     {
-      "order": 85,
+      "order": 89,
       "group": "Tires",
       "path": "tires.thermal.heatCapacity_JpK",
       "label": "Tyre thermal mass",
@@ -1023,7 +1071,7 @@
       "date": ""
     },
     {
-      "order": 86,
+      "order": 90,
       "group": "Tires",
       "path": "tires.thermal.convection0_WpK",
       "label": "Tyre cooling at rest",
@@ -1035,7 +1083,7 @@
       "date": ""
     },
     {
-      "order": 87,
+      "order": 91,
       "group": "Chassis",
       "path": "chassis.frontHoopX_mm",
       "label": "Front hoop X",
@@ -1047,7 +1095,7 @@
       "date": ""
     },
     {
-      "order": 88,
+      "order": 92,
       "group": "Chassis",
       "path": "chassis.mainHoopX_mm",
       "label": "Main hoop X",
@@ -1059,7 +1107,7 @@
       "date": ""
     },
     {
-      "order": 89,
+      "order": 93,
       "group": "Chassis",
       "path": "chassis.sideHalfWidth_mm",
       "label": "Side structure half-width",
@@ -1071,7 +1119,7 @@
       "date": ""
     },
     {
-      "order": 90,
+      "order": 94,
       "group": "Chassis",
       "path": "chassis.lowerSISHeight_mm",
       "label": "Lower SIS height above ground",
@@ -1083,7 +1131,7 @@
       "date": ""
     },
     {
-      "order": 91,
+      "order": 95,
       "group": "Chassis",
       "path": "chassis.sisHeight_mm",
       "label": "Side-impact structure height",
@@ -1095,7 +1143,7 @@
       "date": ""
     },
     {
-      "order": 92,
+      "order": 96,
       "group": "Chassis",
       "path": "chassis.pickupStandoff_mm(1)",
       "label": "Pickup standoff, min",
@@ -1107,7 +1155,7 @@
       "date": ""
     },
     {
-      "order": 93,
+      "order": 97,
       "group": "Chassis",
       "path": "chassis.pickupStandoff_mm(2)",
       "label": "Pickup standoff, max",
@@ -1119,7 +1167,7 @@
       "date": ""
     },
     {
-      "order": 94,
+      "order": 98,
       "group": "Chassis",
       "path": "chassis.massPerStiffness_kgPerNmDeg",
       "label": "Frame mass per torsional stiffness",
@@ -1131,7 +1179,7 @@
       "date": ""
     },
     {
-      "order": 95,
+      "order": 99,
       "group": "Chassis",
       "path": "chassis.torsionalStiffness_NmPerDeg",
       "label": "Chassis torsional stiffness",
@@ -1143,7 +1191,7 @@
       "date": ""
     },
     {
-      "order": 96,
+      "order": 100,
       "group": "Steering",
       "path": "steering.rackTravel_mm",
       "label": "Rack travel, lock to lock",
@@ -1155,7 +1203,7 @@
       "date": ""
     },
     {
-      "order": 97,
+      "order": 101,
       "group": "Steering",
       "path": "steering.steerOuterDegPerG",
       "label": "Target outer steer per g",
@@ -1167,7 +1215,7 @@
       "date": ""
     },
     {
-      "order": 98,
+      "order": 102,
       "group": "Steering",
       "path": "steering.rackMmPerTurn",
       "label": "Rack travel per handwheel turn",
@@ -1179,7 +1227,7 @@
       "date": ""
     },
     {
-      "order": 99,
+      "order": 103,
       "group": "Steering",
       "path": "steering.wheelDiameter_mm",
       "label": "Handwheel diameter",
@@ -1191,7 +1239,7 @@
       "date": ""
     },
     {
-      "order": 100,
+      "order": 104,
       "group": "Steering",
       "path": "steering.wheelCentre_mm(1)",
       "label": "Handwheel centre X",
@@ -1203,7 +1251,7 @@
       "date": ""
     },
     {
-      "order": 101,
+      "order": 105,
       "group": "Steering",
       "path": "steering.wheelCentre_mm(3)",
       "label": "Handwheel centre Z",
@@ -1215,7 +1263,7 @@
       "date": ""
     },
     {
-      "order": 102,
+      "order": 106,
       "group": "Steering",
       "path": "steering.efficiency",
       "label": "Steering mechanical efficiency",
@@ -1227,7 +1275,7 @@
       "date": ""
     },
     {
-      "order": 103,
+      "order": 107,
       "group": "Steering",
       "path": "steering.freePlay_deg",
       "label": "Steering free play (declared)",
@@ -1239,7 +1287,7 @@
       "date": ""
     },
     {
-      "order": 104,
+      "order": 108,
       "group": "Steering",
       "path": "steering.rackAheadOfFrontHoop",
       "label": "Rack ahead of the front hoop",
@@ -1251,7 +1299,7 @@
       "date": ""
     },
     {
-      "order": 105,
+      "order": 109,
       "group": "Steering",
       "path": "steering.stiffness_NmPerDeg",
       "label": "Steering system stiffness",
@@ -1263,7 +1311,7 @@
       "date": ""
     },
     {
-      "order": 106,
+      "order": 110,
       "group": "Brakes",
       "path": "brakes.pedalForceMax_N",
       "label": "Max pedal force",
@@ -1275,7 +1323,7 @@
       "date": ""
     },
     {
-      "order": 107,
+      "order": 111,
       "group": "Brakes",
       "path": "brakes.pedalRatio",
       "label": "Pedal ratio",
@@ -1287,7 +1335,7 @@
       "date": ""
     },
     {
-      "order": 108,
+      "order": 112,
       "group": "Brakes",
       "path": "brakes.MCBore_in",
       "label": "Master cylinder bore",
@@ -1299,7 +1347,7 @@
       "date": ""
     },
     {
-      "order": 109,
+      "order": 113,
       "group": "Brakes",
       "path": "brakes.padMu",
       "label": "Pad friction coefficient",
@@ -1311,7 +1359,7 @@
       "date": ""
     },
     {
-      "order": 110,
+      "order": 114,
       "group": "Brakes",
       "path": "brakes.rotorDiam_in",
       "label": "Rotor diameter",
@@ -1323,7 +1371,7 @@
       "date": ""
     },
     {
-      "order": 111,
+      "order": 115,
       "group": "Structure",
       "path": "structure.safetyFactor",
       "label": "Structure safety factor",
@@ -1335,7 +1383,7 @@
       "date": ""
     },
     {
-      "order": 112,
+      "order": 116,
       "group": "Structure",
       "path": "structure.loadFactors.bumpG",
       "label": "Bump load case",
@@ -1347,7 +1395,7 @@
       "date": ""
     },
     {
-      "order": 113,
+      "order": 117,
       "group": "Structure",
       "path": "structure.loadFactors.curbVerticalG",
       "label": "Curb strike, vertical",
@@ -1359,7 +1407,7 @@
       "date": ""
     },
     {
-      "order": 114,
+      "order": 118,
       "group": "Structure",
       "path": "structure.loadFactors.curbLateralG",
       "label": "Curb strike, lateral",
@@ -1371,7 +1419,7 @@
       "date": ""
     },
     {
-      "order": 115,
+      "order": 119,
       "group": "Structure",
       "path": "structure.loadFactors.ggvMargin",
       "label": "Lap-sim peak multiplier",
@@ -1383,7 +1431,7 @@
       "date": ""
     },
     {
-      "order": 116,
+      "order": 120,
       "group": "Structure",
       "path": "structure.bucklingK",
       "label": "Buckling effective-length factor",
@@ -1395,7 +1443,7 @@
       "date": ""
     },
     {
-      "order": 117,
+      "order": 121,
       "group": "Structure",
       "path": "structure.compliance.rodEndStiffness_Npmm",
       "label": "Rod-end radial stiffness",
@@ -1407,7 +1455,7 @@
       "date": ""
     },
     {
-      "order": 118,
+      "order": 122,
       "group": "Structure",
       "path": "structure.compliance.pickupStiffness_Npmm",
       "label": "Chassis pickup tab stiffness",
@@ -1419,7 +1467,7 @@
       "date": ""
     },
     {
-      "order": 119,
+      "order": 123,
       "group": "Structure",
       "path": "structure.compliance.uprightStiffness_Npmm",
       "label": "Upright stiffness at the joints",
@@ -1431,7 +1479,7 @@
       "date": ""
     },
     {
-      "order": 120,
+      "order": 124,
       "group": "Setup",
       "path": "setup.springRateFront_Npmm",
       "label": "Spring rate, front",
@@ -1443,7 +1491,7 @@
       "date": ""
     },
     {
-      "order": 121,
+      "order": 125,
       "group": "Setup",
       "path": "setup.springRateRear_Npmm",
       "label": "Spring rate, rear",
@@ -1455,7 +1503,7 @@
       "date": ""
     },
     {
-      "order": 122,
+      "order": 126,
       "group": "Setup",
       "path": "setup.arbFront_NmPerDeg",
       "label": "Anti-roll bar, front",
@@ -1467,7 +1515,7 @@
       "date": ""
     },
     {
-      "order": 123,
+      "order": 127,
       "group": "Setup",
       "path": "setup.arbRear_NmPerDeg",
       "label": "Anti-roll bar, rear",
@@ -1479,7 +1527,7 @@
       "date": ""
     },
     {
-      "order": 124,
+      "order": 128,
       "group": "Setup",
       "path": "setup.arbArm_mm",
       "label": "ARB lever arm",
@@ -1491,7 +1539,7 @@
       "date": ""
     },
     {
-      "order": 125,
+      "order": 129,
       "group": "Setup",
       "path": "setup.arbBarLength_mm",
       "label": "ARB torsion length",
@@ -1503,7 +1551,7 @@
       "date": ""
     },
     {
-      "order": 126,
+      "order": 130,
       "group": "Setup",
       "path": "setup.arbMotionRatio",
       "label": "ARB motion ratio",
@@ -1515,7 +1563,7 @@
       "date": ""
     },
     {
-      "order": 127,
+      "order": 131,
       "group": "Setup",
       "path": "setup.staticCamberFront_deg",
       "label": "Static camber, front",
@@ -1527,7 +1575,7 @@
       "date": ""
     },
     {
-      "order": 128,
+      "order": 132,
       "group": "Setup",
       "path": "setup.staticCamberRear_deg",
       "label": "Static camber, rear",
@@ -1539,7 +1587,7 @@
       "date": ""
     },
     {
-      "order": 129,
+      "order": 133,
       "group": "Setup",
       "path": "setup.staticToeFront_deg",
       "label": "Static toe, front (per wheel)",
@@ -1551,7 +1599,7 @@
       "date": ""
     },
     {
-      "order": 130,
+      "order": 134,
       "group": "Setup",
       "path": "setup.staticToeRear_deg",
       "label": "Static toe, rear (per wheel)",
@@ -1563,7 +1611,7 @@
       "date": ""
     },
     {
-      "order": 131,
+      "order": 135,
       "group": "Setup",
       "path": "setup.brakeBiasFront",
       "label": "Brake bias, front",
@@ -1575,7 +1623,7 @@
       "date": ""
     },
     {
-      "order": 132,
+      "order": 136,
       "group": "Setup",
       "path": "setup.rideHeightCompressionFrac",
       "label": "Damper compression at ride",
@@ -1587,7 +1635,7 @@
       "date": ""
     },
     {
-      "order": 133,
+      "order": 137,
       "group": "Setup",
       "path": "setup.damper.LSClicksFromClosed",
       "label": "Damper low-speed clicks",
@@ -1599,7 +1647,7 @@
       "date": ""
     },
     {
-      "order": 134,
+      "order": 138,
       "group": "Setup",
       "path": "setup.damper.HSTurnsFromOpen",
       "label": "Damper high-speed turns",
@@ -1611,7 +1659,7 @@
       "date": ""
     },
     {
-      "order": 135,
+      "order": 139,
       "group": "Design",
       "path": "design.apexAngleRange_deg(1)",
       "label": "Wishbone apex angle, min",
@@ -1623,7 +1671,7 @@
       "date": ""
     },
     {
-      "order": 136,
+      "order": 140,
       "group": "Design",
       "path": "design.apexAngleRange_deg(2)",
       "label": "Wishbone apex angle, max",
@@ -1635,7 +1683,7 @@
       "date": ""
     },
     {
-      "order": 137,
+      "order": 141,
       "group": "Design",
       "path": "design.maxPivotInclination_deg",
       "label": "Pivot axis inclination, max",
@@ -1647,7 +1695,7 @@
       "date": ""
     },
     {
-      "order": 138,
+      "order": 142,
       "group": "Design",
       "path": "design.kingpinLengthMin_mm",
       "label": "Kingpin length, min",
@@ -1659,7 +1707,7 @@
       "date": ""
     },
     {
-      "order": 139,
+      "order": 143,
       "group": "Design",
       "path": "design.maxHeaveCamber_deg",
       "label": "Heave camber limit",
@@ -1671,7 +1719,7 @@
       "date": ""
     },
     {
-      "order": 140,
+      "order": 144,
       "group": "Design",
       "path": "design.minGroundClearance_mm",
       "label": "Suspension ground clearance, min",
@@ -1683,7 +1731,7 @@
       "date": ""
     },
     {
-      "order": 141,
+      "order": 145,
       "group": "Design",
       "path": "design.tyreClearance_mm",
       "label": "Link-to-tyre clearance, min",
@@ -1695,7 +1743,7 @@
       "date": ""
     },
     {
-      "order": 142,
+      "order": 146,
       "group": "Design",
       "path": "design.rideFreqTarget_Hz(1)",
       "label": "Ride frequency target, front",
@@ -1707,7 +1755,7 @@
       "date": ""
     },
     {
-      "order": 143,
+      "order": 147,
       "group": "Design",
       "path": "design.rideFreqTarget_Hz(2)",
       "label": "Ride frequency target, rear",
@@ -1719,7 +1767,7 @@
       "date": ""
     },
     {
-      "order": 144,
+      "order": 148,
       "group": "Design",
       "path": "design.rollGradientTarget_degPerG",
       "label": "Roll gradient target",
@@ -1731,7 +1779,7 @@
       "date": ""
     },
     {
-      "order": 145,
+      "order": 149,
       "group": "Aero",
       "path": "aero.CL",
       "label": "Aero CL*A",
@@ -1743,7 +1791,7 @@
       "date": ""
     },
     {
-      "order": 146,
+      "order": 150,
       "group": "Aero",
       "path": "aero.CD",
       "label": "Aero CD*A",
@@ -1755,7 +1803,7 @@
       "date": ""
     },
     {
-      "order": 147,
+      "order": 151,
       "group": "Aero",
       "path": "aero.CoP_front_frac",
       "label": "Centre of pressure, front share",
@@ -1767,7 +1815,7 @@
       "date": ""
     },
     {
-      "order": 148,
+      "order": 152,
       "group": "Aero",
       "path": "aero.pitch_sensitivity_CL_per_g",
       "label": "CL pitch sensitivity",
@@ -1779,7 +1827,7 @@
       "date": ""
     },
     {
-      "order": 149,
+      "order": 153,
       "group": "Aero",
       "path": "aero.rideHeightFront_mm",
       "label": "Static ride height, front",
@@ -1791,7 +1839,7 @@
       "date": ""
     },
     {
-      "order": 150,
+      "order": 154,
       "group": "Aero",
       "path": "aero.rideHeightRear_mm",
       "label": "Static ride height, rear",
@@ -1803,7 +1851,7 @@
       "date": ""
     },
     {
-      "order": 151,
+      "order": 155,
       "group": "Aero",
       "path": "aero.rearWing.angle_deg",
       "label": "Rear wing angle",
@@ -1815,7 +1863,7 @@
       "date": ""
     },
     {
-      "order": 152,
+      "order": 156,
       "group": "Aero",
       "path": "aero.map.enabled",
       "label": "Use the ride-height map",
@@ -1827,7 +1875,7 @@
       "date": ""
     },
     {
-      "order": 153,
+      "order": 157,
       "group": "Driver",
       "path": "driver.skill",
       "label": "Driver skill",
@@ -1839,7 +1887,7 @@
       "date": ""
     },
     {
-      "order": 154,
+      "order": 158,
       "group": "Driver",
       "path": "driver.previewTime_s",
       "label": "Driver steering preview",
@@ -1851,7 +1899,7 @@
       "date": ""
     },
     {
-      "order": 155,
+      "order": 159,
       "group": "Driver",
       "path": "driver.steerRateMax_degps",
       "label": "Handwheel rate limit",
@@ -1863,7 +1911,7 @@
       "date": ""
     },
     {
-      "order": 156,
+      "order": 160,
       "group": "Driver",
       "path": "driver.reactionDelay_s",
       "label": "Driver reaction lag",
@@ -1875,7 +1923,7 @@
       "date": ""
     },
     {
-      "order": 157,
+      "order": 161,
       "group": "Numerics",
       "path": "ref.latAccel_g",
       "label": "Reference lateral g",
@@ -1887,7 +1935,7 @@
       "date": ""
     },
     {
-      "order": 158,
+      "order": 162,
       "group": "Numerics",
       "path": "sim.n_loops",
       "label": "Closed-track solver passes",
@@ -1899,7 +1947,7 @@
       "date": ""
     },
     {
-      "order": 159,
+      "order": 163,
       "group": "Numerics",
       "path": "sim.mesh_m",
       "label": "Track mesh",
@@ -1911,7 +1959,7 @@
       "date": ""
     },
     {
-      "order": 160,
+      "order": 164,
       "group": "Numerics",
       "path": "sim.racingLine.enabled",
       "label": "Drive the racing line",
@@ -1923,7 +1971,7 @@
       "date": ""
     },
     {
-      "order": 161,
+      "order": 165,
       "group": "Numerics",
       "path": "sim.racingLine.margin_m",
       "label": "Racing-line edge margin",
@@ -1935,7 +1983,7 @@
       "date": ""
     },
     {
-      "order": 162,
+      "order": 166,
       "group": "Numerics",
       "path": "sim.racingLine.maxIter",
       "label": "Racing-line passes",

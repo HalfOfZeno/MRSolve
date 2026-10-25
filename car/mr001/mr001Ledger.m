@@ -9,6 +9,10 @@ function varargout = mr001Ledger(action, varargin)
 %                                     back to UNCONFIRMED; old file kept as
 %                                     ledger_<timestamp>.json)
 %   mr001Ledger('save', L)            write it back
+%   L = mr001Ledger('add', group, path, label, units, note)
+%                                     add an input row the ledger did not
+%                                     have (status unconfirmed), kept in
+%                                     walk order; no-op if the path exists
 %   [car, L] = mr001Ledger('apply', car)   put every confirmed / candidate
 %                                     value onto the car struct
 %   f = mr001Ledger('file')           its path: reports/MR001/ledger.json
@@ -43,6 +47,15 @@ switch lower(action)
         varargout{1} = L;
     case 'save'
         writeLedger(f, varargin{1});
+    case 'add'
+        L = mr001Ledger('load');
+        [group, path, label, units, note] = varargin{1:5};
+        if ~any(strcmp(L.path, path))
+            L(end+1, :) = {0, {group}, {path}, {label}, {units}, {''}, {'unconfirmed'}, {''}, {note}, {''}};
+            L = reorder(L);
+            writeLedger(f, L);
+        end
+        varargout{1} = L;
     case 'apply'
         car = varargin{1};
         L = mr001Ledger('load');
@@ -71,11 +84,13 @@ end
 
 function L = freshLedger()
 R = carRegistry();
-groupOrder = {'Identity', 'Geometry', 'Mass', 'Powertrain', 'Tires', 'Chassis', 'Steering', ...
-              'Brakes', 'Structure', 'Setup', 'Design', 'Aero', 'Driver', 'Numerics'};
 rows = {};   % group, path, label, units, status, note
 % ---- MR001-only rows: identity and the inputs the registry does not list ----
 rows(end+1, :) = {'Identity',   'tires.identity',                       'Tyre (make / size / compound)',    '-', 'unconfirmed', 'No TTC data: the prior tires/tire_params_prior.m is a Hoosier-class slick. Confirm the tyre the team will run.'};
+rows(end+1, :) = {'Geometry',   'tires.unloadedDiameter_mm',            'Tyre unloaded diameter',           'mm', 'unconfirmed', 'Catalogue approx. diameter of the chosen tyre; the loaded radius geometry.wheelRadius_m is DERIVED from it, the vertical rate and the static corner load (carMR001).'};
+rows(end+1, :) = {'Geometry',   'tires.treadWidth_mm',                  'Tyre tread width',                 'mm', 'unconfirmed', 'Catalogue tread width (contact-patch width proxy).'};
+rows(end+1, :) = {'Geometry',   'tires.rimWidth_in',                    'Rim width',                        'in', 'unconfirmed', 'The rim the section width was measured on; Hoosier lists a recommended range per tyre.'};
+rows(end+1, :) = {'Mass',       'tires.mass_kg',                        'Tyre mass (each)',                 'kg', 'unconfirmed', 'Catalogue weight; feeds the wheel-assembly rows of the component table.'};
 rows(end+1, :) = {'Identity',   'powertrain.engine.identity',           'Engine (model / year)',            '-', 'unconfirmed', 'The suite assumes a 2006 CBR600RR (PC37). Gear ratios, dyno curve and redline all hang on the model year.'};
 rows(end+1, :) = {'Identity',   'setup.damper.model',                   'Damper',                           '-', 'unconfirmed', 'Ohlins TTX25 MkII FSAE 200/57 (vendor data in the suite).'};
 rows(end+1, :) = {'Identity',   'steering.rackModel',                   'Steering rack',                    '-', 'unconfirmed', 'Narrco 15T (87.88 mm/turn) in the suite.'};
@@ -115,12 +130,19 @@ for k = 1:height(R)
     rows(end+1, :) = {char(R.group(k)), p, char(R.label(k)), char(R.units(k)), st, char(R.tip(k))}; %#ok<AGROW>
 end
 n = size(rows, 1);
-[~, gi] = ismember(rows(:, 1), groupOrder);
-gi(gi == 0) = numel(groupOrder) + 1;
-order = gi * 1000 + (1:n)';
-L = table(order, rows(:, 1), rows(:, 2), rows(:, 3), rows(:, 4), repmat({''}, n, 1), rows(:, 5), ...
+L = table(zeros(n, 1), rows(:, 1), rows(:, 2), rows(:, 3), rows(:, 4), repmat({''}, n, 1), rows(:, 5), ...
           repmat({''}, n, 1), rows(:, 6), repmat({''}, n, 1), ...
           'VariableNames', {'order', 'group', 'path', 'label', 'units', 'value', 'status', 'source', 'note', 'date'});
+L = reorder(L);
+end
+
+function L = reorder(L)
+% walk order: by group, then by the order the rows were entered
+groupOrder = {'Identity', 'Geometry', 'Mass', 'Powertrain', 'Tires', 'Chassis', 'Steering', ...
+              'Brakes', 'Structure', 'Setup', 'Design', 'Aero', 'Driver', 'Numerics'};
+[~, gi] = ismember(L.group, groupOrder);
+gi(gi == 0) = numel(groupOrder) + 1;
+L.order = gi * 1000 + (1:height(L))';
 L = sortrows(L, 'order');
 L.order = (1:height(L))';
 end
