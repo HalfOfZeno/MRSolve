@@ -17,7 +17,18 @@ function [carOut, S] = stageChassis(car, ctx, opts)
 %     opts.massPerStiffness   kg per N m/deg (default car.chassis.massPerStiffness_kgPerNmDeg)
 %     opts.reference_NmPerDeg the stiffness the mass table was weighed at
 %                             (default: the car's own finite value, else 1200)
-%   S.grid, S.points, S.mass_kg, S.best, S.knee (marginalReturns), S.lines, S.accepted
+%     opts.chassisMinRatio    FLOOR: the stiffness may not be chosen below this
+%                             multiple of the total axle roll stiffness
+%                             (default 3; 0 = no floor). Points cannot see
+%                             what a soft frame costs - the 24 Oct run on the
+%                             fresh car picked the SOFTEST frame because the
+%                             only priced effect was its mass - so the handling
+%                             criterion is enforced as a constraint: the bars
+%                             must move the balance as calculated (Milliken ch.
+%                             18 / Deakin 2000: Kc >= 3-5 x (Kf + Kr)). Above
+%                             the floor, points + mass decide.
+%   S.grid, S.points, S.mass_kg, S.best, S.knee (marginalReturns), S.lines, S.accepted,
+%   S.floor_NmPerDeg, S.bestUnconstrained
 if nargin < 3 || isempty(opts), opts = struct(); end
 prog = getfield_or(opts, 'progress', @(f, m) []);
 grid = getfield_or(opts, 'chassisGrid', ternary(getfield_or(opts, 'quick', false), [800 1600 3000 inf], [600 900 1200 1600 2200 3000 4000 inf]));
@@ -32,10 +43,17 @@ for k = 1:numel(grid)
     pts(k) = robustPoints(c, ctx);
     mass(k) = c.mass.total_kg;
 end
-[pBest, iBest] = max(pts);
+minRatio = getfield_or(opts, 'chassisMinRatio', 3);
+floorK = minRatio * Kphi;
+ok = grid >= floorK;
+if ~any(ok), ok(end) = true; end                       % the grid never reaches the floor: keep the stiffest
+[~, iUnc] = max(pts);
+pOk = pts; pOk(~ok) = -inf;
+[pBest, iBest] = max(pOk);
 carOut = applyStiffness(car, grid(iBest), ref, kgPer);
 S = struct('grid', grid, 'points', pts, 'mass_kg', mass, 'best', grid(iBest), 'pointsBest', pBest, ...
-    'Kc0', Kc0, 'KphiTotal_NmPerDeg', Kphi, 'massPerStiffness', kgPer, 'accepted', true, 'lines', {{}});
+    'Kc0', Kc0, 'KphiTotal_NmPerDeg', Kphi, 'massPerStiffness', kgPer, 'accepted', true, 'lines', {{}}, ...
+    'floor_NmPerDeg', floorK, 'bestUnconstrained', grid(iUnc));
 % the knee on the finite part of the grid (marginalReturns on the same objective)
 fin = isfinite(grid);
 if nnz(fin) >= 4 && exist('marginalReturns', 'file')
@@ -50,8 +68,12 @@ if nnz(fin) >= 4 && exist('marginalReturns', 'file')
 else
     S.knee = NaN; S.plateau = NaN;
 end
-S.note = sprintf('best %s N m/deg (%.1f pts, %.1f kg); knee %.0f, plateau %.0f N m/deg; %.1fx the axle roll stiffness %.0f N m/deg', ...
-    num2str(S.best), pBest, mass(iBest), S.knee, S.plateau, S.best / Kphi, Kphi);
+S.note = sprintf('best %s N m/deg (%.1f pts, %.1f kg) above the handling floor %.0f (%gx the axle roll stiffness %.0f N m/deg); knee %.0f, plateau %.0f N m/deg', ...
+    num2str(S.best), pBest, mass(iBest), floorK, minRatio, Kphi, S.knee, S.plateau);
+if iUnc ~= iBest
+    S.note = sprintf('%s; points alone would pick %s N m/deg (%.1f pts) - below the floor, i.e. the QSS cannot see what a soft frame costs', ...
+        S.note, num2str(grid(iUnc)), pts(iUnc));
+end
 S.lines = {['chassis: ' S.note]};
 for k = 1:numel(grid), S.lines{end+1} = sprintf('  Kc %6s N m/deg  mass %6.1f kg  points %7.2f', num2str(grid(k)), mass(k), pts(k)); end %#ok<AGROW>
 end

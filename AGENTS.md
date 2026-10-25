@@ -46,6 +46,15 @@ is still read-only history you can restore from, and new retirements can be git-
 The suite already does a great deal of (1) and (2) above; the gap to the vision is mostly
 **real data replacing placeholders**, **finishing the ranked optimizer polish**, and **the dashboard/UX layer**.
 
+**MR001 (25 Oct 2026) — the current iteration.** The team discarded every earlier suspension geometry (v6, the 24 Oct
+"fresh" design, the 2026-09 placeholders). `carMR001()` is the car to work on from now on: geometry inputs are inputs, the
+hardpoints are a generic seed built from them (`car/mr001/mr001Seed.m`, NOT a design), and **every input parameter is walked
+through and confirmed with the team one by one** through the ledger `reports/MR001/ledger.json` (`mr001Status`,
+`mr001Confirm(path, value, source)`, `mr001Ledger`). `carDefault()` (v6) stays as the regression fixture of the tests and of every
+stored result; do not "fix" its numbers — record the real ones in the ledger. Confirmed so far: engine = 2006 CBR600RR (PC37);
+candidate: the PC37 gearbox (primary 2.111; 2.667 / 1.938 / 1.611 / 1.409 / 1.261 / 1.167) — the suite's old ratios were not a
+CBR600RR's (CHANGELOG 25 Oct).
+
 ---
 
 ## 2. What the suite is (one-paragraph model)
@@ -283,6 +292,11 @@ most accept `opts.progress = @(frac,msg)`. A `[]` car means `carDefault()`.
   returns: `s, V, t, lat_g, long_g, ax, throttle, brake, rpm, gear, Fz_front/rear, lap_time, top_speed, length`.
 
 ### Car
+- `carMR001([opts]) -> car` — the MR001 iteration (25 Oct 2026): seed geometry from the inputs + every ledger value; `opts.applyLedger=false` = bare seed.
+  A designed geometry saved as `reports/MR001/MR001_geometry.mat` (`hpFront, hpRear, label`) replaces the seed.
+- `mr001Status([mode, group])` — `'summary'|'next'|'list'|'xlsx'`; `mr001Confirm(path, value, source[, note, status]) -> [car, L]`;
+  `mr001Ledger('load'|'reset'|'save'|'apply'|'file')`; `mr001Set(car, path, value)` (registry paths + `mass.components(k).field`).
+  Ledger status: `unconfirmed | candidate | confirmed | output`. Tests point `MR001_LEDGER` (env var) at a scratch file.
 - `carDerive(car, level, force) -> car` — solves kinematics → `car.derived` (cached); `level` `'quick'|'standard'|'full'`, `force` ignores cache.
   car.derived: `sweepFront/Rear, handoff, LLTD_front, rollGradient_degPerG, rcHeightFront/Rear_m, rollCamberCoeff*, rollSteer*, motionRatio*, wheelRate*, Kphi*, rideFreq*, strokeFront/Rear, chassisSIS, packagingFront/Rear, rules, key/level/timestamp`.
 
@@ -331,6 +345,10 @@ most accept `opts.progress = @(frac,msg)`. A `[]` car means `carDefault()`.
 - `chassisComplianceLLTD(Kf, Kr, Kc, a_f) -> [LLTD_front_eff, info]` — three-spring chassis-in-series model (vd/); `inf` -> `Kf/(Kf+Kr)`, `0` -> `a_f`; used by `carDerive` (`derived.LLTD_front` vs `derived.LLTD_front_rigid`, `derived.chassisCompliance`).
 
 ### Powertrain
+- `shift_schedule(ep, dl, r_wheel[, hyst]) -> S` — held-gear shift logic (25 Oct 2026): `S.V_up(g)` upshift speeds at the force crossover,
+  `S.step(gPrev, V)` with hysteresis (downshift below `hyst`·V_up(g−1), default 0.85), `S.trace(V, closed)`, `S.rpm(V, gear)`.
+  `forward_integration` charges `driveline.shift_cut_s` of coasting per upshift of this schedule (`driveline.shiftCutInQSS`, default true)
+  and reports gear / rpm telemetry from it. The FORCE still comes from `wheel_force_at_speed`'s per-node optimum.
 - `optimizeDriveline(car, opts) -> [carOut, result]` — chain final drive as integer sprockets on event points.
   opts: `events, bench, nRatio(9), front(12:15), rear(32:56), V_grid, tracks, fixed`.
   result: `ratioScan, pairs, best, J0, J, times0, times, accepted(false ⇒ baseline; candidate in candidateJ/candidateTimes), report, time_s`.
@@ -470,6 +488,12 @@ mapping and a whole-box restart path; it reads as un-optimized rather than merel
 ## 12. Open design decisions (waiting on the team, not bugs)
 
 These are surfaced BY the suite; they block design progress, not the code:
+- **MR001 ledger walk (25 Oct 2026)** — 125 inputs, 1 confirmed, 8 candidates. The walk order is in `mr001Status`; the first
+  batch the team owes is identity + geometry (tyre make / size, wheelbase, tracks, wheel radius, rim) and the component masses.
+- **Chassis torsional-stiffness target** cannot come from lap-time points (the 24 Oct run picked the softest frame: only the mass was
+  priced, and the gain did not survive the tyre box). `stageChassis` now enforces the handling floor `chassisMinRatio` × (Kf+Kr)
+  (default 3 → ~1600 N·m/deg on the fresh car); above it, points + mass decide. Same for pickup-tab / steering stiffness: set by the
+  compliance-steer budget, not by points (CHANGELOG 25 Oct).
 - **Rack travel / lock-to-lock — DECIDED 24 Oct 2026: 1.2 turns (105.5 mm), tag TARGET.** Basis: FSAE practice 0.9–1.5 turns; Smith ch. 3
   (~2 turns / 16:1 the slowest workable, faster is better); hairpin D.11.1.1.d ~22°. The ranked optimizer sizes the steering arm to it.
   Revisit only if the fresh geometry cannot reach the hairpin within it (the run's rules table says).

@@ -30,6 +30,7 @@ dl.n_gears = numel(dl.gear_ratios);
 % launch clutch is slipping (engine decoupled from the wheels).
 % Added 2026-09-24 (solver code review finding L14); set 0 for the old model.
 dl.crank_inertia_kgm2 = 0.006;   % kg*m^2 (PLACEHOLDER, 600cc I4 crank+clutch+gearbox ~0.004-0.010; measure/confirm)
+dl.shiftCutInQSS = true;         % 25 Oct 2026: the QSS forward integration charges the cut at every upshift too (lapsim/forward_integration.m); false = the old instantaneous shifts
 dl.shift_cut_s = 0.08;           % s of engine torque cut per gearshift (transient model; ~0.05-0.08 with a pneumatic/quick shifter, ~0.15 clutchless manual) PLACEHOLDER
 
 %% Differential (driven-axle torque split between left/right wheels)

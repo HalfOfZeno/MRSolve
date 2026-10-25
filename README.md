@@ -42,6 +42,20 @@ car.driver.skill = 0.95; t = runEvent(car, 'Endurance');        % a 95 % driver:
 
 Every parameter is listed in `car/carRegistry.m` with its units, bounds, source tag (REAL / DERIVED / TARGET / PLACEHOLDER / FIXED) and a one-line explanation; the app's tables, the sweeps and (Phase 3) the optimizer all read that registry.
 
+## MR001 — the current iteration (25 Oct 2026)
+
+`carMR001()` is the car being designed. It starts from scratch: no earlier hardpoint set survives, the geometry inputs
+(wheelbase, tracks, wheel radius…) are inputs, the hardpoints are a generic seed built from them so that every solver runs,
+and **every input parameter is confirmed with the team one by one** through the ledger `reports/MR001/ledger.json`:
+
+```matlab
+mr001Status                                                  % what is open, in walk order; progress per group
+mr001Confirm('geometry.wheelbase_m', 1.535, 'team decision')  % record a value (source + date), rebuild the car
+car = carMR001();  a = runAllEvents(car);                     % the current state of MR001, in any solver
+```
+
+`carDefault()` (the v6 car) stays as the regression fixture; `reports/MR001/README.md` has the workflow.
+
 ## Designing without the data (24 Oct 2026)
 
 No TTC, no CFD, no chassis CAD yet - so the suite designs *around* the gaps instead of waiting for them:
