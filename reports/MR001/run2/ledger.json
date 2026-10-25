@@ -1,6 +1,6 @@
 {
   "iteration": "MR001",
-  "written": "2026-10-25 20:59",
+  "written": "2026-10-25 21:14",
   "rows": [
     {
       "order": 1,
@@ -262,8 +262,8 @@
       "units": "kg",
       "value": "58",
       "status": "candidate",
-      "source": "commonly quoted PC37 engine+gearbox dry mass (57-60 kg); Honda publishes no engine-only figure",
-      "note": "Team: keep if reliable manufacturer data exists - it does not; weigh the engine on a bench scale (one lift, two scales).",
+      "source": "no engine-only figure exists on any Honda spec sheet (2006 release lists bike dry mass 163.7 kg only); 57-60 kg is the figure FSAE teams report for a bare PC37 with starter and clutch",
+      "note": "Team: spec-sheet weight requested - none published; 58 +- 3 kg. Sensitivity: +-3 kg moves the CG +-3 mm and the front fraction +-0.4 % - below the resolution of any decision here.",
       "date": "2026-10-25"
     },
     {
@@ -838,8 +838,8 @@
       "units": "-",
       "value": "2.5",
       "status": "candidate",
-      "source": "Drexler FS LSD, clutch type: TBR follows the ramp angle the team fits (~2.5 at 45 deg drive ramp; 30 deg ~ 3.5-6, 60 deg ~ 1.8)",
-      "note": "Team: whatever the Drexler has - confirm the ramp angles / preload ordered.",
+      "source": "Drexler M-Diff Formula Student (V2/V3), default ramps as delivered (commonly 45 deg drive / 60 deg coast; Drexler publishes no ramp data online - confirm on the delivery note)",
+      "note": "Team: assume default ramps. Clutch LSD: TBR on power ~2.5 at 45 deg; coast 60 deg ~1.7. The suite uses one TBR (power side) in the corner-exit traction model.",
       "date": "2026-10-25"
     },
     {
@@ -1832,11 +1832,11 @@
       "path": "aero.CL",
       "label": "Aero CL*A",
       "units": "m^2",
-      "value": "",
-      "status": "output",
-      "source": "",
-      "note": "Downforce = 0.5 rho V^2 CL*A. No CFD data yet.",
-      "date": ""
+      "value": "4.55",
+      "status": "candidate",
+      "source": "designAero 24 Oct 2026 (reports/design_2026-10-24/aero_design.mat): T.7 box target, tyre-box robust",
+      "note": "ClA target 4.6 m^2 (A = 1): front wing 2.2 + rear 1.7 + floor 0.7 at L/D 3.5; points knee is at 5.5 but the T.7 box stops at ~4.6. The aero group designs TO this; the setup is re-run if they deliver less.",
+      "date": "2026-10-25"
     },
     {
       "order": 154,
@@ -1844,11 +1844,11 @@
       "path": "aero.CD",
       "label": "Aero CD*A",
       "units": "m^2",
-      "value": "",
-      "status": "output",
-      "source": "",
-      "note": "",
-      "date": ""
+      "value": "1.85",
+      "status": "candidate",
+      "source": "designAero 24 Oct 2026 (reports/design_2026-10-24/aero_design.mat): T.7 box target, tyre-box robust",
+      "note": "CdA budget: body 0.55 + wings 1.30 at L/D 3.5.",
+      "date": "2026-10-25"
     },
     {
       "order": 155,
@@ -1856,11 +1856,11 @@
       "path": "aero.CoP_front_frac",
       "label": "Centre of pressure, front share",
       "units": "-",
-      "value": "",
-      "status": "output",
-      "source": "",
-      "note": "",
-      "date": ""
+      "value": "0.35",
+      "status": "candidate",
+      "source": "designAero 24 Oct 2026 (reports/design_2026-10-24/aero_design.mat): T.7 box target, tyre-box robust",
+      "note": "Points-best and speed-neutral balance both 0.35 front (static mass balance is 0.45): the aero balance sits ahead of the mass balance so the car does not gain understeer with speed.",
+      "date": "2026-10-25"
     },
     {
       "order": 156,
@@ -1904,11 +1904,11 @@
       "path": "aero.rearWing.angle_deg",
       "label": "Rear wing angle",
       "units": "deg",
-      "value": "",
+      "value": "8",
       "status": "output",
-      "source": "",
+      "source": "aero stage",
       "note": "Setup variable: ClA / CdA / CoP change linearly from ref_deg by the rearWing sensitivities (PLACEHOLDER 0.04 / 0.012 / -0.006 per deg). Add it to the setup optimizer's variables to tune it on points.",
-      "date": ""
+      "date": "2026-10-25"
     },
     {
       "order": 160,

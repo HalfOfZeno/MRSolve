@@ -344,6 +344,15 @@ most accept `opts.progress = @(frac,msg)`. A `[]` car means `carDefault()`.
 - `vizMarginalReturns(ax, R) -> H` — the curve with knee / plateau / break-even lines, the course band (right axis) and the grip lo / hi curves.
 - `chassisComplianceLLTD(Kf, Kr, Kc, a_f) -> [LLTD_front_eff, info]` — three-spring chassis-in-series model (vd/); `inf` -> `Kf/(Kf+Kr)`, `0` -> `a_f`; used by `carDerive` (`derived.LLTD_front` vs `derived.LLTD_front_rigid`, `derived.chassisCompliance`).
 
+### Aero (gap 6, 25 Oct 2026)
+- `aeroMapFromTable(file | table[, opts]) -> map` — CFD / tunnel runs (hF_mm, hR_mm + ClA/CdA/CoP | CL/CD + opts.A | Fz/Fx + opts.V_mps) -> `car.aero.map`
+  (full grid as is, scattered runs gridded on the hull; `.runs`, `.hull`, `.gridded`).
+- `aeroPlatformReport(car[, opts]) -> R` — per-speed ride heights / ClA / CoP / front load share steady, braking, driving; `R.balanceDrift`,
+  `R.copBrake`, `R.sens` (dClA/dh, dCoP/dh, equivalent pitch sensitivities per g), `R.stall`, `R.platform` (sag at Vmax and the wheel rate /
+  ride frequency that holds it to `allowSag_mm`), `R.lines`. Flat map -> says so.
+- Design-time stages: `'dimensions'` (`stageDimensions`: wheelbase / track grid, rules gates, slalom check) and `stability = 'gate'` in
+  `optimizeEverything` (`transientGate(c1, c2[, opts])`: slalom Vmax, step overshoot / settling, trail-brake entry must not get worse).
+
 ### Powertrain
 - `shift_schedule(ep, dl, r_wheel[, hyst]) -> S` — held-gear shift logic (25 Oct 2026): `S.V_up(g)` upshift speeds at the force crossover,
   `S.step(gPrev, V)` with hysteresis (downshift below `hyst`·V_up(g−1), default 0.85), `S.trace(V, closed)`, `S.rpm(V, gear)`.

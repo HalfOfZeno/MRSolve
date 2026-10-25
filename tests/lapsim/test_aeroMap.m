@@ -78,3 +78,51 @@ fig = figure('Visible', 'off'); testCase.addTeardown(@() close(fig));
 H = vizAeroBalance(fig, carDefault());
 verifyEqual(testCase, numel(H.ax), 2);
 end
+
+function testMapLoaderRoundTripsGridAndScatter(testCase)
+% 25 Oct 2026 (gap 6): aeroMapFromTable builds the map from a long table of
+% runs - a full grid as is, a scattered set gridded on its hull - and the
+% result reproduces the source map where it was sampled.
+car = carDefault(); car.aero.map = aeroMapExample(car.aero);
+[HR, HF] = meshgrid(car.aero.map.hR_mm(1:2:end), car.aero.map.hF_mm(1:2:end));
+T = table(HF(:), HR(:), 'VariableNames', {'hF_mm', 'hR_mm'});
+[T.ClA, T.CdA, T.CoP] = aeroMap(car.aero, HF(:), HR(:));
+mp = aeroMapFromTable(T, struct('source', 'unit test'));
+verifyFalse(testCase, mp.gridded);
+verifyEqual(testCase, mp.hF_mm, car.aero.map.hF_mm(1:2:end));
+c2 = car; c2.aero.map = mp;
+verifyEqual(testCase, aeroMap(c2.aero, 25, 45), aeroMap(car.aero, 25, 45), 'RelTol', 1e-9);   % a grid node
+% scattered subset: still a map, hull recorded, close to the source inside the hull
+rng(3); T2 = T(randperm(height(T), 25), :);
+mp2 = aeroMapFromTable(T2);
+verifyTrue(testCase, mp2.gridded); verifyGreaterThanOrEqual(testCase, size(mp2.hull, 1), 3);
+c3 = car; c3.aero.map = mp2;
+verifyEqual(testCase, aeroMap(c3.aero, 35, 45), aeroMap(car.aero, 35, 45), 'RelTol', 0.05);
+% forces at a speed + CL/CD with an area are accepted too
+q = 0.5 * 1.225 * 20^2;
+T3 = table(T.hF_mm, T.hR_mm, T.ClA * q, T.CdA * q, T.ClA .* T.CoP * q, T.ClA .* (1 - T.CoP) * q, 'VariableNames', {'hF', 'hR', 'Fz_N', 'Fx_N', 'FzFront_N', 'FzRear_N'});
+mp3 = aeroMapFromTable(T3, struct('V_mps', 20));
+verifyEqual(testCase, mp3.ClA, mp.ClA, 'RelTol', 1e-9); verifyEqual(testCase, mp3.CoP, mp.CoP, 'AbsTol', 1e-9);
+verifyError(testCase, @() aeroMapFromTable(table(T.hF_mm, T.hR_mm, T.ClA, 'VariableNames', {'hF', 'hR', 'CL'})), 'aeroMapFromTable:area');
+end
+
+function testPlatformReportReadsTheMap(testCase)
+% 25 Oct 2026 (gap 6): the platform report - flat map says so and shows no
+% CoP shift; the example map shows ground effect (ClA rises with speed),
+% forward CoP under braking, a stall margin and a stiffer platform requirement.
+car = carDerive(carDefault(), 'quick');
+R0 = aeroPlatformReport(car);
+verifyTrue(testCase, R0.flat);
+verifyEqual(testCase, R0.copBrake, 0, 'AbsTol', 1e-9);
+verifyEqual(testCase, R0.balanceDrift, 0, 'AbsTol', 1e-9);
+verifyGreaterThan(testCase, R0.platform.sagFront_mm, 5);
+verifyGreaterThan(testCase, R0.platform.rideFreqRequired_Hz(1), R0.platform.rideFreqNow_Hz(1));
+car.aero.map = aeroMapExample(car.aero);
+R1 = aeroPlatformReport(car);
+verifyFalse(testCase, R1.flat);
+verifyGreaterThan(testCase, R1.table.ClA(5), R1.table.ClA(1));          % ground effect with the sag
+verifyGreaterThan(testCase, R1.copBrake, 0.005);                         % nose down -> CoP forward
+verifyLessThan(testCase, R1.sens.dClA_dhF, 0);                           % lower front = more ClA
+verifyTrue(testCase, isfinite(R1.stall.margin_mm));
+verifyEqual(testCase, numel(R1.lines), 7);
+end
