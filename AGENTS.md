@@ -434,6 +434,16 @@ most accept `opts.progress = @(frac,msg)`. A `[]` car means `carDefault()`.
   - Ranked optimizer robustness rework (`lexOptimize` subspace-SQP pre-step + whole-box restarts; `jointPolish` reworked).
   - **61 stale files retired** to `archive/superseded_2026-10-16/`.
 - **24 Oct 2026 (later) — deformation + whole-car optimizer + optimal driving + marginal returns + CAD viewer.** See the 2026-10-24 CHANGELOG sections.
+- **25 Oct 2026 — MR001 and the geometry sprint (CURRENT STATE).** Every earlier geometry discarded; `carMR001()` + ledger
+  (`reports/MR001/ledger.json`, 172 rows, all inputs valued and sourced: 58 Driven / 37 Derived_True / 60 Derived_Est / 17 PLACEHOLDER).
+  Gearbox corrected to the PC37 ratios; QSS gearshift losses with a held-gear schedule (`shift_schedule`); gaps 1–3, 6, 7 closed
+  (`Kband`, `stageDimensions`, `transientGate`, `aeroMapFromTable` + `aeroPlatformReport`, rcMigration 10 mm, rack / actuation boxes).
+  **First MR001 geometry delivered** (run 3 front in the packaging boxes + run 2 rear): `reports/MR001/MR001_geometry.mat`,
+  `MR001_chassis_nodes.xlsx/.csv`, `MR001_Suspension_Hardpoints.xlsx`; all rule checks pass, hairpin 22.1°, travel 63/57 mm.
+  Setup stages (K ∈ [0.5, 1.5]) for runs 2/3 were still running at the time of writing (`tests/results/mr001_design2/3.log`).
+  Engineering report (Claude Doc): https://claude.ai/artifact/Rhdnq3H9jiS8LgfFsefg9X . Commits 06fe9d1 … 58990da.
+  NOT a final optimum: see the report §1 (targets define it; local multistart; four envelope inputs are candidates; the full
+  `optimizeEverything` chain with `stability='gate'` has not been run on MR001; tyre is a prior).
 - **24 Oct 2026 — design under uncertainty.** No-TTC tyre prior + uncertainty box + `tyreRobustness`; `designAero` (solver sets ClA/CdA/CoP
   targets and T.7 wing sizes before CFD); `optimizeMassLayout` (masses in, positions out, boxed by `layoutEnvelope`); the steering
   lock-to-lock DECISION (1.2 turns = 105.5 mm, TARGET); the rear bump-steer DOF fix in `rankedTargets`; both corners re-designed from the
@@ -485,6 +495,13 @@ geometry genuinely can't reach 0.02°, the tolerance or the rear toe-link packag
 **`rcMigration` misses on both corners (23 / 16 vs tol 2) and is never recovered** — confirm it has a `stage.vars` mount
 mapping and a whole-box restart path; it reads as un-optimized rather than merely held. Key files:
 `opt/ranked/jointPolish.m`, `opt/ranked/lexOptimize.m`, `opt/ranked/rankedTargets.m`.
+
+### Next actions (25 Oct 2026, in order)
+1. Read the run 2 / run 3 setup results (`RS.stability`: K, margins), append to the report §7.7 and `reports/MR001/README.md`; copy run 3's ledger over `reports/MR001/ledger.json` (done once already — re-copy if the setup stage wrote candidates).
+2. Convergence certificate: `optimizeCorner` front and rear on `carMR001()` with `nStarts` 24, two other seeds; accept if met targets stay met and misses move < 10 %.
+3. Full chain on MR001: `optimizeEverything(carMR001(), struct('stages', {{'mass','geometry','aero','setup','chassis','steering','brakes','driveline','dampers'}}, 'robust', struct('n', 4), 'stability', 'gate', 'tyreBox', true))` after `layoutEnvelope` boxes carry the frame concept (main hoop now 1120).
+4. Re-run `test_everything` (two tests were being fixed: dimension-test expectation and the gate cache) and the full suite; `transientCompile` from a fresh MATLAB.
+5. Gap 8 (dashboard layer) and gap 4 (skidpad tyre-calibration routine) after the CAD deadline; the end-of-sprint codebase evaluation by a fresh agent (cleanliness, readability, physics basis, completeness) is requested by the team.
 
 ### Other concrete loose ends:
 - **Full test suite re-run 2026-10-24 (end of session 2) -> `tests/results/full_20261024b.txt`: 312 passed / 1 failed / 2 incomplete of 314.** The one failure is `test_transient/testMexMatchesMatlab`: the compiled `transientStep_mex.mexw64` is the 6 Oct build (105 model fields; the model now has 107 - the frame roll factors) and `transientCompile` could not overwrite it while other MATLAB sessions held it. Run `transientCompile` once from a fresh MATLAB with no other session open. The MATLAB fallback is used automatically meanwhile (`transientMexOk`).

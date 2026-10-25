@@ -1,6 +1,6 @@
 {
   "iteration": "MR001",
-  "written": "2026-10-25 21:54",
+  "written": "2026-10-25 22:48",
   "rows": [
     {
       "order": 1,
@@ -752,11 +752,11 @@
       "path": "powertrain.driveline.final_drive",
       "label": "Final drive (chain)",
       "units": "-",
-      "value": "",
+      "value": "4",
       "status": "output",
-      "source": "",
+      "source": "DESIGNED by optimizeDriveline (sprocket pair)",
       "note": "DESIGNED by optimizeDriveline / optimizeEverything (sprocket teeth); confirm the sprocket catalogue instead.",
-      "date": ""
+      "date": "2026-10-25"
     },
     {
       "order": 64,
@@ -764,11 +764,11 @@
       "path": "powertrain.engine.restrictor_d_mm",
       "label": "Restrictor diameter",
       "units": "mm",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
+      "value": "20",
+      "status": "confirmed",
+      "source": "IC.2.4.3.a (gasoline) - rule",
       "note": "IC.2.4.3.a: 20.0 mm gasoline / 19.0 mm E85.",
-      "date": ""
+      "date": "2026-10-25"
     },
     {
       "order": 65,
@@ -1256,11 +1256,11 @@
       "path": "steering.rackMmPerTurn",
       "label": "Rack travel per handwheel turn",
       "units": "mm/turn",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
+      "value": "87.88",
+      "status": "confirmed",
+      "source": "Narrco 15T (team-confirmed rack)",
       "note": "Narrco 15T: 87.88 mm per turn. Sets the lock-to-lock turns and the overall ratio (steering/steeringSystem.m).",
-      "date": ""
+      "date": "2026-10-25"
     },
     {
       "order": 106,
@@ -1532,11 +1532,11 @@
       "path": "structure.compliance.uprightStiffness_Npmm",
       "label": "Upright stiffness at the joints",
       "units": "N/mm",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
+      "value": "40000",
+      "status": "candidate",
+      "source": "PLACEHOLDER until the upright is designed (FEA stiffness at the ball joints)",
       "note": "Upright deflection between the ball joints and the hub, per joint.",
-      "date": ""
+      "date": "2026-10-25"
     },
     {
       "order": 129,
@@ -1772,11 +1772,11 @@
       "path": "design.maxHeaveCamber_deg",
       "label": "Heave camber limit",
       "units": "deg",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
+      "value": "1",
+      "status": "candidate",
+      "source": "design target: camber change over 25 mm of heave guards braking / aero camber (Smith ch. 2)",
       "note": "Camber change over 25 mm of heave; the guard for camber in braking, bumps and aero load (the QSS now sees aero and pitch camber too).",
-      "date": ""
+      "date": "2026-10-25"
     },
     {
       "order": 149,
