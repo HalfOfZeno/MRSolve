@@ -1,6 +1,6 @@
 {
   "iteration": "MR001",
-  "written": "2026-10-25 22:48",
+  "written": "2026-10-25 23:21",
   "rows": [
     {
       "order": 1,
@@ -1088,10 +1088,10 @@
       "path": "chassis.frontHoopX_mm",
       "label": "Front hoop X",
       "units": "mm",
-      "value": "400",
+      "value": "410",
       "status": "candidate",
-      "source": "derived 25 Oct 2026 (rules + ergonomics, see carMR001 header)",
-      "note": "Pedal face ~ +100; hips >= 915 behind it (F.5.6.6); wheel ~430 ahead of the hips (585); Front Hoop <= 250 ahead of the wheel rim (F.5.7.5).",
+      "source": "team (doc comment 25 Oct 2026): size the cockpit reach for the 5th-percentile driver; 95th-percentile template (F.5.6.6) still sets the length",
+      "note": "Front Hoop ~100 mm ahead of the wheel rim face (rim face = wheel centre - 127): 635 - 127 - 100 ~ 410; F.5.7.5 allows up to 250 mm. Main Hoop unchanged (seat back of the 95th template).",
       "date": "2026-10-25"
     },
     {
@@ -1280,10 +1280,10 @@
       "path": "steering.wheelCentre_mm(1)",
       "label": "Handwheel centre X",
       "units": "mm",
-      "value": "585",
+      "value": "635",
       "status": "candidate",
-      "source": "derived 25 Oct 2026 (rules + ergonomics, see carMR001 header)",
-      "note": "Hip centre ~1015 minus ~430 mm reach (reclined FSAE seat).",
+      "source": "team (doc comment 25 Oct 2026): size the cockpit reach for the 5th-percentile driver; 95th-percentile template (F.5.6.6) still sets the length",
+      "note": "Hips at ~1015 (95th template, pedals forward) minus a 5th-percentile female functional reach of ~380 mm along the seat incline (vs 430 for the 95th male): wheel 50 mm further back. Pedal box adjustable 0..+120 mm so the small driver reaches the pedals.",
       "date": "2026-10-25"
     },
     {

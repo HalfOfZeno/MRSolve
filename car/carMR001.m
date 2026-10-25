@@ -69,16 +69,19 @@ car.sim.racingLine.margin_m = 0.3 + car.geometry.overallWidth_m / 2;
 %   tube -> centreline >= +-188; +12 mm margin -> 200 (front pickups: 200 + standoff)
 %   engine-bay side rails: CBR600RR with covers ~500 mm wide + 20 mm clearance
 %   + half a tube -> 280 (rear pickups)
-%   pedal face ~ +100 mm behind the front axle (feet ahead of the Front Hoop,
-%   T.1.3.2); hip centre >= 915 mm behind it (F.5.6.6) -> ~1015; steering wheel
-%   ~430 mm ahead of the hips -> ~585; Front Hoop <= 250 mm ahead of the wheel
-%   rim (F.5.7.5) -> 400; seat back at the hip circle (r 100) -> Main Hoop ~1120;
-%   engine bay 1120 .. rear bulkhead near the axle.
+%   pedal face ~ +100 mm behind the front axle with the pedals forward (feet
+%   ahead of the Front Hoop, T.1.3.2); hip centre >= 915 mm behind it for the
+%   95th-percentile template (F.5.6.6) -> ~1015; the REACH is sized for the
+%   5th-percentile driver (team decision 25 Oct 2026): ~380 mm along the seat
+%   incline -> wheel ~635 (pedal box adjustable 0..+120 so the small driver
+%   reaches the pedals); Front Hoop ~100 mm ahead of the wheel rim face
+%   (635 - 127 - 100 ~ 410; F.5.7.5 allows 250); seat back at the hip circle
+%   (r 100) -> Main Hoop ~1120; engine bay 1120 .. rear bulkhead near the axle.
 car.chassis.sideHalfWidth_mm     = 200;    % cockpit side rails (front pickups)
 car.chassis.sideHalfWidthRear_mm = 280;    % engine-bay side rails (rear pickups)
-car.chassis.frontHoopX_mm        = 400;
+car.chassis.frontHoopX_mm        = 410;
 car.chassis.mainHoopX_mm         = 1120;
-car.steering.wheelCentre_mm      = [585 0 620];
+car.steering.wheelCentre_mm      = [635 0 620];
 car.chassis.torsionalStiffness_NmPerDeg = inf;   % output of the 'chassis' stage (marginal returns); set a measured value once the frame is tested
 %% Design targets for an aero car (25 Oct 2026) ------------------------------
 car.design.rideFreqTarget_Hz = [3.0 3.2];  % aero platform: FSAE aero cars 2.8-3.5 Hz; rear 5-10 % above the front for flat ride (Smith ch. 4; Milliken 16)
