@@ -35,3 +35,8 @@ never confirmed by hand — the suite designs them once the inputs above them ar
   1.250 / 1.210, cockpit rails ±200, engine-bay rails ±280, hoops 400 / 1120. Nodes: `MR001_chassis_nodes.xlsx/.csv`;
   full hardpoints: `MR001_Suspension_Hardpoints.xlsx`. Both corners feasible, all rule checks pass, hairpin 22.1° on
   1.2 turns, usable travel 63 / 57 mm. Run folders `run2/`, `run3/` keep the logs, ledgers and setup results.
+- 2026-10-25 (night) — **setup stage, runs 2 and 3: rejected** by the transient re-check (late-brake limit 4.9 -> 1.5 m) after
+  climbing to the 113.8 N/mm front-spring ceiling (~5.7 Hz) for +41 pts the quasi-static sim cannot price. `optimizeSetup`
+  now holds the ride frequencies in `design.rideFreqTarget_Hz` +/- 0.35 Hz and tests entries at 0.7 x the seed's late-brake
+  limit; **run 4** (`run4/`, `tests/dev/dev_mr001_setup4.m`) is the setup stage alone on this geometry with both fixes.
+  Every MR001 number so far is on the seed setup. Figures for the design report: `figs/` (20 PNG + 2 PDF).
