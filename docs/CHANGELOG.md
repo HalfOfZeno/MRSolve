@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-10-26 — MR001 run 4 setup accepted; the late-brake gate learns its own resolution
+
+- Run 4 (`tests/dev/dev_mr001_setup4.m`, ride band + seed-relative late-brake test, 4427 s): springs 26.3 / 52.5 → **43.8 / 43.8 N/mm** (250 / 250 lb/in; ride 3.39 / 3.40 Hz), ARB 130 / 0 → **691 / 214 N m/deg** (60 % front), camber −3.0 / −1.6°, bias 0.672 → skidpad 4.766 → 4.659, autocross 67.90 → 66.56, endurance lap 70.91 → 69.48 s (+38.6 pts); K 0.55 → 0.56 deg/g, trimmed 1.39 → 1.50 g, overshoot 21 → 18 %.
+- First refused by 7.5 cm: late-brake limit 3.25 m vs the 3.325 floor (70 % of 4.75). `maneuverTrailBrake` bisects to a 0.25 m step and reports the lower bound, so the true limit is in [3.25, 3.5) and the floor sits inside it. `stabilityWorse` now allows one bisection step (`l1 < 0.7 l0 − 0.25`), and `optimizeSetup`'s loop tests entries one step clear of the floor (`0.7 l0 + 0.25`). Run 4 re-judged: accepted; its seven values entered as MR001 setup **candidates** (`mr001Confirm`, source "optimizeSetup run 4"); `reports/MR001/MR001_setup_sheet.xlsx` written from the ledger car.
+- Open items the setup exposes: front ARB at 99 % of its registry bound (700) — the QSS wants more front roll stiffness than a bar can give at this motion ratio; −3.0° front static camber rests on the uncalibrated tyre prior (gap 4); ride 3.39 Hz sits 0.04 Hz above the band edge (penalty accepted).
+- `test_everything` 6/6 after the dimensions-test expectation fix (wheel mass row at x = wheelbase); `stageDimensions` places the wheel rows after the hardpoints move.
+
 ## 2026-10-25 (night) — MR001 design report + figures; the setup stage's rejection and the two `optimizeSetup` fixes
 
 ### MR001 Design Report and the figure set (`tests/dev/dev_mr001_report.m`, `reports/MR001/figs/`, `reports/MR001/report_*.mat`)

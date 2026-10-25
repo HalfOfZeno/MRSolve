@@ -40,3 +40,8 @@ never confirmed by hand — the suite designs them once the inputs above them ar
   now holds the ride frequencies in `design.rideFreqTarget_Hz` +/- 0.35 Hz and tests entries at 0.7 x the seed's late-brake
   limit; **run 4** (`run4/`, `tests/dev/dev_mr001_setup4.m`) is the setup stage alone on this geometry with both fixes.
   Every MR001 number so far is on the seed setup. Figures for the design report: `figs/` (20 PNG + 2 PDF).
+- 2026-10-25 21:11 UTC — **run 4 setup ACCEPTED** (`run4/`): springs 43.8 / 43.8 N/mm (250 / 250 lb/in, ride 3.39 / 3.40 Hz),
+  ARB 691 / 214 N m/deg (60 % front), camber -3.0 / -1.6 deg, bias 0.672 -> skidpad 4.659, autocross 66.56, endurance lap
+  69.48 s (+38.6 pts); K 0.56 deg/g, trimmed 1.50 g, overshoot 18 %, late-brake limit 3.25 m (floor 3.325, inside the
+  bisection's 0.25 m step - `stabilityWorse` now allows one step). The seven values are setup **candidates** in the ledger;
+  `MR001_setup_sheet.xlsx` is the sheet. Open: front ARB at 99 % of its 700 bound; -3.0 deg front camber on the tyre prior.

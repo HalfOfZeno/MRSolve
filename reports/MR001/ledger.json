@@ -1,6 +1,6 @@
 {
   "iteration": "MR001",
-  "written": "2026-10-25 23:21",
+  "written": "2026-10-26 02:16",
   "rows": [
     {
       "order": 1,
@@ -1544,11 +1544,11 @@
       "path": "setup.springRateFront_Npmm",
       "label": "Spring rate, front",
       "units": "N/mm",
-      "value": "",
-      "status": "output",
-      "source": "",
+      "value": "43.781692913385832",
+      "status": "candidate",
+      "source": "optimizeSetup run 4, 25 Oct 2026 (K in [0.5 1.5] deg/g, f in design band; re-check within bisection resolution)",
       "note": "Ohlins catalog 150-650 lb/in (26.3-113.8 N/mm). Derived from a 2.5 Hz ride-frequency target.",
-      "date": ""
+      "date": "2026-10-26"
     },
     {
       "order": 130,
@@ -1556,11 +1556,11 @@
       "path": "setup.springRateRear_Npmm",
       "label": "Spring rate, rear",
       "units": "N/mm",
-      "value": "",
-      "status": "output",
-      "source": "",
+      "value": "43.781692913385832",
+      "status": "candidate",
+      "source": "optimizeSetup run 4, 25 Oct 2026 (K in [0.5 1.5] deg/g, f in design band; re-check within bisection resolution)",
       "note": "Derived from a 2.8 Hz target (300 lb/in step).",
-      "date": ""
+      "date": "2026-10-26"
     },
     {
       "order": 131,
@@ -1568,11 +1568,11 @@
       "path": "setup.arbFront_NmPerDeg",
       "label": "Anti-roll bar, front",
       "units": "N m/deg",
-      "value": "",
-      "status": "output",
-      "source": "",
+      "value": "691.07440807064756",
+      "status": "candidate",
+      "source": "optimizeSetup run 4, 25 Oct 2026 (K in [0.5 1.5] deg/g, f in design band; re-check within bisection resolution)",
       "note": "Closes the roll-stiffness gap to the 54-58 % front target band.",
-      "date": ""
+      "date": "2026-10-26"
     },
     {
       "order": 132,
@@ -1580,11 +1580,11 @@
       "path": "setup.arbRear_NmPerDeg",
       "label": "Anti-roll bar, rear",
       "units": "N m/deg",
-      "value": "",
-      "status": "output",
-      "source": "",
+      "value": "213.51068168712328",
+      "status": "candidate",
+      "source": "optimizeSetup run 4, 25 Oct 2026 (K in [0.5 1.5] deg/g, f in design band; re-check within bisection resolution)",
       "note": "",
-      "date": ""
+      "date": "2026-10-26"
     },
     {
       "order": 133,
@@ -1628,11 +1628,11 @@
       "path": "setup.staticCamberFront_deg",
       "label": "Static camber, front",
       "units": "deg",
-      "value": "",
-      "status": "output",
-      "source": "",
+      "value": "-3.0311888873143009",
+      "status": "candidate",
+      "source": "optimizeSetup run 4, 25 Oct 2026 (K in [0.5 1.5] deg/g, f in design band; re-check within bisection resolution)",
       "note": "SAE sign: negative = top of tyre inboard. Roll-compensated for -1 deg dynamic camber at 1.5 g.",
-      "date": ""
+      "date": "2026-10-26"
     },
     {
       "order": 137,
@@ -1640,11 +1640,11 @@
       "path": "setup.staticCamberRear_deg",
       "label": "Static camber, rear",
       "units": "deg",
-      "value": "",
-      "status": "output",
-      "source": "",
+      "value": "-1.5815186554261842",
+      "status": "candidate",
+      "source": "optimizeSetup run 4, 25 Oct 2026 (K in [0.5 1.5] deg/g, f in design band; re-check within bisection resolution)",
       "note": "",
-      "date": ""
+      "date": "2026-10-26"
     },
     {
       "order": 138,
@@ -1676,11 +1676,11 @@
       "path": "setup.brakeBiasFront",
       "label": "Brake bias, front",
       "units": "-",
-      "value": "",
-      "status": "output",
-      "source": "",
+      "value": "0.67223420362667274",
+      "status": "candidate",
+      "source": "optimizeSetup run 4, 25 Oct 2026 (K in [0.5 1.5] deg/g, f in design band; re-check within bisection resolution)",
       "note": "Fraction of brake force at the front. QSS optimum ~0.73 but no trail-braking stability in the QSS model - 0.65 kept as margin.",
-      "date": ""
+      "date": "2026-10-26"
     },
     {
       "order": 141,

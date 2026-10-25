@@ -198,7 +198,7 @@ if strcmp(stabMode, 'constrain')
     % after 7400 s. One bisection on the seed sets the loop's test distance.
     try
         stab0 = stabilitySummary(car); l0 = getfield_or(stab0, 'trailLateLimit_m', NaN);
-        if isfinite(l0), lateTest_m = min(8, max(1.5, 0.7 * l0)); end
+        if isfinite(l0), lateTest_m = min(8, max(1.5, 0.7 * l0 + 0.25)); end   % one bisection step clear of the re-check's floor (run 4 landed on it)
         prog(0.04, sprintf('Seed late-brake limit %.1f m -> loop tests entries braked %.1f m late', l0, lateTest_m));
     catch ME
         prog(0.04, sprintf('Seed late-brake limit not measured (%s); loop tests 1.5 m', ME.message));

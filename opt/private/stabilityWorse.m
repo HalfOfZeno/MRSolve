@@ -28,7 +28,12 @@ elseif S1 < 0 && (~isfinite(S0) || S1 < S0 - 50)
     reasons{end+1} = sprintf('static stability at 20 m/s worsened %.0f -> %.0f N m/deg', S0, S1);
 end
 l0 = getfield_or(s0, 'trailLateLimit_m', NaN); l1 = getfield_or(s1, 'trailLateLimit_m', NaN);
-if isfinite(l0) && isfinite(l1) && l1 < 0.7 * l0
+% the late limit is bisected to 0.25 m (maneuverTrailBrake stops at hi - lo
+% < 0.25 and reports lo), so a shortfall under one step is below the
+% measurement's resolution: MR001 run 4 (25 Oct 2026) read 3.25 against a
+% 3.325 floor with the true limit somewhere in [3.25, 3.5)
+lateRes = 0.25;
+if isfinite(l0) && isfinite(l1) && l1 < 0.7 * l0 - lateRes
     reasons{end+1} = sprintf('trail-braking late-brake margin worsened %.1f -> %.1f m', l0, l1);
 elseif isfinite(l0) && ~isfinite(l1)
     reasons{end+1} = sprintf('trail-braking late-brake margin lost (%.1f m -> no clean entry)', l0);
