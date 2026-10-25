@@ -33,7 +33,7 @@ Rc = getfield_or(opts, 'cornerRadius_m', 12);
 tolS = getfield_or(opts, 'tolSlalom', 0.02);
 tolO = getfield_or(opts, 'tolOvershoot_pct', 10);
 tolT = getfield_or(opts, 'tolSettle_s', 0.10);
-cache = getfield_or(opts, 'cache', []);
+cache = []; if isfield(opts, 'cache'), cache = opts.cache; end   % (getfield_or treats an EMPTY Map as absent)
 quick = getfield_or(opts, 'quick', false);
 m1 = scorecard(c1, sp, V, Rc, cache, quick);
 m2 = scorecard(c2, sp, V, Rc, cache, quick);
@@ -65,14 +65,14 @@ end
 
 function m = scorecard(car, sp, V, Rc, cache, quick)
 key = '';
-if ~isempty(cache)
+if isa(cache, 'containers.Map')      % (isempty on an empty Map is true - test the class)
     try, key = structHash(rmfieldIf(car, 'derived')); catch, key = ''; end
     if ~isempty(key) && isKey(cache, key), m = cache(key); return; end
 end
 m = struct('slalomVmax_mps', NaN, 'overshoot_pct', NaN, 'settling_s', NaN, 'dampingRatio', NaN, ...
            'trailSpun', false, 'trailPathErr_m', NaN, 'trailLate_m', NaN);
 try
-    veh = build_vehicle(car); ggv = build_ggv(veh);
+    veh = build_vehicle(car); ggv = build_ggv(veh, getfield_or(getfield_or(car, 'sim', struct()), 'V_grid_mps', 0:0.25:45));
     M = transientBuildModel(car, veh); M.useMex = transientMexOk(M);
     base = struct('veh', veh, 'ggv', ggv, 'M', M);
     if ~quick

@@ -155,6 +155,7 @@ car.steering.pinion_mm        = [];             % [] = the rack centre (tie-rod 
 car.steering.efficiency       = 0.85;           % PLACEHOLDER rack + column mechanical efficiency
 car.steering.freePlay_deg     = 3;              % PLACEHOLDER declared free play at the handwheel (V.3.2.5 < 7 deg)
 car.steering.stiffness_NmPerDeg   = 40;             % PLACEHOLDER torsional stiffness of the steering system about the kingpin (column + rack + tie rod); the Guiggiani 6.18 compliant-steering term (structure/linkCompliance.m)
+car.steering.rackXRange_mm        = [-250 250];     % packaging box for the rack centre X given to the ranked optimizer (25 Oct 2026)
 car.steering.rackAheadOfFrontHoop = true;       % packaging decision: the rack (tie-rod inner) ahead of the front hoop (ranked optimizer box)
 
 %% Chassis envelope (no chassis CAD yet) ----------------------------------

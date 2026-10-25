@@ -99,6 +99,8 @@ rows = {
 'steering.wheelCentre_mm(3)',           'Handwheel centre Z',               'mm',     'PLACEHOLDER','Steering', 400,   800,   false, 'Column angle and length follow from the rack centre.'
 'steering.efficiency',                  'Steering mechanical efficiency',   '-',      'PLACEHOLDER','Steering', 0.5,   1,     false, 'Rack + column; the handwheel torque is divided by it.'
 'steering.freePlay_deg',                'Steering free play (declared)',    'deg',    'PLACEHOLDER','Steering', 0,     10,    false, 'V.3.2.5: < 7 deg total at the handwheel. Measured, not simulated.'
+'steering.rackXRange_mm(1)',           'Rack X box, forward limit',        'mm',     'TARGET',     'Steering', -300,  300,   false, 'Packaging box for the rack centre X (from the front axle, + rearward) given to the ranked optimizer; the default box is -250..+250 capped by the front hoop. The 25 Oct MR001 run chose -217 (ahead of the axle).'
+'steering.rackXRange_mm(2)',           'Rack X box, rearward limit',       'mm',     'TARGET',     'Steering', -300,  300,   false, ''
 'steering.rackAheadOfFrontHoop',        'Rack ahead of the front hoop',     '0/1',    'REAL',       'Steering', 0,     1,     false, 'Packaging decision: the ranked optimizer keeps the tie-rod inner point ahead of the front hoop when 1.'
 'chassis.frontHoopX_mm',                'Front hoop X',                     'mm',     'PLACEHOLDER','Chassis',  -100,  400,   false, 'Side-impact keep-out zone (no chassis CAD yet).'
 'chassis.mainHoopX_mm',                 'Main hoop X',                      'mm',     'PLACEHOLDER','Chassis',  1000,  1700,  false, ''

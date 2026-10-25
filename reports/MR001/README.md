@@ -30,3 +30,8 @@ never confirmed by hand — the suite designs them once the inputs above them ar
 - 2026-10-25 — ledger created (162 rows: 125 inputs, 37 outputs). Engine **confirmed** 2006 CBR600RR (team).
   Gearbox **candidates** entered (PC37 tooth counts: primary 76/36; 32/12, 31/16, 29/18, 31/22, 29/23, 28/24; rev limit 15 300)
   — the suite's previous ratios matched no CBR600RR year.
+- 2026-10-25 (evening) — **first MR001 geometry**: `MR001_geometry.mat` = run 3 front (ranked, inside the packaging boxes:
+  rack X −120..80, rocker/damper X −100..350 / Z ≤ 420) + run 2 rear (ranked, generic seed), at wheelbase 1.550, tracks
+  1.250 / 1.210, cockpit rails ±200, engine-bay rails ±280, hoops 400 / 1120. Nodes: `MR001_chassis_nodes.xlsx/.csv`;
+  full hardpoints: `MR001_Suspension_Hardpoints.xlsx`. Both corners feasible, all rule checks pass, hairpin 22.1° on
+  1.2 turns, usable travel 63 / 57 mm. Run folders `run2/`, `run3/` keep the logs, ledgers and setup results.

@@ -7,6 +7,11 @@ names = {'pushrod','outer'; 'rocker','p1'; 'rocker','p2'; 'rocker','pushrod'; 'r
 wc = c.wheel.center;
 bj = c.lower.bj;
 inboard = [wc(1) - 300, wc(1) + 300; 30, rp.chassisHalfWidth - 20; rp.sisFloorHeight, 600];
+% the team's packaging box for the rocker / damper (25 Oct 2026):
+% car.chassis.actuationBoxFront_mm / actuationBoxRear_mm = [xmin xmax; ymin ymax;
+% zmin zmax] in the car frame (mm); rows left empty keep the default above
+ab = getfield_or(rp, 'actuationBox', []);
+if isequal(size(ab), [3 2]), for r = 1:3, if all(isfinite(ab(r, :))), inboard(r, :) = ab(r, :); end, end, end
 B = [bj(1) + [-60 60]; bj(2) + [-120 -10]; bj(3) + [-10 60]; repmat(inboard, 5, 1)];
 lb = B(:,1).';
 ub = B(:,2).';

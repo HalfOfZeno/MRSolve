@@ -30,6 +30,12 @@ rp.springRatesLbIn      = vp.springCatalogLbIn;
 rp.targetRideFreqHz     = vp.rideFreqTargetHz;
 rp.rollGradientTarget   = vp.rollGradientTargetDegPerG;
 rp.rackTravel = vp.steeringRackTravelMm;
+rp.rackXRange = getfield_or(car.steering, 'rackXRange_mm', []);   % [] = the optimizer's default box (25 Oct 2026)
+rp.actuationBox = [];
+if nargin >= 2
+    if strcmpi(axle, 'rear'), rp.actuationBox = getfield_or(car.chassis, 'actuationBoxRear_mm', []);
+    else, rp.actuationBox = getfield_or(car.chassis, 'actuationBoxFront_mm', []); end
+end
 rp.travelDesign    = vp.travelDesignMm;
 rp.minUsableTravel = 50;                                   % V.3.1.1
 rp.minGroundClearance = vp.minGroundClearanceMm;           % V.1.4.1 screen

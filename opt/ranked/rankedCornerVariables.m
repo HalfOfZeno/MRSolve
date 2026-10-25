@@ -22,9 +22,14 @@ if strcmp(c.axle, 'front')
     % inner point out of the cockpit side-structure zone by construction, so
     % no stage can park it on that zone's boundary where the later stages
     % (bump steer, Ackermann) cannot pull it back across the infeasible gap
-    xMax = wc(1) + 250;
+    xMax = wc(1) + 250; xMin = wc(1) - 250;
     if getfield_or(rp, 'rackAheadOfFrontHoop', true), xMax = min(xMax, rp.frontHoopX - 10); end
-    box{8} = [wc(1) - 250, xMax; 150, side(2); height];
+    % the team's packaging box for the rack (25 Oct 2026, car.steering.rackXRange_mm,
+    % X from the front axle, + rearward): the 25 Oct MR001 run put the rack
+    % 217 mm ahead of the axle - legal, but at the front bulkhead / pedal box
+    rx = getfield_or(rp, 'rackXRange', []);
+    if numel(rx) == 2, xMin = max(xMin, wc(1) + rx(1)); xMax = min(xMax, wc(1) + rx(2)); end
+    box{8} = [xMin, xMax; 150, side(2); height];
 else
     box{8} = mount;
 end
