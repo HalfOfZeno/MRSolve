@@ -116,7 +116,7 @@ verifyEqual(testCase, c2.geometry.hpRear.wheel.center0(1), car.geometry.hpRear.w
 verifyEqual(testCase, c2.geometry.hpRear.lower.ballJoint0(1) - car.geometry.hpRear.lower.ballJoint0(1), 1600 - car.geometry.wheelbase_m * 1000, 'AbsTol', 1e-9);
 verifyEqual(testCase, c2.geometry.hpFront.lower.axisPoint, car.geometry.hpFront.lower.axisPoint, 'AbsTol', 1e-9);   % inboard front points untouched
 w = c2.mass.components(strcmp({c2.mass.components.corner}, 'RL'));
-verifyEqual(testCase, w.x_mm, c2.geometry.hpRear.wheel.center0(1), 'AbsTol', 1e-9);   % the wheel row follows the (translated) wheel centre
+verifyEqual(testCase, w.x_mm, 1600, 'AbsTol', 1e-9);   % the wheel row sits at x = wheelbase (mr001PlaceWheels: the geometry INPUT, origin under the front axle); the v6 hardpoints' own 40 mm datum offset is theirs
 end
 
 function testTransientGateAcceptsTheSameCar(testCase)

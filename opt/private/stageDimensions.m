@@ -104,7 +104,6 @@ if ~isempty(r), C(r).mass_kg = C(r).mass_kg + (wb - wb0) * kgPerM; end
 c.mass.components = C;
 if isfield(c.mass, 'fromComponents'), c.mass = rmfield(c.mass, 'fromComponents'); end
 c.mass.useComponents = true;
-c = mr001PlaceWheels(c);
 % hardpoints
 if strcmp(getfield_or(c.meta, 'iteration', ''), 'MR001')
     [c.geometry.hpFront, c.geometry.hpRear] = mr001Seed(c);
@@ -114,6 +113,7 @@ else
     c.geometry.hpRear  = moveCorner(c.geometry.hpRear, dx, dyR);
 end
 c.geometry.wheelbaseBallJoint_mm = c.geometry.hpRear.lower.ballJoint0(1) - c.geometry.hpFront.lower.ballJoint0(1);
+c = mr001PlaceWheels(c);                                   % wheel rows on the (moved) hardpoint wheel centres
 c = carRederiveTotals(c);
 if isfield(c, 'derived'), c = rmfield(c, 'derived'); end
 c = carDerive(c);
