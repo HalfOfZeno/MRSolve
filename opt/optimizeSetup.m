@@ -35,6 +35,8 @@ function [carOut, result] = optimizeSetup(car, opts)
 %                    adds ~5 s per evaluation), 'off'
 %     opts.progress  @(frac, msg)
 %     opts.seed      rng seed (default 1)
+%     opts.fBand     ride-frequency band, Hz: 'design' (default: car.design.rideFreqTarget_Hz
+%                    +/- opts.fTol, 0.35 Hz), [lo hi], [loF hiF; loR hiR] or 'off'
 %   carOut  the car with the optimized setup (car.derived cleared)
 %   result  .x0, .x, .vars, .J0, .J, .history (table of every evaluation),
 %           .events0 / .events (times), .rules, .stability0 / .stability
@@ -62,6 +64,27 @@ stabMode = getfield_or(opts, 'stability', 'check');
 % was accepted at K = -0.1 with the front bar on its ceiling). Pass
 % opts.Kband = [0.5 1.5] to design to it.
 Kband = getfield_or(opts, 'Kband', [-0.5 3]);
+% ride-frequency band (25 Oct 2026, MR001 run 2): the quasi-static lap sim has
+% no road input, so spring stiffness is free to it and the loop climbed to the
+% catalogue ceiling (113.8 N/mm front, ~5.7 Hz) for +41 pts that no real car
+% keeps over kerbs (Smith, Tune to Win ch. 4: the contact patch load
+% variation on a rough road is what stiffness costs). The design target band
+% is the suite's stand-in for the missing ride model: opts.fBand = [lo hi]
+% (Hz, both axles) or 'design' = car.design.rideFreqTarget_Hz +/- fTol;
+% 'off' = no constraint (the pre-run-2 behaviour).
+fBandOpt = getfield_or(opts, 'fBand', 'design'); fTol = getfield_or(opts, 'fTol', 0.35);
+if ischar(fBandOpt) || isstring(fBandOpt)
+    switch lower(char(fBandOpt))
+        case 'design'
+            ft = getfield_or(getfield_or(car, 'design', struct()), 'rideFreqTarget_Hz', []);
+            if numel(ft) >= 2, fBand = [ft(1) - fTol, ft(1) + fTol; ft(2) - fTol, ft(2) + fTol]; else, fBand = []; end
+        otherwise, fBand = [];
+    end
+else
+    fBand = fBandOpt(:)'; if numel(fBand) == 2, fBand = [fBand; fBand]; end
+end
+lateTest_m = 1.5;                                          % late-brake test distance for the loop; set from the seed below
+stab0 = [];                                                % the seed's stability summary, measured once (reused by the re-check)
 bench = getfield_or(opts, 'bench', struct());
 R = [carRegistry(); hardpointRegistry(car)];
 k = numel(vars);
@@ -100,6 +123,7 @@ nEval = 0;
             c = carDerive(c, 'standard');
             rules = checkRules(c, struct());
             out.rules = rules;
+            out.rideFreq_Hz = [getfield_or(c.derived, 'rideFreqFront_Hz', NaN), getfield_or(c.derived, 'rideFreqRear_Hz', NaN)];
             if ~rules.allPass
                 J = 50 + 10 * rules.nFailed; return
             end
@@ -152,8 +176,13 @@ nEval = 0;
         [J, ~, out] = objective(car, x);
         pen = 0;
         if strcmp(stabMode, 'constrain') && isfield(out, 'veh')
-            pen = stabilityPenalty(out.veh, out.ggv, Kband);
+            pen = stabilityPenalty(out.veh, out.ggv, Kband, lateTest_m);
             J = J + pen;
+        end
+        if ~isempty(fBand) && isfield(out, 'rideFreq_Hz') && all(isfinite(out.rideFreq_Hz))
+            % same shape as the K band: quadratic outside, 20 pts per Hz^2
+            fx = max(0, fBand(:, 1)' - out.rideFreq_Hz) + max(0, out.rideFreq_Hz - fBand(:, 2)');
+            fpen = 20 * sum(fx.^2); pen = pen + fpen; J = J + fpen;
         end
         history(end+1, :) = [num2cell(x), {J, pen, ~isfield(out, 'rules') || out.rules.allPass}];
         prog(0.05 + 0.8 * min(nEval / maxEvals, 1), sprintf('eval %d / %d: J = %.2f (best %.2f)', nEval, maxEvals, J, min(history.J)));
@@ -162,6 +191,19 @@ nEval = 0;
 t0ref = t0ev;
 if any(isnan(t0ref)), error('optimizeSetup:baseline', 'The starting car does not run all events: %s', getfield_or(base, 'error', 'rules fail')); end
 J0 = objective(car, x0);
+if strcmp(stabMode, 'constrain')
+    % the re-check rejects a setup whose late-brake limit falls under 70 % of
+    % the seed's (stabilityWorse); the loop used to test a fixed 1.5 m, so it
+    % never saw that cliff and run 2 (25 Oct 2026) was rejected at 4.9 -> 1.5 m
+    % after 7400 s. One bisection on the seed sets the loop's test distance.
+    try
+        stab0 = stabilitySummary(car); l0 = getfield_or(stab0, 'trailLateLimit_m', NaN);
+        if isfinite(l0), lateTest_m = min(8, max(1.5, 0.7 * l0)); end
+        prog(0.04, sprintf('Seed late-brake limit %.1f m -> loop tests entries braked %.1f m late', l0, lateTest_m));
+    catch ME
+        prog(0.04, sprintf('Seed late-brake limit not measured (%s); loop tests 1.5 m', ME.message));
+    end
+end
 prog(0.05, sprintf('Baseline J = %.2f; optimizing %d variables with %s (%d evaluations)', J0, k, method, maxEvals));
 
 % ---- search ----
@@ -214,7 +256,8 @@ result.accepted = true; result.stability0 = []; result.stability = [];
 if ~strcmp(stabMode, 'off')
     prog(0.88, 'Stability re-check (transient model)');
     try
-        result.stability0 = stabilitySummary(car);
+        if isempty(stab0), stab0 = stabilitySummary(car); end
+        result.stability0 = stab0;
         result.stability = stabilitySummary(carOut);
         s0 = result.stability0; s1 = result.stability;
         [worse, reasons] = stabilityWorse(s0, s1);
@@ -233,7 +276,8 @@ result.time_s = toc(t0);
 prog(1, sprintf('Done: J %.2f -> %.2f (%s)', J0, JBest, ternary(result.accepted, 'accepted', 'REJECTED by the stability re-check')));
 end
 
-function pen = stabilityPenalty(veh, ggv, Kband)
+function pen = stabilityPenalty(veh, ggv, Kband, lateTest_m)
+if nargin < 4, lateTest_m = 1.5; end
 % in-loop stability penalty, scaled like the points objective: the
 % yaw-moment diagram at 15 m/s (K band -0.5 .. 3 deg/g) and 20 m/s (static
 % margin), and the trail-braking entry at R = 12 m (yaw-rate overshoot past
@@ -258,7 +302,7 @@ try
     % margin (bisected, too slow for the loop) is what rejected the first
     % constrained whole-car run; one late run per eval keeps the surrogate
     % informed (2026-10-06)
-    tbL = maneuverTrailBrake(car, 12, struct('veh', veh, 'M', M, 'ggv', ggv, 'lateBrake_m', 1.5));
+    tbL = maneuverTrailBrake(car, 12, struct('veh', veh, 'M', M, 'ggv', ggv, 'lateBrake_m', lateTest_m));
     pen = pen + 10 * double(tbL.spun) + 5 * max(0, tbL.pathErrorMax_m - 0.75);
     % MATLAB's max(0, NaN) is 0: an untrimmable car (K NaN, failed diagram)
     % must not get away free (2026-10-05 review)

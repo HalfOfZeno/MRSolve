@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## 2026-10-25 (night) — MR001 design report + figures; the setup stage's rejection and the two `optimizeSetup` fixes
+
+### MR001 Design Report and the figure set (`tests/dev/dev_mr001_report.m`, `reports/MR001/figs/`, `reports/MR001/report_*.mat`)
+- 20 figures used to design MR001, each captioned (what it shows / why it was run / performance impact) in the Design Report doc and indexed in its section 5 for printing: dimensions sweep, chassis-stiffness sweep with the 3 × (Kf + Kr) floor, aero ClA / CoP sweep, aero platform at speed, tyre prior + box, seed-vs-MR001 kinematics, kinematics dashboard, powertrain + shift points, autocross speed trace, telemetry, G-G vs G-G-V, Monte Carlo over 4 rule courses (MR001 4/4 wins, 65.82 vs 66.52 s, +4.0 pts), yaw-moment diagram at 15 m/s (K 0.55 deg/g, trimmed 1.39 g, margin 963 N m), track map, front / rear drawings, posed-CAD sweep frames, slalom last frame.
+- Like-for-like results (same inputs and seed setup, hardpoints + dimensions differ): seed vs **MR001** — skidpad 4.830 → 4.766 s, autocross 68.64 → 67.90 s, endurance lap 71.71 → 70.91 s; accel unchanged (3.833 s, powertrain-limited). RC −40 / −52 → +2 / +8 mm, bump steer ±4.7 / ±5.2 → 0.02°, travel 142 / 110 → 63 / 57 mm, LLTD 0.408 → 0.386. v6 column kept for scale only (different tyre / mass / gearbox).
+- The batch figure script hung in `-batch` after 15 min (uifigure-themed helpers); the figures were generated interactively in ≤ 60 s chunks. `dev_mr001_report.m` kept as the record of what was drawn.
+
+### Run 2 setup stage: +41.6 pts rejected by the transient gate — and why the loop never saw it coming (`opt/optimizeSetup.m`)
+- Run 2's setup stage (7409 s, 175 evals, K band [0.5 1.5]) reached springs 26.3 → **113.8 N/mm front (the catalogue ceiling, ≈ 5.7 Hz)**, 52.5 → 87.6 rear, ARBs 130 / 0 → 655 / 212 N m/deg, front camber −2.67°, bias 0.70: skidpad 4.764 → 4.654, autocross 67.88 → 66.44, endurance lap 70.88 → 69.34 s, K 0.64 deg/g, overshoot 21 → 17 %. `stabilityWorse` rejected it: late-brake limit 4.9 → 1.5 m (< 70 % of the seed). The seed setup was returned; every MR001 result above is on the seed setup.
+- Why: the quasi-static lap sim has no road input, so stiffness is free to it (Smith ch. 4: contact-patch load variation is what ride stiffness costs, and the QSS never pays it). And the loop's stability penalty tested corner entry at a FIXED 1.5 m late-brake, while the re-check demands ≥ 70 % of the seed's bisected limit — the surrogate was optimising against a different cliff than the one that judged it.
+- Fixes: `opts.fBand` (default `'design'` = `car.design.rideFreqTarget_Hz` ± `opts.fTol` 0.35 Hz, both axles; `[lo hi]`, `[loF hiF; loR hiR]` or `'off'`) adds a quadratic penalty (20 pts/Hz²) outside the band — the design band is the suite's stand-in for the missing ride model; and with `stability = 'constrain'` the seed's late-brake limit is bisected ONCE before the loop (`stabilitySummary`, reused by the re-check) and every candidate is tested at `min(8, max(1.5, 0.7 × limit0))` m late. `objective` now records `out.rideFreq_Hz`.
+- Run 4 (`tests/dev/dev_mr001_setup4.m`, `reports/MR001/run4/`, log `tests/results/mr001_setup4.log`): the setup stage alone on the final MR001 geometry with both fixes. Run 3's setup stage (old objective) still running — superseded.
+- Dev-script bug: `dev_mr001_design2/3.m` save `SD`, which the setup-only scripts never define (run 2 crashed at the final `save` after everything else was written). Run 4's script saves what it has.
+
 ## 2026-10-25 — MR001: start from scratch, confirm every input; gearshift losses in the QSS; the gearbox the suite had was not a CBR600RR's
 
 ### MR001 — the from-scratch iteration and its confirmation ledger (`car/carMR001.m`, `car/mr001/`)

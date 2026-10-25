@@ -112,7 +112,7 @@ verifyEqual(testCase, height(S.grid), 2);
 verifyFalse(testCase, S.grid.rulesOk(S.grid.wheelbase_m == 1.50));          % V.1.2
 verifyTrue(testCase, S.grid.rulesOk(S.grid.wheelbase_m == 1.60));
 verifyEqual(testCase, c2.geometry.wheelbase_m, 1.60, 'AbsTol', 1e-9);
-verifyEqual(testCase, c2.geometry.hpRear.wheel.center0(1), 1600, 'AbsTol', 1e-9);   % the rear corner moved with it
+verifyEqual(testCase, c2.geometry.hpRear.wheel.center0(1), car.geometry.hpRear.wheel.center0(1) + (1600 - car.geometry.wheelbase_m * 1000), 'AbsTol', 1e-9);   % the rear corner moved with it (v6 wheel centres carry a 40 mm datum offset)
 verifyEqual(testCase, c2.geometry.hpRear.lower.ballJoint0(1) - car.geometry.hpRear.lower.ballJoint0(1), 1600 - car.geometry.wheelbase_m * 1000, 'AbsTol', 1e-9);
 verifyEqual(testCase, c2.geometry.hpFront.lower.axisPoint, car.geometry.hpFront.lower.axisPoint, 'AbsTol', 1e-9);   % inboard front points untouched
 w = c2.mass.components(strcmp({c2.mass.components.corner}, 'RL'));
