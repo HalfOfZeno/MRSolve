@@ -20,22 +20,26 @@ function [hpF, hpR] = mr001Seed(car)
 % template: with car.structure.compliance.model = 'derived' the solvers
 % take it from the link stiffnesses instead (structure/linkCompliance.m).
 
-rp = rankedParams(car);
+rpF = rankedParams(car, 'front'); rpR = rankedParams(car, 'rear');   % the rear frame side may be wider (engine bay)
 % the wheel centres come from the geometry INPUTS, not from any hardpoints
+rpF = inputs(rpF, car); rpR = inputs(rpR, car);
+
+hpF = oneCorner('front', rpF, car.setup.staticCamberFront_deg);
+hpR = oneCorner('rear',  rpR, car.setup.staticCamberRear_deg);
+% rear: the differential output (half-shaft inboard joint) is a packaging
+% INPUT the team confirms (chain-driven diff on the chassis, ahead of the
+% axle line, below the wheel centre); generic start until then
+wc = hpR.wheel.center0;
+hpR.driveshaft = struct('inboardPoint', [wc(1) - 30, 60, wc(3) - 100]);
+end
+
+function rp = inputs(rp, car)
 rp.wheelbase  = car.geometry.wheelbase_m  * 1000;
 rp.trackFront = car.geometry.trackFront_m * 1000;
 rp.trackRear  = car.geometry.trackRear_m  * 1000;
 rp.tyreRadius = car.geometry.wheelRadius_m * 1000;
 rp.tyreWidth  = car.geometry.tireSectionWidth_m * 1000;
 rp.rimRadius  = car.geometry.rimRadius_m * 1000;
-
-hpF = oneCorner('front', rp, car.setup.staticCamberFront_deg);
-hpR = oneCorner('rear',  rp, car.setup.staticCamberRear_deg);
-% rear: the differential output (half-shaft inboard joint) is a packaging
-% INPUT the team confirms (chain-driven diff on the chassis, ahead of the
-% axle line, below the wheel centre); generic start until then
-wc = hpR.wheel.center0;
-hpR.driveshaft = struct('inboardPoint', [wc(1) - 30, 60, wc(3) - 100]);
 end
 
 function hp = oneCorner(axle, rp, camber)

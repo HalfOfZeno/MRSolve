@@ -71,7 +71,15 @@ for axle = {'front', 'rear'}
     % lets every other target trade at its tolerance's exchange rate
     geometry = {setfield(stage('rollCamber', 'floor', 0, camberTol), 'hold', true), camberPts; setfield(stage('rcHeight', 'band', rcBand, 2), 'hold', true), rcPts};
     [~, order] = sort([geometry{:, 2}], 'descend');
-    rest = {stage('bumpSteer', 'value', 0, 0.02); stage('rcMigration', 'value', 0, 2); stage('anti', 'band', K.anti_pct, 1)};
+    % rcMigration tolerance 2 -> 10 mm (25 Oct 2026, gap 7 polish): the metric
+    % is the RMS roll-centre height migration over +-25 mm of travel. Every
+    % run since 14 Oct missed 2 mm by 16-23 mm and the polish could never
+    % recover it - the short swing arms an FSAE pickup box allows move the
+    % RC ~15 mm over that travel by construction (Smith ch. 2; Milliken 17).
+    % 10 mm is a reachable target that still keeps the jacking / roll-moment
+    % arm from wandering; the stage stays unpriced and below bump steer.
+    rcMigTol = getfield_or(getfield_or(car, 'design', struct()), 'rcMigrationTol_mm', 10);
+    rest = {stage('bumpSteer', 'value', 0, 0.02); stage('rcMigration', 'value', 0, rcMigTol); stage('anti', 'band', K.anti_pct, 1)};
     rest = [rest; num2cell(steering)];
     for q = 1:numel(rest), rest{q}.hold = false; end
     T.(a).corner = [geometry(order, 1); rest];

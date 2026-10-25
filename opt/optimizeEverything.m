@@ -39,6 +39,11 @@ function [carOut, R] = optimizeEverything(car, opts)
 %     opts.stability 'check' (default; 'off' when quick): a stage is
 %                    accepted only if the understeer gradient at 15 m/s
 %                    stays inside [-0.5, 3] deg/g (yawMomentDiagram) | 'off'
+%                    | 'gate' (25 Oct 2026): also the transient-confirmation
+%                    gate on every lap-time stage - slalom max speed, step-
+%                    steer overshoot / settling, trail-braking entry may not
+%                    get worse (opt/transientGate.m; opts.gate = its
+%                    tolerances). R.transientGate.<stage> holds the scorecards.
 %     opts.corner / .setup / .dampers / .driveline   per-stage option structs
 %                    (as optimizeCar); opts.massFixed (component names held
 %                    by the layout stage, default the wings)
@@ -87,10 +92,22 @@ if nargin < 1 || isempty(car), car = carDefault(); end
 if nargin < 2 || isempty(opts), opts = struct(); end
 prog = getfield_or(opts, 'progress', @(f, m) []);
 quick = getfield_or(opts, 'quick', false);
-groups = {'mass', 'geometry', 'aero', 'setup', 'steering', 'brakes', 'driveline', 'dampers', 'chassis'};
+groups = {'dimensions', 'mass', 'geometry', 'aero', 'setup', 'steering', 'brakes', 'driveline', 'dampers', 'chassis'};
+% 'dimensions' (wheelbase / track, 25 Oct 2026) is opt-in: it re-seeds the
+% geometry, so it belongs BEFORE 'geometry' and only on a car whose
+% hardpoints are not yet a design (MR001 from its seed) or whose team has
+% made the wheelbase a design variable - stages {'dimensions', 'mass', ...}
 stages = cellstr(getfield_or(opts, 'stages', {'mass', 'geometry', 'aero', 'setup', 'chassis', 'steering', 'brakes', 'driveline', 'dampers'}));
 passes = getfield_or(opts, 'passes', 1);
 stabMode = getfield_or(opts, 'stability', ternary(quick, 'off', 'check'));
+% 'gate' (25 Oct 2026, gap 3): on top of 'check', every lap-time stage must
+% also pass opt/transientGate.m - the 7-DOF slalom max speed, step-
+% steer overshoot / settling and the trail-braking entry may not get worse
+% than the stage's starting car (opts.gate: tolerances). Costs ~2-4 min per
+% stage without the MEX; the structural guard against the QSS trading
+% response for points.
+gateOpts = getfield_or(opts, 'gate', struct());
+gateOpts.cache = containers.Map('KeyType', 'char', 'ValueType', 'any');
 tyreBox = getfield_or(opts, 'tyreBox', false);
 t0 = tic;
 % ---- the universal fixed list: group names skip a stage, the rest goes to every stage ----
@@ -161,7 +178,7 @@ for k = 1:nS
     end
     R.detail.(st) = S;
     % ---- the gate: points not worse (better for lap-time stages), rules pass, K in band ----
-    lapTime = any(strcmp(st, {'mass', 'geometry', 'aero', 'setup', 'driveline'}));
+    lapTime = any(strcmp(st, {'dimensions', 'mass', 'geometry', 'aero', 'setup', 'driveline'}));
     note = getfield_or(S, 'note', '');
     if ~getfield_or(S, 'accepted', true)
         pts2 = pts; ok = false; why = 'stage did not produce an accepted candidate';
@@ -185,6 +202,14 @@ for k = 1:nS
                 note = [note '; K not evaluated (' kerr ')']; %#ok<AGROW>
             end
             if isfinite(K), note = sprintf('%s; K %.2f deg/g', note, K); end
+        end
+        if ok && strcmpi(stabMode, 'gate') && lapTime
+            try
+                [gOk, gWhy, R.transientGate.(st)] = transientGate(c, c2, gateOpts);
+                if ~gOk, ok = false; why = gWhy; else, note = [note '; ' gWhy]; end %#ok<AGROW>
+            catch ME
+                note = [note '; transient gate failed: ' ME.message]; %#ok<AGROW>
+            end
         end
         if ok && tyreBox
             try
@@ -322,10 +347,16 @@ switch st
         [c2, S] = stageBrakes(c, bo);
     case 'chassis'
         co = struct('fixed', {fixedList}, 'quick', quick, 'progress', sp);
-        for f = {'chassisGrid', 'massPerStiffness', 'kneeFrac'}
+        for f = {'chassisGrid', 'massPerStiffness', 'kneeFrac', 'chassisMinRatio'}
             if isfield(opts, f{1}), co.(f{1}) = opts.(f{1}); end
         end
         [c2, S] = stageChassis(c, ctx, co);
+    case 'dimensions'
+        dmo = struct('fixed', {fixedList}, 'quick', quick, 'progress', sp);
+        for f = {'wheelbaseGrid', 'trackFrontGrid', 'rearTrackRatio', 'massPerWheelbase_kgPerM', 'slalom'}
+            if isfield(opts, f{1}), dmo.(f{1}) = opts.(f{1}); end
+        end
+        [c2, S] = stageDimensions(c, ctx, dmo);
     case 'driveline'
         dlo = getfield_or(opts, 'driveline', struct());
         dlo.fixed = fixedList; dlo.bench = ctx.bench;
@@ -343,8 +374,6 @@ switch st
         S.accepted = S.best.score <= S.base.score + 1e-9;
         S.note = sprintf('LS %d -> %d clicks, HS %.1f -> %.1f turns (score %.2f -> %.2f, transient slalom / step / trail-brake)', S.base.lsClicks, S.best.lsClicks, S.base.hsTurns, S.best.hsTurns, S.base.score, S.best.score);
         S.lines = {['dampers: ' S.note]};
-    case 'chassis'
-        c2 = c; S = struct('accepted', false, 'note', 'no whole-car stage for the chassis stiffness yet (catalogued by designVariables; priced by marginalReturns when available)', 'lines', {{}});
     otherwise
         error('optimizeEverything:stage', 'Unknown stage ''%s''.', st);
 end

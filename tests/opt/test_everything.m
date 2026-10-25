@@ -96,3 +96,37 @@ verifyEqual(testCase, c2.aero.CL, car.aero.CL);
 verifyEqual(testCase, R.fixed.groups, {'aero'});
 verifyTrue(testCase, any(contains(R.report, 'held (opts.fixed)')));
 end
+
+function testDimensionsStageResizesTheCar(testCase)
+% 25 Oct 2026 (gap 2): wheelbase / track as design variables. Quick grid on
+% the fixed layouts; the translated v6 geometry must keep its kinematics
+% solvable and the rule gates must drop the illegal combinations.
+car = fixture();
+[c2, R] = optimizeEverything(car, struct('stages', {{'dimensions'}}, 'quick', true, 'robust', struct('n', 0), ...
+    'wheelbaseGrid', [1.50 1.60], 'trackFrontGrid', [1.20], 'slalom', false));
+S = R.detail.dimensions;
+verifyEqual(testCase, height(S.grid), 2);
+verifyFalse(testCase, S.grid.rulesOk(S.grid.wheelbase_m == 1.50));          % V.1.2
+verifyTrue(testCase, S.grid.rulesOk(S.grid.wheelbase_m == 1.60));
+verifyEqual(testCase, c2.geometry.wheelbase_m, 1.60, 'AbsTol', 1e-9);
+verifyEqual(testCase, c2.geometry.hpRear.wheel.center0(1), 1600, 'AbsTol', 1e-9);   % the rear corner moved with it
+verifyEqual(testCase, c2.geometry.hpRear.lower.ballJoint0(1) - car.geometry.hpRear.lower.ballJoint0(1), 1600 - car.geometry.wheelbase_m * 1000, 'AbsTol', 1e-9);
+verifyEqual(testCase, c2.geometry.hpFront.lower.axisPoint, car.geometry.hpFront.lower.axisPoint, 'AbsTol', 1e-9);   % inboard front points untouched
+w = c2.mass.components(strcmp({c2.mass.components.corner}, 'RL'));
+verifyEqual(testCase, w.x_mm, 1600, 'AbsTol', 1e-9);
+end
+
+function testTransientGateAcceptsTheSameCar(testCase)
+% 25 Oct 2026 (gap 3): the gate scores a car on the 7-DOF manoeuvres and
+% accepts a change that did not get worse; the same car twice must pass,
+% and the cache must serve the second scorecard.
+car = fixture();
+cache = containers.Map('KeyType', 'char', 'ValueType', 'any');
+t0 = tic; [ok, why, T] = transientGate(car, car, struct('quick', true, 'cache', cache)); t1 = toc(t0);
+verifyTrue(testCase, ok, why);
+verifyEqual(testCase, height(T), 2);
+verifyEqual(testCase, cache.Count, 1);                                       % identical cars share one scorecard
+verifyTrue(testCase, isfinite(T.overshoot_pct(1)));
+t0 = tic; transientGate(car, car, struct('quick', true, 'cache', cache)); t2 = toc(t0);
+verifyLessThan(testCase, t2, 0.2 * t1);                                      % served from the cache
+end

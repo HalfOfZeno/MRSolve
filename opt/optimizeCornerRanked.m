@@ -53,7 +53,7 @@ stages = getfield_or(opts, 'stages', 'both');
 prog = getfield_or(opts, 'progress', @(msg) []);
 rng(getfield_or(opts, 'rng', 0));
 t0 = tic;
-rp = rankedParams(car);
+rp = rankedParams(car, corner);   % the rear may have its own frame half-width (engine bay)
 T = getfield_or(opts, 'targets', []);
 if isempty(T), T = rankedTargets(car); end
 [hpF, hpR] = carHardpoints(car);

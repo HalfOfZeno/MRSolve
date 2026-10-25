@@ -61,15 +61,35 @@ car.geometry.overallWidthAllowance_m = car.geometry.tireSectionWidth_m + 0.02;
 car.geometry.overallWidth_m = max(car.geometry.trackFront_m, car.geometry.trackRear_m) + car.geometry.overallWidthAllowance_m;
 car.sim.racingLine.margin_m = 0.3 + car.geometry.overallWidth_m / 2;
 
+%% Chassis envelope: DERIVED from the rules + ergonomics (25 Oct 2026) -------
+% The frame does not exist; these are the planes the suspension pickups are
+% designed against, and the frame is then drawn through the pickups.
+%   cockpit side rails: T.1.2 internal cross-section template 350 mm wide must
+%   pass to 100 mm behind the pedal face -> inner tube faces >= +-175; 25.4 mm
+%   tube -> centreline >= +-188; +12 mm margin -> 200 (front pickups: 200 + standoff)
+%   engine-bay side rails: CBR600RR with covers ~500 mm wide + 20 mm clearance
+%   + half a tube -> 280 (rear pickups)
+%   pedal face ~ +100 mm behind the front axle (feet ahead of the Front Hoop,
+%   T.1.3.2); hip centre >= 915 mm behind it (F.5.6.6) -> ~1015; steering wheel
+%   ~430 mm ahead of the hips -> ~585; Front Hoop <= 250 mm ahead of the wheel
+%   rim (F.5.7.5) -> 400; seat back at the hip circle (r 100) -> Main Hoop ~1120;
+%   engine bay 1120 .. rear bulkhead near the axle.
+car.chassis.sideHalfWidth_mm     = 200;    % cockpit side rails (front pickups)
+car.chassis.sideHalfWidthRear_mm = 280;    % engine-bay side rails (rear pickups)
+car.chassis.frontHoopX_mm        = 400;
+car.chassis.mainHoopX_mm         = 1120;
+car.steering.wheelCentre_mm      = [585 0 620];
+car.chassis.torsionalStiffness_NmPerDeg = inf;   % output of the 'chassis' stage (marginal returns); set a measured value once the frame is tested
+%% Design targets for an aero car (25 Oct 2026) ------------------------------
+car.design.rideFreqTarget_Hz = [3.0 3.2];  % aero platform: FSAE aero cars 2.8-3.5 Hz; rear 5-10 % above the front for flat ride (Smith ch. 4; Milliken 16)
+car.design.apexAngleRange_deg = [55 70];   % wishbone stiffness: the 24 Oct compliance finding (narrow apex -> huge leg loads) pushes to the upper band
+
 %% Seed geometry (NOT a design) ------------------------------------------
 car.design.rearBumpSteerFirst = true;
-car = placeWheels(car);
+car = mr001PlaceWheels(car);
 [car.geometry.hpFront, car.geometry.hpRear] = mr001Seed(car);
 car.geometry.wheelbaseBallJoint_mm = car.geometry.hpRear.lower.ballJoint0(1) - car.geometry.hpFront.lower.ballJoint0(1);
 car.structure.compliance.model = 'derived';
-
-%% Chassis: unknown until the frame exists ---------------------------------
-car.chassis.torsionalStiffness_NmPerDeg = inf;   % output of the 'chassis' stage (marginal returns); set a measured value once the frame is tested
 
 car = carRederiveTotals(car);
 
@@ -77,7 +97,7 @@ car = carRederiveTotals(car);
 if applyLedger
     car = mr001Ledger('apply', car);
     car.geometry.wheelRadius_m = loadedRadius(car);
-    car = placeWheels(car);
+    car = mr001PlaceWheels(car);
     % a confirmed geometry input moves the seed with it (the seed is a
     % function of the inputs); a designed geometry is stored by the
     % optimizer in reports/MR001 and loaded from there, not from the ledger
@@ -97,24 +117,6 @@ if applyLedger
         car.geometry.wheelbaseBallJoint_mm = D.hpRear.lower.ballJoint0(1) - D.hpFront.lower.ballJoint0(1);
     end
 end
-end
-
-function car = placeWheels(car)
-% The four wheel-assembly rows of the component table sit at the wheel
-% centres the geometry inputs define (x = 0 / wheelbase, y = +-track/2,
-% z = loaded radius) and carry the catalogued tyre mass in their total;
-% their positions are inputs here, not layout variables.
-C = car.mass.components;
-wb = car.geometry.wheelbase_m * 1000; tf = car.geometry.trackFront_m * 500; tr = car.geometry.trackRear_m * 500;
-z = car.geometry.wheelRadius_m * 1000;
-pos = struct('FL', [0 tf z], 'FR', [0 -tf z], 'RL', [wb tr z], 'RR', [wb -tr z]);
-for k = 1:numel(C)
-    c = C(k).corner;
-    if ~isempty(c) && isfield(pos, c)
-        C(k).x_mm = pos.(c)(1); C(k).y_mm = pos.(c)(2); C(k).z_mm = pos.(c)(3);
-    end
-end
-car.mass.components = C;
 end
 
 function r = loadedRadius(car)

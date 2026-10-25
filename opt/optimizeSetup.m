@@ -56,6 +56,12 @@ if isempty(vars), error('optimizeSetup:allFixed', 'opts.fixed holds every setup 
 events = getfield_or(opts, 'events', {'Acceleration', 'Skidpad', 'Autocross', 'Endurance'});
 method = getfield_or(opts, 'method', 'surrogateopt');
 stabMode = getfield_or(opts, 'stability', 'check');
+% understeer-gradient band for 'constrain' (25 Oct 2026, MR001): the stability
+% floor is [-0.5 3] deg/g; the DESIGN band the team set is [0.5 1.5] deg/g
+% (mild understeer a driver can lean on - the 24 Oct setup on the fresh car
+% was accepted at K = -0.1 with the front bar on its ceiling). Pass
+% opts.Kband = [0.5 1.5] to design to it.
+Kband = getfield_or(opts, 'Kband', [-0.5 3]);
 bench = getfield_or(opts, 'bench', struct());
 R = [carRegistry(); hardpointRegistry(car)];
 k = numel(vars);
@@ -146,7 +152,7 @@ nEval = 0;
         [J, ~, out] = objective(car, x);
         pen = 0;
         if strcmp(stabMode, 'constrain') && isfield(out, 'veh')
-            pen = stabilityPenalty(out.veh, out.ggv);
+            pen = stabilityPenalty(out.veh, out.ggv, Kband);
             J = J + pen;
         end
         history(end+1, :) = [num2cell(x), {J, pen, ~isfield(out, 'rules') || out.rules.allPass}];
@@ -227,7 +233,7 @@ result.time_s = toc(t0);
 prog(1, sprintf('Done: J %.2f -> %.2f (%s)', J0, JBest, ternary(result.accepted, 'accepted', 'REJECTED by the stability re-check')));
 end
 
-function pen = stabilityPenalty(veh, ggv)
+function pen = stabilityPenalty(veh, ggv, Kband)
 % in-loop stability penalty, scaled like the points objective: the
 % yaw-moment diagram at 15 m/s (K band -0.5 .. 3 deg/g) and 20 m/s (static
 % margin), and the trail-braking entry at R = 12 m (yaw-rate overshoot past
@@ -237,7 +243,7 @@ try
     car = veh.car; M = transientBuildModel(car, veh); M.useMex = transientMexOk(M);
     m15 = yawMomentDiagram(car, 15, struct('veh', veh, 'M', M, 'beta_deg', -8:2:8));
     K = m15.understeerGradient_degPerG;
-    pen = 20 * (max(0, -0.5 - K)^2 + max(0, K - 3)^2);
+    pen = 20 * (max(0, Kband(1) - K)^2 + max(0, K - Kband(2))^2);
     m20 = yawMomentDiagram(car, 20, struct('veh', veh, 'M', M, 'beta_deg', -8:2:8));
     pen = pen + 0.5 * max(0, -m20.stabilityMoment_NmPerDeg);
     tb = maneuverTrailBrake(car, 12, struct('veh', veh, 'M', M, 'ggv', ggv));

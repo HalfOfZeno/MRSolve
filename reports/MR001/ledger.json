@@ -1,6 +1,6 @@
 {
   "iteration": "MR001",
-  "written": "2026-10-25 19:09",
+  "written": "2026-10-25 20:42",
   "rows": [
     {
       "order": 1,
@@ -92,10 +92,10 @@
       "path": "geometry.wheelbase_m",
       "label": "Wheelbase",
       "units": "m",
-      "value": "1.535",
-      "status": "output",
-      "source": "team (user, 25 Oct 2026)",
-      "note": "DESIGN VARIABLE, not an input: to be optimized; V.1.2 sets the floor at 1.525 m. 1.535 m is the starting value of the seed.",
+      "value": "1.525",
+      "status": "candidate",
+      "source": "stageDimensions 25 Oct 2026 (robust points + slalom check)",
+      "note": "best wheelbase 1.525 m, track 1.250 / 1.209 m (494.7 pts, 299.9 kg); frame charged 12 kg per m of wheelbase; slalom Vmax 14.1 m/s at the best vs 14.1 m/s best-of-finalists (wheelbase 1.525)",
       "date": "2026-10-25"
     },
     {
@@ -104,9 +104,9 @@
       "path": "geometry.trackFront_m",
       "label": "Track, front",
       "units": "m",
-      "value": "1.22",
-      "status": "output",
-      "source": "team (user, 25 Oct 2026)",
+      "value": "1.25",
+      "status": "candidate",
+      "source": "stageDimensions 25 Oct 2026",
       "note": "DESIGN VARIABLE, as the wheelbase. Rules: V.1.3.2 smaller track >= 75 % of the larger. 1.220 m start.",
       "date": "2026-10-25"
     },
@@ -116,9 +116,9 @@
       "path": "geometry.trackRear_m",
       "label": "Track, rear",
       "units": "m",
-      "value": "1.18",
-      "status": "output",
-      "source": "team (user, 25 Oct 2026)",
+      "value": "1.209016393442623",
+      "status": "candidate",
+      "source": "stageDimensions 25 Oct 2026",
       "note": "DESIGN VARIABLE, as the wheelbase. 1.180 m start.",
       "date": "2026-10-25"
     },
@@ -248,11 +248,11 @@
       "path": "mass.components(1).mass_kg",
       "label": "Mass: Chassis frame (steel spaceframe)",
       "units": "kg",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "Weigh it or take the CAD mass. Positions are designed (optimizeMassLayout) - confirm the ones that are fixed (driver, engine, pedals) with mass.components(k).x_mm / z_mm.",
-      "date": ""
+      "value": "32",
+      "status": "output",
+      "source": "team (user, 25 Oct 2026)",
+      "note": "DESIGN OUTPUT: the frame is designed and optimized (tube schedule from the 2026 structural-equivalency sheet once the nodes exist). 32 kg placeholder until then.",
+      "date": "2026-10-25"
     },
     {
       "order": 22,
@@ -260,11 +260,11 @@
       "path": "mass.components(2).mass_kg",
       "label": "Mass: Engine + gearbox (CBR600RR, dry)",
       "units": "kg",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "Weigh it or take the CAD mass. Positions are designed (optimizeMassLayout) - confirm the ones that are fixed (driver, engine, pedals) with mass.components(k).x_mm / z_mm.",
-      "date": ""
+      "value": "58",
+      "status": "candidate",
+      "source": "commonly quoted PC37 engine+gearbox dry mass (57-60 kg); Honda publishes no engine-only figure",
+      "note": "Team: keep if reliable manufacturer data exists - it does not; weigh the engine on a bench scale (one lift, two scales).",
+      "date": "2026-10-25"
     },
     {
       "order": 23,
@@ -272,11 +272,11 @@
       "path": "mass.components(3).mass_kg",
       "label": "Mass: Driver",
       "units": "kg",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "Weigh it or take the CAD mass. Positions are designed (optimizeMassLayout) - confirm the ones that are fixed (driver, engine, pedals) with mass.components(k).x_mm / z_mm.",
-      "date": ""
+      "value": "75",
+      "status": "output",
+      "source": "follows mass.driver_kg (carRederiveTotals)",
+      "note": "Not an input: the Driver row tracks mass.driver_kg.",
+      "date": "2026-10-25"
     },
     {
       "order": 24,
@@ -284,11 +284,11 @@
       "path": "mass.components(4).mass_kg",
       "label": "Mass: Fuel + tank (full)",
       "units": "kg",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "Weigh it or take the CAD mass. Positions are designed (optimizeMassLayout) - confirm the ones that are fixed (driver, engine, pedals) with mass.components(k).x_mm / z_mm.",
-      "date": ""
+      "value": "8",
+      "status": "output",
+      "source": "team (user, 25 Oct 2026)",
+      "note": "DESIGNED TO REQUIREMENT: tank sized from the Endurance fuel use the suite computes (fuel_L_per_lap x laps + reserve). 8 kg full placeholder.",
+      "date": "2026-10-25"
     },
     {
       "order": 25,
@@ -296,11 +296,11 @@
       "path": "mass.components(5).mass_kg",
       "label": "Mass: Seat, pedals, controls, steering",
       "units": "kg",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "Weigh it or take the CAD mass. Positions are designed (optimizeMassLayout) - confirm the ones that are fixed (driver, engine, pedals) with mass.components(k).x_mm / z_mm.",
-      "date": ""
+      "value": "10",
+      "status": "candidate",
+      "source": "team (user, 25 Oct 2026)",
+      "note": "TARGET: expanding-foam seat (~1.5), standard pedal assembly (~2.5), steering wheel + column + rack (~3.5), pneumatic shifter (~1.0), LCD dash on a MaxxECU (~0.5), misc 1.0.",
+      "date": "2026-10-25"
     },
     {
       "order": 26,
@@ -308,11 +308,11 @@
       "path": "mass.components(6).mass_kg",
       "label": "Mass: Front wing",
       "units": "kg",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "Weigh it or take the CAD mass. Positions are designed (optimizeMassLayout) - confirm the ones that are fixed (driver, engine, pedals) with mass.components(k).x_mm / z_mm.",
-      "date": ""
+      "value": "5",
+      "status": "output",
+      "source": "team (user, 25 Oct 2026)",
+      "note": "TARGET set by the aero stage (realistic FSAE front wing 4-6 kg).",
+      "date": "2026-10-25"
     },
     {
       "order": 27,
@@ -320,11 +320,11 @@
       "path": "mass.components(7).mass_kg",
       "label": "Mass: Rear wing",
       "units": "kg",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "Weigh it or take the CAD mass. Positions are designed (optimizeMassLayout) - confirm the ones that are fixed (driver, engine, pedals) with mass.components(k).x_mm / z_mm.",
-      "date": ""
+      "value": "8",
+      "status": "output",
+      "source": "team (user, 25 Oct 2026)",
+      "note": "TARGET set by the aero stage (realistic FSAE rear wing + mounts 6-9 kg).",
+      "date": "2026-10-25"
     },
     {
       "order": 28,
@@ -332,11 +332,11 @@
       "path": "mass.components(8).mass_kg",
       "label": "Mass: Undertray, sidepods, bodywork",
       "units": "kg",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "Weigh it or take the CAD mass. Positions are designed (optimizeMassLayout) - confirm the ones that are fixed (driver, engine, pedals) with mass.components(k).x_mm / z_mm.",
-      "date": ""
+      "value": "12",
+      "status": "output",
+      "source": "team (user, 25 Oct 2026)",
+      "note": "TARGET: undertray + sidepods + bodywork, realistic 10-14 kg.",
+      "date": "2026-10-25"
     },
     {
       "order": 29,
@@ -344,11 +344,11 @@
       "path": "mass.components(9).mass_kg",
       "label": "Mass: Radiator + cooling",
       "units": "kg",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "Weigh it or take the CAD mass. Positions are designed (optimizeMassLayout) - confirm the ones that are fixed (driver, engine, pedals) with mass.components(k).x_mm / z_mm.",
-      "date": ""
+      "value": "7",
+      "status": "candidate",
+      "source": "team (user, 25 Oct 2026)",
+      "note": "Radiator exists, no dimensions / weight available yet - placeholder kept.",
+      "date": "2026-10-25"
     },
     {
       "order": 30,
@@ -356,11 +356,11 @@
       "path": "mass.components(10).mass_kg",
       "label": "Mass: Electrics + battery",
       "units": "kg",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "Weigh it or take the CAD mass. Positions are designed (optimizeMassLayout) - confirm the ones that are fixed (driver, engine, pedals) with mass.components(k).x_mm / z_mm.",
-      "date": ""
+      "value": "5",
+      "status": "candidate",
+      "source": "BS Battery BSLi-04/06 datasheet (0.95 kg, 134x65x92 mm, 12 V 4 Ah, 280 CCA) + MaxxECU, harness, dash estimate",
+      "note": "Battery 0.95 kg confirmed by the team's choice; the rest of the electrics (~4 kg) is an estimate.",
+      "date": "2026-10-25"
     },
     {
       "order": 31,
@@ -368,11 +368,11 @@
       "path": "mass.components(11).mass_kg",
       "label": "Mass: Exhaust",
       "units": "kg",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "Weigh it or take the CAD mass. Positions are designed (optimizeMassLayout) - confirm the ones that are fixed (driver, engine, pedals) with mass.components(k).x_mm / z_mm.",
-      "date": ""
+      "value": "4",
+      "status": "candidate",
+      "source": "team (user, 25 Oct 2026)",
+      "note": "Exhaust: no data yet - placeholder kept.",
+      "date": "2026-10-25"
     },
     {
       "order": 32,
@@ -380,11 +380,11 @@
       "path": "mass.components(12).mass_kg",
       "label": "Mass: Differential, sprockets, mounts",
       "units": "kg",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "Weigh it or take the CAD mass. Positions are designed (optimizeMassLayout) - confirm the ones that are fixed (driver, engine, pedals) with mass.components(k).x_mm / z_mm.",
-      "date": ""
+      "value": "7",
+      "status": "candidate",
+      "source": "Drexler Formula Student LSD (~2.9 kg bare) + sprocket carrier, bearings, mounts estimate",
+      "note": "Team: Drexler LSD assembly, researched + estimated total.",
+      "date": "2026-10-25"
     },
     {
       "order": 33,
@@ -392,11 +392,11 @@
       "path": "mass.components(13).mass_kg",
       "label": "Mass: Half shafts",
       "units": "kg",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "Weigh it or take the CAD mass. Positions are designed (optimizeMassLayout) - confirm the ones that are fixed (driver, engine, pedals) with mass.components(k).x_mm / z_mm.",
-      "date": ""
+      "value": "3",
+      "status": "candidate",
+      "source": "team (user, 25 Oct 2026)",
+      "note": "Half shafts: keep estimate until designed.",
+      "date": "2026-10-25"
     },
     {
       "order": 34,
@@ -404,11 +404,11 @@
       "path": "mass.components(14).mass_kg",
       "label": "Mass: Brake hydraulics, pedal box",
       "units": "kg",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "Weigh it or take the CAD mass. Positions are designed (optimizeMassLayout) - confirm the ones that are fixed (driver, engine, pedals) with mass.components(k).x_mm / z_mm.",
-      "date": ""
+      "value": "2",
+      "status": "candidate",
+      "source": "team (user, 25 Oct 2026)",
+      "note": "Brake hydraulics + pedal box: Wilwood GP200 calipers (in the brake model), standard pedal assembly.",
+      "date": "2026-10-25"
     },
     {
       "order": 35,
@@ -416,11 +416,11 @@
       "path": "mass.components(15).mass_kg",
       "label": "Mass: Suspension links, rockers, dampers (sprung share)",
       "units": "kg",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "Weigh it or take the CAD mass. Positions are designed (optimizeMassLayout) - confirm the ones that are fixed (driver, engine, pedals) with mass.components(k).x_mm / z_mm.",
-      "date": ""
+      "value": "8",
+      "status": "candidate",
+      "source": "team (user, 25 Oct 2026)",
+      "note": "Suspension links / rockers / dampers (sprung share): sized by structure/sizeTubes once the geometry exists.",
+      "date": "2026-10-25"
     },
     {
       "order": 36,
@@ -428,11 +428,11 @@
       "path": "mass.components(16).mass_kg",
       "label": "Mass: Misc: fasteners, looms, ballast allowance",
       "units": "kg",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "Weigh it or take the CAD mass. Positions are designed (optimizeMassLayout) - confirm the ones that are fixed (driver, engine, pedals) with mass.components(k).x_mm / z_mm.",
-      "date": ""
+      "value": "18",
+      "status": "candidate",
+      "source": "team (user, 25 Oct 2026)",
+      "note": "Misc / fasteners / looms / ballast allowance: kept.",
+      "date": "2026-10-25"
     },
     {
       "order": 37,
@@ -440,11 +440,11 @@
       "path": "mass.components(17).mass_kg",
       "label": "Mass: Wheel assembly FL (wheel, tyre, upright, hub, brake)",
       "units": "kg",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "Weigh it or take the CAD mass. Positions are designed (optimizeMassLayout) - confirm the ones that are fixed (driver, engine, pedals) with mass.components(k).x_mm / z_mm.",
-      "date": ""
+      "value": "12.5",
+      "status": "candidate",
+      "source": "estimate for a 13 in corner: tyre 5.44 (Hoosier) + rim ~4 + upright/hub/bearings/disc/caliper ~3",
+      "note": "Rim model is available (team) - give me its mass; uprights / hubs to be designed.",
+      "date": "2026-10-25"
     },
     {
       "order": 38,
@@ -452,11 +452,11 @@
       "path": "mass.components(18).mass_kg",
       "label": "Mass: Wheel assembly FR",
       "units": "kg",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "Weigh it or take the CAD mass. Positions are designed (optimizeMassLayout) - confirm the ones that are fixed (driver, engine, pedals) with mass.components(k).x_mm / z_mm.",
-      "date": ""
+      "value": "12.5",
+      "status": "candidate",
+      "source": "estimate for a 13 in corner: tyre 5.44 (Hoosier) + rim ~4 + upright/hub/bearings/disc/caliper ~3",
+      "note": "Rim model is available (team) - give me its mass; uprights / hubs to be designed.",
+      "date": "2026-10-25"
     },
     {
       "order": 39,
@@ -464,11 +464,11 @@
       "path": "mass.components(19).mass_kg",
       "label": "Mass: Wheel assembly RL",
       "units": "kg",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "Weigh it or take the CAD mass. Positions are designed (optimizeMassLayout) - confirm the ones that are fixed (driver, engine, pedals) with mass.components(k).x_mm / z_mm.",
-      "date": ""
+      "value": "12.5",
+      "status": "candidate",
+      "source": "estimate for a 13 in corner: tyre 5.44 (Hoosier) + rim ~4 + upright/hub/bearings/disc/caliper ~3",
+      "note": "Rim model is available (team) - give me its mass; uprights / hubs to be designed.",
+      "date": "2026-10-25"
     },
     {
       "order": 40,
@@ -476,11 +476,11 @@
       "path": "mass.components(20).mass_kg",
       "label": "Mass: Wheel assembly RR",
       "units": "kg",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "Weigh it or take the CAD mass. Positions are designed (optimizeMassLayout) - confirm the ones that are fixed (driver, engine, pedals) with mass.components(k).x_mm / z_mm.",
-      "date": ""
+      "value": "12.5",
+      "status": "candidate",
+      "source": "estimate for a 13 in corner: tyre 5.44 (Hoosier) + rim ~4 + upright/hub/bearings/disc/caliper ~3",
+      "note": "Rim model is available (team) - give me its mass; uprights / hubs to be designed.",
+      "date": "2026-10-25"
     },
     {
       "order": 41,
@@ -500,11 +500,11 @@
       "path": "mass.driver_kg",
       "label": "Driver mass",
       "units": "kg",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "The Driver row of the component table follows this value.",
-      "date": ""
+      "value": "75",
+      "status": "confirmed",
+      "source": "team (user, 25 Oct 2026)",
+      "note": "Keep 75 kg (heaviest endurance driver in gear, to be weighed).",
+      "date": "2026-10-25"
     },
     {
       "order": 43,
@@ -632,11 +632,11 @@
       "path": "powertrain.engine.dynoCsv",
       "label": "Unrestricted dyno curve (file)",
       "units": "-",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "data/cbr600rr_dyno.csv: Akrapovic SuperFlow chassis dyno of a 2006 bike, crank torque, 2800-14400 rpm. Confirm it matches the engine year / state of tune.",
-      "date": ""
+      "value": "\"powertrain/engine/cbr600rr_dyno.csv (unrestricted, 2006 bike, Akrapovic SuperFlow)\"",
+      "status": "confirmed",
+      "source": "team (user, 25 Oct 2026)",
+      "note": "Keep: best available dataset; no dyno run on the team's engine now or soon.",
+      "date": "2026-10-25"
     },
     {
       "order": 54,
@@ -740,11 +740,11 @@
       "path": "powertrain.engine.launch_rpm",
       "label": "Launch rpm (clutch slip)",
       "units": "rpm",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "Should sit at the restricted torque peak.",
-      "date": ""
+      "value": "9500",
+      "status": "confirmed",
+      "source": "team (user, 25 Oct 2026)",
+      "note": "Keep AUTO (launch_rpm_auto = true: the restricted torque peak).",
+      "date": "2026-10-25"
     },
     {
       "order": 63,
@@ -776,11 +776,11 @@
       "path": "powertrain.engine.beta",
       "label": "Breathing factor beta",
       "units": "-",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "Calibrated 0.86 against the digitised restricted dyno (valid 4,200-9,600 rpm).",
-      "date": ""
+      "value": "0.86",
+      "status": "confirmed",
+      "source": "team (user, 25 Oct 2026)",
+      "note": "Keep (calibrated 0.86).",
+      "date": "2026-10-25"
     },
     {
       "order": 66,
@@ -788,11 +788,11 @@
       "path": "powertrain.engine.restrictor_Cd",
       "label": "Restrictor discharge coefficient",
       "units": "-",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "",
-      "date": ""
+      "value": "0.97",
+      "status": "confirmed",
+      "source": "team (user, 25 Oct 2026)",
+      "note": "Keep until a restricted pull exists.",
+      "date": "2026-10-25"
     },
     {
       "order": 67,
@@ -800,11 +800,11 @@
       "path": "powertrain.engine.eta_rec",
       "label": "Diffuser pressure recovery",
       "units": "-",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "",
-      "date": ""
+      "value": "0.85",
+      "status": "confirmed",
+      "source": "team (user, 25 Oct 2026)",
+      "note": "Keep.",
+      "date": "2026-10-25"
     },
     {
       "order": 68,
@@ -812,11 +812,11 @@
       "path": "powertrain.engine.pulse_factor",
       "label": "Pulsating-flow factor",
       "units": "-",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "",
-      "date": ""
+      "value": "0.92",
+      "status": "confirmed",
+      "source": "team (user, 25 Oct 2026)",
+      "note": "Keep.",
+      "date": "2026-10-25"
     },
     {
       "order": 69,
@@ -836,11 +836,11 @@
       "path": "powertrain.driveline.diff_torque_bias_ratio",
       "label": "Differential torque bias ratio",
       "units": "-",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "Drexler LSD: ~2:1-4:1 depending on ramps. A setup variable: add it to optimizeSetup's vars to tune it on points with the stability gate.",
-      "date": ""
+      "value": "2.5",
+      "status": "candidate",
+      "source": "Drexler FS LSD, clutch type: TBR follows the ramp angle the team fits (~2.5 at 45 deg drive ramp; 30 deg ~ 3.5-6, 60 deg ~ 1.8)",
+      "note": "Team: whatever the Drexler has - confirm the ramp angles / preload ordered.",
+      "date": "2026-10-25"
     },
     {
       "order": 71,
@@ -872,11 +872,11 @@
       "path": "powertrain.driveline.chainPitch_mm",
       "label": "Chain pitch",
       "units": "mm",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "15.875 = 520 chain.",
-      "date": ""
+      "value": "15.875",
+      "status": "confirmed",
+      "source": "team (user, 25 Oct 2026)",
+      "note": "520 chain, keep.",
+      "date": "2026-10-25"
     },
     {
       "order": 74,
@@ -884,11 +884,11 @@
       "path": "powertrain.driveline.chainCentreTarget_mm",
       "label": "Sprocket centre distance (target)",
       "units": "mm",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "Output shaft to axle; the even link count sets the exact value (drivelineSpec).",
-      "date": ""
+      "value": "400",
+      "status": "output",
+      "source": "team (user, 25 Oct 2026)",
+      "note": "DESIGNED from the engine and differential placement.",
+      "date": "2026-10-25"
     },
     {
       "order": 75,
@@ -896,11 +896,11 @@
       "path": "powertrain.driveline.shift_cut_s",
       "label": "Gearshift torque cut",
       "units": "s",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "Engine torque cut per upshift in the transient model. ~0.05-0.08 s pneumatic / quick shifter, ~0.15 s clutchless manual. The QSS has no shift losses.",
-      "date": ""
+      "value": "0.05",
+      "status": "candidate",
+      "source": "team (user, 25 Oct 2026)",
+      "note": "Pneumatic shifter: 0.05 s torque cut per upshift (0.08 was the generic value).",
+      "date": "2026-10-25"
     },
     {
       "order": 76,
@@ -908,11 +908,11 @@
       "path": "powertrain.driveline.driveline_efficiency",
       "label": "Driveline efficiency",
       "units": "-",
-      "value": "",
-      "status": "unconfirmed",
-      "source": "",
-      "note": "",
-      "date": ""
+      "value": "0.92",
+      "status": "candidate",
+      "source": "engineering estimate: primary gear mesh 0.98 x gearbox pair 0.97 x 520 chain 0.96-0.98 x bearings/seals ~0.99",
+      "note": "Measure it later as the ratio of a chassis-dyno to an engine-dyno pull, or a spin-down test.",
+      "date": "2026-10-25"
     },
     {
       "order": 77,

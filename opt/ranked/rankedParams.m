@@ -1,10 +1,16 @@
-function rp = rankedParams(car)
+function rp = rankedParams(car, axle)
 %RANKEDPARAMS The vehicle-level inputs of the ranked (lexicographic) corner
 % optimizer, in the names of the rebuilt FSAE_Suspension_Sim it was ported
 % from (29 Sep 2026), all taken from the suite's one car struct. Units mm,
 % kg, N, deg; origin at the front-axle midpoint on the ground, X rearward,
 % Y left, Z up; left corners.
+%   rankedParams(car, 'rear') uses car.chassis.sideHalfWidthRear_mm (the
+%   engine-bay side rails, wider than the cockpit's) for the frame side when
+%   that field exists (25 Oct 2026, MR001); the default is the cockpit value.
 vp = carToVp(car);
+if nargin >= 2 && strcmpi(axle, 'rear') && isfield(car.chassis, 'sideHalfWidthRear_mm') && ~isempty(car.chassis.sideHalfWidthRear_mm)
+    vp.chassisSideHalfWidth = car.chassis.sideHalfWidthRear_mm;
+end
 rp.wheelbase  = vp.wheelbase;
 rp.trackFront = vp.trackFront;
 rp.trackRear  = vp.trackRear;

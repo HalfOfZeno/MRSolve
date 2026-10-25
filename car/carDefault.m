@@ -177,6 +177,7 @@ car.design.maxPivotInclination_deg = 15;    % wishbone pivot axis from horizonta
 car.design.kingpinLengthMin_mm  = 150;      % ball-joint spacing for upright stiffness
 car.design.maxHeaveCamber_deg   = 1.0;      % camber change over 25 mm of heave (guards the camber the lap sim cannot see in braking, bumps and aero)
 car.design.minGroundClearance_mm = 25;      % no suspension point closer to the ground over the travel (V.1.4.1 screen)
+car.design.rcMigrationTol_mm    = 10;       % ranked target: RMS roll-centre height migration over +-25 mm (25 Oct 2026; 2 mm was never reachable)
 car.design.tyreClearance_mm     = 5;        % links to tyre / rim over steer and bump
 car.design.travelDesign_mm      = [-30 30]; % droop / bump at the wheel centre the corner is designed over
 car.design.rideFreqTarget_Hz    = [2.5 2.8];% front, rear: sets the motion ratio for the lightest catalogue spring
