@@ -33,6 +33,18 @@ if strcmp(c.axle, 'front')
 else
     box{8} = mount;
 end
+% per-point overrides (rp.cornerBox, 26 Oct 2026): a frame node the team
+% fixed, or a packaging box (the MR002 rack: X -290..-150, |Y| <= 135, Z ~215)
+cb = getfield_or(rp, 'cornerBox', struct());
+if isstruct(cb) && ~isempty(fieldnames(cb))
+    for k = 1:8
+        f = [names{k,1} '_' names{k,2}];
+        if isfield(cb, f) && ~isempty(cb.(f))
+            v = cb.(f); if size(v, 1) == 1, v = [v; v]; end     % a 1x3 fixes the point
+            box{k} = v.';                                        % 3x2 [lo hi]
+        end
+    end
+end
 B = cell2mat(box);
 lb = B(:,1).';
 ub = B(:,2).';

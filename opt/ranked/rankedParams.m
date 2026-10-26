@@ -36,6 +36,16 @@ if nargin >= 2
     if strcmpi(axle, 'rear'), rp.actuationBox = getfield_or(car.chassis, 'actuationBoxRear_mm', []);
     else, rp.actuationBox = getfield_or(car.chassis, 'actuationBoxFront_mm', []); end
 end
+% per-point boxes (26 Oct 2026, MR002): car.chassis.cornerBoxFront_mm /
+% cornerBoxRear_mm, a struct whose fields upper_mf, upper_mr, lower_mf,
+% lower_mr, upper_bj, lower_bj, tie_outer, tie_inner carry a 2x3 [lo; hi]
+% (mm, left corner) that REPLACES that point's default box - a pickup fixed
+% to a frame node (lo == hi in X and Y, Z free in the side-structure band)
+rp.cornerBox = struct();
+if nargin >= 2
+    if strcmpi(axle, 'rear'), rp.cornerBox = getfield_or(car.chassis, 'cornerBoxRear_mm', struct());
+    else, rp.cornerBox = getfield_or(car.chassis, 'cornerBoxFront_mm', struct()); end
+end
 rp.travelDesign    = vp.travelDesignMm;
 rp.minUsableTravel = 50;                                   % V.3.1.1
 rp.minGroundClearance = vp.minGroundClearanceMm;           % V.1.4.1 screen
