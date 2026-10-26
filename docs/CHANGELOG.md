@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-10-26 — MR002: the frame-driven re-solve (pickups on the hoops and the brace post)
+
+- `car/carMR002.m` (MR001 + the CAD iteration's pickup constraints), per-point pickup boxes `car.chassis.cornerBoxFront_mm / cornerBoxRear_mm` honoured by `rankedCornerVariables` (a 1x3 fixes a point; a 2x3 [lo; hi] replaces its box), `rankedParams` carries them per axle. `tests/dev/dev_mr002_design.m`: front + rear ranked solves seeded from MR001, then the packaging checks (arm-to-tube ≥ 15 mm against hoops / rails / SIS / post, arm-to-pedal-box ≥ 25, lowest pickup Z, tyre vs side panel at full lock + bump, half-shaft plan sweep / joint angles / plunge / clearance to the rear links), steering lines, events vs MR001, exports to `reports/MR002/` (runs kept in `run1..3/`).
+- Findings: pinning the front lower-rear leg at the hoop BASE (Z ≤ 110) is what cost caster, anti-dive and Ackermann in run 1 — on the hoop leg up to Z 200 the front recovers (caster 3.1°, anti-dive 20 %, KPI 8.0°, scrub 20, bump steer 0.008°). The rear post legs must straddle the half-shaft by ≥ 60 mm centreline (not 48: the shaft rises in bump and the legs converge). RCs land at 47 / 42 mm (ranked band 0..75 / 10..100) against MR001's 2 / 8 — the price of the lower pickups sitting on the hoop legs. Still open for the team: Ackermann −41 % with the rack at |Y| ≤ 135 / X ≤ −150, the tie rod's 1 mm sweep into the assumed pedal box, and the 22.4° half-shaft plan sweep with the diff output 162 mm behind the axle.
+
 ## 2026-10-26 — MR001 run 4 setup accepted; the late-brake gate learns its own resolution
 
 - Run 4 (`tests/dev/dev_mr001_setup4.m`, ride band + seed-relative late-brake test, 4427 s): springs 26.3 / 52.5 → **43.8 / 43.8 N/mm** (250 / 250 lb/in; ride 3.39 / 3.40 Hz), ARB 130 / 0 → **691 / 214 N m/deg** (60 % front), camber −3.0 / −1.6°, bias 0.672 → skidpad 4.766 → 4.659, autocross 67.90 → 66.56, endurance lap 70.91 → 69.48 s (+38.6 pts); K 0.55 → 0.56 deg/g, trimmed 1.39 → 1.50 g, overshoot 21 → 18 %.
