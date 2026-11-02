@@ -1,0 +1,53 @@
+function [boxF, boxR, info] = frameCornerBoxes(S, opts)
+%FRAMECORNERBOXES MR003 pickup boxes from the frame stations (2 Nov 2026):
+% every inboard pickup sits on a named frame node with a flat tab that leaves
+% the tube OUTBOARD, hole centre 8..25 mm from the tube surface (team rule),
+% so the optimizer's Y band IS the tab length range and the solver picks the
+% tab length. Topology (team decision, 2 Nov 2026):
+%   front upper REAR leg  -> Front Hoop at the Upper SIS node (F.6.4.4 band)
+%   front lower REAR leg  -> Front Hoop base node
+%   rear  upper FRONT leg -> Main Hoop at the Upper SIS node (leaned hoop)
+%   rear  lower FRONT leg -> Main Hoop base node
+%   front FRONT legs      -> posts on the front-bulkhead supports
+%   rear  REAR legs       -> rear post (straddling the half shaft)
+%   rack / toe link       -> rack box ahead of the FH / free toe-link box
+%   [boxF, boxR, info] = frameCornerBoxes(S)      S = frameStations output
+%   opts.tab          [lo hi] tab length, mm (default [8 25], the team rule); the
+%                     upper end is cut where the box lets the hole sit off the
+%                     leaned hoop line in X, so the TRUE (perpendicular) tab stays
+%                     <= 25: hi = sqrt((r + 25)^2 - dx^2) - r
+%   opts.baseZone     how far above the base node a "base" pickup may sit
+%                     (default 25 mm: the F.7.8.2.a node-proximity definition,
+%                     "25 mm or less from a node")
+%   opts.usisBand     USIS centreline Z band (default exactly F.6.4.4.b: top edge
+%                     290..345 above the lowest point of the lower SIS)
+%   opts.halfShaftZ   wheel-centre / half-shaft height (default 255.8)
+% info.tabOf(name, p) -> tab length of a pickup p (mm), for the reports.
+if nargin < 2 || isempty(opts), opts = struct(); end
+tab = getfield_or(opts, 'tab', [8 25]); bz = getfield_or(opts, 'baseZone', 25);
+r = S.tubeR;
+usis = getfield_or(opts, 'usisBand', [S.sisLoZ - r + 290 - r, S.sisLoZ - r + 345 - r]);
+zs = getfield_or(opts, 'halfShaftZ', 255.8); base = S.fh.baseZ;
+dxU = diff(usis) * tand(S.mh.lean); dxB = bz * tand(S.mh.lean);          % X spread of a box on the leaned hoop
+cut = @(dx) [tab(1), sqrt((r + tab(2))^2 - dx^2) - r];
+yF = S.fh.y + r + tab; yP = S.post.y + r + tab; yB = S.bh.y + r + tab;
+yRU = S.mh.y + r + cut(dxU); yRB = S.mh.y + r + cut(dxB); yR = S.mh.y + r + tab;
+mhx = @(z) S.mh.x + (z - S.mh.baseZ) * tand(S.mh.lean);
+d = S.v.dxD; fhx = S.fh.x;
+boxF = struct( ...
+    'upper_mr', [fhx yF(1) usis(1); fhx yF(2) usis(2)], ...
+    'lower_mr', [fhx yF(1) base; fhx yF(2) base + bz], ...
+    'upper_mf', [-300 + d, yB(1), 200; min(350 + d, fhx - 50), yB(2), 420], ...   % 50: the solver's own leg-separation constraint (evaluateCornerR)
+    'lower_mf', [-300 + d, yB(1), base; min(350 + d, fhx - 50), yB(2), 300], ...
+    'tie_inner', [-290 + d, 100, 205; -150 + d, 135, 225]);
+boxR = struct( ...
+    'upper_mf', [mhx(usis(1)) yRU(1) usis(1); mhx(usis(2)) yRU(2) usis(2)], ...
+    'lower_mf', [mhx(base) yRB(1) base; mhx(base + bz) yRB(2) base + bz], ...
+    'upper_mr', [S.post.x yP(1) zs + 60; S.post.x yP(2) 420], ...
+    'lower_mr', [S.post.x yP(1) base; S.post.x yP(2) zs - 60], ...
+    'tie_inner', [S.L - 400, yR(1), base; S.L + 400, yR(2), 420]);
+info.tab = tab; info.baseZone = bz; info.usis = usis;
+info.rack = [-290 -150] + d;
+info.tubeY = struct('FH', S.fh.y, 'MH', S.mh.y, 'POST', S.post.y, 'BH', S.bh.y);
+info.tabOf = @(yTube, p) abs(p(2)) - yTube - r;
+end

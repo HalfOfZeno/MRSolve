@@ -1,0 +1,121 @@
+function R = checkFrameRules(S, opts)
+%CHECKFRAMERULES The SES / regulation layer for a tube frame (2 Nov 2026):
+% every frame-geometry rule of FSAE 2027 V1.0 that the stations decide, plus
+% the team's packaging limits, evaluated on the stations of
+% chassis/frameStations.m. Each row cites its rule. Used two ways:
+%   - as a HARD constraint inside optimizeFrameLayout (R.g <= 0 is feasible;
+%     gate rows carry the design margin in opts.margin),
+%   - as the compliance report for the CAD agent (R.table).
+%
+%   R = checkFrameRules(S)          R = checkFrameRules(S, opts)
+%   opts.margin       design margins added to rule limits (struct, mm / deg):
+%                     helmet 5 (the team's R205 = 55 mm clearance circle in the
+%                     MR002E and MR003_REF Percy sketches), lean 0, braceAngle 0
+%   opts.halfShaftMax_deg   static plan-view half-shaft angle limit: REPORT ONLY
+%                     until the CV joint's articulation spec is known (default NaN)
+%   opts.clear_mm     part-to-tube clearance (default 15: the arm-to-tube clearance
+%                     the MR002 CAD iteration set, dev_mr002_design.m)
+%   opts.hr           head-restraint mount: spanZ (bar spacing, default 190 =
+%                     HR_Z2 - HR_Z1 of the MR002E CAD), padW (default 180 = PAD_W)
+%   opts.tubes        tube table for the SES size check (sesTubeCheck)
+%   R.rows  struct array: name, rule, value, limit, sense ('>=' | '<=' | 'in'),
+%           pass, kind ('gate' rule | 'pack' team packaging), note
+%   R.g     one value per row, <= 0 when the row passes WITH its margin
+%   R.table, R.allPass, R.nFailed
+%
+% Sources: rule text from FSAE_Rules_2027_V1.pdf (F.5.6-F.5.9, F.6.4.4,
+% T.2.6.1, T.2.8.6, T.2.8.7, V.1.2). Geometry follows the MR002E macro
+% (MR002_build_car_D.bas) so the numbers match the CAD: on the MR002E stations
+% this layer gives helmet clearance 54.5 mm (CAD report 55.0), brace angle
+% 43.3 deg (42.8), brace depth 154 mm (152).
+if nargin < 2 || isempty(opts), opts = struct(); end
+m = getfield_or(opts, 'margin', struct());
+mH = getfield_or(m, 'helmet', 5); mL = getfield_or(m, 'lean', 0); mB = getfield_or(m, 'braceAngle', 0);   % helmet +5: the team's 55 mm clearance circle (R205) in MR002E / MR003_REF.STEP
+hsMax = getfield_or(opts, 'halfShaftMax_deg', NaN); clr = getfield_or(opts, 'clear_mm', 15);
+hr = getfield_or(opts, 'hr', struct('spanZ', 190, 'padW', 180));
+r = S.tubeR; rows = struct('name', {}, 'rule', {}, 'value', {}, 'limit', {}, 'sense', {}, 'margin', {}, 'kind', {}, 'note', {});
+add = @(rows, n, rule, val, lim, sense, mar, kind, note) [rows, struct('name', n, 'rule', rule, 'value', val, ...
+    'limit', lim, 'sense', sense, 'margin', mar, 'kind', kind, 'note', note)];
+hd = S.driver.head; hR = S.driver.headR;
+lineDist = @(p, a, b) abs((b(1) - a(1)) * (p(2) - a(2)) - (b(2) - a(2)) * (p(1) - a(1))) / hypot(b(1) - a(1), b(2) - a(2));
+% --- F.5.6.4 helmet clearances (95th-percentile template, F.5.6.5/6) -------
+c1 = lineDist(hd, S.fh.topSurf, S.mh.topSurf) - hR;
+rows = add(rows, 'Helmet to FH-top / MH-top line', 'F.5.6.4.a', c1, 50, '>=', mH, 'gate', 'top surfaces of the hoops; Percy head circle R150');
+postTop = [S.post.x, S.post.zTop];
+c2 = lineDist(hd, S.mh.topSurf, postTop) - hR;
+rows = add(rows, 'Helmet to MH-top / brace-foot line', 'F.5.6.4.b', c2, 50, '>=', mH, 'gate', 'braces run rearward to the rear post top');
+% --- F.5.8 Main Hoop --------------------------------------------------------
+rows = add(rows, 'Main Hoop lean above the USIS', 'F.5.8.3.a', S.mh.lean, 10, '<', mL, 'gate', 'rearward lean, whole hoop in one plane');
+rows = add(rows, 'Main Hoop lean below the USIS (rearward)', 'F.5.8.3.b', S.mh.lean, 10, '<=', mL, 'gate', '');
+rows = add(rows, 'Main Hoop inside width at the base', 'F.5.8.4', 2 * (S.mh.y - r), 380, '>=', 0, 'gate', '');
+% --- F.5.9 Main Hoop braces -------------------------------------------------
+depth = (S.mh.topWs + r) - (S.mh.braceZ - S.mh.baseZ) / cosd(S.mh.lean);
+rows = add(rows, 'MH brace attachment below the MH top', 'F.5.9.4', depth, 160, '<=', 0, 'gate', 'measured along the hoop');
+rows = add(rows, 'MH braces on the lean side (rearward)', 'F.5.9.3.b', postTop(1) - S.mh.braceAt(1), 0, '>=', 0, 'gate', 'brace foot X minus attachment X');
+hv = [sind(S.mh.lean), cosd(S.mh.lean)]; bv = postTop - S.mh.braceAt; bv = bv / norm(bv);
+ang = acosd(abs(hv * bv'));
+rows = add(rows, 'MH-to-brace included angle', 'F.5.9.5', ang, 30, '>=', mB, 'gate', 'side view');
+% --- F.5.7 Front Hoop / steering wheel -------------------------------------
+swFront = min(S.sw.top(1), S.sw.bot(1)) - S.sw.rimR;
+gap = swFront - (S.fh.x + r);
+rows = add(rows, 'FH rear surface to wheel rim front', 'F.5.7.5', gap, 250, '<=', 0, 'gate', 'horizontal, straight ahead');
+rows = add(rows, 'Wheel rim behind the Front Hoop', 'packaging', gap, 0, '>=', 0, 'pack', 'the rim cannot sit inside the hoop tube');
+rows = add(rows, 'FH top above the steering wheel top', 'F.5.7.4', S.fh.topSurf(2) - (S.sw.top(2) + S.sw.rimR), 0, '>=', 0, 'gate', '');
+% --- F.6.4.4 Upper SIS zone (reported as the allowed centreline band) -------
+lo = S.sisLoZ - r + 290 - r; hi = S.sisLoZ - r + 345 - r;
+rows = add(rows, 'USIS centreline band (low)', 'F.6.4.4.b', lo, NaN, 'info', 0, 'info', sprintf('top edge 290..345 above the LSIS bottom -> centreline %.1f..%.1f', lo, hi));
+% --- T.2 driver accommodation ----------------------------------------------
+shAng = atand((S.harness(2) - S.driver.sh(2)) / (S.harness(1) - S.driver.sh(1)));
+rows = add(rows, 'Shoulder belt angle (above +, below -)', 'T.2.6.1', shAng, [-20 10], 'in', 0, 'gate', 'shoulder centre to the harness bar');
+nrm = [cosd(S.mh.lean), -sind(S.mh.lean)];                               % hoop-plane normal (forward)
+dHoop = abs((hd - [S.mh.x, S.mh.baseZ]) * nrm');                            % head centre to the hoop centreline plane
+% backing plate for the pad: T.2.8.5.a 900 N rearward at any location, plate
+% simply supported on the two HR bars, 6061-T6 non-welded yield 240 MPa
+% (F.3.5.3.b - the plate is bolted to the bars) - the thickness the rule
+% load needs: M = F L / 4, sigma = 6 M / (b t^2) <= Sy
+tPlate = sqrt(6 * (900 * hr.spanZ / 4) / (hr.padW * 240));
+hrRoom = dHoop - hR - r - 38 - tPlate;                                       % pad (T.2.8.7.b) + plate between helmet and hoop bars
+rows = add(rows, sprintf('Room for HR pad 38 mm + %.1f mm plate', tPlate), 'T.2.8.5/T.2.8.7.b', hrRoom, 0, '>=', 0, 'gate', 'pad on the MH bars; plate sized for the 900 N rearward load');
+rows = add(rows, 'Helmet to HR pad face', 'T.2.8.6.a', hrRoom, 25, 'info', 0, 'info', 'any room above 0 is closed with a thicker pad / spacer to <= 25 mm');
+% --- T.1.3 driver protection -------------------------------------------------
+lowB = S.sisLoZ - r;                                                        % bottom of the lower SIS (lowest major-structure surface)
+rows = add(rows, 'Hips inside the major structure (hip circle bottom)', 'T.1.3.1', S.driver.hip(2) - 100 - lowB, 0, '>=', 0, 'gate', 'side view, 200 mm hip circle');
+fhbZ = @(x) S.bh.z1 + (S.fh.braceZ - S.bh.z1) * (x - S.bh.x) / (S.fh.x - S.bh.x);   % front hoop brace, the top structural tube ahead of the FH
+kneeTop = S.driver.knee(2) + 75; toe = S.driver.toe;
+rows = add(rows, 'Knee below the structural tubing ahead of the FH', 'T.1.3.2', fhbZ(S.driver.knee(1)) - r - kneeTop, 0, '>=', 0, 'gate', 'knee circle R75 vs the FH brace');
+rows = add(rows, 'Toes below the structural tubing', 'T.1.3.2', fhbZ(toe(1)) - r - toe(2), 0, '>=', 0, 'gate', '');
+zLo = @(x) S.bh.z0 + (S.fh.baseZ - S.bh.z0) * (x - S.bh.x) / (S.fh.x - S.bh.x);
+rows = add(rows, 'Heel above the lower front-bulkhead support', 'packaging', S.driver.foot(2) - (zLo(S.driver.foot(1)) + r), 0, '>=', 0, 'pack', 'the foot cannot sit inside the tube (STEP heel point)');
+rows = add(rows, 'Feet behind the front bulkhead', 'packaging', toe(1) - (S.bh.x + r), 0, '>=', 0, 'pack', '');
+% --- V.1.2 wheelbase --------------------------------------------------------
+rows = add(rows, 'Wheelbase', 'V.1.2', S.L, 1525, '>=', 0, 'gate', '');
+% --- team packaging limits --------------------------------------------------
+rows = add(rows, 'Chain wrap on the 13T sprocket', 'packaging', S.chain.wrap, 120, '>=', 0, 'pack', 'roller-chain practice: >= 120 deg on the small sprocket');
+rows = add(rows, 'Sprocket ODs clear', 'packaging', S.chain.C - (S.chain.odF + S.chain.odR) / 2, clr, '>=', 0, 'pack', 'OD = p (0.6 + cot(180/z))');
+rows = add(rows, 'Chain centre distance (max)', 'packaging', S.chain.C, 80 * S.chain.pitch, '<=', 0, 'pack', '80 pitches (roller-chain practice)');
+if isfinite(hsMax), sns = '<='; else, sns = 'info'; end
+rows = add(rows, 'Half-shaft static plan angle', 'packaging', S.halfShaft.planAngle, hsMax, sns, 0, 'info', 'report only until the CV joint spec is known');
+rows = add(rows, 'Half shaft clear of the engine box', 'packaging', S.halfShaft.engineClear, clr, '>=', 0, 'pack', 'at the engine-box side');
+rows = add(rows, 'Engine box ahead of the rear post', 'packaging', S.post.x - r - S.engine.box(1, 2), clr, '>=', 0, 'pack', '');
+% --- SES tube sizes (F.3.4.1) ----------------------------------------------
+T = sesTubeCheck(getfield_or(opts, 'tubes', []));
+for k = 1:numel(T)
+    rows = add(rows, sprintf('SES %s: %s', T(k).size, T(k).profile), 'F.3.4.1', T(k).worst, -1e-3, '>=', 0, 'gate', [T(k).note ' (0.1 % rounding tolerance, F.2.4)']);
+end
+% --- g and pass --------------------------------------------------------------
+g = nan(numel(rows), 1); pass = true(numel(rows), 1);
+for k = 1:numel(rows)
+    x = rows(k).value; L = rows(k).limit; mg = rows(k).margin;
+    switch rows(k).sense
+        case {'>='}, g(k) = (L + mg) - x; pass(k) = x >= L;
+        case {'<=', '<'}, g(k) = x - (L - mg); if strcmp(rows(k).sense, '<'), g(k) = g(k) + 1e-2; end; pass(k) = x <= L; if strcmp(rows(k).sense, '<'), pass(k) = x < L; end
+        case 'in', g(k) = max(L(1) - x, x - L(2)); pass(k) = x >= L(1) && x <= L(2);
+        otherwise, g(k) = -inf; pass(k) = true;
+    end
+end
+for k = 1:numel(rows), rows(k).pass = pass(k); end %#ok<AGROW>
+R.rows = rows; R.g = g; R.allPass = all(pass); R.nFailed = nnz(~pass);
+lim = arrayfun(@(q) mat2str(q.limit, 4), rows, 'UniformOutput', false);
+R.table = table({rows.rule}', {rows.name}', [rows.value]', lim(:), {rows.sense}', pass, {rows.kind}', {rows.note}', ...
+    'VariableNames', {'rule', 'check', 'value', 'limit', 'sense', 'pass', 'kind', 'note'});
+end

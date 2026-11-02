@@ -41,6 +41,16 @@ end
 % lower_mr, upper_bj, lower_bj, tie_outer, tie_inner carry a 2x3 [lo; hi]
 % (mm, left corner) that REPLACES that point's default box - a pickup fixed
 % to a frame node (lo == hi in X and Y, Z free in the side-structure band)
+rp.maxToeLinkRatio = getfield_or(car.design, 'maxToeLinkRatio', inf);   % N per N of lateral tyre force; inf = unpriced (2 Nov 2026)
+% buckling-derived cap (2 Nov 2026, MR003): car.design.toeLinkCap = struct with
+% the link tube (car.structure.compliance.linkTube_mm), 4130 E / yield and the
+% safety factor / buckling K of structureDefaults, and the axle's peak tyre Fy
+% from structure/loadCases (carMR003 fills it once)
+tl = getfield_or(car.design, 'toeLinkCap', []);
+if isstruct(tl) && isfield(tl, 'FyMax_N')
+    if nargin >= 2 && strcmpi(axle, 'rear'), fy = tl.FyMax_N(2); else, fy = tl.FyMax_N(1); end
+    rp.toeLinkCap = struct('E', tl.E, 'I', tl.I, 'A', tl.A, 'Sy', tl.Sy, 'SF', tl.SF, 'K', tl.K, 'FyMax', fy);
+end
 rp.cornerBox = struct();
 if nargin >= 2
     if strcmpi(axle, 'rear'), rp.cornerBox = getfield_or(car.chassis, 'cornerBoxRear_mm', struct());

@@ -82,6 +82,34 @@ g = [sum(~poses.valid)
 if isFront
     g = [g; rp.hairpinOuterSteer - d.outerLock; -d.trail];
 end
+% steering / toe link axial load per unit lateral tyre force (2 Nov 2026,
+% MR003: MR002E's rear went to 3.0 kN per kN because nothing priced it)
+d.toeLinkRatio = toeLinkRatio(c);
+mx = getfield_or(rp, 'maxToeLinkRatio', inf);
+if isfinite(mx), g = [g; d.toeLinkRatio - mx]; end
+tl = getfield_or(rp, 'toeLinkCap', []);
+if isstruct(tl)                                       % Euler buckling (compression) / yield of the link at its own length, / SF
+    Ll = norm(c.tie.outer - c.tie.inner);
+    Fall = min(pi^2 * tl.E * tl.I / (tl.K * Ll)^2, tl.A * tl.Sy) / tl.SF;
+    d.toeLinkCapRatio = Fall / tl.FyMax;
+    g = [g; d.toeLinkRatio - d.toeLinkCapRatio];
+end
+end
+
+function r = toeLinkRatio(c)
+% Upright statics at the design pose under a unit lateral force at the
+% contact patch: upper legs and the tie rod / toe link are two-force members,
+% the lower ball joint carries a 3-D force (the pushrod on the lower arm
+% reacts the out-of-plane part, as structure/cornerMemberForces.m). Six
+% equations (force + moment about the lower ball joint), six unknowns.
+u = @(v) v / norm(v);
+e1 = u(c.upper.mf - c.upper.bj); e2 = u(c.upper.mr - c.upper.bj); e3 = u(c.tie.inner - c.tie.outer);
+P = [c.wheel.center(1) c.wheel.center(2) 0]; F = [0 1 0];
+rU = c.upper.bj - c.lower.bj; rT = c.tie.outer - c.lower.bj; rP = P - c.lower.bj;
+A = [e1(:) e2(:) e3(:) eye(3); cross(rU, e1)' cross(rU, e2)' cross(rT, e3)' zeros(3)];
+b = -[F(:); cross(rP, F)'];
+if rcond(A) < 1e-12, r = inf; return; end
+x = A \ b; r = abs(x(3));
 end
 
 function a = apexAngle(arm)

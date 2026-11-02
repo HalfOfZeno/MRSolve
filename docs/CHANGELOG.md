@@ -1,5 +1,23 @@
 # CHANGELOG
 
+## 2026-11-02 — SimSuite Development II: MR003 (frame stations + CoM, SES/rules layer, tab-aware hoop pickups)
+
+### New modules (Gap Analysis items 2, 3, 4, 5, 7 + the frame-station problem)
+- `chassis/` (new folder): `frameBaseMR002E.m` (the CAD-validated MR002E layout), `frameBaseMR003REF.m` (the team's MR003_REF.STEP Percy sketch: same driver, MH 1223 / 8.0°, FH top 695, brace foot 1709.5), `frameStations.m` (the blocks move by `dxD` cockpit, `dFH` Front Hoop, `dMH` Main Hoop, `lean`, `gE` engine gap, `L` wheelbase, `dd` diff offset), `frameLayoutApply.m` (stations → component table, frame bay mass, rear corner, wheels), `frameCornerBoxes.m` (pickup boxes on the FH/MH USIS and base nodes, rear post, FBHS posts; the Y band IS the 8–25 mm tab, so the solver picks the tab length).
+- `rules/checkFrameRules.m` — the SES / regulation layer: F.5.6.4.a/b helmet lines, F.5.8.3/4 Main Hoop, F.5.9.3–5 braces, F.5.7.4/5 Front Hoop vs wheel, F.6.4.4 USIS band, T.2.6.1 shoulder belt, T.2.8.6/7 head restraint, V.1.2, team packaging (chain centre distance, half-shaft plan angle, shaft-to-engine, engine-to-post). Reproduces the MR002E CAD checks (helmet 54.5 vs 55.0, brace 43.3 vs 42.8, belt 2.9). `rules/sesTubeCheck.m` — F.3.4.1 four-minimum check per size (A–D), as the 2026 SES v1.3 sheet does (25.4 × 1.6 is 0.002 % under the Size B I; F.2.4 tolerance applied and flagged).
+- `structure/frameTorsionFE.m` — 3-D beam FE of the frame from the stations (80 members, 29.0 kg vs 29.7 kg CAD), loaded through the suspension pickups and held at the rear pickups; per-member strain-energy table. Pickup-loaded K for MR002E = 1214 N·m/deg (the earlier hoop-node idealisation gave 2302); used as a ratio on the 2302 inside the layout optimizer.
+- `aero/aeroConfig.m` — none / front / full configurations on one solver path; full-aero CoP = the static front fraction (neutral balance target); wing masses follow the config.
+- `sweep/responseSurface.m` — LHS + full quadratic + hold-out, interaction table.
+- `opt/optimizeFrameLayout.m` — stations + free components (fuel, radiator, electrics, exhaust, misc) for mean points over the aero configs on the response surface, SES/rules layer and the surface box as constraints, FE stiffness fit. `opt/eventPoints.m` — public door to `pointsContext` / `robustPoints`.
+- `powertrain/tractionUtil.m` + `lapsim/solve_ax_limits.m` — traction / launch control as the share of the driven axle's tyre budget held (driver 0.90 / 0.85 launch, TC 0.97, LC 0.97; absent = 1 = old behaviour). 75 m on MR002E: ideal 3.733, TC+LC 3.761, none 3.874 s.
+- `opt/ranked/evaluateCornerR.m` — toe/tie-link axial load per unit lateral tyre force (`d.toeLinkRatio`, upright statics), constrained by `car.design.maxToeLinkRatio` (default inf). MR002E rear = 3.02 (the handoff's 3.0 kN/kN).
+- `cad/exportFrameVariables.m` — the SolidWorks variable file in the MR002E names + tab feet + tab-length table. `car/carMR002Eref.m`, `car/carMR003.m`. Tests: `tests/chassis/test_frameMR003.m` (6/6).
+
+### MR003 step 1 (stations / CoM) — `tests/dev/dev_mr003_stage1.m`, `dev_mr003_stage1b.m`, `reports/MR003/`
+- Surface: 120 + 30 hold-out LHS samples × 3 aero configs, R² hold-out 0.977 / 0.9997 / 0.985, RMSE 1.3 / 0.13 / 1.6 pts.
+- Result on the MR003_REF Percy, wheelbase held at 1550: cockpit −100 mm (bound), FH X 347.3, MH base 1175.8 at 5.16°, post 1709.5, diff 35.5 mm behind the axle; front 38.6 → 43.2 %, CG 318 → 310 mm, Izz 113 → 109; direct lap sim +4.8 / +3.3 / +9.6 pts (none / front / full) vs MR002E. Binding: helmet 55.0, head-restraint room 0, chain 190 mm, cockpit bound. MR003_REF as drawn fails T.2.8.7.b (−11.5 mm pad room) and keeps MR002E's 19.6° half-shaft angle.
+- Found: dyno curve ends at 14,400 rpm but redline is 15,300 (1st-gear upshift on clamped torque) — comparisons in step 3 use a 14,400 limiter.
+
 ## 2026-10-26 — MR002: the frame-driven re-solve (pickups on the hoops and the brace post)
 
 - `car/carMR002.m` (MR001 + the CAD iteration's pickup constraints), per-point pickup boxes `car.chassis.cornerBoxFront_mm / cornerBoxRear_mm` honoured by `rankedCornerVariables` (a 1x3 fixes a point; a 2x3 [lo; hi] replaces its box), `rankedParams` carries them per axle. `tests/dev/dev_mr002_design.m`: front + rear ranked solves seeded from MR001, then the packaging checks (arm-to-tube ≥ 15 mm against hoops / rails / SIS / post, arm-to-pedal-box ≥ 25, lowest pickup Z, tyre vs side panel at full lock + bump, half-shaft plan sweep / joint angles / plunge / clearance to the rear links), steering lines, events vs MR001, exports to `reports/MR002/` (runs kept in `run1..3/`).

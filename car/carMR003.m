@@ -1,0 +1,53 @@
+function car = carMR003(opts)
+%CARMR003 The MR003 iteration (2 Nov 2026): MR002E's confirmed inputs (the
+% MR001 ledger, CAD masses, Drexler LSD, CBR600RR, Hoosier R35B 13 in) on the
+% frame STATIONS chosen by MR003 step 1 (opt/optimizeFrameLayout.m ->
+% reports/MR003/MR003_layout.mat), with tab-aware pickup boxes on the hoop /
+% USIS / base nodes (chassis/frameCornerBoxes.m), the toe-link load priced
+% inside the ranked solver, rigid links for ranking, and traction + launch
+% control on. Loads the MR003 designed geometry (reports/MR003/
+% MR003_geometry.mat: hpFront, hpRear, label) when it exists.
+%   car = carMR003()                      car = carMR003(struct('geometry', false))
+%   opts.boxes    options for frameCornerBoxes (tab band, base zone)
+if nargin < 1 || isempty(opts), opts = struct(); end
+root = fileparts(fileparts(mfilename('fullpath'))); out = fullfile(root, 'reports', 'MR003');
+Lf = fullfile(out, 'MR003_layout.mat');
+if ~isfile(Lf), error('carMR003:layout', 'Run MR003 step 1 first (tests/dev/dev_mr003_stage1.m, then save MR003_layout.mat).'); end
+D = load(Lf);
+car = D.car; S = D.S;
+car.meta.name = 'MR003'; car.meta.iteration = 'MR003';
+car.structure.compliance.model = 'rigid';                     % rank geometry rigid (MR002E lesson); check 'derived' after
+car.powertrain.control = [];                                  % design runs: ideal slip (u = 1), the suite's established assumption; TC/LC is a calibration hook
+car.powertrain.engine.redline_rpm = 14400;                   % limiter at the end of the measured dyno curve (no extrapolated torque)
+% toe / tie-link load cap from SimSuite's own structure data (no hand number):
+% link tube car.structure.compliance.linkTube_mm (5/8 x 0.049 in 4130), 4130
+% E / yield and the safety factor / buckling K of structureDefaults, against the
+% axle's peak tyre Fy over structure/loadCases
+st = getfield_or(car, 'structure', structureDefaults()); lt = car.structure.compliance.linkTube_mm;
+D0 = lt(1); d0 = D0 - 2 * lt(2);
+LC = loadCases(car); fyF = 0; fyR = 0;
+for k = 1:numel(LC)
+    cc = LC(k).corners; fyF = max([fyF, abs(cc.FL(2)), abs(cc.FR(2))]); fyR = max([fyR, abs(cc.RL(2)), abs(cc.RR(2))]);
+end
+car.design.toeLinkCap = struct('E', st.material.E_MPa, 'I', pi / 64 * (D0^4 - d0^4), 'A', pi / 4 * (D0^2 - d0^2), ...
+    'Sy', st.material.yield_MPa, 'SF', st.safetyFactor, 'K', st.bucklingK, 'FyMax_N', [fyF fyR]);
+[bF, bR, info] = frameCornerBoxes(S, getfield_or(opts, 'boxes', struct()));
+car.chassis.cornerBoxFront_mm = bF; car.chassis.cornerBoxRear_mm = bR; car.chassis.boxInfo = rmfield(info, 'tabOf');
+car.chassis.frontHoopHalfWidth_mm = S.fh.y; car.chassis.mainHoopHalfWidth_mm = S.mh.y;
+car.chassis.sideHalfWidth_mm = S.fh.y; car.chassis.sideHalfWidthRear_mm = S.mh.y;
+car.chassis.pickupStandoff_mm = S.tubeR + info.tab;
+car.chassis.sisBand_mm = info.usis; car.chassis.hoopBaseBand_mm = [S.fh.baseZ, S.fh.baseZ + info.baseZone];
+car.chassis.halfShaftZ_mm = 255.8;
+car.steering.rackXRange_mm = info.rack; car.steering.rackAheadOfFrontHoop = true;
+car.design.apexAngleRange_deg = [55 78];
+gf = fullfile(out, 'MR003_geometry.mat');
+if getfield_or(opts, 'geometry', true) && isfile(gf)
+    G = load(gf); car.geometry.hpFront = G.hpFront; car.geometry.hpRear = G.hpRear;
+    car.meta.hardpointSet = getfield_or(G, 'label', 'MR003 designed geometry');
+else
+    car.meta.hardpointSet = 'MR003 seed: MR002E geometry moved with the stations';
+end
+car.geometry.wheelbaseBallJoint_mm = car.geometry.hpRear.lower.ballJoint0(1) - car.geometry.hpFront.lower.ballJoint0(1);
+car = carRederiveTotals(car);
+if isfield(car, 'derived'), car = rmfield(car, 'derived'); end
+end

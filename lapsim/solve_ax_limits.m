@@ -113,6 +113,10 @@ mSpin  = nUndriven * Iw / r^2;
 [FhwF, FhwR] = brake_torque_capacity(veh);
 mSpinAxle = 2 * Iw / r^2;                % one axle's wheels, decelerated by its brakes
 
+% --- traction utilisation (2 Nov 2026): the share of the driven axle's tyre
+% budget the driver / traction control / launch control actually holds
+% (powertrain/tractionUtil.m; 1 = the ideal slip every node, the old model)
+tUtil = tractionUtil(veh, V);
 % --- acceleration limit ---
 lo = zeros(size(V));
 hi = widenBracket(@accelOK, 2.5 * g * ones(size(V)));
@@ -189,7 +193,7 @@ d.engine = struct('V', Vu, 'F', Fe_u, 'mEq', mEngEq_u);
             case 'FWD', budget = c.dF .* c.leftF;
             otherwise,  budget = c.dF .* c.leftF + c.dR .* c.leftR;
         end
-        ok = c.latOK & (needTyre <= budget) & (Feng >= mEff .* ax + Fres);
+        ok = c.latOK & (needTyre <= tUtil .* budget) & (Feng >= mEff .* ax + Fres);
     end
 
     function [ok, dd] = brakeOK(b)
