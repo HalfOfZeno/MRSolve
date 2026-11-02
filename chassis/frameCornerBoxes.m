@@ -17,14 +17,17 @@ function [boxF, boxR, info] = frameCornerBoxes(S, opts)
 %                     leaned hoop line in X, so the TRUE (perpendicular) tab stays
 %                     <= 25: hi = sqrt((r + 25)^2 - dx^2) - r
 %   opts.baseZone     how far above the base node a "base" pickup may sit
-%                     (default 25 mm: the F.7.8.2.a node-proximity definition,
-%                     "25 mm or less from a node")
+%                     (default 117.3: up to Z 200, the team's MR002 hoop-leg band)
 %   opts.usisBand     USIS centreline Z band (default exactly F.6.4.4.b: top edge
 %                     290..345 above the lowest point of the lower SIS)
 %   opts.halfShaftZ   wheel-centre / half-shaft height (default 255.8)
 % info.tabOf(name, p) -> tab length of a pickup p (mm), for the reports.
 if nargin < 2 || isempty(opts), opts = struct(); end
-tab = getfield_or(opts, 'tab', [8 25]); bz = getfield_or(opts, 'baseZone', 25);
+tab = getfield_or(opts, 'tab', [8 25]);
+bz = getfield_or(opts, 'baseZone', 200 - 82.7);   % lower pickups on the hoop leg from the base up to Z 200: the team's MR002 band
+                                                 % (carMR002 hoopBaseBand_mm [83 200]; MR002E CAD FLRAI Z 200). The pickup sits at a node:
+                                                 % front - a Front Hoop lateral at that Z (MR002E macro); rear - a side-plane diagonal
+                                                 % from the leg to the lower rail (no lateral can cross the engine bay).
 r = S.tubeR;
 usis = getfield_or(opts, 'usisBand', [S.sisLoZ - r + 290 - r, S.sisLoZ - r + 345 - r]);
 zs = getfield_or(opts, 'halfShaftZ', 255.8); base = S.fh.baseZ;

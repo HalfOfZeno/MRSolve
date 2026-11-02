@@ -97,6 +97,22 @@ if isfinite(hsMax), sns = '<='; else, sns = 'info'; end
 rows = add(rows, 'Half-shaft static plan angle', 'packaging', S.halfShaft.planAngle, hsMax, sns, 0, 'info', 'report only until the CV joint spec is known');
 rows = add(rows, 'Half shaft clear of the engine box', 'packaging', S.halfShaft.engineClear, clr, '>=', 0, 'pack', 'at the engine-box side');
 rows = add(rows, 'Engine box ahead of the rear post', 'packaging', S.post.x - r - S.engine.box(1, 2), clr, '>=', 0, 'pack', '');
+% --- engine and differential clearance / access (team CAD envelope + 15 mm) ---
+eb = S.engine.box; eHalf = max(abs(eb(2, :))); inX = @(x) x >= eb(1, 1) - clr - r && x <= eb(1, 2) + clr + r;
+rows = add(rows, 'Engine to Main Hoop legs / rear rails (lateral)', 'packaging', (S.mh.y - r) - eHalf, clr, '>=', 0, 'pack', 'drop-out path: engine lowers between the legs / rails');
+if inX(S.harness(1))
+    rows = add(rows, 'Shoulder-harness bar above the engine', 'packaging', (S.harness(2) - r) - eb(3, 2), clr, '>=', 0, 'pack', 'harness bar crosses the engine bay');
+end
+if inX(S.mhX(S.sisLoZ))
+    rows = add(rows, 'MH base lateral crosses the engine bay', 'packaging', S.mhX(S.sisLoZ), NaN, 'info', 0, 'info', ...
+        'CAD: omit the Main Hoop base lateral (lower rails carry it, F.6.6) or make it bolted (F.5.12) - it lies under the engine');
+end
+odR = S.chain.odR; sprX = [S.diff.x - odR / 2, S.diff.x + odR / 2];
+if sprX(2) + clr >= S.post.x - r
+    rows = add(rows, 'Diff sprocket above the rear-post lower lateral', 'packaging', (S.diff.z - odR / 2) - (S.sisLoZ + r), clr, '>=', 0, 'pack', sprintf('%dT OD %.0f mm', S.chain.zR, odR));
+end
+rows = add(rows, 'Diff output joints inside the rear rails', 'packaging', (S.post.y - r) - (abs(S.diff.y) + S.diff.half), clr, '>=', 0, 'pack', 'Drexler output flanges (DIFF_HALF)');
+rows = add(rows, 'Diff sprocket above the ground', 'packaging', S.diff.z - odR / 2, NaN, 'info', 0, 'info', 'static');
 % --- SES tube sizes (F.3.4.1) ----------------------------------------------
 T = sesTubeCheck(getfield_or(opts, 'tubes', []));
 for k = 1:numel(T)

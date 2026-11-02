@@ -41,13 +41,23 @@ S.fh.topSurf = [S.fh.x, B.fh.topZ + B.tubeR];
 S.mh = B.mh; S.mh.x = B.mh.x + d + dMH; S.mh.lean = lean;
 S.mhX = @(z) S.mh.x + (z - B.mh.baseZ) * tand(lean);
 [S.mh.topSurf, S.mh.braceAt, S.mh.topWs] = mhGeometry(S.mh, B.tubeR);
-S.harness = [S.mhX(B.harnessZ), B.harnessZ];
+% engine-bay widths and the harness-bar height follow the engine envelope (team CAD
+% box, ENGBOX in MR002E_variables) + the 15 mm clearance + the tube radius, so the
+% engine drops out between the Main Hoop legs / rear rails and the harness bar
+% clears its top (2 Nov 2026, user: account for engine clearance and access)
+eHalf = max(abs(B.engine.box(2, :))); eTop = B.engine.box(3, 2); cl = getfield_or(B, 'clear_mm', 15);
+if ~getfield_or(B, 'deriveEngineBay', true), eHalf = -inf; eTop = -inf; end   % reproduce an as-built CAD (tests)
+S.mh.y = max(B.mh.y, eHalf + cl + B.tubeR);
+S.post = B.post; S.post.y = max(B.post.y, eHalf + cl + B.tubeR);
+hz = max(B.harnessZ, eTop + cl + B.tubeR); S.mh.zTaper = max(S.mh.zTaper, hz);
+[S.mh.topSurf, S.mh.braceAt, S.mh.topWs] = mhGeometry(S.mh, B.tubeR);
+S.harness = [S.mhX(hz), hz];
 % engine block
 S.engine = B.engine; S.engine.com(1) = B.engine.com(1) + d + gE;
 S.engine.box(1, :) = B.engine.box(1, :) + d + gE; S.engine.spr(1) = B.engine.spr(1) + d + gE;
 % rear: axle, differential, post
 S.diff = B.diff; S.diff.x = L + dd;
-S.post = B.post; S.post.x = L + B.post.dx;
+S.post.x = L + B.post.dx;
 S.rearWheelY = B.rearWheelY;
 S.frameX = [S.bh.x, S.post.x];
 % chain centre distance (output sprocket -> diff sprocket, side view)

@@ -1,13 +1,15 @@
 # MR003 — resume point
 
-## LIVE STATUS (updated 2 Nov 2026 ~19:05 UTC)
-- Step 1 DONE: `stage1c_surface.mat` (R2 hold-out 0.980/0.999/0.987) and `MR003_layout.mat` (22:53 local) = the optimum. Stations in `MR003_stations.txt`.
-  BH X -434.6, FH X 110.2, MH base 1075.2 @ 9.99 deg, post 1709.5, hip (729.4, 211.4), diff 1559.2; 44.5 % front, CG 308; +6.1/+3.7/+10.3 pts vs MR002E.
-- RUNNING: 4 suspension solves on MR003_layout.mat (`job_mr003_s2_*.bat`, logs `tests/results/mr003_s2_*.log`, outputs `solve_<axle>_<seed>.mat`)
-  and `job_mr003_stage1d.bat` (variants lean9 / fh0 / cock0 -> `MR003_layout_<tag>.mat`).
-- If interrupted: re-run only the jobs whose output .mat is missing. Then `job_mr003_stage3.bat`.
-- User skipped the SolidWorks wireframe verification step.
-- Open: is the forward cockpit (rack box X -425..-285) still best once the front steering geometry is solved? Compare stage 3 with a front solve on MR003_layout_cock0.mat (set MR003_LAYOUT).
+## LIVE STATUS (updated 2 Nov 2026 23:45 local)
+- Step 1 FINAL: `MR003_layout.mat` = `MR003_layout_lean80.mat` (lean 8.0 chosen: 9.99/9.0/8.0 deg tie at 475.17/475.15/475.06 mean pts, < 0.03 % of a lap;
+  tie-break = most rule margin). Stations `MR003_stations.txt`: BH X -446.8, FH X 98.8, MH base 1091.5 @ 8.0 deg, MH/post half-width 257.7
+  (engine 230 + 15 + 12.7), harness Z 667.7 (engine top 640 + 15 + 12.7), post 1709.5, hip (717.2, 211.4), diff 1547.0; 44.7 % front, CG 308.
+- Cockpit forward justified: cockpit-at-REF variant (`MR003_layout_cock0.mat`) loses 2.6 mean pts (40.1 % front). Fallback if the front solve fails.
+- Fixes this round: engine/diff clearance + access rows (rules/checkFrameRules), derived engine-bay widths (chassis/frameStations), lower-pickup
+  band back to the team's Z 83..200 (F.7.8.2.a was misapplied - it is a monocoque rule), MR002E harness bar was 7.3 mm over the engine.
+- RUNNING (23:44): 4 solves `job_mr003_s2_{front,rear}_{generic,car}.bat` on MR003_layout.mat -> `solve_<axle>_<seed>.mat`. Then `job_mr003_stage3.bat`.
+- If interrupted: re-run only the solves whose .mat is missing, then stage 3.
+- Waiting on the user: CBR600RR engine STEP, Drexler housing/carrier drawing (chain-adjust range), pedal box + MC stack (F.8.6.3 -> bulkhead X).
 
 # (history) paused 2 Nov 2026, ~13:20 UTC, power/wifi loss
 

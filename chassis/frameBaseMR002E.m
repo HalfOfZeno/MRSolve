@@ -33,6 +33,7 @@ B.hrPadT = 38;                       % head-restraint pad, T.2.8.7.b minimum
 B.engine = struct('com', [1385 0 270], 'box', [1141 1629; -230 230; 81 640], 'spr', [1527 -115.8 360]);
 B.diff = struct('x', 1712, 'y', 25.6, 'z', 255.8, 'half', 150);
 B.rearWheelY = 605;                  % rear wheel centre |Y| (track 1210)
+B.clear_mm = 15;                     % part-to-tube clearance the MR002 CAD iteration set (tests/dev/dev_mr002_design.m)
 % chain: 520 pitch, 13 / 52 (final drive 4.00, ledger)
 B.chain = struct('pitch', 15.875, 'zF', 13, 'zR', 52);
 % frame: 67 straight members, 29.7 kg tubes + allowance = 32.8 kg CAD row

@@ -5,12 +5,19 @@ tests = functiontests(localfunctions);
 end
 
 function testRulesReproduceMR002ECAD(tc)
-B = frameBaseMR002E(); S = frameStations(B, struct('dd', 162)); R = checkFrameRules(S);
+B = frameBaseMR002E(); B.deriveEngineBay = false; S = frameStations(B, struct('dd', 162)); R = checkFrameRules(S);
 v = @(rule) R.table.value(find(strcmp(R.table.rule, rule), 1));
 verifyEqual(tc, v('F.5.6.4.a'), 55.0, 'AbsTol', 1.0);          % CAD report 55.01 (tangent definition differs by < 1 mm)
 verifyEqual(tc, v('F.5.9.5'), 42.8, 'AbsTol', 1.0);            % CAD 42.8 deg
 verifyEqual(tc, v('T.2.6.1'), 2.9, 'AbsTol', 0.2);             % shoulder belt 2.9 deg
 verifyFalse(tc, R.allPass);                                    % MR002E half shaft 19.6 deg > 12
+end
+
+function testEngineBayDerived(tc)
+B = frameBaseMR002E(); S = frameStations(B, struct('dd', 162)); R = checkFrameRules(S);
+v = @(n) R.table.value(find(strcmp(R.table.check, n), 1));
+verifyEqual(tc, v('Engine to Main Hoop legs / rear rails (lateral)'), 15, 'AbsTol', 1e-9);
+verifyEqual(tc, v('Shoulder-harness bar above the engine'), 15, 'AbsTol', 1e-9);
 end
 
 function testSESSizes(tc)
