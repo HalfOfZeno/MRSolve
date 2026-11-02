@@ -1,0 +1,20 @@
+MR002E link forces per 1000 N of tyre force at the contact patch, static ride pose (N, tension +). Left corner. Tyre force on the tyre from the road, car frame: Fx forward-positive as the suite defines it, Fy +Y, Fz up.
+Load on chassis = the force the suspension applies to the frame at the pickup (car frame, N).
+
+===== FRONT =====
+lateral Fy=+1000 (outboard)    upperF    -1171 upperR       -2 lowerF     1957 lowerR      215 tie      153 pushrod     -220 damper      -83
+braking Fx=-1000 (patch)       upperF      582 upperR     -854 lowerF    -1621 lowerR     1902 tie      230 pushrod     -143 damper      -54
+drive Fx=+1000 (patch)         upperF     -582 upperR      854 lowerF     1621 lowerR    -1902 tie     -230 pushrod      143 damper       54
+vertical Fz=+1000 (bump)       upperF     -428 upperR       50 lowerF     2066 lowerR      755 tie       38 pushrod    -2941 damper    -1109
+
+===== REAR (MR002E) =====
+lateral Fy=+1000 (outboard)    upperF     -780 upperR    -1010 lowerF     2594 lowerR     2523 tie    -3025 pushrod     -150 damper      -99
+braking Fx=-1000 (patch)       upperF      887 upperR     -862 lowerF    -1595 lowerR     1829 tie      -51 pushrod     -390 damper     -258
+drive Fx=+1000 (patch)         upperF     -887 upperR      862 lowerF     1595 lowerR    -1829 tie       51 pushrod      390 damper      258
+vertical Fz=+1000 (bump)       upperF      163 upperR     -380 lowerF      384 lowerR     1121 tie     -395 pushrod    -1544 damper    -1020
+
+===== REAR (MR002 original) =====
+lateral Fy=+1000 (outboard)    upperF     -297 upperR     -877 lowerF     1006 lowerR     1756 tie     -883 pushrod     -140 damper      -92
+braking Fx=-1000 (patch)       upperF      884 upperR     -869 lowerF    -1663 lowerR     1807 tie      -15 pushrod     -348 damper     -230
+drive Fx=+1000 (patch)         upperF     -884 upperR      869 lowerF     1663 lowerR    -1807 tie       15 pushrod      348 damper      230
+vertical Fz=+1000 (bump)       upperF      217 upperR     -359 lowerF      153 lowerR     1047 tie     -115 pushrod    -1532 damper    -1012

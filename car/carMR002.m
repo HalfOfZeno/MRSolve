@@ -28,6 +28,8 @@ car.chassis.pickupStandoff_mm = [12 25];
 car.chassis.frontHoopHalfWidth_mm = 212.5;     % 425 at the base
 car.chassis.mainHoopHalfWidth_mm  = 270;       % 540 (was 520: rear pickups |Y| >= 265)
 car.chassis.rearPostX_mm = 1660;               % main-hoop brace foot / rear pickup post (ASSUMED)
+% MR002_POSTX (env var) overrides the post X for a rear-only re-solve (set 26 Oct 2026; unset = 1660)
+xpEnv = str2double(getenv('MR002_POSTX')); if ~isnan(xpEnv), car.chassis.rearPostX_mm = xpEnv; end
 car.chassis.sisBand_mm = [339 394];            % upper SIS centreline: top edge 290..345 above the lower rail's lowest point (F.6.4.4)
 car.chassis.hoopBaseBand_mm = [83 200];        % lowest pickup above 82.7; run 1 (26 Oct) pinned at <= 110 cost caster (-4 deg), anti-dive (1 %) and Ackermann (-88 %): the node may sit anywhere on the hoop leg up to Z 200
 car.chassis.halfShaftZ_mm = 255.8;             % diff output / wheel-centre height: the rear post legs straddle it by >= 48 mm (25 mm + radii)

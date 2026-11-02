@@ -1,0 +1,59 @@
+MR002E suspension hardpoints (mm). Car frame: origin on the front axle line at ground, X rearward, Y left (+Y corner listed; right side mirrors), Z up.
+Front = MR002 original geometry (frozen); rear = MR002E (rev D variant b: leaned main hoop, tab allowance 8..25 mm).
+
+== FRONT corner ==
+upper wishbone front-leg chassis      -40.280    225.000    261.333
+upper wishbone rear-leg chassis       416.000    212.500    339.000
+upper ball joint (UBJ)                 -2.279    545.087    310.529
+lower wishbone front-leg chassis      -62.273    212.000    145.490
+lower wishbone rear-leg chassis       416.000    212.500    200.000
+lower ball joint (LBJ)                 -9.689    570.284    162.846
+tie rod inner (TRI)                  -161.971    130.205    217.675
+tie rod outer (TRO)                   105.271    494.878    313.038
+wheel centre                            0.000    625.000    255.832
+wheel static radius                   255.832   static camber -3.031 deg
+rocker pivot                          156.562     43.547     91.198
+rocker pushrod arm point              105.362    141.626    341.785
+rocker damper arm point               343.316    132.402    411.897
+rocker axis dir                        -0.630      0.706      0.325
+damper chassis point                  169.624     85.444    417.739
+pushrod                            attached to lower, inboard on arm: [4.421 514.4 160.3]
+
+== REAR corner  (MR002E) ==
+upper wishbone front-leg chassis     1284.570    292.700    394.000
+upper wishbone rear-leg chassis      1720.000    292.700    315.800
+upper ball joint (UBJ)               1610.000    556.313    380.832
+lower wishbone front-leg chassis     1251.179    275.700    178.548
+lower wishbone rear-leg chassis      1720.000    275.700    194.709
+lower ball joint (LBJ)               1609.740    579.514    203.006
+tie rod inner (TRI)                  1450.304    275.700    118.045
+tie rod outer (TRO)                  1632.281    588.294    136.257
+wheel centre                         1550.000    605.000    255.832
+wheel static radius                   255.832   static camber -1.582 deg
+rocker pivot                         1531.514    189.931    358.145
+rocker pushrod arm point             1535.933    232.344    517.531
+rocker damper arm point              1498.965    199.058    550.246
+rocker axis dir                        -0.411      0.083     -0.908
+damper chassis point                 1550.014     30.001    516.512
+pushrod                            attached to lower, inboard on arm: [1581 552.5 229.3]
+half-shaft inboard point             1520.000     60.000    155.832
+
+== REAR corner  (MR002 original, for comparison) ==
+upper wishbone front-leg chassis     1223.000    270.000    394.000
+upper wishbone rear-leg chassis      1720.000    290.000    315.800
+upper ball joint (UBJ)               1610.000    556.359    380.832
+lower wishbone front-leg chassis     1223.000    270.000    185.000
+lower wishbone rear-leg chassis      1720.000    265.000    195.800
+lower ball joint (LBJ)               1610.000    578.763    208.958
+tie rod inner (TRI)                  1441.944    269.309    143.130
+tie rod outer (TRO)                  1664.206    544.026    164.610
+wheel centre                         1550.000    605.000    255.832
+wheel static radius                   255.832   static camber -1.582 deg
+rocker pivot                         1531.903    190.045    358.323
+rocker pushrod arm point             1535.688    232.388    517.199
+rocker damper arm point              1498.432    199.017    549.575
+rocker axis dir                        -0.419      0.073     -0.905
+damper chassis point                 1549.508     30.000    516.498
+pushrod                            attached to lower, inboard on arm: [1581 552.1 237]
+half-shaft inboard point             1520.000     60.000    155.832
+
