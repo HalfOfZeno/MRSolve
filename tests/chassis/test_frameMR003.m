@@ -5,7 +5,7 @@ tests = functiontests(localfunctions);
 end
 
 function testRulesReproduceMR002ECAD(tc)
-B = frameBaseMR002E(); B.deriveEngineBay = false; S = frameStations(B, struct('dd', 162)); R = checkFrameRules(S);
+B = frameBaseMR002E(); B.deriveEngineBay = false; B.deriveCockpit = false; S = frameStations(B, struct('dd', 162)); R = checkFrameRules(S);
 v = @(rule) R.table.value(find(strcmp(R.table.rule, rule), 1));
 verifyEqual(tc, v('F.5.6.4.a'), 55.0, 'AbsTol', 1.0);          % CAD report 55.01 (tangent definition differs by < 1 mm)
 verifyEqual(tc, v('F.5.9.5'), 42.8, 'AbsTol', 1.0);            % CAD 42.8 deg
@@ -13,11 +13,28 @@ verifyEqual(tc, v('T.2.6.1'), 2.9, 'AbsTol', 0.2);             % shoulder belt 2
 verifyFalse(tc, R.allPass);                                    % MR002E half shaft 19.6 deg > 12
 end
 
+function testEngineCAD(tc)
+% real CBR600RR surface: placement reproduces the team mount sketch; every tube >= 15 mm from the engine on MR003 stations
+B = frameBaseMR002E(); B.deriveEngineBay = false; S = frameStations(B, struct('dd', 162));
+EG = partGeometry(S, 'engine'); verifyEqual(tc, [min(EG(:, 3)) max(EG(:, 3))], [80.9 640.1], 'AbsTol', 0.5);   % = ENGBOX Z 81..640
+B2 = frameBaseMR003REF(); D = load(fullfile(fileparts(fileparts(fileparts(mfilename('fullpath')))), 'reports', 'MR003', 'MR003_layout_lean80.mat'));
+R = checkFrameRules(frameStations(B2, D.S.v)); v = R.table.value(startsWith(R.table.check, 'Engine (CAD)'));
+verifyGreaterThanOrEqual(tc, v, 15);
+end
+
 function testEngineBayDerived(tc)
-B = frameBaseMR002E(); S = frameStations(B, struct('dd', 162)); R = checkFrameRules(S);
+B = frameBaseMR002E(); B.deriveCockpit = false; B.useEngineCAD = false; S = frameStations(B, struct('dd', 162)); R = checkFrameRules(S);
 v = @(n) R.table.value(find(strcmp(R.table.check, n), 1));
 verifyEqual(tc, v('Engine to Main Hoop legs / rear rails (lateral)'), 15, 'AbsTol', 1e-9);
 verifyEqual(tc, v('Shoulder-harness bar above the engine'), 15, 'AbsTol', 1e-9);
+end
+
+function testCockpitTemplates(tc)
+% MR002E as built fails the T.1.1 opening template (550 mm wide part between the upper SIS); the derived MR003 width passes
+B = frameBaseMR002E(); B.deriveEngineBay = false; B.deriveCockpit = false; C = cockpitTemplates(frameStations(B, struct('dd', 162)));
+verifyLessThan(tc, C.t11margin, 0); verifyGreaterThan(tc, C.t12margin, 0);
+B2 = frameBaseMR002E(); C2 = cockpitTemplates(frameStations(B2, struct('dd', 162)));
+verifyGreaterThanOrEqual(tc, C2.t11margin, -1e-6);
 end
 
 function testSESSizes(tc)

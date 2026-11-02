@@ -50,7 +50,9 @@ for k = 1:numel(free)
     end
 end
 nS = numel(names); nF = numel(fvars);
-LB = [lb, zeros(1, nF)]; UB = [ub, ones(1, nF)];
+nA = max(numel(RS.lo) - 5, 0);                     % setup dimensions in the surface (ARB front / rear): optimised with the layout
+
+LB = [lb, zeros(1, nF), RS.lo(6:5+nA)]; UB = [ub, ones(1, nF), RS.hi(6:5+nA)];
 span = UB - LB;                                   % a held variable has span 0: it stays at its value whatever u is
 toX = @(u) LB + u .* span; toU = @(x) (x - LB) ./ max(span, eps);
     function [J, g, info] = evalX(x)
@@ -60,21 +62,23 @@ toX = @(u) LB + u .* span; toU = @(x) (x - LB) ./ max(span, eps);
         fo = struct('fast', true); if ~isempty(Kfit), fo.frameMass_kg = Kfit.m0 * ([1 x(1:nS)] * Kfit.bm); end
         car = frameLayoutApply(carRef, B, S, fo);
         if ~isempty(Kfit), car.chassis.torsionalStiffness_NmPerDeg = Kfit.K0 * [1 x(1:nS)] * Kfit.b; end
-        car = placeFree(car, fvars, x(nS+1:end));
-        [p, ins, P] = predictAll(car);
+        car = placeFree(car, fvars, x(nS+1:nS+nF)); setupX = x(nS+nF+1:end);
+        [p, ins, P] = predictAll(car, setupX);
         J = -w * p(:) + wIzz * P.Izz_kgm2;
         gr = Rr.g(isfinite(Rr.g));
         g = [gr; ins(:)];
         info = struct('S', S, 'rules', Rr, 'car', car, 'points', p, 'P', P);
     end
-    function [p, ins, Pfull] = predictAll(car)
+    function [p, ins, Pfull] = predictAll(car, setupX)
+        if nargin < 2, setupX = []; end
         p = nan(1, numel(cfg)); ins = [];
-        for q = 1:numel(cfg)
-            c = wingMass(car, cfg{q}); P = massProperties(c);
-            xin = [P.frontFraction, P.cgHeight_m, P.total_kg, car.geometry.wheelbase_m, car.chassis.torsionalStiffness_NmPerDeg];
-            p(q) = RS.predict(xin) * ((1:numel(cfg))' == q);
+        for qq = 1:numel(cfg)
+            c = wingMass(car, cfg{qq}); P = massProperties(c);
+            xin = [P.frontFraction, P.cgHeight_m, P.total_kg, car.geometry.wheelbase_m, car.chassis.torsionalStiffness_NmPerDeg, setupX];
+            if numel(xin) < numel(RS.lo), xin = [xin, (RS.lo(numel(xin)+1:end) + RS.hi(numel(xin)+1:end)) / 2]; end
+            p(qq) = RS.predict(xin) * ((1:numel(cfg))' == qq);
             ins = [ins; RS.lo(:) - xin(:); xin(:) - RS.hi(:)]; %#ok<AGROW>   % stay inside the sampled box
-            if strcmp(cfg{q}, 'full'), Pfull = P; end
+            if strcmp(cfg{qq}, 'full'), Pfull = P; end
         end
         if ~exist('Pfull', 'var'), Pfull = P; end
     end
@@ -95,17 +99,17 @@ if strcmpi(getfield_or(opts, 'Kmodel', 'fe'), 'fe')
         'bm', A \ (mm / T0.mass_kg), 'm0', B.frame.mass, 'mRefFE', T0.mass_kg);
     Kfit.r2 = 1 - sum((kk / kRef - A * Kfit.b).^2) / sum((kk / kRef - mean(kk / kRef)).^2);
 end
-x0 = [zeros(1, nS) 0.5 * ones(1, nF)];
+x0 = [zeros(1, nS) 0.5 * ones(1, nF) (RS.lo(6:5+nA) + RS.hi(6:5+nA)) / 2];
 x0(1:nS) = min(max([0 0 0 0 B.mh.lean 0 B.L0 B.diff.x - B.L0], lb), ub);
-u0 = toU(x0); u0(nS+1:end) = initFree(carRef, fvars);
+u0 = toU(x0); u0(nS+1:nS+nF) = initFree(carRef, fvars);
 po = optimoptions('patternsearch', 'Display', 'off', 'MaxFunctionEvaluations', 6000, 'MeshTolerance', 1e-4, ...
     'InitialMeshSize', 0.25, 'UseCompletePoll', false);
 rng(getfield_or(opts, 'seed', 3));
 best = struct('J', inf, 'u', u0, 'feas', false);
-starts = [u0; rand(nStarts - 1, nS + nF)];
+starts = [u0; rand(nStarts - 1, nS + nF + nA)];
 for s = 1:size(starts, 1)
     try
-        [u, J] = patternsearch(@objP, starts(s, :), [], [], [], [], zeros(1, nS + nF), ones(1, nS + nF), [], po);
+        [u, J] = patternsearch(@objP, starts(s, :), [], [], [], [], zeros(1, nS + nF + nA), ones(1, nS + nF + nA), [], po);
         [~, g] = evalX(toX(u)); feas = all(g <= 1e-3);
         if (feas && ~best.feas) || (feas == best.feas && J < best.J), best = struct('J', J, 'u', u, 'feas', feas); end
     catch ME
@@ -113,18 +117,19 @@ for s = 1:size(starts, 1)
     end
 end
 xb = toX(best.u); [Jb, gb, info] = evalX(xb);
-carOut = frameLayoutApply(carRef, B, info.S); carOut = placeFree(carOut, fvars, xb(nS+1:end));
+carOut = frameLayoutApply(carRef, B, info.S); carOut = placeFree(carOut, fvars, xb(nS+1:nS+nF));
 if ~isempty(Kfit)
     kFE = frameTorsionFE(info.S); carOut.chassis.torsionalStiffness_NmPerDeg = Kfit.K0 * kFE.K_NmPerDeg / Kfit.kRefFE;
     carOut = frameLayoutApply(carRef, B, info.S, struct('frameMass_kg', Kfit.m0 * kFE.mass_kg / Kfit.mRefFE));
-    carOut = placeFree(carOut, fvars, xb(nS+1:end)); carOut.chassis.torsionalStiffness_NmPerDeg = Kfit.K0 * kFE.K_NmPerDeg / Kfit.kRefFE;
+    carOut = placeFree(carOut, fvars, xb(nS+1:nS+nF)); carOut.chassis.torsionalStiffness_NmPerDeg = Kfit.K0 * kFE.K_NmPerDeg / Kfit.kRefFE;
     R.frameFE = kFE; R.Kfit = Kfit;
 end
+if nA >= 2, carOut.setup.arbFront_NmPerDeg = xb(nS+nF+1); carOut.setup.arbRear_NmPerDeg = xb(nS+nF+2); R.setup = xb(nS+nF+1:end); end
 carOut = carRederiveTotals(carOut);
 R.v = cell2struct(num2cell(xb(1:nS)), names, 2); R.S = info.S; R.rules = info.rules.table; R.feasible = all(gb <= 1e-3);
 R.pred = array2table(info.points, 'VariableNames', cfg); R.J = Jb; R.P = info.P;
 % reference (MR002E stations) through the same surrogate
-[pRef, ~, Pref] = predictAll(carRef);
+[pRef, ~, Pref] = predictAll(carRef, [carRef.setup.arbFront_NmPerDeg carRef.setup.arbRear_NmPerDeg]);
 R.ref = struct('pred', array2table(pRef, 'VariableNames', cfg), 'P', Pref);
 C0 = carRef.mass.components; C1 = carOut.mass.components; mv = {};
 for k = 1:numel(C1)

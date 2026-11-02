@@ -110,6 +110,16 @@ ggv.brake_lock_margin      = brakeLockMargin(veh, ggv.brake_hw_axle_force_N, b0)
 % ---- Tire-model validity note (placeholder data, not an error) ----
 warnTireLoadRange(veh, dl);
 
+% ---- Lateral-limit calibration to the yaw-moment diagram (3 Nov 2026, lapsim/ayCalibration.m) ----
+% The pure lateral limit above lets every tyre sit at its own peak at once; the yaw-moment diagram (yawMomentDiagram, the
+% 4-wheel model with slip angles, toe / Ackermann / roll steer and camber) cannot. car.sim.ayScale = k (scalar, or struct
+% V / k) scales ay_max so the QSS events carry the MMM's steady-state limit; absent = 1 (old behaviour).
+cs = getfield_or(getfield_or(veh, 'car', struct()), 'sim', struct());
+if isfield(cs, 'ayScale') && ~isempty(cs.ayScale)
+    ks = cs.ayScale;
+    if isstruct(ks), kv = interp1(ks.V(:), ks.k(:), ggv.V, 'linear', 'extrap'); else, kv = ks * ones(size(ggv.ay_max)); end
+    ggv.ay_max = ggv.ay_max .* reshape(kv, size(ggv.ay_max)); ggv.ayScale = kv;
+end
 % ---- Simultaneous (V, ay) surface ----
 if build_surface
     ggv.surface = build_ggv_surface(veh, V_grid, [], db.engine, ggv.ay_max);

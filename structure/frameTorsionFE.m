@@ -108,7 +108,7 @@ end
 lab = arrayfun(@(e) sprintf('%s-%s', nmOf(E(e, 1), nm, n1), nmOf(E(e, 2), nm, n1)), (1:nE)', 'UniformOutput', false);
 T.members = table(lab, sz(:), Lm, U / sum(U), 'VariableNames', {'member', 'size', 'length_mm', 'energyShare'});
 T.members = sortrows(T.members, 'energyShare', 'descend');
-T.X = X; T.E = E;
+T.X = X; T.E = E; T.lab = lab; T.D = cellfun(@(z) prof.(z)(1), sz(:));
 end
 
 function s = nmOf(i, nm, n1)

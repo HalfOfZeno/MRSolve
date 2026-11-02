@@ -39,7 +39,15 @@ car.chassis.pickupStandoff_mm = S.tubeR + info.tab;
 car.chassis.sisBand_mm = info.usis; car.chassis.hoopBaseBand_mm = [S.fh.baseZ, S.fh.baseZ + info.baseZone];
 car.chassis.halfShaftZ_mm = 255.8;
 car.steering.rackXRange_mm = info.rack; car.steering.rackAheadOfFrontHoop = true;
+% front rocker / damper live on laterals in the front-bulkhead bay (MR002E macro topology: OPT_FRONT_ROCKER_LAT), so their
+% X stays between the bulkhead and the Front Hoop with the 15 mm part-to-tube clearance (MR002 CAD iteration);
+% the T.1.2 template sweep through that bay is checked on the result (rules/cockpitTemplates.m, stage 3)
+car.chassis.actuationBoxFront_mm = [S.bh.x + S.tubeR + 15, S.fh.x - S.tubeR - 15; NaN NaN; NaN NaN];
 car.design.apexAngleRange_deg = [55 78];
+% Ohlins TTX25: lengths / stroke stay the data-sheet values in carDefault (200 / 57 / 143, user 3 Nov 2026); the team STEP
+% (Ohlins_TTX25_Shock_50mm.STEP) supplies the packaging envelope below
+car.setup.damper.envelope = struct('bodyR_mm', 24.6, 'eyeBolt_mm', 10, 'widthAcross_mm', 54.7, 'reservoirR_mm', 62.2, ...
+    'source', 'Ohlins_TTX25_Shock_50mm.STEP (body R 24.6, piggyback reservoir to R 62 from the axis)');
 gf = fullfile(out, 'MR003_geometry.mat');
 if getfield_or(opts, 'geometry', true) && isfile(gf)
     G = load(gf); car.geometry.hpFront = G.hpFront; car.geometry.hpRear = G.hpRear;

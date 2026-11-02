@@ -1,0 +1,30 @@
+function G = partGeometry(S, which)
+%PARTGEOMETRY Team CAD parts as point clouds in the car frame (3 Nov 2026), placed by the frame stations S.
+%   G = partGeometry(S, 'engine' | 'diff' | 'rack' | 'damper')   -> N x 3 points, mm, car frame
+% Sources (team STEP files, sampled edges / tessellation, decimated 3-5 mm; chassis/data/*.csv in the PART frame):
+%   engine  CBR600RR_2006.STEP; placement from EngineMounting.STEP: the four mount bosses map onto the MR002E mounts
+%           ENG_A..D with  carX = engY + 730.0 + dX,  carY = 715.16 - engX,  carZ = engZ + 425.0  (dX = engine shift of S)
+%   diff    DVT-DIFF-A-1.STEP (Drexler); part X = the output axis -> car Y with the sprocket carrier at part X -141.36 on
+%           car Y -115.8 (MR002E), centre at (S.diff.x, 25.6, S.diff.z)
+%   rack    15T-11.4_NARRco_Rack_V2.STEP; part X = rack axis -> car Y, pinion at the part origin (placement by the caller)
+%   damper  Ohlins_TTX25_Shock_50mm.STEP; part Y = damper axis, top eye at the origin (placement by the caller)
+persistent cache
+if isempty(cache), cache = struct(); end
+files = struct('engine', 'CBR600RR_engine_frame.csv', 'diff', 'DrexlerDiff_DVT-DIFF-A-1_frame.csv', ...
+               'rack', 'Narrco15T114_rack_frame.csv', 'damper', 'OhlinsTTX25_frame.csv');
+if ~isfield(cache, which)
+    f = fullfile(fileparts(mfilename('fullpath')), 'data', files.(which));
+    if ~isfile(f), G = []; return; end
+    cache.(which) = readmatrix(f);
+end
+P = cache.(which);
+switch which
+    case 'engine'
+        dX = getfield_or(S, 'engineShift', 0);
+        G = [P(:, 2) + 730.0 + dX, 715.16 - P(:, 1), P(:, 3) + 425.0];
+    case 'diff'
+        G = [S.diff.x + P(:, 2), 25.6 + P(:, 1), S.diff.z + P(:, 3)];
+    otherwise
+        G = P;
+end
+end

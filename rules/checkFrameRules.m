@@ -99,8 +99,9 @@ rows = add(rows, 'Half shaft clear of the engine box', 'packaging', S.halfShaft.
 rows = add(rows, 'Engine box ahead of the rear post', 'packaging', S.post.x - r - S.engine.box(1, 2), clr, '>=', 0, 'pack', '');
 % --- engine and differential clearance / access (team CAD envelope + 15 mm) ---
 eb = S.engine.box; eHalf = max(abs(eb(2, :))); inX = @(x) x >= eb(1, 1) - clr - r && x <= eb(1, 2) + clr + r;
-rows = add(rows, 'Engine to Main Hoop legs / rear rails (lateral)', 'packaging', (S.mh.y - r) - eHalf, clr, '>=', 0, 'pack', 'drop-out path: engine lowers between the legs / rails');
-if inX(S.harness(1))
+useCAD = isfield(S, 'engineCAD') && S.engineCAD;                  % the CAD-surface rows below replace the box rows
+if ~useCAD, rows = add(rows, 'Engine to Main Hoop legs / rear rails (lateral)', 'packaging', (S.mh.y - r) - eHalf, clr, '>=', 0, 'pack', 'drop-out path: engine lowers between the legs / rails'); end
+if ~useCAD && inX(S.harness(1))
     rows = add(rows, 'Shoulder-harness bar above the engine', 'packaging', (S.harness(2) - r) - eb(3, 2), clr, '>=', 0, 'pack', 'harness bar crosses the engine bay');
 end
 if inX(S.mhX(S.sisLoZ))
@@ -113,6 +114,25 @@ if sprX(2) + clr >= S.post.x - r
 end
 rows = add(rows, 'Diff output joints inside the rear rails', 'packaging', (S.post.y - r) - (abs(S.diff.y) + S.diff.half), clr, '>=', 0, 'pack', 'Drexler output flanges (DIFF_HALF)');
 rows = add(rows, 'Diff sprocket above the ground', 'packaging', S.diff.z - odR / 2, NaN, 'info', 0, 'info', 'static');
+% --- engine / diff CAD surfaces vs every frame member of the beam model (team STEP, chassis/partGeometry.m) -----------
+EG = partGeometry(S, 'engine'); DG = partGeometry(S, 'diff');
+if ~isempty(EG)
+    T = frameTorsionFE(S); [ce, me] = cloudClear(EG, T); [cd, md] = cloudClear(DG, T);
+    rows = add(rows, sprintf('Engine (CAD) to nearest frame tube: %s', me), 'packaging', ce, clr, '>=', 0, 'pack', 'CBR600RR_2006.STEP surface vs tube surfaces');
+    if ~isempty(DG), rows = add(rows, sprintf('Diff (CAD) to nearest frame tube: %s', md), 'packaging', cd, clr, '>=', 0, 'pack', 'DVT-DIFF-A-1.STEP vs tube surfaces'); end
+    under = EG(:, 1) >= S.mhX(S.sisLoZ) - r & EG(:, 1) <= S.mhX(S.sisLoZ) + r;
+    if any(under)
+        rows = add(rows, 'MH base lateral under the engine (drop-out path)', 'packaging', min(EG(under, 3)) - (S.sisLoZ + r), NaN, 'info', 0, 'info', 'make it bolted (F.5.12) or remove it if the engine must drop out');
+    end
+end
+% --- cockpit templates T.1.1 / T.1.2 (rules/cockpitTemplates.m) and the bulkhead profile F.8.4.3 ----------------
+Ct = cockpitTemplates(S, getfield_or(opts, 'cockpitObstacles', []));
+rows = add(rows, 'Cockpit-opening template: width margin at the USIS', 'T.1.1', Ct.t11margin, 0, '>=', 0, 'gate', sprintf('template plane Z %.1f, best fore-aft position', Ct.t11plane));
+rows = add(rows, 'Cockpit-opening template: length room FH -> MH', 'T.1.1', Ct.t11length, 0, '>=', 0, 'gate', '600 mm template');
+rows = add(rows, 'Internal cross-section template: vertical room (min)', 'T.1.2', Ct.t12margin, 0, '>=', 0, 'gate', sprintf('worst at X %.0f, sweep X %.0f..%.0f', Ct.t12worstX, Ct.t12sweep));
+bw = 2 * S.bh.y + 2 * r; bh = (S.bh.z1 - S.bh.z0) + 2 * r;
+rows = add(rows, sprintf('Front bulkhead outside profile %.0f x %.0f mm', bw, bh), 'F.8.4.3', double(bw > 400 || bh > 350), NaN, 'info', 0, 'info', ...
+    ternary(bw > 400 || bh > 350, 'over 400 x 350: the bulkhead needs a diagonal / X-brace (F.3.2.1.b) across the opening, or an AIP test', 'within 400 x 350'));
 % --- SES tube sizes (F.3.4.1) ----------------------------------------------
 T = sesTubeCheck(getfield_or(opts, 'tubes', []));
 for k = 1:numel(T)
@@ -134,4 +154,20 @@ R.rows = rows; R.g = g; R.allPass = all(pass); R.nFailed = nnz(~pass);
 lim = arrayfun(@(q) mat2str(q.limit, 4), rows, 'UniformOutput', false);
 R.table = table({rows.rule}', {rows.name}', [rows.value]', lim(:), {rows.sense}', pass, {rows.kind}', {rows.note}', ...
     'VariableNames', {'rule', 'check', 'value', 'limit', 'sense', 'pass', 'kind', 'note'});
+end
+
+function v = ternary(c, a, b)
+if c, v = a; else, v = b; end
+end
+
+function [c, who] = cloudClear(P, T)
+% smallest surface-to-tube clearance between a point cloud P and the members of the beam model T (frameTorsionFE)
+c = inf; who = '';
+if isempty(P), return; end
+for e = 1:size(T.E, 1)
+    a = T.X(T.E(e, 1), :); b = T.X(T.E(e, 2), :); ab = b - a; L2 = ab * ab';
+    t = min(max(((P - a) * ab') / L2, 0), 1); dd = sqrt(sum((P - (a + t .* ab)).^2, 2));
+    [m, ~] = min(dd); rr = T.D(e) / 2;
+    if m - rr < c, c = m - rr; who = T.members.member{strcmp(T.members.member, T.lab{e})}; end
+end
 end

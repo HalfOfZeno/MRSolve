@@ -49,12 +49,34 @@ eHalf = max(abs(B.engine.box(2, :))); eTop = B.engine.box(3, 2); cl = getfield_o
 if ~getfield_or(B, 'deriveEngineBay', true), eHalf = -inf; eTop = -inf; end   % reproduce an as-built CAD (tests)
 S.mh.y = max(B.mh.y, eHalf + cl + B.tubeR);
 S.post = B.post; S.post.y = max(B.post.y, eHalf + cl + B.tubeR);
-hz = max(B.harnessZ, eTop + cl + B.tubeR); S.mh.zTaper = max(S.mh.zTaper, hz);
+hz = max(B.harnessZ, eTop + cl + B.tubeR);
+EG = []; if getfield_or(B, 'useEngineCAD', true) && getfield_or(B, 'deriveEngineBay', true), EG = partGeometry(S, 'engine'); end
+if ~isempty(EG)                                  % real engine surface (team STEP) instead of its bounding box
+    for it = 1:2
+        xh = S.mhX(hz); near = abs(EG(:, 1) - xh) <= B.tubeR + cl & abs(EG(:, 2)) <= S.mh.y;
+        hz = B.harnessZ; if any(near), hz = max(hz, max(EG(near, 3)) + cl + B.tubeR); end
+    end
+    S.mh.y = B.mh.y; S.post.y = B.post.y;
+    zz = EG(:, 3); xl = S.mhX(zz); nearL = abs(EG(:, 1) - xl) <= B.tubeR + cl;      % points beside the Main Hoop legs
+    if any(nearL), S.mh.y = max(S.mh.y, max(abs(EG(nearL, 2))) + cl + B.tubeR); end
+    nearP = abs(EG(:, 1) - (L + B.post.dx)) <= B.tubeR + cl;
+    if any(nearP), S.post.y = max(S.post.y, max(abs(EG(nearP, 2))) + cl + B.tubeR); end
+    S.engineCAD = true;
+end
+S.mh.zTaper = max(S.mh.zTaper, hz);
 [S.mh.topSurf, S.mh.braceAt, S.mh.topWs] = mhGeometry(S.mh, B.tubeR);
 S.harness = [S.mhX(hz), hz];
+% T.1.1 cockpit-opening template (rules/cockpitTemplates.m): the Main Hoop half-width at the upper SIS must let the 600 mm
+% template (550 mm wide 100 mm from its rear) drop between the upper SIS tubes; the rails run straight FH node -> MH node
+S.usisZ = getfield_or(B, 'usisZ', S.sisLoZ - B.tubeR + 290 - B.tubeR);   % lowest USIS centreline the F.6.4.4.b band allows
+if getfield_or(B, 'deriveCockpit', true)
+    Ct = cockpitTemplates(S); S.mh.y = max(S.mh.y, Ct.yMreq);
+    [S.mh.topSurf, S.mh.braceAt, S.mh.topWs] = mhGeometry(S.mh, B.tubeR);
+end
 % engine block
 S.engine = B.engine; S.engine.com(1) = B.engine.com(1) + d + gE;
 S.engine.box(1, :) = B.engine.box(1, :) + d + gE; S.engine.spr(1) = B.engine.spr(1) + d + gE;
+S.engineShift = d + gE;                                 % engine block X shift vs MR002E (partGeometry placement)
 % rear: axle, differential, post
 S.diff = B.diff; S.diff.x = L + dd;
 S.post.x = L + B.post.dx;

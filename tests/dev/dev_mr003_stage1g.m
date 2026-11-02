@@ -1,0 +1,36 @@
+% dev_mr003_stage1g (3 Nov 2026): MR003 STEP 1 on the calibrated model (stage1f_surface.mat): stations + free components +
+% anti-roll bars, with the SES / regulation layer incl. the T.1.1 / T.1.2 cockpit templates and the CAD engine / diff
+% clearances. Wheelbase held at 1550. Main Hoop lean: free run, then held at 8 and 9 deg; the lowest lean within the
+% SimSuite tie threshold (0.03 % of the points, MR003_Handoff 6.6) is kept (most rule margin). Direct validation of every
+% candidate on the calibrated lap model. Writes MR003_layout.mat (old one kept as MR003_layout_qss.mat), stations file.
+warning('off', 'all');
+root = fileparts(fileparts(fileparts(mfilename('fullpath')))); out = fullfile(root, 'reports', 'MR003');
+L = load(fullfile(out, 'stage1f_surface.mat')); RS = L.RS; cfg = L.cfg; ctx = L.ctx;
+fprintf('MR003 stage 1g start %s; calibrated surface R2 hold-out %s rmse %s\n', datestr(now), mat2str(RS.R2hold, 4), mat2str(RS.rmseHold, 3));
+base = carMR002Eref(); base.structure.compliance.model = 'rigid'; base.powertrain.engine.redline_rpm = 14400;
+if isfield(base.powertrain, 'control'), base.powertrain = rmfield(base.powertrain, 'control'); end
+B = frameBaseMR003REF();
+pE = mr003CalPoints(base, cfg, ctx); fprintf('MR002E (calibrated, its own setup 691/214): %s mean %.2f\n', mat2str(pE, 5), mean(pE));
+runs = {'free', struct('L', 1550); 'lean8', struct('L', 1550, 'lean', 8); 'lean9', struct('L', 1550, 'lean', 9)};
+res = struct(); best = -inf;
+for k = 1:size(runs, 1)
+    t1 = tic;
+    [c, R] = optimizeFrameLayout(base, RS, struct('base', B, 'configs', {cfg}, 'fixedVars', runs{k, 2}, 'nStarts', 8));
+    p = mr003CalPoints(c, cfg, ctx);
+    fprintf('\n== %s (%.0f s) ==\n', runs{k, 1}, toc(t1)); fprintf('  %s\n', R.lines{:});
+    fprintf('  setup ARB F/R %.0f / %.0f; direct calibrated points %s mean %.3f\n', c.setup.arbFront_NmPerDeg, c.setup.arbRear_NmPerDeg, mat2str(p, 6), mean(p));
+    bad = R.rules(~R.rules.pass, 1:2); if ~isempty(bad), disp(bad); end
+    res.(runs{k, 1}) = struct('car', c, 'R', R, 'p', p); best = max(best, mean(p));
+end
+tie = 3e-4 * best; pick = 'free'; lean = res.free.R.S.mh.lean;
+for k = 1:size(runs, 1)
+    n = runs{k, 1}; if mean(res.(n).p) >= best - tie && res.(n).R.S.mh.lean < lean, pick = n; lean = res.(n).R.S.mh.lean; end
+end
+fprintf('\nPICK %s (lean %.2f): mean %.3f vs best %.3f (tie %.3f pts)\n', pick, lean, mean(res.(pick).p), best, tie);
+disp(res.(pick).R.rules(:, [1 2 3 4 6])); disp(res.(pick).R.moves);
+if isfile(fullfile(out, 'MR003_layout.mat')), copyfile(fullfile(out, 'MR003_layout.mat'), fullfile(out, 'MR003_layout_qss.mat')); end
+car = res.(pick).car; S = res.(pick).R.S; R = res.(pick).R; p = res.(pick).p;  %#ok<NASGU>
+save(fullfile(out, 'MR003_layout.mat'), 'car', 'S', 'B', 'R', 'p');
+save(fullfile(out, 'stage1g.mat'), 'res', 'pick', 'pE');
+run(fullfile(root, 'tests', 'dev', 'dev_mr003_stations.m'));
+fprintf('STAGE1G DONE %s\n', datestr(now));

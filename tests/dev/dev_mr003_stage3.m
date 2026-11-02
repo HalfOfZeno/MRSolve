@@ -7,7 +7,7 @@ warning('off', 'all');
 root = fileparts(fileparts(fileparts(mfilename('fullpath'))));
 out = fullfile(root, 'reports', 'MR003');
 fprintf('MR003 stage 3 start %s\n', datestr(now));
-L = load(fullfile(out, 'stage1c_surface.mat')); ctx = L.ctx; cfg = L.cfg;
+L = load(fullfile(out, 'stage1f_surface.mat')); ctx = L.ctx; cfg = L.cfg; RSc = L.RS;   % calibrated surface (ARB choice per car)
 lim = @limiter;
 prep = @(c) rig(lim(c));
 % --- 1. corner solves -> best combination -------------------------------------
@@ -25,7 +25,7 @@ for i = 1:numel(fronts)
     for j = 1:numel(rears)
         c = car0; c.geometry.hpFront = sv.(fronts{i}).hp; c.geometry.hpRear = sv.(rears{j}).hp;
         c.geometry.wheelbaseBallJoint_mm = c.geometry.hpRear.lower.ballJoint0(1) - c.geometry.hpFront.lower.ballJoint0(1);
-        p = arrayfun(@(q) eventPoints('points', aeroConfig(prep(c), cfg{q}), ctx), 1:numel(cfg));
+        p = mr003CalPoints(prep(c), cfg, ctx);
         ok = sv.(fronts{i}).RR.feasible && sv.(rears{j}).RR.feasible;
         fprintf('combo %-14s + %-12s feasible %d points %s mean %.2f\n', fronts{i}, rears{j}, ok, mat2str(p, 5), mean(p));
         if ok && mean(p) > best.p, best = struct('p', mean(p), 'f', fronts{i}, 'r', rears{j}, 'pts', p); end
@@ -43,15 +43,15 @@ cars = {mk(g1f, g1r), mk(g2f, g2r), ref, mk(hpFront, translateX(hpRear, ref.geom
 labels = {'MR001 geom (CAD mass)', 'MR002 geom (CAD mass)', 'MR002E', 'MR003 geom on MR002E layout', 'MR003'};
 val = nan(numel(cars), numel(cfg)); T = cell(numel(cars), numel(cfg));
 for i = 1:numel(cars)
-    for q = 1:numel(cfg)
-        [val(i, q), info] = eventPoints('points', aeroConfig(prep(cars{i}), cfg{q}), ctx); T{i, q} = info.times;
-    end
+    if i < numel(cars), cars{i} = bestArb(cars{i}, RSc); end           % every car at its own best ARB split (calibrated surface)
+    [val(i, :), T(i, :)] = mr003CalPoints(prep(cars{i}), cfg, ctx);
+    fprintf('  %s ARB %.0f / %.0f\n', labels{i}, cars{i}.setup.arbFront_NmPerDeg, cars{i}.setup.arbRear_NmPerDeg);
     fprintf('%-30s points %s mean %.2f | full aero [acc skid ax endLap] %s\n', labels{i}, mat2str(val(i, :), 5), mean(val(i, :)), mat2str(T{i, 3}, 5));
 end
 V = array2table([val mean(val, 2)], 'VariableNames', [cfg {'mean'}], 'RowNames', labels); disp(V);
 % --- 3. compliance check (derived links) -------------------------------------
 cd3 = car3; cd3.structure.compliance.model = 'derived'; cdE = ref; cdE.structure.compliance.model = 'derived';
-pc = [eventPoints('points', aeroConfig(lim(cdE), 'full'), ctx), eventPoints('points', aeroConfig(lim(cd3), 'full'), ctx)];
+cdE = bestArb(cdE, RSc); q1 = mr003CalPoints(lim(cdE), {'full'}, ctx); q2 = mr003CalPoints(lim(cd3), {'full'}, ctx); pc = [q1 q2];
 fprintf('derived compliance, full aero: MR002E %.2f  MR003 %.2f pts\n', pc);
 % --- 4. loads per kN of tyre force ------------------------------------------
 Ld = struct();
@@ -61,7 +61,7 @@ for ax = {'front', 'rear'}
     fprintf('%s: toe/tie link %.2f N per N of Fy\n', ax{1}, d1.toeLinkRatio);
 end
 % --- 5. 7-DOF transient autocross (finalists) ---------------------------------
-tr = nan(1, 2); fin = {ref, car3};
+tr = nan(1, 2); fin = {bestArb(ref, RSc), car3};
 for i = 1:2
     try
         t0 = tic; o = runEvent(aeroConfig(prep(fin{i}), 'full'), 'Autocross', struct('model', 'transient', 'progress', @(f, m) [])); tr(i) = o.res.lap_time;
@@ -72,7 +72,12 @@ for i = 1:2
 end
 % --- 6. rules + export -------------------------------------------------------
 Ly = load(fullfile(out, 'MR003_layout.mat'));
-RR = checkFrameRules(Ly.S); disp(RR.table(:, 1:6));
+hf = car3.geometry.hpFront; st = car3.structure;
+lr = st.compliance.linkTube_mm(1) / 2; dr = getfield_or(getfield_or(car3.setup.damper, 'envelope', struct()), 'bodyR_mm', 24.6);
+ob = struct('p1', {hf.pushrod.inboardOnArm, hf.bellcrank.pivot, hf.bellcrank.pivot, hf.bellcrank.damperArmPoint0}, ...
+            'p2', {hf.bellcrank.pushrodArmPoint0, hf.bellcrank.pushrodArmPoint0, hf.bellcrank.damperArmPoint0, hf.damper.chassisPoint}, ...
+            'r', {lr, lr, lr, dr});                 % front pushrod, rocker arms (link-tube radius until the rocker is drawn), TTX25 body
+RR = checkFrameRules(Ly.S, struct('cockpitObstacles', ob)); disp(RR.table(:, 1:6));
 cr = checkRules(lim(car3)); disp(cr.table);
 X = exportFrameVariables(car3, Ly.S, Ly.B, fullfile(out, 'MR003_variables.txt'));
 disp(X.tabs);
@@ -80,6 +85,22 @@ writetable(X.tabs(:, {'pickup', 'tube', 'tab_mm', 'pass_8_25'}), fullfile(out, '
 writetable(RR.table, fullfile(out, 'MR003_frame_rules.csv'));
 writetable(V, fullfile(out, 'MR003_benchmark.csv'), 'WriteRowNames', true);
 P3 = massProperties(car3); writetable(P3.table, fullfile(out, 'MR003_mass_table.csv'));
+% --- mounting-point list for the CAD agent (one row per mount, left side; right side mirrors except engine/diff) ---
+V = containers.Map(X.vars(:, 1), X.vars(:, 2)); g = @(n) [V([n '_X']) V([n '_Y']) V([n '_Z'])];
+M = {};
+tb = X.tabs;
+for k = 1:height(tb), M(end+1, :) = {tb.pickup{k}, tb.hardpoint(k, :), tb.tube{k}, sprintf('suspension pickup, tab %.1f mm', tb.tab_mm(k))}; end %#ok<SAGROW>
+for n = {'FBCP', 'RBCP'}, M(end+1, :) = {[n{1} ' (rocker pivot)'], g(n{1}), 'FBHS / rear structure', 'ranked actuation solve'}; end %#ok<SAGROW>
+for n = {'FDCP', 'RDCP'}, M(end+1, :) = {[n{1} ' (damper chassis eye)'], g(n{1}), 'FBHS / rear structure', 'ranked actuation solve, Ohlins TTX25 length'}; end %#ok<SAGROW>
+M(end+1, :) = {'TRI (rack end / tie-rod inner)', g('TRI'), 'rack lateral', 'front ranked solve'};
+for n = {'ENG_A', 'ENG_B', 'ENG_C', 'ENG_D'}, M(end+1, :) = {[n{1} ' (engine mount)'], g(n{1}), 'engine laterals', 'team CAD (MR002E) mounts moved with the engine block'}; end %#ok<SAGROW>
+M(end+1, :) = {'DIFF centre', [V('DIFF_X') V('DIFF_Y') V('DIFF_Z')], 'diff carriers on the rear post', 'stage 1 (diff X), team CAD (Y, Z); carrier bolt pattern needs the Drexler drawing'};
+M(end+1, :) = {'Engine sprocket', [V('SPR_X') V('SPR_Y') V('SPR_Z')], '-', 'engine block'};
+M(end+1, :) = {'Shoulder-harness bar (centre, side)', [Ly.S.harness(1) Ly.S.mh.y Ly.S.harness(2)], 'Main Hoop', 'T.2.6.1 + engine clearance'};
+for z = [830 1020], M(end+1, :) = {sprintf('Head-restraint bar Z %d', z), [Ly.S.mh.x + (z - 82.7) * tand(Ly.S.mh.lean), 0, z], 'Main Hoop', 'T.2.8.5 (team CAD HR_Z)'}; end %#ok<SAGROW>
+MP = cell2table(M(:, [1 3 4]), 'VariableNames', {'mount', 'member', 'source'}); P = cell2mat(M(:, 2));
+MP.X = P(:, 1); MP.Y = P(:, 2); MP.Z = P(:, 3); MP = MP(:, {'mount', 'X', 'Y', 'Z', 'member', 'source'});
+writetable(MP, fullfile(out, 'MR003_mounting_points.csv')); disp(MP);
 save(fullfile(out, 'stage3.mat'), 'V', 'T', 'labels', 'pc', 'Ld', 'tr', 'RR', 'cr', 'X', 'best', 'P3');
 fprintf('STAGE3 DONE %s\n', datestr(now));
 
@@ -109,4 +130,16 @@ for k = 1:size(pts, 1)
     if isfield(hp, pts{k, 1}) && isfield(hp.(pts{k, 1}), pts{k, 2}), hp.(pts{k, 1}).(pts{k, 2}) = hp.(pts{k, 1}).(pts{k, 2}) + [dx 0 0]; end
 end
 for w = {'upper', 'lower'}, if isfield(hp.(w{1}), 'legPoints'), hp.(w{1}).legPoints = hp.(w{1}).legPoints + [dx 0 0]; end, end
+end
+
+function c = bestArb(c, RS)
+% the ARB split the calibrated surface predicts best (mean over the aero configs) for this car's mass properties
+P = massProperties(c); F = linspace(RS.lo(6), RS.hi(6), 15); Rr = linspace(RS.lo(7), RS.hi(7), 11); best = -inf;
+for a = F
+    for b = Rr
+        v = mean(RS.predict([P.frontFraction, P.cgHeight_m, P.total_kg, c.geometry.wheelbase_m, c.chassis.torsionalStiffness_NmPerDeg, a, b]));
+        if v > best, best = v; c.setup.arbFront_NmPerDeg = a; c.setup.arbRear_NmPerDeg = b; end
+    end
+end
+if isfield(c, 'derived'), c = rmfield(c, 'derived'); end
 end
