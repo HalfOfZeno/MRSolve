@@ -7,7 +7,7 @@ warning('off', 'all');
 root = fileparts(fileparts(fileparts(mfilename('fullpath'))));
 out = fullfile(root, 'reports', 'MR003');
 fprintf('MR003 stage 3 start %s\n', datestr(now));
-L = load(fullfile(out, 'stage1f_surface.mat')); ctx = L.ctx; cfg = L.cfg; RSc = L.RS;   % calibrated surface (ARB choice per car)
+L = load(fullfile(out, 'stage1h_surface.mat')); ctx = L.ctx; cfg = L.cfg;   % calibrated model; every car at its own best ARB per config (bestArbMMM)
 lim = @limiter;
 prep = @(c) rig(lim(c));
 % --- 1. corner solves -> best combination -------------------------------------
@@ -41,17 +41,16 @@ geo = @(name) loadGeo(name);
 mk = @(hf, hr) setGeo(ref, hf, hr);
 cars = {mk(g1f, g1r), mk(g2f, g2r), ref, mk(hpFront, translateX(hpRear, ref.geometry.wheelbase_m * 1000 - car3.geometry.wheelbase_m * 1000)), car3};
 labels = {'MR001 geom (CAD mass)', 'MR002 geom (CAD mass)', 'MR002E', 'MR003 geom on MR002E layout', 'MR003'};
-val = nan(numel(cars), numel(cfg)); T = cell(numel(cars), numel(cfg));
+val = nan(numel(cars), numel(cfg)); T = cell(numel(cars), numel(cfg)); AR = cell(numel(cars), 1);
 for i = 1:numel(cars)
-    if i < numel(cars), cars{i} = bestArb(cars{i}, RSc); end           % every car at its own best ARB split (calibrated surface)
-    [val(i, :), T(i, :)] = mr003CalPoints(prep(cars{i}), cfg, ctx);
-    fprintf('  %s ARB %.0f / %.0f\n', labels{i}, cars{i}.setup.arbFront_NmPerDeg, cars{i}.setup.arbRear_NmPerDeg);
+    [val(i, :), T(i, :), AR{i}] = mr003CalPoints(prep(cars{i}), cfg, ctx);   % own best ARB per config (bestArbMMM)
+    fprintf('  %s best ARB F/R per config %s\n', labels{i}, mat2str(round(AR{i})));
     fprintf('%-30s points %s mean %.2f | full aero [acc skid ax endLap] %s\n', labels{i}, mat2str(val(i, :), 5), mean(val(i, :)), mat2str(T{i, 3}, 5));
 end
 V = array2table([val mean(val, 2)], 'VariableNames', [cfg {'mean'}], 'RowNames', labels); disp(V);
 % --- 3. compliance check (derived links) -------------------------------------
 cd3 = car3; cd3.structure.compliance.model = 'derived'; cdE = ref; cdE.structure.compliance.model = 'derived';
-cdE = bestArb(cdE, RSc); q1 = mr003CalPoints(lim(cdE), {'full'}, ctx); q2 = mr003CalPoints(lim(cd3), {'full'}, ctx); pc = [q1 q2];
+q1 = mr003CalPoints(lim(cdE), {'full'}, ctx); q2 = mr003CalPoints(lim(cd3), {'full'}, ctx); pc = [q1 q2];
 fprintf('derived compliance, full aero: MR002E %.2f  MR003 %.2f pts\n', pc);
 % --- 4. loads per kN of tyre force ------------------------------------------
 Ld = struct();
@@ -61,10 +60,10 @@ for ax = {'front', 'rear'}
     fprintf('%s: toe/tie link %.2f N per N of Fy\n', ax{1}, d1.toeLinkRatio);
 end
 % --- 5. 7-DOF transient autocross (finalists) ---------------------------------
-tr = nan(1, 2); fin = {bestArb(ref, RSc), car3};
+tr = nan(1, 2); fin = {ref, car3};
 for i = 1:2
     try
-        t0 = tic; o = runEvent(aeroConfig(prep(fin{i}), 'full'), 'Autocross', struct('model', 'transient', 'progress', @(f, m) [])); tr(i) = o.res.lap_time;
+        t0 = tic; cf = bestArbMMM(aeroConfig(prep(fin{i}), 'full')); o = runEvent(cf, 'Autocross', struct('model', 'transient', 'progress', @(f, m) [])); tr(i) = o.res.lap_time;
         fprintf('7-DOF autocross %s: %.3f s (%.0f s wall)\n', ternary(i == 1, 'MR002E', 'MR003'), tr(i), toc(t0));
     catch ME
         fprintf('7-DOF autocross failed: %s\n', ME.message);
@@ -94,14 +93,25 @@ for n = {'FBCP', 'RBCP'}, M(end+1, :) = {[n{1} ' (rocker pivot)'], g(n{1}), 'FBH
 for n = {'FDCP', 'RDCP'}, M(end+1, :) = {[n{1} ' (damper chassis eye)'], g(n{1}), 'FBHS / rear structure', 'ranked actuation solve, Ohlins TTX25 length'}; end %#ok<SAGROW>
 M(end+1, :) = {'TRI (rack end / tie-rod inner)', g('TRI'), 'rack lateral', 'front ranked solve'};
 for n = {'ENG_A', 'ENG_B', 'ENG_C', 'ENG_D'}, M(end+1, :) = {[n{1} ' (engine mount)'], g(n{1}), 'engine laterals', 'team CAD (MR002E) mounts moved with the engine block'}; end %#ok<SAGROW>
-M(end+1, :) = {'DIFF centre', [V('DIFF_X') V('DIFF_Y') V('DIFF_Z')], 'diff carriers on the rear post', 'stage 1 (diff X), team CAD (Y, Z); carrier bolt pattern needs the Drexler drawing'};
+M(end+1, :) = {'DIFF centre', [V('DIFF_X') V('DIFF_Y') V('DIFF_Z')], 'diff carriers on the rear post', 'stage 1 (diff X), team CAD (Y, Z)'};
+% Drexler DVT-DIFF-A-1 STEP (curve export): carrier faces at part X +-35, bolt circle R44, holes R4 (D8, M8 clearance).
+% The STEP carries one hole instance per face (part (-35, 44, 0) and (+35, 38.11, 22) = R44 at 0 / 30 deg); the hole COUNT
+% is a pattern feature not in the curve export - read it from the native diff model. Part -> car: X = DIFF_X + part Y,
+% Y = 25.6 + part X, Z = DIFF_Z + part Z (chassis/partGeometry.m).
+dX = V('DIFF_X'); dZ = V('DIFF_Z');
+M(end+1, :) = {'DIFF carrier hole, sprocket side (ref. instance)', [dX + 44, 25.6 - 35, dZ], 'diff carrier plate (Y face)', 'Drexler STEP: D8 on R44, face Y = -9.4; count from native model'};
+M(end+1, :) = {'DIFF carrier hole, far side (ref. instance)', [dX + 38.11, 25.6 + 35, dZ + 22], 'diff carrier plate (Y face)', 'Drexler STEP: D8 on R44, face Y = +60.6, 30 deg from the other face; count from native model'};
+% Narrco 15T-11.4 rack: housing collars R11.25 (D22.5) at part X -116.1 / +124.6; with the clevis bolts (-140.5 / +149.0)
+% centred on car Y 0, part X -> car Y = part X - 4.25, so the clamp stations sit at car Y -/+120.35 on the rack axis (TRI line).
+tri = g('TRI');
+for sY = [1 -1], M(end+1, :) = {sprintf('Rack housing clamp (Y %+.2f)', sY * 120.35), [tri(1), sY * 120.35, tri(3)], 'rack clamp to FBHS / front lower lateral', 'Narrco STEP collar R11.25 (D22.5), on the rack axis'}; end %#ok<SAGROW>
 M(end+1, :) = {'Engine sprocket', [V('SPR_X') V('SPR_Y') V('SPR_Z')], '-', 'engine block'};
 M(end+1, :) = {'Shoulder-harness bar (centre, side)', [Ly.S.harness(1) Ly.S.mh.y Ly.S.harness(2)], 'Main Hoop', 'T.2.6.1 + engine clearance'};
 for z = [830 1020], M(end+1, :) = {sprintf('Head-restraint bar Z %d', z), [Ly.S.mh.x + (z - 82.7) * tand(Ly.S.mh.lean), 0, z], 'Main Hoop', 'T.2.8.5 (team CAD HR_Z)'}; end %#ok<SAGROW>
 MP = cell2table(M(:, [1 3 4]), 'VariableNames', {'mount', 'member', 'source'}); P = cell2mat(M(:, 2));
 MP.X = P(:, 1); MP.Y = P(:, 2); MP.Z = P(:, 3); MP = MP(:, {'mount', 'X', 'Y', 'Z', 'member', 'source'});
 writetable(MP, fullfile(out, 'MR003_mounting_points.csv')); disp(MP);
-save(fullfile(out, 'stage3.mat'), 'V', 'T', 'labels', 'pc', 'Ld', 'tr', 'RR', 'cr', 'X', 'best', 'P3');
+save(fullfile(out, 'stage3.mat'), 'V', 'T', 'AR', 'labels', 'pc', 'Ld', 'tr', 'RR', 'cr', 'X', 'best', 'P3');
 fprintf('STAGE3 DONE %s\n', datestr(now));
 
 function c = rig(c), c.structure.compliance.model = 'rigid'; end

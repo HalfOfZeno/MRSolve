@@ -1,0 +1,34 @@
+function [c, info] = bestArbMMM(c, aF, aR, V)
+%BESTARBMMM Anti-roll-bar pair that maximises the yaw-moment-diagram trimmed lateral limit (3 Nov 2026).
+% Milliken RCVD ch. 8: the steady-state trimmed limit is the setup objective; Smith, Tune to Win ch. 6: the bars set the
+% front/rear roll-stiffness split (and so the lateral load-transfer distribution). Bounded compass search on the
+% normalised box [aF] x [aR] (N m/deg), start at the centre, steps 1/4 -> 1/16 of the box (44 / 31 N m/deg on the
+% registry box), half-plane MMM grid (mmdOneSided). Only improving moves are taken, so the search never steps into the
+% limit-oversteer cliff (stiff rear on a rear-biased car: trimmed limit collapses ~30 %, see dev_mr003_arbprobe).
+%   [c, info] = bestArbMMM(c)            box from carRegistry, V = 15 m/s (the ayCalibration speed)
+if nargin < 2 || isempty(aF) || nargin < 3 || isempty(aR)
+    R = carRegistry(); bnd = @(p) [R.lo(strcmp(R.path, p)), R.hi(strcmp(R.path, p))];
+    aF = bnd('setup.arbFront_NmPerDeg'); aR = bnd('setup.arbRear_NmPerDeg');
+end
+if nargin < 4 || isempty(V), V = 15; end
+mo = mmdOneSided(c, V); n = 0;
+f = @(u) mmdAy(c, aF(1) + u(1) * diff(aF), aR(1) + u(2) * diff(aR), mo, V);
+u = [0.5 0.5]; fu = f(u); n = n + 1; h = 0.25; D = [1 0; -1 0; 0 1; 0 -1];
+while h >= 0.0625
+    moved = false;
+    for d = 1:4
+        v = min(max(u + h * D(d, :), 0), 1); if isequal(v, u), continue, end
+        fv = f(v); n = n + 1; if fv > fu + 1e-4, u = v; fu = fv; moved = true; break, end
+    end
+    if ~moved, h = h / 2; end
+end
+c.setup.arbFront_NmPerDeg = aF(1) + u(1) * diff(aF); c.setup.arbRear_NmPerDeg = aR(1) + u(2) * diff(aR);
+info = struct('arbF', c.setup.arbFront_NmPerDeg, 'arbR', c.setup.arbRear_NmPerDeg, 'ayMMM_g', fu, 'nEval', n);
+end
+
+function a = mmdAy(c, f, r, mo, V)
+c.setup.arbFront_NmPerDeg = f; c.setup.arbRear_NmPerDeg = r;
+if isfield(c, 'derived'), c = rmfield(c, 'derived'); end
+try, m = yawMomentDiagram(carDerive(c, 'standard'), V, mo); a = m.ayMaxTrim_g; catch, a = -Inf; end
+if ~isfinite(a), a = -Inf; end
+end

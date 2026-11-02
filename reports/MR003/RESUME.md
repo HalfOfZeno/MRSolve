@@ -1,15 +1,22 @@
 # MR003 — resume point
 
-## LIVE STATUS (updated 2 Nov 2026 23:45 local)
-- Step 1 FINAL: `MR003_layout.mat` = `MR003_layout_lean80.mat` (lean 8.0 chosen: 9.99/9.0/8.0 deg tie at 475.17/475.15/475.06 mean pts, < 0.03 % of a lap;
-  tie-break = most rule margin). Stations `MR003_stations.txt`: BH X -446.8, FH X 98.8, MH base 1091.5 @ 8.0 deg, MH/post half-width 257.7
-  (engine 230 + 15 + 12.7), harness Z 667.7 (engine top 640 + 15 + 12.7), post 1709.5, hip (717.2, 211.4), diff 1547.0; 44.7 % front, CG 308.
-- Cockpit forward justified: cockpit-at-REF variant (`MR003_layout_cock0.mat`) loses 2.6 mean pts (40.1 % front). Fallback if the front solve fails.
-- Fixes this round: engine/diff clearance + access rows (rules/checkFrameRules), derived engine-bay widths (chassis/frameStations), lower-pickup
-  band back to the team's Z 83..200 (F.7.8.2.a was misapplied - it is a monocoque rule), MR002E harness bar was 7.3 mm over the engine.
-- RUNNING (23:44): 4 solves `job_mr003_s2_{front,rear}_{generic,car}.bat` on MR003_layout.mat -> `solve_<axle>_<seed>.mat`. Then `job_mr003_stage3.bat`.
-- If interrupted: re-run only the solves whose .mat is missing, then stage 3.
-- Waiting on the user: CBR600RR engine STEP, Drexler housing/carrier drawing (chain-adjust range), pedal box + MC stack (F.8.6.3 -> bulkhead X).
+## LIVE STATUS (3 Nov 2026 01:45 local) - commit b4ccca7
+- The QSS lateral limit disagreed with the yaw-moment diagram (QSS ~1.65-1.70 g vs MMM 1.56-1.63 g) and with the 7-DOF on the
+  front-weight lever (QSS: more front = faster; MMM + 7-DOF: slower). User chose: calibrate, then re-solve.
+  -> lapsim/ayCalibration.m + build_ggv hook (car.sim.ayScale); ARB are surrogate/layout variables (each layout at its own setup).
+- Earlier step-1 results (MR003_layout_lean80/90/99, cock0, fh0, stage1c_surface) are QSS-only: SUPERSEDED.
+- New sourced constraints: T.1.1 / T.1.2 cockpit templates (rules/cockpitTemplates.m; T.1.1 forces MH half-width 299.7 at the USIS -
+  MR002E failed it by 41 mm), F.8.4.3 bulkhead 405 x 335 needs a diagonal, team CAD clouds in chassis/data (CBR600RR engine via the
+  mount-sketch transform, Drexler diff, Narrco rack, TTX25 envelope); rack clevis span 289.5 -> tie-rod inner |Y| 144.75 fixed;
+  front rocker/damper X limited to the bulkhead bay; TTX25 stays 200 / 57 / 143 (user).
+- 3 Nov 02:40: stage1f (ARB as surrogate inputs) FAILED validation (hold-out R2 0.32/0.36/0.74): the MMM trimmed limit has a
+  limit-oversteer cliff in the ARB plane (dev_mr003_arbprobe). Fix: lapsim/bestArbMMM.m solves the ARB pair inside every sample /
+  every benchmark car (half-plane MMM grid lapsim/mmdOneSided.m, ayCalibration 3rd arg). stage1f_surface.mat is SUPERSEDED.
+- RUNNING: job_mr003_stage1h.bat (5-D calibrated surface, ARB inside -> stage1h_surface.mat, ~100 min). NEXT: job_mr003_stage1g.bat
+  (now reads stage1h) (layout ->
+  MR003_layout.mat + stations), then the 4 solves job_mr003_s2_*.bat, then job_mr003_stage3.bat (calibrated benchmark + 7-DOF + T.1.2 with
+  actuation + export).
+- If interrupted: re-run whichever of those has no output .mat yet, in that order.
 
 # (history) paused 2 Nov 2026, ~13:20 UTC, power/wifi loss
 
