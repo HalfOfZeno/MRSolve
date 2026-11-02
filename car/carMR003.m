@@ -11,7 +11,7 @@ function car = carMR003(opts)
 %   opts.boxes    options for frameCornerBoxes (tab band, base zone)
 if nargin < 1 || isempty(opts), opts = struct(); end
 root = fileparts(fileparts(mfilename('fullpath'))); out = fullfile(root, 'reports', 'MR003');
-Lf = fullfile(out, 'MR003_layout.mat');
+Lf = fullfile(out, getfield_or(opts, 'layout', 'MR003_layout.mat'));   % a variant layout file can be named (stage-1 sensitivity runs)
 if ~isfile(Lf), error('carMR003:layout', 'Run MR003 step 1 first (tests/dev/dev_mr003_stage1.m, then save MR003_layout.mat).'); end
 D = load(Lf);
 car = D.car; S = D.S;

@@ -12,14 +12,19 @@ cfg = {'none', 'front', 'full'};
 base = carMR002Eref(); base.structure.compliance.model = 'rigid';
 base.powertrain.engine.redline_rpm = 14400;
 if isfield(base.powertrain, 'control'), base.powertrain = rmfield(base.powertrain, 'control'); end
-ctx = eventPoints('context', aeroConfig(base, 'full'), struct('robust', struct('n', 0)));
+if ~isfile(fullfile(out, 'stage1c_surface.mat')), ctx = eventPoints('context', aeroConfig(base, 'full'), struct('robust', struct('n', 0))); end
 lo = [0.36 0.285 295 1.525 1000]; hi = [0.50 0.335 325 1.700 3200];
 names = {'frontFrac', 'cgH_m', 'mass_kg', 'wheelbase_m', 'K_NmPerDeg'};
-try, p = gcp('nocreate'); if isempty(p), parpool('Processes', 6); end, catch ME, fprintf('no pool: %s\n', ME.message); end
-t0 = tic;
-RS = responseSurface(@(x) mr003SurrogateEval(x, base, ctx, cfg), lo, hi, struct('N', 120, 'nHold', 30, 'names', {names}, 'parallel', true));
-fprintf('surface %.0f s, failed %d; R2 hold-out %s, rmse %s pts, max err %s pts\n', toc(t0), RS.nFailed, mat2str(RS.R2hold, 4), mat2str(RS.rmseHold, 3), mat2str(RS.maxErrHold, 3));
-save(fullfile(out, 'stage1c_surface.mat'), 'RS', 'lo', 'hi', 'names', 'cfg', 'ctx');
+if ~isfile(fullfile(out, 'stage1c_surface.mat')), try, p = gcp('nocreate'); if isempty(p), parpool('Processes', 6); end, catch ME, fprintf('no pool: %s\n', ME.message); end, end
+sf = fullfile(out, 'stage1c_surface.mat');
+if isfile(sf)                                                    % resume: the surface is the expensive part (6 min, 450 lap sims)
+    Ls = load(sf); RS = Ls.RS; ctx = Ls.ctx; fprintf('surface reused from %s\n', sf);
+else
+    t0 = tic;
+    RS = responseSurface(@(x) mr003SurrogateEval(x, base, ctx, cfg), lo, hi, struct('N', 120, 'nHold', 30, 'names', {names}, 'parallel', true));
+    save(sf, 'RS', 'lo', 'hi', 'names', 'cfg', 'ctx');
+end
+fprintf('surface: failed %d; R2 hold-out %s, rmse %s pts, max err %s pts\n', RS.nFailed, mat2str(RS.R2hold, 4), mat2str(RS.rmseHold, 3), mat2str(RS.maxErrHold, 3));
 B = frameBaseMR003REF();
 [carC, RC] = optimizeFrameLayout(base, RS, struct('base', B, 'configs', {cfg}, 'fixedVars', struct('L', 1550), 'nStarts', 8));
 fprintf('\n== MR003 layout (L 1550) ==\n'); fprintf('  %s\n', RC.lines{:});

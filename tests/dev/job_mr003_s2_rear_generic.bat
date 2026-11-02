@@ -1,5 +1,6 @@
 @echo off
 cd /d C:\Users\yoges\Documents\FSAE_SimSuite
+set MR003_LAYOUT=MR003_layout.mat
 set MR003_AXLE=rear
 set MR003_SEED=generic
 set MR003_NSTARTS=16

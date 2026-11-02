@@ -87,10 +87,10 @@ pen = getfield_or(opts, 'penalty', 50);       % points per (constraint unit)^2: 
 % stations give the reference K (ratio use of the FE, see its header)
 Kfit = [];
 if strcmpi(getfield_or(opts, 'Kmodel', 'fe'), 'fe')
-    nF = 40; U = lhsdesign(nF, nS); Xs = lb + U .* (ub - lb); kk = zeros(nF, 1); mm = kk;
-    for q = 1:nF, T = frameTorsionFE(frameStations(B, cell2struct(num2cell(Xs(q, :)), names, 2))); kk(q) = T.K_NmPerDeg; mm(q) = T.mass_kg; end
+    nFE = 40; U = lhsdesign(nFE, nS); Xs = lb + U .* (ub - lb); kk = zeros(nFE, 1); mm = kk;
+    for q = 1:nFE, T = frameTorsionFE(frameStations(B, cell2struct(num2cell(Xs(q, :)), names, 2))); kk(q) = T.K_NmPerDeg; mm(q) = T.mass_kg; end
     T0 = frameTorsionFE(frameStations(B, struct('dd', B.diff.x - B.L0))); kRef = T0.K_NmPerDeg;
-    A = [ones(nF, 1) Xs];
+    A = [ones(nFE, 1) Xs];
     Kfit = struct('b', A \ (kk / kRef), 'K0', carRef.chassis.torsionalStiffness_NmPerDeg, 'kRefFE', kRef, 'Xs', Xs, 'kk', kk, ...
         'bm', A \ (mm / T0.mass_kg), 'm0', B.frame.mass, 'mRefFE', T0.mass_kg);
     Kfit.r2 = 1 - sum((kk / kRef - A * Kfit.b).^2) / sum((kk / kRef - mean(kk / kRef)).^2);

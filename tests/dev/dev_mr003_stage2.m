@@ -7,7 +7,9 @@ out = fullfile(root, 'reports', 'MR003');
 axle = getenv('MR003_AXLE'); seed = getenv('MR003_SEED');
 ns = str2double(getenv('MR003_NSTARTS')); if isnan(ns), ns = 16; end
 tag = getenv('MR003_TAG'); if isempty(tag), tag = seed; end
-car = carMR003(struct('geometry', false));
+lay = getenv('MR003_LAYOUT'); if isempty(lay), lay = 'MR003_layout.mat'; end
+car = carMR003(struct('geometry', false, 'layout', lay));
+fprintf('layout file %s\n', lay);
 fprintf('MR003 %s solve, seed %s, nStarts %d, %s\n', axle, seed, ns, datestr(now));
 bx = car.chassis.(ternary(strcmp(axle, 'front'), 'cornerBoxFront_mm', 'cornerBoxRear_mm')); disp(bx);
 rp = rankedParams(car, axle);
