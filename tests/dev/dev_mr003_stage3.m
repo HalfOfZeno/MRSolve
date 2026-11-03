@@ -84,6 +84,10 @@ for z = [830 1020], M(end+1, :) = {sprintf('Head-restraint bar Z %d', z), [Ly.S.
 MP = cell2table(M(:, [1 3 4]), 'VariableNames', {'mount', 'member', 'source'}); P = cell2mat(M(:, 2));
 MP.X = P(:, 1); MP.Y = P(:, 2); MP.Z = P(:, 3); MP = MP(:, {'mount', 'X', 'Y', 'Z', 'member', 'source'});
 writetable(MP, fullfile(out, 'MR003_mounting_points.csv')); disp(MP);
+% weldability flags (report only, user 3 Nov): node angles, tubes per node, bend radii, tabs near crowded nodes
+tf = startsWith(X.vars(:, 1), '') & endsWith(X.vars(:, 1), '_TFX'); tn = erase(X.vars(tf, 1), '_TFX');
+Ptab = cell2mat(cellfun(@(n) [V([n '_TFX']) V([n '_TFY']) V([n '_TFZ'])], tn, 'UniformOutput', false));
+Wf = weldabilityCheck(Ly.S, struct('tabs', Ptab, 'tabNames', {tn})); disp(Wf); writetable(Wf, fullfile(out, 'MR003_weldability.csv'));
 save(fullfile(out, 'stage3_export.mat'), 'X', 'RR', 'cr', 'MP', 'best', 'hpFront', 'hpRear'); fprintf('CAD EXPORT DONE %s\n', datestr(now));
 % --- 2. benchmark -------------------------------------------------------------
 ref = carMR002Eref();
