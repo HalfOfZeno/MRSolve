@@ -36,7 +36,10 @@ usis = getfield_or(opts, 'usisBand', [max(usisFSAE(1), usisFS(1)), min(usisFSAE(
 zs = getfield_or(opts, 'halfShaftZ', 255.8); base = S.fh.baseZ;
 dxU = diff(usis) * tand(S.mh.lean); dxB = bz * tand(S.mh.lean);          % X spread of a box on the leaned hoop
 cut = @(dx) [tab(1), sqrt((r + tab(2))^2 - dx^2) - r];
-yF = S.fh.y + r + tab; yP = S.post.y + r + tab; yB = max(S.bh.y, S.fh.y) + r + tab;   % FBHS rail runs BH_Y -> FH_Y: the wider end keeps every tab >= 8 mm
+yF = S.fh.y + r + tab; yP = S.post.y + r + tab;
+% FBHS rail (front-arm FRONT legs, FUFAI / FLFAI) runs BH_Y at the bulkhead -> FH_Y at the front hoop, so its Y depends on
+% the pickup X. Box Y = [wider end + 8, narrower end + 25]: every tab is 8..25 wherever along the rail the solver lands it.
+yB = [max(S.bh.y, S.fh.y) + r + tab(1), min(S.bh.y, S.fh.y) + r + tab(2)];
 yRU = S.mh.y + r + cut(dxU); yRB = S.mh.y + r + cut(dxB); yR = S.mh.y + r + tab;
 mhx = @(z) S.mh.x + (z - S.mh.baseZ) * tand(S.mh.lean);
 d = S.v.dxD; fhx = S.fh.x;
