@@ -42,7 +42,11 @@ car.steering.rackXRange_mm = info.rack; car.steering.rackAheadOfFrontHoop = true
 % front rocker / damper live on laterals in the front-bulkhead bay (MR002E macro topology: OPT_FRONT_ROCKER_LAT), so their
 % X stays between the bulkhead and the Front Hoop with the 15 mm part-to-tube clearance (MR002 CAD iteration);
 % the T.1.2 template sweep through that bay is checked on the result (rules/cockpitTemplates.m, stage 3)
-car.chassis.actuationBoxFront_mm = [S.bh.x + S.tubeR + 15, S.fh.x - S.tubeR - 15; NaN NaN; NaN NaN];
+% front rocker / damper X: inside the bulkhead bay AND ahead of the T.1.2 / FS T 4.2.1 internal-cross-section sweep, which
+% starts 100 mm behind the pedal face (Percy toe point, rules/cockpitTemplates.m) - stage 3 (3 Nov) found the solved damper
+% over the driver's legs (T.1.2 room -73 mm). Margin: TTX25 body radius 24.6 (team STEP) + 15 mm team clearance.
+xT12 = S.driver.toe(1) + 100 - 24.6 - 15;
+car.chassis.actuationBoxFront_mm = [S.bh.x + S.tubeR + 15, min(S.fh.x - S.tubeR - 15, xT12); NaN NaN; NaN NaN];
 car.design.apexAngleRange_deg = [55 78];
 % Ohlins TTX25: lengths / stroke stay the data-sheet values in carDefault (200 / 57 / 143, user 3 Nov 2026); the team STEP
 % (Ohlins_TTX25_Shock_50mm.STEP) supplies the packaging envelope below
