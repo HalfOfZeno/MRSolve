@@ -117,7 +117,9 @@ warnTireLoadRange(veh, dl);
 cs = getfield_or(getfield_or(veh, 'car', struct()), 'sim', struct());
 if isfield(cs, 'ayScale') && ~isempty(cs.ayScale)
     ks = cs.ayScale;
-    if isstruct(ks), kv = interp1(ks.V(:), ks.k(:), ggv.V, 'linear', 'extrap'); else, kv = ks * ones(size(ggv.ay_max)); end
+    if isstruct(ks)                                   % piecewise linear in V, held flat outside the calibrated speeds
+        kv = interp1(ks.V(:), ks.k(:), min(max(ggv.V, min(ks.V)), max(ks.V)), 'linear');
+    else, kv = ks * ones(size(ggv.ay_max)); end
     ggv.ay_max = ggv.ay_max .* reshape(kv, size(ggv.ay_max)); ggv.ayScale = kv;
 end
 % ---- Simultaneous (V, ay) surface ----

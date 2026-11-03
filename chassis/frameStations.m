@@ -68,7 +68,7 @@ S.mh.zTaper = max(S.mh.zTaper, hz);
 S.harness = [S.mhX(hz), hz];
 % T.1.1 cockpit-opening template (rules/cockpitTemplates.m): the Main Hoop half-width at the upper SIS must let the 600 mm
 % template (550 mm wide 100 mm from its rear) drop between the upper SIS tubes; the rails run straight FH node -> MH node
-S.usisZ = getfield_or(B, 'usisZ', S.sisLoZ - B.tubeR + 290 - B.tubeR);   % lowest USIS centreline the F.6.4.4.b band allows
+S.usisZ = getfield_or(B, 'usisZ', max(S.sisLoZ - B.tubeR + 290 - B.tubeR, S.sisLoZ + 2 * B.tubeR + 240));   % lowest USIS centreline FSAE F.6.4.4.b AND FS T 3.15.1 allow
 if getfield_or(B, 'deriveCockpit', true)
     Ct = cockpitTemplates(S); S.mh.y = max(S.mh.y, Ct.yMreq);
     [S.mh.topSurf, S.mh.braceAt, S.mh.topWs] = mhGeometry(S.mh, B.tubeR);

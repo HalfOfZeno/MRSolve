@@ -1,0 +1,21 @@
+function y = mr003SurrogateEvalTimes(x, base, ctx, aF, aR, Vc)
+%MR003SURROGATEEVALTIMES One step-1 sample for the FULL-AERO MR003 (3 Nov 2026, objective = FS Alpe Adria + full aero).
+% Returns EVENT TIMES, not points, so any rulebook's scoring is applied afterwards without re-simulating:
+%   y = [T_accel T_skidpad T_autocross T_endurance  ayMMM15_g  arbF arbR]
+% x = [frontFraction cgHeight_m totalMass_kg wheelbase_m K_NmPerDeg]; CoP = x(1) (neutral-balance target).
+% ARB pair: bestArbMMM (trimmed-limit maximum at 15 m/s). QSS lateral limit calibrated to the MMM at the speeds Vc
+% (vector: k(V) held flat outside, lapsim/build_ggv.m) - the aero car's grip ratio changes with speed.
+y = nan(1, 7);
+try
+    c = aeroConfig(base, 'full', struct('cop', x(1)));
+    c.mass.useComponents = false; c.mass.frontFraction = x(1); c.mass.cgHeight_m = x(2);
+    c.mass.car_kg = x(3) - c.mass.driver_kg; c.geometry.wheelbase_m = x(4);
+    c.chassis.torsionalStiffness_NmPerDeg = x(5);
+    if isfield(c, 'derived'), c = rmfield(c, 'derived'); end
+    [c, ia] = bestArbMMM(c, aF, aR);
+    c.sim.ayScale = ayCalibration(c, Vc, @mmdOneSided);
+    [~, info] = eventPoints('points', c, ctx);
+    y = [info.times, ia.ayMMM_g, c.setup.arbFront_NmPerDeg, c.setup.arbRear_NmPerDeg];
+catch
+end
+end

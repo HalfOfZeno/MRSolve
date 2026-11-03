@@ -29,7 +29,10 @@ bz = getfield_or(opts, 'baseZone', 200 - 82.7);   % lower pickups on the hoop le
                                                  % front - a Front Hoop lateral at that Z (MR002E macro); rear - a side-plane diagonal
                                                  % from the leg to the lower rail (no lateral can cross the engine bay).
 r = S.tubeR;
-usis = getfield_or(opts, 'usisBand', [S.sisLoZ - r + 290 - r, S.sisLoZ - r + 345 - r]);
+% USIS centreline band = FSAE 2027 F.6.4.4.b (top edge 290..345 above the LSIS bottom) INTERSECTED with FS 2027 T 3.15.1
+% (member completely 240..320 above the lowest inside chassis point = LSIS top): the frame is legal under both rulebooks.
+usisFSAE = [S.sisLoZ - r + 290 - r, S.sisLoZ - r + 345 - r]; usisFS = [S.sisLoZ + r + 240 + r, S.sisLoZ + r + 320 - r];
+usis = getfield_or(opts, 'usisBand', [max(usisFSAE(1), usisFS(1)), min(usisFSAE(2), usisFS(2))]);
 zs = getfield_or(opts, 'halfShaftZ', 255.8); base = S.fh.baseZ;
 dxU = diff(usis) * tand(S.mh.lean); dxB = bz * tand(S.mh.lean);          % X spread of a box on the leaned hoop
 cut = @(dx) [tab(1), sqrt((r + tab(2))^2 - dx^2) - r];

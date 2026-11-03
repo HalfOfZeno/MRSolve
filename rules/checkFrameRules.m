@@ -91,6 +91,11 @@ rows = add(rows, 'Toes below the structural tubing', 'T.1.3.2', fhbZ(toe(1)) - r
 zLo = @(x) S.bh.z0 + (S.fh.baseZ - S.bh.z0) * (x - S.bh.x) / (S.fh.x - S.bh.x);
 rows = add(rows, 'Heel above the lower front-bulkhead support', 'packaging', S.driver.foot(2) - (zLo(S.driver.foot(1)) + r), 0, '>=', 0, 'pack', 'the foot cannot sit inside the tube (STEP heel point)');
 rows = add(rows, 'Feet behind the front bulkhead', 'packaging', toe(1) - (S.bh.x + r), 0, '>=', 0, 'pack', '');
+% --- FS Rules 2027 (FS Alpe Adria, user 3 Nov 2026): rows that differ from / add to FSAE 2027 ----------------------------
+rows = add(rows, 'Percy hip centre to pedal face (toe point until the pedal box)', 'FS T 4.3.4', norm(toe - S.driver.hip), 915, 'info', 0, 'info', 'gate once the pedal-box face is known');
+rows = add(rows, 'FH bracing: 2 straight tubes >= 100 mm apart at the FH (side view)', 'FS T 3.12.1', NaN, 100, 'info', 0, 'info', 'CAD requirement');
+rows = add(rows, 'No primary structure > 30 mm below the roll-hoop ends', 'FS T 3.8.3', NaN, 30, 'info', 0, 'info', 'CAD requirement');
+rows = add(rows, 'MH bends above the SIS braced to a MH-bracing-support node', 'FS T 3.9.3', NaN, NaN, 'info', 0, 'info', 'CAD requirement');
 % --- V.1.2 wheelbase --------------------------------------------------------
 rows = add(rows, 'Wheelbase', 'V.1.2', S.L, 1525, '>=', 0, 'gate', '');
 % --- team packaging limits --------------------------------------------------

@@ -7,7 +7,9 @@ warning('off', 'all');
 root = fileparts(fileparts(fileparts(mfilename('fullpath'))));
 out = fullfile(root, 'reports', 'MR003');
 fprintf('MR003 stage 3 start %s\n', datestr(now));
-L = load(fullfile(out, 'stage1h_surface.mat')); ctx = L.ctx; cfg = L.cfg;   % calibrated model; every car at its own best ARB per config (bestArbMMM)
+L = load(fullfile(out, 'stage1i_surface.mat')); ctx = L.ctx; Vc = L.Vc; J = load(fullfile(out, 'stage1j.mat'), 'Tmin');
+Tmin = J.Tmin; cfg = {'full'};   % FS Alpe Adria objective (user 3 Nov): FS 2027 D 9.1.1, full aero, Tmin = 0.8 x MR002E
+fsP = @(c) mr003FsDirect(c, 'full', ctx, Vc, Tmin);   % every car at its own best ARB (bestArbMMM)
 lim = @limiter;
 prep = @(c) rig(lim(c));
 % --- 1. corner solves -> best combination -------------------------------------
@@ -25,7 +27,7 @@ for i = 1:numel(fronts)
     for j = 1:numel(rears)
         c = car0; c.geometry.hpFront = sv.(fronts{i}).hp; c.geometry.hpRear = sv.(rears{j}).hp;
         c.geometry.wheelbaseBallJoint_mm = c.geometry.hpRear.lower.ballJoint0(1) - c.geometry.hpFront.lower.ballJoint0(1);
-        p = mr003CalPoints(prep(c), cfg, ctx);
+        p = fsP(prep(c));
         ok = sv.(fronts{i}).RR.feasible && sv.(rears{j}).RR.feasible;
         fprintf('combo %-14s + %-12s feasible %d points %s mean %.2f\n', fronts{i}, rears{j}, ok, mat2str(p, 5), mean(p));
         if ok && mean(p) > best.p, best = struct('p', mean(p), 'f', fronts{i}, 'r', rears{j}, 'pts', p); end
@@ -43,14 +45,14 @@ cars = {mk(g1f, g1r), mk(g2f, g2r), ref, mk(hpFront, translateX(hpRear, ref.geom
 labels = {'MR001 geom (CAD mass)', 'MR002 geom (CAD mass)', 'MR002E', 'MR003 geom on MR002E layout', 'MR003'};
 val = nan(numel(cars), numel(cfg)); T = cell(numel(cars), numel(cfg)); AR = cell(numel(cars), 1);
 for i = 1:numel(cars)
-    [val(i, :), T(i, :), AR{i}] = mr003CalPoints(prep(cars{i}), cfg, ctx);   % own best ARB per config (bestArbMMM)
-    fprintf('  %s best ARB F/R per config %s\n', labels{i}, mat2str(round(AR{i})));
-    fprintf('%-30s points %s mean %.2f | full aero [acc skid ax endLap] %s\n', labels{i}, mat2str(val(i, :), 5), mean(val(i, :)), mat2str(T{i, 3}, 5));
+    [val(i, :), T{i, 1}, AR{i}] = fsP(prep(cars{i}));   % own best ARB (bestArbMMM)
+    fprintf('  %s best ARB F/R %s\n', labels{i}, mat2str(round(AR{i})));
+    fprintf('%-30s points %s mean %.2f | FS 2027, full aero [acc skid ax endLap] %s\n', labels{i}, mat2str(val(i, :), 5), mean(val(i, :)), mat2str(T{i, 1}, 5));
 end
 V = array2table([val mean(val, 2)], 'VariableNames', [cfg {'mean'}], 'RowNames', labels); disp(V);
 % --- 3. compliance check (derived links) -------------------------------------
 cd3 = car3; cd3.structure.compliance.model = 'derived'; cdE = ref; cdE.structure.compliance.model = 'derived';
-q1 = mr003CalPoints(lim(cdE), {'full'}, ctx); q2 = mr003CalPoints(lim(cd3), {'full'}, ctx); pc = [q1 q2];
+q1 = fsP(lim(cdE)); q2 = fsP(lim(cd3)); pc = [q1 q2];
 fprintf('derived compliance, full aero: MR002E %.2f  MR003 %.2f pts\n', pc);
 % --- 4. loads per kN of tyre force ------------------------------------------
 Ld = struct();
