@@ -113,7 +113,15 @@ for z = [830 1020], M(end+1, :) = {sprintf('Head-restraint bar Z %d', z), [Ly.S.
 MP = cell2table(M(:, [1 3 4]), 'VariableNames', {'mount', 'member', 'source'}); P = cell2mat(M(:, 2));
 MP.X = P(:, 1); MP.Y = P(:, 2); MP.Z = P(:, 3); MP = MP(:, {'mount', 'X', 'Y', 'Z', 'member', 'source'});
 writetable(MP, fullfile(out, 'MR003_mounting_points.csv')); disp(MP);
-save(fullfile(out, 'stage3.mat'), 'V', 'T', 'AR', 'labels', 'pc', 'Ld', 'tr', 'RR', 'cr', 'X', 'best', 'P3');
+% --- aero balance target (user 3 Nov): CoP front share maximising FS points with the limit yaw-stable ------------------
+% stability speeds: the fastest cornering speeds of MR003's endurance lap (|lat g| > half its max), max and 90th percentile
+cf3 = aeroConfig(prep(car3), 'full'); r3 = runEvent(cf3, 'Endurance', struct('progress', @(f, m) [])); s3 = r3.res;
+corr3 = abs(s3.lat_g) > 0.5 * max(abs(s3.lat_g)); vs = sort(s3.V(corr3)); Vst = [vs(ceil(0.9 * numel(vs))), vs(end)];
+[copT, copInfo] = optimizeCoP(cf3, @(c) mr003FsDirect(c, 'full', ctx, Vc, Tmin, c.aero.CoP_front_frac), Vst);
+fprintf('aero balance target: CoP front share %.3f (static front %.3f); stability checked at %s m/s\n', copT, copInfo.ff, mat2str(Vst, 3));
+disp(copInfo.history);
+writetable(copInfo.history, fullfile(out, 'MR003_cop_scan.csv'));
+save(fullfile(out, 'stage3.mat'), 'V', 'T', 'AR', 'copT', 'copInfo', 'labels', 'pc', 'Ld', 'tr', 'RR', 'cr', 'X', 'best', 'P3');
 fprintf('STAGE3 DONE %s\n', datestr(now));
 
 function c = rig(c), c.structure.compliance.model = 'rigid'; end
