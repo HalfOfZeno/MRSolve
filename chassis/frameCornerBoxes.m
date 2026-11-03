@@ -23,7 +23,8 @@ function [boxF, boxR, info] = frameCornerBoxes(S, opts)
 %   opts.halfShaftZ   wheel-centre / half-shaft height (default 255.8)
 % info.tabOf(name, p) -> tab length of a pickup p (mm), for the reports.
 if nargin < 2 || isempty(opts), opts = struct(); end
-tab = getfield_or(opts, 'tab', tabRange());   % [14 25] for MR003 (5/16" rod ends, chassis/tabRange.m)
+BT = buildTolerance();
+tab = getfield_or(opts, 'tab', BT.tab);   % [16 23]: hardware window tabRange() [14 25] narrowed by the +-2 build tolerance
 bz = getfield_or(opts, 'baseZone', 200 - 82.7);   % lower pickups on the hoop leg from the base up to Z 200: the team's MR002 band
                                                  % (carMR002 hoopBaseBand_mm [83 200]; MR002E CAD FLRAI Z 200). The pickup sits at a node:
                                                  % front - a Front Hoop lateral at that Z (MR002E macro); rear - a side-plane diagonal
@@ -32,7 +33,7 @@ r = S.tubeR;
 % USIS centreline band = FSAE 2027 F.6.4.4.b (top edge 290..345 above the LSIS bottom) INTERSECTED with FS 2027 T 3.15.1
 % (member completely 240..320 above the lowest inside chassis point = LSIS top): the frame is legal under both rulebooks.
 usisFSAE = [S.sisLoZ - r + 290 - r, S.sisLoZ - r + 345 - r]; usisFS = [S.sisLoZ + r + 240 + r, S.sisLoZ + r + 320 - r];
-usis = getfield_or(opts, 'usisBand', [max(usisFSAE(1), usisFS(1)), min(usisFSAE(2), usisFS(2))]);
+usis = getfield_or(opts, 'usisBand', [max(usisFSAE(1), usisFS(1)) + BT.usis, min(usisFSAE(2), usisFS(2)) - BT.usis]);   % +-3 build tolerance (buildTolerance)
 zs = getfield_or(opts, 'halfShaftZ', 255.8); base = S.fh.baseZ;
 dxU = diff(usis) * tand(S.mh.lean); dxB = bz * tand(S.mh.lean);          % X spread of a box on the leaned hoop
 cut = @(dx) [tab(1), sqrt((r + tab(2))^2 - dx^2) - r];

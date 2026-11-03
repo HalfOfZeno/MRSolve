@@ -17,6 +17,7 @@ function [carOut, R] = optimizeFrameLayout(carRef, RS, opts)
 %   opts.free         components the optimizer places inside layoutEnvelope
 %   opts.fixedVars    struct of station values to hold (e.g. struct('lean', 8.5))
 %   opts.nStarts      multistart count (default 8)
+%   opts.x0           seed stations (struct of names; start 1 starts there), opts.maxEvals per start (default 6000)
 %   opts.rules        options for checkFrameRules (margins, half-shaft limit)
 %   R.v (stations), R.S, R.rules (table), R.pred (per config, points),
 %   R.ref (same for carRef), R.moves, R.lines
@@ -102,8 +103,10 @@ if strcmpi(getfield_or(opts, 'Kmodel', 'fe'), 'fe')
 end
 x0 = [zeros(1, nS) 0.5 * ones(1, nF) (RS.lo(6:5+nA) + RS.hi(6:5+nA)) / 2];
 x0(1:nS) = min(max([0 0 0 0 B.mh.lean 0 B.L0 B.diff.x - B.L0], lb), ub);
+sx = getfield_or(opts, 'x0', []);                     % seed stations (struct, e.g. a previous solution) - 3 Nov 2026
+if isstruct(sx), for k = 1:nS, if isfield(sx, names{k}), x0(k) = min(max(sx.(names{k}), lb(k)), ub(k)); end, end, end
 u0 = toU(x0); u0(nS+1:nS+nF) = initFree(carRef, fvars);
-po = optimoptions('patternsearch', 'Display', 'off', 'MaxFunctionEvaluations', 6000, 'MeshTolerance', 1e-4, ...
+po = optimoptions('patternsearch', 'Display', 'off', 'MaxFunctionEvaluations', getfield_or(opts, 'maxEvals', 6000), 'MeshTolerance', 1e-4, ...
     'InitialMeshSize', 0.25, 'UseCompletePoll', false);
 rng(getfield_or(opts, 'seed', 3));
 best = struct('J', inf, 'u', u0, 'feas', false);

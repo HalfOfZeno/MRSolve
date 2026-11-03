@@ -36,7 +36,8 @@ end
 C.t11margin = best; C.t11plane = zT;
 % Main Hoop half-width (at the USIS) that the template needs, template rear at the MH front face
 x = xRearMax - 600 + s; f = (x - XF) / (XM - XF);
-C.yMreq = max((w(s) / 2 + r - yF .* (1 - f)) ./ f);
+tw = getfield_or(opts, 't11half', 2);                 % build tolerance per side (buildTolerance.t11half, ISO 13920 class B)
+C.yMreq = max((w(s) / 2 + tw + r - yF .* (1 - f)) ./ f);
 % ---- T.1.2 --------------------------------------------------------------------------------------------------------
 xs = mean([S.sw.top(1), S.sw.bot(1)]);                           % rear of the steering column = the wheel hub
 xe = S.driver.toe(1) + 100;                                      % 100 mm behind the pedal face (Percy toe on the pedal)

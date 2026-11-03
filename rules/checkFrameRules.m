@@ -11,6 +11,8 @@ function R = checkFrameRules(S, opts)
 %   opts.margin       design margins added to rule limits (struct, mm / deg):
 %                     helmet 5 (the team's R205 = 55 mm clearance circle in the
 %                     MR002E and MR003_REF Percy sketches), lean 0, braceAngle 0
+%   opts.tolerance    true (default): add the ISO 13920 class-B build tolerance (chassis/buildTolerance.m) to every gate /
+%                     packaging row; pass then means 'passes with design margin + build tolerance'
 %   opts.halfShaftMax_deg   static plan-view half-shaft angle limit: REPORT ONLY
 %                     until the CV joint's articulation spec is known (default NaN)
 %   opts.clear_mm     part-to-tube clearance (default 15: the arm-to-tube clearance
@@ -147,14 +149,29 @@ T = sesTubeCheck(getfield_or(opts, 'tubes', []));
 for k = 1:numel(T)
     rows = add(rows, sprintf('SES %s: %s', T(k).size, T(k).profile), 'F.3.4.1', T(k).worst, -1e-3, '>=', 0, 'gate', [T(k).note ' (0.1 % rounding tolerance, F.2.4)']);
 end
+% --- build tolerance (3 Nov 2026, chassis/buildTolerance.m: ISO 13920 class B, added to every gate / packaging row) ---
+if getfield_or(opts, 'tolerance', true)
+    BT = buildTolerance();
+    for k = 1:numel(rows)
+        if ~any(strcmp(rows(k).kind, {'gate', 'pack'})) || ~any(strcmp(rows(k).sense, {'>=', '<=', '<', 'in'})) || strcmp(rows(k).rule, 'F.3.4.1'), continue, end
+        key = [rows(k).rule ' | ' rows(k).name];
+        for j = 1:size(BT.rows, 1)
+            if ~isempty(regexp(key, BT.rows{j, 1}, 'once'))
+                rows(k).margin = rows(k).margin + BT.rows{j, 2};
+                rows(k).note = strtrim(sprintf('%s [+%.2g build tol: %s]', rows(k).note, BT.rows{j, 2}, BT.rows{j, 3}));
+                break
+            end
+        end
+    end
+end
 % --- g and pass --------------------------------------------------------------
 g = nan(numel(rows), 1); pass = true(numel(rows), 1);
 for k = 1:numel(rows)
     x = rows(k).value; L = rows(k).limit; mg = rows(k).margin;
     switch rows(k).sense
-        case {'>='}, g(k) = (L + mg) - x; pass(k) = x >= L;
-        case {'<=', '<'}, g(k) = x - (L - mg); if strcmp(rows(k).sense, '<'), g(k) = g(k) + 1e-2; end; pass(k) = x <= L; if strcmp(rows(k).sense, '<'), pass(k) = x < L; end
-        case 'in', g(k) = max(L(1) - x, x - L(2)); pass(k) = x >= L(1) && x <= L(2);
+        case {'>='}, g(k) = (L + mg) - x; pass(k) = g(k) <= 1e-6;
+        case {'<=', '<'}, g(k) = x - (L - mg); if strcmp(rows(k).sense, '<'), g(k) = g(k) + 1e-2; end; pass(k) = g(k) <= 1e-6;
+        case 'in', g(k) = max(L(1) + mg - x, x - (L(2) - mg)); pass(k) = g(k) <= 1e-6;
         otherwise, g(k) = -inf; pass(k) = true;
     end
 end
@@ -163,6 +180,7 @@ R.rows = rows; R.g = g; R.allPass = all(pass); R.nFailed = nnz(~pass);
 lim = arrayfun(@(q) mat2str(q.limit, 4), rows, 'UniformOutput', false);
 R.table = table({rows.rule}', {rows.name}', [rows.value]', lim(:), {rows.sense}', pass, {rows.kind}', {rows.note}', ...
     'VariableNames', {'rule', 'check', 'value', 'limit', 'sense', 'pass', 'kind', 'note'});
+R.table.margin = [rows.margin]';                     % design margin + build tolerance (pass uses it)
 end
 
 function v = ternary(c, a, b)
