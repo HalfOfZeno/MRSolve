@@ -3,7 +3,7 @@
 % EVENT TIMES, so the FS formulas (or any rulebook) are applied afterwards; (3) Autocross / Endurance as the mean over a
 % 6-course rule ensemble (pointsContext robust.n = 6) instead of the single example layouts; (4) grip calibration at three
 % speeds = the 10 / 50 / 90 % time-weighted cornering speeds of the bench car's endurance lap (|lat g| > half its max).
-% Try 2 (3 Nov 13:35): bars chosen for the min trimmed limit at the lowest AND highest calibration speed (try 1 picked them
+% Try 2 (3 Nov 13:35, superseded by try 3 below): bars chosen for the min trimmed limit at the lowest AND highest calibration speed (try 1 picked them
 % at 15 m/s only; 25 % of samples collapsed at 9.8 m/s - bimodal times, time-GP hold-out R2 < 0.3). 60 + 16 samples.
 warning('off', 'all');
 root = fileparts(fileparts(fileparts(mfilename('fullpath')))); out = fullfile(root, 'reports', 'MR003');
@@ -16,7 +16,12 @@ bf = aeroConfig(base, 'full');
 t0 = tic; ctx = eventPoints('context', bf, struct('robust', struct('n', 6))); fprintf('ensemble context %.0f s\n', toc(t0));
 r = runEvent(bf, 'Endurance', struct('progress', @(f, m) [])); s = r.res;
 cor = abs(s.lat_g) > 0.5 * max(abs(s.lat_g)); w = s.dt(cor); v = s.V(cor); [v, o] = sort(v); cw = cumsum(w(o)) / sum(w);
-[cw, iu] = unique(cw); Vc = interp1(cw, v(iu), [0.1 0.5 0.9]); fprintf('calibration speeds (10/50/90 %% cornering time): %s m/s\n', mat2str(Vc, 3));
+[cw, iu] = unique(cw); Vc3 = interp1(cw, v(iu), [0.1 0.5 0.9]);
+% Try 3 (3 Nov 14:00): single calibration speed = the 90 % cornering speed. Below ~12 m/s the yaw-moment-diagram trimmed-
+% limit extraction is grid-sensitive (dev_mmdgrid_probe: 0.70 / 1.23 / 1.53 g on three grids at 9.8 m/s, all grids agree
+% at 15.8 m/s: 1.668 g), so the low-speed calibration points produced the try-1/2 collapses. k(15.8) is applied at all
+% speeds (the stage-1h method, validated). Robust low-speed trimmed limit: post-CAD work item.
+Vc = Vc3(3); fprintf('cornering speeds 10/50/90 %%: %s m/s; calibration at %.2f m/s\n', mat2str(Vc3, 3), Vc);
 lo = [0.36 0.285 295 1.525 1000]; hi = [0.50 0.335 325 1.700 3200];      % frontFrac floor 0.36: stage-1h regime trim
 names = {'frontFrac', 'cgH_m', 'mass_kg', 'wheelbase_m', 'K_NmPerDeg'};
 t0 = tic; y = mr003SurrogateEvalTimes([0.49985 0.29939 296.95 1.6209 1759.8], base, ctx, aF, aR, Vc);   % try-1 worst sample (skid 7.04 s, AX 88.7 s)

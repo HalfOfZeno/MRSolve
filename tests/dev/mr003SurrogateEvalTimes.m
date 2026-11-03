@@ -12,7 +12,7 @@ try
     c.mass.car_kg = x(3) - c.mass.driver_kg; c.geometry.wheelbase_m = x(4);
     c.chassis.torsionalStiffness_NmPerDeg = x(5);
     if isfield(c, 'derived'), c = rmfield(c, 'derived'); end
-    [c, ia] = bestArbMMM(c, aF, aR, Vc([1 end]), struct('coarse', true));   % bars good at both ends of the cornering-speed range
+    [c, ia] = bestArbMMM(c, aF, aR, unique(Vc([1 end])), struct('coarse', true));   % bars good at both ends of the cornering-speed range
     c.sim.ayScale = ayCalibration(c, Vc, @mmdOneSided);
     [~, info] = eventPoints('points', c, ctx);
     y = [info.times, ia.ayMMM_g, c.setup.arbFront_NmPerDeg, c.setup.arbRear_NmPerDeg];
