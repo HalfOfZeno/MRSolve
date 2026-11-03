@@ -36,42 +36,7 @@ end
 hpFront = sv.(best.f).hp; hpRear = sv.(best.r).hp; label = sprintf('MR003 designed geometry (%s + %s), %s', best.f, best.r, datestr(now, 'yyyy-mm-dd HH:MM'));
 save(fullfile(out, 'MR003_geometry.mat'), 'hpFront', 'hpRear', 'label');
 car3 = carMR003();
-% --- 2. benchmark -------------------------------------------------------------
-ref = carMR002Eref();
-geo = @(name) loadGeo(name);
-[g1f, g1r] = geo('MR001'); [g2f, g2r] = geo('MR002');
-mk = @(hf, hr) setGeo(ref, hf, hr);
-cars = {mk(g1f, g1r), mk(g2f, g2r), ref, mk(hpFront, translateX(hpRear, ref.geometry.wheelbase_m * 1000 - car3.geometry.wheelbase_m * 1000)), car3};
-labels = {'MR001 geom (CAD mass)', 'MR002 geom (CAD mass)', 'MR002E', 'MR003 geom on MR002E layout', 'MR003'};
-val = nan(numel(cars), numel(cfg)); T = cell(numel(cars), numel(cfg)); AR = cell(numel(cars), 1);
-for i = 1:numel(cars)
-    [val(i, :), T{i, 1}, AR{i}] = fsP(prep(cars{i}));   % own best ARB (bestArbMMM)
-    fprintf('  %s best ARB F/R %s\n', labels{i}, mat2str(round(AR{i})));
-    fprintf('%-30s points %s mean %.2f | FS 2027, full aero [acc skid ax endLap] %s\n', labels{i}, mat2str(val(i, :), 5), mean(val(i, :)), mat2str(T{i, 1}, 5));
-end
-V = array2table([val mean(val, 2)], 'VariableNames', [cfg {'mean'}], 'RowNames', labels); disp(V);
-% --- 3. compliance check (derived links) -------------------------------------
-cd3 = car3; cd3.structure.compliance.model = 'derived'; cdE = ref; cdE.structure.compliance.model = 'derived';
-q1 = fsP(lim(cdE)); q2 = fsP(lim(cd3)); pc = [q1 q2];
-fprintf('derived compliance, full aero: MR002E %.2f  MR003 %.2f pts\n', pc);
-% --- 4. loads per kN of tyre force ------------------------------------------
-Ld = struct();
-for ax = {'front', 'rear'}
-    hp = car3.geometry.(['hp' upper(ax{1}(1)) ax{1}(2:end)]); rp = rankedParams(car3, ax{1}); c = hpToCorner(hp, rp, ax{1}); [d1] = evaluateCornerR(c, rp);
-    Ld.(ax{1}).toeLinkRatio = d1.toeLinkRatio; Ld.(ax{1}).metrics = d1;
-    fprintf('%s: toe/tie link %.2f N per N of Fy\n', ax{1}, d1.toeLinkRatio);
-end
-% --- 5. 7-DOF transient autocross (finalists) ---------------------------------
-tr = nan(1, 2); fin = {ref, car3};
-for i = 1:2
-    try
-        t0 = tic; cf = bestArbMMM(aeroConfig(prep(fin{i}), 'full')); o = runEvent(cf, 'Autocross', struct('model', 'transient', 'progress', @(f, m) [])); tr(i) = o.res.lap_time;
-        fprintf('7-DOF autocross %s: %.3f s (%.0f s wall)\n', ternary(i == 1, 'MR002E', 'MR003'), tr(i), toc(t0));
-    catch ME
-        fprintf('7-DOF autocross failed: %s\n', ME.message);
-    end
-end
-% --- 6. rules + export -------------------------------------------------------
+% --- CAD PACKAGE FIRST (user 3 Nov: CAD is the priority): rules + export right after the geometry pick --- -------------------------------------------------------
 Ly = load(fullfile(out, 'MR003_layout.mat'));
 hf = car3.geometry.hpFront; st = car3.structure;
 lr = st.compliance.linkTube_mm(1) / 2; dr = getfield_or(getfield_or(car3.setup.damper, 'envelope', struct()), 'bodyR_mm', 24.6);
@@ -84,7 +49,6 @@ X = exportFrameVariables(car3, Ly.S, Ly.B, fullfile(out, 'MR003_variables.txt'))
 disp(X.tabs);
 writetable(X.tabs(:, {'pickup', 'tube', 'tab_mm', 'pass_8_25'}), fullfile(out, 'MR003_tab_lengths.csv'));
 writetable(RR.table, fullfile(out, 'MR003_frame_rules.csv'));
-writetable(V, fullfile(out, 'MR003_benchmark.csv'), 'WriteRowNames', true);
 P3 = massProperties(car3); writetable(P3.table, fullfile(out, 'MR003_mass_table.csv'));
 % --- mounting-point list for the CAD agent (one row per mount, left side; right side mirrors except engine/diff) ---
 V = containers.Map(X.vars(:, 1), X.vars(:, 2)); g = @(n) [V([n '_X']) V([n '_Y']) V([n '_Z'])];
@@ -113,6 +77,44 @@ for z = [830 1020], M(end+1, :) = {sprintf('Head-restraint bar Z %d', z), [Ly.S.
 MP = cell2table(M(:, [1 3 4]), 'VariableNames', {'mount', 'member', 'source'}); P = cell2mat(M(:, 2));
 MP.X = P(:, 1); MP.Y = P(:, 2); MP.Z = P(:, 3); MP = MP(:, {'mount', 'X', 'Y', 'Z', 'member', 'source'});
 writetable(MP, fullfile(out, 'MR003_mounting_points.csv')); disp(MP);
+save(fullfile(out, 'stage3_export.mat'), 'X', 'RR', 'cr', 'MP', 'best', 'hpFront', 'hpRear'); fprintf('CAD EXPORT DONE %s\n', datestr(now));
+% --- 2. benchmark -------------------------------------------------------------
+ref = carMR002Eref();
+geo = @(name) loadGeo(name);
+[g1f, g1r] = geo('MR001'); [g2f, g2r] = geo('MR002');
+mk = @(hf, hr) setGeo(ref, hf, hr);
+cars = {mk(g1f, g1r), mk(g2f, g2r), ref, mk(hpFront, translateX(hpRear, ref.geometry.wheelbase_m * 1000 - car3.geometry.wheelbase_m * 1000)), car3};
+labels = {'MR001 geom (CAD mass)', 'MR002 geom (CAD mass)', 'MR002E', 'MR003 geom on MR002E layout', 'MR003'};
+val = nan(numel(cars), numel(cfg)); T = cell(numel(cars), numel(cfg)); AR = cell(numel(cars), 1);
+for i = 1:numel(cars)
+    [val(i, :), T{i, 1}, AR{i}] = fsP(prep(cars{i}));   % own best ARB (bestArbMMM)
+    fprintf('  %s best ARB F/R %s\n', labels{i}, mat2str(round(AR{i})));
+    fprintf('%-30s points %s mean %.2f | FS 2027, full aero [acc skid ax endLap] %s\n', labels{i}, mat2str(val(i, :), 5), mean(val(i, :)), mat2str(T{i, 1}, 5));
+end
+VB = array2table([val mean(val, 2)], 'VariableNames', [cfg {'mean'}], 'RowNames', labels); disp(VB);
+writetable(VB, fullfile(out, 'MR003_benchmark.csv'), 'WriteRowNames', true);
+% --- 3. compliance check (derived links) -------------------------------------
+cd3 = car3; cd3.structure.compliance.model = 'derived'; cdE = ref; cdE.structure.compliance.model = 'derived';
+q1 = fsP(lim(cdE)); q2 = fsP(lim(cd3)); pc = [q1 q2];
+fprintf('derived compliance, full aero: MR002E %.2f  MR003 %.2f pts\n', pc);
+% --- 4. loads per kN of tyre force ------------------------------------------
+Ld = struct();
+for ax = {'front', 'rear'}
+    hp = car3.geometry.(['hp' upper(ax{1}(1)) ax{1}(2:end)]); rp = rankedParams(car3, ax{1}); c = hpToCorner(hp, rp, ax{1}); [d1] = evaluateCornerR(c, rp);
+    Ld.(ax{1}).toeLinkRatio = d1.toeLinkRatio; Ld.(ax{1}).metrics = d1;
+    fprintf('%s: toe/tie link %.2f N per N of Fy\n', ax{1}, d1.toeLinkRatio);
+end
+% --- 5. 7-DOF transient autocross (finalists) ---------------------------------
+tr = nan(1, 2); fin = {ref, car3};
+for i = 1:2
+    try
+        t0 = tic; cf = bestArbMMM(aeroConfig(prep(fin{i}), 'full')); o = runEvent(cf, 'Autocross', struct('model', 'transient', 'progress', @(f, m) [])); tr(i) = o.res.lap_time;
+        fprintf('7-DOF autocross %s: %.3f s (%.0f s wall)\n', ternary(i == 1, 'MR002E', 'MR003'), tr(i), toc(t0));
+    catch ME
+        fprintf('7-DOF autocross failed: %s\n', ME.message);
+    end
+end
+
 % --- aero balance target (user 3 Nov): CoP front share maximising FS points with the limit yaw-stable ------------------
 % stability speeds: the fastest cornering speeds of MR003's endurance lap (|lat g| > half its max), max and 90th percentile
 cf3 = aeroConfig(prep(car3), 'full'); r3 = runEvent(cf3, 'Endurance', struct('progress', @(f, m) [])); s3 = r3.res;
@@ -121,7 +123,7 @@ corr3 = abs(s3.lat_g) > 0.5 * max(abs(s3.lat_g)); vs = sort(s3.V(corr3)); Vst = 
 fprintf('aero balance target: CoP front share %.3f (static front %.3f); stability checked at %s m/s\n', copT, copInfo.ff, mat2str(Vst, 3));
 disp(copInfo.history);
 writetable(copInfo.history, fullfile(out, 'MR003_cop_scan.csv'));
-save(fullfile(out, 'stage3.mat'), 'V', 'T', 'AR', 'copT', 'copInfo', 'labels', 'pc', 'Ld', 'tr', 'RR', 'cr', 'X', 'best', 'P3');
+save(fullfile(out, 'stage3.mat'), 'VB', 'T', 'AR', 'copT', 'copInfo', 'labels', 'pc', 'Ld', 'tr', 'RR', 'cr', 'X', 'best', 'P3');
 fprintf('STAGE3 DONE %s\n', datestr(now));
 
 function c = rig(c), c.structure.compliance.model = 'rigid'; end
