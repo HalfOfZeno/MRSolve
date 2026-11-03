@@ -61,6 +61,10 @@ gap = swFront - (S.fh.x + r);
 rows = add(rows, 'FH rear surface to wheel rim front', 'F.5.7.5', gap, 250, '<=', 0, 'gate', 'horizontal, straight ahead');
 rows = add(rows, 'Wheel rim behind the Front Hoop', 'packaging', gap, 0, '>=', 0, 'pack', 'the rim cannot sit inside the hoop tube');
 rows = add(rows, 'FH top above the steering wheel top', 'F.5.7.4', S.fh.topSurf(2) - (S.sw.top(2) + S.sw.rimR), 0, '>=', 0, 'gate', '');
+fhLean = getfield_or(S.fh, 'lean', 0);           % station model: FH legs vertical in side view (frameStations), lean 0 unless set
+rows = add(rows, 'FH above the USIS, angle from vertical (side view)', 'F.5.7.6', fhLean, 20, '<', 0, 'gate', '2027 SES F.3.4 tab');
+rows = add(rows, 'FH rearward lean needing extra rearward braces', 'F.6.3.5', fhLean, 10, '<=', 0, 'gate', 'above 10 deg: rearward FHB to a triangulated node');
+rows = add(rows, 'FH brace attachment below the FH top', 'F.6.3.4', S.fh.topSurf(2) - S.fh.braceZ, 50, '<=', 0, 'gate', 'FH top surface to the brace centreline (conservative)');
 % --- F.6.4.4 Upper SIS zone (reported as the allowed centreline band) -------
 lo = S.sisLoZ - r + 290 - r; hi = S.sisLoZ - r + 345 - r;
 rows = add(rows, 'USIS centreline band (low)', 'F.6.4.4.b', lo, NaN, 'info', 0, 'info', sprintf('top edge 290..345 above the LSIS bottom -> centreline %.1f..%.1f', lo, hi));
