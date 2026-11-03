@@ -8,7 +8,7 @@ root = fileparts(fileparts(fileparts(mfilename('fullpath'))));
 out = fullfile(root, 'reports', 'MR003');
 fprintf('MR003 stage 3 start %s\n', datestr(now));
 L = load(fullfile(out, 'stage1i_surface.mat')); ctx = L.ctx; Vc = L.Vc; J = load(fullfile(out, 'stage1j.mat'), 'Tmin');
-Tmin = J.Tmin; cfg = {'full'};   % FS Alpe Adria objective (user 3 Nov): FS 2027 D 9.1.1, full aero, Tmin = 0.8 x MR002E
+Tmin = J.Tmin; cfg = {'full'};   % FS Alpe Adria objective (user 3 Nov): FS 2027 D 9.1.1, full aero, Tmin from FSG26 results
 fsP = @(c) mr003FsDirect(c, 'full', ctx, Vc, Tmin);   % every car at its own best ARB (bestArbMMM)
 lim = @limiter;
 prep = @(c) rig(lim(c));
