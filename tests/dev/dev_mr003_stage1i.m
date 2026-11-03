@@ -3,7 +3,10 @@
 % EVENT TIMES, so the FS formulas (or any rulebook) are applied afterwards; (3) Autocross / Endurance as the mean over a
 % 6-course rule ensemble (pointsContext robust.n = 6) instead of the single example layouts; (4) grip calibration at three
 % speeds = the 10 / 50 / 90 % time-weighted cornering speeds of the bench car's endurance lap (|lat g| > half its max).
-% Try 2 (3 Nov 13:35, superseded by try 3 below): bars chosen for the min trimmed limit at the lowest AND highest calibration speed (try 1 picked them
+% Try 4 (3 Nov 14:45): ONE bar pair for all samples = MR002E's own best pair (bestArbMMM at the calibration speed). Try 3
+% (bars searched per sample) gave skid / AX / End times with hold-out R2 < 0: the per-sample bar choice (40 % at the box
+% edges) changes the QSS low-speed shape and swamps the layout signal. The bars are re-solved for every car in stage 1j / 3.
+% Try 2 (3 Nov 13:35, superseded): bars chosen for the min trimmed limit at the lowest AND highest calibration speed (try 1 picked them
 % at 15 m/s only; 25 % of samples collapsed at 9.8 m/s - bimodal times, time-GP hold-out R2 < 0.3). 60 + 16 samples.
 warning('off', 'all');
 root = fileparts(fileparts(fileparts(mfilename('fullpath')))); out = fullfile(root, 'reports', 'MR003');
@@ -24,13 +27,15 @@ cor = abs(s.lat_g) > 0.5 * max(abs(s.lat_g)); w = s.dt(cor); v = s.V(cor); [v, o
 Vc = Vc3(3); fprintf('cornering speeds 10/50/90 %%: %s m/s; calibration at %.2f m/s\n', mat2str(Vc3, 3), Vc);
 lo = [0.36 0.285 295 1.525 1000]; hi = [0.50 0.335 325 1.700 3200];      % frontFrac floor 0.36: stage-1h regime trim
 names = {'frontFrac', 'cgH_m', 'mass_kg', 'wheelbase_m', 'K_NmPerDeg'};
-t0 = tic; y = mr003SurrogateEvalTimes([0.49985 0.29939 296.95 1.6209 1759.8], base, ctx, aF, aR, Vc);   % try-1 worst sample (skid 7.04 s, AX 88.7 s)
+t0 = tic; [~, iE] = bestArbMMM(bf, aF, aR, Vc); arbFix = [iE.arbF iE.arbR];
+fprintf('fixed bar pair (MR002E best at %.2f m/s): %s, %.0f s\n', Vc, mat2str(round(arbFix)), toc(t0));
+t0 = tic; y = mr003SurrogateEvalTimes([0.49985 0.29939 296.95 1.6209 1759.8], base, ctx, aF, aR, Vc, arbFix);   % try-1 worst sample (skid 7.04 s, AX 88.7 s)
 fprintf('smoke %.0f s: times %s ay %.3f ARB %s\n', toc(t0), mat2str(y(1:4), 5), y(5), mat2str(round(y(6:7))));
 if any(isnan(y)) || y(2) > 5.2 || y(3) > 75, error('evaluator failed or still collapses'); end
 try, p = gcp('nocreate'); if isempty(p), parpool('Processes', 6); end, catch ME, fprintf('no pool: %s\n', ME.message); end
 t0 = tic;
-RS = responseSurface(@(x) mr003SurrogateEvalTimes(x, base, ctx, aF, aR, Vc), lo, hi, struct('N', 60, 'nHold', 16, 'names', {names}, 'parallel', true));
+RS = responseSurface(@(x) mr003SurrogateEvalTimes(x, base, ctx, aF, aR, Vc, arbFix), lo, hi, struct('N', 60, 'nHold', 16, 'names', {names}, 'parallel', true));
 fprintf('surface %.0f s, failed %d; quadratic R2 hold-out %s\n', toc(t0), RS.nFailed, mat2str(RS.R2hold, 4));
 G = gpSurface(RS); fprintf('GP R2 hold-out %s, rmse %s\n', mat2str(G.R2hold, 4), mat2str(G.rmseHold, 3));
-save(fullfile(out, 'stage1i_surface.mat'), 'RS', 'G', 'lo', 'hi', 'names', 'ctx', 'aF', 'aR', 'Vc');
+save(fullfile(out, 'stage1i_surface.mat'), 'RS', 'G', 'lo', 'hi', 'names', 'ctx', 'aF', 'aR', 'Vc', 'arbFix');
 fprintf('STAGE1I DONE %s\n', datestr(now));

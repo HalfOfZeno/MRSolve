@@ -1,4 +1,4 @@
-function y = mr003SurrogateEvalTimes(x, base, ctx, aF, aR, Vc)
+function y = mr003SurrogateEvalTimes(x, base, ctx, aF, aR, Vc, arbFix)
 %MR003SURROGATEEVALTIMES One step-1 sample for the FULL-AERO MR003 (3 Nov 2026, objective = FS Alpe Adria + full aero).
 % Returns EVENT TIMES, not points, so any rulebook's scoring is applied afterwards without re-simulating:
 %   y = [T_accel T_skidpad T_autocross T_endurance  ayMMM15_g  arbF arbR]
@@ -12,7 +12,12 @@ try
     c.mass.car_kg = x(3) - c.mass.driver_kg; c.geometry.wheelbase_m = x(4);
     c.chassis.torsionalStiffness_NmPerDeg = x(5);
     if isfield(c, 'derived'), c = rmfield(c, 'derived'); end
-    [c, ia] = bestArbMMM(c, aF, aR, unique(Vc([1 end])), struct('coarse', true));   % bars good at both ends of the cornering-speed range
+    if nargin >= 7 && ~isempty(arbFix)          % try 4: one fixed bar pair for every sample (smooth response); bars re-solved per car later
+        c.setup.arbFront_NmPerDeg = arbFix(1); c.setup.arbRear_NmPerDeg = arbFix(2);
+        m = yawMomentDiagram(carDerive(c, 'standard'), Vc(end), mmdOneSided(c, Vc(end))); ia = struct('ayMMM_g', m.ayMaxTrim_g);
+    else
+        [c, ia] = bestArbMMM(c, aF, aR, unique(Vc([1 end])), struct('coarse', true));   % bars good at both ends of the cornering-speed range
+    end
     c.sim.ayScale = ayCalibration(c, Vc, @mmdOneSided);
     [~, info] = eventPoints('points', c, ctx);
     y = [info.times, ia.ayMMM_g, c.setup.arbFront_NmPerDeg, c.setup.arbRear_NmPerDeg];

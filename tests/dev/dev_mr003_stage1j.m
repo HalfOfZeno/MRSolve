@@ -23,10 +23,12 @@ fprintf('MR002E full aero: times %s, ARB %s -> FS points %.2f %s \n', mat2str(TE
 sel = @(Y) Y(:, 1:4);
 S = struct('lo', RS.lo, 'hi', RS.hi, 'names', {RS.names});
 S.predict = @(x) fsScore2027(sel(G.predict(x)), Tmin);
-ph = S.predict(RS.Xh); yh = fsScore2027(RS.Yh(:, 1:4), Tmin); ok = isfinite(yh);
+Gv = gpSurface(RS, struct('refitAll', false));          % TRUE hold-out: trained on the fit samples only (L.G is refit on all)
+ph = fsScore2027(sel(Gv.predict(RS.Xh)), Tmin); yh = fsScore2027(RS.Yh(:, 1:4), Tmin); ok = isfinite(yh);
 r2 = 1 - sum((ph(ok) - yh(ok)).^2) / sum((yh(ok) - mean(yh(ok))).^2);
 fprintf('event-time GP hold-out R2 %s; FS points hold-out R2 %.4f rmse %.2f pts\n', mat2str(G.R2hold(1:4), 4), r2, sqrt(mean((ph(ok) - yh(ok)).^2)));
 S.R2hold = r2;
+if r2 < 0.9, error('FS-points surrogate hold-out R2 %.3f < 0.9: do not optimise the layout on it', r2); end
 % --- free run ---
 t1 = tic;
 [c0, R0] = optimizeFrameLayout(base, S, struct('base', B, 'configs', {{'full'}}, 'fixedVars', struct('L', 1550), 'nStarts', 8));
