@@ -76,6 +76,7 @@ toX = @(u) LB + u .* span; toU = @(x) (x - LB) ./ max(span, eps);
             c = wingMass(car, cfg{qq}); P = massProperties(c);
             xin = [P.frontFraction, P.cgHeight_m, P.total_kg, car.geometry.wheelbase_m, car.chassis.torsionalStiffness_NmPerDeg, setupX];
             if numel(xin) < numel(RS.lo), xin = [xin, (RS.lo(numel(xin)+1:end) + RS.hi(numel(xin)+1:end)) / 2]; end
+            xin = xin(1:numel(RS.lo));                     % surface without setup dims (ARB solved inside the samples): drop them
             p(qq) = RS.predict(xin) * ((1:numel(cfg))' == qq);
             ins = [ins; RS.lo(:) - xin(:); xin(:) - RS.hi(:)]; %#ok<AGROW>   % stay inside the sampled box
             if strcmp(cfg{qq}, 'full'), Pfull = P; end
