@@ -17,13 +17,16 @@ B = frameBaseMR003REF();
 PE = mr003FsDirect(base, 'full', ctx, Vc, Tmin);
 S0 = frameStations(B, v0); top = S0.mh.topSurf;                       % hoop top held
 pick = v0;
-for ln = 0:0.5:floor(v0.lean * 2) / 2
+% user 3 Nov: lean 8 deg (2 deg build margin to F.5.8.3, close to MR002E 8.5) - the lowest-legal 0.5 deg moved the base
+% 205 mm rearward, dropped K 2420 -> 1760 and left the engine / heel clearances at their limits (stage1j2_lean05.log)
+for ln = 8
     v = v0; v.lean = ln;
     S = frameStations(B, v); v.dMH = v.dMH + (top(1) - S.mh.topSurf(1));   % rotate about the top: shift the base so the top X stays
     S = frameStations(B, v); R = checkFrameRules(S);
     bad = R.table(R.g(:) > 1e-3, :);                                 % R.g <= 0 passes (with its design margin)
     fprintf('  lean %.1f: MH base X %.1f, top X %.1f, failing %d %s\n', ln, S.mh.x, S.mh.topSurf(1), height(bad), strjoin(bad.check', ' | '));
     if isempty(bad), pick = v; break, end
+    error('lean %.1f fails a gate rule', ln);
 end
 fprintf('lean pick %.1f deg (free run %.2f)\n', pick.lean, v0.lean);
 [cB, RB] = optimizeFrameLayout(base, struct('lo', RS.lo, 'hi', RS.hi, 'names', {RS.names}, 'predict', @(x) fsScore2027(sel4(G.predict(x)), Tmin)), ...
