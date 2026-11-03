@@ -6,7 +6,7 @@ function [P, T, A, per] = mr003FsDirect(car, cfg, ctx, Vc, Tmin, cop)
 if nargin >= 6 && ~isempty(cop), c = aeroConfig(car, cfg, struct('cop', cop)); else, c = aeroConfig(car, cfg); end
 if isfield(c, 'derived'), c = rmfield(c, 'derived'); end
 if isfield(c.sim, 'ayScale'), c.sim = rmfield(c.sim, 'ayScale'); end
-c = bestArbMMM(c); A = [c.setup.arbFront_NmPerDeg, c.setup.arbRear_NmPerDeg];
+c = bestArbMMM(c, [], [], Vc([1 end]), struct('coarse', true)); A = [c.setup.arbFront_NmPerDeg, c.setup.arbRear_NmPerDeg];
 c.sim.ayScale = ayCalibration(c, Vc, @mmdOneSided);
 [~, info] = eventPoints('points', c, ctx); T = info.times;
 [P, per] = fsScore2027(T, Tmin);

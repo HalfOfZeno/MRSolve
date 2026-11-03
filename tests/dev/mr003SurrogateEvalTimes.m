@@ -3,7 +3,7 @@ function y = mr003SurrogateEvalTimes(x, base, ctx, aF, aR, Vc)
 % Returns EVENT TIMES, not points, so any rulebook's scoring is applied afterwards without re-simulating:
 %   y = [T_accel T_skidpad T_autocross T_endurance  ayMMM15_g  arbF arbR]
 % x = [frontFraction cgHeight_m totalMass_kg wheelbase_m K_NmPerDeg]; CoP = x(1) (neutral-balance target).
-% ARB pair: bestArbMMM (trimmed-limit maximum at 15 m/s). QSS lateral limit calibrated to the MMM at the speeds Vc
+% ARB pair: bestArbMMM, max of the MIN trimmed limit at the lowest / highest calibration speeds (coarse search grid). QSS lateral limit calibrated to the MMM at the speeds Vc
 % (vector: k(V) held flat outside, lapsim/build_ggv.m) - the aero car's grip ratio changes with speed.
 y = nan(1, 7);
 try
@@ -12,7 +12,7 @@ try
     c.mass.car_kg = x(3) - c.mass.driver_kg; c.geometry.wheelbase_m = x(4);
     c.chassis.torsionalStiffness_NmPerDeg = x(5);
     if isfield(c, 'derived'), c = rmfield(c, 'derived'); end
-    [c, ia] = bestArbMMM(c, aF, aR);
+    [c, ia] = bestArbMMM(c, aF, aR, Vc([1 end]), struct('coarse', true));   % bars good at both ends of the cornering-speed range
     c.sim.ayScale = ayCalibration(c, Vc, @mmdOneSided);
     [~, info] = eventPoints('points', c, ctx);
     y = [info.times, ia.ayMMM_g, c.setup.arbFront_NmPerDeg, c.setup.arbRear_NmPerDeg];

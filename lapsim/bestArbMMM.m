@@ -1,4 +1,4 @@
-function [c, info] = bestArbMMM(c, aF, aR, V)
+function [c, info] = bestArbMMM(c, aF, aR, V, opts)
 %BESTARBMMM Anti-roll-bar pair that maximises the yaw-moment-diagram trimmed lateral limit (3 Nov 2026).
 % Milliken RCVD ch. 8: the steady-state trimmed limit is the setup objective; Smith, Tune to Win ch. 6: the bars set the
 % front/rear roll-stiffness split (and so the lateral load-transfer distribution). Bounded compass search on the
@@ -11,8 +11,12 @@ if nargin < 2 || isempty(aF) || nargin < 3 || isempty(aR)
     aF = bnd('setup.arbFront_NmPerDeg'); aR = bnd('setup.arbRear_NmPerDeg');
 end
 if nargin < 4 || isempty(V), V = 15; end
-mo = mmdOneSided(c, V); n = 0;
-f = @(u) mmdAy(c, aF(1) + u(1) * diff(aF), aR(1) + u(2) * diff(aR), mo, V);
+if nargin < 5, opts = struct(); end
+% V may be a vector: the objective is then the MINIMUM trimmed limit over those speeds (3 Nov, stage 1i try 1: bars picked
+% at 15 m/s alone sat next to the low-speed oversteer cliff, so the multi-speed calibration collapsed at 9.8 m/s for ~25 %
+% of the samples - bimodal autocross / skidpad times). opts.coarse: coarse MMM grid for the search (mmdOneSided).
+co = getfield_or(opts, 'coarse', false); n = 0;
+f = @(u) minAy(c, aF(1) + u(1) * diff(aF), aR(1) + u(2) * diff(aR), V, co);
 % Start: best of a 3 x 3 scan of the box. A centre start stalls when the centre lies on the limit-oversteer plateau (trimmed
 % limit ~flat there, so no compass move improves) - stage 1h found bimodal points (e.g. 222 vs ~400 at the same layout).
 [g1, g2] = meshgrid([0 0.5 1]); G = [g1(:) g2(:)]; fg = arrayfun(@(i) f(G(i, :)), 1:9); n = n + 9;
@@ -29,9 +33,13 @@ c.setup.arbFront_NmPerDeg = aF(1) + u(1) * diff(aF); c.setup.arbRear_NmPerDeg = 
 info = struct('arbF', c.setup.arbFront_NmPerDeg, 'arbR', c.setup.arbRear_NmPerDeg, 'ayMMM_g', fu, 'nEval', n);
 end
 
-function a = mmdAy(c, f, r, mo, V)
+function a = minAy(c, f, r, V, co)
 c.setup.arbFront_NmPerDeg = f; c.setup.arbRear_NmPerDeg = r;
 if isfield(c, 'derived'), c = rmfield(c, 'derived'); end
-try, m = yawMomentDiagram(carDerive(c, 'standard'), V, mo); a = m.ayMaxTrim_g; catch, a = -Inf; end
-if ~isfinite(a), a = -Inf; end
+cd = carDerive(c, 'standard'); a = Inf;
+for k = 1:numel(V)
+    try, m = yawMomentDiagram(cd, V(k), mmdOneSided(c, V(k), co)); ak = m.ayMaxTrim_g; catch, ak = -Inf; end
+    if ~isfinite(ak), ak = -Inf; end
+    a = min(a, ak);
+end
 end
