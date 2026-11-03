@@ -6,6 +6,16 @@
 warning('off', 'all');
 root = fileparts(fileparts(fileparts(mfilename('fullpath')))); out = fullfile(root, 'reports', 'MR003');
 L = load(fullfile(out, 'stage1h_surface.mat')); RS = L.RS; cfg = L.cfg; ctx = L.ctx;
+% Regime trim (data, stage 1h): below 36 % front every sample is limit-oversteer-bound even at its best ARB (none-aero points
+% ~330-360 vs 440-483 above; front-aero bimodal 230-400) - a separate regime that no smooth surrogate spans and that holds no
+% optimum. The surrogate is refit on frontFrac >= 0.36 (lower box edge = an optimiser constraint via the box limits).
+% Hold-out on the trimmed set (3 Nov): GP R2 0.963 / 0.923 / 0.980, rmse 3.2 / 9.4 / 3.0 pts; quadratic 0.963 / 0.703 / 0.970.
+ffMin = 0.36; f = RS.X(:, 1) >= ffMin; h = RS.Xh(:, 1) >= ffMin;
+RS.X = RS.X(f, :); RS.Y = RS.Y(f, :); RS.Xh = RS.Xh(h, :); RS.Yh = RS.Yh(h, :); RS.lo(1) = ffMin;
+lq = RS.lo; hq = RS.hi; Uq = @(x) 2 * (x - lq) ./ (hq - lq) - 1; Fq = @(x) x2fx(Uq(x), 'quadratic');
+bq = Fq(RS.X) \ RS.Y; eq = Fq(RS.Xh) * bq - RS.Yh;
+RS.predict = @(x) Fq(x) * bq; RS.beta = bq; RS.R2hold = 1 - sum(eq.^2) ./ sum((RS.Yh - mean(RS.Yh)).^2); RS.rmseHold = sqrt(mean(eq.^2));
+fprintf('trimmed to frontFrac >= %.2f: %d fit + %d hold-out samples\n', ffMin, sum(f), sum(h));
 G = gpSurface(RS);                                   % quadratic vs Gaussian process: keep the one with the better worst-config hold-out
 fprintf('hold-out R2 quadratic %s | GP %s\n', mat2str(RS.R2hold, 3), mat2str(G.R2hold, 3));
 if min(G.R2hold) > min(RS.R2hold), RS = G; fprintf('using the GP surrogate\n'); end
