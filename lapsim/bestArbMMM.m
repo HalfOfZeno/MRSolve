@@ -3,7 +3,7 @@ function [c, info] = bestArbMMM(c, aF, aR, V)
 % Milliken RCVD ch. 8: the steady-state trimmed limit is the setup objective; Smith, Tune to Win ch. 6: the bars set the
 % front/rear roll-stiffness split (and so the lateral load-transfer distribution). Bounded compass search on the
 % normalised box [aF] x [aR] (N m/deg), start at the centre, steps 1/4 -> 1/16 of the box (44 / 31 N m/deg on the
-% registry box), half-plane MMM grid (mmdOneSided). Only improving moves are taken, so the search never steps into the
+% registry box) from the best point of a 3 x 3 box scan, half-plane MMM grid (mmdOneSided). Only improving moves are taken, so the search never steps into the
 % limit-oversteer cliff (stiff rear on a rear-biased car: trimmed limit collapses ~30 %, see dev_mr003_arbprobe).
 %   [c, info] = bestArbMMM(c)            box from carRegistry, V = 15 m/s (the ayCalibration speed)
 if nargin < 2 || isempty(aF) || nargin < 3 || isempty(aR)
@@ -13,7 +13,10 @@ end
 if nargin < 4 || isempty(V), V = 15; end
 mo = mmdOneSided(c, V); n = 0;
 f = @(u) mmdAy(c, aF(1) + u(1) * diff(aF), aR(1) + u(2) * diff(aR), mo, V);
-u = [0.5 0.5]; fu = f(u); n = n + 1; h = 0.25; D = [1 0; -1 0; 0 1; 0 -1];
+% Start: best of a 3 x 3 scan of the box. A centre start stalls when the centre lies on the limit-oversteer plateau (trimmed
+% limit ~flat there, so no compass move improves) - stage 1h found bimodal points (e.g. 222 vs ~400 at the same layout).
+[g1, g2] = meshgrid([0 0.5 1]); G = [g1(:) g2(:)]; fg = arrayfun(@(i) f(G(i, :)), 1:9); n = n + 9;
+[fu, ib] = max(fg); u = G(ib, :); h = 0.25; D = [1 0; -1 0; 0 1; 0 -1];
 while h >= 0.0625
     moved = false;
     for d = 1:4
