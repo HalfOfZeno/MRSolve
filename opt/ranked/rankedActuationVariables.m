@@ -13,6 +13,13 @@ inboard = [wc(1) - 300, wc(1) + 300; 30, rp.chassisHalfWidth - 20; rp.sisFloorHe
 ab = getfield_or(rp, 'actuationBox', []);
 if isequal(size(ab), [3 2]), for r = 1:3, if all(isfinite(ab(r, :))), inboard(r, :) = ab(r, :); end, end, end
 B = [bj(1) + [-60 60]; bj(2) + [-120 -10]; bj(3) + [-10 60]; repmat(inboard, 5, 1)];
+% per-point Z bands (4 Nov 2026, MR003 v2): rp.actuationPointZ.pivot (rocker p1 / p2) and .damperChassis = [zmin zmax],
+% the bracket reach from the lateral each one is welded to (car.chassis.actuationPointZFront_mm / ...Rear_mm)
+pz = getfield_or(rp, 'actuationPointZ', []);
+if isstruct(pz)
+    if isfield(pz, 'pivot') && all(isfinite(pz.pivot)), B([6 9], :) = repmat(pz.pivot(:).', 2, 1); end
+    if isfield(pz, 'damperChassis') && all(isfinite(pz.damperChassis)), B(18, :) = pz.damperChassis(:).'; end
+end
 lb = B(:,1).';
 ub = B(:,2).';
 if ~isfield(c, 'rocker')

@@ -35,6 +35,7 @@ rp.actuationBox = [];
 if nargin >= 2
     if strcmpi(axle, 'rear'), rp.actuationBox = getfield_or(car.chassis, 'actuationBoxRear_mm', []);
     else, rp.actuationBox = getfield_or(car.chassis, 'actuationBoxFront_mm', []); end
+    rp.actuationPointZ = getfield_or(car.chassis, ternaryRP(strcmpi(axle, 'rear'), 'actuationPointZRear_mm', 'actuationPointZFront_mm'), []);
 end
 % per-point boxes (26 Oct 2026, MR002): car.chassis.cornerBoxFront_mm /
 % cornerBoxRear_mm, a struct whose fields upper_mf, upper_mr, lower_mf,
@@ -73,4 +74,8 @@ rp.kingpinLengthMin = vp.kingpinLengthMinMm;
 rp.hairpinOuterSteer = hairpinSteerNeed(vp.wheelbase, vp.trackFront, vp.overallWidthMm);   % outer wheel at full lock (D.11.1.1.d)
 rp.rackAheadOfFrontHoop = getfield_or(car.steering, 'rackAheadOfFrontHoop', true);         % packaging: the rack (tie-rod inner) ahead of the front hoop
 rp.g = 9.81;
+end
+
+function v = ternaryRP(c, a, b)
+if c, v = a; else, v = b; end
 end

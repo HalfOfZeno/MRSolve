@@ -22,6 +22,9 @@ for ax = {'front', 'rear'}
     end
 end
 fF = fieldnames(sv); fronts = fF(startsWith(fF, 'front')); rears = fF(startsWith(fF, 'rear'));
+% env MR003_PICK = 'front_generic+rear_generic' re-exports one known pick (4 Nov: actuation-only re-solve, wishbones held);
+% env MR003_EXPORT_ONLY = 1 stops after the CAD export
+pk = getenv('MR003_PICK'); if ~isempty(pk), pk = strsplit(pk, '+'); fronts = pk(1); rears = pk(2); fprintf('forced pick %s + %s\n', pk{:}); end
 best = struct('p', -inf); cmb = cell(0, 5);
 for i = 1:numel(fronts)
     for j = 1:numel(rears)
@@ -89,6 +92,7 @@ tf = startsWith(X.vars(:, 1), '') & endsWith(X.vars(:, 1), '_TFX'); tn = erase(X
 Ptab = cell2mat(cellfun(@(n) [V([n '_TFX']) V([n '_TFY']) V([n '_TFZ'])], tn, 'UniformOutput', false));
 Wf = weldabilityCheck(Ly.S, struct('tabs', Ptab, 'tabNames', {tn})); disp(Wf); writetable(Wf, fullfile(out, 'MR003_weldability.csv'));
 save(fullfile(out, 'stage3_export.mat'), 'X', 'RR', 'cr', 'MP', 'best', 'hpFront', 'hpRear'); fprintf('CAD EXPORT DONE %s\n', datestr(now));
+if ~isempty(getenv('MR003_EXPORT_ONLY')), return, end
 % --- 2. benchmark -------------------------------------------------------------
 ref = carMR002Eref();
 geo = @(name) loadGeo(name);
