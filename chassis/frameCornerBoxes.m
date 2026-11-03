@@ -1,7 +1,7 @@
 function [boxF, boxR, info] = frameCornerBoxes(S, opts)
 %FRAMECORNERBOXES MR003 pickup boxes from the frame stations (2 Nov 2026):
 % every inboard pickup sits on a named frame node with a flat tab that leaves
-% the tube OUTBOARD, hole centre 8..25 mm from the tube surface (team rule),
+% the tube OUTBOARD, hole centre in tabRange() mm from the tube surface (14..25 for MR003),
 % so the optimizer's Y band IS the tab length range and the solver picks the
 % tab length. Topology (team decision, 2 Nov 2026):
 %   front upper REAR leg  -> Front Hoop at the Upper SIS node (F.6.4.4 band)
@@ -23,7 +23,7 @@ function [boxF, boxR, info] = frameCornerBoxes(S, opts)
 %   opts.halfShaftZ   wheel-centre / half-shaft height (default 255.8)
 % info.tabOf(name, p) -> tab length of a pickup p (mm), for the reports.
 if nargin < 2 || isempty(opts), opts = struct(); end
-tab = getfield_or(opts, 'tab', [8 25]);
+tab = getfield_or(opts, 'tab', tabRange());   % [14 25] for MR003 (5/16" rod ends, chassis/tabRange.m)
 bz = getfield_or(opts, 'baseZone', 200 - 82.7);   % lower pickups on the hoop leg from the base up to Z 200: the team's MR002 band
                                                  % (carMR002 hoopBaseBand_mm [83 200]; MR002E CAD FLRAI Z 200). The pickup sits at a node:
                                                  % front - a Front Hoop lateral at that Z (MR002E macro); rear - a side-plane diagonal
@@ -38,7 +38,7 @@ dxU = diff(usis) * tand(S.mh.lean); dxB = bz * tand(S.mh.lean);          % X spr
 cut = @(dx) [tab(1), sqrt((r + tab(2))^2 - dx^2) - r];
 yF = S.fh.y + r + tab; yP = S.post.y + r + tab;
 % FBHS rail (front-arm FRONT legs, FUFAI / FLFAI) runs BH_Y at the bulkhead -> FH_Y at the front hoop, so its Y depends on
-% the pickup X. Box Y = [wider end + 8, narrower end + 25]: every tab is 8..25 wherever along the rail the solver lands it.
+% the pickup X. Box Y = [wider end + tab lo, narrower end + tab hi]: every tab is in range wherever along the rail the solver lands it.
 yB = [max(S.bh.y, S.fh.y) + r + tab(1), min(S.bh.y, S.fh.y) + r + tab(2)];
 yRU = S.mh.y + r + cut(dxU); yRB = S.mh.y + r + cut(dxB); yR = S.mh.y + r + tab;
 mhx = @(z) S.mh.x + (z - S.mh.baseZ) * tand(S.mh.lean);

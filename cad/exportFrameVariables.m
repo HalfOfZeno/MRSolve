@@ -75,7 +75,7 @@ nT = size(tabs, 1); L = nan(nT, 1); feet = nan(nT, 3); ok = true(nT, 1); onY = t
 for k = 1:nT
     p = tabs{k, 2}; f = tabs{k, 3}(p); feet(k, :) = f; L(k) = norm(p - f) - r;
     onY(k) = ~any(strcmp(tabs{k, 1}, {'TRI', 'FBCP', 'FDCP'}));
-    ok(k) = ~onY(k) || (L(k) >= 8 - 1e-6 && L(k) <= 25 + 1e-6);
+    tr = tabRange(); ok(k) = ~onY(k) || (L(k) >= tr(1) - 1e-6 && L(k) <= tr(2) + 1e-6);
     v = [v; {[tabs{k, 1} '_TFX'], f(1); [tabs{k, 1} '_TFY'], f(2); [tabs{k, 1} '_TFZ'], f(3)}]; %#ok<AGROW>
 end
 out.tabs = table(tabs(:, 1), tabs(:, 4), feet, cell2mat(tabs(:, 2)), L, ok, 'VariableNames', {'pickup', 'tube', 'foot', 'hardpoint', 'tab_mm', 'pass_8_25'});
