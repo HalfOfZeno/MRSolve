@@ -13,12 +13,16 @@ inboard = [wc(1) - 300, wc(1) + 300; 30, rp.chassisHalfWidth - 20; rp.sisFloorHe
 ab = getfield_or(rp, 'actuationBox', []);
 if isequal(size(ab), [3 2]), for r = 1:3, if all(isfinite(ab(r, :))), inboard(r, :) = ab(r, :); end, end, end
 B = [bj(1) + [-60 60]; bj(2) + [-120 -10]; bj(3) + [-10 60]; repmat(inboard, 5, 1)];
-% per-point Z bands (4 Nov 2026, MR003 v2): rp.actuationPointZ.pivot (rocker p1 / p2) and .damperChassis = [zmin zmax],
-% the bracket reach from the lateral each one is welded to (car.chassis.actuationPointZFront_mm / ...Rear_mm)
-pz = getfield_or(rp, 'actuationPointZ', []);
+% per-point Z bands (4 Nov 2026, MR003 v2b): rp.actuationPointZ.pivot (rocker p1 / p2) and .damperChassis = [zmin zmax].
+% With .pivotLine / .damperLine = [xA zA xB zB] (the centreline of the tube the bracket is welded to, in side view) the
+% band is an OFFSET from that line at the point's own X, so the bracket reach holds wherever the point sits along a sloped
+% tube: the Z variable is the offset, unpack adds the line back.
+pz = getfield_or(rp, 'actuationPointZ', []); zl = cell(1, 6);
 if isstruct(pz)
     if isfield(pz, 'pivot') && all(isfinite(pz.pivot)), B([6 9], :) = repmat(pz.pivot(:).', 2, 1); end
     if isfield(pz, 'damperChassis') && all(isfinite(pz.damperChassis)), B(18, :) = pz.damperChassis(:).'; end
+    if isfield(pz, 'pivotLine'), ln = pz.pivotLine; zl{2} = @(x) ln(2) + (ln(4) - ln(2)) * (x - ln(1)) / (ln(3) - ln(1)); zl{3} = zl{2}; end
+    if isfield(pz, 'damperLine'), ln = pz.damperLine; zl{6} = @(x) ln(2) + (ln(4) - ln(2)) * (x - ln(1)) / (ln(3) - ln(1)); end
 end
 lb = B(:,1).';
 ub = B(:,2).';
@@ -32,13 +36,16 @@ end
 x = zeros(1, 18);
 for k = 1:6
     x(3*k-2:3*k) = c.(names{k,1}).(names{k,2});
+    if ~isempty(zl{k}), x(3*k) = x(3*k) - zl{k}(x(3*k-2)); end   % Z -> offset from its tube line
 end
 x = min(max(x, lb), ub);
-unpack = @(v) place(c, names, v);
+unpack = @(v) place(c, names, v, zl);
 end
 
-function c = place(c, names, v)
+function c = place(c, names, v, zl)
 for k = 1:6
-    c.(names{k,1}).(names{k,2}) = v(3*k-2:3*k);
+    p = v(3*k-2:3*k);
+    if ~isempty(zl{k}), p(3) = p(3) + zl{k}(p(1)); end
+    c.(names{k,1}).(names{k,2}) = p;
 end
 end

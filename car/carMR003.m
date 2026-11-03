@@ -47,14 +47,14 @@ car.steering.rackXRange_mm = info.rack; car.steering.rackAheadOfFrontHoop = true
 % over the driver's legs (T.1.2 room -73 mm). Margin: TTX25 body radius 24.6 (team STEP) + 15 mm team clearance.
 xT12 = S.driver.toe(1) + 100 - 24.6 - 15;
 car.chassis.actuationBoxFront_mm = [S.bh.x + S.tubeR + 15, min(S.fh.x - S.tubeR - 15, xT12); NaN NaN; NaN NaN];
-% 4 Nov 2026 (v2 export): with Z free the rocker pivot went to Z 412 and the damper eye to Z 322, 266 / 129 mm from the laterals
-% the MR002E macro hangs them on (OPT_FRONT_ROCKER_LAT: rocker lateral on the lower FBHS, damper lateral on the upper FBHS).
-% Bracket reach = the team's built MR002E CAD (rocker 28.0 mm below its lateral, damper 22.2 mm above), taken as +-28 mm;
-% the band holds for every X in the box (the FBHS supports slope), so no X-dependent constraint is needed.
-xb = car.chassis.actuationBoxFront_mm(1, :); reach = 28;
-zLo = S.bh.z0 + (S.fh.baseZ - S.bh.z0) * (xb - S.bh.x) / (S.fh.x - S.bh.x);
-zUp = S.bh.z1 + (412 - S.bh.z1) * (xb - S.bh.x) / (S.fh.x - S.bh.x);   % FUP_Z 412 (cad/exportFrameVariables.m)
-car.chassis.actuationPointZFront_mm = struct('pivot', [max(zLo) - reach, min(zLo) + reach], 'damperChassis', [max(zUp) - reach, min(zUp) + reach]);
+% 4 Nov 2026 (v2 export): with Z free the rocker pivot went to Z 412 and the damper eye to Z 322, 266 / 129 mm from the
+% laterals the MR002E macro hangs them on (OPT_FRONT_ROCKER_LAT: rocker lateral on the lower FBHS, damper lateral on the
+% upper FBHS). v2b: each point is held BELOW its tube (the MR002E built CAD: rocker 28.0 mm, damper eye 22.2 mm under the
+% tube centreline) at the SimSuite tab window from the tube surface (buildTolerance().tab = [16 23] mm, M8 rod-end window
+% +-2 build), measured at the point's own X along the sloped FBHS support (rankedActuationVariables .pivotLine / .damperLine).
+tabW = buildTolerance().tab; off = -(S.tubeR + fliplr(tabW));
+car.chassis.actuationPointZFront_mm = struct('pivot', off, 'pivotLine', [S.bh.x, S.bh.z0, S.fh.x, S.fh.baseZ], ...
+    'damperChassis', off, 'damperLine', [S.bh.x, S.bh.z1, S.fh.x, 412]);   % FUP_Z 412 (cad/exportFrameVariables.m)
 car.design.apexAngleRange_deg = [55 78];
 % Ohlins TTX25: lengths / stroke stay the data-sheet values in carDefault (200 / 57 / 143, user 3 Nov 2026); the team STEP
 % (Ohlins_TTX25_Shock_50mm.STEP) supplies the packaging envelope below

@@ -1,6 +1,6 @@
 % dev_mr003_stage2b_act (4 Nov 2026): re-solve ONLY the front actuation (rocker / damper / pushrod) of both front corner
 % solves with the bracket-reach Z bands (car.chassis.actuationPointZFront_mm); wishbones / tie rod are held at their solved
-% values, so the v2 frame pickups do not move. Backs up the old files as solve_front_<tag>_v2act0.mat.
+% values, so the v2 frame pickups do not move. Backs up the old files as solve_front_<tag>_v2act1.mat.
 warning('off', 'all');
 root = fileparts(fileparts(fileparts(mfilename('fullpath')))); out = fullfile(root, 'reports', 'MR003');
 car = carMR003(struct('geometry', false, 'layout', 'MR003_layout.mat'));
@@ -8,7 +8,7 @@ disp(car.chassis.actuationBoxFront_mm); disp(car.chassis.actuationPointZFront_mm
 rp = rankedParams(car, 'front'); prog = @(m) fprintf('  [%s] %s\n', datestr(now, 'HH:MM:SS'), m);
 for tag = {'generic', 'car'}
     f = fullfile(out, sprintf('solve_front_%s.mat', tag{1})); L = load(f);
-    copyfile(f, fullfile(out, sprintf('solve_front_%s_v2act0.mat', tag{1})));
+    copyfile(f, fullfile(out, sprintf('solve_front_%s_v2act1.mat', tag{1})));
     c2 = car; c2.geometry.hpFront = L.hp;
     [hp, RR] = optimizeCornerRanked(c2, 'front', struct('seed', 'car', 'nStarts', 16, 'stages', 'actuation', 'rng', 11, 'progress', prog));
     c1 = hpToCorner(hp, rp, 'front'); [d1, g1] = evaluateCornerR(c1, rp);
