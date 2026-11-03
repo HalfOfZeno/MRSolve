@@ -6,6 +6,9 @@
 warning('off', 'all');
 root = fileparts(fileparts(fileparts(mfilename('fullpath')))); out = fullfile(root, 'reports', 'MR003');
 L = load(fullfile(out, 'stage1h_surface.mat')); RS = L.RS; cfg = L.cfg; ctx = L.ctx;
+G = gpSurface(RS);                                   % quadratic vs Gaussian process: keep the one with the better worst-config hold-out
+fprintf('hold-out R2 quadratic %s | GP %s\n', mat2str(RS.R2hold, 3), mat2str(G.R2hold, 3));
+if min(G.R2hold) > min(RS.R2hold), RS = G; fprintf('using the GP surrogate\n'); end
 fprintf('MR003 stage 1g start %s; calibrated surface R2 hold-out %s rmse %s\n', datestr(now), mat2str(RS.R2hold, 4), mat2str(RS.rmseHold, 3));
 base = carMR002Eref(); base.structure.compliance.model = 'rigid'; base.powertrain.engine.redline_rpm = 14400;
 if isfield(base.powertrain, 'control'), base.powertrain = rmfield(base.powertrain, 'control'); end
