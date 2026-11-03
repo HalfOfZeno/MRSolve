@@ -22,7 +22,7 @@ for ax = {'front', 'rear'}
     end
 end
 fF = fieldnames(sv); fronts = fF(startsWith(fF, 'front')); rears = fF(startsWith(fF, 'rear'));
-best = struct('p', -inf);
+best = struct('p', -inf); cmb = cell(0, 5);
 for i = 1:numel(fronts)
     for j = 1:numel(rears)
         c = car0; c.geometry.hpFront = sv.(fronts{i}).hp; c.geometry.hpRear = sv.(rears{j}).hp;
@@ -30,9 +30,16 @@ for i = 1:numel(fronts)
         p = fsP(prep(c));
         ok = sv.(fronts{i}).RR.feasible && sv.(rears{j}).RR.feasible;
         fprintf('combo %-14s + %-12s feasible %d points %s mean %.2f\n', fronts{i}, rears{j}, ok, mat2str(p, 5), mean(p));
-        if ok && mean(p) > best.p, best = struct('p', mean(p), 'f', fronts{i}, 'r', rears{j}, 'pts', p); end
+        cmb(end+1, :) = {fronts{i}, rears{j}, ok, mean(p), max(sv.(fronts{i}).d1.toeLinkRatio, sv.(rears{j}).d1.toeLinkRatio)}; %#ok<AGROW>
     end
 end
+% LOAD-FIRST pick (user 3 Nov): among the feasible combinations within 0.5 % of the best FS points (below what this model
+% can be trusted to separate, see the confidence notes), take the one with the lowest steering / toe-link load per unit
+% tyre Fy - lighter links and rod ends, less toe compliance, better odds of finishing Endurance. MR002E handoff 6.5.
+C = cell2table(cmb, 'VariableNames', {'front', 'rear', 'feasible', 'points', 'maxToeLinkRatio'}); disp(C);
+F = C(C.feasible, :); near = F(F.points >= max(F.points) * (1 - 0.005), :); [~, ib] = min(near.maxToeLinkRatio);
+best = struct('p', near.points(ib), 'f', near.front{ib}, 'r', near.rear{ib}, 'pts', near.points(ib));
+fprintf('PICK (load first): %s + %s, %.2f pts (best %.2f), max toe-link %.2f N/N\n', best.f, best.r, best.p, max(F.points), near.maxToeLinkRatio(ib));
 hpFront = sv.(best.f).hp; hpRear = sv.(best.r).hp; label = sprintf('MR003 designed geometry (%s + %s), %s', best.f, best.r, datestr(now, 'yyyy-mm-dd HH:MM'));
 save(fullfile(out, 'MR003_geometry.mat'), 'hpFront', 'hpRear', 'label');
 car3 = carMR003();
