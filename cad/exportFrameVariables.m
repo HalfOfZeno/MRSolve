@@ -51,12 +51,17 @@ v = [v; {'DRV_HIP_X', dr.hip(1); 'DRV_HIP_Z', dr.hip(2); 'DRV_SH_X', dr.sh(1); '
     'DRV_TOE_X', dr.toe(1); 'DRV_TOE_Z', dr.toe(2); 'SW_TOP_X', S.sw.top(1); 'SW_TOP_Z', S.sw.top(2); 'SW_BOT_X', S.sw.bot(1); 'SW_BOT_Z', S.sw.bot(2); ...
     'PAD_S0', 685; 'PAD_S1', 975; 'PAD_W', 180; 'PAD_T', 38; 'HR_Z1', 830; 'HR_Z2', 1020}];
 % switches (as MR002E rev D)
+% front rocker lateral: lower FBHS (MR002E macro) or upper FBHS (v3, car.chassis.actuationPointZFront_mm.pivotLine)
+apz = getfield_or(car.chassis, 'actuationPointZFront_mm', []); rkUp = isstruct(apz) && isfield(apz, 'pivotLine') && apz.pivotLine(2) == S.bh.z1;
 v = [v; {'OPT_MIRROR', 1; 'OPT_FRONT_ROCKER_LAT', 1; 'OPT_ENGINE_BOX', 1; 'OPT_DIAG_TOP', 1; 'OPT_LOWPICK', 1; 'OPT_LPSTRUT', 0; ...
-    'OPT_TABS', 1; 'OPT_STRUT', 0; 'OPT_FURAI_LAT', 0; 'OPT_FH_UF', 0; 'OPT_HR', 1}];
+    'OPT_TABS', 1; 'OPT_STRUT', 0; 'OPT_FURAI_LAT', 0; 'OPT_FH_UF', 0; 'OPT_HR', 1; 'OPT_FRONT_ROCKER_UP', double(rkUp)}];
+if isfield(S, 'pedalEnv'), e = S.pedalEnv; v = [v; {'PEDAL_X0', e(1,1); 'PEDAL_X1', e(1,2); 'PEDAL_Y', e(2,2); 'PEDAL_Z0', e(3,1); 'PEDAL_Z1', e(3,2)}]; end
 % --- tab feet ---------------------------------------------------------------
 r = S.tubeR;
 zLoFBHS = @(x) S.bh.z0 + (S.fh.baseZ - S.bh.z0) * (x - S.bh.x) / (S.fh.x - S.bh.x);
 zUpFBHS = @(x) S.bh.z1 + (412 - S.bh.z1) * (x - S.bh.x) / (S.fh.x - S.bh.x);
+% front rocker lateral: lower FBHS (MR002E macro) or upper FBHS (v3, car.chassis.actuationPointZFront_mm.pivotLine)
+if rkUp, zRk = zUpFBHS; rkName = 'upper FBHS (rocker)'; else, zRk = zLoFBHS; rkName = 'lower FBHS (rocker)'; end
 yRail = @(x) S.bh.y + (S.fh.y - S.bh.y) * (x - S.bh.x) / (S.fh.x - S.bh.x);
 tabs = {
  'FLFAI', hf.lower.legPoints(1, :), @(p) [p(1) yRail(p(1)) p(3)], 'FBHS post'
@@ -69,7 +74,7 @@ tabs = {
  'RURAI', hr.upper.legPoints(2, :), @(p) [S.post.x S.post.y p(3)], 'rear post'
  'RTLI',  hr.tie.inner0,            @(p) [p(1) S.mh.y p(3)], 'toe-link post'
  'TRI',   hf.tie.inner0,            @(p) [p(1) - 35 p(2) p(3)], 'rack lateral'
- 'FBCP',  hf.bellcrank.pivot,       @(p) [p(1) p(2) zLoFBHS(p(1))], 'lower FBHS (rocker)'
+ 'FBCP',  hf.bellcrank.pivot,       @(p) [p(1) p(2) zRk(p(1))], rkName
  'FDCP',  hf.damper.chassisPoint,   @(p) [p(1) p(2) zUpFBHS(p(1))], 'upper FBHS (damper)'};
 nT = size(tabs, 1); L = nan(nT, 1); feet = nan(nT, 3); ok = true(nT, 1); onY = true(nT, 1);
 for k = 1:nT

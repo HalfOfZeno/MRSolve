@@ -24,6 +24,7 @@ T.rows = {
     'T\.2\.6\.1',                0.75, 'shoulder-belt angle: harness bar over <=400 leg (45'')'
     'T\.2\.8',                   3,    'head-restraint room: 120-400 class'
     'T\.1\.3|Heel|Feet',         3,    'driver containment / feet: 120-400 class'
+    'F\.8\.6\.3',                3,    'pedal box to bulkhead: bulkhead position, 120-400 class'
     'V\.1\.2',                   6,    'wheelbase 1550: 1000-2000 class'
     'Chain wrap',                0.75, 'sprocket centres +-3 over the chain centre distance (<=400 leg, 45'')'
     'Sprocket|Chain centre|Half shaft|Engine box|Diff sprocket|Diff output', 3, 'drivetrain mount positions: 120-400 class'

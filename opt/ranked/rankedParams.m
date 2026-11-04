@@ -36,6 +36,9 @@ if nargin >= 2
     if strcmpi(axle, 'rear'), rp.actuationBox = getfield_or(car.chassis, 'actuationBoxRear_mm', []);
     else, rp.actuationBox = getfield_or(car.chassis, 'actuationBoxFront_mm', []); end
     rp.actuationPointZ = getfield_or(car.chassis, ternaryRP(strcmpi(axle, 'rear'), 'actuationPointZRear_mm', 'actuationPointZFront_mm'), []);
+    % actuation packaging (4 Nov 2026): rocker lever cap, keep-out boxes, rack cylinder (evaluateActuationR)
+    ak = getfield_or(car.chassis, ternaryRP(strcmpi(axle, 'rear'), 'actuationKeepOutRear', 'actuationKeepOutFront'), []);
+    if isstruct(ak), fn = fieldnames(ak); for k = 1:numel(fn), rp.(fn{k}) = ak.(fn{k}); end, end
 end
 % per-point boxes (26 Oct 2026, MR002): car.chassis.cornerBoxFront_mm /
 % cornerBoxRear_mm, a struct whose fields upper_mf, upper_mr, lower_mf,

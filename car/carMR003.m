@@ -48,13 +48,21 @@ car.steering.rackXRange_mm = info.rack; car.steering.rackAheadOfFrontHoop = true
 xT12 = S.driver.toe(1) + 100 - 24.6 - 15;
 car.chassis.actuationBoxFront_mm = [S.bh.x + S.tubeR + 15, min(S.fh.x - S.tubeR - 15, xT12); NaN NaN; NaN NaN];
 % 4 Nov 2026 (v2 export): with Z free the rocker pivot went to Z 412 and the damper eye to Z 322, 266 / 129 mm from the
-% laterals the MR002E macro hangs them on (OPT_FRONT_ROCKER_LAT: rocker lateral on the lower FBHS, damper lateral on the
-% upper FBHS). v2b: each point is held BELOW its tube (the MR002E built CAD: rocker 28.0 mm, damper eye 22.2 mm under the
-% tube centreline) at the SimSuite tab window from the tube surface (buildTolerance().tab = [16 23] mm, M8 rod-end window
-% +-2 build), measured at the point's own X along the sloped FBHS support (rankedActuationVariables .pivotLine / .damperLine).
+% laterals the MR002E macro hangs them on. v2c held each point BELOW its tube at the tab window from the tube surface
+% (buildTolerance().tab = [16 23] mm) measured at the point's own X along the sloped FBHS (rankedActuationVariables
+% .pivotLine / .damperLine) - with the rocker on the lower FBHS that gave ~450 mm levers. v3 (user 4 Nov: bulkhead forward
+% + rack above the pedal box): pivot AND damper eye hang under the UPPER FBHS (macro OPT_FRONT_ROCKER_UP), rocker levers
+% <= 100 mm, clear of the pedal box envelope and the rack by the 15 mm team clearance.
+%   lever cap 100 mm: published FSAE rocker 65 / 50 mm arms (ICMIME 2019 AM-1, Rm 1.3); the TTX25 57 mm stroke at the
+%   <= 70 deg rocker sweep (evaluateActuationR) needs >= 57 / (2 sin 35 deg) = 50 mm on the damper arm, so 100 mm is about
+%   2x the kinematic minimum - a compact, stiff rocker that still leaves the solver room
 tabW = buildTolerance().tab; off = -(S.tubeR + fliplr(tabW));
-car.chassis.actuationPointZFront_mm = struct('pivot', off, 'pivotLine', [S.bh.x, S.bh.z0, S.fh.x, S.fh.baseZ], ...
-    'damperChassis', off, 'damperLine', [S.bh.x, S.bh.z1, S.fh.x, 412]);   % FUP_Z 412 (cad/exportFrameVariables.m)
+upLine = [S.bh.x, S.bh.z1, S.fh.x, 412];   % FUP_Z 412 (cad/exportFrameVariables.m)
+car.chassis.actuationPointZFront_mm = struct('pivot', off, 'pivotLine', upLine, 'damperChassis', off, 'damperLine', upLine);
+ko = struct('rockerLeverMax', 100, 'keepOutClearance', 15, 'rackR', 11.25);   % Narrco collar R11.25
+if isfield(S, 'pedalEnv'), ko.keepOutBoxes = {S.pedalEnv}; end
+car.chassis.actuationKeepOutFront = ko;
+car.chassis.actuationKeepOutRear = struct('rockerLeverMax', 100);
 car.design.apexAngleRange_deg = [55 78];
 % Ohlins TTX25: lengths / stroke stay the data-sheet values in carDefault (200 / 57 / 143, user 3 Nov 2026); the team STEP
 % (Ohlins_TTX25_Shock_50mm.STEP) supplies the packaging envelope below

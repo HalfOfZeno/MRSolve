@@ -93,6 +93,9 @@ rows = add(rows, 'Toes below the structural tubing', 'T.1.3.2', fhbZ(toe(1)) - r
 zLo = @(x) S.bh.z0 + (S.fh.baseZ - S.bh.z0) * (x - S.bh.x) / (S.fh.x - S.bh.x);
 rows = add(rows, 'Heel above the lower front-bulkhead support', 'packaging', S.driver.foot(2) - (zLo(S.driver.foot(1)) + r), 0, '>=', 0, 'pack', 'the foot cannot sit inside the tube (STEP heel point)');
 rows = add(rows, 'Feet behind the front bulkhead', 'packaging', toe(1) - (S.bh.x + r), 0, '>=', 0, 'pack', '');
+if isfield(S, 'pedalEnv')
+    rows = add(rows, 'Pedal box + master cylinders (envelope) behind the front-bulkhead structure', 'F.8.6.3 / FS T 3.20.1', S.pedalEnv(1, 1) - (S.bh.x + r), 25, '>=', 0, 'gate', 'team pedal box 240 x 330 x 230 + 20 mm envelope, pads at the Percy toe');
+end
 % --- FS Rules 2027 (FS Alpe Adria, user 3 Nov 2026): rows that differ from / add to FSAE 2027 ----------------------------
 rows = add(rows, 'Percy hip centre to pedal face (toe point until the pedal box)', 'FS T 4.3.4', norm(toe - S.driver.hip), 915, 'info', 0, 'info', 'gate once the pedal-box face is known');
 rows = add(rows, 'FH bracing: 2 straight tubes >= 100 mm apart at the FH (side view)', 'FS T 3.12.1', NaN, 100, 'info', 0, 'info', 'CAD requirement');

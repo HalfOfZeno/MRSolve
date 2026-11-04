@@ -24,6 +24,20 @@ d.tyreClearance = tyreClearanceR(c, pose, {pose.PO, pose.RP});
 n = cross(c.lower.mr - c.lower.mf, c.lower.bj - c.lower.mf);
 armOffset = abs((c.pushrod.outer - c.lower.mf) * n.') / norm(n);
 inside = [c.rocker.p1; c.rocker.p2; c.rocker.pushrod; c.rocker.damper; c.damper.chassis];
+% 4 Nov 2026 (MR003): rocker lever cap and packaging keep-outs, static (ride) position. Points sampled along the rocker
+% edges, the damper and the pushrod; boxes = rp.keepOutBoxes {[xmin xmax; ymin ymax; zmin zmax], ...} (pedal box), the rack
+% = a cylinder through c.tie.inner and its mirror (radius rp.rackR). Clearance rp.keepOutClearance (team 15 mm).
+leverMax = getfield_or(rp, 'rockerLeverMax', inf); cl = getfield_or(rp, 'keepOutClearance', 15);
+ko = -1;   % no keep-outs: inactive
+kb = getfield_or(rp, 'keepOutBoxes', {});
+if ~isempty(kb) || isfield(rp, 'rackR')
+    s = linspace(0, 1, 6).';
+    seg = @(a, b) a + s .* (b - a);
+    P = [seg(c.rocker.p1, c.rocker.pushrod); seg(c.rocker.p1, c.rocker.damper); seg(c.rocker.pushrod, c.rocker.damper); ...
+         seg(c.rocker.damper, c.damper.chassis); seg(c.pushrod.outer, c.rocker.pushrod)];
+    for b = 1:numel(kb), ko = max(ko, max(cl - boxDistance(P, kb{b}))); end
+    if isfield(rp, 'rackR'), ko = max(ko, max(cl + rp.rackR - segDist(P, c.tie.inner, c.tie.inner .* [1 -1 1]))); end
+end
 g = [sum(~pose.valid)
      abs(L(i0) - rideLength) - 0.5
      rp.minUsableTravel - d.usableTravel
@@ -39,7 +53,22 @@ g = [sum(~pose.valid)
      10 - clearArm
      rp.tyreClearance - d.tyreClearance
      armOffset - 30
-     cockpitIntrusionR(inside, rp)];
+     cockpitIntrusionR(inside, rp)
+     [lever(c.rocker.pushrod); lever(c.rocker.damper)] - leverMax
+     ko];
+end
+
+function d = boxDistance(P, B)
+% signed distance from points P (Nx3) to an axis-aligned box B = [lo hi] per row (negative inside)
+lo = B(:, 1).'; hi = B(:, 2).';
+out = max(max(lo - P, P - hi), 0); d = sqrt(sum(out.^2, 2));
+inside = all(P >= lo & P <= hi, 2);
+d(inside) = -min(min(P(inside, :) - lo, hi - P(inside, :)), [], 2);
+end
+
+function d = segDist(P, a, b)
+ab = b - a; t = min(max(((P - a) * ab.') / (ab * ab.'), 0), 1);
+d = sqrt(sum((P - (a + t .* ab)).^2, 2));
 end
 
 function z = travelAt(L, zs, level)

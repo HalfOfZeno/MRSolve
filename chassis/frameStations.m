@@ -35,6 +35,15 @@ S.driver = structfun(@(p) p, B.driver, 'UniformOutput', false);
 for f = {'hip', 'sh', 'head', 'knee', 'foot', 'toe'}, S.driver.(f{1}) = sh2(B.driver.(f{1})); end
 S.sw = struct('top', sh2(B.sw.top), 'bot', sh2(B.sw.bot), 'rimR', B.sw.rimR);
 S.bh = B.bh; S.bh.x = B.bh.x + d;
+% pedal box (4 Nov 2026, team floor-mount 3-pedal box, car/carMR003.m brakes.pedalBox_mm): pads at the Percy toe point,
+% box + master cylinders forward of it, base on the heel floor. FSAE F.8.6.3 / FS T 3.20.1: pedals and MCs >= 25 mm
+% behind all front-bulkhead structure -> the bulkhead moves forward when the cockpit block alone would not leave room.
+pb = getfield_or(B, 'pedalBox', []);
+if isstruct(pb)
+    t = S.driver.toe; o = pb.oversize;
+    S.pedalEnv = [t(1) - pb.depth - o, t(1) + o; -(pb.width / 2 + o), pb.width / 2 + o; S.driver.foot(2), S.driver.foot(2) + pb.height + o];
+    S.bh.x = min(S.bh.x, S.pedalEnv(1, 1) - pb.clearance - B.tubeR);
+end
 S.fh = B.fh; S.fh.x = B.fh.x + d + dFH;
 S.fh.topSurf = [S.fh.x, B.fh.topZ + B.tubeR];
 % main hoop (same lean-plane construction as MR002_build_car_D.bas)
