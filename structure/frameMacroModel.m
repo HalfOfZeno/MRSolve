@@ -154,10 +154,15 @@ if GO('OPT_HR', 0) ~= 0
 end
 lat(MHXf(mzt), mhy, mzt, 'shoulder-harness bar', 'hoop', 'F.3.2.1.k shoulder harness mounting bar', true);
 add([MHXf(bz) MHYf(bz) bz], PT, 'MH brace', 'impact', 'F.3.2.1.h Main Hoop bracing', true);
-add(PB, PT, 'rear post', 'support', 'F.3.2.1.i MH bracing support', true);
-add(M1, PB, 'rear lower rail', 'support', 'F.3.2.1.i MH bracing support', true);
-add(PT, M8, 'rear upper rail', 'support', 'F.3.2.1.i MH bracing support', true);
-add(M8, PB, 'rear diagonal', 'support', 'F.3.2.1.i MH bracing support (triangulation)', true);
+% OPT_REAR_BOX_FREE (4 Nov 2026, MR005-F): FS T 3.11.5 needs only a node-to-node triangulated support from the brace foot PT
+% back to M1 and M8 (rules/frameViewTriangulation), so the four-member box is one solution, not the rule: its members become
+% removable and a PT-M1 diagonal is offered; optimizeFrameMembers keeps whatever the side-view test and the loads need
+rbFree = GO('OPT_REAR_BOX_FREE', 0) ~= 0;
+add(PB, PT, 'rear post', 'support', 'F.3.2.1.i MH bracing support', ~rbFree);
+add(M1, PB, 'rear lower rail', 'support', 'F.3.2.1.i MH bracing support', ~rbFree);
+add(PT, M8, 'rear upper rail', 'support', 'F.3.2.1.i MH bracing support', ~rbFree);
+add(M8, PB, 'rear diagonal', 'support', 'F.3.2.1.i MH bracing support (triangulation)', ~rbFree);
+if rbFree, add(M1, PT, 'rear support diagonal', 'support', 'FS T 3.11.5 MH bracing support (PT to M1)', false); end
 if isFS, add([MHXf(mzt) mhy mzt], PT, 'harness-bar strut', 'impact', 'FS T 3.2.1 restraint harness attachment (shoulder bar bracing, T 5.5)', true);
 else, add([MHXf(mzt) mhy mzt], PT, 'harness-bar strut', 'support', 'F.3.2.1.l shoulder harness bar bracing', true); end
 if GO('OPT_LPSTRUT', 1) ~= 0
@@ -178,7 +183,7 @@ else
 end
 lat(px, py, sisz, 'rear base lateral', 'structural', 'F.3.2.1.o structural', false);
 lat(px, py, G('ENG_LAT_R_Z'), 'rear engine lateral', 'mount', 'engine mount (F.3.3)', false);
-lat(px, py, pzt, 'rear top lateral', 'support', 'F.3.2.1.i MH bracing support (brace-end tie)', true);
+lat(px, py, pzt, 'rear top lateral', 'support', 'F.3.2.1.i MH bracing support (brace-end tie)', ~rbFree);
 % ---------------- engine mount runs (outboard); the crankcase ties the four lugs ----------------
 EA = [G('ENG_A_X') G('ENG_A_Y') G('ENG_A_Z')]; EB = [G('ENG_B_X') G('ENG_B_Y') G('ENG_B_Z')];
 EC = [G('ENG_C_X') G('ENG_C_Y') G('ENG_C_Z')]; ED = [G('ENG_D_X') G('ENG_D_Y') G('ENG_D_Z')];
@@ -203,7 +208,8 @@ if GO('OPT_REAR_DAMPER_BRIDGE', 0) ~= 0
 end
 % ---------------- load points ----------------
 lp = struct();
-pk = {'FLFAI', 'FUFAI', 'FLRAI', 'FURAI', 'RLFAI', 'RUFAI', 'RLRAI', 'RURAI', 'RTLI', 'TRI', 'FBCP', 'FDCP', 'RBCP', 'RDCP'};
+pk = {'FLFAI', 'FUFAI', 'FLRAI', 'FURAI', 'RLFAI', 'RUFAI', 'RLRAI', 'RURAI', 'RTLI', 'TRI', 'FBCP', 'FDCP', 'RBCP', 'RDCP', ...
+      'AFWU', 'AFWL', 'ARWU', 'ARWL'};   % aero pickups (MR005-F): front / rear wing upper + lower mounts
 for k = 1:numel(pk), n = pk{k}; if isfield(V, [n '_X']), lp.(n) = [G([n '_X']) G([n '_Y']) G([n '_Z'])]; end, end
 lp.ENG = {EA, EB, EC, ED};
 if isfield(V, 'ENG_CG_X'), lp.ENG_CG = [G('ENG_CG_X') G('ENG_CG_Y') G('ENG_CG_Z')]; end

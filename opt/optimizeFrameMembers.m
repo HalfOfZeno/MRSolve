@@ -111,7 +111,7 @@ R.Kcar_NmPerDeg = Kscale * R.K_NmPerDeg; R.Kscale = Kscale;
 R.settings = st; R.settings.pointsPerKg = cm; R.settings.pointsPerNmPerDeg = cK; R.settings.maxSkus = maxSkus;
 R.snaps = getfield_or(FM, 'snaps', table());
 if ~isempty(braceTable)
-    on = ismember(braceTable.pair, grp(gOpt & best.sel > 0)); R.braces = braceTable(on, :); R.braceCandidates = braceTable;
+    on = ismember(braceTable.pair, grp(best.sel > 0)); R.braces = braceTable(on, :); R.braceCandidates = braceTable;   % adopted optional braces AND forced pickup-node mounts (MR005-F)
 else
     R.braces = table(); R.braceCandidates = table();
 end
@@ -154,12 +154,21 @@ R.FM = FM;
                 hostBad = stuck | upsized;
                 cands = find(gOpt & ~en & gHost > 0); cands = cands(arrayfun(@(cg) any(hostBad(gHostList{cg})), cands));
                 bestC = 0; bS = stuck; bP = P; bst = [];
+                ov = @(r, b, s) sum(max(0, max(r(s > 0 & ~isEngG), b(s > 0 & ~isEngG)) - 1));   % total overload of the active members
+                bOv = ov(ratio, bratio, sel); lim0 = limits(ratio, bratio, sel);
                 for cg = cands'
                     en2 = en; en2(cg) = true;
                     [s2, P2, FE2, r2, b2, g2, k2] = fullyStressed(startSel(en2), cat, allowed);
                     if ~FE2.ok, continue, end
-                    if better(k2, P2, bS, bP + 1e-3) && admissible(r2, b2, s2, limits(ratio, bratio, sel))   % 4 Nov 2026 review
-                        bestC = cg; bS = k2; bP = P2; bst = {s2, P2, FE2, r2, b2, g2, k2};
+                    % (MR005-F) a member that passes must keep passing; a stuck member may move as long as the TOTAL overload
+                    % falls - the old "no member may rise" rule rejected every brace once a few members were stuck (one more stuck
+                    % member always rose a little), so no brace was ever adopted in MR005
+                    actP = s2 > 0 & ~isEngG & lim0 <= 1; adm2 = all(max(r2(actP), b2(actP)) <= 1 + 1e-6); ov2 = ov(r2, b2, s2);
+                    if dbg, fprintf('[%s] cand %s: stuck %d -> %d (%s), P %.3f -> %.3f, admissible %d\n', fam, grp{cg}, nnz(stuck), nnz(k2), strjoin(grp(k2)', ','), P, P2, adm2); end
+                    imp = nnz(k2) < nnz(bS) || (nnz(k2) == nnz(bS) && (ov2 < bOv - 0.01 || (abs(ov2 - bOv) <= 0.01 && P2 > bP + 1e-3)));
+                    if dbg, fprintf('      overload %.3f -> %.3f, improves %d\n', bOv, ov2, imp); end
+                    if imp && adm2
+                        bestC = cg; bS = k2; bP = P2; bst = {s2, P2, FE2, r2, b2, g2, k2}; bOv = ov2;
                     end
                 end
                 if bestC == 0, break, end
@@ -172,10 +181,14 @@ R.FM = FM;
         pointsSweep(6);
         % (4) topology: remove members no rule needs and no load sits on, when that pays
         if getfield_or(opts, 'topology', true)
-            for gg = find(gRemovable & ~gLoaded & ~isEngG & ~gOpt)'
+            % opts.topologyLoaded (4 Nov 2026, MR005-F, pickup-first): a member carrying pickups may go once its load points
+            % are held by braces (the FE then has no mechanism and every ratio stays admissible); opts.viewCheck(FM, active)
+            % must still pass (FS T 3.11.5 side-view triangulation, rules/frameViewTriangulation)
+            topoL = getfield_or(opts, 'topologyLoaded', false); vck = getfield_or(opts, 'viewCheck', []);
+            for gg = find(gRemovable & (~gLoaded | topoL) & ~isEngG & ~gOpt)'
                 t2 = sel; t2(gg) = -1; lim = limits(ratio, bratio, sel);
                 [P2, FE2, r2, b2] = evalSel(t2, cat);
-                if FE2.ok && admissible(r2, b2, t2, lim) && P2 > P + 1e-3
+                if FE2.ok && admissible(r2, b2, t2, lim) && P2 > P + 1e-3 && (isempty(vck) || vck(FM, t2(gid(FM.elMember)) > 0))
                     sel = t2; [P, FE, ratio, bratio, gov] = evalSel(sel, cat);
                     notes{end + 1} = sprintf('removed %s (%s) - check the triangulation it gave in CAD', grp{gg}, gRole{gg}); %#ok<AGROW>
                 end
@@ -531,13 +544,21 @@ if isfield(V, 'DRV_TOE_X') && isfield(V, 'SW_BOT_X')
     kos{end + 1} = [V.DRV_TOE_X + 100, V.SW_BOT_X; -175, 175; g('SIS_LO_Z', 83), g('SIS_LO_Z', 83) + 350] + [-1 1] * (r + 15);
 end
 ls = getfield_or(bo, 'linkSegs', zeros(0, 7));
-    function okP = placeable(pa, pb)
+% pickup-first options (4 Nov 2026, MR005-F; handoff 5.3): engine bosses get braces (two tubes per boss holds the
+% block axially; four single tubes are a mechanism held in bending), braces may land on other load-point feet, and the
+% first footExempt mm from a foot are the bracket's own (exempt from keep-outs and the frame-plane rule)
+footEx = getfield_or(bo, 'footExempt', 0); incEng = getfield_or(bo, 'includeEngine', false); toLoad = getfield_or(bo, 'toLoadNodes', false);
+    function okP = placeable(pa, pb, freePlane)
         % (nested: its variable names are kept distinct from the parent's loop variables)
         tS = (0.05:0.05:0.95)'; PP = pa + tS .* (pb - pa); okP = true;   % ~5 % steps, ends included (4 Nov 2026 review)
         for iq = 1:numel(tS)
             pt = PP(iq, :);
-            plane = abs(pt(2)) >= ySide(pt(1)) - 70 || pt(3) <= g('SIS_LO_Z', 83) + 40 || (pt(1) <= xs(2) && (pt(3) >= zRoof(pt(1)) - 40 || pt(3) <= zFloor(pt(1)) + 40)) || pt(1) >= eb(1, 2) + 15;
-            if ~plane || inBox(pt, eb) || inBox(pt, db), okP = false; return, end
+            if nargin < 3, freePlane = false; end
+            if norm(pt - pa) <= footEx, continue, end
+            plane = freePlane || abs(pt(2)) >= ySide(pt(1)) - 70 || pt(3) <= g('SIS_LO_Z', 83) + 40 || (pt(1) <= xs(2) && (pt(3) >= zRoof(pt(1)) - 40 || pt(3) <= zFloor(pt(1)) + 40)) || pt(1) >= eb(1, 2) + 15;
+            % an engine boss's own tubes start ON the crankcase, so the engine's oversized bounding box cannot apply to
+            % them (freePlane marks them); the diff, shafts, chain and actuation keep-outs still do - CAD checks crankcase clearance
+            if ~plane || (inBox(pt, eb) && ~freePlane) || inBox(pt, db), okP = false; return, end
             for ik = 1:numel(kos), if inBox(pt, kos{ik}) && abs(pt(2)) > 25, okP = false; return, end, end   % |Y| <= 25: template exempt band
             for ih = 1:2, if segD(pt, sh{ih}(1, :), sh{ih}(2, :)) < 50 + r, okP = false; return, end, end
             if segD(pt, ch(1, :), ch(2, :)) < ro + r + 5, okP = false; return, end
@@ -549,10 +570,13 @@ ls = getfield_or(bo, 'linkSegs', zeros(0, 7));
         end
     end
 fn = fieldnames(FM.loadNode); rows = cell(0, 8); added = zeros(0, 2);
+forcedP = getfield_or(bo, 'forced', {});   % load-point name prefixes that get forced pickup-node mounts
+pkNames = fn(~cellfun(@isempty, regexp(fn, '^(FLFAI|FUFAI|FLRAI|FURAI|RLFAI|RUFAI|RLRAI|RURAI|RTLI|TRI)_[LR]$', 'once')));
+pkN = cellfun(@(c) FM.loadNode.(c), pkNames);
 Mt = FM.members;
 for k = 1:numel(fn)
     nmL = fn{k};
-    if endsWith(nmL, '_R') || startsWith(nmL, 'ENG_'), continue, end
+    isEngL = startsWith(nmL, 'ENG_'); if endsWith(nmL, '_R') || strcmp(nmL, 'ENG_CG') || (isEngL && ~incEng), continue, end
     nmR = ''; if endsWith(nmL, '_L'), nmR = [nmL(1:end - 2) '_R']; end
     n = FM.loadNode.(nmL); if host(n) == 0, continue, end
     hm = host(n); atN = unique(em(any(E == n, 2) & ~strcmp(Mt.role(em), 'engine')));
@@ -565,15 +589,72 @@ for k = 1:numel(fn)
         if ~isempty(oj) && min(vecnorm(X(oj, :) - X(n, :), 2, 2)) <= dMin, continue, end
     end
     Fn = zeros(numel(LC), 3); for c = 1:numel(LC), Fn(c, :) = LC(c).F(n, 1:3); end
-    Fm = max(vecnorm(Fn, 2, 2)); if Fm <= 0, continue, end
-    cand = find(jn); cand = cand(~ismember(cand, n) & (sign(X(cand, 2)) == sign(X(n, 2)) | abs(X(cand, 2)) < 30));
+    Fm = max(vecnorm(Fn, 2, 2));
+    % engine bosses carry no nodal load of their own (the engine mass sits on its CG node and reaches the bosses through the
+    % rigid block), so their braces are scored on geometry alone: any axis counts, shorter is better (MR005-F)
+    if Fm <= 0 && isEngL, Fn = eye(3); Fm = 1; end
+    if Fm <= 0, continue, end
+    % FORCED pickup-node mounts (4 Nov 2026, MR005-F, team convention): engine bosses, rocker pivots and damper eyes get
+    % their OWN two tubes landing on suspension-pickup nodes (station junctions as fallback), the pair preferring two nodes
+    % that share a frame member so the mount closes its own triangle. They are always built (not optional), and the old
+    % single host (engine run, rocker / damper lateral) becomes removable through opts.topologyLoaded.
+    isF = ~isempty(forcedP) && any(cellfun(@(pp) startsWith(nmL, pp), forcedP));
+    if isF
+        cF = unique([find(jn); pkN(:)]); cF = cF(cF ~= n);
+        if ~isEngL, cF = cF(sign(X(cF, 2)) == sign(X(n, 2)) | abs(X(cF, 2)) < 30); end
+        scF = -inf(numel(cF), 1);
+        for q = 1:numel(cF)
+            j = cF(q); v = X(j, :) - X(n, :); L = norm(v); if L < Lmin || L > Lmax, continue, end
+            u = v / L; if tubeAngle(X, E, em, Mt.role, j, -u) < angMin, continue, end
+            if ~isEngL && tubeAngle(X, E, em, Mt.role, n, u) < angMin, continue, end
+            if any(all(sort(E, 2) == sort([n j]), 2)), continue, end
+            if ~placeable(X(n, :), X(j, :), isEngL), continue, end
+            scF(q) = max(abs(Fn * u')) / Fm - 0.5 * L / Lmax + 1.0 * ismember(j, pkN);
+        end
+        [ssF, oF] = sort(scF, 'descend'); oF = oF(isfinite(ssF)); oF = oF(1:min(8, numel(oF)));
+        best2 = []; bsc = -inf;
+        for a1 = 1:numel(oF)
+            for a2 = a1 + 1:numel(oF)
+                j1 = cF(oF(a1)); j2 = cF(oF(a2));
+                u1 = (X(j1, :) - X(n, :)) / norm(X(j1, :) - X(n, :)); u2 = (X(j2, :) - X(n, :)) / norm(X(j2, :) - X(n, :));
+                if acosd(min(max(u1 * u2', -1), 1)) < angMin, continue, end
+                shared = any(ismember(unique(em(any(E == j1, 2))), unique(em(any(E == j2, 2)))));
+                s12 = scF(oF(a1)) + scF(oF(a2)) + 0.5 * shared;
+                if s12 > bsc, bsc = s12; best2 = [j1 j2]; end
+            end
+        end
+        if isempty(best2) && ~isempty(oF), best2 = cF(oF(1)); end
+        for q = 1:numel(best2)
+            j = best2(q); base = sprintf('mount %s %d', regexprep(nmL, '_L$', ''), q);
+            pairsF = {n, j, base, 'C'};
+            if ~isempty(nmR)
+                nR = FM.loadNode.(nmR); [dj, jR] = min(vecnorm(X - X(j, :) .* [1 -1 1], 2, 2));
+                if dj <= 2 && placeable(X(nR, :), X(jR, :), false)
+                    pairsF = {n, j, [base '_L'], 'L'; nR, jR, [base '_R'], 'R'};
+                else
+                    pairsF = {n, j, [base '_L'], 'L'};
+                end
+            end
+            for p = 1:size(pairsF, 1)
+                E(end + 1, :) = [pairsF{p, 1} pairsF{p, 2}]; %#ok<AGROW>
+                Mt = [Mt; {pairsF{p, 3}, 'mount', 'pickup-node mount (team convention; F.3.3 / FS T 3.2.5 non-structural allowed)', 'NS', base, pairsF{p, 4}, ...
+                    norm(X(pairsF{p, 2}, :) - X(pairsF{p, 1}, :)), false, false, false, ''}]; %#ok<AGROW>
+                em(end + 1, 1) = height(Mt); added(end + 1, :) = [pairsF{p, 1} pairsF{p, 2}]; %#ok<AGROW>
+            end
+            rows(end + 1, :) = {base, nmL, 'forced', targetName(FM, j), norm(X(j, :) - X(n, :)), scF(cF == j), X(n, :), X(j, :)}; %#ok<AGROW>
+        end
+        continue
+    end
+    cand = find(jn);
+    if toLoad, lnAll = struct2cell(FM.loadNode); lnAll = cellfun(@(c) c(:), lnAll, 'UniformOutput', false); cand = unique([cand; vertcat(lnAll{:})]); end
+    cand = cand(~ismember(cand, n) & (sign(X(cand, 2)) == sign(X(n, 2)) | abs(X(cand, 2)) < 30));
     cand = cand(arrayfun(@(jj) ~any(ismember(unique(em(any(E == jj, 2))), atN)) || jn(n), cand));   % another member (or any, from a node)
     sc = -inf(numel(cand), 1);
     for q = 1:numel(cand)
         j = cand(q); v = X(j, :) - X(n, :); L = norm(v); if L < Lmin || L > Lmax, continue, end
         u = v / L; if tubeAngle(X, E, em, Mt.role, n, u) < angMin || tubeAngle(X, E, em, Mt.role, j, -u) < angMin, continue, end
         if any(all(sort(E, 2) == sort([n j]), 2)), continue, end
-        if ~placeable(X(n, :), X(j, :)), continue, end
+        if ~placeable(X(n, :), X(j, :), isEngL), continue, end
         sc(q) = max(abs(Fn * u')) / Fm - 0.5 * L / Lmax;
     end
     % a lateral between the left and right load points (carries the pickups' Y loads axially)

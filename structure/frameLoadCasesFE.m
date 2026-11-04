@@ -86,6 +86,9 @@ for ic = 1:numel(LCs)
             Tc = Tw / (pdR / 2 / 1000); chainN = max(chainN, Tc);
             F = addChain(FM, F, Tc, car);
         end
+        % wing downforce + drag at the aero pickups at this case's speed (MR005-F): the tyre loads already carry the
+        % downforce, so the frame now sees where it enters as well as where it leaves
+        if isfield(c, 'V_mps') && c.V_mps > 0, F = aeroMountLoads(car, FM, c.V_mps, F); end
         LC(end + 1) = struct('name', nm, 'F', F, 'kind', c.kind); %#ok<AGROW>   % kind: 'ggv' (recurring) | 'design' (rare)
     end
 end

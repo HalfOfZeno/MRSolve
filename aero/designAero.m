@@ -2,7 +2,7 @@ function D = designAero(car, opts)
 %DESIGNAERO Let the lap-time solver set the aero DESIGN TARGETS before any
 % CFD exists (24 Oct 2026): how much downforce is worth having, at what
 % drag price, where the centre of pressure must sit, and what wing sizes
-% that implies inside the FSAE 2027 T.7 envelope.
+% that implies inside the aero envelope of car.rules.ruleset (FS 2027 T 8.2 by default, FSAE 2027 T.7).
 %
 %   D = designAero(car)            D = designAero(car, opts)
 %   opts.ClA      grid of lift-area to test, m^2 (default 0:0.5:4)
@@ -85,6 +85,20 @@ if robust && isfield(car.tires, 'unc')
 end
 % --- 4. wing sizing inside T.7 -----------------------------------------------
 g = car.geometry; tw = g.tireSectionWidth_m;
+rs = getfield_or(getfield_or(car, 'rules', struct()), 'ruleset', 'FS2027');
+if strcmpi(rs, 'FS2027')
+    % FS 2027 T 8.2 (4 Nov 2026): devices below the tyre tops, rearward of the front tyres' leading edge, inside the outboard
+    % tyre planes (T 8.2.2 a); between 700 and 1100 mm the rear wing may reach the OUTSIDE of the rear tyres (T 8.2.2 c), so
+    % the FS rear wing spans the outer faces, not the inner (FSAE T.7.3.3 Rear Aero Zone): ~+35 % span; rear tyre top to
+    % 700 mm: 150 mm inboard of the rear tyres' inner faces (T 8.2.2 b). Front wing: no explicit width limit ahead of the
+    % leading edge in T 8.2.2 - the outer faces of the front tyres are kept (T 2.1 positioning may restrict further).
+    box.frontWidth_m = g.trackFront_m + tw;  box.rearWidth_m = g.trackRear_m + tw;
+    box.frontMaxAhead_m = 0.700;  box.rearMaxBehind_m = 0.250;              % T 8.2.3
+    box.rearMaxHeight_m = 1.100;  box.rearFullSpanMinHeight_m = 0.700;     % T 8.2.1 b, T 8.2.2 c
+    box.frontOutboardMaxHeight_m = 0.350;                                   % T 8.2.1 a: ahead of the front tyres' leading edge
+    box.otherMaxHeight_m = 2 * getfield_or(g, 'tireRadius_m', 0.2615);   % T 8.2.1 c: below the tyre tops (20.0 in OD)
+    cite = struct('ahead', 'T 8.2.3', 'behind', 'T 8.2.3', 'rearH', 'T 8.2.1', 'frontH', 'T 8.2.1'); 
+else
 box.frontWidth_m = g.trackFront_m + tw;            % T.7.6.1 outer faces of the front tyres
 box.rearWidth_m  = g.trackRear_m - tw;             % T.7.3.3 / T.7.6.3 inner faces of the rear tyres (Rear Aero Zone)
 box.frontMaxAhead_m = 0.700;                       % T.7.5.a ahead of the front tyres
@@ -92,6 +106,8 @@ box.rearMaxBehind_m = 0.250;                       % T.7.5.b behind the rear tyr
 box.rearMaxHeight_m = 1.200;                       % T.7.7.1.a
 box.frontOutboardMaxHeight_m = 0.250;              % T.7.7.1.c outboard of the inner tyre planes, ahead of the axle
 box.otherMaxHeight_m = 0.500;                      % T.7.7.1.b
+    cite = struct('ahead', 'T.7.5.a', 'behind', 'T.7.5.b', 'rearH', 'T.7.7.1.a', 'frontH', 'T.7.7.1.c');
+end
 CL3D_front = getfield_or(opts, 'CL3D_front', 2.8); % multi-element, in ground effect, endplated (Katz ch. 6)
 CL3D_rear  = getfield_or(opts, 'CL3D_rear', 2.4);  % multi-element, free stream, endplated
 CL3D_floor = getfield_or(opts, 'CL3D_floor', 0.8); % undertray + diffuser per m^2 of plan area (conservative without CFD)
@@ -114,10 +130,10 @@ W.floor = struct('ClA_m2', floorClA, 'area_m2', floorArea, 'CoP', floorCoP);
 W.totalClA = cla; W.CoP = cop; W.CdA_target = CdA_body + cla / LD(jmid); W.LD_assumed = LD(jmid);
 W.rulesBox = box;
 W.checks = { ...
-    'front wing chord <= 700 mm ahead of tyre (T.7.5.a)', W.frontWing.chord_m <= box.frontMaxAhead_m; ...
-    'rear wing chord fits 250 mm overhang + wheelbase space (T.7.5.b)', W.rearWing.chord_m <= box.rearMaxBehind_m + 0.60; ...
-    'rear wing height <= 1200 mm (T.7.7.1.a)', true; ...
-    'front wing outboard height <= 250 mm (T.7.7.1.c)', true};
+    sprintf('front wing chord <= 700 mm ahead of tyre (%s)', cite.ahead), W.frontWing.chord_m <= box.frontMaxAhead_m; ...
+    sprintf('rear wing chord fits 250 mm overhang + wheelbase space (%s)', cite.behind), W.rearWing.chord_m <= box.rearMaxBehind_m + 0.60; ...
+    sprintf('rear wing height <= %.0f mm (%s)', 1000 * box.rearMaxHeight_m, cite.rearH), true; ...
+    sprintf('front wing height ahead of the tyres <= %.0f mm (%s)', 1000 * box.frontOutboardMaxHeight_m, cite.frontH), true};
 D.wings = W;
 D.lines = {
     sprintf('Downforce knee: ClA = %.1f m^2 at L/D %.1f (points %.0f vs %.0f with no wings); T.7 box can deliver ~%.1f (front %.1f + rear %.1f + floor %.1f) -> TARGET ClA %.1f', D.kneeClA, LD(jmid), max(P(:, jmid)), P(1, jmid), D.achievableClA.total, maxFront, maxRear, maxFloor, cla)
@@ -133,7 +149,7 @@ D.howTo = {
     'Multi-element wings with slotted flaps: main plane at low AoA, the slot re-energises the flap - less drag per unit downforce than a single element (Smith ch. 4).'
     'Endplates extending >= 3x chord thickness BELOW the lower surface: induced drag is the dominant drag of a span-limited wing (Smith; Katz: effective aspect ratio).'
     sprintf('Front wing in ground effect: lift rises as h/c falls until it stalls near the ground - size it at the static ride height %.0f mm and verify the map (Katz ch. 6/7).', getfield_or(car.aero, 'rideHeightFront_mm', 35))
-    sprintf('Rear wing cantilevered behind the rear axle, high (<= %.0f mm, T.7.7.1.a) in clean air: more downforce at lower AoA and a lever arm over the rear tyres - the way to CoP %.2f without an oversized element (Smith, Cantilevered wings).', 1000 * box.rearMaxHeight_m, cop)
+    sprintf('Rear wing cantilevered behind the rear axle, high (<= %.0f mm, %s) in clean air: more downforce at lower AoA and a lever arm over the rear tyres - the way to CoP %.2f without an oversized element (Smith, Cantilevered wings).', 1000 * box.rearMaxHeight_m, cite.rearH, cop)
     sprintf('Undertray + diffuser for the floor share (%.1f m^2): the highest L/D device on the car; it also moves CoP rearward with speed (Katz ch. 7).', floorClA)
     'Gurney flap <= 6 mm on the flap trailing edge for cheap extra CL; no ledge on the underside (Smith, Indy angle iron).'
     'Balance with speed: the front wing''s ground effect grows faster than the rear''s, so arrange the rear downforce to rise slightly faster (Smith, Downforce balance) - designAero''s balanceDriftCoP is the check.'

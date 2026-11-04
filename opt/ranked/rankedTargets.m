@@ -114,6 +114,19 @@ for axle = {'front', 'rear'}
         ib = find(strcmp(cellfun(@(c) c.metric, T.(a).corner, 'UniformOutput', false), 'bumpSteer'), 1);
         T.(a).corner = [T.(a).corner(ib); T.(a).corner([1:ib-1, ib+1:end])];
     end
+    % car.design.bandsFirst (cellstr of axles, default {}; 4 Nov 2026, MR005-F): the kinematic bands rank AHEAD of
+    % roll camber and are held. Without a ranking file roll camber (floor 0) went first; minimising it shortens the
+    % front-view swing arm and lifts the roll centre (MR005 design A front: RC 169 mm vs the 25-50 band). Order kept:
+    % bump steer (if first), RC, trail, Ackermann, KPI, scrub, caster, anti, then roll camber, then RC migration.
+    if any(strcmp(getfield_or(car.design, 'bandsFirst', {}), a))
+        names = cellfun(@(c) c.metric, T.(a).corner, 'UniformOutput', false);
+        pri = {'bumpSteer', 'rcHeight', 'trail', 'ackermann', 'kpi', 'scrub', 'caster', 'anti', 'rollCamber', 'rcMigration'};
+        [~, ord] = ismember(pri, names); ord = ord(ord > 0); rst = setdiff(1:numel(names), ord, 'stable');
+        T.(a).corner = T.(a).corner([ord rst]);
+        for q = 1:numel(T.(a).corner)
+            if any(strcmp(T.(a).corner{q}.metric, {'rcHeight', 'trail', 'ackermann', 'kpi', 'scrub', 'caster', 'anti'})), T.(a).corner{q}.hold = true; end
+        end
+    end
     % car.design.holdBumpSteer (default false): the joint polish keeps bump steer within its achieved error +
     % tolerance instead of trading it (MR003 v3 generic: 0.51 -> 0.73 deg RMS in the polish)
     if getfield_or(car.design, 'holdBumpSteer', false)
