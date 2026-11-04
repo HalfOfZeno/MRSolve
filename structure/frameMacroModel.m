@@ -152,8 +152,14 @@ if GO('OPT_LPSTRUT', 1) ~= 0
 end
 tx = G('RTLI_X');
 if dmode
-    tzd = M8(3) + (PB(3) - M8(3)) * ((tx - M8(1)) / (px - M8(1)));
-    add([tx yAt(tx, M1(1), mhy, px, py) sisz], [tx yAt(tx, M1(1), mhy, px, py) tzd], 'toe-link post', 'mount', 'toe-link mount (F.3.3)', false);
+    ty = yAt(tx, M1(1), mhy, px, py);
+    if tx < M8(1)
+        % CAD rev E (cad/MR004_build_car_E.bas): ahead of the Main Hoop upper-SIS node the post top lands on the Upper SIS
+        add([tx ty sisz], lerp(F8, M8, (tx - F8(1)) / (M8(1) - F8(1))), 'toe-link post', 'mount', 'toe-link mount (F.3.3)', false);
+    else
+        tzd = M8(3) + (PB(3) - M8(3)) * ((tx - M8(1)) / (px - M8(1)));
+        add([tx ty sisz], [tx yAt(tx, M8(1), mhy, px, py) tzd], 'toe-link post', 'mount', 'toe-link mount (F.3.3)', false);
+    end
 else
     add([G('RTLI_X') G('RTLI_Y') G('RTLI_Z')], [tx yAt(tx, M1(1), mhy, px, py) sisz], 'toe-link strut', 'mount', 'toe-link mount (F.3.3)', false);
 end
@@ -170,6 +176,12 @@ one(EC, [px G('ENG_C_TY') erz], 'engine mount C', 'mount', 'engine mount (F.3.3)
 one(ED, [px G('ENG_D_TY') erz], 'engine mount D', 'mount', 'engine mount (F.3.3)', false);
 eng = {EA, EB; EA, EC; EA, ED; EB, EC; EB, ED; EC, ED};
 for k = 1:size(eng, 1), one(eng{k, 1}, eng{k, 2}, 'engine block', 'engine', 'CBR600RR crankcase (rigid tie)', false); end
+% rear damper bridge (MR004, car/carMR004.m): a lateral between the engine-mount runs C / D at ENG_LAT_R_Z, at the rear
+% damper eyes' X (RDB_X), behind the engine envelope - the rear damper eyes hang under it
+if GO('OPT_REAR_DAMPER_BRIDGE', 0) ~= 0
+    xb = G('RDB_X'); ecT = [px G('ENG_C_TY') erz]; edT = [px G('ENG_D_TY') erz];
+    one(lerp(EC, ecT, (xb - EC(1)) / (ecT(1) - EC(1))), lerp(ED, edT, (xb - ED(1)) / (edT(1) - ED(1))), 'rear damper bridge', 'mount', 'rear damper mount (F.3.3)', false);
+end
 % ---------------- load points ----------------
 lp = struct();
 pk = {'FLFAI', 'FUFAI', 'FLRAI', 'FURAI', 'RLFAI', 'RUFAI', 'RLRAI', 'RURAI', 'RTLI', 'TRI', 'FBCP', 'FDCP', 'RBCP', 'RDCP'};
@@ -205,9 +217,19 @@ for k = 1:numel(fn)
         for q = 1:4, loadFoot.(L{q}) = lp.ENG{q}; loadPoint.(L{q}) = lp.ENG{q}; end
         continue
     end
-    if strcmp(nm, 'DIFF')   % diff carriers on both rear posts at the diff height
+    if strcmp(nm, 'DIFF')
         p = lp.DIFF;
-        for s2 = [1 -1]
+        if getOpt(V, 'OPT_DIFF_NODES', 0) ~= 0
+            % MR004: the diff-carrier structure delivers the chain pull into the rear-post NODES (base lateral and rear
+            % engine lateral) - the requirement the carrier plates are designed to (frameLoadCasesFE splits by height)
+            for s2 = [1 -1]
+                sf = '_L'; if s2 < 0, sf = '_R'; end
+                loadFoot.(['DIFF' sf]) = [V.POST_X, s2 * V.POST_Y, V.SIS_LO_Z]; loadPoint.(['DIFF' sf]) = p;
+                loadFoot.(['DIFFU' sf]) = [V.POST_X, s2 * V.POST_Y, V.ENG_LAT_R_Z]; loadPoint.(['DIFFU' sf]) = p;
+            end
+            continue
+        end
+        for s2 = [1 -1]   % MR003: diff carriers on both rear posts at the diff height
             f = [V.POST_X, s2 * V.POST_Y, p(3)]; X(end + 1, :) = f; %#ok<AGROW>
             if s2 > 0, n2 = 'DIFF_L'; else, n2 = 'DIFF_R'; end
             loadFoot.(n2) = f; loadPoint.(n2) = p;

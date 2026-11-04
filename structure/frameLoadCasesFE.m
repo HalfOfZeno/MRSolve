@@ -7,7 +7,7 @@ function [LC, mN, info] = frameLoadCasesFE(car, FM, opts)
 %
 %   [LC, mN, info] = frameLoadCasesFE(car, FM)
 %   [LC, mN, info] = frameLoadCasesFE(car, FM, opts)   opts.cases (a loadCases output to reuse)
-%   LC   struct array: .name, .F (nodes x 6: N, N mm)
+%   LC   struct array: .name, .F (nodes x 6: N, N mm), .kind ('ggv' = recurring lap-sim peak, 'design' = rare bump / curb)
 %   mN   nodes x 1 lumped mass (kg) of the sprung car minus the frame tubes (the FE adds those)
 %   info .pickups table (case, pickup, |F|), .chain_N
 % Corners: the ggv cases are LEFT turns / straight line (the right corner is the outer / mirrored wheel); the design
@@ -22,7 +22,7 @@ cor = struct('F', struct('hp', hpF, 'd', deriveCornerGeometry(hpF), 'sweep', car
 pivF = {'upperFront', 'FUFAI'; 'upperRear', 'FURAI'; 'lowerFront', 'FLFAI'; 'lowerRear', 'FLRAI'; 'tieRodInner', 'TRI'; 'rockerPivot', 'FBCP'; 'damperChassis', 'FDCP'};
 pivR = {'upperFront', 'RUFAI'; 'upperRear', 'RURAI'; 'lowerFront', 'RLFAI'; 'lowerRear', 'RLRAI'; 'tieRodInner', 'RTLI'; 'rockerPivot', 'RBCP'; 'damperChassis', 'RDCP'};
 nN = size(FM.X, 1);
-LC = struct('name', {}, 'F', {}); rows = cell(0, 3); chainN = 0;
+LC = struct('name', {}, 'F', {}, 'kind', {}); rows = cell(0, 3); chainN = 0;
 staticFz = LCs(1).staticFz;
 for ic = 1:numel(LCs)
     c = LCs(ic);
@@ -64,11 +64,23 @@ for ic = 1:numel(LCs)
             spr = [FM.V.SPR_X FM.V.SPR_Y FM.V.SPR_Z]; dif = FM.loadPoint.DIFF_L;
             u = (spr - dif) .* [1 0 1]; u = u / norm(u);
             wR = (FM.V.POST_Y - spr(2)) / (2 * FM.V.POST_Y); wL = 1 - wR;   % the chain plane is nearer the right post
-            nL = FM.loadNode.DIFF_L; nR = FM.loadNode.DIFF_R;
-            F(nL, 1:3) = F(nL, 1:3) + wL * Tc * u; F(nR, 1:3) = F(nR, 1:3) + wR * Tc * u;
+            if isfield(FM.loadNode, 'DIFFU_L')
+                % carrier structure to the post nodes (MR004 OPT_DIFF_NODES): lever split by height between the base
+                % node and the rear-engine-lateral node
+                zl = FM.loadFoot.DIFF_L(3); zu = FM.loadFoot.DIFFU_L(3); zd = FM.loadPoint.DIFF_L(3);
+                wU = min(max((zd - zl) / (zu - zl), 0), 1); wLo = 1 - wU;
+                for sd = {'L', 'R'}
+                    w = wL; if strcmp(sd{1}, 'R'), w = wR; end
+                    n1 = FM.loadNode.(['DIFF_' sd{1}]); n2 = FM.loadNode.(['DIFFU_' sd{1}]);
+                    F(n1, 1:3) = F(n1, 1:3) + wLo * w * Tc * u; F(n2, 1:3) = F(n2, 1:3) + wU * w * Tc * u;
+                end
+            else
+                nL = FM.loadNode.DIFF_L; nR = FM.loadNode.DIFF_R;
+                F(nL, 1:3) = F(nL, 1:3) + wL * Tc * u; F(nR, 1:3) = F(nR, 1:3) + wR * Tc * u;
+            end
             for L = {'ENG_A', 'ENG_B', 'ENG_C', 'ENG_D'}, ne = FM.loadNode.(L{1}); F(ne, 1:3) = F(ne, 1:3) - Tc * u / 4; end
         end
-        LC(end + 1) = struct('name', nm, 'F', F); %#ok<AGROW>
+        LC(end + 1) = struct('name', nm, 'F', F, 'kind', c.kind); %#ok<AGROW>   % kind: 'ggv' (recurring) | 'design' (rare)
     end
 end
 % ---- lumped sprung masses (the frame tubes are added by frameFE) ----

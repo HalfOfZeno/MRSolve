@@ -39,6 +39,9 @@ if nargin >= 2
     % actuation packaging (4 Nov 2026): rocker lever cap, keep-out boxes, rack cylinder (evaluateActuationR)
     ak = getfield_or(car.chassis, ternaryRP(strcmpi(axle, 'rear'), 'actuationKeepOutRear', 'actuationKeepOutFront'), []);
     if isstruct(ak), fn = fieldnames(ak); for k = 1:numel(fn), rp.(fn{k}) = ak.(fn{k}); end, end
+    % 4 Nov 2026 (MR004): the front lower front-leg pickup stands ON its post, at or above the lower FBHS rail
+    % (evaluateCornerR) - car.chassis.lowerMfFloorLineFront_mm = [xA zA xB zB], the rail centreline in side view
+    if ~strcmpi(axle, 'rear'), rp.lowerMfFloorLine = getfield_or(car.chassis, 'lowerMfFloorLineFront_mm', []); end
 end
 % per-point boxes (26 Oct 2026, MR002): car.chassis.cornerBoxFront_mm /
 % cornerBoxRear_mm, a struct whose fields upper_mf, upper_mr, lower_mf,

@@ -23,6 +23,12 @@ if isstruct(pz)
     if isfield(pz, 'damperChassis') && all(isfinite(pz.damperChassis)), B(18, :) = pz.damperChassis(:).'; end
     if isfield(pz, 'pivotLine'), ln = pz.pivotLine; zl{2} = @(x) ln(2) + (ln(4) - ln(2)) * (x - ln(1)) / (ln(3) - ln(1)); zl{3} = zl{2}; end
     if isfield(pz, 'damperLine'), ln = pz.damperLine; zl{6} = @(x) ln(2) + (ln(4) - ln(2)) * (x - ln(1)) / (ln(3) - ln(1)); end
+    % per-point X / Y bands (4 Nov 2026, MR004 rear: rocker pivot under the rear upper rail, damper eye under the rear
+    % damper bridge) - the shared inboard box cannot hold a pivot at the rail and a damper eye near the centreline at once
+    if isfield(pz, 'pivotX'), B([4 7], :) = repmat(pz.pivotX(:).', 2, 1); end
+    if isfield(pz, 'pivotY'), B([5 8], :) = repmat(pz.pivotY(:).', 2, 1); end
+    if isfield(pz, 'damperChassisX'), B(16, :) = pz.damperChassisX(:).'; end
+    if isfield(pz, 'damperChassisY'), B(17, :) = pz.damperChassisY(:).'; end
 end
 lb = B(:,1).';
 ub = B(:,2).';

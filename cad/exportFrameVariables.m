@@ -56,6 +56,10 @@ apz = getfield_or(car.chassis, 'actuationPointZFront_mm', []); rkUp = isstruct(a
 v = [v; {'OPT_MIRROR', 1; 'OPT_FRONT_ROCKER_LAT', 1; 'OPT_ENGINE_BOX', 1; 'OPT_DIAG_TOP', 1; 'OPT_LOWPICK', 1; 'OPT_LPSTRUT', 0; ...
     'OPT_TABS', 1; 'OPT_STRUT', 0; 'OPT_FURAI_LAT', 0; 'OPT_FH_UF', 0; 'OPT_HR', 1; 'OPT_FRONT_ROCKER_UP', double(rkUp)}];
 if isfield(S, 'pedalEnv'), e = S.pedalEnv; v = [v; {'PEDAL_X0', e(1,1); 'PEDAL_X1', e(1,2); 'PEDAL_Y', e(2,2); 'PEDAL_Z0', e(3,1); 'PEDAL_Z1', e(3,2)}]; end
+% MR004 (car/carMR004.m): rear damper bridge at the rear damper eyes' X; diff-carrier loads into the rear-post nodes
+apzR = getfield_or(car.chassis, 'actuationPointZRear_mm', []); rearOnTubes = isstruct(apzR) && isfield(apzR, 'pivotLine');
+if isfield(car.chassis, 'rearDamperBridge_mm'), v = [v; {'OPT_REAR_DAMPER_BRIDGE', 1; 'RDB_X', hr.damper.chassisPoint(1)}]; end
+if getfield_or(car.chassis, 'diffMountToNodes', false), v = [v; {'OPT_DIFF_NODES', 1}]; end
 % --- tab feet ---------------------------------------------------------------
 r = S.tubeR;
 zLoFBHS = @(x) S.bh.z0 + (S.fh.baseZ - S.bh.z0) * (x - S.bh.x) / (S.fh.x - S.bh.x);
@@ -63,6 +67,8 @@ zUpFBHS = @(x) S.bh.z1 + (412 - S.bh.z1) * (x - S.bh.x) / (S.fh.x - S.bh.x);
 % front rocker lateral: lower FBHS (MR002E macro) or upper FBHS (v3, car.chassis.actuationPointZFront_mm.pivotLine)
 if rkUp, zRk = zUpFBHS; rkName = 'upper FBHS (rocker)'; else, zRk = zLoFBHS; rkName = 'lower FBHS (rocker)'; end
 yRail = @(x) S.bh.y + (S.fh.y - S.bh.y) * (x - S.bh.x) / (S.fh.x - S.bh.x);
+% rear upper rail (M8 = Main Hoop at the RUFAI node -> PT = post top), for the MR004 rear rocker pivot
+xM8 = mhx(ur); yRR = @(x) S.mh.y + (S.post.y - S.mh.y) * (x - xM8) / (S.post.x - xM8); zRR = @(x) ur + (S.post.zTop - ur) * (x - xM8) / (S.post.x - xM8);
 tabs = {
  'FLFAI', hf.lower.legPoints(1, :), @(p) [p(1) yRail(p(1)) p(3)], 'FBHS post'
  'FUFAI', hf.upper.legPoints(1, :), @(p) [p(1) yRail(p(1)) p(3)], 'FBHS post'
@@ -76,10 +82,14 @@ tabs = {
  'TRI',   hf.tie.inner0,            @(p) [p(1) - 35 p(2) p(3)], 'rack lateral'
  'FBCP',  hf.bellcrank.pivot,       @(p) [p(1) p(2) zRk(p(1))], rkName
  'FDCP',  hf.damper.chassisPoint,   @(p) [p(1) p(2) zUpFBHS(p(1))], 'upper FBHS (damper)'};
+if rearOnTubes
+    tabs = [tabs; {'RBCP', hr.bellcrank.pivot, @(p) [p(1) yRR(p(1)) zRR(p(1))], 'rear upper rail (rocker)'; ...
+                   'RDCP', hr.damper.chassisPoint, @(p) [p(1) p(2) 513], 'rear damper bridge'}];
+end
 nT = size(tabs, 1); L = nan(nT, 1); feet = nan(nT, 3); ok = true(nT, 1); onY = true(nT, 1);
 for k = 1:nT
     p = tabs{k, 2}; f = tabs{k, 3}(p); feet(k, :) = f; L(k) = norm(p - f) - r;
-    onY(k) = ~any(strcmp(tabs{k, 1}, {'TRI', 'FBCP', 'FDCP'}));
+    onY(k) = ~any(strcmp(tabs{k, 1}, {'TRI', 'FBCP', 'FDCP', 'RBCP', 'RDCP'}));
     tr = buildTolerance().tab; ok(k) = ~onY(k) || (L(k) >= tr(1) - 1e-6 && L(k) <= tr(2) + 1e-6);
     v = [v; {[tabs{k, 1} '_TFX'], f(1); [tabs{k, 1} '_TFY'], f(2); [tabs{k, 1} '_TFZ'], f(3)}]; %#ok<AGROW>
 end

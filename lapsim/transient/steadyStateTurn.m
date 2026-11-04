@@ -84,13 +84,21 @@ if ~isempty(lag0), x(13:16) = lag0(1:4); x(17:20) = lag0(5:8); end
 % fixed point on the relaxed states: steady lateral force (which sets the
 % geometric load transfer, which sets the force) and zero slip ratio at each
 % wheel's own steered velocity (omega = Vx_i / R, i.e. omega <- omega/(1+kappa_ss))
-for k = 1:15
+uDof = M.nStates >= 36 && getfield_or(M, 'unsprungDof', 0) > 0.5;
+for k = 1:25
     [~, o] = evalF(x, ctrl, M);
     dF = max(abs(o.FySS(:) - x(17:20)));
     dK = max(abs(o.kappaSS(:)));
     x(17:20) = o.FySS(:);
     x(13:16) = x(13:16) ./ (1 + o.kappaSS(:));
-    if dF < 1e-3 && dK < 1e-6, break, end
+    dZ = 0;
+    if uDof
+        % 4 Nov 2026 (MR004 36-state model): each unsprung mass at its own balance - the tyre spring carries the
+        % unsprung weight plus what the suspension pushes down with (Fz = Wu + FzLink on a flat road, zr = 0). With
+        % zu held at 0 the tyre loads stayed static and the trim steer came out 8 % high (step-steer check, 4 Nov).
+        zu = ((M.Ws - o.FzLink) ./ M.kt).'; dZ = max(abs(zu - x(29:32))); x(29:32) = zu;
+    end
+    if dF < 1e-3 && dK < 1e-6 && dZ < 1e-7, break, end
 end
 [~, o] = evalF(x, ctrl, M);
 lag = [x(13:16); x(17:20)];

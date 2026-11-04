@@ -82,6 +82,14 @@ g = [sum(~poses.valid)
 if isFront
     g = [g; rp.hairpinOuterSteer - d.outerLock; -d.trail];
 end
+% pickup ON its post (4 Nov 2026, MR004 frame FE): rp.lowerMfFloorLine = [xA zA xB zB], the side-view centreline of the rail
+% the lower front-leg post stands on. lower.mf at or above the rail at its own X, so the tab leaves the vertical post along
+% the link instead of hanging under the rail: MR003's FLFAI hung 40 mm under the lower FBHS and its 6.4 kN put 256 N m of
+% torsion into that rail (frameFE, 84 MPa shear on 1.25 x 0.083).
+fl = getfield_or(rp, 'lowerMfFloorLine', []);
+if numel(fl) == 4
+    g = [g; fl(2) + (fl(4) - fl(2)) * (c.lower.mf(1) - fl(1)) / (fl(3) - fl(1)) - c.lower.mf(3)];
+end
 % steering / toe link axial load per unit lateral tyre force (2 Nov 2026,
 % MR003: MR002E's rear went to 3.0 kN per kN because nothing priced it)
 d.toeLinkRatio = toeLinkRatio(c);

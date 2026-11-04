@@ -99,6 +99,23 @@ for axle = {'front', 'rear'}
         ib = find(strcmp(cellfun(@(c) c.metric, T.(a).corner, 'UniformOutput', false), 'bumpSteer'), 1);
         T.(a).corner = [T.(a).corner(ib); T.(a).corner([1:ib-1, ib+1:end])];
     end
+    % DECISION 4 Nov 2026 (MR004) - front bump steer first when the package forces the rack high
+    % (car.design.frontBumpSteerFirst, default false). MR003 v3 put the rack above the pedal box (Z >= 411)
+    % and the points order held roll camber first: bump steer ended 0.51 deg RMS (car seed) / 0.73 (generic,
+    % after the polish traded it) over +-25 mm, v2c had 0.03. Zero bump steer needs the inner tie-rod point on
+    % the front-view line of the inner pivots (Milliken ch. 17; Smith, Tune to Win ch. 3), so with the rack
+    % high the wishbone inner pivots must follow it - which costs roll camber. Toe is invisible to the QSS lap
+    % sim, so the order cannot price it; bump steer is set first and roll camber is minimised in the room left.
+    if strcmp(a, 'front') && getfield_or(car.design, 'frontBumpSteerFirst', false)
+        ib = find(strcmp(cellfun(@(c) c.metric, T.(a).corner, 'UniformOutput', false), 'bumpSteer'), 1);
+        T.(a).corner = [T.(a).corner(ib); T.(a).corner([1:ib-1, ib+1:end])];
+    end
+    % car.design.holdBumpSteer (default false): the joint polish keeps bump steer within its achieved error +
+    % tolerance instead of trading it (MR003 v3 generic: 0.51 -> 0.73 deg RMS in the polish)
+    if getfield_or(car.design, 'holdBumpSteer', false)
+        ib = find(strcmp(cellfun(@(c) c.metric, T.(a).corner, 'UniformOutput', false), 'bumpSteer'), 1);
+        T.(a).corner{ib}.hold = true;
+    end
     T.(a).corner = [T.(a).corner{:}].';
     % the variables each metric physically depends on, in rankedCornerVariables'
     % layout (upper bj 1:3, mf 4:6, mr 7:9; lower bj 10:12, mf 13:15, mr 16:18;

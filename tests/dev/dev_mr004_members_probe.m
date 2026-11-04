@@ -15,7 +15,8 @@ secB(iA, :) = repmat([25 2.5], nnz(iA), 1); secB(iB, :) = repmat([25.4 1.6], nnz
 RB = frameFE(FM, secB, LC, struct('nodeMass', mN)); fprintf('baseline FE: K %.0f N m/deg, tubes %.2f kg, support residuals %s N\n', RB.K_NmPerDeg, RB.mass_kg, mat2str(round(RB.residual')));
 Zb = RB.I ./ (RB.D / 2); sb = abs(RB.tension) ./ RB.A + RB.bending ./ Zb; ms = accumarray(FM.elMember, max(sb, [], 2), [], @max);
 [ss, o] = sort(ms, 'descend'); for q = 1:15, fprintf('  baseline %-26s %6.0f MPa (axial part %5.0f)\n', FM.members.name{o(q)}, ss(q), max(accumarray(FM.elMember, max(abs(RB.tension) ./ RB.A, [], 2), [], @max) .* (1:height(FM.members) == o(q))')); end
-tic; R = optimizeFrameMembers(FM, car, struct('LC', LC, 'nodeMass', mN, 'debug', true)); fprintf('optimiser %.0f s\n', toc);
+fam = getenv('MR004_FAMILY'); if isempty(fam), fam = 'auto'; end
+tic; R = optimizeFrameMembers(FM, car, struct('LC', LC, 'nodeMass', mN, 'debug', true, 'family', fam)); fprintf('optimiser %.0f s\n', toc);
 fprintf('family %s: frame %.2f kg (baseline %.2f), K_FE %.0f (baseline %.0f), car K %.0f, points %+.2f\n', R.family, R.mass_kg, R.baseline.mass_kg, ...
     R.K_NmPerDeg, R.baseline.K_NmPerDeg, R.Kcar_NmPerDeg, R.pointsDelta);
 disp(R.skus);
@@ -23,5 +24,8 @@ fn = fieldnames(R.alternatives); for k = 1:numel(fn), a = R.alternatives.(fn{k})
 disp(sortrows(R.members(:, {'member', 'role', 'ruleClass', 'sku', 'mass_kg', 'stressRatio', 'bucklingRatio', 'governingCase', 'energyShare', 'removed'}), 'stressRatio', 'descend'));
 B = R.baseline.members; disp(sortrows(B(:, {'member', 'sku', 'stressRatio', 'bucklingRatio', 'governingCase'}), 'stressRatio', 'descend'));
 disp(R.notes'); disp(R.snaps);
-save(fullfile(out, 'members_probe.mat'), 'R', 'LC', 'mN', 'info', 'FM');
+if ~isempty(R.braces), disp(R.braces(:, {'pair', 'loadPoint', 'host', 'toMember', 'length_mm', 'score'})); end
+disp(R.mountFlags); fprintf('stuck: %s\n', strjoin(R.stuck', ', '));
+fprintf('candidates generated: %d pairs\n', height(R.braceCandidates));
+save(fullfile(out, ['members_probe_' fam '.mat']), 'R', 'LC', 'mN', 'info', 'FM');
 fprintf('MEMBERS PROBE DONE %s\n', datestr(now));
