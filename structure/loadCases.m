@@ -38,8 +38,11 @@ C{end+1} = caseAt('Max braking (lap sim peak)', 'ggv', Vs(iBr), axBrk, 0);
 C{end+1} = caseAt('Max traction (lap sim peak)', 'ggv', Vs(iAc), axAcc, 0);
 C{end+1} = caseAt('Combined braking + lateral (friction ellipse, 45 deg)', 'ggv', Vs(iAy), axBrk / sqrt(2), ayMax / sqrt(2));
 % design cases on one wheel: the suspension sees the full multiplier on the corner's static load
-C{end+1} = designCase(sprintf('Bump %.1f g vertical (one wheel)', lf.bumpG), [0 0 lf.bumpG], staticFz);
-C{end+1} = designCase(sprintf('Curb strike %.1f g vertical + %.1f g lateral inboard (one wheel)', lf.curbVerticalG, lf.curbLateralG), [0 -lf.curbLateralG lf.curbVerticalG], staticFz);
+% 4 Nov 2026 (MR004): a factor may be [front rear] (structure/kerbStrikeLoads.m derives them per axle from the transient)
+ax2 = @(v) v([1 1 end end]);
+C{end+1} = designCase(sprintf('Bump %s g vertical (one wheel)', fmtG(lf.bumpG)), {0, 0, ax2(lf.bumpG)}, staticFz);
+C{end+1} = designCase(sprintf('Curb strike %s g vertical + %s g lateral inboard (one wheel)', fmtG(lf.curbVerticalG), fmtG(lf.curbLateralG)), ...
+    {0, -ax2(lf.curbLateralG), ax2(lf.curbVerticalG)}, staticFz);
 LC = [C{:}];
 
     function c = caseAt(name, kind, V, ax, ay)
@@ -65,7 +68,8 @@ LC = [C{:}];
 
     function c = designCase(name, gVec, Fz0)
         % every wheel sees the same multiplier on its own static load (evaluated one wheel at a time by the structure driver)
-        Fx = gVec(1) * Fz0; Fy = gVec(2) * Fz0; Fz = gVec(3) * Fz0;
+        if ~iscell(gVec), gVec = num2cell(gVec); end
+        Fx = gVec{1} .* Fz0; Fy = gVec{2} .* Fz0; Fz = gVec{3} .* Fz0;
         c = pack(name, 'design', 0, 0, 0, Fx, Fy, Fz, false);
     end
 
@@ -75,4 +79,8 @@ LC = [C{:}];
         for k = 1:4, corners.(names{k}) = [Fx(k), Fy(k), Fz(k)]; end
         c = struct('name', name, 'kind', kind, 'V_mps', V, 'ax', ax, 'ay', ay, 'corners', corners, 'FxAtWheelCentre', atWC, 'staticFz', staticFz);
     end
+end
+
+function s = fmtG(g)
+if numel(g) > 1 && abs(g(1) - g(end)) > 0.005, s = sprintf('%.1f/%.1f', g(1), g(end)); else, s = sprintf('%.1f', g(1)); end
 end

@@ -759,7 +759,7 @@ methods
     function buildLapSimPage(app)
         p = app.pages.lapSim;
         g = uigridlayout(p, [2 1]); g.RowHeight = {44, '1x'};
-        tb = uigridlayout(g, [1 12]); tb.ColumnWidth = {50, 110, 60, 110, 100, 60, 60, 60, 60, 60, 110, '1x'}; tb.Padding = [0 0 0 0];
+        tb = uigridlayout(g, [1 13]); tb.ColumnWidth = {50, 110, 60, 110, 100, 60, 60, 60, 60, 105, 150, 110, '1x'}; tb.Padding = [0 0 0 0];
         uilabel(tb, 'Text', 'Event:');
         app.ui.eventDD = uidropdown(tb, 'Items', {'All four', 'Acceleration', 'Skidpad', 'Autocross', 'Endurance'});
         uilabel(tb, 'Text', 'Model:');
@@ -770,7 +770,11 @@ methods
         app.ui.benchS = uieditfield(tb, 'text', 'Placeholder', 'skidpad');
         app.ui.benchX = uieditfield(tb, 'text', 'Placeholder', 'autox');
         app.ui.benchE = uieditfield(tb, 'text', 'Placeholder', 'endur.');
-        uilabel(tb, 'Text', '');
+        % 36-state unsprung model (4 Nov 2026): car.transient.unsprungDof + road (transientBuildModel.m), transient model only
+        app.ui.lapUDof = uicheckbox(tb, 'Text', 'unsprung DOF', 'Value', logical(getfield_or(getfield_or(app.car, 'transient', struct()), 'unsprungDof', false)), ...
+            'Tooltip', 'Model = transient: car.transient.unsprungDof = true -> 36 states, wheel hop on the tyre spring / damper (Wheel hop tab). Off = the rigid-unsprung 28-state model.');
+        app.ui.lapKerbs = uieditfield(tb, 'text', 'Placeholder', 'kerbs: X Y R H; ... [m]', ...
+            'Tooltip', 'Cosine bumps / kerbs on the road at ground positions: global X, Y (track map coordinates), radius and height, m; up to 8, separated by ";" -> car.transient.road. Blank = flat road.');
         uibutton(tb, 'Text', 'Run', 'FontWeight', 'bold', 'ButtonPushedFcn', @(~, ~) app.onRunLapSim());
         app.ui.lapSummary = uilabel(tb, 'Text', '', 'FontWeight', 'bold');
         tabs = uitabgroup(g); app.ui.lapTabs = tabs;
@@ -788,10 +792,19 @@ methods
         t = uitab(tabs, 'Title', 'Transient'); app.ui.transPanel = uipanel(t, 'BorderType', 'none', 'Units', 'normalized', 'Position', [0 0 1 1]);
         uilabel(app.ui.transPanel, 'Text', 'Run with Model = transient to see the time-domain traces (speed vs QSS, steer / sideslip / yaw rate, roll / pitch, slip angles, path error).', ...
             'Position', [20 20 900 22], 'FontColor', [0.6 0.65 0.72]);
+        t = uitab(tabs, 'Title', 'Wheel hop'); gw = uigridlayout(t, [1 1]); app.ui.hopAx = uiaxes(gw);
+        app.axesNote(app.ui.hopAx, 'Run with Model = transient (+ unsprung DOF) to see the tyre loads and the unsprung heave');
     end
 
     function onRunLapSim(app)
         app.car.model = app.ui.modelDD.Value;
+        [road, bad] = parseKerbs(app.ui.lapKerbs.Value);
+        if bad
+            if app.fig.Visible == "on", uialert(app.fig, 'Kerbs: groups of four numbers "X Y R H" in m (R > 0), separated by ";", at most 8.', 'Input'); end
+            app.setStatus('Lap Sim: the kerb list is not "X Y R H; ..." (m).'); return
+        end
+        if ~isfield(app.car, 'transient') || ~isstruct(app.car.transient), app.car.transient = struct(); end
+        app.car.transient.unsprungDof = logical(app.ui.lapUDof.Value); app.car.transient.road = road;
         bench = app.benchStruct();
         ev = app.ui.eventDD.Value;
         out = app.runWithProgress(@(prog) app.runLap(prog, ev, bench), ['Lap simulation: ' ev]);
@@ -855,6 +868,16 @@ methods
             vizTransientTraces(app.ui.transPanel, main.res);
         else
             uilabel(app.ui.transPanel, 'Text', 'Run with Model = transient to see the time-domain traces.', 'Position', [20 20 600 22], 'FontColor', [0.6 0.65 0.72]);
+        end
+        % wheel hop: Fz, the unsprung heave zu and the chassis load FzLink of the lap (transientLapSim res.transient)
+        if isfield(main.res, 'transient')
+            try
+                vizWheelHop(app.ui.hopAx, main.res.transient);
+            catch ME
+                app.axesNote(app.ui.hopAx, ['vizWheelHop failed: ' ME.message]);
+            end
+        else
+            app.axesNote(app.ui.hopAx, 'Run with Model = transient (+ unsprung DOF) to see the tyre loads and the unsprung heave');
         end
         app.ui.lapTabs.SelectedTab = app.ui.lapTabs.Children(1);
         app.setStatus(['Lap sim done: ' app.ui.lapSummary.Text]);
@@ -1270,7 +1293,13 @@ methods
             rows(end+1, :) = {'Ranked: trail [mm]', '', app.fmt(m.trail), tb};
             rows(end+1, :) = {'Ranked: kingpin length / apex / inclination', '', sprintf('%.0f / %.0f,%.0f / %.1f,%.1f', m.kingpinLength, m.apex, m.pivotInclination), sprintf('>= %g / %g-%g deg / <= %g deg', carToVp(app.car).kingpinLengthMinMm, carToVp(app.car).apexAngleRangeDeg, carToVp(app.car).maxPivotInclinationDeg)};
             rows(end+1, :) = {'Ranked: heave camber / tyre / ground clearance', '', sprintf('%.2f deg / %.0f / %.0f mm', m.heaveCamber, m.tyreClearance, m.groundClearance), sprintf('<= %g / >= %g / >= %g', carToVp(app.car).maxHeaveCamberDeg, carToVp(app.car).tyreClearanceMm, carToVp(app.car).minGroundClearanceMm)};
-            if isfield(rk.actuation, 'motionRatio'), rows(end+1, :) = {'Ranked: motion ratio / progression', '', sprintf('%.3f / %.3f', rk.actuation.motionRatio, rk.actuation.progression), sprintf('%.3f / 1.05', rk.targets.(corner).actuation(1).target)}; end
+            if isfield(rk.actuation, 'motionRatio'), rows(end+1, :) = {'Ranked: motion ratio / progression', '', sprintf('%.3f / %.3f', rk.actuation.motionRatio, rk.actuation.progression), sprintf('%.3f / 1.05 (hard 1-1.15)', rk.targets.(corner).actuation(1).target)}; end
+            % actuation packaging constraints of opt/ranked/evaluateActuationR.m (4 Nov 2026): g <= 0 passes; -1 exactly =
+            % not checked (no rp.frameTubes / rp.actuationNodes: car.chassis.actuationKeepOutFront / Rear do not set them)
+            a = rk.actuation;
+            if isfield(a, 'tubeClearanceG'), rows(end+1, :) = {'Ranked: frame-tube clearance margin g [mm]', '', actG(a.tubeClearanceG), '<= 0 (pushrod / damper / rocker tips clear the tubes)'}; end
+            if isfield(a, 'nodeWindowG'), rows(end+1, :) = {'Ranked: rocker pivot / damper eye node window g [mm]', '', actG(a.nodeWindowG), '<= 0 (bracket at a frame node)'}; end
+            if isfield(a, 'transmissionAngleMin_deg'), rows(end+1, :) = {'Ranked: min transmission angle [deg]', '', app.fmt(a.transmissionAngleMin_deg), '>= 40 (Norton, from toggle)'}; end
             rows(end+1, :) = {'Ranked: all hard constraints', '', app.passStr(rk.feasible), sprintf('max margin %.3g (<= 0)', rk.gMax)};
         end
         app.ui.optTable.Data = rows;
@@ -1503,15 +1532,34 @@ methods
         gb = uigridlayout(b, [1 2]); gb.Layout.Row = 2; gb.ColumnWidth = {'1.2x', '1x'}; gb.Padding = [0 0 0 0];
         app.ui.dsWeldTable = uitable(gb, 'RowName', {});
         app.ui.dsWeldAx = uiaxes(gb);
-        % --- Frame members: optimizeFrameMembers (when it exists), meanwhile the beam FE of structure/frameTorsionFE.m
-        [c, b] = app.dsTab(tabs, 'Frame members', {140, 70, 110, '1x'});
-        uibutton(c, 'Text', 'Optimise members', 'FontWeight', 'bold', 'Tooltip', 'R = optimizeFrameMembers(V, car): V = the CAD variable set exported from the design car, S and B (the macro topology); minutes', ...
-            'ButtonPushedFcn', @(~, ~) app.onDsOptimizeMembers());
-        uilabel(c, 'Text', 'Colour by:');
-        app.ui.dsMembersMode = uidropdown(c, 'Items', {'sku', 'ruleClass', 'stress', 'energy'}, 'Value', 'energy', 'ValueChangedFcn', @(~, ~) app.drawDsMembers(), ...
-            'Tooltip', 'Tube SKU, FSAE size class, governing utilisation or torsional strain-energy share (the beam FE has only the energy share)');
-        app.ui.dsLbl.members = uilabel(c, 'Text', '', 'FontColor', grey, 'WordWrap', 'on');
-        gb = uigridlayout(b, [2 2]); gb.Layout.Row = 2; gb.ColumnWidth = {'1x', '1.2x'}; gb.RowHeight = {'1.3x', '1x'}; gb.Padding = [0 0 0 0];
+        % --- Frame members: optimizeFrameMembers (the saved <NAME>_frame.mat R / R2, or a run here), else the beam FE of
+        % structure/frameTorsionFE.m. Controls: the run (lap-spectrum fatigue, design life, the two static safety factors),
+        % the kerb-strike design loads, which result, the colouring and which table
+        [c, b] = app.dsTab(tabs, 'Frame members', {125, 85, 70, 48, 62, 45, 52, 52, 52, 95, 80, 40, 135, '1x'});
+        uibutton(c, 'Text', 'Optimise members', 'FontWeight', 'bold', 'ButtonPushedFcn', @(~, ~) app.onDsOptimizeMembers(), ...
+            'Tooltip', ['R = optimizeFrameMembers(FM, car, opts): FM = frameMacroModel of the CAD variable set exported from the design car, S and B; ' ...
+            'opts.fatigue = frameFatigueSpectrum(car, FM) when Fatigue is ticked; Kscale 1 (car K = the free-free FE K); the kerb loads when computed; minutes']);
+        uibutton(c, 'Text', 'Kerb loads', 'ButtonPushedFcn', @(~, ~) app.onDsKerbLoads(), ...
+            'Tooltip', 'structure/kerbStrikeLoads(car): the rare vertical / curb design factors from the 36-state transient over a 50 mm kerb (30-60 s); the next Optimise run uses them');
+        app.ui.dsFatigue = uicheckbox(c, 'Text', 'Fatigue', 'Value', true, 'ValueChangedFcn', @(~, ~) app.onDsFatigueToggle(), ...
+            'Tooltip', 'opts.fatigue = frameFatigueSpectrum(car, FM, designLife_km): welded-joint fatigue on the lap spectrum (EN 1993-1-9 detail category 45 MPa, m 5, gammaMf 1.15)');
+        uilabel(c, 'Text', 'Life km', 'Tooltip', 'Fatigue design life, km (frameFatigueSpectrum opts.designLife_km; team decision 4 Nov 2026: 1100 km = one season)');
+        app.ui.dsLife = uieditfield(c, 'numeric', 'Value', 1100, 'Limits', [10 1e5], 'Tooltip', 'Fatigue design life, km');
+        uilabel(c, 'Text', 'SF lap', 'Tooltip', ['opts.SFstress: on the welded yield (180 MPa) for the STATIC check of the recurring lap-sim peak (ggv) cases. ' ...
+            '1.15 with Fatigue on (fatigue is then checked separately), 1.5 without (it then stands in for fatigue)']);
+        app.ui.dsSFstress = uieditfield(c, 'numeric', 'Value', 1.15, 'Limits', [1 3]);
+        uilabel(c, 'Text', 'SF rare', 'Tooltip', 'opts.SFdesign: on the welded yield for the rare kerb-strike / curb design cases (default 1.15)');
+        app.ui.dsSFdesign = uieditfield(c, 'numeric', 'Value', 1.15, 'Limits', [1 3]);
+        app.ui.dsMembersResult = uidropdown(c, 'Items', {'design (R)'}, 'ValueChangedFcn', @(~, ~) app.drawDsMembers(), ...
+            'Tooltip', 'R = the design result; R2 = the edge alternative (SF 1.0 / 1.0, gammaMf 1.0) - in the saved <NAME>_frame.mat only');
+        app.ui.dsMembersMode = uidropdown(c, 'Items', {'sku', 'ruleClass', 'stress', 'fatigue', 'energy'}, 'Value', 'energy', 'ValueChangedFcn', @(~, ~) app.drawDsMembers(), ...
+            'Tooltip', 'Colour by tube SKU, FSAE size class, governing utilisation (static / fatigue / column), per-element fatigue utilisation, or torsional strain-energy share (the beam FE has only the energy share)');
+        uilabel(c, 'Text', 'Table:');
+        app.ui.dsMembersView = uidropdown(c, 'Items', {'members', 'FEA hotspots', 'mount flags', 'CAD foot check', 'braces', 'alternatives', 'notes / stuck', 'settings / fatigue', 'kerb loads'}, ...
+            'ValueChangedFcn', @(~, ~) app.drawDsMembers(), 'Tooltip', 'What the table shows (FEA hotspots: the 15 most-utilised elements, as the pipeline''s <NAME>_FEA_hotspots.csv)');
+        b.RowHeight = {38, 34, '1x'};                                    % the control row is full: the message gets its own row
+        app.ui.dsLbl.members = uilabel(b, 'Text', '', 'FontColor', grey, 'WordWrap', 'on'); app.ui.dsLbl.members.Layout.Row = 2; app.ui.dsLbl.members.Layout.Column = 1;
+        gb = uigridlayout(b, [2 2]); gb.Layout.Row = 3; gb.ColumnWidth = {'1x', '1.2x'}; gb.RowHeight = {'1.3x', '1x'}; gb.Padding = [0 0 0 0];
         app.ui.dsMembersTable = uitable(gb, 'RowName', {}); app.ui.dsMembersTable.Layout.Row = [1 2]; app.ui.dsMembersTable.Layout.Column = 1;
         app.ui.dsMembersAx = uiaxes(gb); app.ui.dsMembersAx.Layout.Row = 1; app.ui.dsMembersAx.Layout.Column = 2;
         app.ui.dsSkusAx = uiaxes(gb); app.ui.dsSkusAx.Layout.Row = 2; app.ui.dsSkusAx.Layout.Column = 2;
@@ -1524,7 +1572,9 @@ methods
         app.ui.dsPkgAx = uiaxes(gb);
         app.ui.dsPkgTable = uitable(gb, 'RowName', {});
         % --- Unsprung: mass/unsprungModel.m (when it exists) and the car's current unsprung mass / wheel spin inertia
-        [c, b] = app.dsTab(tabs, 'Unsprung', {'1x'});
+        [c, b] = app.dsTab(tabs, 'Unsprung', {115, '1x'});
+        uibutton(c, 'Text', 'Apply to car', 'FontWeight', 'bold', 'ButtonPushedFcn', @(~, ~) app.onDsApplyUnsprung(), ...
+            'Tooltip', 'Build the unsprung model from the ACTIVE car (Vehicle page) and write it into that car: applyUnsprungModel(car) when the suite has it, else car.mass unsprung per corner / wheel spin inertia / unsprung CG height');
         app.ui.dsLbl.unsprung = uilabel(c, 'Text', '', 'FontColor', grey, 'WordWrap', 'on');
         gb = uigridlayout(b, [1 2]); gb.Layout.Row = 2; gb.ColumnWidth = {'1x', '1.3x'}; gb.Padding = [0 0 0 0];
         app.ui.dsUnsTable = uitable(gb, 'ColumnName', {'Quantity', 'Value', 'Units'}, 'RowName', {}, 'ColumnWidth', {320, 130, 60});
@@ -1576,8 +1626,9 @@ methods
         % select design folder k of app.ui.dsList (0 = none) and clear every sub-tab; each recomputes when next opened
         keys = FSAE_SimSuite.dsTabList();
         D = struct('folder', '', 'name', '', 'L', [], 'car', [], 'carSrc', '', 'points', [], 'rules', [], 'weld', [], ...
-            'fe', [], 'members', [], 'pkg', [], 'U', [], 'vizErrors', {{}}, 'drawn', struct(), 'status', struct());
+            'fe', [], 'members', [], 'members2', [], 'membersSrc', '', 'kerb', [], 'pkg', [], 'U', [], 'vizErrors', {{}}, 'drawn', struct(), 'status', struct());
         for j = 1:numel(keys), D.drawn.(keys{j}) = false; D.status.(keys{j}) = ''; app.ui.dsLbl.(keys{j}).Text = ''; end
+        app.ui.dsMembersResult.Items = {'design (R)'}; app.ui.dsMembersResult.Value = 'design (R)';
         if k > 0, D.folder = app.ui.dsList(k).folder; D.name = app.ui.dsList(k).name; end
         app.design = D;
         for h = app.ui.dsTables, h.Data = []; end
@@ -1829,6 +1880,25 @@ methods
     % --- Frame members
     function refreshDsMembers(app)
         L = app.dsLayout('members'); if isempty(L), return, end
+        % a saved optimiser result is shown without re-running it: the pipeline's <NAME>_frame.mat (frame, R, R2 -
+        % tests/dev/dev_mr004_stage3.m), or this page's own <NAME>_frame_app.mat (R) when that one is newer
+        if isempty(app.design.members)
+            f = app.dsFile('_frame.mat'); fa = app.dsFile('_frame_app.mat');
+            if isfile(fa)
+                da = dir(fa); df = dir(f); if isempty(df) || da.datenum > df.datenum, f = fa; end
+            end
+            if isfile(f)
+                try
+                    Fr = load(f);
+                    if isfield(Fr, 'R') && isstruct(Fr.R), app.design.members = Fr.R; end
+                    if isfield(Fr, 'R2') && isstruct(Fr.R2) && ~isempty(fieldnames(Fr.R2)), app.design.members2 = Fr.R2; end   % R2 = [] when the edge run failed
+                    [~, fn, fx] = fileparts(f); app.design.membersSrc = [fn fx];
+                catch ME
+                    app.dsMsg('members', ['saved frame result unreadable: ' ME.message], 'error');
+                end
+            end
+        end
+        app.dsMembersResultItems();
         if isempty(app.design.members)
             try
                 app.design.fe = frameTorsionFE(L.S);
@@ -1839,22 +1909,129 @@ methods
         app.drawDsMembers();
     end
 
+    function dsMembersResultItems(app)
+        % the Result dropdown: the design R, plus the edge alternative R2 when the saved file has it
+        items = {'design (R)'}; if ~isempty(app.design.members2), items{end + 1} = 'edge (R2)'; end
+        dd = app.ui.dsMembersResult; dd.Items = items;
+        if ~ismember(dd.Value, items), dd.Value = items{1}; end
+    end
+
+    function R = dsMembersShown(app)
+        % the optimiser result the page shows: R, or R2 when "edge (R2)" is picked and loaded
+        R = app.design.members;
+        if startsWith(app.ui.dsMembersResult.Value, 'edge') && ~isempty(app.design.members2), R = app.design.members2; end
+    end
+
     function drawDsMembers(app)
         if isempty(app.design), return, end
-        R = app.design.members; T = app.design.fe; mode = app.ui.dsMembersMode.Value;
+        R = app.dsMembersShown(); T = app.design.fe; mode = app.ui.dsMembersMode.Value;
+        app.dsMembersShowTable(R, T);
         if ~isempty(R)
-            if isfield(R, 'members') && istable(R.members), app.ui.dsMembersTable.Data = FSAE_SimSuite.uiTable(R.members); n = height(R.members); else, n = NaN; end
-            app.dsMsg('members', sprintf('optimizeFrameMembers(V, car) on %s: %d members, tube mass %.1f kg, K %.0f N m/deg.', ...
-                app.design.carSrc, n, getfield_or(R, 'mass_kg', NaN), getfield_or(R, 'K_NmPerDeg', NaN)));
+            stk = cellstr(getfield_or(R, 'stuck', {}));
+            app.dsMsg('members', app.dsMembersSummary(R), ternary(isempty(stk), 'ok', 'pending'));   % amber while members are stuck
             app.designViz('vizFrameMembers', app.ui.dsMembersAx, R, mode); app.designViz('vizFrameSkus', app.ui.dsSkusAx, R);
         elseif ~isempty(T)
-            app.ui.dsMembersTable.Data = T.members;
             if exist('optimizeFrameMembers', 'file') == 2, opt = 'Optimise members sizes every tube'; st = 'ok'; else, opt = 'optimizeFrameMembers: pending (not on the path yet)'; st = 'pending'; end
-            app.dsMsg('members', sprintf('Beam FE of the stations (structure/frameTorsionFE.m): K = %.0f N m/deg, tube mass %.1f kg, %d members. %s.', ...
-                T.K_NmPerDeg, T.mass_kg, height(T.members), opt), st);
+            app.dsMsg('members', sprintf('Beam FE of the stations (structure/frameTorsionFE.m): K = %.0f N m/deg, tube mass %.1f kg, %d members. %s.%s', ...
+                T.K_NmPerDeg, T.mass_kg, height(T.members), opt, kerbNote(app.design.kerb)), st);
             app.designViz('vizFrameMembers', app.ui.dsMembersAx, T, mode);       % the FE result carries X / E / lab / members.energyShare
             app.axesNote(app.ui.dsSkusAx, 'Tube SKUs: after Optimise members (optimizeFrameMembers)');
+        else
+            app.dsMsg('members', ['No frame result yet.' kerbNote(app.design.kerb)]);
         end
+    end
+
+    function msg = dsMembersSummary(app, R)
+        % one line of the optimiser contract: mass, car K (= free-free FE K x Kscale) vs the frame FE K, points, the static
+        % safety factors, the fatigue check, braces / brackets / CAD feet / stuck members, the kerb loads in hand
+        st = getfield_or(R, 'settings', struct()); Rb = getfield_or(R, 'baseline', struct()); stk = cellstr(getfield_or(R, 'stuck', {}));
+        src = app.design.membersSrc; if isempty(src), src = 'run here'; end
+        msg = sprintf(['%s [%s], %s: tubes %.2f kg (MR003 sizes %.2f), car K %.0f N m/deg (frame FE %.0f, Kscale %.2f), %+.2f pts vs baseline, ' ...
+            'static SF %.2f lap / %.2f rare'], app.ui.dsMembersResult.Value, src, getfield_or(R, 'family', '?'), getfield_or(R, 'mass_kg', NaN), ...
+            getfield_or(Rb, 'mass_kg', NaN), getfield_or(R, 'Kcar_NmPerDeg', NaN), getfield_or(R, 'K_NmPerDeg', NaN), getfield_or(R, 'Kscale', NaN), ...
+            getfield_or(R, 'pointsDelta', NaN), getfield_or(st, 'SFstress', NaN), getfield_or(st, 'SFdesign', NaN));
+        fat = getfield_or(R, 'fatigue', []);
+        if isstruct(fat)
+            msg = sprintf('%s; fatigue %g km (%.0f laps), dsC %g MPa, m %g, gammaMf %.2f', msg, getfield_or(fat, 'designLife_km', NaN), ...
+                getfield_or(fat, 'nLapsLife', NaN), getfield_or(fat, 'DsigmaC_MPa', NaN), getfield_or(fat, 'm', NaN), getfield_or(fat, 'gammaMf', NaN));
+        else
+            msg = [msg '; no fatigue check (the lap SF stands in for it)'];
+        end
+        fc = footCheckOf(R); nOff = 0; if ismember('cadFootToTube_mm', fc.Properties.VariableNames), nOff = nnz(fc.cadFootToTube_mm > 1); end
+        msg = sprintf('%s; %d mount braces, %d mount brackets, %d CAD feet off a tube, %d stuck', msg, height(tableOr(R, 'braces')), ...
+            nnzCol(tableOr(R, 'mountFlags'), 'needsBracket'), nOff, numel(stk));
+        if ~isempty(stk), msg = sprintf('%s (%s)', msg, strjoin(stk(:)', ', ')); end
+        msg = [msg '.' kerbNote(app.design.kerb)];
+    end
+
+    function dsMembersShowTable(app, R, T)
+        % the table the "Table:" dropdown picks; rows over their limit / CAD feet off a tube in red, mount points that need a
+        % bracket and fatigue-governed members in amber
+        t = app.ui.dsMembersTable; removeStyle(t); D = table(); hi = []; warnRows = [];
+        vw = app.ui.dsMembersView.Value;
+        switch vw
+            case 'members'
+                if ~isempty(R), D = tableOr(R, 'members'); elseif ~isempty(T) && isfield(T, 'members') && istable(T.members), D = T.members; end
+                v = D.Properties.VariableNames;
+                if all(ismember({'stressRatio', 'bucklingRatio'}, v)), hi = find(max(D.stressRatio, D.bucklingRatio) > 1); end
+                if ismember('governingCase', v), warnRows = find(strcmp(cellstr(D.governingCase), 'Fatigue (lap spectrum)')); end
+            case 'FEA hotspots'
+                D = hotspotTable(R);                            % from the shown result (so R2 too); else the pipeline's CSV
+                if height(D) == 0
+                    f = app.dsFile('_FEA_hotspots.csv');
+                    if isfile(f), D = readtable(f, 'TextType', 'char'); else, D = noteTable(sprintf('No optimiser result with element ratios and no %s yet.', f)); end
+                end
+                rc = intersect({'staticRatio', 'bucklingRatio', 'fatigueRatio', 'ratio'}, D.Properties.VariableNames);
+                if ~isempty(rc), hi = find(any(D{:, rc} > 1, 2)); end
+            case 'mount flags'
+                D = tableOr(R, 'mountFlags');
+                if height(D) == 0 && isfile(app.dsFile('_mount_flags.csv')), D = readtable(app.dsFile('_mount_flags.csv'), 'TextType', 'char'); end
+                if ismember('needsBracket', D.Properties.VariableNames), warnRows = find(logical(D.needsBracket)); end
+            case 'CAD foot check'
+                D = footCheckOf(R);                             % frameMacroModel FM.footCheck: > 1 mm = the FE and the CAD disagree
+                if ismember('cadFootToTube_mm', D.Properties.VariableNames), hi = find(D.cadFootToTube_mm > 1); end
+            case 'braces'
+                D = tableOr(R, 'braces');
+            case 'alternatives'
+                D = altTable(getfield_or(R, 'alternatives', []));
+            case 'notes / stuck'
+                if isstruct(R)
+                    s = cellstr(getfield_or(R, 'stuck', {})); n = cellstr(getfield_or(R, 'notes', {}));
+                    D = table([cellfun(@(x) ['stuck: ' x], s(:), 'UniformOutput', false); n(:)], 'VariableNames', {'note'}); hi = 1:numel(s);
+                end
+            case 'settings / fatigue'
+                D = settingsTable(R);
+            case 'kerb loads'
+                D = kerbTable(app.design.kerb);
+        end
+        if height(D) == 0 && width(D) == 0
+            if isempty(R), D = noteTable('After Optimise members, or from a saved <NAME>_frame.mat.'); else, D = noteTable(sprintf('Nothing to list (%s) in this result.', vw)); end
+        end
+        t.Data = FSAE_SimSuite.uiTable(D);
+        if ~isempty(warnRows), addStyle(t, uistyle('BackgroundColor', [0.55 0.45 0.10]), 'row', warnRows(:)'); end
+        if ~isempty(hi), addStyle(t, uistyle('BackgroundColor', [0.55 0.15 0.15]), 'row', hi(:)'); end
+    end
+
+    function onDsFatigueToggle(app)
+        % SF lap follows the fatigue switch while it sits at its default (1.15 with the fatigue check, 1.5 standing in for it)
+        v = app.ui.dsSFstress.Value;
+        if app.ui.dsFatigue.Value && v == 1.5, app.ui.dsSFstress.Value = 1.15;
+        elseif ~app.ui.dsFatigue.Value && v == 1.15, app.ui.dsSFstress.Value = 1.5; end
+        app.ui.dsLife.Enable = app.ui.dsFatigue.Value;
+    end
+
+    function onDsKerbLoads(app)
+        if isempty(app.design) || isempty(app.design.folder), return, end
+        if exist('kerbStrikeLoads', 'file') ~= 2, app.dsMsg('members', 'structure/kerbStrikeLoads.m is not on the path.', 'pending'); return, end
+        dc = app.designCar('members'); if isempty(dc), return, end
+        K = app.dsRun(@(prog) app.runDsKerb(prog, dc), 'Kerb-strike design loads (structure/kerbStrikeLoads)');
+        if isempty(K), return, end
+        app.design.kerb = K; app.ui.dsMembersView.Value = 'kerb loads'; app.drawDsMembers();
+        app.setStatus(sprintf('Kerb strike at %.1f m/s: vertical factor F %.2f / R %.2f - the next Optimise members run uses it.', K.V_mps, K.factor(1), K.factor(end)));
+    end
+
+    function K = runDsKerb(~, prog, dc)
+        prog(0.05, 'Endurance-ensemble lap speeds, then the 36-state kerb strike (30-60 s)'); K = kerbStrikeLoads(dc); prog(1, 'Done');
     end
 
     function onDsOptimizeMembers(app)
@@ -1864,16 +2041,33 @@ methods
         end
         L = app.dsLayout('members'); if isempty(L), return, end
         dc = app.designCar('members'); if isempty(dc), return, end
-        R = app.dsRun(@(prog) app.runDsMembers(prog, L, dc), 'Frame member optimizer (optimizeFrameMembers)');
+        if ~isempty(app.design.kerb), dc = applyKerbFactors(dc, app.design.kerb); end     % the rare cases from the car's own transient
+        o = struct('SFstress', app.ui.dsSFstress.Value, 'SFdesign', app.ui.dsSFdesign.Value, 'Kscale', 1);
+        fo = struct('on', logical(app.ui.dsFatigue.Value), 'designLife_km', app.ui.dsLife.Value);
+        R = app.dsRun(@(prog) app.runDsMembers(prog, L, dc, o, fo), 'Frame member optimizer (optimizeFrameMembers)');
         if isempty(R), return, end
-        app.design.members = R; app.ui.dsMembersMode.Value = 'sku'; app.drawDsMembers();
+        app.design.members = R; app.design.members2 = []; app.design.membersSrc = 'run here';
+        app.dsMembersResultItems();
+        try
+            save(app.dsFile('_frame_app.mat'), 'R');                     % survives Reload; the pipeline's <NAME>_frame.mat is never overwritten
+            app.design.membersSrc = [app.design.name '_frame_app.mat'];
+        catch ME
+            app.setStatus(['Frame result not saved: ' ME.message]);
+        end
+        app.ui.dsMembersMode.Value = 'sku'; app.drawDsMembers();
     end
 
-    function R = runDsMembers(~, prog, L, dc)
-        % optimizeFrameMembers works on the CAD variable set (structure/frameMacroModel): export it from the design car, S and B
-        prog(0.05, 'CAD variable set (exportFrameVariables)'); f = [tempname '.txt']; c = onCleanup(@() deleteIfFile(f));
-        X = exportFrameVariables(dc, L.S, L.B, f);
-        prog(0.15, 'optimizeFrameMembers(V, car)'); R = optimizeFrameMembers(X.vars, dc); prog(1, 'Done');
+    function R = runDsMembers(~, prog, L, dc, o, fo)
+        % as tests/dev/dev_mr004_stage3.m: the CAD variable set exported from the design car, S and B -> frameMacroModel ->
+        % the fatigue spectrum on the endurance ensemble -> optimizeFrameMembers with Kscale 1 (car K = the free-free FE K)
+        prog(0.03, 'CAD variable set (exportFrameVariables)'); f = [tempname '.txt']; c = onCleanup(@() deleteIfFile(f)); %#ok<NASGU>
+        exportFrameVariables(dc, L.S, L.B, f);
+        prog(0.06, 'Frame model (frameMacroModel)'); FM = frameMacroModel(f);
+        if fo.on
+            prog(0.10, sprintf('Fatigue spectrum: QSS laps of the endurance ensemble, %g km life (frameFatigueSpectrum)', fo.designLife_km));
+            o.fatigue = frameFatigueSpectrum(dc, FM, struct('designLife_km', fo.designLife_km));
+        end
+        prog(0.25, 'optimizeFrameMembers(FM, car, opts): minutes, no progress until it returns'); R = optimizeFrameMembers(FM, dc, o); prog(1, 'Done');
     end
 
     % --- Packaging
@@ -1938,6 +2132,34 @@ methods
         app.designViz('vizUnsprung', app.ui.dsUnsAx, U);
     end
 
+    function onDsApplyUnsprung(app)
+        % the unsprung model of the ACTIVE car (its own hardpoints and brakes - the tab shows the design car's) written into
+        % that car: applyUnsprungModel(car) when the suite has it (the pipeline's route, tests/dev/dev_mr004_stage3.m), else
+        % the scalar car.mass fields the lap sims read (corner means: transientBuildModel.m uses one value for all corners)
+        if exist('unsprungModel', 'file') ~= 2, app.dsMsg('unsprung', 'unsprungModel: not on the path.', 'pending'); return, end
+        viaApply = exist('applyUnsprungModel', 'file') == 2;
+        try
+            if viaApply
+                c2 = applyUnsprungModel(app.car); how = 'applyUnsprungModel(car)';
+            else
+                U = unsprungModel(app.car); c2 = app.car; how = 'unsprungModel(car), corner means';
+                c2.mass.unsprungPerCorner_kg = mean([U.corner.mass_kg]); c2.mass.wheelInertia_kgm2 = mean([U.corner.wheelInertia_kgm2]);
+                c2.mass.unsprungCgHeight_m = mean([U.corner.cgHeight_m]);
+            end
+        catch ME
+            app.dsMsg('unsprung', ['Apply to car failed: ' ME.message], 'error'); return
+        end
+        app.car = app.rederiveTotals(c2); app.refreshParamTable(); app.markCarChanged();
+        m = app.car.mass; w = '';
+        if ~viaApply && logical(getfield_or(m, 'useComponents', false))
+            w = ' The mass table is live: the transient model takes the unsprung MASSES from its corner rows (massProperties) - edit those rows to match.';
+        end
+        app.dsMsg('unsprung', sprintf('Applied to the active car (%s): unsprung %s kg per corner, wheel spin inertia %s kg m^2, unsprung CG %s m.%s', how, ...
+            app.fmt(getfield_or(m, 'unsprungPerCorner_kg', NaN)), app.fmt(getfield_or(m, 'wheelInertia_kgm2', NaN)), ...
+            app.fmt(getfield_or(m, 'unsprungCgHeight_m', NaN)), w), ternary(isempty(w), 'ok', 'pending'));
+        app.setStatus('Unsprung model applied to the car (Vehicle > Save car to keep it).');
+    end
+
     % --- CAD export
     function refreshDsCad(app)
         notes = {}; tbls = {'_tab_lengths.csv', app.ui.dsTabTable; '_mounting_points.csv', app.ui.dsMountTable};
@@ -1981,7 +2203,24 @@ methods
             app.dsMsg('cad', ['exportFrameVariables failed: ' ME.message], 'error'); if app.fig.Visible == "on", uialert(app.fig, ME.message, 'Export failed'); end; return
         end
         app.ui.dsTabTable.Data = out.tabs(:, {'pickup', 'tube', 'tab_mm', 'pass_8_25'}); app.styleDsTabs();
-        app.dsMsg('cad', sprintf('Wrote %s: %d variables from %s, S and B. Tab lengths: this export; mounting points: the pipeline CSV.', out.file, out.n, app.design.carSrc));
+        % the frame optimiser's tube schedule / mount braces (SKU*, BRACE*) and the packaging envelopes (ENV_*), appended as
+        % tests/dev/dev_mr004_stage3.m does - exportFrameVariables writes the geometry and the frame switches only
+        R = app.design.members; rSrc = app.design.membersSrc; extra = {}; st = 'ok';
+        if isempty(R) && isfile(app.dsFile('_frame.mat'))
+            try, Fr = load(app.dsFile('_frame.mat'), 'R'); R = Fr.R; rSrc = [app.design.name '_frame.mat']; catch, R = []; end
+        end
+        try
+            if isstruct(R) && isfield(R, 'members') && istable(R.members)
+                nS = appendFrameSkuVariables(file, R); extra{end + 1} = sprintf('%d tube sizes + %d mount braces from %s', nS, height(tableOr(R, 'braces')), rSrc);
+            end
+            if istable(app.design.pkg)
+                nE = appendEnvelopeVariables(file, app.design.pkg); if nE > 0, extra{end + 1} = sprintf('%d packaging envelopes (Packaging tab)', nE); end
+            end
+        catch ME
+            extra{end + 1} = ['appending the frame / envelope variables failed: ' ME.message]; st = 'error';
+        end
+        if isempty(extra), ex = ' No frame result / packaging envelopes to append (open Frame members / Packaging first).'; else, ex = [' Appended: ' strjoin(extra, '; ') '.']; end
+        app.dsMsg('cad', sprintf('Wrote %s: %d variables from %s, S and B.%s Tab lengths: this export; mounting points: the pipeline CSV.', out.file, out.n, app.design.carSrc, ex), st);
         app.setStatus(['SolidWorks variable file written: ' out.file]);
     end
 
@@ -2157,10 +2396,204 @@ if c, v = a; else, v = b; end
 end
 
 function P = envelopesFromCsv(C)
-% chassis/packagingEnvelopes' table P from <NAME>_envelopes.csv (writetable split each 1 x 3 column into _1 .. _3)
-g = @(n) C{:, strcat(n, {'_1', '_2', '_3'})};
-P = table(C.name, g('size_mm'), g('centre'), g('lo'), g('hi'), g('massTableCoM'), C.shift_mm, C.region, C.basis, ...
+% chassis/packagingEnvelopes' table P from <NAME>_envelopes.csv (writetable split each 1 x 3 column into _1 .. _3); a
+% column the CSV does not carry comes back NaN / empty (MR004's CSV has no massTableCoM: tests/dev/dev_mr004_stage3.m)
+v = C.Properties.VariableNames; n = height(C);
+g = @(nm) csvTriple(C, v, nm, n);
+tx = @(nm) csvText(C, v, nm, n);
+sh = nan(n, 1); if ismember('shift_mm', v), sh = C.shift_mm; end
+P = table(C.name, g('size_mm'), g('centre'), g('lo'), g('hi'), g('massTableCoM'), sh, tx('region'), tx('basis'), ...
     'VariableNames', {'name', 'size_mm', 'centre', 'lo', 'hi', 'comMassTable', 'shift_mm', 'region', 'note'});
+end
+
+function x = csvTriple(C, v, nm, n)
+% the 1 x 3 column nm of an envelope CSV (nm_1 .. nm_3), NaN when absent
+c3 = strcat(nm, {'_1', '_2', '_3'});
+if all(ismember(c3, v)), x = C{:, c3}; else, x = nan(n, 3); end
+end
+
+function x = csvText(C, v, nm, n)
+% the text column nm of an envelope CSV, '' when absent
+if ismember(nm, v), x = C.(nm); else, x = repmat({''}, n, 1); end
+end
+
+function [road, bad] = parseKerbs(s)
+% the Lap Sim kerb list "X Y R H; X Y R H" (m, ground positions) -> transientBuildModel's car.transient.road (n, X, Y, R,
+% H; up to 8 cosine bumps); '' = a flat road
+road = struct('n', 0, 'X', zeros(1, 0), 'Y', zeros(1, 0), 'R', zeros(1, 0), 'H', zeros(1, 0)); bad = false;
+v = sscanf(strrep(char(s), ';', ' '), '%f');
+if isempty(v), bad = ~isempty(strtrim(char(s))); return, end
+if mod(numel(v), 4) ~= 0 || numel(v) > 32 || any(~isfinite(v)), bad = true; return, end
+K = reshape(v, 4, []).';
+if any(K(:, 3) <= 0), bad = true; return, end
+road = struct('n', size(K, 1), 'X', K(:, 1).', 'Y', K(:, 2).', 'R', K(:, 3).', 'H', K(:, 4).');
+end
+
+function s = actG(g)
+% an evaluateActuationR constraint value for the optimizer table (g <= 0 passes); -1 exactly = not checked (no input)
+if isempty(g) || ~isfinite(g(1)), s = '-'; elseif g(1) == -1, s = 'not checked'; else, s = sprintf('%.1f', g(1)); end
+end
+
+function T = tableOr(S, f)
+% S.(f) when it is a table, else an empty table
+T = table(); if isstruct(S) && isfield(S, f) && istable(S.(f)), T = S.(f); end
+end
+
+function n = nnzCol(T, f)
+% how many rows of T have column f true (0 when the column is missing)
+n = 0; if istable(T) && ismember(f, T.Properties.VariableNames), n = nnz(logical(T.(f))); end
+end
+
+function T = noteTable(msg)
+T = table({msg}, 'VariableNames', {'note'});
+end
+
+function T = footCheckOf(R)
+% frameMacroModel's FM.footCheck of an optimiser result (loadPoint, cadFootToTube_mm, cadFootToProjection_mm)
+T = table();
+if isstruct(R) && isfield(R, 'FM') && isstruct(R.FM) && isfield(R.FM, 'footCheck') && istable(R.FM.footCheck), T = R.FM.footCheck; end
+end
+
+function T = altTable(A)
+% R.alternatives (one struct per tube family: points, mass_kg, K (frame FE), skus, stuck) as table rows
+T = table();
+if ~isstruct(A), return, end
+for f = fieldnames(A)'
+    a = A.(f{1}); s = cellstr(getfield_or(a, 'skus', {}));
+    T = [T; table(f(1), getfield_or(a, 'points', NaN), getfield_or(a, 'mass_kg', NaN), getfield_or(a, 'K', NaN), getfield_or(a, 'stuck', NaN), ...
+        numel(s), {strjoin(s(:)', ', ')}, 'VariableNames', {'family', 'points', 'mass_kg', 'K_FE_NmPerDeg', 'stuck', 'nSkus', 'skus'})]; %#ok<AGROW>
+end
+end
+
+function HS = hotspotTable(R, n)
+% the n (15) most-utilised beam elements of an optimiser result - the table tests/dev/dev_mr004_stage3.m writes as
+% <NAME>_FEA_hotspots.csv (member, nodeA_mm, nodeB_mm, staticRatio, bucklingRatio, fatigueRatio, governs, staticCase);
+% R.elementRatios is on the full beam model R.FM (every brace candidate included; unused ones carry 0)
+if nargin < 2, n = 15; end
+HS = table();
+if ~isstruct(R) || ~isfield(R, 'elementRatios') || ~istable(R.elementRatios) || ~isfield(R, 'FM') || ~isstruct(R.FM) || ~isfield(R.FM, 'E'), return, end
+ER = R.elementRatios; Xn = R.FM.X; En = R.FM.E;
+if height(ER) ~= size(En, 1) || ~all(ismember({'static', 'buckling', 'fatigue', 'staticCase'}, ER.Properties.VariableNames)), return, end
+rm = max([ER.static, ER.buckling, ER.fatigue], [], 2); [~, o] = sort(rm, 'descend'); o = o(1:min(n, numel(o)));
+elName = R.FM.members.name(R.FM.elMember);
+kind = repmat({'static'}, numel(o), 1);
+kind(ER.buckling(o) >= max(ER.static(o), ER.fatigue(o))) = {'buckling'};
+kind(ER.fatigue(o) >= max(ER.static(o), ER.buckling(o))) = {'fatigue'};
+HS = table(elName(o), round(Xn(En(o, 1), :)), round(Xn(En(o, 2), :)), round(ER.static(o), 2), round(ER.buckling(o), 2), round(ER.fatigue(o), 2), ...
+    kind, ER.staticCase(o), 'VariableNames', {'member', 'nodeA_mm', 'nodeB_mm', 'staticRatio', 'bucklingRatio', 'fatigueRatio', 'governs', 'staticCase'});
+end
+
+function T = settingsTable(R)
+% R's stiffness / points scalars, R.settings and R.fatigue as {quantity, value} rows
+if ~isstruct(R), T = noteTable('After Optimise members, or from a saved <NAME>_frame.mat.'); return, end
+rows = cell(0, 2);
+for f = {'family', 'mass_kg', 'K_NmPerDeg', 'Kcar_NmPerDeg', 'Kscale', 'pointsDelta'}
+    if isfield(R, f{1}), rows(end + 1, :) = {['R.' f{1}], FSAE_SimSuite.fmt(R.(f{1}))}; end %#ok<AGROW>
+end
+for s = {'settings', 'fatigue'}
+    if ~isfield(R, s{1}) || ~isstruct(R.(s{1})), continue, end
+    S = R.(s{1});
+    for f = fieldnames(S)'
+        x = S.(f{1});
+        if (isnumeric(x) || islogical(x)) && numel(x) <= 6 || ischar(x) || (isstring(x) && isscalar(x))
+            rows(end + 1, :) = {sprintf('R.%s.%s', s{1}, f{1}), FSAE_SimSuite.fmt(x)}; %#ok<AGROW>
+        end
+    end
+end
+if ~isfield(R, 'fatigue') || ~isstruct(R.fatigue), rows(end + 1, :) = {'R.fatigue', 'none: no lap-spectrum fatigue check in this result'}; end
+T = cell2table(rows, 'VariableNames', {'quantity', 'value'});
+end
+
+function T = kerbTable(K)
+% structure/kerbStrikeLoads output as {quantity, value, units} rows
+if ~isstruct(K) || ~isfield(K, 'factor')
+    T = noteTable('Press Kerb loads (structure/kerbStrikeLoads: the 36-state transient over a kerb, 30-60 s).'); return
+end
+f = @(nm, d) getfield_or(K, nm, d); fm = @(x) FSAE_SimSuite.fmt(x);
+cap = f('curbLateralCap_g', [NaN NaN]); lc = min([2.0, cap(isfinite(cap))]);
+rows = {'Strike speed (95th-percentile endurance speed)', fm(f('V_mps', NaN)), 'm/s'
+    'Kerb height / cosine length', sprintf('%.0f mm / %.2f m', 1000 * f('height_m', NaN), f('length_m', NaN)), ''
+    'Tyre-equivalent vertical factor front / rear', sprintf('%.2f / %.2f', K.factor(1), K.factor(end)), 'g (placeholder 3.0)'
+    'factorMax -> loadFactors.bumpG and curbVerticalG', fm(f('factorMax', max(K.factor))), 'g'
+    'Link-limited curb lateral cap front / rear', sprintf('%.2f / %.2f', cap(1), cap(end)), 'g'
+    'loadFactors.curbLateralG used (min of 2.0 and the caps)', fm(lc), 'g (placeholder 2.0)'
+    'Peak FzLink FL FR RL RR', mat2str(round(f('peakFzLink_N', nan(1, 4)))), 'N'
+    'Min tyre Fz FL FR RL RR', mat2str(round(f('minTyreFz_N', nan(1, 4)))), 'N (< 0: a wheel off the ground)'};
+if isfield(K, 'curbLateralNote'), rows(end + 1, :) = {'Curb lateral cap failed', K.curbLateralNote, ''}; end
+T = cell2table(rows, 'VariableNames', {'quantity', 'value', 'units'});
+end
+
+function s = kerbNote(K)
+% one sentence on the kerb-strike loads in hand ('' without)
+s = '';
+if isstruct(K) && isfield(K, 'factor')
+    cap = getfield_or(K, 'curbLateralCap_g', [NaN NaN]);
+    s = sprintf(' Kerb strike %.1f m/s: vertical factor F %.2f / R %.2f, curb lateral cap %s g - used by the next Optimise run.', ...
+        getfield_or(K, 'V_mps', NaN), K.factor(1), K.factor(end), mat2str(cap, 3));
+end
+end
+
+function car = applyKerbFactors(car, K)
+% the rare design cases from the car's own transient (structure/kerbStrikeLoads.m), as tests/dev/dev_mr004_stage3.m
+% withKerbFactors: bumpG = curbVerticalG = factorMax, curbLateralG = min(2.0, the link-limited caps)
+d0 = structureDefaults();
+st = getfield_or(car, 'structure', d0);
+if ~isfield(st, 'loadFactors'), st.loadFactors = d0.loadFactors; end
+cap = getfield_or(K, 'curbLateralCap_g', [NaN NaN]); lc = min([2.0, cap(isfinite(cap))]);
+st.loadFactors.bumpG = K.factorMax; st.loadFactors.curbVerticalG = K.factorMax; st.loadFactors.curbLateralG = lc;
+car.structure = st;
+end
+
+function nSku = appendFrameSkuVariables(vf, R)
+% the optimiser's tube schedule and mount braces for the MR004 macro, appended to a variable file exactly as
+% tests/dev/dev_mr004_stage3.m appendCadVariables: SKU<n>_OD / _WALL (n = 1..N_SKU, light -> heavy), SKU_<MEMBER> = n
+% (member = the frame-model pair name in upper case, non-alphanumerics -> _; 0 = removed), SKU_CLASS_<A|B|C|NS> (the
+% class's most used size), BRACE<k>_AX..BZ (left side, mirrored by the macro) with BRACE<k>_SKU, N_BRACE
+Mt = R.members(~logical(R.members.removed) & ~strcmp(R.members.sku, 'engine'), :);
+[u, ~, iu] = unique(Mt.sku, 'stable'); odu = accumarray(iu, Mt.od_mm, [], @max); wu = accumarray(iu, Mt.wall_mm, [], @max);
+[~, o] = sort(odu .^ 2 - (odu - 2 * wu) .^ 2); rnk = zeros(numel(u), 1); rnk(o) = 1:numel(u);
+fid = fopen(vf, 'a'); if fid < 0, error('FSAE:export', 'Cannot append to %s', vf); end
+c = onCleanup(@() fclose(fid)); %#ok<NASGU>
+fprintf(fid, '"N_SKU" = %d\n', numel(u));
+for k = 1:numel(u), fprintf(fid, '"SKU%d_OD" = %.4f\n"SKU%d_WALL" = %.4f\n', rnk(k), odu(k), rnk(k), wu(k)); end
+key = @(s) upper(regexprep(regexprep(s, '_[LR]$', ''), '\W+', '_'));
+done = {};
+for k = 1:height(Mt)
+    kk = key(Mt.member{k}); if any(strcmp(done, kk)), continue, end
+    done{end + 1} = kk; fprintf(fid, '"SKU_%s" = %d\n', kk, rnk(iu(k))); %#ok<AGROW>
+end
+Rm = R.members(logical(R.members.removed) & ~logical(R.members.brace), :);
+for k = 1:height(Rm), kk = key(Rm.member{k}); if ~any(strcmp(done, kk)), done{end + 1} = kk; fprintf(fid, '"SKU_%s" = 0\n', kk); end, end %#ok<AGROW>
+for cl = {'A', 'B', 'C', 'NS'}
+    m = strcmp(Mt.ruleClass, cl{1}); if ~any(m), continue, end
+    [uu, ~, ic] = unique(Mt.sku(m)); [~, im] = max(accumarray(ic, 1));
+    fprintf(fid, '"SKU_CLASS_%s" = %d\n', cl{1}, rnk(find(strcmp(u, uu{im}), 1)));
+end
+B = tableOr(R, 'braces'); nb = 0;
+for k = 1:height(B)
+    nb = nb + 1; a = B.from(k, :); b = B.to(k, :); s = Mt.sku(strcmp(regexprep(Mt.member, '_[LR]$', ''), B.pair{k}));
+    si = 0; if ~isempty(s), si = rnk(find(strcmp(u, s{1}), 1)); end
+    fprintf(fid, '"BRACE%d_AX" = %.4f\n"BRACE%d_AY" = %.4f\n"BRACE%d_AZ" = %.4f\n"BRACE%d_BX" = %.4f\n"BRACE%d_BY" = %.4f\n"BRACE%d_BZ" = %.4f\n"BRACE%d_SKU" = %d\n', ...
+        nb, a(1), nb, a(2), nb, a(3), nb, b(1), nb, b(2), nb, b(3), nb, si);
+end
+fprintf(fid, '"N_BRACE" = %d\n', nb);
+nSku = numel(u);
+end
+
+function n = appendEnvelopeVariables(vf, P)
+% packaging envelopes (lo / hi boxes) as ENV_<NAME>_<X|Y|Z><0|1>, as tests/dev/dev_mr004_stage3.m; rows without free
+% space are skipped; returns how many were written
+n = 0;
+if ~istable(P) || ~all(ismember({'name', 'lo', 'hi'}, P.Properties.VariableNames)) || size(P.lo, 2) ~= 3 || size(P.hi, 2) ~= 3, return, end
+fid = fopen(vf, 'a'); if fid < 0, error('FSAE:export', 'Cannot append to %s', vf); end
+c = onCleanup(@() fclose(fid)); %#ok<NASGU>
+axn = 'XYZ'; nm0 = cellstr(P.name);
+for i = 1:height(P)
+    if any(~isfinite(P.lo(i, :))) || any(~isfinite(P.hi(i, :))), continue, end
+    nm = upper(regexprep(nm0{i}, '\W+', '_'));
+    for a = 1:3, fprintf(fid, '"ENV_%s_%s0" = %.4f\n"ENV_%s_%s1" = %.4f\n', nm, axn(a), P.lo(i, a), nm, axn(a), P.hi(i, a)); end
+    n = n + 1;
+end
 end
 
 function rows = structRows(U)

@@ -84,8 +84,13 @@ end
 
 function [fP, Rf, Rr, shear] = wishbone(arm, legs, BJ, Fbj, hasPushrod, PO, eP)
 % rigid-arm equilibrium: force Fbj on the arm at the ball joint, pushrod
-% f_P e_P at PO (when attached), pivot reactions Rf / Rr at the two mounts;
-% the along-axis components of the reactions are shared equally
+% f_P e_P at PO (when attached), pivot reactions Rf / Rr at the two mounts.
+% The along-axis split (the one static indeterminacy of two spherical pivots
+% on a line) follows the legs' axial forces - the load at the ball joint
+% resolved onto the two leg directions (4 Nov 2026 review: the old equal
+% split contradicted the upright solve, which treats the upper legs as
+% two-force members, and moved up to 1 kN between RUFAI and RURAI). For a
+% two-force arm this reproduces the upright solve's leg forces exactly.
 mf = legs(1, :); mr = legs(2, :); ax = (mr - mf) / norm(mr - mf);
 fP = 0;
 if hasPushrod
@@ -95,7 +100,10 @@ end
 Fp = hasPushrod * fP * eP; Pp = PO;
 % unknowns [Rf(3) Rr(3)]: force balance (3), moment about mf (3, one redundant along ax), axial split (1)
 I3 = eye(3); S = @(v) [0 -v(3) v(2); v(3) 0 -v(1); -v(2) v(1) 0];
-Aeq = [I3, I3; zeros(3), S(mr - mf); ax, -ax];
+Q = Fbj + Fp; ef = (mf - BJ) / norm(mf - BJ); er = (mr - BJ) / norm(mr - BJ);
+ab = [ef(:) er(:)] \ Q(:); cf = ab(1) * dot(ef, ax); cr = ab(2) * dot(er, ax);
+if abs(cf + cr) > 1e-9 * max(1, norm(Q)), wf = cf / (cf + cr); else, wf = 0.5; end
+Aeq = [I3, I3; zeros(3), S(mr - mf); ax * (1 - wf), -ax * wf];
 beq = [-(Fbj + Fp)'; -(cross(BJ - mf, Fbj) + cross(Pp - mf, Fp))'; 0];
 R = Aeq \ beq;                                                   % 7 x 6 overdetermined only by the redundant axial moment row: consistent
 Rf = R(1:3)'; Rr = R(4:6)';

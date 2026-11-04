@@ -10,6 +10,8 @@
 '     BRACE<k>_SKU: the short braces the optimiser added so the pickups load nodes, not mid-tube.
 '   * OPT_FRONT_ROCKER_UP: front rocker lateral on the UPPER bulkhead support (MR003 v3 / MR004).
 '   * OPT_FLFAI_POST (default 1): a post under the front lower front-leg pickup when no other post is within 30 mm.
+'   * OPT_POST_TO_UPPER: the front-bay pickup posts run from the lower to the UPPER bulkhead support (crossing the diagonal).
+'   * OPT_PEDAL_TRAY: floor laterals at the FLFAI / FUFAI post feet - the pedal box sits on them (pass 2).
 '   * OPT_REAR_DAMPER_BRIDGE + RDB_X: a lateral between the engine-mount runs C / D at ENG_LAT_R_Z - the rear damper eyes
 '     hang under it (MR004 rear actuation on tubes).
 '   * Toe-link post: when RTLI_X is ahead of the Main Hoop upper-SIS node the post top lands on the Upper SIS (rev D left
@@ -385,8 +387,13 @@ Sub Draw_Tubes()
         End If
         For k = LBound(xs) To UBound(xs)
             tbp = (xs(k) - bx) / (fx - bx)
-            pLo = Lerp(BB, F1, tbp): pHi = Lerp(BT, F1, tbp)
+            pLo = Lerp(BB, F1, tbp)
+            If GetOpt("OPT_POST_TO_UPPER", 0) <> 0 Then pHi = Lerp(BT, FUp, tbp) Else pHi = Lerp(BT, F1, tbp)   ' MR004: posts to the upper support
             tcls = SK(CStr(keys(k)), "C"): LnS pLo, pHi
+            If GetOpt("OPT_PEDAL_TRAY", 0) <> 0 And (CStr(keys(k)) = "FUFAI_POST" Or CStr(keys(k)) = "FLFAI_POST") Then
+                tcls = SK("PEDAL_TRAY_LATERAL_" & Left$(CStr(keys(k)), 5), "C")      ' MR004 pass 2: pedal tray lateral at the post foot
+                LatY xs(k), pLo(1), pLo(2)
+            End If
         Next k
     Else
         tcls = SK("FBHS_DIAGONAL", "C"): LnS BB, F8

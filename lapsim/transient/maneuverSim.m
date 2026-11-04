@@ -29,7 +29,8 @@ function res = maneuverSim(car, man, opts)
 %   res.Vt, res.alpha_deg / kappa / camber_deg / travel_mm / Fx / Fy / Fz
 %   (4 x n, FL FR RL RR), res.util (4 x n friction-ellipse utilisation of
 %   each tyre), res.utilFront / utilRear (load-weighted axle utilisation),
-%   res.M (the model), res.man, res.completed, res.spun (|beta| > 30 deg)
+%   res.M (the model), res.man, res.completed, res.spun (|beta| > 30 deg), res.FzLink (4 x n, the force the suspension
+%   puts on each wheel = on the chassis, N), res.zu (4 x n unsprung heave, m; zeros on the 28-state model)
 if nargin < 3 || isempty(opts), opts = struct(); end
 dt = getfield_or(opts, 'dt', 0.002);
 logDt = getfield_or(opts, 'log_dt', 0.005);
@@ -72,7 +73,7 @@ L = struct();
 fld1 = {'t', 'X', 'Y', 'psi', 'u', 'v', 'r', 'beta_deg', 'phi_deg', 'theta_deg', 'z', 'delta_deg', 'e_lat', 's', ...
         'gear', 'throttle', 'brake', 'rpm', 'ax', 'ay', 'V', 'Vt', 'thrLim', 'brkLim'};
 for k = 1:numel(fld1), L.(fld1{k}) = nan(1, nLogMax); end
-fld4 = {'alpha_deg', 'kappa', 'camber_deg', 'travel_mm', 'Fx', 'Fy', 'Fz', 'toe_deg', 'Fsusp', 'tyreT_C'};
+fld4 = {'alpha_deg', 'kappa', 'camber_deg', 'travel_mm', 'Fx', 'Fy', 'Fz', 'toe_deg', 'Fsusp', 'tyreT_C', 'FzLink', 'zu'};   % FzLink / zu: 4 Nov 2026 (36-state unsprung model, kerb strikes)
 for k = 1:numel(fld4), L.(fld4{k}) = nan(4, nLogMax); end
 nLog = 0; tLog = -Inf; t = 0; spun = false; stopped = false;
 
@@ -160,6 +161,8 @@ while t < tEnd - 1e-9
         L.alpha_deg(:, nLog) = o.alpha_deg(:); L.kappa(:, nLog) = o.kappa(:); L.camber_deg(:, nLog) = o.camber_deg(:);
         L.travel_mm(:, nLog) = o.travel_mm(:); L.Fx(:, nLog) = o.Fx(:); L.Fy(:, nLog) = o.Fy(:); L.Fz(:, nLog) = o.Fz(:);
         L.toe_deg(:, nLog) = o.toe_deg(:); L.Fsusp(:, nLog) = o.Fsusp(:); L.tyreT_C(:, nLog) = o.tyreT_C(:);
+        if isfield(o, 'FzLink'), L.FzLink(:, nLog) = o.FzLink(:); end
+        if isfield(o, 'zu'), L.zu(:, nLog) = o.zu(:); end
     end
     if spun, break, end
     if ~isempty(stopWhen) && stopWhen(t, x, o, sQ), stopped = true; break, end

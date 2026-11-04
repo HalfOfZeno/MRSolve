@@ -34,7 +34,10 @@ function res = transientLapSim(track, car, opts)
 %         res.transient with the full time histories (t, X, Y, psi, u, v, r,
 %         beta_deg, phi_deg, theta_deg, z, delta_deg, alpha_deg(4), kappa(4),
 %         camber_deg(4), travel_mm(4), Fx, Fy, Fz (4 each), e_lat, gear,
-%         throttle, brake, rpm) and res.transient.summary (max yaw rate,
+%         throttle, brake, rpm, FzLink (4 x n: the force the suspension puts
+%         on each wheel = on the chassis, N) and zu (4 x n unsprung heave, m;
+%         zeros on the 28-state model) - as maneuverSim.m logs them, for
+%         viz/app/vizWheelHop.m) and res.transient.summary (max yaw rate,
 %         max sideslip, max roll, max pitch, off-track flag, path error rms).
 %
 % Driver model: pure-pursuit steering on a speed-scaled preview distance
@@ -123,7 +126,7 @@ L = struct();
 fld1 = {'t', 'X', 'Y', 'psi', 'u', 'v', 'r', 'beta_deg', 'phi_deg', 'theta_deg', 'z', 'delta_deg', 'e_lat', 's', ...
         'gear', 'throttle', 'brake', 'rpm', 'ax', 'ay', 'V', 'thrLim', 'brkLim', 'steerSat', 'Vt'};
 for k = 1:numel(fld1), L.(fld1{k}) = nan(1, nLogMax); end
-fld4 = {'alpha_deg', 'kappa', 'camber_deg', 'travel_mm', 'Fx', 'Fy', 'Fz', 'toe_deg', 'tyreT_C'};
+fld4 = {'alpha_deg', 'kappa', 'camber_deg', 'travel_mm', 'Fx', 'Fy', 'Fz', 'toe_deg', 'tyreT_C', 'FzLink', 'zu'};   % FzLink / zu: 4 Nov 2026 (36-state unsprung model, as maneuverSim.m)
 for k = 1:numel(fld4), L.(fld4{k}) = nan(4, nLogMax); end
 nLog = 0; tLog = -Inf;
 
@@ -216,6 +219,8 @@ while ~lapDone && t < tMax
         L.alpha_deg(:, nLog) = o.alpha_deg(:); L.kappa(:, nLog) = o.kappa(:); L.camber_deg(:, nLog) = o.camber_deg(:);
         L.travel_mm(:, nLog) = o.travel_mm(:); L.Fx(:, nLog) = o.Fx(:); L.Fy(:, nLog) = o.Fy(:); L.Fz(:, nLog) = o.Fz(:);
         L.toe_deg(:, nLog) = o.toe_deg(:); L.tyreT_C(:, nLog) = o.tyreT_C(:);
+        if isfield(o, 'FzLink'), L.FzLink(:, nLog) = o.FzLink(:); end
+        if isfield(o, 'zu'), L.zu(:, nLog) = o.zu(:); end
     end
     if isnan(tTimingStart) && timingStart > 0 && sC >= timingStart, tTimingStart = t; end
     if closed
@@ -260,7 +265,7 @@ summ = struct('usedMex', M.useMex, 'maxYawRate_degps', rad2deg(max(abs(L.r))), '
     'driverRoadWheelRateLimit_degps', rad2deg(M.maxSteerRate), 'driverSkill', getfield_or(drv, 'skill', 1), ...
     'tyreTmax_C', max(L.tyreT_C(:)), 'tyreTend_C', L.tyreT_C(:, end).');
 L.summary = summ;
-L.M = struct('thermalOn', M.thermalOn, 'tyreTopt', M.tyreTopt);   % the two model fields the trace viz needs (not the whole M: keeps results small)
+L.M = struct('thermalOn', M.thermalOn, 'tyreTopt', M.tyreTopt, 'unsprungDof', M.unsprungDof, 'roadN', M.roadN);   % the model fields the trace / wheel-hop viz need (not the whole M: keeps results small)
 res.transient = L;
 res.qss = qss;
 prog(1, 'Done');

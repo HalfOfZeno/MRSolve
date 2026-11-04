@@ -42,6 +42,7 @@ eng = {'ENG_A', [1269.3 185.7 374]; 'ENG_B', [1276.6 -176.3 380.5]; 'ENG_C', [15
 for k = 1:4, v = [v; P(eng{k, 1}, eng{k, 2} + [de 0 0])]; end %#ok<AGROW>
 v = [v; {'ENG_LAT_F_Z', 340; 'ENG_LAT_R_Z', 513; 'ENG_C_TY', -230; 'ENG_D_TY', 227; ...
     'SPR_X', S.engine.spr(1); 'SPR_Y', S.engine.spr(2); 'SPR_Z', S.engine.spr(3); ...
+    'ENG_CG_X', S.engine.com(1); 'ENG_CG_Y', S.engine.com(2); 'ENG_CG_Z', S.engine.com(3); ...   % 4 Nov 2026: engine mass at its CG (frame FE)
     'ENGBOX_X0', S.engine.box(1, 1); 'ENGBOX_X1', S.engine.box(1, 2); 'ENGBOX_Y', S.engine.box(2, 2); 'ENGBOX_Z0', S.engine.box(3, 1); 'ENGBOX_Z1', S.engine.box(3, 2); ...
     'DIFF_X', S.diff.x; 'DIFF_Y', S.diff.y; 'DIFF_Z', S.diff.z; 'DIFF_HALF', S.diff.half; 'FLANGE_DY', -141.4}];
 % driver reference (Percy, translated with the cockpit) and the steering wheel
@@ -60,6 +61,8 @@ if isfield(S, 'pedalEnv'), e = S.pedalEnv; v = [v; {'PEDAL_X0', e(1,1); 'PEDAL_X
 apzR = getfield_or(car.chassis, 'actuationPointZRear_mm', []); rearOnTubes = isstruct(apzR) && isfield(apzR, 'pivotLine');
 if isfield(car.chassis, 'rearDamperBridge_mm'), v = [v; {'OPT_REAR_DAMPER_BRIDGE', 1; 'RDB_X', hr.damper.chassisPoint(1)}]; end
 if getfield_or(car.chassis, 'diffMountToNodes', false), v = [v; {'OPT_DIFF_NODES', 1}]; end
+if getfield_or(car.chassis, 'postsToUpperRail', false), v = [v; {'OPT_POST_TO_UPPER', 1}]; end
+if getfield_or(car.chassis, 'pedalTray', false), v = [v; {'OPT_PEDAL_TRAY', 1}]; end
 % --- tab feet ---------------------------------------------------------------
 r = S.tubeR;
 zLoFBHS = @(x) S.bh.z0 + (S.fh.baseZ - S.bh.z0) * (x - S.bh.x) / (S.fh.x - S.bh.x);
@@ -83,8 +86,12 @@ tabs = {
  'FBCP',  hf.bellcrank.pivot,       @(p) [p(1) p(2) zRk(p(1))], rkName
  'FDCP',  hf.damper.chassisPoint,   @(p) [p(1) p(2) zUpFBHS(p(1))], 'upper FBHS (damper)'};
 if rearOnTubes
-    tabs = [tabs; {'RBCP', hr.bellcrank.pivot, @(p) [p(1) yRR(p(1)) zRR(p(1))], 'rear upper rail (rocker)'; ...
-                   'RDCP', hr.damper.chassisPoint, @(p) [p(1) p(2) 513], 'rear damper bridge'}];
+    tabs = [tabs; {'RBCP', hr.bellcrank.pivot, @(p) [p(1) yRR(p(1)) zRR(p(1))], 'rear upper rail (rocker)'}];
+    if isfield(car.chassis, 'rearDamperBridge_mm')
+        tabs = [tabs; {'RDCP', hr.damper.chassisPoint, @(p) [p(1) p(2) 513], 'rear damper bridge'}];
+    else
+        tabs = [tabs; {'RDCP', hr.damper.chassisPoint, @(p) [p(1) yRR(p(1)) zRR(p(1))], 'rear upper rail (damper)'}];
+    end
 end
 nT = size(tabs, 1); L = nan(nT, 1); feet = nan(nT, 3); ok = true(nT, 1); onY = true(nT, 1);
 for k = 1:nT

@@ -5,8 +5,13 @@ function H = vizFrameSkus(ax, R)
 %
 %   H = vizFrameSkus(ax, R)
 %   ax          axes ([] = a new figure)
-%   R.skus      table: sku (string, "1.000x0.049" = OD x wall in inches), od_mm, wall_mm, count, totalLength_m
-%   R.baseline  (optional) the same struct shape for the reference frame (e.g. the pre-optimisation frame)
+%   R.skus      table: sku (string: tube catalogue names - "1.000x0.049" = OD x wall in inches, "25x1.5" metric mm),
+%               od_mm, wall_mm, count, totalLength_m
+%   R.baseline  (optional) the same struct shape for the reference frame (e.g. the pre-optimisation frame). When it
+%               carries .members (sku, od_mm, wall_mm, length_mm, removed, role) the ghost order is rebuilt from them:
+%               the engine tie (role 'engine', modelled as a 60 x 6 tube) is left out and every section is named like
+%               the design SKU of the same OD / wall (optimizeFrameMembers names its baseline sections '%gx%g' in mm,
+%               which never matched the design's catalogue names)
 %   R.mass_kg   (optional) frame tube mass; else the sum of R.members.mass_kg over the members not removed; else
 %               computed from the SKU table (steel, 7850 kg/m^3 - frameTorsionFE's rho). Same order for R.baseline.
 %   H.ax, H.bar, H.ghost, H.labels, H.stock (stock lengths per SKU, bar order), H.sku (bar order), H.mass_kg,
@@ -27,7 +32,7 @@ if isempty(K)
     H.note = 'no tube SKUs (R.skus)'; noData(ax, H.note, c); return
 end
 hasBase = nargin >= 2 && isstruct(R) && isfield(R, 'baseline') && ~isempty(R.baseline);
-B = []; if hasBase, B = skuTable(R.baseline); end
+B = []; if hasBase, B = baselineTable(R.baseline, K); end
 % bar order: every SKU of the design and the baseline, by OD then wall
 allSku = unique([K.sku; strings(0, 1); skuOrEmpty(B)], 'stable');
 ow = nan(numel(allSku), 2);
@@ -56,7 +61,7 @@ end
 % 6 m stock steps as faint references
 for s = 6:6:max(6, 6 * ceil(1.10 * top / 6)), yline(ax, s / 1.10, ':', 'Color', c.neutral, 'HandleVisibility', 'off'); end
 ylim(ax, [0, max(1, 1.3 * top)]);
-ylabel(ax, 'total cut length [m]'); xlabel(ax, 'tube SKU (OD x wall, in)');
+ylabel(ax, 'total cut length [m]'); xlabel(ax, 'tube SKU (OD x wall: x.xxx = inches, else mm)');
 set(ax, 'TickLabelInterpreter', 'none');
 % mass
 H.mass_kg = frameMass(R, K); if ~isempty(B), H.baseMass_kg = frameMass(R.baseline, B); end
@@ -85,6 +90,30 @@ K.sku = string(K.sku);
 if ~ismember('od_mm', v), K.od_mm = nan(height(K), 1); end
 if ~ismember('wall_mm', v), K.wall_mm = nan(height(K), 1); end
 if ~ismember('count', v), K.count = nan(height(K), 1); end
+end
+
+function B = baselineTable(Rb, K)
+% the reference frame's order from its member table when it has one: the engine tie left out, every section named like
+% the design SKU K of the same OD / wall (within 0.05 mm), else in the inch convention; skuTable(Rb) otherwise
+B = [];
+need = {'od_mm', 'wall_mm', 'length_mm'};
+if ~(isstruct(Rb) && isfield(Rb, 'members') && istable(Rb.members) && all(ismember(need, Rb.members.Properties.VariableNames)))
+    B = skuTable(Rb); return
+end
+M = Rb.members; v = M.Properties.VariableNames;
+keep = isfinite(M.od_mm) & isfinite(M.wall_mm) & M.od_mm > 0;
+if ismember('removed', v), keep = keep & ~logical(M.removed); end
+if ismember('role', v), keep = keep & ~strcmp(cellstr(M.role), 'engine'); end
+if ismember('sku', v), keep = keep & ~ismember(string(M.sku), ["engine", "removed"]); end
+M = M(keep, :); if isempty(M), return, end
+[u, ~, iu] = unique(round([M.od_mm, M.wall_mm], 4), 'rows');
+nm = strings(size(u, 1), 1);
+for k = 1:size(u, 1)
+    j = find(abs(K.od_mm - u(k, 1)) < 0.05 & abs(K.wall_mm - u(k, 2)) < 0.05, 1);
+    if ~isempty(j), nm(k) = K.sku(j); else, nm(k) = compose("%.3fx%.3f", u(k, 1) / 25.4, u(k, 2) / 25.4); end
+end
+B = table(nm, u(:, 1), u(:, 2), accumarray(iu, 1), accumarray(iu, M.length_mm) / 1000, ...
+    'VariableNames', {'sku', 'od_mm', 'wall_mm', 'count', 'totalLength_m'});
 end
 
 function s = skuOrEmpty(B)

@@ -8,9 +8,10 @@ function H = vizPackaging(ax, S, P)
 %   H = vizPackaging(ax, S, P)      + the envelopes
 %   ax   axes ([] = a new figure)
 %   S    chassis/frameStations output; S.pedalEnvMC and S.pedalEnvPedal (optional): 3 x 2 [xmin xmax; ymin ymax;
-%        zmin zmax] mm, the master-cylinder and pedal keep-outs
-%   P    (optional) table from packagingEnvelopes: name, size_mm, centre, lo, hi (1 x 3 each, mm), comMassTable,
-%        ... A row with NaN lo found no free space.
+%        zmin zmax] mm, the master-cylinder and pedal keep-outs; when neither is present S.pedalEnv (the whole pedal
+%        box, the field cad/exportFrameVariables writes as PEDAL_*) is drawn instead
+%   P    (optional) table from packagingEnvelopes: name, size_mm, centre, lo, hi (1 x 3 each, mm), comMassTable (or
+%        massTableCoM, the name the envelope CSVs carry), ... A row with NaN lo found no free space.
 %   H.ax, H.frame (line), H.engine, H.diff (point clouds), H.pedal (patches), H.env (patches, placed rows of P),
 %   H.labels, H.noSpace (names without free space), H.note
 %
@@ -46,6 +47,7 @@ for k = 1:size(parts, 1)
 end
 % ---- pedal-box keep-outs ----------------------------------------------------------------------------------------
 pk = {'pedalEnvMC', 'master cylinders', c.series(4, :); 'pedalEnvPedal', 'pedals', c.series(5, :)};
+if ~isfield(S, 'pedalEnvMC') && ~isfield(S, 'pedalEnvPedal'), pk = {'pedalEnv', 'pedal box', c.series(4, :)}; end
 for k = 1:size(pk, 1)
     if ~isfield(S, pk{k, 1}) || ~isequal(size(S.(pk{k, 1})), [3 2]) || any(~isfinite(S.(pk{k, 1})(:))), continue, end
     B = S.(pk{k, 1});
@@ -53,7 +55,8 @@ for k = 1:size(pk, 1)
 end
 % ---- packaging envelopes ----------------------------------------------------------------------------------------
 if istable(P) && height(P) > 0 && all(ismember({'name', 'lo', 'hi'}, P.Properties.VariableNames))
-    nm = string(P.name); hasCom = ismember('comMassTable', P.Properties.VariableNames);
+    if ~ismember('comMassTable', P.Properties.VariableNames) && ismember('massTableCoM', P.Properties.VariableNames), P.comMassTable = P.massTableCoM; end
+    nm = string(P.name); hasCom = ismember('comMassTable', P.Properties.VariableNames) && size(P.comMassTable, 2) == 3;
     for i = 1:height(P)
         lo = P.lo(i, :); hi = P.hi(i, :);
         if any(~isfinite(lo)) || any(~isfinite(hi))

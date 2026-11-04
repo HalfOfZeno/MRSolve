@@ -1,12 +1,14 @@
 function H = vizUnsprung(ax, U)
 %VIZUNSPRUNG Unsprung mass per corner as stacked bars by component (MR004 dashboards, 4 Nov 2026), each corner
 % annotated with its total, wheel spin inertia and unsprung CG height, the total in the title and the count of
-% PLACEHOLDER components in the subtitle.
+% not-measured components in the subtitle.
 %
 %   H = vizUnsprung(ax, U)
 %   ax   axes ([] = a new figure)
 %   U.corner   1 x 4 struct array (FL FR RL RR; .name overrides the label) with
-%              .components  table: name, mass_kg, r_mm (radius from the wheel axis), source ('REAL' | 'PLACEHOLDER' | ..)
+%              .components  table: name, mass_kg, r_mm (radius from the wheel axis), source (free text; a source
+%                           containing PLACEHOLDER, ESTIMATE or REPLACE counts as not measured - mass/unsprungModel.m
+%                           tags its rows ESTIMATE / REPLACE)
 %              .mass_kg (corner total), .wheelInertia_kgm2 (spin inertia), .cgHeight_m
 %   U.total_kg (optional; else the sum of the corners)
 %   H.ax, H.bars (one bar series per component), H.labels, H.mass (4 x nComp, kg), H.components (names, bar order),
@@ -41,7 +43,7 @@ for k = 1:nC
     T = C(k).components; [~, j] = ismember(string(T.name), names);
     for q = 1:height(T), M(k, j(q)) = M(k, j(q)) + double(T.mass_kg(q)); end
     nRows = nRows + height(T);
-    if ismember('source', T.Properties.VariableNames), nPh = nPh + nnz(contains(string(T.source), 'PLACEHOLDER', 'IgnoreCase', true)); end
+    if ismember('source', T.Properties.VariableNames), nPh = nPh + nnz(contains(string(T.source), ["PLACEHOLDER", "ESTIMATE", "REPLACE"], 'IgnoreCase', true)); end
 end
 tot = sum(M, 2)';
 for k = 1:nC, if isfield(C, 'mass_kg') && ~isempty(C(k).mass_kg) && isfinite(C(k).mass_kg), tot(k) = C(k).mass_kg; end, end
@@ -75,7 +77,7 @@ H.total_kg = sum(tot); if isfield(U, 'total_kg') && ~isempty(U.total_kg) && isfi
 ttl = sprintf('Unsprung mass: %.1f kg total', H.total_kg);
 if nC == 4, ttl = sprintf('%s (front %.2f / rear %.2f kg per corner)', ttl, mean(tot(1:2)), mean(tot(3:4))); end
 title(ax, ttl, 'FontWeight', 'normal');
-sub = sprintf('%d of %d component rows PLACEHOLDER', nPh, nRows);
+sub = sprintf('%d of %d component rows not measured (PLACEHOLDER / ESTIMATE / REPLACE)', nPh, nRows);
 if ~isempty(notes), sub = [sub '   (' strjoin(notes, '; ') ')']; end
 subtitle(ax, sub, 'FontSize', 8, 'Color', c.neutral, 'Interpreter', 'none');
 legend(ax, 'Location', 'eastoutside', 'Interpreter', 'none');

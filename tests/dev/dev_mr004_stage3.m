@@ -25,6 +25,12 @@ for q = 1:numel(dd)
     end
 end
 fF = fieldnames(sv); fronts = fF(startsWith(fF, 'front')); rears = fF(startsWith(fF, 'rear'));
+% env MR004_FRONTS = 'tray' keeps only the front solves whose name contains it (pass 2), '-tray' drops them (v1)
+ff = getenv('MR004_FRONTS');
+if ~isempty(ff), if ff(1) == '-', fronts = fronts(~contains(fronts, ff(2:end))); else, fronts = fronts(contains(fronts, ff)); end, end
+% env MR004_REQUIRE_NC = 1 (v2): only the actuation re-solves that passed the frame-tube clearance (+ node window) check,
+% tests/dev/dev_mr004_stage2b_nodes.m - suffix N (window + clearance) or C (clearance only)
+if ~isempty(getenv('MR004_REQUIRE_NC')), fronts = fronts(endsWith(fronts, {'N', 'C'})); rears = rears(endsWith(rears, {'N', 'C'})); end
 pk = getenv('MR004_PICK'); if ~isempty(pk), pk = strsplit(pk, '+'); fronts = pk(1); rears = pk(2); fprintf('forced pick %s + %s\n', pk{:}); end
 cmb = cell(0, 5);
 for i = 1:numel(fronts)
@@ -36,12 +42,18 @@ for i = 1:numel(fronts)
     end
 end
 C = cell2table(cmb, 'VariableNames', {'front', 'rear', 'feasible', 'points', 'maxToeLinkRatio'}); disp(C);
-F = C(C.feasible, :); if isempty(F), F = C; warning('no feasible combination - taking the best infeasible one'); end
+% drivability gate before points (toe is invisible to the QSS lap sim): bump steer <= 0.10 deg RMS over +-25 mm at both axles
+bsF = cellfun(@(n) sv.(n).d1.bumpSteer, C.front); bsR = cellfun(@(n) sv.(n).d1.bumpSteer, C.rear);
+C.bumpSteerF = bsF; C.bumpSteerR = bsR;
+F = C(C.feasible & bsF <= 0.10 & bsR <= 0.10, :);
+if isempty(F), F = C(C.feasible, :); warning('no combination under 0.10 deg bump steer - taking the feasible ones'); end
+if isempty(F), F = C; warning('no feasible combination - taking the best infeasible one'); end
 near = F(F.points >= max(F.points) * (1 - 0.005), :); [~, ib] = min(near.maxToeLinkRatio);
 best = struct('f', near.front{ib}, 'r', near.rear{ib}, 'points', near.points(ib));
 fprintf('PICK (load first): %s + %s, %.2f pts (best %.2f)\n', best.f, best.r, best.points, max(F.points));
 hpFront = sv.(best.f).hp; hpRear = sv.(best.r).hp; label = sprintf('MR004 designed geometry (%s + %s), %s', best.f, best.r, datestr(now, 'yyyy-mm-dd HH:MM'));
-save(fullfile(out, 'MR004_geometry.mat'), 'hpFront', 'hpRear', 'label');
+variant = ''; if isfield(sv.(best.f), 'vr'), variant = sv.(best.f).vr; end
+save(fullfile(out, 'MR004_geometry.mat'), 'hpFront', 'hpRear', 'label', 'variant');
 writetable(C, fullfile(out, 'MR004_corner_combos.csv'));
 % kinematic summary of the picked corners (what changed vs MR003)
 km = cell(0, 3);
@@ -51,8 +63,10 @@ for nm = {best.f, best.r}
 end
 K = cell2table(km, 'VariableNames', {'corner', 'metric', 'value'}); disp(K); writetable(K, fullfile(out, 'MR004_corner_metrics.csv'));
 % ---------------------------------------------------------------- 2. CAD export (geometry + stations)
-car4 = carMR004(struct('frame', false));
-Ly = load(fullfile(o3, 'MR003_layout.mat'));
+vrPick = ''; if isfield(sv.(best.f), 'vr'), vrPick = sv.(best.f).vr; end
+c4o = struct('frame', false, 'variant', vrPick); car4 = carMR004(c4o);
+layF = 'MR003_layout.mat'; if strcmp(vrPick, 'tray'), layF = 'MR004tray_layout.mat'; end
+Ly = load(fullfile(o3, layF)); fprintf('export with variant ''%s'' on %s\n', vrPick, layF);
 hf = car4.geometry.hpFront; hr = car4.geometry.hpRear;
 lr = car4.structure.compliance.linkTube_mm(1) / 2; dr = car4.setup.damper.envelope.bodyR_mm;
 ob = struct('p1', {hf.pushrod.inboardOnArm, hf.bellcrank.pivot, hf.bellcrank.pivot, hf.bellcrank.damperArmPoint0}, ...
@@ -67,14 +81,40 @@ writetable(RRu.table, fullfile(out, 'MR004_frame_rules.csv'));
 % ---------------------------------------------------------------- 3. frame members on the exported frame
 FM = frameMacroModel(vf);
 fprintf('frame model: %d nodes, %d elements, %d members, snaps %d\n', size(FM.X, 1), size(FM.E, 1), height(FM.members), height(FM.snaps));
-t0 = tic; R = optimizeFrameMembers(FM, car4, struct('debug', true)); fprintf('member optimiser %.0f s\n', toc(t0));
+% the FE's load feet must be the CAD's tab feet (4 Nov 2026 review: FUFAI sat 66 mm off its CAD foot in the provisional run)
+bad = FM.footCheck(FM.footCheck.cadFootToTube_mm > 1, :);
+if ~isempty(bad), disp(bad); warning('MR004:footMismatch', '%d CAD tab feet are not on a frame tube - the FE and the CAD disagree', height(bad)); end
+% exchange rates at THIS car (4 Nov 2026 review): the optimiser's default 0.85 pt/kg is the MR003 surrogate's; direct scoring
+% at MR004 gives ~1.3 - finite differences on the direct scorer (+5 kg on the frame row, +1000 N m/deg)
+% the frame's own stiffness (4 Nov 2026 review): car K = the free-free FE K of the optimised frame (Kscale 1); the old 2.3x
+% scale to MR002E's 2302 N m/deg had no traceable test behind it - a torsion test of the built frame should replace both.
+% Rates are taken at the FE stiffness of this topology at the MR003 sizes, where the car will actually sit.
+secU = repmat([25.4 1.2446], height(FM.members), 1); kFE0 = frameFE(FM, secU, struct('name', {}, 'F', {}, 'kind', {})).K_NmPerDeg;
+car4.chassis.torsionalStiffness_NmPerDeg = kFE0; fprintf('FE free-free K of this topology at 1.000 x 0.049 everywhere: %.0f N m/deg\n', kFE0);
+pts0 = mean(fsP(prep(car4)));
+cM = car4; i0 = find(contains({cM.mass.components.name}, 'Chassis frame'), 1);
+cM.mass.components(i0).mass_kg = cM.mass.components(i0).mass_kg + 5; cM = carRederiveTotals(cM);
+cKp = car4; cKp.chassis.torsionalStiffness_NmPerDeg = cKp.chassis.torsionalStiffness_NmPerDeg + 1000;
+ppk = (pts0 - mean(fsP(prep(cM)))) / 5; ppK = (mean(fsP(prep(cKp))) - pts0) / 1000;
+fprintf('exchange rates at this car: %.3f pt/kg, %.4f pt per 100 N m/deg (base %.2f pts)\n', ppk, 100 * ppK, pts0);
+% rare vertical / curb cases from the SimSuite (structure/kerbStrikeLoads.m: 36-state transient over a 50 mm kerb at the
+% lap's 95th-percentile speed; lateral capped at the corner's weakest link) - replaces the 3 g / 3 g + 2 g placeholders
+car4 = withKerbFactors(car4);
+% fatigue on the lap spectrum (structure/frameFatigueSpectrum.m): one season (team decision, 4 Nov 2026)
+t0 = tic; FS = frameFatigueSpectrum(car4, FM, struct('designLife_km', 1100));
+fprintf('fatigue spectrum: %d samples over %d laps (%.0f m), %.0f laps of life, %s: dsC %g MPa m %g gammaMf %.2f (%.0f s)\n', size(FS.C, 1), FS.lapsInHistory, ...
+    FS.lapLength_m, FS.nLapsLife, FS.detail, FS.FAT, FS.m, FS.gammaMf, toc(t0));
+ro = struct('debug', true, 'pointsPerKg', max(ppk, 0), 'pointsPerNmPerDeg', max(ppK, 0), 'fatigue', FS, 'Kscale', 1);
+t0 = tic; R = optimizeFrameMembers(FM, car4, ro); fprintf('member optimiser %.0f s\n', toc(t0));
 fprintf('frame: %s %.2f kg tubes (MR003 sizes on this topology %.2f), K_FE %.0f (%.0f), car K %.0f N m/deg, stuck: %s\n', R.family, R.mass_kg, R.baseline.mass_kg, ...
     R.K_NmPerDeg, R.baseline.K_NmPerDeg, R.Kcar_NmPerDeg, strjoin(R.stuck', ', '));
 disp(R.skus); disp(R.braces); disp(R.mountFlags(R.mountFlags.needsBracket, :)); disp(R.notes');
-% the edge alternative (report only): SF 1.25 on the recurring cases, 1.0 on the rare ones - what riding closer to welded
-% yield would save, for the decision record (the design uses the reliability-first R above)
+% the edge alternative (report only): no yield margin at limit load (SF 1.0) and no partial factor on the fatigue strength -
+% what riding the edge would save, for the decision record (the design uses the reliability-first R above)
 try
-    R2 = optimizeFrameMembers(FM, car4, struct('SFstress', 1.25, 'SFdesign', 1.0, 'family', R.family));
+    FS2 = FS; FS2.gammaMf = 1.0;   % edge: no fitting factor at limit load, no partial factor on the fatigue strength
+    R2 = optimizeFrameMembers(FM, car4, struct('SFstress', 1.0, 'SFdesign', 1.0, 'family', R.family, 'pointsPerKg', ro.pointsPerKg, ...
+        'pointsPerNmPerDeg', ro.pointsPerNmPerDeg, 'fatigue', FS2, 'Kscale', 1));
     fprintf('EDGE alternative (SF 1.25 / 1.0): %.2f kg tubes, car K %.0f, points vs design %+.2f, stuck: %s\n', R2.mass_kg, R2.Kcar_NmPerDeg, R2.pointsDelta - R.pointsDelta, strjoin(R2.stuck', ', '));
 catch err
     R2 = []; fprintf('edge alternative failed: %s\n', err.message);
@@ -86,6 +126,14 @@ writetable(R.members, fullfile(out, 'MR004_tube_schedule.csv'));
 writetable(R.skus, fullfile(out, 'MR004_tube_order.csv'));
 if ~isempty(R.braces), writetable(R.braces(:, {'pair', 'loadPoint', 'host', 'toMember', 'length_mm', 'score'}), fullfile(out, 'MR004_mount_braces.csv')); end
 writetable(R.mountFlags, fullfile(out, 'MR004_mount_flags.csv'));
+% FEA brief: the 15 most-utilised beam elements (nominal von Mises / allowable of their case kind) - where a SolidWorks
+% Simulation run of the weldment (tabs and gussets modelled) should look first before the tube order is placed
+ER = R.elementRatios; rm = max([ER.static, ER.buckling, ER.fatigue], [], 2); [~, o] = sort(rm, 'descend'); o = o(1:min(15, numel(o)));
+Xn = R.FM.X; En = R.FM.E; elName = R.FM.members.name(R.FM.elMember);
+kind = repmat({'static'}, numel(o), 1); kind(ER.buckling(o) >= max(ER.static(o), ER.fatigue(o))) = {'buckling'}; kind(ER.fatigue(o) >= max(ER.static(o), ER.buckling(o))) = {'fatigue'};
+HS = table(elName(o), round(Xn(En(o, 1), :)), round(Xn(En(o, 2), :)), round(ER.static(o), 2), round(ER.buckling(o), 2), round(ER.fatigue(o), 2), kind, ER.staticCase(o), ...
+    'VariableNames', {'member', 'nodeA_mm', 'nodeB_mm', 'staticRatio', 'bucklingRatio', 'fatigueRatio', 'governs', 'staticCase'});
+disp(HS); writetable(HS, fullfile(out, 'MR004_FEA_hotspots.csv'));
 % SES tube table: every rule-class member against its F.3.2.1 / FS T 3.2.1 minimum
 Mm = R.members(~R.members.removed & ismember(R.members.ruleClass, {'A', 'B', 'C'}), :);
 mins = containers.Map({'A', 'B', 'C'}, {[25 2.0 173 11320], [25 1.2 119 8509], [25 1.2 91 6695]});
@@ -101,7 +149,9 @@ if ~all(SES.pass), warning('a rule-class member is below its minimum - check MR0
 frame = struct('dMass_kg', R.mass_kg - R.baseline.mass_kg, 'K_NmPerDeg', R.Kcar_NmPerDeg, 'tubeMass_kg', R.mass_kg, ...
     'label', sprintf('MR004 members (%s, %d SKUs, %d braces), %s', R.family, height(R.skus), height(R.braces) / 2, datestr(now, 'yyyy-mm-dd HH:MM')));
 save(fullfile(out, 'MR004_frame.mat'), 'frame', 'R', 'R2');
-car4 = carMR004();
+% the Design page lists reports/<NAME>/ folders with a <NAME>_layout.mat (S, B, car): MR004 runs on MR003 v3's stations
+S = Ly.S; B = Ly.B; car = car4; Rlay = getfield_or(Ly, 'R', []); save(fullfile(out, 'MR004_layout.mat'), 'S', 'B', 'car', 'Rlay');
+car4 = carMR004(struct('variant', vrPick));
 p4 = fsP(prep(car4)); fprintf('MR004 with its frame: %.1f kg car, K %.0f N m/deg -> %.2f FS points (geometry pick %.2f)\n', car4.mass.total_kg, car4.chassis.torsionalStiffness_NmPerDeg, mean(p4), best.points);
 % SKU + brace variables for the CAD macro (cad/MR004_build_car_E.bas): SKU<n>_OD / _WALL, SKU_<MEMBER> = n, BRACE<k>_A/B
 appendCadVariables(vf, R);
@@ -141,7 +191,23 @@ if ~isempty(getenv('MR004_EXPORT_ONLY')), return, end
 % ---------------------------------------------------------------- 5. benchmark, compliance, aero balance, 7-DOF
 car3 = carMR003();
 [p3, T3] = fsP(prep(car3)); [p4b, T4] = fsP(prep(car4));
-fprintf('FS points (full aero, identical assumptions): MR003 v3 %.2f %s | MR004 %.2f %s\n', mean(p3), mat2str(T3, 5), mean(p4b), mat2str(T4, 5));
+fprintf('FS points (full aero): MR003 v3 as built in its package %.2f %s | MR004 %.2f %s\n', mean(p3), mat2str(T3, 5), mean(p4b), mat2str(T4, 5));
+% LIKE FOR LIKE: MR003 v3 under the MR004 assumptions - the built-up unsprung model and its OWN frame sized by the same
+% member optimiser (same loads, same reliability criterion) - so the MR004 gain is the design, not the modelling
+try
+    car3u = applyUnsprungModel(carMR003());
+    FM3 = frameMacroModel(fullfile(o3, 'MR003_variables.txt'));
+    car3u = withKerbFactors(car3u); FS3 = frameFatigueSpectrum(car3u, FM3, struct('designLife_km', 1100));
+    R3 = optimizeFrameMembers(FM3, car3u, struct('family', R.family, 'pointsPerKg', ro.pointsPerKg, 'pointsPerNmPerDeg', ro.pointsPerNmPerDeg, 'fatigue', FS3, 'Kscale', 1));
+    i3 = find(contains({car3u.mass.components.name}, 'Chassis frame'), 1);
+    car3u.mass.components(i3).mass_kg = car3u.mass.components(i3).mass_kg + R3.mass_kg - R3.baseline.mass_kg;
+    car3u.chassis.torsionalStiffness_NmPerDeg = R3.Kcar_NmPerDeg; car3u = carRederiveTotals(car3u);
+    p3u = fsP(prep(car3u));
+    fprintf('LIKE FOR LIKE (unsprung model + own optimised frame): MR003 v3 %.2f (%.1f kg, frame %.2f kg tubes, stuck: %s) | MR004 %.2f (%.1f kg, frame %.2f kg) -> MR004 %+.2f\n', ...
+        mean(p3u), car3u.mass.total_kg, R3.mass_kg, strjoin(R3.stuck', ', '), mean(p4b), car4.mass.total_kg, R.mass_kg, mean(p4b) - mean(p3u));
+catch err
+    p3u = NaN; R3 = []; fprintf('like-for-like MR003 failed: %s\n', err.message);
+end
 cd4 = car4; cd4.structure.compliance.model = 'derived'; pc = mean(fsP(rigLimKeepCompliance(cd4)));
 fprintf('MR004 with derived link compliance: %.2f pts\n', pc);
 cf4 = aeroConfig(prep(car4), 'full'); r4 = runEvent(cf4, 'Endurance', struct('progress', @(f, m) [])); s4 = r4.res;
@@ -156,7 +222,13 @@ try
 catch err
     fprintf('7-DOF autocross failed: %s\n', err.message);
 end
-save(fullfile(out, 'stage3.mat'), 'p3', 'T3', 'p4b', 'T4', 'pc', 'copT', 'copInfo', 'tr', 'R', 'best', 'C');
+if isfinite(tr), fprintf('transient vs QSS autocross: %.3f vs %.3f s (%+.1f %%)\n', tr, T4(3), 100 * (tr / T4(3) - 1)); end
+% the Design page (app/FSAE_SimSuite.m, Points tab) reads <NAME>_benchmark.csv and stage1j.mat (Tmin, T3 = this car's times)
+VB = table([mean(p3); mean(p3u); mean(p4b)], [mean(p3); mean(p3u); mean(p4b)], 'VariableNames', {'full', 'mean'}, ...
+    'RowNames', {'MR003 v3 (as built, its package assumptions)', 'MR003 v3 like-for-like (unsprung model + own optimised frame)', 'MR004'});
+writetable(VB, fullfile(out, 'MR004_benchmark.csv'), 'WriteRowNames', true);
+T3s = T3; T3 = T4; save(fullfile(out, 'stage1j.mat'), 'Tmin', 'T3'); T3 = T3s;   %#ok<NASGU> (T3 here = MR004's own times for the app)
+save(fullfile(out, 'stage3.mat'), 'p3', 'T3', 'p4b', 'T4', 'p3u', 'R3', 'pc', 'copT', 'copInfo', 'tr', 'R', 'best', 'C');
 fprintf('STAGE3 DONE %s\n', datestr(now));
 
 % =====================================================================================================================
@@ -208,4 +280,18 @@ if ~isempty(B)
 end
 fprintf(fid, '"N_BRACE" = %d\n', nb);
 fclose(fid);
+end
+
+function car = withKerbFactors(car)
+% the rare design cases from the car's own transient (structure/kerbStrikeLoads.m)
+t0 = tic; KS = kerbStrikeLoads(car);
+st = getfield_or(car, 'structure', structureDefaults()); d0 = structureDefaults();
+if ~isfield(st, 'loadFactors'), st.loadFactors = d0.loadFactors; end
+% curb lateral: the lateral force the struck tyre already carries cornering at the limit (the GGV peak ay, per wheel by
+% its static load) - it cannot build further inside the ~10 ms spike (relaxation length) - capped by the weakest link
+lc = min([KS.ayMax_g, KS.curbLateralCap_g(isfinite(KS.curbLateralCap_g))]);
+st.loadFactors.bumpG = KS.factor; st.loadFactors.curbVerticalG = KS.factor; st.loadFactors.curbLateralG = lc;
+car.structure = st;
+fprintf('kerb strike %.0f mm x %.1f m at %.1f m/s (cornering V95): tyre-equivalent vertical factor F %.2f / R %.2f (placeholder 3.0), min tyre Fz %s N, curb lateral = GGV ay %.2f g, link cap %s g -> %.2f g (placeholder 2.0) (%.0f s)\n', ...
+    1000 * KS.height_m, KS.length_m, KS.V_mps, KS.factor, mat2str(round(KS.minTyreFz_N)), KS.ayMax_g, mat2str(KS.curbLateralCap_g, 3), lc, toc(t0));
 end

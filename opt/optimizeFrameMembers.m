@@ -45,17 +45,30 @@ function R = optimizeFrameMembers(V, car, opts)
 % (members in tension / compression): the brace is how a frame designer moves the load from the first to the second.
 if nargin < 3 || isempty(opts), opts = struct(); end
 if isstruct(V) && isfield(V, 'E') && isfield(V, 'members'), FM = V; else, FM = frameMacroModel(V); end
-st = struct('SFstress', getfield_or(opts, 'SFstress', 1.5), 'SFdesign', getfield_or(opts, 'SFdesign', 1.15), 'SyWeld', getfield_or(opts, 'SyWeld', 180), ...
-    'SFbuckling', getfield_or(opts, 'SFbuckling', 2.0), 'Kbuckling', getfield_or(opts, 'Kbuckling', 0.8), 'E', 200e3);
+% settings: opts > car.structure.frame (the app's frame settings) > defaults (4 Nov 2026 review: the car's settings never
+% reached the optimiser)
+cf = struct(); try, cf = getfield_or(car.structure, 'frame', struct()); catch, end
+gs = @(n, d) getfield_or(opts, n, getfield_or(cf, n, d));
+fat = getfield_or(opts, 'fatigue', []);
+% with the lap-spectrum fatigue check on, the recurring peak cases only must not yield at limit load (fitting factor 1.15,
+% FAR 25.625); fatigue is checked separately (fatigueRatios). Without it, 1.5 stands for fatigue as before.
+sf0 = 1.5; if ~isempty(fat), sf0 = gs('SFdesign', 1.15); end
+st = struct('SFstress', gs('SFstress', sf0), 'SFdesign', gs('SFdesign', 1.15), 'SyWeld', gs('SyWeld', 180), ...
+    'SFbuckling', gs('SFbuckling', 2.0), 'Kbuckling', gs('Kbuckling', 0.8), 'E', 200e3);
 cm = getfield_or(opts, 'pointsPerKg', 0.85); cK = getfield_or(opts, 'pointsPerNmPerDeg', 0.4 / 500);
-maxSkus = getfield_or(opts, 'maxSkus', 6); mergeTol = getfield_or(opts, 'mergeTol_pts', 0.25); dbg = getfield_or(opts, 'debug', false);
+maxSkus = gs('maxSkus', 6); mergeTol = getfield_or(opts, 'mergeTol_pts', 0.25); dbg = getfield_or(opts, 'debug', false);
 LC = getfield_or(opts, 'LC', []); mN = getfield_or(opts, 'nodeMass', []);
 if isempty(LC), [LC, mN] = frameLoadCasesFE(car, FM, struct('cases', getfield_or(opts, 'cases', []))); end
+nLC = numel(LC); LCall = LC;                              % static cases first, then the fatigue basis (kind 'unit')
+if ~isempty(fat), LCall = [LC(:).', fat.LCunit(:).']; end
 if ~ismember('optional', FM.members.Properties.VariableNames)
     FM.members.optional = false(height(FM.members), 1); FM.members.host = repmat({''}, height(FM.members), 1);
 end
 braceTable = table();
-if getfield_or(opts, 'mountBraces', true), [FM, braceTable] = addBraceCandidates(FM, LC, getfield_or(opts, 'braceOpts', struct())); end
+if getfield_or(opts, 'mountBraces', true)
+    bo0 = getfield_or(opts, 'braceOpts', struct()); if ~isfield(bo0, 'linkSegs'), bo0.linkSegs = actuationLinkSegs(car); end
+    [FM, braceTable] = addBraceCandidates(FM, LC, bo0);
+end
 M = FM.members; nM = height(M);
 [grp, ~, gid] = unique(M.pair, 'stable'); nG = numel(grp);
 gClass = cell(nG, 1); gRole = gClass; gMand = false(nG, 1); gRemovable = false(nG, 1); gOpt = false(nG, 1); gHost = zeros(nG, 1);
@@ -78,7 +91,8 @@ base = containers.Map({'A', 'B', 'C', 'NS', '-'}, {[25 2.5], [25.4 1.6], [25.4 1
 secB = zeros(nM, 2); for k = 1:nM, secB(k, :) = base(M.ruleClass{k}); end
 secB(M.optional, :) = NaN;
 feOpts = struct('nodeMass', mN + tubeNodeMass(FM, secB));
-RB = frameFE(FM, secB, LC, feOpts);
+RB = frameFE(FM, secB, LCall, feOpts);
+fatNeq = nan(size(FM.E, 1), 16);   % equivalent cycles of each fibre's largest range, per history (fatigueRatios)
 Kscale = getfield_or(opts, 'Kscale', car.chassis.torsionalStiffness_NmPerDeg / RB.K_NmPerDeg);
 fams = getfield_or(opts, 'family', 'auto');
 if strcmp(fams, 'auto'), fams = {'imperial', 'metric'}; else, fams = {fams}; end
@@ -102,6 +116,10 @@ else
     R.braces = table(); R.braceCandidates = table();
 end
 R.mountFlags = mountFlags(FM, LC, best);
+if ~isempty(fat)
+    R.fatigue = struct('designLife_km', fat.designLife_km, 'nLapsLife', fat.nLapsLife, 'detail', getfield_or(fat, 'detail', ''), ...
+        'DsigmaC_MPa', fat.FAT, 'm', fat.m, 'gammaMf', getfield_or(fat, 'gammaMf', 1), 'Dallow', fat.Dallow, 'samples', size(fat.C, 1));
+end
 R.stuck = grp(best.stuck);
 R.notes = unique(best.notes, 'stable');
 R.FM = FM;
@@ -116,6 +134,10 @@ R.FM = FM;
             switch gClass{gg}
                 case 'A', ok = cat.classA; case 'B', ok = cat.classB; case 'C', ok = cat.classC; otherwise, ok = true(height(cat), 1);
             end
+            % a member no rule requires ('structural' role, not mandatory: FH / floor / rear laterals, X-braces, struts) may be
+            % any tube - below Size C it is Non Structural Tubing, ignored for rule compliance (FSAE F.3.3, FS T 3.2.5), so it
+            % must not be counted for any rule's triangulation (checkFrameRules does not) (4 Nov 2026)
+            if ~gMand(gg) && strcmp(gRole{gg}, 'structural') && getfield_or(opts, 'optionalAsNS', true), ok = true(height(cat), 1); end
             allowed{gg} = find(ok);                    % sorted light -> heavy (tubeCatalogue sorts by kg/m)
         end
         notes = {};
@@ -136,7 +158,7 @@ R.FM = FM;
                     en2 = en; en2(cg) = true;
                     [s2, P2, FE2, r2, b2, g2, k2] = fullyStressed(startSel(en2), cat, allowed);
                     if ~FE2.ok, continue, end
-                    if better(k2, P2, bS, bP + 1e-3)
+                    if better(k2, P2, bS, bP + 1e-3) && admissible(r2, b2, s2, limits(ratio, bratio, sel))   % 4 Nov 2026 review
                         bestC = cg; bS = k2; bP = P2; bst = {s2, P2, FE2, r2, b2, g2, k2};
                     end
                 end
@@ -166,6 +188,10 @@ R.FM = FM;
         while true
             used = unique(sel(sel > 0)); if numel(used) <= 1, break, end
             bestDrop = []; bestPd = -inf; bestState = {};
+            % the reference: the CURRENT size set restarted the same way (fully stressed from its lightest, no sweep), so a
+            % drop is compared like for like (4 Nov 2026 review: it was compared against the swept state)
+            act0 = find(sel > 0 & ~isEngG); sr = sel; for gg = act0', sr(gg) = allowed{gg}(1); end
+            [~, Pref] = fullyStressed(sr, cat, allowed);
             for u1 = used'
                 keepS = setdiff(used, u1);
                 al2 = cellfun(@(a) a(ismember(a, keepS)), allowed, 'UniformOutput', false);
@@ -173,19 +199,21 @@ R.FM = FM;
                 if any(cellfun(@isempty, al2(act))), continue, end            % a rule class would have no size left
                 s0 = sel; for gg = act', s0(gg) = al2{gg}(1); end
                 [s2, P2, FE2, r2, b2, g2, k2] = fullyStressed(s0, cat, al2);
-                if ~FE2.ok || nnz(k2) > nnz(stuck), continue, end
+                if ~FE2.ok || nnz(k2) > nnz(stuck) || ~admissible(r2, b2, s2, limits(ratio, bratio, sel)), continue, end
                 if P2 > bestPd, bestPd = P2; bestDrop = u1; bestState = {s2, P2, FE2, r2, b2, g2, k2, al2}; end
             end
             if isempty(bestDrop)
                 if numel(used) > maxSkus, notes{end + 1} = sprintf('could not reduce to %d sizes', maxSkus); end %#ok<AGROW>
                 break
             end
-            if numel(used) <= maxSkus && bestPd < P - mergeTol, break, end      % no cheap drop left
+            if numel(used) <= maxSkus && bestPd < Pref - mergeTol, break, end   % no cheap drop left
             [sel, P, FE, ratio, bratio, gov, stuck, allowed] = bestState{:};
             if dbg, fprintf('[%s] dropped %s: %d sizes, %.2f kg, P %.3f\n', fam, cat.sku{bestDrop}, numel(used) - 1, FE.mass_kg, P); end
         end
         % (6) a last points sweep inside the size set
         pointsSweep(3);
+        % (7) fatigue: recount every fibre's spectrum on the final sizes and fix any member that no longer passes
+        if ~isempty(fat), fatNeq(:) = NaN; [sel, P, FE, ratio, bratio, gov, stuck] = fullyStressed(sel, cat, allowed); end
         stuck = max(ratio, bratio) > 1 + 1e-6 & sel > 0 & ~isEngG;
         for gg = find(stuck)', notes{end + 1} = sprintf('%s: no catalogue tube passes (ratio %.2f, %s) - needs a node / bracket change', grp{gg}, max(ratio(gg), bratio(gg)), gov{gg}); end %#ok<AGROW>
         Rf = struct('sel', sel, 'cat', cat, 'FE', FE, 'ratio', ratio, 'bratio', bratio, 'gov', {gov}, 'points', P, 'stuck', stuck, ...
@@ -223,14 +251,15 @@ R.FM = FM;
             if ~FE.ok, break, end
             bad = find(max(ratio, bratio) > 1 & sel > 0 & ~isEngG & ~stuck);
             if isempty(bad), break, end
+            fCur = []; if ~isempty(fat), fCur = fatigueRatios(FE); end
             for gg = bad'
                 a = allowed{gg}; cur = sel(gg);
-                capS = cat.Z_mm3(a) / cat.Z_mm3(cur); capB = cat.I_mm4(a) / cat.I_mm4(cur);
-                ok = capS >= ratio(gg) & capB >= bratio(gg);
+                rc = arrayfun(@(j) candidateRatio(gg, j, FE, cat, [], fCur), a);
+                ok = rc <= 1;
                 if any(ok)
                     j = a(find(ok, 1));                                   % lightest tube that clears the overrun
                 else
-                    sc = min(capS / max(ratio(gg), eps), capB / max(bratio(gg), eps)); [~, ib] = max(sc); j = a(ib);
+                    [~, ib] = min(rc); j = a(ib);
                     if j == cur, stuck(gg) = true; continue, end          % already the strongest: geometry must change
                 end
                 sel(gg) = j;
@@ -249,6 +278,70 @@ R.FM = FM;
         ok = all(max(r2(act), b2(act)) <= lim(act) + 1e-6);
     end
 
+    function fEl = fatigueRatios(FE)
+        % welded-joint fatigue (4 Nov 2026 review): every fibre (2 ends x 8 points round the section) of every live element
+        % gets its stress history = C * u (frameFatigueSpectrum: the lap samples on the unit-case basis), its largest range
+        % against the allowable range for its equivalent cycle count - Miner on a single-slope S-N curve:
+        % N_eq = sum n_i (ds_i / ds_max)^m (rainflow, counted once per fibre and kept: the spectrum's shape barely moves
+        % with the tube sizes, its level does), ds_allow = (ds_C / gamma_Mf) (2e6 D / (N_eq life)) ^ (1/m)
+        nE2 = size(FE.elForce, 1); fEl = zeros(nE2, 1);
+        if size(fatNeq, 1) < nE2, fatNeq(end + 1:nE2, :) = NaN; end
+        iu = nLC + (1:numel(fat.LCunit)); al = find(FE.alive & ~FE.isEngine); nA = numel(al);
+        if nA == 0, return, end
+        ef = FE.elForce(al, :, iu);
+        A0 = FE.A(al); Z0 = FE.I(al) ./ (FE.D(al) / 2);
+        Nn = reshape(ef(:, 7, :), nA, []);
+        th = (0:7) * pi / 4; Uc = zeros(nA, numel(iu), 16);
+        for en = 1:2
+            My = reshape(ef(:, 5 + 6 * (en - 1), :), nA, []); Mz = reshape(ef(:, 6 + 6 * (en - 1), :), nA, []);
+            for kq = 1:8, Uc(:, :, 8 * (en - 1) + kq) = Nn ./ A0 + (My * sin(th(kq)) - Mz * cos(th(kq))) ./ Z0; end
+        end
+        U2 = reshape(permute(Uc, [2 1 3]), numel(iu), []);      % column = element (fastest) x fibre
+        H = fat.C * U2;
+        rg = reshape(max(H, [], 1) - min(H, [], 1), nA, 16);
+        Nq = fatNeq(al, :); miss = isnan(Nq);
+        if any(miss(:))
+            [ia, jf] = find(miss);
+            for q = 1:numel(ia), Nq(ia(q), jf(q)) = neqOf(H(:, (jf(q) - 1) * nA + ia(q)), fat.m); end
+            fatNeq(al, :) = Nq;
+        end
+        Nlife = Nq / fat.lapsInHistory * fat.nLapsLife;
+        % detail category per element END: EN 1993-1-9 Table 8.7 (CHS gap joints) runs from fat.FAT at a chord / brace wall
+        % ratio t0/ti = 1 to 2 x fat.FAT at t0/ti >= 2 (a thin brace on a thick hoop), t0 = the thickest OTHER member at
+        % that node; a node with no other member (a tab foot) keeps fat.FAT
+        dsC = fat.FAT * ones(nA, 2);
+        if getfield_or(fat, 'wallRatio', true)
+            Ee = FM.E(al, :); live = FE.alive & ~FE.isEngine; tw = FE.t(:);
+            for en = 1:2
+                for q = 1:nA
+                    nq = Ee(q, en); oe = find(any(FM.E == nq, 2) & live & FM.elMember ~= FM.elMember(al(q)));
+                    if ~isempty(oe), dsC(q, en) = fat.FAT * (1 + min(max(max(tw(oe)) / tw(al(q)) - 1, 0), 1)); end
+                end
+            end
+        end
+        dsC = [repmat(dsC(:, 1), 1, 8), repmat(dsC(:, 2), 1, 8)];
+        dsa = dsC / getfield_or(fat, 'gammaMf', 1) .* (2e6 * fat.Dallow ./ max(Nlife, eps)) .^ (1 / fat.m);
+        r = rg ./ dsa; r(~isfinite(r)) = 0;
+        fEl(al) = max(r, [], 2);
+    end
+
+    function r = candidateRatio(gg, j, FE, cat, rCur, fCur)
+        % the group's limit ratio with tube j and the CURRENT element forces (4 Nov 2026 review: scaling the whole ratio by
+        % the section modulus over-bought axial members, e.g. 1.250 x 0.065 where 1.000 x 0.065 passes); the fatigue ratio
+        % scales with the section modulus (bending-dominated ranges)
+        e = find(ismember(FM.elMember, find(gid == gg)) & FE.alive);
+        if isempty(e), r = 0; return, end
+        D = cat.od_mm(j); t = cat.wall_mm(j); d = D - 2 * t; A = pi / 4 * (D^2 - d^2); I = pi / 64 * (D^4 - d^4); Z = I / (D / 2);
+        F2 = FE; F2.A = repmat(A, size(FE.A)); F2.I = repmat(I, size(FE.I)); F2.D = repmat(D, size(FE.D));
+        F2.tension = FE.tension(e, :); F2.bending = FE.bending(e, :); F2.torque = FE.torque(e, :);
+        F2.A = F2.A(e); F2.I = F2.I(e); F2.D = F2.D(e); F2.L = FE.L(e); F2.alive = FE.alive(e); F2.isEngine = FE.isEngine(e);
+        if isfield(FE, 'Lb'), F2.Lb = FE.Lb(e); end
+        [rs, rb] = elementRatios(F2, st, LCall, nLC);
+        Zc = FE.I(e) ./ (FE.D(e) / 2);
+        rf = 0; if ~isempty(fat), rf = max(fCur(e) .* Zc / Z); end
+        r = max([rs; rb; rf]);
+    end
+
     function [P, FE, ratio, bratio, gov] = evalSel(sel, cat)
         sec = nan(nM, 2);
         for k2 = 1:nM
@@ -257,22 +350,24 @@ R.FM = FM;
             elseif sel(g2) > 0, sec(k2, :) = [cat.od_mm(sel(g2)) cat.wall_mm(sel(g2))]; end
         end
         fo = struct('nodeMass', mN + tubeNodeMass(FM, sec));
-        FE = frameFE(FM, sec, LC, fo);
+        FE = frameFE(FM, sec, LCall, fo);
         ratio = inf(nG, 1); bratio = inf(nG, 1); gov = repmat({''}, nG, 1);
         if ~FE.ok, P = -inf; return, end
-        [rEl, bEl, cEl] = elementRatios(FE, st, LC);
+        [rEl, bEl, cEl] = elementRatios(FE, st, LCall, nLC);
+        fGov = false(size(rEl));
+        if ~isempty(fat), fEl = fatigueRatios(FE); fGov = fEl > rEl; rEl = max(rEl, fEl); end
         for g2 = 1:nG
             e = find(ismember(FM.elMember, find(gid == g2)) & FE.alive);
             if isempty(e), ratio(g2) = 0; bratio(g2) = 0; continue, end
             [ratio(g2), i1] = max(rEl(e)); bratio(g2) = max(bEl(e));
-            gov{g2} = LC(cEl(e(i1))).name;
+            if fGov(e(i1)), gov{g2} = 'Fatigue (lap spectrum)'; else, gov{g2} = LC(cEl(e(i1))).name; end
         end
         P = -cm * FE.mass_kg + cK * Kscale * FE.K_NmPerDeg;
     end
 
     function Rr = report(sel, cat, FE, ratio, bratio, gov)
         if isempty(sel)   % baseline
-            [rEl, bEl, cEl] = elementRatios(FE, st, LC); sku = cell(nM, 1); od = zeros(nM, 1); wall = od;
+            [rEl, bEl, cEl] = elementRatios(FE, st, LCall, nLC); sku = cell(nM, 1); od = zeros(nM, 1); wall = od;
             for k2 = 1:nM, s = secB(k2, :); od(k2) = s(1); wall(k2) = s(2); sku{k2} = sprintf('%gx%g', s(1), s(2)); end
             ratioM = zeros(nM, 1); bratioM = ratioM; govM = repmat({''}, nM, 1);
             for k2 = 1:nM
@@ -296,7 +391,14 @@ R.FM = FM;
         newIdx = zeros(nM, 1); newIdx(keepM) = 1:nnz(keepM);
         keepE = keepM(FM.elMember);
         Rr.X = FM.X; Rr.E = FM.E(keepE, :); Rr.elMember = newIdx(FM.elMember(keepE)); Rr.lab = M.name(FM.elMember(keepE));
-        T = table(M.name, M.role, M.application, M.ruleClass, sku, od, wall, M.length_mm, FE.memberMass_kg, ratioM, bratioM, govM, es, removed, M.mandatory, M.optional, ...
+        rc = M.ruleClass;
+        if ~isempty(sel)
+            for k2 = 1:nM
+                g2 = gid(k2);
+                if ~gMand(g2) && strcmp(gRole{g2}, 'structural') && sel(g2) > 0 && ~cat.classC(sel(g2)), rc{k2} = 'NS'; end
+            end
+        end
+        T = table(M.name, M.role, M.application, rc, sku, od, wall, M.length_mm, FE.memberMass_kg, ratioM, bratioM, govM, es, removed, M.mandatory, M.optional, ...
             'VariableNames', {'member', 'role', 'application', 'ruleClass', 'sku', 'od_mm', 'wall_mm', 'length_mm', 'mass_kg', 'stressRatio', 'bucklingRatio', 'governingCase', 'energyShare', 'removed', 'mandatory', 'brace'});
         Rr.members = T(keepM, :);
         real = keepM & ~strcmp(sku, 'engine') & ~removed;
@@ -304,6 +406,8 @@ R.FM = FM;
         cnt = accumarray(iu, 1); len = accumarray(iu, M.length_mm(real)) / 1000;
         odu = accumarray(iu, od(real), [], @max); wu = accumarray(iu, wall(real), [], @max);
         Rr.skus = table(u, odu, wu, cnt, len, ceil(len * 1.1 / 6), 'VariableNames', {'sku', 'od_mm', 'wall_mm', 'count', 'totalLength_m', 'stock6m'});
+        [rE, bE, cE] = elementRatios(FE, st, LCall, nLC); fE = zeros(size(rE)); if ~isempty(fat) && ~isempty(sel), fE = fatigueRatios(FE); end
+        Rr.elementRatios = table(rE, bE, fE, {LC(cE).name}', 'VariableNames', {'static', 'buckling', 'fatigue', 'staticCase'});
         Rr.mass_kg = FE.mass_kg; Rr.K_NmPerDeg = FE.K_NmPerDeg; Rr.FE = rmfield(FE, 'elForce'); Rr.keepElements = find(keepE);
     end
 end
@@ -315,19 +419,36 @@ n1 = nnz(k1); n0 = nnz(k0);
 b = n1 < n0 || (n1 == n0 && P1 > P0);
 end
 
-function [rEl, bEl, cEl] = elementRatios(FE, st, LC)
-% per element: worst combined stress / allowable and buckling ratio over the cases (allowable per case kind)
-nE = numel(FE.A); nC = size(FE.tension, 2);
-sAll = repmat(st.SyWeld / st.SFstress, 1, nC);
-if nargin > 2 && isfield(LC, 'kind'), sAll(strcmp({LC.kind}, 'design')) = st.SyWeld / st.SFdesign; end
+function [rEl, bEl, cEl] = elementRatios(FE, st, LC, nLC)
+% per element: worst combined stress / allowable and column (buckling + bending interaction) ratio over the STATIC cases
+% 1..nLC (the fatigue basis's unit cases follow them and are skipped), allowable per case kind
+nC = size(FE.tension, 2); if nargin < 4 || isempty(nLC), nLC = nC; end
+cs = 1:min(nLC, nC); nE = numel(FE.A);
+sAll = repmat(st.SyWeld / st.SFstress, 1, numel(cs));
+if nargin > 2 && isfield(LC, 'kind'), sAll(strcmp({LC(cs).kind}, 'design')) = st.SyWeld / st.SFdesign; end
 Z = FE.I ./ (FE.D / 2);
-sig = abs(FE.tension) ./ FE.A + FE.bending ./ Z; tau = FE.torque ./ (2 * Z);
+Nt = FE.tension(:, cs); Mb = FE.bending(:, cs);
+sig = abs(Nt) ./ FE.A + Mb ./ Z; tau = FE.torque(:, cs) ./ (2 * Z);
 vm = sqrt(sig.^2 + 3 * tau.^2) ./ sAll;
-Pcr = pi^2 * st.E * FE.I ./ (st.Kbuckling * FE.L).^2 / st.SFbuckling;
-bk = max(-FE.tension, 0) ./ Pcr;
+% column strength (4 Nov 2026 review): Euler above the transition slenderness Cc = pi sqrt(2 E / Sy), Johnson's parabola
+% below it (the SIS diagonal at KL/r 77: Euler 334 MPa, Johnson 156), on the length between brace points (frameFE Lb);
+% axial + bending interaction, AISC 360 H1-1: P/Pc + 8/9 M/Mc (P/Pc >= 0.2), else P/(2 Pc) + M/Mc
+Lb = FE.L; if isfield(FE, 'Lb'), Lb = FE.Lb; end
+sl = st.Kbuckling * Lb(:) ./ sqrt(FE.I(:) ./ FE.A(:)); Cc = pi * sqrt(2 * st.E / st.SyWeld);
+scr = pi^2 * st.E ./ sl.^2; jj = sl < Cc; scr(jj) = st.SyWeld - (st.SyWeld^2 / (4 * pi^2 * st.E)) * sl(jj).^2;
+Pc = scr .* FE.A(:) / st.SFbuckling;
+Pq = max(-Nt, 0); pr = Pq ./ Pc; mr = (Mb ./ Z) ./ sAll;
+bk = pr / 2 + mr; hi = pr >= 0.2; bk(hi) = pr(hi) + 8 / 9 * mr(hi); bk(Pq <= 0) = 0;
 vm(~FE.alive | FE.isEngine, :) = 0; bk(~FE.alive | FE.isEngine, :) = 0;
 [rEl, cEl] = max(vm, [], 2); bEl = max(bk, [], 2);
-if nC == 0, rEl = zeros(nE, 1); bEl = rEl; cEl = ones(nE, 1); end
+if isempty(cs), rEl = zeros(nE, 1); bEl = rEl; cEl = ones(nE, 1); end
+end
+
+function n = neqOf(x, m)
+% equivalent cycles of a history's largest range: sum n_i (ds_i / ds_max)^m over its rainflow cycles (ASTM E1049)
+x = x(:);
+if max(x) - min(x) <= 1e-9 * max(1, max(abs(x))), n = 0; return, end
+c = rainflow(x); r = c(:, 2); n = sum(c(:, 1) .* (r / max(r)) .^ m);
 end
 
 function m = tubeNodeMass(FM, sec)
@@ -381,14 +502,14 @@ end
 
 function [FM, T] = addBraceCandidates(FM, LC, bo)
 % Ground structure of mount braces: for every load point whose tab foot is more than one tube diameter from a frame
-% junction, up to bo.perLoad (3) braces from the foot to a junction of ANOTHER member, 80..450 mm long, >= 25 deg to the
+% junction, up to bo.perLoad (3) braces from the foot to a junction of ANOTHER member, 80..450 mm long, >= 30 deg to the
 % host tube, ranked by how well they line up with the loads at that point (axial = no bending) and by length. A brace must
 % stay in a frame plane - side panel, floor, front-bay roof, or the rear box behind the engine - and clear the engine
 % envelope, the diff / sprocket, the chain run and the half shafts (fabrication + packaging sanity, CAD confirms).
 % Left / right braces are mirror pairs (one design variable).
 V = FM.V; X = FM.X; E = FM.E; em = FM.elMember;
 nPer = getfield_or(bo, 'perLoad', 3); Lmin = getfield_or(bo, 'minLength', 80); Lmax = getfield_or(bo, 'maxLength', 450);
-dMin = getfield_or(bo, 'nodeDistance', 25.4); angMin = getfield_or(bo, 'minAngle', 25);
+dMin = getfield_or(bo, 'nodeDistance', 25.4); angMin = getfield_or(bo, 'minAngle', 30);   % AWS D1.1 tubular joints: dihedral >= 30 deg
 r = getfield_or(V, 'TUBE_OD', 25.4) / 2;
 [jn, host] = junctions(FM);
 g = @(n, d) getfield_or(V, n, d);
@@ -409,9 +530,10 @@ if isfield(V, 'PEDAL_X0'), kos{end + 1} = [V.PEDAL_X0 V.PEDAL_X1; -V.PEDAL_Y V.P
 if isfield(V, 'DRV_TOE_X') && isfield(V, 'SW_BOT_X')
     kos{end + 1} = [V.DRV_TOE_X + 100, V.SW_BOT_X; -175, 175; g('SIS_LO_Z', 83), g('SIS_LO_Z', 83) + 350] + [-1 1] * (r + 15);
 end
+ls = getfield_or(bo, 'linkSegs', zeros(0, 7));
     function okP = placeable(pa, pb)
         % (nested: its variable names are kept distinct from the parent's loop variables)
-        tS = (0.15:0.15:0.85)'; PP = pa + tS .* (pb - pa); okP = true;
+        tS = (0.05:0.05:0.95)'; PP = pa + tS .* (pb - pa); okP = true;   % ~5 % steps, ends included (4 Nov 2026 review)
         for iq = 1:numel(tS)
             pt = PP(iq, :);
             plane = abs(pt(2)) >= ySide(pt(1)) - 70 || pt(3) <= g('SIS_LO_Z', 83) + 40 || (pt(1) <= xs(2) && (pt(3) >= zRoof(pt(1)) - 40 || pt(3) <= zFloor(pt(1)) + 40)) || pt(1) >= eb(1, 2) + 15;
@@ -419,6 +541,11 @@ end
             for ik = 1:numel(kos), if inBox(pt, kos{ik}) && abs(pt(2)) > 25, okP = false; return, end, end   % |Y| <= 25: template exempt band
             for ih = 1:2, if segD(pt, sh{ih}(1, :), sh{ih}(2, :)) < 50 + r, okP = false; return, end, end
             if segD(pt, ch(1, :), ch(2, :)) < ro + r + 5, okP = false; return, end
+            % the pushrods, rockers and dampers (4 Nov 2026): a brace may not pass through the actuation - team 15 mm clearance
+            % to the link / damper surface; the first 45 mm from the foot are the bracket's own (an actuation tab foot)
+            if norm(pt - pa) > 45
+                for il = 1:size(ls, 1), if segD(pt, ls(il, 1:3), ls(il, 4:6)) < ls(il, 7) + r + 15, okP = false; return, end, end
+            end
         end
     end
 fn = fieldnames(FM.loadNode); rows = cell(0, 8); added = zeros(0, 2);
@@ -469,7 +596,7 @@ for k = 1:numel(fn)
             pairs = {n, j, base, 'C'};
         else
             nR = FM.loadNode.(nmR); [dj, jR] = min(vecnorm(X - X(j, :) .* [1 -1 1], 2, 2));
-            if dj > 2 || ~jn(jR), continue, end
+            if dj > 2 || ~jn(jR) || ~placeable(X(nR, :), X(jR, :)), continue, end   % the mirror must clear the asymmetric keep-outs (chain side)
             pairs = {n, j, [base '_L'], 'L'; nR, jR, [base '_R'], 'R'};
         end
         for p = 1:size(pairs, 1)
@@ -483,6 +610,25 @@ for k = 1:numel(fn)
 end
 FM.E = E; FM.elMember = em; FM.members = Mt;
 T = cell2table(rows, 'VariableNames', {'pair', 'loadPoint', 'host', 'toMember', 'length_mm', 'score', 'from', 'to'});
+end
+
+function S = actuationLinkSegs(car)
+% pushrod, rocker arms and damper of both axles, both sides, at ride: [a(1x3) b(1x3) radius] rows (brace keep-outs)
+S = zeros(0, 7);
+try
+    lr = car.structure.compliance.linkTube_mm(1) / 2; dr = car.setup.damper.envelope.bodyR_mm;
+    for ax = {'hpFront', 'hpRear'}
+        h = car.geometry.(ax{1}); if ~isfield(h, 'bellcrank'), continue, end
+        P0 = h.pushrod.inboardOnArm; RP = h.bellcrank.pushrodArmPoint0; RD = h.bellcrank.damperArmPoint0; PV = h.bellcrank.pivot;
+        DC = h.damper.chassisPoint;
+        for sg = [1 -1]
+            m = [1 sg 1];
+            S = [S; P0 .* m, RP .* m, lr; PV .* m, RP .* m, lr; PV .* m, RD .* m, lr; RD .* m, DC .* m, dr]; %#ok<AGROW>
+        end
+    end
+catch
+    S = zeros(0, 7);
+end
 end
 
 function a = tubeAngle(X, E, em, role, n, u)

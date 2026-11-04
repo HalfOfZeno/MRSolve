@@ -60,14 +60,18 @@ solve = @(f) Lc' \ (Lc \ f);
 % ---- inertia relief masses ----
 mN = getfield_or(opts, 'nodeMass', []);
 if isempty(mN), mN = accumarray([E(:, 1); E(:, 2)], [elMass; elMass] / 2, [nN 1]); end
+% masses on nodes no live tube reaches any more (a member removed by the topology step): move them to the nearest live
+% node, or the supports would carry their inertia (4 Nov 2026 review)
+for n = find(~used(:) & mN(:) > 0).', j = nearestUsed(X, used, X(n, :)); mN(j) = mN(j) + mN(n); mN(n) = 0; end
 % ---- load cases ----
 nC = numel(LC); R.elForce = zeros(nE, 12, nC); R.tension = zeros(nE, nC); R.bending = zeros(nE, nC); R.torque = zeros(nE, nC);
-R.residual = zeros(nC, 1); R.caseNames = {LC.name};
+R.residual = zeros(nC, 1); R.residualRel = zeros(nC, 1); R.caseNames = {LC.name};
 for c = 1:nC
     F = LC(c).F;
     F = F + inertiaRelief(F, X, mN);
     f = reshape(F', [], 1); u = zeros(6 * nN, 1); u(free) = solve(f(free));
     R.residual(c) = norm(K(fix, :) * u - f(fix));                           % what the supports carry (should be ~0)
+    R.residualRel(c) = R.residual(c) / max(norm(f(1:6:end)) + norm(f(2:6:end)) + norm(f(3:6:end)), 1);
     for e = find(alive)'
         dofs = [6 * E(e, 1) - 5 : 6 * E(e, 1), 6 * E(e, 2) - 5 : 6 * E(e, 2)];
         fl = ke{e} * (Tr{e} * u(dofs));
@@ -75,10 +79,15 @@ for c = 1:nC
         R.bending(e, c) = max(hypot(fl(5), fl(6)), hypot(fl(11), fl(12))); R.torque(e, c) = abs(fl(10));
     end
 end
+if nC > 0 && max(R.residualRel) > 1e-3, warning('frameFE:residual', 'supports carry up to %.2g of the applied force (inertia relief incomplete)', max(R.residualRel)); end
 R.A = A; R.I = I; R.D = D; R.t = t; R.L = Lel; R.alive = alive; R.isEngine = isEng;
+R.Lb = bucklingLengths(E, Lel, m, alive, nN);   % Euler length between brace points (4 Nov 2026 review)
 % ---- torsional stiffness: vertical couple on the front pickups, rear pickups held vertically ----
 if getfield_or(opts, 'torsion', true)
-    [R.K_NmPerDeg, ut] = torsionK(FM, K, X, used);
+    % opts.torsionMode 'freefree' (default, 4 Nov 2026 review): equal and opposite vertical couples on the front and the rear
+    % pickups, statically determinate restraint, twist = front minus rear rotation; 'rearPickups' (the old test): all
+    % eight rear pickups held vertically - it over-constrains the rear bay's warping (+27..37 % K on MR004)
+    [R.K_NmPerDeg, ut] = torsionK(FM, K, X, used, getfield_or(opts, 'torsionMode', 'freefree'));
     R.torsionEnergy = zeros(nE, 1);
     for e = find(alive)'
         dofs = [6 * E(e, 1) - 5 : 6 * E(e, 1), 6 * E(e, 2) - 5 : 6 * E(e, 2)]; ul = Tr{e} * ut(dofs);
@@ -88,6 +97,25 @@ end
 end
 
 % ---------------------------------------------------------------------------------------------------------------------
+function Lb = bucklingLengths(E, Lel, em, alive, nN)
+% Euler length of each element = the length of its member's run between BRACE POINTS - joints where another alive member
+% attaches. A node that only splits a member (a load-point tab foot, a hoop-arc vertex) braces nothing, so the elements on
+% either side of it buckle as one length (4 Nov 2026 review: the element length overstated the capacity of a post with a
+% pickup foot mid-height up to 4x).
+Lb = Lel(:); ea = find(alive(:));
+if isempty(ea), return, end
+P = unique([E(ea, 1) em(ea); E(ea, 2) em(ea)], 'rows');
+nm = accumarray(P(:, 1), 1, [nN 1]);                 % distinct alive members at each node
+s = zeros(0, 1); t = s;
+for n = find(nm == 1)'
+    es = ea(any(E(ea, :) == n, 2));
+    if numel(es) == 2, s(end + 1, 1) = es(1); t(end + 1, 1) = es(2); end %#ok<AGROW>
+end
+G = graph(s, t, [], numel(Lel)); bins = conncomp(G);
+tot = accumarray(bins(:), Lel(:) .* alive(:));
+Lb(ea) = tot(bins(ea));
+end
+
 function j = nearestUsed(X, used, p)
 d = vecnorm(X - p, 2, 2); d(~used) = inf; [~, j] = min(d);
 end
@@ -105,7 +133,9 @@ acc = a + cross(repmat(al, size(r, 1), 1), r, 2);
 Fi = [-mN .* acc, zeros(size(F, 1), 3)];
 end
 
-function [Kt, u] = torsionK(FM, K, X, used)
+function [Kt, u] = torsionK(FM, K, X, used, mode)
+if nargin < 5, mode = 'rearPickups'; end
+if strcmp(mode, 'freefree'), [Kt, u] = torsionFreeFree(FM, K, X, used); return, end
 ln = FM.loadNode; nN = size(X, 1);
 fr = {'FLFAI', 'FUFAI', 'FLRAI', 'FURAI'}; rr = {'RLFAI', 'RUFAI', 'RLRAI', 'RURAI'};
 f = zeros(6 * nN, 1); Fn = 1000; yArm = 0; fixd = [];
@@ -131,6 +161,31 @@ for k = 1:numel(fr)
 end
 th = th / n; Tq = Fn * yArm / 1000;
 Kt = Tq / rad2deg(th);
+end
+
+function [Kt, u] = torsionFreeFree(FM, K, X, used)
+% self-equilibrated torsion: +T on the front pickups (vertical couple L / R), -T on the rear pickups; 3-2-1 restraint;
+% K = T / (theta_front - theta_rear), theta from the L / R vertical displacement difference of each pickup pair
+ln = FM.loadNode; nN = size(X, 1);
+fr = {'FLFAI', 'FUFAI', 'FLRAI', 'FURAI'}; rr = {'RLFAI', 'RUFAI', 'RLRAI', 'RURAI'};
+f = zeros(6 * nN, 1); Fn = 1000;
+pairs = @(names) names(cellfun(@(n) isfield(ln, [n '_L']) && isfield(ln, [n '_R']), names));
+fr = pairs(fr); rr = pairs(rr);
+armF = 0; for k = 1:numel(fr), a = ln.([fr{k} '_L']); b = ln.([fr{k} '_R']); armF = armF + X(a, 2) - X(b, 2); end
+armR = 0; for k = 1:numel(rr), a = ln.([rr{k} '_L']); b = ln.([rr{k} '_R']); armR = armR + X(a, 2) - X(b, 2); end
+Tq = Fn * armF / 1000; FnR = Tq * 1000 / armR;                       % the rear couple balances the front one exactly
+for k = 1:numel(fr), a = ln.([fr{k} '_L']); b = ln.([fr{k} '_R']); f(6 * a - 3) = f(6 * a - 3) + Fn; f(6 * b - 3) = f(6 * b - 3) - Fn; end
+for k = 1:numel(rr), a = ln.([rr{k} '_L']); b = ln.([rr{k} '_R']); f(6 * a - 3) = f(6 * a - 3) - FnR; f(6 * b - 3) = f(6 * b - 3) + FnR; end
+st = getfield_or(FM, 'stations', struct());
+nn = @(p) nearestUsed(X, used, p);
+if isfield(st, 'BB') && isfield(st, 'PB'), n1 = nn(st.BB); n2 = nn(st.PB); n3 = nn(st.PB .* [1 -1 1]);
+else, n1 = ln.([fr{1} '_L']); n2 = ln.([rr{1} '_L']); n3 = ln.([rr{1} '_R']); end
+fixd = [6 * n1 - [5 4 3], 6 * n2 - [4 3], 6 * n3 - 3];
+deadDof = reshape((6 * find(~used) - [5 4 3 2 1 0])', [], 1);
+free = setdiff(1:6 * nN, [fixd(:); deadDof]);
+u = zeros(6 * nN, 1); u(free) = K(free, free) \ f(free);
+th = @(names) mean(cellfun(@(n) (u(6 * ln.([n '_L']) - 3) - u(6 * ln.([n '_R']) - 3)) / (X(ln.([n '_L']), 2) - X(ln.([n '_R']), 2)), names));
+Kt = Tq / rad2deg(th(fr) - th(rr));
 end
 
 function [k, R] = beamK(a, b, A, I, J, E, G)

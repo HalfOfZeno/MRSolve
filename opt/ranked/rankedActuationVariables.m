@@ -17,7 +17,7 @@ B = [bj(1) + [-60 60]; bj(2) + [-120 -10]; bj(3) + [-10 60]; repmat(inboard, 5, 
 % With .pivotLine / .damperLine = [xA zA xB zB] (the centreline of the tube the bracket is welded to, in side view) the
 % band is an OFFSET from that line at the point's own X, so the bracket reach holds wherever the point sits along a sloped
 % tube: the Z variable is the offset, unpack adds the line back.
-pz = getfield_or(rp, 'actuationPointZ', []); zl = cell(1, 6);
+pz = getfield_or(rp, 'actuationPointZ', []); zl = cell(1, 6); yl = cell(1, 6);
 if isstruct(pz)
     if isfield(pz, 'pivot') && all(isfinite(pz.pivot)), B([6 9], :) = repmat(pz.pivot(:).', 2, 1); end
     if isfield(pz, 'damperChassis') && all(isfinite(pz.damperChassis)), B(18, :) = pz.damperChassis(:).'; end
@@ -29,6 +29,10 @@ if isstruct(pz)
     if isfield(pz, 'pivotY'), B([5 8], :) = repmat(pz.pivotY(:).', 2, 1); end
     if isfield(pz, 'damperChassisX'), B(16, :) = pz.damperChassisX(:).'; end
     if isfield(pz, 'damperChassisY'), B(17, :) = pz.damperChassisY(:).'; end
+    % plan-view tube lines (4 Nov 2026, MR004 rear on the rear upper rail): .pivotYLine / .damperYLine = [xA yA xB yB] make
+    % the Y variable an offset from that line at the point's own X (the rail converges toward the post)
+    if isfield(pz, 'pivotYLine'), ln = pz.pivotYLine; yl{2} = @(x) ln(2) + (ln(4) - ln(2)) * (x - ln(1)) / (ln(3) - ln(1)); yl{3} = yl{2}; end
+    if isfield(pz, 'damperYLine'), ln = pz.damperYLine; yl{6} = @(x) ln(2) + (ln(4) - ln(2)) * (x - ln(1)) / (ln(3) - ln(1)); end
 end
 lb = B(:,1).';
 ub = B(:,2).';
@@ -43,15 +47,17 @@ x = zeros(1, 18);
 for k = 1:6
     x(3*k-2:3*k) = c.(names{k,1}).(names{k,2});
     if ~isempty(zl{k}), x(3*k) = x(3*k) - zl{k}(x(3*k-2)); end   % Z -> offset from its tube line
+    if ~isempty(yl{k}), x(3*k-1) = x(3*k-1) - yl{k}(x(3*k-2)); end % Y -> offset from its plan-view line
 end
 x = min(max(x, lb), ub);
-unpack = @(v) place(c, names, v, zl);
+unpack = @(v) place(c, names, v, zl, yl);
 end
 
-function c = place(c, names, v, zl)
+function c = place(c, names, v, zl, yl)
 for k = 1:6
     p = v(3*k-2:3*k);
     if ~isempty(zl{k}), p(3) = p(3) + zl{k}(p(1)); end
+    if nargin > 4 && ~isempty(yl{k}), p(2) = p(2) + yl{k}(p(1)); end
     c.(names{k,1}).(names{k,2}) = p;
 end
 end

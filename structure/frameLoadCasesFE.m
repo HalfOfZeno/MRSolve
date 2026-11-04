@@ -15,7 +15,8 @@ function [LC, mN, info] = frameLoadCasesFE(car, FM, opts)
 % optimizeFrameMembers sizes left / right pairs together, so the mirror cases are covered.
 if nargin < 3 || isempty(opts), opts = struct(); end
 car = carDerive(car);
-LCs = getfield_or(opts, 'cases', []); if isempty(LCs), LCs = loadCases(car); end
+unitMode = getfield_or(opts, 'unit', false);
+LCs = getfield_or(opts, 'cases', []); if isempty(LCs) && ~unitMode, LCs = loadCases(car); end
 [hpF, hpR] = carHardpoints(car);
 cor = struct('F', struct('hp', hpF, 'd', deriveCornerGeometry(hpF), 'sweep', car.derived.sweepFront, 'rate', car.derived.wheelRateFront_Npmm), ...
              'R', struct('hp', hpR, 'd', deriveCornerGeometry(hpR), 'sweep', car.derived.sweepRear, 'rate', car.derived.wheelRateRear_Npmm));
@@ -23,11 +24,29 @@ pivF = {'upperFront', 'FUFAI'; 'upperRear', 'FURAI'; 'lowerFront', 'FLFAI'; 'low
 pivR = {'upperFront', 'RUFAI'; 'upperRear', 'RURAI'; 'lowerFront', 'RLFAI'; 'lowerRear', 'RLRAI'; 'tieRodInner', 'RTLI'; 'rockerPivot', 'RBCP'; 'damperChassis', 'RDCP'};
 nN = size(FM.X, 1);
 LC = struct('name', {}, 'F', {}, 'kind', {}); rows = cell(0, 3); chainN = 0;
+if unitMode
+    % opts.unit (4 Nov 2026, fatigue spectrum): the linear basis instead of the design cases - a 1 N tyre force per corner
+    % and car axis at the ride pose (rear Fx twice: at the contact patch = braking, at the wheel centre = inboard drive)
+    % plus a 1 N chain tension. structure/frameFatigueSpectrum.m combines them sample by sample along the lap.
+    [LC, info] = unitCases(car, FM, cor, pivF, pivR, nN); mN = lumpedMasses(car, FM); return
+end
 staticFz = LCs(1).staticFz;
+% unsprung corners (4 Nov 2026 review): each wheel + upright + brake + half the links reacts its own weight and inertia
+% at the tyre, so the chassis pickups see the tyre force minus m_u (a - g). Sending the full tyre force to the pickups
+% overstated every recurring pickup load by the unsprung fraction (~17 % on MR004). opts.unsprungInertia = false restores
+% the old (conservative) behaviour.
+useU = getfield_or(opts, 'unsprungInertia', true); mu = zeros(1, 4);
+if useU
+    try, Pm = massProperties(car); mu = Pm.unsprung_kg; mu(~isfinite(mu)) = 0; catch, mu = zeros(1, 4); end
+end
+% mirror cases (4 Nov 2026 review): right turns too, and all four wheels struck - left / right pairs share a size, but the
+% single asymmetric members (engine mounts A-D, the rear damper bridge, the chain side) and the asymmetric masses do not
+% see a mirror otherwise
+LCs = mirrorCases(LCs);
 for ic = 1:numel(LCs)
     c = LCs(ic);
     if strcmp(c.kind, 'design')
-        struck = {'FL', 'RL'};
+        struck = {'FL', 'FR', 'RL', 'RR'};
     else
         struck = {''};
     end
@@ -37,13 +56,17 @@ for ic = 1:numel(LCs)
         for w = {'FL', 'FR', 'RL', 'RR'}
             k = w{1}; ax = k(1); right = k(2) == 'R'; iw = find(strcmp({'FL', 'FR', 'RL', 'RR'}, k));
             if strcmp(c.kind, 'design')
-                if strcmp(k, struck{s}), f = c.corners.(k); else, f = [0 0 staticFz(iw)]; end
+                if strcmp(k, struck{s}), f = c.corners.([ax 'L']) .* [1, 1 - 2 * right, 1]; else, f = [0 0 staticFz(iw)]; end   % the right wheel: mirror of the left
             else
                 f = c.corners.(k);
             end
+            % car frame: a = [-ax, ay, 0] (forward = -X, left = +Y; loadCases' tyre forces follow the same convention); the
+            % inertia acts at the wheel centre, applied here at the contact patch (a ~m_u a R moment error, small)
+            Fz0w = staticFz(iw);
+            if useU, f = f - mu(iw) * [-c.ax, c.ay, 0] - [0 0 mu(iw) * 9.81]; Fz0w = Fz0w - mu(iw) * 9.81; end
             if right, f = f .* [1 -1 1]; end                                   % onto the left-corner model
             atWC = c.FxAtWheelCentre && ax == 'R';
-            P = pickupForces(cor.(ax), f, staticFz(iw), atWC);
+            P = pickupForces(cor.(ax), f, Fz0w, atWC);
             if ax == 'F', piv = pivF; else, piv = pivR; end
             sideTag = '_L'; if right, sideTag = '_R'; end
             for q = 1:size(piv, 1)
@@ -61,36 +84,109 @@ for ic = 1:numel(LCs)
             pdR = pch / sind(180 / z);
             FxR = abs(c.corners.RL(1) + c.corners.RR(1)); Tw = FxR * FM.V.RWC_Z / 1000;   % N m at the axle
             Tc = Tw / (pdR / 2 / 1000); chainN = max(chainN, Tc);
-            spr = [FM.V.SPR_X FM.V.SPR_Y FM.V.SPR_Z]; dif = FM.loadPoint.DIFF_L;
-            u = (spr - dif) .* [1 0 1]; u = u / norm(u);
-            wR = (FM.V.POST_Y - spr(2)) / (2 * FM.V.POST_Y); wL = 1 - wR;   % the chain plane is nearer the right post
-            if isfield(FM.loadNode, 'DIFFU_L')
-                % carrier structure to the post nodes (MR004 OPT_DIFF_NODES): lever split by height between the base
-                % node and the rear-engine-lateral node
-                zl = FM.loadFoot.DIFF_L(3); zu = FM.loadFoot.DIFFU_L(3); zd = FM.loadPoint.DIFF_L(3);
-                wU = min(max((zd - zl) / (zu - zl), 0), 1); wLo = 1 - wU;
-                for sd = {'L', 'R'}
-                    w = wL; if strcmp(sd{1}, 'R'), w = wR; end
-                    n1 = FM.loadNode.(['DIFF_' sd{1}]); n2 = FM.loadNode.(['DIFFU_' sd{1}]);
-                    F(n1, 1:3) = F(n1, 1:3) + wLo * w * Tc * u; F(n2, 1:3) = F(n2, 1:3) + wU * w * Tc * u;
-                end
-            else
-                nL = FM.loadNode.DIFF_L; nR = FM.loadNode.DIFF_R;
-                F(nL, 1:3) = F(nL, 1:3) + wL * Tc * u; F(nR, 1:3) = F(nR, 1:3) + wR * Tc * u;
-            end
-            for L = {'ENG_A', 'ENG_B', 'ENG_C', 'ENG_D'}, ne = FM.loadNode.(L{1}); F(ne, 1:3) = F(ne, 1:3) - Tc * u / 4; end
+            F = addChain(FM, F, Tc, car);
         end
         LC(end + 1) = struct('name', nm, 'F', F, 'kind', c.kind); %#ok<AGROW>   % kind: 'ggv' (recurring) | 'design' (rare)
     end
 end
-% ---- lumped sprung masses (the frame tubes are added by frameFE) ----
+mN = lumpedMasses(car, FM);
+info.pickups = cell2table(rows, 'VariableNames', {'case', 'pickup', 'F_N'});
+info.chain_N = chainN; info.cases = LCs;
+end
+
+function P = pickupForces(C, f, Fz0, atWC)
+% chassis pickup forces of one (left) corner under tyre force f, at the travel the load change gives
+ok = C.sweep.converged & isfinite(C.sweep.wheelTravel);
+tr = min(max((f(3) - Fz0) / max(C.rate, 1e-6), min(C.sweep.wheelTravel(ok))), max(C.sweep.wheelTravel(ok)));
+th = interp1(C.sweep.wheelTravel(ok), C.sweep.thetaL(ok), tr, 'linear', 'extrap');
+[pose, fl] = solveCornerPose(C.hp, C.d, th, 0);
+if ~fl.converged, pose = solveCornerPose(C.hp, C.d, 0, 0); end
+Fm = cornerMemberForces(C.hp, C.d, pose, f, struct('FxAtWheelCentre', atWC));
+P = Fm.pivots;
+end
+
+function F = addChain(FM, F, Tc, car)
+% chain tension Tc (N) on the TIGHT (top) strand under drive (4 Nov 2026 review: the old version pulled along the
+% centre-to-centre line, 18-25 deg off the strand, and gave each engine lug Tc/4 with no moment - ~1.3 kN m of
+% fictitious roll / yaw). Statics: the strand pulls the engine sprocket rearward along the strand at its tangent point,
+% and the engine reacts that force AND its moment through the four lugs (rigid crankcase: least-norm rigid distribution);
+% it pulls the rear sprocket forward at its tangent point - the force goes through the diff bearings into the carrier
+% nodes, the torque Tc rR into the axle and the wheels (the tyre Fx is applied at the wheel centre for an inboard drive).
+% The frame's net load is then (0, Tc rR, 0): the axle-torque reaction, as it must be.
+dl = car.powertrain.driveline; pch = dl.chainPitch_mm;
+rF = pch / (2 * sind(180 / getfield_or(dl, 'frontSprocketTeeth', 13))); rR = pch / (2 * sind(180 / dl.rearSprocketTeeth));
+CF = [FM.V.SPR_X FM.V.SPR_Y FM.V.SPR_Z]; CR = [FM.V.DIFF_X FM.V.SPR_Y FM.V.DIFF_Z];   % rear sprocket on the diff axis, in the chain plane
+d = CR([1 3]) - CF([1 3]); Lc = norm(d); e = d / Lc; n = [-e(2), e(1)];                 % side view (x, z); n points up
+sb = (rR - rF) / Lc; cb = sqrt(max(1 - sb^2, 0)); np = n * cb - e * sb;                % normal of the upper tangent
+PF = CF; PF([1 3]) = CF([1 3]) + rF * np; PR = CR; PR([1 3]) = CR([1 3]) + rR * np;
+t = (PR - PF) / norm(PR - PF);                                                          % strand direction, front -> rear
+% engine side: Tc t at PF, through the lugs
+L = {'ENG_A', 'ENG_B', 'ENG_C', 'ENG_D'}; nl = cellfun(@(q) FM.loadNode.(q), L);
+F(nl, 1:3) = F(nl, 1:3) + rigidSplit(FM.X(nl, :), PF, Tc * t);
+% rear side: -Tc t at the sprocket centre (its torque goes into the axle), through the carrier nodes
+if isfield(FM.loadNode, 'DIFFU_L'), cn = {'DIFF_L', 'DIFF_R', 'DIFFU_L', 'DIFFU_R'}; else, cn = {'DIFF_L', 'DIFF_R'}; end
+nc = cellfun(@(q) FM.loadNode.(q), cn);
+F(nc, 1:3) = F(nc, 1:3) + rigidSplit(FM.X(nc, :), CR, -Tc * t);
+end
+
+function f = rigidSplit(P, P0, F0)
+% least-norm nodal forces (k x 3) on the nodes P that are statically equivalent to force F0 at P0 (force and moment)
+k = size(P, 1); A = zeros(6, 3 * k); S = @(v) [0 -v(3) v(2); v(3) 0 -v(1); -v(2) v(1) 0];
+for i = 1:k, A(1:3, 3 * i - 2:3 * i) = eye(3); A(4:6, 3 * i - 2:3 * i) = S(P(i, :) - P0); end
+x = pinv(A) * [F0(:); 0; 0; 0]; f = reshape(x, 3, k).';
+end
+
+function [LC, info] = unitCases(car, FM, cor, pivF, pivR, nN)
+% 1 N per corner and axis at the ride pose, on the chassis pickups (with the tab moments), + a 1 N chain tension
+LC = struct('name', {}, 'F', {}, 'kind', {}); names = {};
+whe = {'FL', 'FR', 'RL', 'RR'};
+for iw = 1:4
+    k = whe{iw}; ax = k(1); right = k(2) == 'R';
+    if ax == 'F', comps = {'Fx', [1 0 0], false; 'Fy', [0 1 0], false; 'Fz', [0 0 1], false}; piv = pivF;
+    else, comps = {'FxCP', [1 0 0], false; 'FxWC', [1 0 0], true; 'Fy', [0 1 0], false; 'Fz', [0 0 1], false}; piv = pivR; end
+    sideTag = '_L'; if right, sideTag = '_R'; end
+    for q = 1:size(comps, 1)
+        f = comps{q, 2}; if right, f = f .* [1 -1 1]; end                 % onto the left-corner model
+        P = pickupForcesAt(cor.(ax), f, comps{q, 3});
+        F = zeros(nN, 6);
+        for j = 1:size(piv, 1)
+            ln = [piv{j, 2} sideTag];
+            if ~isfield(FM.loadNode, ln), continue, end
+            Fq = P.(piv{j, 1}); if right, Fq = Fq .* [1 -1 1]; end
+            n = FM.loadNode.(ln); arm = FM.loadPoint.(ln) - FM.X(n, :);
+            F(n, 1:3) = F(n, 1:3) + Fq; F(n, 4:6) = F(n, 4:6) + cross(arm, Fq);
+        end
+        nm = sprintf('unit %s %s', k, comps{q, 1}); names{end + 1} = nm; %#ok<AGROW>
+        LC(end + 1) = struct('name', nm, 'F', F, 'kind', 'unit'); %#ok<AGROW>
+    end
+end
+F = zeros(nN, 6); if isfield(FM.loadNode, 'DIFF_L'), F = addChain(FM, F, 1, car); end
+LC(end + 1) = struct('name', 'unit chain tension', 'F', F, 'kind', 'unit'); names{end + 1} = 'unit chain tension';
+info = struct('unitNames', {names});
+end
+
+function P = pickupForcesAt(C, f, atWC)
+% chassis pickup forces of one (left) corner under tyre force f at the RIDE pose (the linear basis: statics are linear in f)
+ok = C.sweep.converged & isfinite(C.sweep.wheelTravel);
+th = interp1(C.sweep.wheelTravel(ok), C.sweep.thetaL(ok), 0, 'linear', 'extrap');
+[pose, fl] = solveCornerPose(C.hp, C.d, th, 0);
+if ~fl.converged, pose = solveCornerPose(C.hp, C.d, 0, 0); end
+Fm = cornerMemberForces(C.hp, C.d, pose, f, struct('FxAtWheelCentre', atWC));
+P = Fm.pivots;
+end
+
+function mN = lumpedMasses(car, FM)
+% lumped sprung masses (the frame tubes are added by frameFE)
+nN = size(FM.X, 1);
 mN = zeros(nN, 1);
 Cm = car.mass.components;
 for k = 1:numel(Cm)
     if ~Cm(k).sprung || contains(Cm(k).name, 'Chassis frame'), continue, end
     p = [Cm(k).x_mm, Cm(k).y_mm, Cm(k).z_mm];
     if contains(Cm(k).name, 'Engine')
-        for L = {'ENG_A', 'ENG_B', 'ENG_C', 'ENG_D'}, ne = FM.loadNode.(L{1}); mN(ne) = mN(ne) + Cm(k).mass_kg / 4; end
+        % at its own CG node (frameMacroModel ENG_CG, tied rigidly to the lugs) when the model has one, else 1/4 per lug
+        if isfield(FM.loadNode, 'ENG_CG'), mN(FM.loadNode.ENG_CG) = mN(FM.loadNode.ENG_CG) + Cm(k).mass_kg;
+        else, for L = {'ENG_A', 'ENG_B', 'ENG_C', 'ENG_D'}, ne = FM.loadNode.(L{1}); mN(ne) = mN(ne) + Cm(k).mass_kg / 4; end, end
         continue
     end
     if strcmp(Cm(k).name, 'Driver')
@@ -107,17 +203,19 @@ for k = 1:numel(Cm)
     dd = vecnorm(FM.X - p, 2, 2); [ds, o] = sort(dd); o = o(1:nn); w = 1 ./ max(ds(1:nn), 1); w = w / sum(w);
     mN(o) = mN(o) + Cm(k).mass_kg * w;
 end
-info.pickups = cell2table(rows, 'VariableNames', {'case', 'pickup', 'F_N'});
-info.chain_N = chainN; info.cases = LCs;
 end
 
-function P = pickupForces(C, f, Fz0, atWC)
-% chassis pickup forces of one (left) corner under tyre force f, at the travel the load change gives
-ok = C.sweep.converged & isfinite(C.sweep.wheelTravel);
-tr = min(max((f(3) - Fz0) / max(C.rate, 1e-6), min(C.sweep.wheelTravel(ok))), max(C.sweep.wheelTravel(ok)));
-th = interp1(C.sweep.wheelTravel(ok), C.sweep.thetaL(ok), tr, 'linear', 'extrap');
-[pose, fl] = solveCornerPose(C.hp, C.d, th, 0);
-if ~fl.converged, pose = solveCornerPose(C.hp, C.d, 0, 0); end
-Fm = cornerMemberForces(C.hp, C.d, pose, f, struct('FxAtWheelCentre', atWC));
-P = Fm.pivots;
+function LCs = mirrorCases(LCs)
+% the right-turn mirror of every recurring case with a lateral acceleration (corners swapped L <-> R, Fy reversed)
+out = LCs([]);
+for i = 1:numel(LCs)
+    c = LCs(i); out(end + 1) = c; %#ok<AGROW>
+    if strcmp(c.kind, 'ggv') && abs(c.ay) > 0
+        m = c; m.name = strrep(c.name, 'left turn', 'right turn'); if strcmp(m.name, c.name), m.name = [c.name ' (right turn)']; end
+        m.ay = -c.ay; fl = [1 -1 1];
+        m.corners = struct('FL', c.corners.FR .* fl, 'FR', c.corners.FL .* fl, 'RL', c.corners.RR .* fl, 'RR', c.corners.RL .* fl);
+        out(end + 1) = m; %#ok<AGROW>
+    end
+end
+LCs = out;
 end

@@ -98,7 +98,15 @@ if dmode
     end
     for k = 1:numel(pxs)
         t = (pxs(k) - bx) / (fx - bx);
-        add(lerp(BB, F1, t), lerp(BT, F1, t), pn{k}, 'mount', 'pickup post (F.3.3 non-structural allowed)', false);
+        % OPT_PEDAL_TRAY (MR004 pass 2): a floor lateral at the FLFAI / FUFAI post feet - the pedal tray - carries the
+        % front-leg pickups' lateral loads (the pedal box sits on it)
+        if GO('OPT_PEDAL_TRAY', 0) ~= 0 && any(strcmp(pn{k}, {'FUFAI post', 'FLFAI post'}))
+            ft = lerp(BB, F1, t); lat(pxs(k), ft(2), ft(3), sprintf('pedal tray lateral %s', strtok(pn{k})), 'mount', 'pedal tray / front-leg lateral (F.3.3)', false);
+        end
+        % OPT_POST_TO_UPPER (MR004): posts run lower FBHS -> UPPER FBHS (crossing the diagonal), so a front-leg pickup
+        % above the diagonal still sits on its post (MR004's FUFAI at Z 365 was 82 mm above the rev D post top)
+        if GO('OPT_POST_TO_UPPER', 0) ~= 0, top = lerp(BT, FUp, t); else, top = lerp(BT, F1, t); end
+        add(lerp(BB, F1, t), top, pn{k}, 'mount', 'pickup post (F.3.3 non-structural allowed)', false);
     end
 else
     add(BB, F8, 'FBHS diagonal', 'support', 'F.3.2.1.b front bulkhead support (diagonal)', true);
@@ -176,6 +184,12 @@ one(EC, [px G('ENG_C_TY') erz], 'engine mount C', 'mount', 'engine mount (F.3.3)
 one(ED, [px G('ENG_D_TY') erz], 'engine mount D', 'mount', 'engine mount (F.3.3)', false);
 eng = {EA, EB; EA, EC; EA, ED; EB, EC; EB, ED; EC, ED};
 for k = 1:size(eng, 1), one(eng{k, 1}, eng{k, 2}, 'engine block', 'engine', 'CBR600RR crankcase (rigid tie)', false); end
+% the engine's own CG (4 Nov 2026 review): a node tied rigidly to the four lugs carries the engine mass where it is - a
+% quarter per lug put the CG at the lugs' centroid, ~170 mm above the real one
+if isfield(V, 'ENG_CG_X')
+    EG = [G('ENG_CG_X') G('ENG_CG_Y') G('ENG_CG_Z')];
+    for Lg = {EA, EB, EC, ED}, one(EG, Lg{1}, 'engine block', 'engine', 'CBR600RR crankcase (rigid tie to its CG)', false); end
+end
 % rear damper bridge (MR004, car/carMR004.m): a lateral between the engine-mount runs C / D at ENG_LAT_R_Z, at the rear
 % damper eyes' X (RDB_X), behind the engine envelope - the rear damper eyes hang under it
 if GO('OPT_REAR_DAMPER_BRIDGE', 0) ~= 0
@@ -187,6 +201,7 @@ lp = struct();
 pk = {'FLFAI', 'FUFAI', 'FLRAI', 'FURAI', 'RLFAI', 'RUFAI', 'RLRAI', 'RURAI', 'RTLI', 'TRI', 'FBCP', 'FDCP', 'RBCP', 'RDCP'};
 for k = 1:numel(pk), n = pk{k}; if isfield(V, [n '_X']), lp.(n) = [G([n '_X']) G([n '_Y']) G([n '_Z'])]; end, end
 lp.ENG = {EA, EB, EC, ED};
+if isfield(V, 'ENG_CG_X'), lp.ENG_CG = [G('ENG_CG_X') G('ENG_CG_Y') G('ENG_CG_Z')]; end
 if isfield(V, 'DIFF_X'), lp.DIFF = [G('DIFF_X') G('DIFF_Y') G('DIFF_Z')]; end
 FM = buildTopology(seg, lp, V);
 FM.V = V;
@@ -208,7 +223,7 @@ for i = find(isTube)
     end
 end
 % load points: project the hardpoint onto the nearest tube (its tab foot), add a node there
-loadFoot = struct(); loadPoint = struct();
+loadFoot = struct(); loadPoint = struct(); footRows = cell(0, 3);
 fn = fieldnames(lp);
 for k = 1:numel(fn)
     nm = fn{k};
@@ -217,6 +232,7 @@ for k = 1:numel(fn)
         for q = 1:4, loadFoot.(L{q}) = lp.ENG{q}; loadPoint.(L{q}) = lp.ENG{q}; end
         continue
     end
+    if strcmp(nm, 'ENG_CG'), loadFoot.ENG_CG = lp.ENG_CG; loadPoint.ENG_CG = lp.ENG_CG; continue, end
     if strcmp(nm, 'DIFF')
         p = lp.DIFF;
         if getOpt(V, 'OPT_DIFF_NODES', 0) ~= 0
@@ -242,6 +258,15 @@ for k = 1:numel(fn)
         for i = find(isTube)
             [dd, ff] = pointSeg(q, A(i, :), B(i, :));
             if dd < best, best = dd; f = ff; end
+        end
+        % the CAD's own tab foot (cad/exportFrameVariables <hp>_TFX/Y/Z) wins (4 Nov 2026 review: a projection onto the
+        % nearest tube put FUFAI on the FBHS upper, 66 mm from its CAD foot, when the post was missing) - snapped onto the
+        % tube it lies on; a foot that is on no tube is reported (footCheck) and the projection is used
+        if isfield(V, [nm '_TFX'])
+            tf = [V.([nm '_TFX']), sgn * V.([nm '_TFY']), V.([nm '_TFZ'])]; bt = inf; ft = tf;
+            for i = find(isTube), [dd, ff] = pointSeg(tf, A(i, :), B(i, :)); if dd < bt, bt = dd; ft = ff; end, end
+            footRows(end + 1, :) = {n2, bt, norm(ft - f)}; %#ok<AGROW>
+            if bt <= tolOn, f = ft; end
         end
         X(end + 1, :) = f; loadFoot.(n2) = f; loadPoint.(n2) = q; %#ok<AGROW>
     end
@@ -282,6 +307,7 @@ for nd = find(deg == 1)'
     end
 end
 FM.snaps = cell2table(snaps, 'VariableNames', {'member', 'joinedTo', 'gap_mm'});
+FM.footCheck = cell2table(footRows, 'VariableNames', {'loadPoint', 'cadFootToTube_mm', 'cadFootToProjection_mm'});   % > 1 mm: the FE and the CAD disagree
 % members table
 nM = numel(grpNames); name = grpNames(:); role = cell(nM, 1); app = role; side = role; pair = role; mand = false(nM, 1); Lm = zeros(nM, 1);
 for m = 1:nM

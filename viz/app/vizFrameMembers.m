@@ -4,7 +4,7 @@ function H = vizFrameMembers(ax, R, mode)
 % optimiser removed are drawn thin, dashed and grey.
 %
 %   H = vizFrameMembers(ax, R)            mode 'sku'
-%   H = vizFrameMembers(ax, R, mode)      mode 'sku' | 'ruleClass' | 'stress' | 'energy'
+%   H = vizFrameMembers(ax, R, mode)      mode 'sku' | 'ruleClass' | 'stress' | 'fatigue' | 'energy'
 %   ax         axes ([] = a new figure)
 %   R.X        N x 3 node coordinates [mm], car frame (X rearward, Y left, Z up)
 %   R.E        M x 2 node indices, one row per member
@@ -15,10 +15,15 @@ function H = vizFrameMembers(ax, R, mode)
 %              Missing columns degrade: no od_mm -> one line width; no column for the mode -> grey with a note.
 %   H.ax, H.lines (one patch per line width / style), H.group (M x 1: the H.lines entry drawing member e),
 %   H.color (M x 3 drawn colour), H.width (M x 1 drawn line width), H.removed (M x 1), H.legend | H.colorbar,
-%   H.mode, H.value (M x 1 colour value of 'stress' / 'energy', NaN otherwise), H.note
+%   R.elementRatios (optional, 'fatigue' mode) table static, buckling, fatigue, staticCase on the optimiser's FULL beam
+%              model (R.FM.E); R.keepElements maps the rows of R.E into it (optimizeFrameMembers contract, 4 Nov 2026)
+%   H.mode, H.value (M x 1 colour value of 'stress' / 'fatigue' / 'energy', NaN otherwise), H.note
 %
-% 'stress' colours the GOVERNING utilisation max(stressRatio, bucklingRatio) (> 1 fails: red ring at mid-span);
-% 'energy' colours the share of the torsional strain energy (structure/frameTorsionFE.m, T.sens) in %.
+% 'stress' colours the GOVERNING utilisation max(stressRatio, bucklingRatio) per member - stressRatio already holds
+% the lap-spectrum fatigue ratio where fatigue governs (governingCase 'Fatigue (lap spectrum)') (> 1 fails: red ring
+% at mid-span); 'fatigue' colours each ELEMENT's Miner fatigue utilisation (R.elementRatios.fatigue: welded-joint
+% detail category on the lap spectrum, > 1 fails); 'energy' colours the share of the torsional strain energy
+% (structure/frameTorsionFE.m, T.sens) in %.
 %
 % Teaching note: read 'energy' and 'stress' together. A tube that carries a large share of the torsional strain
 % energy is where the stiffness comes from - upsizing it buys K; a tube with a low energy share AND a low
@@ -75,7 +80,11 @@ switch lower(mode)
         s = col(Mt, idx, 'stressRatio', NaN); b = col(Mt, idx, 'bucklingRatio', NaN);
         val = max(s, b);                                                   % NaN-omitting: either ratio alone counts
         cmap = ramp([c.ok; c.series(5, :); c.warn]); clim_ = [0, max(1.2, ceil(10 * max(val(~isRem), [], 'omitnan')) / 10)];
-        cbLabel = 'governing utilisation max(stress, buckling) [-]'; modeLabel = 'utilisation';
+        cbLabel = 'governing utilisation max(static / fatigue, column) [-]'; modeLabel = 'utilisation';
+    case 'fatigue'
+        val = elementCol(R, 'fatigue', nE);
+        cmap = ramp([c.ok; c.series(5, :); c.warn]); clim_ = [0, max(1.2, ceil(10 * max(val(~isRem), [], 'omitnan')) / 10)];
+        cbLabel = 'fatigue utilisation (lap spectrum, Miner) [-]'; modeLabel = 'fatigue utilisation';
     case 'energy'
         val = 100 * col(Mt, idx, 'energyShare', NaN);
         cmap = ramp([c.neutral; c.front; c.rear]); clim_ = [0, max(1e-3, max(val, [], 'omitnan'))];
@@ -83,7 +92,7 @@ switch lower(mode)
     otherwise
         notes{end + 1} = sprintf('unknown mode ''%s'': geometry only', mode); modeLabel = 'geometry';
 end
-if any(strcmpi(mode, {'stress', 'energy'})) && all(isnan(val(~isRem)))
+if any(strcmpi(mode, {'stress', 'fatigue', 'energy'})) && all(isnan(val(~isRem)))
     notes{end + 1} = sprintf('no %s data', modeLabel); cmap = [];
 end
 cl = repmat(c.neutral, nE, 1); legendCats = strings(0, 1); legendCol = zeros(0, 3);
@@ -123,21 +132,22 @@ for g = 1:numel(uk)
 end
 plot3(ax, X(:, 1), X(:, 2), X(:, 3), '.', 'Color', c.neutral, 'MarkerSize', 6, 'HandleVisibility', 'off');
 H.value = val; H.color = cl; H.width = lw; H.removed = isRem;
-if strcmpi(mode, 'stress') && ~isempty(cmap)
+isUtil = any(strcmpi(mode, {'stress', 'fatigue'}));
+if isUtil && ~isempty(cmap)
     bad = find(val > 1 & ~isRem);
     if ~isempty(bad)
         mid = (X(E(bad, 1), :) + X(E(bad, 2), :)) / 2;
-        plot3(ax, mid(:, 1), mid(:, 2), mid(:, 3), 'o', 'Color', c.warn, 'MarkerSize', 10, 'LineWidth', 1.8, 'DisplayName', sprintf('utilisation > 1 (%d)', numel(bad)));
+        plot3(ax, mid(:, 1), mid(:, 2), mid(:, 3), 'o', 'Color', c.warn, 'MarkerSize', 10, 'LineWidth', 1.8, 'DisplayName', sprintf('%s > 1 (%d)', modeLabel, numel(bad)));
     end
 end
 for k = 1:numel(legendCats)
     plot3(ax, NaN, NaN, NaN, '-', 'Color', legendCol(k, :), 'LineWidth', 3, 'DisplayName', sprintf('%s (%d)', legendCats(k), nnz(cats == legendCats(k) & ~isRem)));
 end
 if any(isRem), plot3(ax, NaN, NaN, NaN, '--', 'Color', c.neutral, 'LineWidth', 0.8, 'DisplayName', sprintf('removed (%d)', nnz(isRem))); end
-if ~isempty(cmap) && any(strcmpi(mode, {'stress', 'energy'}))
+if ~isempty(cmap) && any(strcmpi(mode, {'stress', 'fatigue', 'energy'}))
     colormap(ax, cmap); clim(ax, clim_); H.colorbar = colorbar(ax); H.colorbar.Label.String = cbLabel;
 end
-if ~isempty(legendCats) || any(isRem) || (strcmpi(mode, 'stress') && any(val > 1 & ~isRem))
+if ~isempty(legendCats) || any(isRem) || (isUtil && any(val > 1 & ~isRem))
     H.legend = legend(ax, 'Location', 'northeastoutside', 'Interpreter', 'none');
 end
 axis(ax, 'equal', 'tight'); view(ax, 3);
@@ -150,7 +160,7 @@ ttl = sprintf('Frame members by %s: %d tubes', modeLabel, nnz(keep));
 if any(isRem), ttl = sprintf('%s (%d removed)', ttl, nnz(isRem)); end
 ttl = sprintf('%s, %.1f m', ttl, sum(len(keep)) / 1000);
 if any(isfinite(mass(keep))), ttl = sprintf('%s, %.2f kg', ttl, tmass); end
-if strcmpi(mode, 'stress') && any(isfinite(val(keep))), ttl = sprintf('%s, max %.2f', ttl, max(val(keep))); end
+if isUtil && any(isfinite(val(keep))), ttl = sprintf('%s, max %.2f', ttl, max(val(keep))); end
 title(ax, ttl, 'FontWeight', 'normal', 'Interpreter', 'none');
 sub = 'line width ~ tube OD';
 if ~isempty(notes), sub = [sub '   (' strjoin(notes, '; ') ')']; end
@@ -169,6 +179,19 @@ if textual, src = string(src); src(ismissing(src)) = string(dflt); v(ok) = src(i
 elseif islogical(dflt), x = double(src(idx(ok))); x(isnan(x)) = 0; v(ok) = x ~= 0;
 elseif iscell(src) || isstring(src), v(ok) = str2double(string(src(idx(ok))));
 else, v(ok) = double(src(idx(ok)));
+end
+end
+
+function v = elementCol(R, name, nE)
+% column NAME of R.elementRatios for the drawn elements R.E (nE): the table is on the optimiser's full beam model, so
+% its rows are picked by R.keepElements; a table with exactly nE rows is taken as aligned; NaN otherwise
+v = nan(nE, 1);
+if ~isstruct(R) || ~isfield(R, 'elementRatios') || ~istable(R.elementRatios) || ~ismember(name, R.elementRatios.Properties.VariableNames), return, end
+x = double(R.elementRatios.(name)(:));
+if isfield(R, 'keepElements') && numel(R.keepElements) == nE && all(R.keepElements(:) >= 1 & R.keepElements(:) <= numel(x))
+    v = x(R.keepElements(:));
+elseif numel(x) == nE
+    v = x;
 end
 end
 

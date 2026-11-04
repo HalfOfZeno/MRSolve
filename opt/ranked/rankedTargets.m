@@ -79,7 +79,11 @@ for axle = {'front', 'rear'}
     % 10 mm is a reachable target that still keeps the jacking / roll-moment
     % arm from wandering; the stage stays unpriced and below bump steer.
     rcMigTol = getfield_or(getfield_or(car, 'design', struct()), 'rcMigrationTol_mm', 10);
-    rest = {stage('bumpSteer', 'value', 0, 0.02); stage('rcMigration', 'value', 0, rcMigTol); stage('anti', 'band', K.anti_pct, 1)};
+    % bump-steer tolerance (4 Nov 2026, MR004): car.design.bumpSteerTolFront / bumpSteerTolRear (deg RMS over +-25 mm,
+    % default 0.02) - with the rack forced high a 0.02 hold left the front roll centre 46 mm above its band; ~0.1 deg RMS
+    % is still a well-sorted FSAE front
+    bsTol = getfield_or(car.design, ['bumpSteerTol' upper(a(1)) a(2:end)], 0.02);
+    rest = {stage('bumpSteer', 'value', 0, bsTol); stage('rcMigration', 'value', 0, rcMigTol); stage('anti', 'band', K.anti_pct, 1)};
     rest = [rest; num2cell(steering)];
     for q = 1:numel(rest), rest{q}.hold = false; end
     T.(a).corner = [geometry(order, 1); rest];
