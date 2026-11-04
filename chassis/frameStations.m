@@ -29,6 +29,7 @@ d = getfield_or(v, 'dxD', 0); dFH = getfield_or(v, 'dFH', 0); dMH = getfield_or(
 gE = getfield_or(v, 'gE', 0); dz = getfield_or(v, 'dzH', 0); L = getfield_or(v, 'L', B.L0); dd = getfield_or(v, 'dd', B.diff.x - B.L0);
 S.v = struct('dxD', d, 'dzH', dz, 'dFH', dFH, 'dMH', dMH, 'lean', lean, 'gE', gE, 'L', L, 'dd', dd);
 S.L = L; S.tubeR = B.tubeR; S.sisLoZ = B.sisLoZ;
+S.ruleset = upper(getfield_or(B, 'ruleset', 'FS2027'));   % MR005: FS 2027 by default (rules/checkFrameRules, cockpitTemplates)
 % cockpit block
 sh2 = @(p) p + [d dz];
 S.driver = structfun(@(p) p, B.driver, 'UniformOutput', false);
@@ -82,7 +83,9 @@ S.mh.zTaper = max(S.mh.zTaper, hz);
 S.harness = [S.mhX(hz), hz];
 % T.1.1 cockpit-opening template (rules/cockpitTemplates.m): the Main Hoop half-width at the upper SIS must let the 600 mm
 % template (550 mm wide 100 mm from its rear) drop between the upper SIS tubes; the rails run straight FH node -> MH node
-S.usisZ = getfield_or(B, 'usisZ', max(S.sisLoZ - B.tubeR + 290 - B.tubeR, S.sisLoZ + 2 * B.tubeR + 240) + getfield_or(B, 'usisTol', 3));   % + build tolerance (buildTolerance.usis)   % lowest USIS centreline FSAE F.6.4.4.b AND FS T 3.15.1 allow
+if strcmp(S.ruleset, 'FSAE2027'), zU0 = max(S.sisLoZ - B.tubeR + 290 - B.tubeR, S.sisLoZ + 2 * B.tubeR + 240);   % FSAE F.6.4.4.b AND FS T 3.15.1
+else, zU0 = S.sisLoZ + 2 * B.tubeR + 240; end             % FS T 3.15.1: tube completely >= 240 above the LSIS top
+S.usisZ = getfield_or(B, 'usisZ', zU0 + getfield_or(B, 'usisTol', 3));   % + build tolerance (buildTolerance.usis)   % lowest USIS centreline FSAE F.6.4.4.b AND FS T 3.15.1 allow
 if getfield_or(B, 'deriveCockpit', true)
     Ct = cockpitTemplates(S); S.mh.y = max(S.mh.y, Ct.yMreq);
     [S.mh.topSurf, S.mh.braceAt, S.mh.topWs] = mhGeometry(S.mh, B.tubeR);

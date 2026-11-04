@@ -92,11 +92,15 @@ end
 
 % ---- Calibration anchor: C12/R12 sheet, stiffest recorded setting -----
 vMaxAnchor = 255;               % mm/s, approx top of the dyno sweep
-FCompressionStiffAnchor = 780;  % N, at vMaxAnchor, LS=0 clicks / HS=4.3 turns
-FReboundStiffAnchor     = 684;  % N (magnitude), at vMaxAnchor, same setting
+% MR005 spec audit (4 Nov 2026, _TTX25 MkII Dyno N vs mmps.pdf p.2 digitised): 780.6 / 683.8 were the chart's AXIS
+% limits; the LS0/HS4.3 curve reads 715 N compression / 614 N rebound at 254.8 mm/s and 374 / 315 N at 25 mm/s (a strongly
+% digressive valve: 52 % of the peak by the knee), so the HS / LS slope ratio is ~0.10, not the assumed 0.25. The measured
+% curves (kinematics/data/TTX25MkII_C12R12_*.csv) are preferred via damperDynoDataPath.
+FCompressionStiffAnchor = 715;  % N, at vMaxAnchor, LS=0 clicks / HS=4.3 turns (digitised)
+FReboundStiffAnchor     = 614;  % N (magnitude), at vMaxAnchor, same setting (digitised)
 
-vKnee = 25;            % mm/s, ASSUMED-DAMPER-1 (see header)
-lowHighRatio = 0.25;   % ASSUMED-DAMPER-2 (see header)
+vKnee = 25;            % mm/s - measured LS0/HS4.3: 374 N here
+lowHighRatio = 0.10;   % fitted: (715 - 374) / (254.8 - 25) / (374 / 25) = 0.099 (rebound 0.103)
 
 denom = vKnee + lowHighRatio * (vMaxAnchor - vKnee);
 kLowCompressionStiff  = FCompressionStiffAnchor / denom;

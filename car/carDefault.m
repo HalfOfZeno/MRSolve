@@ -66,7 +66,7 @@ car.mass.components    = massComponents();
 car.mass.useComponents = true;
 
 %% Setup (what the team adjusts at the track) -----------------------------
-car.setup.springRateFront_Npmm = 26.3;   % DERIVED from 2.5 Hz ride-frequency target, Ohlins 150 lb/in step
+car.setup.springRateFront_Npmm = 43.8;   % lightest purchasable spring (DBB2.25/250, db_springs.pdf); 2.5 Hz is set by the motion ratio
 car.setup.springRateRear_Npmm  = 52.5;   % DERIVED from 2.8 Hz target, Ohlins 300 lb/in step
 car.setup.arbFront_NmPerDeg    = 130.0;  % DERIVED - closes the roll-stiffness gap to the 54-58 % front target
 car.setup.arbRear_NmPerDeg     = 0;      % DERIVED - not needed (rear springs already give the rear share)
@@ -98,7 +98,7 @@ car.setup.damper.bearingId_mm         = 8;     % REAL
 car.setup.damper.bearingWidth_mm      = 8;     % REAL
 car.setup.damper.bearingOd_mm         = 15;    % REAL
 car.setup.damper.dynoDataPath         = '';    % optional digitized dyno CSV (metrics/loadDamperDynoCurve.m)
-car.setup.springCatalog_lbin = [150 175 200 225 250 300 350 400 450 500 550 600 650];  % REAL Ohlins 13-step range
+car.setup.springCatalog_lbin = [250 300 350 400 450 500 550 600 650 700 750];  % REAL (MR005 spec audit, 4 Nov 2026): db_springs.pdf, Cane Creek DBB2.25/xxx - 2.25 in travel, ID 36.3 mm, rate +-5 % (was a 150-650 list: 150-225 do not exist)
 
 %% Tires ------------------------------------------------------------------
 car.tires = tire_params_prior();          % PRIOR (24 Oct 2026): Hoosier-class slick on asphalt with an explicit uncertainty box (tp.unc) - NOT team TTC data; see tires/tire_params_prior.m, sweep/tyreRobustness.m
@@ -133,7 +133,7 @@ car.brakes.pedalRatio         = 5.0;    % PLACEHOLDER
 car.brakes.MCBore_in          = 0.700;  % PLACEHOLDER
 car.brakes.padMu              = 0.45;   % PLACEHOLDER
 car.brakes.rotorDiam_in       = 10.00;  % PLACEHOLDER
-car.brakes.rotorEffRadiusFrac = 0.90;   % PLACEHOLDER
+car.brakes.rotorEffRadiusFrac = 0.872;  % fl255 (MR005 spec audit): 4908 pad flush with the disc OD, ~1.28 in friction band -> r_eff = R_o - 0.64 in (10 in disc; 0.84 on 8 in)
 car.brakes.MCLayout           = 'balance_bar';   % T.3.1.3 two circuits: 'balance_bar' | 'tandem'
 car.brakes.balanceBarFront    = [];     % [] = follow brakeBiasFront
 car.brakes.frontInboard       = false;

@@ -1,6 +1,15 @@
 function report = checkRules(car, opts)
-%CHECKRULES The suite's ONE FSAE-rules checker: every rule either solver can
-% evaluate numerically, in one table, each row citing its rule.
+%CHECKRULES The suite's ONE rules checker: every rule either solver can
+% evaluate numerically, in one table, each row citing its rule. DEFAULT ruleset
+% (MR005, 4 Nov 2026): Formula Student Rules 2027 V1.0; opts.ruleset 'FSAE2027'
+% (or car.rules.ruleset) restores the FSAE 2027 V1.0 cites below.
+% FS 2027 mapping: V.1.2 -> T 2.9.1 | V.1.3.2 -> T 2.9.2 | V.1.3.1/IN.11.2.2 ->
+% T 2.9.3 / IN 7.1.3 (60 deg) | V.3.1.1 -> T 2.5.1 (also jounce >= 25 mm, driver
+% seated) | V.1.4.2 LSIS <= 90 -> NO FS rule (info) | V.4.1 rim >= 203.2 -> NO FS
+% rule (info) | T.3.1.2.c -> T 6.1.1 / IN 11.1.1 | IC.1.1.1.b -> CV 1.1.1 |
+% IC.2.4.3 -> CV 1.7.2 | F.6.4.4/F.7.5 -> T 3.15.1 | D.11.1.1.d -> D 6.1.1 (9 m
+% turning diameter, D 1.1.10) | D.11.1.1 / D.12.2.2 speed envelopes -> none in FS
+% (D 6.1 / D 7.1 give straights, slaloms, width, length only; info).
 %
 %   report = checkRules(car)
 %   report = checkRules(car, opts)   opts.results = runAllEvents output (adds
@@ -32,6 +41,7 @@ function report = checkRules(car, opts)
 if nargin < 1 || isempty(car), car = carDefault(); end
 if nargin < 2, opts = struct(); end
 car = carDerive(car);
+rs = upper(getfield_or(opts, 'ruleset', getfield_or(getfield_or(car, 'rules', struct()), 'ruleset', 'FS2027')));
 d = car.derived;
 g = car.geometry;
 rows = struct('name', {}, 'rule', {}, 'value', {}, 'limit', {}, 'pass', {}, 'note', {}, 'kind', {});
@@ -93,8 +103,9 @@ if isfield(opts, 'results') && ~isempty(opts.results)
         rows(end+1) = row('Endurance average speed (illustrative layout)', 'D.12.2.2', v, 57, v >= 48 && v <= 57, 'km/h, design target 48-57', 'info');
     end
 end
+if ~strcmp(rs, 'FSAE2027'), rows = toFS(rows); end
 report = struct();
-report.rows = rows;
+report.rows = rows; report.ruleset = rs;
 gate = rows(strcmp({rows.kind}, 'gate'));
 report.allPass = all([gate.pass]);
 report.nChecked = numel(gate);
@@ -107,6 +118,22 @@ status(~[rows.pass]' & strcmp({rows.kind}', 'info')) = "CHECK";
 report.table = table(status, string({rows.rule}'), string({rows.name}'), [rows.value]', [rows.limit]', ...
     string({rows.note}'), string({rows.kind}'), ...
     'VariableNames', {'status', 'rule', 'check', 'value', 'limit', 'note', 'kind'});
+end
+
+function rows = toFS(rows)
+% FS 2027 cites for the FSAE rows (same limits unless noted); rows with no FS rule become 'info'
+map = {'V.1.2', 'FS T 2.9.1'; 'V.1.3.2', 'FS T 2.9.2'; 'V.1.3.1 / IN.11.2.2', 'FS T 2.9.3 / IN 7.1.3'; ...
+    'V.3.1.1', 'FS T 2.5.1'; 'T.3.1.2.c', 'FS T 6.1.1 / IN 11.1.1'; 'IC.1.1.1.b', 'FS CV 1.1.1'; ...
+    'IC.2.4.3.a', 'FS CV 1.7.2'; 'IC.2.4.3.b', 'FS CV 1.7.2'; 'F.6.4.4 / F.7.5 (screen)', 'FS T 3.15.1 (screen)'; ...
+    'D.11.1.1.d (design)', 'FS D 6.1.1 (design)'; 'D.11.1.1', 'FSAE D.11.1.1 (no FS speed envelope)'; 'D.12.2.2', 'FSAE D.12.2.2 (no FS speed envelope)'};
+noFS = {'V.1.4.2', 'V.4.1'};                     % FSAE-only limits: no FS 2027 rule
+for k = 1:numel(rows)
+    if any(strcmp(rows(k).rule, noFS))
+        rows(k).rule = ['FSAE ' rows(k).rule ' (no FS rule)']; rows(k).kind = 'info';
+    else
+        j = find(strcmp(map(:, 1), rows(k).rule), 1); if ~isempty(j), rows(k).rule = map{j, 2}; end
+    end
+end
 end
 
 function r = row(name, rule, value, limit, pass, note, kind)

@@ -1,5 +1,33 @@
 # CHANGELOG
 
+## 2026-11-04 — MR005: the final pre-CAD sprint (FS 2027 rules only, spec-sheet inputs, wheelbase-free stations, frame in the loop)
+
+### Inputs from the team's spec sheets (MR005 audit)
+- Springs: Cane Creek DBB2.25 250–750 lb/in (`db_springs.pdf`) replaces the 150–650 list (150–225 lb/in do not exist); the actuation stage now sizes the motion ratio for the lightest purchasable spring (250 lb/in).
+- Dampers: TTX25 MkII anchors 715 / 614 N (780 / 684 were the chart's axis limits), LS:HS slope ratio 0.10; the 11 measured C12/R12 curves digitised to `kinematics/data/TTX25MkII_C12R12_*.csv` (±4 N above 25 mm/s).
+- Unsprung model uses the car's own tyre (Hoosier 20.0×7.5-13 R35B, 5.44 kg); rotor effective radius 0.872 R_o (FL255 pad geometry). Engine dyno and SES material values confirmed.
+
+### Formula Student 2027 only
+- Every frame / cockpit / tube check now cites FS 2027 (`ruleset 'FS2027'` default; `'FSAE2027'` restores the old rows): T 3.2.1 Table 2 classes (no OD minimum, no rounding tolerance — 25.4×1.6 fails class B by 0.2 mm⁴), T 3.15.1 USIS band, T 4.1/T 4.2 templates (R50 notches, steering-only centre band), T 4.6.1 seat, T 5.7 head restraint (40 mm pad, 890 N), T 3.20.1 pedals, harness-bar struts class B. `PAD_T` 40 in the variables file.
+- `checkFrameRules(..., struct('fast', true))`: the search mode (no CAD-surface rows, no table; 0.165 vs 1.4 s per call — the CAD-surface clearance added after MR003 had made the station search 10× slower). `optimizeFrameLayout` re-checks its pick with the full layer.
+
+### MR005 pipeline (`tests/dev/dev_mr005_*`, `reports/MR005/`)
+- `car/carMR005.m` (carMR004's mechanisms on the MR005 stations; `layoutPath` added to carMR003 / carMR004), `car/mr005Base.m`, `chassis/mr005FrameBase.m`.
+- Stage 1: event-time GP surface on a box covering the MR005 mass / stiffness range; wheelbase-free station search from three seeds + the MR003 v3 stations as a reference, ranked on the direct sim.
+- Stage 2: four ranked corner solves with transmission angle ≥ 40°, 15 mm frame-tube clearance, FLFAI post, pedal tray and the real spring catalogue inside the solve.
+- Stage 3: every front × rear combination gets its own frame (member optimiser, FS classes, own kerb strike, 1100 km fatigue) in parallel, the best total wins; tube-size sweep (imperial 2–6, metric 3/4/6), the fewest sizes within 0.25 pts of the best; CAD package; like-for-like benchmark of MR002E / MR003 v3 / MR004 (`dev_mr005_bench`); 7-DOF realism (`dev_mr005_realism`).
+- Stage 4: per-event setups + damper settings from the measured curves (wheel damping ratio); stage 5: final drive + endurance map, in parallel.
+- `cad/MR005_build_car_F.bas`, `cad/MR005_weldment_F.bas`.
+
+### Findings
+- Stations: wheelbase 1595 mm (+45), cockpit block +100 mm rearward, FH X 361, MH base 1265 at 8°, post 1755: 349.12 direct vs 346.45 for the MR003 v3 stations on the same mass budget (the surrogate ranked the three seeds wrongly - direct ranking is the rule).
+- Corners: all four solves feasible; both front seeds converge to the same corner (bump steer 0.085°, roll camber 0.598, RC 169 mm, trail 57 mm, Ackermann −14 %); rear bump steer 0.020°, RC 53 mm; transmission angles ≥ 40.1°.
+- Frame: 40.8 kg tubes in 5 metric sizes (16×1.0, 20×1.0, 25×1.5, 30×1.5, 30×2.0), K 1290 N·m/deg; 12 members stuck (plain CHS joints at FAT 45, loads mid-tube); FAT 71 (gusseted nodes) = 37.3 kg / 6 stuck / +4.2 pts. The stuck members block any further size merge.
+- Benchmark (one scorer; unsprung model + own frame): MR005 336.1 (337.6 on the 7-size imperial frame), MR004 337.4, MR003 v3 332.7 - MR005 ties MR004 within the direct scorer's ±1.5 pt bar-search resolution. The built-up unsprung corners cost MR003 v3 12.5 pts vs its placeholder.
+- Scorer limitation found: MR002E + the unsprung model gets ayScale 0.81 (yaw-moment trimmed limit stability-bound) and collapses to 207.9 on the QSS while the 7-DOF puts it within 0.1 s of MR004 on autocross - a car whose MMM limit is stability-bound is mis-ranked by the calibrated QSS.
+- Trail: shifting both front outer ball joints 37 mm rearward cuts trail 57 → 20 mm with caster / KPI / scrub unchanged (RC +3 mm, roll camber 0.598 → 0.574); the steering arm then needs re-placing inside the rim.
+- Mass: 328 kg with a 75 kg driver; 1.21 pt/kg at the car. Largest levers: the wheel / unsprung package (56.6 kg), node detailing, the 18 kg misc allowance.
+
 ## 2026-11-02 — SimSuite Development II: MR003 (frame stations + CoM, SES/rules layer, tab-aware hoop pickups)
 
 ### New modules (Gap Analysis items 2, 3, 4, 5, 7 + the frame-station problem)

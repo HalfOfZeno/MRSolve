@@ -121,6 +121,9 @@ for s = 1:size(starts, 1)
     end
 end
 xb = toX(best.u); [Jb, gb, info] = evalX(xb);
+if getfield_or(rOpts, 'fast', false)                    % MR005: the search ran the fast rule layer - the pick gets the full one
+    rF = rOpts; rF.fast = false; info.rules = checkFrameRules(info.S, rF); gb = [gb; info.rules.g(isfinite(info.rules.g))];
+end
 carOut = frameLayoutApply(carRef, B, info.S); carOut = placeFree(carOut, fvars, xb(nS+1:nS+nF));
 if ~isempty(Kfit)
     kFE = frameTorsionFE(info.S); carOut.chassis.torsionalStiffness_NmPerDeg = Kfit.K0 * kFE.K_NmPerDeg / Kfit.kRefFE;

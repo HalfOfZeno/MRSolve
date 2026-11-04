@@ -10,7 +10,7 @@ function U = unsprungModel(car, opts)
 %                   source), .mass_kg, .wheelInertia_kgm2 (spin), .cgHeight_m
 %   U.total_kg, U.front_kg / U.rear_kg (per corner)
 % SOURCES / ASSUMPTIONS (each row carries its own):
-%   tyre      Hoosier 20.5 x 7.0-13 R20 / R35B, 11 lb = 4.99 kg (Hoosier road-race slick list, rsracing.com)
+%   tyre      car.tires.mass_kg / identity (MR002E+: Hoosier 20.0x7.5-13 R35B, 5.44 kg); 4.99 kg only if the car has none
 %   wheel     13 x 7 aluminium, 3.9 kg (median of the 13 x 7 racing wheels in the 13-inch wheel-weight list,
 %             mechdb.com: 3.9 - 5.0 kg; a Keizer 13 x 8 racing wheel is 3.5 kg, magnesium ~3.3 kg) - REPLACE with the team's
 %   upright   7075-T6 machined, sized from the kingpin length: a 600 mm2 I-section between the ball joints + a bearing
@@ -39,7 +39,8 @@ for k = 1:4
     rows = cell(0, 4);
     up = 2810e-9 * (600 * kp + pi / 4 * (90^2 - 72^2) * 40 + 20e3);
     Di = Do - 2 * (45.2 + 5); mr = 7.85e-6 * pi / 4 * (Do^2 - Di^2) * 6.35 * 0.85 + 0.15;
-    rows(end + 1, :) = {'tyre', ov(opts, 'tyre', 4.99), 0.85 * Rw * 1000, 'Hoosier 20.5x7.0-13, 11 lb (rsracing.com list)'};
+    % MR005 (4 Nov 2026): the car's own tyre (MR002E / MR00x: Hoosier 20.0x7.5-13 R35B, 5.44 kg) - was a 20.5x7.0 placeholder
+    rows(end + 1, :) = {'tyre', ov(opts, 'tyre', getfield_or(car.tires, 'mass_kg', 4.99)), 0.85 * Rw * 1000, getfield_or(car.tires, 'identity', 'Hoosier 20.5x7.0-13 (placeholder)')};
     rows(end + 1, :) = {'wheel', ov(opts, 'wheel', 3.9), 0.165 * 1000 * 0.85, '13x7 aluminium, mechdb.com 13-in list median - REPLACE with the team wheel'};
     rows(end + 1, :) = {'upright', ov(opts, 'upright', up), 60, sprintf('7075, kingpin %.0f mm, ESTIMATE', kp)};
     rows(end + 1, :) = {'hub', ov(opts, 'hub', 0.55), 40, 'ESTIMATE'};

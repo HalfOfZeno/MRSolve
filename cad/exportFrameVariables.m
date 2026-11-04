@@ -47,10 +47,11 @@ v = [v; {'ENG_LAT_F_Z', 340; 'ENG_LAT_R_Z', 513; 'ENG_C_TY', -230; 'ENG_D_TY', 2
     'DIFF_X', S.diff.x; 'DIFF_Y', S.diff.y; 'DIFF_Z', S.diff.z; 'DIFF_HALF', S.diff.half; 'FLANGE_DY', -141.4}];
 % driver reference (Percy, translated with the cockpit) and the steering wheel
 dr = S.driver;
+padT = 40; if strcmpi(getfield_or(getfield_or(car, 'rules', struct()), 'ruleset', 'FS2027'), 'FSAE2027'), padT = 38; end   % FS T 5.7.2 pad >= 40 mm (FSAE T.2.8.7.b 38)
 v = [v; {'DRV_HIP_X', dr.hip(1); 'DRV_HIP_Z', dr.hip(2); 'DRV_SH_X', dr.sh(1); 'DRV_SH_Z', dr.sh(2); 'DRV_HEAD_X', dr.head(1); 'DRV_HEAD_Z', dr.head(2); ...
     'DRV_HEADR', dr.headR; 'DRV_KNEE_X', dr.knee(1); 'DRV_KNEE_Z', dr.knee(2); 'DRV_FOOT_X', dr.foot(1); 'DRV_FOOT_Z', dr.foot(2); ...
     'DRV_TOE_X', dr.toe(1); 'DRV_TOE_Z', dr.toe(2); 'SW_TOP_X', S.sw.top(1); 'SW_TOP_Z', S.sw.top(2); 'SW_BOT_X', S.sw.bot(1); 'SW_BOT_Z', S.sw.bot(2); ...
-    'PAD_S0', 685; 'PAD_S1', 975; 'PAD_W', 180; 'PAD_T', 38; 'HR_Z1', 830; 'HR_Z2', 1020}];
+    'PAD_S0', 685; 'PAD_S1', 975; 'PAD_W', 180; 'PAD_T', padT; 'HR_Z1', 830; 'HR_Z2', 1020}];
 % switches (as MR002E rev D)
 % front rocker lateral: lower FBHS (MR002E macro) or upper FBHS (v3, car.chassis.actuationPointZFront_mm.pivotLine)
 apz = getfield_or(car.chassis, 'actuationPointZFront_mm', []); rkUp = isstruct(apz) && isfield(apz, 'pivotLine') && apz.pivotLine(2) == S.bh.z1;

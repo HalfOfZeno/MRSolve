@@ -33,7 +33,9 @@ r = S.tubeR;
 % USIS centreline band = FSAE 2027 F.6.4.4.b (top edge 290..345 above the LSIS bottom) INTERSECTED with FS 2027 T 3.15.1
 % (member completely 240..320 above the lowest inside chassis point = LSIS top): the frame is legal under both rulebooks.
 usisFSAE = [S.sisLoZ - r + 290 - r, S.sisLoZ - r + 345 - r]; usisFS = [S.sisLoZ + r + 240 + r, S.sisLoZ + r + 320 - r];
-usis = getfield_or(opts, 'usisBand', [max(usisFSAE(1), usisFS(1)) + BT.usis, min(usisFSAE(2), usisFS(2)) - BT.usis]);   % +-3 build tolerance (buildTolerance)
+if strcmpi(getfield_or(S, 'ruleset', 'FS2027'), 'FSAE2027'), band = [max(usisFSAE(1), usisFS(1)), min(usisFSAE(2), usisFS(2))];
+else, band = usisFS; end                                  % MR005: FS 2027 T 3.15.1 only
+usis = getfield_or(opts, 'usisBand', [band(1) + BT.usis, band(2) - BT.usis]);   % +-3 build tolerance (buildTolerance)
 zs = getfield_or(opts, 'halfShaftZ', 255.8); base = S.fh.baseZ;
 dxU = diff(usis) * tand(S.mh.lean); dxB = bz * tand(S.mh.lean);          % X spread of a box on the leaned hoop
 cut = @(dx) [tab(1), sqrt((r + tab(2))^2 - dx^2) - r];

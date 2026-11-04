@@ -36,9 +36,10 @@ lay = getfield_or(opts, 'layout', 'MR003_layout.mat');
 if strcmp(getfield_or(opts, 'variant', ''), 'tray') && ~isfield(opts, 'layout'), lay = 'MR004tray_layout.mat'; end   % pass 2
 BT = buildTolerance(); headR = 0.875 * 25.4 / 2;                    % Aurora MM-5 (5/16 in): 7/8 in head
 bo = getfield_or(opts, 'boxes', struct()); if ~isfield(bo, 'tab'), bo.tab = [max(BT.tab(1), headR + 6), BT.tab(2)]; end
-car = carMR003(struct('geometry', getfield_or(opts, 'geometry', true), 'layout', lay, 'boxes', bo));
+lp = getfield_or(opts, 'layoutPath', fullfile(root, 'reports', 'MR003', lay));   % MR005 (4 Nov 2026): any layout file
+car = carMR003(struct('geometry', getfield_or(opts, 'geometry', true), 'layout', lay, 'layoutPath', lp, 'boxes', bo));
 car.meta.name = 'MR004'; car.meta.iteration = 'MR004';
-L = load(fullfile(root, 'reports', 'MR003', lay)); S = L.S;
+L = load(lp); S = L.S;
 car.design.frontBumpSteerFirst = true; car.design.holdBumpSteer = true;
 % variant 'heel' (4 Nov 2026, frame FE dry run): the front lower front-leg pickup BEHIND the pedal box, where a floor
 % lateral under the driver's heels can tie the left and right FLFAI nodes (inside the pedal-box footprint no lateral fits,

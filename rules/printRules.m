@@ -1,7 +1,8 @@
 function printRules(report)
 %PRINTRULES Print a checkRules report to the command window.
 if report.allPass, hdr = 'ALL GATED RULES PASS'; else, hdr = 'GATED RULES FAILED'; end
-fprintf('\nFSAE Rules 2027 V1.0 check - %s (%d gated, %d failed)\n', hdr, report.nChecked, report.nFailed);
+if strcmp(getfield_or(report, 'ruleset', 'FS2027'), 'FSAE2027'), rb = 'FSAE Rules 2027 V1.0'; else, rb = 'Formula Student Rules 2027 V1.0'; end
+fprintf('\n%s check - %s (%d gated, %d failed)\n', rb, hdr, report.nChecked, report.nFailed);
 for k = 1:numel(report.rows)
     r = report.rows(k);
     if r.pass, st = 'PASS'; elseif strcmp(r.kind, 'info'), st = 'CHECK'; else, st = 'FAIL'; end

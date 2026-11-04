@@ -13,10 +13,13 @@ function FM = frameMacroModel(V, opts)
 %   FM.members  table: name, role, application, ruleClass, pair, side, length_mm, mandatory, removable
 %   FM.loadNode struct: load-point name -> node index (tab foot on its tube); FM.loadPoint the hardpoint, FM.loadFoot the foot
 %   FM.V        the variable struct
-% ROLES and the rule class each needs (FSAE 2027 F.3.2.1 / F.3.4.1 and FS 2027 T 3.2.1 Table 2 - the stricter applies):
+% ROLES and the rule class each needs (FS 2027 T 3.2.1 Table 2 by default since MR005; FSAE 2027 F.3.2.1 / F.3.4.1 with
+% opts.ruleset 'FSAE2027'):
 %   'hoop'       Front / Main Hoop, shoulder-harness bar            A  (2.0 mm wall, 173 mm2, 11320 mm4)
 %   'impact'     front bulkhead, SIS, FH / MH braces, harness att.   B  (1.2 mm, 119 mm2 FS (114 FSAE), 8509 mm4)
-%   'support'    FBHS, MH bracing supports, harness-bar bracing     C  (1.2 mm, 91 mm2, 6695 mm4)
+%   'support'    FBHS, MH bracing supports                          C  (1.2 mm, 91 mm2, 6695 mm4)
+%                (harness-bar bracing: C under FSAE F.3.2.1.l; under FS it carries restraint load into the primary structure,
+%                T 1.1.12 / T 5.3.1 -> 'impact' = B, "driver's restraint harness attachment", Table 2 row 2)
 %   'structural' other tubes the frame keeps as structure            C
 %   'mount'      pickup posts, rack / rocker / damper laterals, engine runs, toe-link post, HR bars: no rule requires
 %                them (FSAE F.3.3, FS T 3.2.5 non-structural allowed) - sized by load only
@@ -25,6 +28,7 @@ function FM = frameMacroModel(V, opts)
 % else on a tube frame is there to carry the suspension and the engine, and only the loads can size it.
 if nargin < 2 || isempty(opts), opts = struct(); end
 V = toStruct(V); nArc = getfield_or(opts, 'arcSegments', 4);
+isFS = ~strcmpi(getfield_or(opts, 'ruleset', 'FS2027'), 'FSAE2027');
 G = @(n) V.(n); GO = @(n, d) getOpt(V, n, d);
 seg = struct('a', {}, 'b', {}, 'role', {}, 'app', {}, 'mand', {}, 'grp', {});
     function add(a, b, name, role, app, mand)   % one tube per side (mirrored)
@@ -154,7 +158,8 @@ add(PB, PT, 'rear post', 'support', 'F.3.2.1.i MH bracing support', true);
 add(M1, PB, 'rear lower rail', 'support', 'F.3.2.1.i MH bracing support', true);
 add(PT, M8, 'rear upper rail', 'support', 'F.3.2.1.i MH bracing support', true);
 add(M8, PB, 'rear diagonal', 'support', 'F.3.2.1.i MH bracing support (triangulation)', true);
-add([MHXf(mzt) mhy mzt], PT, 'harness-bar strut', 'support', 'F.3.2.1.l shoulder harness bar bracing', true);
+if isFS, add([MHXf(mzt) mhy mzt], PT, 'harness-bar strut', 'impact', 'FS T 3.2.1 restraint harness attachment (shoulder bar bracing, T 5.5)', true);
+else, add([MHXf(mzt) mhy mzt], PT, 'harness-bar strut', 'support', 'F.3.2.1.l shoulder harness bar bracing', true); end
 if GO('OPT_LPSTRUT', 1) ~= 0
     lx = G('LPSTRUT_X'); add([MHXf(G('RLFAI_Z')) mhy G('RLFAI_Z')], [lx yAt(lx, M1(1), mhy, px, py) sisz], 'rear lower-pickup strut', 'mount', 'pickup strut (F.3.3)', false);
 end

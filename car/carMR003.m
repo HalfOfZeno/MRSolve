@@ -12,6 +12,7 @@ function car = carMR003(opts)
 if nargin < 1 || isempty(opts), opts = struct(); end
 root = fileparts(fileparts(mfilename('fullpath'))); out = fullfile(root, 'reports', 'MR003');
 Lf = fullfile(out, getfield_or(opts, 'layout', 'MR003_layout.mat'));   % a variant layout file can be named (stage-1 sensitivity runs)
+Lf = getfield_or(opts, 'layoutPath', Lf);                            % MR005 (4 Nov 2026): a layout outside reports/MR003 (full path)
 if ~isfile(Lf), error('carMR003:layout', 'Run MR003 step 1 first (tests/dev/dev_mr003_stage1.m, then save MR003_layout.mat).'); end
 D = load(Lf);
 car = D.car; S = D.S;
