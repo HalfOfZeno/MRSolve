@@ -19,7 +19,7 @@ root = fileparts(fileparts(fileparts(mfilename('fullpath')))); o3 = fullfile(roo
 fF = getenv('MR005F_FRONT'); fR = getenv('MR005F_REAR'); if isempty(fR), fR = 'MR004'; end
 fprintf('MR005-F adjustability: front %s, rear %s, %s\n', fF, fR, datestr(now));
 L = load(fullfile(o3, 'stage1i_surface.mat')); ctx = L.ctx; J = load(fullfile(o3, 'stage1j.mat'), 'Tmin'); Tmin = J.Tmin;
-car = carMR005(); F = load(fullfile(out, fF));
+car = carMR005(struct('layoutPath', mr005fLayout())); F = load(fullfile(out, fF));
 if strcmp(fR, 'MR004'), Rr = load(fullfile(o5, 'solve_rear_MR004.mat')); else, Rr = load(fullfile(out, fR)); end
 car.geometry.hpFront = F.hp; car.geometry.hpRear = Rr.hp; car.geometry.wheelbaseBallJoint_mm = Rr.hp.lower.ballJoint0(1) - F.hp.lower.ballJoint0(1);
 car.structure.compliance.model = 'rigid'; car.powertrain.engine.redline_rpm = 14400;

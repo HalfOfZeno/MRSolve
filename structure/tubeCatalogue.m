@@ -57,12 +57,21 @@ rows = {
  '16x1.5'          'metric'    1     16          1.5};
 sku = rows(:, 1); family = rows(:, 2); tier = cell2mat(rows(:, 3)); D = cell2mat(rows(:, 4)); t = cell2mat(rows(:, 5));
 d = D - 2 * t; A = pi / 4 * (D.^2 - d.^2); I = pi / 64 * (D.^4 - d.^4); Z = I ./ (D / 2); J = 2 * I;
-kgPerM = A * 1e-6 * 7850;
+% density and documented strength by family (4 Nov 2026, MR005-F research): AISI 1020 / 1026 DOM 7.87 g/cm3, cold
+% drawn Sy 380 / Su 460 MPa (MakeItFrom, cold-drawn 1020); EN 10305 E355 7.85 g/cm3 (the tube standards' nominal-mass
+% density), ReH >= 355 / Rm 490-630 MPa (EN 10305-1). FS T 3.2.4 caps the SES at E 200 GPa, Sy 305, Su 365 (welded Sy 180,
+% Su 300) "or the documented value, whichever is lower" - so a stronger grade earns nothing in the SES, and the frame's
+% sizing checks (welded yield, EN 1993-1-9 weld fatigue classes) do not rise with parent strength. 4130 (normalized: 7.85
+% g/cm3, Sy 440 / Su 670 MPa) is an FS T 3.2.2 alternative material for the primary structure (T 3.4.3 tests) - not listed.
+imp = strcmp(family, 'imperial'); rho = 7850 * ones(size(A)); rho(imp) = 7870;
+material = repmat({'EN 10305 E355'}, size(A)); material(imp) = {'AISI 1020 DOM'};
+SyDoc = 355 * ones(size(A)); SyDoc(imp) = 380; SuDoc = 490 * ones(size(A)); SuDoc(imp) = 460;
+kgPerM = A * 1e-6 .* rho;
 classA = t >= 2.0 - 1e-9 & A >= 173 & I >= 11320 & D >= odMin - 1e-9;   % FS T 3.2.1 row 1
 classB = t >= 1.2 - 1e-9 & A >= 119 & I >= 8509 & D >= odMin - 1e-9;    % FS T 3.2.1 row 2
 classC = t >= 1.2 - 1e-9 & A >= 91 & I >= 6695 & D >= odMin - 1e-9;     % FS T 3.2.1 row 3 (below it: T 3.2.5 non-structural)
-T = table(sku, family, tier, D, t, A, I, Z, J, kgPerM, classA, classB, classC, 'VariableNames', ...
-    {'sku', 'family', 'tier', 'od_mm', 'wall_mm', 'A_mm2', 'I_mm4', 'Z_mm3', 'J_mm4', 'kgPerM', 'classA', 'classB', 'classC'});
+T = table(sku, family, tier, D, t, A, I, Z, J, kgPerM, classA, classB, classC, material, rho, SyDoc, SuDoc, 'VariableNames', ...
+    {'sku', 'family', 'tier', 'od_mm', 'wall_mm', 'A_mm2', 'I_mm4', 'Z_mm3', 'J_mm4', 'kgPerM', 'classA', 'classB', 'classC', 'material', 'rho_kgm3', 'SyDoc_MPa', 'SuDoc_MPa'});
 keep = T.tier <= maxTier;
 if ~strcmp(fam, 'any'), keep = keep & strcmp(T.family, fam); end
 T = sortrows(T(keep, :), 'kgPerM');

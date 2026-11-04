@@ -9,7 +9,7 @@ tag = getenv('MR005F_TAG'); if isempty(tag), tag = 'final'; end
 rel = getenv('MR005F_REL'); if isempty(rel), rel = 'R2'; end
 od = fullfile(out, rel); if ~isfolder(od), mkdir(od); end
 fprintf('MR005-F package %s from frame_%s, %s\n', rel, tag, datestr(now));
-D = load(fullfile(out, sprintf('frame_%s.mat', tag))); R = D.R; Ly = load(fullfile(o5, 'MR005_layout.mat'));
+D = load(fullfile(out, sprintf('frame_%s.mat', tag))); R = D.R; Ly = load(mr005fLayout());
 tabWin = [17.1 23];                                                        % MM-5 window narrowed by ISO 13920 class B +-2 mm
 % ---- the car with its frame: tubes + 1.0 kg gusset allowance (FAT 71 basis: ~40 gusseted nodes x 25 g) ----
 carF = D.carF; gus = 1.0; i0 = find(contains({carF.mass.components.name}, 'Chassis frame'), 1);

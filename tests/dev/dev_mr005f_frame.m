@@ -17,7 +17,7 @@ fam = gv('MR005F_FAMILY', 'auto'); braceOn = ~strcmp(gv('MR005F_BRACE', '1'), '0
 t00 = tic; fprintf('MR005-F frame %s: front %s, rear %s, family %s, pickup-first %d, %s\n', tag, fF, fR, fam, braceOn, datestr(now));
 if strcmp(fF, 'A'), F = load(fullfile(o5, 'solve_front_car.mat')); else, F = load(fullfile(out, fF)); end
 if strcmp(fR, 'MR004'), Rr = load(fullfile(o5, 'solve_rear_MR004.mat')); else, Rr = load(fullfile(out, fR)); end
-car = carMR005(struct('geometry', false, 'frame', false)); Ly = load(fullfile(o5, 'MR005_layout.mat'));
+car = carMR005(struct('geometry', false, 'frame', false, 'layoutPath', mr005fLayout())); Ly = load(mr005fLayout());
 car.geometry.hpFront = F.hp; car.geometry.hpRear = Rr.hp;
 car.geometry.wheelbaseBallJoint_mm = car.geometry.hpRear.lower.ballJoint0(1) - car.geometry.hpFront.lower.ballJoint0(1);
 if isfield(car, 'derived'), car = rmfield(car, 'derived'); end

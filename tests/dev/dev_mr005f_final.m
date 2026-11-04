@@ -8,41 +8,32 @@ warning('off', 'all');
 root = fileparts(fileparts(fileparts(mfilename('fullpath')))); o3 = fullfile(root, 'reports', 'MR003'); o5 = fullfile(root, 'reports', 'MR005'); out = fullfile(root, 'reports', 'MR005F');
 fprintf('MR005-F final start %s\n', datestr(now));
 Fs = dir(fullfile(out, 'solve_front_*.mat')); Fs = Fs(~contains({Fs.name}, 'final'));
-Rr = load(fullfile(o5, 'solve_rear_MR004.mat'));
-K = kinematicTargets('front'); bands = {'rcHeight', K.rcHeight_mm; 'trail', K.trail_mm; 'ackermann', K.ackermannPct_fullLock; 'kpi', K.kpi_deg; ...
-    'scrub', K.scrub_mm; 'caster', K.caster_deg; 'anti', K.anti_pct};
-n = numel(Fs); feas = false(n, 1); miss = zeros(n, 1); P = nan(n, 1); hp = cell(n, 1); missNames = cell(n, 1);
-for i = 1:n
-    S = load(fullfile(out, Fs(i).name)); hp{i} = S.hp; feas(i) = S.RR.feasible; d = S.d1; mn = {};
-    for b = 1:size(bands, 1)
-        v = d.(bands{b, 1}); lo = bands{b, 2}(1); hi = bands{b, 2}(2); tol = 0.02 * (hi - lo);
-        if v < lo - tol || v > hi + tol, miss(i) = miss(i) + 1; mn{end + 1} = sprintf('%s %.1f', bands{b, 1}, v); end %#ok<AGROW>
-    end
-    missNames{i} = strjoin(mn, ', ');
-    fprintf('%-26s feasible %d, bands missed %d (%s), bump steer %.3f, roll camber %.3f\n', Fs(i).name, feas(i), miss(i), missNames{i}, d.bumpSteer, d.rollCamber);
-end
-mkCar = @(h) mr005fSetFront(carMR005(), h, Rr.hp);
-parfor i = 1:n
-    P(i) = mr005Score(mkCar(hp{i}));
-end
-for i = 1:n, fprintf('%-26s QSS %.2f FS pts\n', Fs(i).name, P(i)); end
-key = [~feas, miss, -P]; [~, o] = sortrows(key); best = o(1);
-tie = o(feas(o) == feas(best) & miss(o) == miss(best) & P(o) >= P(best) - 3);
-P7 = nan(n, 1);
+Rs = dir(fullfile(out, 'solve_rear_*.mat')); Rs = Rs(~contains({Rs.name}, 'final'));
+if isempty(Rs), Rs = dir(fullfile(o5, 'solve_rear_MR004.mat')); end
+bandsOf = @(ax) bandList(kinematicTargets(ax), ax);
+[hF, fF, mF, nF] = loadSet(Fs, bandsOf('front')); [hR, fR, mR, nR] = loadSet(Rs, bandsOf('rear'));
+[iF, iR] = ndgrid(1:numel(Fs), 1:numel(Rs)); iF = iF(:); iR = iR(:); nc = numel(iF);
+lay = mr005fLayout(); mkCar = @(a, b) mr005fSetFront(carMR005(struct('layoutPath', lay)), a, b);
+hFc = hF(iF); hRc = hR(iR); P = nan(nc, 1);
+try, p = gcp('nocreate'); if isempty(p), parpool('Processes', 3); end, catch, end
+parfor i = 1:nc, P(i) = mr005Score(mkCar(hFc{i}, hRc{i})); end
+feas = fF(iF) & fR(iR); miss = mF(iF) + mR(iR);
+for i = 1:nc, fprintf('%-24s + %-24s feasible %d, bands missed %d (%s | %s), QSS %.2f\n', Fs(iF(i)).name, Rs(iR(i)).name, feas(i), miss(i), nF{iF(i)}, nR{iR(i)}, P(i)); end
+[~, o] = sortrows([~feas, miss, -P]); best = o(1);
+tie = o(feas(o) == feas(best) & miss(o) == miss(best) & P(o) >= P(best) - 3); P7 = nan(nc, 1);
 if numel(tie) > 1
     L = load(fullfile(o3, 'stage1i_surface.mat')); ctx = L.ctx; Vc = L.Vc; J = load(fullfile(o3, 'stage1j.mat'), 'Tmin'); Tmin = J.Tmin;
-    hpT = hp(tie); p7 = nan(numel(tie), 1);
-    parfor q = 1:numel(tie)
-        p7(q) = mr005fSevenDof(mkCar(hpT{q}), ctx, Vc, Tmin);
-    end
+    hFt = hFc(tie); hRt = hRc(tie); p7 = nan(numel(tie), 1);
+    parfor q = 1:numel(tie), p7(q) = mr005fSevenDof(mkCar(hFt{q}, hRt{q}), ctx, Vc, Tmin); end
     P7(tie) = p7; [~, ib] = max(p7); best = tie(ib);
-    for q = 1:numel(tie), fprintf('7-DOF tie-break %-26s %.2f pts\n', Fs(tie(q)).name, p7(q)); end
 end
-fprintf('FRONT PICK: %s (QSS %.2f, 7-DOF %.2f)\n', Fs(best).name, P(best), P7(best));
-writetable(table({Fs.name}', feas, miss, missNames, P, P7, 'VariableNames', {'front', 'feasible', 'bandsMissed', 'missed', 'qssPoints', 'sevenDofPoints'}), ...
-    fullfile(out, 'MR005F_front_pick.csv'));
+fprintf('PICK: %s + %s (QSS %.2f, 7-DOF %.2f)\n', Fs(iF(best)).name, Rs(iR(best)).name, P(best), P7(best));
+writetable(table({Fs(iF).name}', {Rs(iR).name}', feas, miss, P, P7, 'VariableNames', {'front', 'rear', 'feasible', 'bandsMissed', 'qssPoints', 'sevenDofPoints'}), fullfile(out, 'MR005F_corner_pick.csv'));
+hp = hFc(best); Rr = struct('hp', hRc{best}); Rbest = Rs(iR(best)); bestF = iF(best);
+hp = hp{1}; hpF0 = hp; Fs = Fs(bestF); hp = {hpF0}; best = 1;
+hpR = hp; hp = Rr.hp; pickedFrom = Rbest.name; save(fullfile(out, 'solve_rear_final.mat'), 'hp', 'pickedFrom'); hp = hpR;
 % slide the front legs along their hinge axes onto one post (kinematics exactly unchanged)
-car = mr005fSetFront(carMR005(struct('geometry', false, 'frame', false)), hp{best}, Rr.hp); Ly = load(fullfile(o5, 'MR005_layout.mat'));
+car = mr005fSetFront(carMR005(struct('geometry', false, 'frame', false, 'layoutPath', mr005fLayout())), hp{best}, Rr.hp); Ly = load(mr005fLayout());
 vt = fullfile(tempdir, 'mr005f_pre_slide.txt'); exportFrameVariables(car, Ly.S, Ly.B, vt);
 [hpS, sl] = slideFrontLegs(hp{best}, vt);
 if sl.feasible
@@ -56,7 +47,7 @@ save(fullfile(out, 'solve_front_final.mat'), 'hp', 'RR', 'd1', 'slideInfo', 'pic
 %% shims / threads / bar range) and the equal-mass torsion test at K 1290 and 4800 N m/deg
 for jb = {'job_mr005f_adjust.bat', 'job_mr005f_k1290.bat', 'job_mr005f_k4800.bat'}, system(sprintf('start "" /min cmd /c tests\\dev\\%s', jb{1})); end
 
-setenv('MR005F_FRONT', 'solve_front_final.mat'); setenv('MR005F_TAG', 'final'); setenv('MR005F_FAMILY', 'auto'); setenv('MR005F_DEBUG', '0');
+setenv('MR005F_FRONT', 'solve_front_final.mat'); setenv('MR005F_REAR', 'solve_rear_final.mat'); setenv('MR005F_TAG', 'final'); setenv('MR005F_FAMILY', 'auto'); setenv('MR005F_DEBUG', '0');
 run(fullfile(root, 'tests', 'dev', 'dev_mr005f_frame.m'));
 setenv('MR005F_TAG', 'final'); setenv('MR005F_REL', 'R2');
 run(fullfile(root, 'tests', 'dev', 'dev_mr005f_package.m'));
@@ -72,3 +63,24 @@ BM = table({'MR004 (handoff B4)'; 'MR005 design A (handoff B4)'; 'MR005-F, B4 ba
 disp(BM); writetable(BM, fullfile(out, 'R2', 'MR005F_benchmark.csv'));
 fprintf('FINAL DONE 
 
+
+function B = bandList(K, ax)
+%% the bands the ranked solve holds on each axle (rankedTargets): front adds caster, trail, Ackermann
+B = {'rcHeight', K.rcHeight_mm; 'kpi', K.kpi_deg; 'scrub', K.scrub_mm; 'anti', K.anti_pct};
+if strcmp(ax, 'front'), B = [B; {'trail', K.trail_mm; 'ackermann', K.ackermannPct_fullLock; 'caster', K.caster_deg}]; end
+end
+
+function [h, feas, miss, names] = loadSet(F, bands)
+n = numel(F); h = cell(n, 1); feas = false(n, 1); miss = zeros(n, 1); names = cell(n, 1);
+for i = 1:n
+    S = load(fullfile(F(i).folder, F(i).name)); h{i} = S.hp;
+    if isfield(S, 'RR'), feas(i) = S.RR.feasible; else, feas(i) = true; end
+    if ~isfield(S, 'd1'), names{i} = '(no metrics)'; continue, end
+    mn = {};
+    for b = 1:size(bands, 1)
+        v = S.d1.(bands{b, 1}); lo = bands{b, 2}(1); hi = bands{b, 2}(2); tol = 0.02 * (hi - lo);
+        if v < lo - tol || v > hi + tol, miss(i) = miss(i) + 1; mn{end + 1} = sprintf('%s %.1f', bands{b, 1}, v); end %#ok<AGROW>
+    end
+    names{i} = strjoin(mn, ', ');
+end
+end

@@ -12,9 +12,9 @@ L = load(fullfile(o3, 'stage1i_surface.mat')); ctx = L.ctx; Vc = L.Vc; J = load(
 fF = getenv('MR005F_FRONT'); if isempty(fF), fF = 'A'; end
 K = str2double(getenv('MR005F_K'));
 fprintf('MR005-F K test: front %s, K %.0f, %s\n', fF, K, datestr(now));
-c = carMR005();                                           % design A frame: its mass and K
+c = carMR005(struct('layoutPath', mr005fLayout()));                                           % design A frame: its mass and K
 if strcmp(fF, 'A'), F = load(fullfile(o5, 'solve_front_car.mat')); else, F = load(fullfile(out, fF)); end
-Rr = load(fullfile(o5, 'solve_rear_MR004.mat'));
+if isfile(fullfile(out, 'solve_rear_final.mat')), Rr = load(fullfile(out, 'solve_rear_final.mat')); else, Rr = load(fullfile(o5, 'solve_rear_MR004.mat')); end
 c.geometry.hpFront = F.hp; c.geometry.hpRear = Rr.hp;
 c.geometry.wheelbaseBallJoint_mm = Rr.hp.lower.ballJoint0(1) - F.hp.lower.ballJoint0(1);
 c.chassis.torsionalStiffness_NmPerDeg = K;

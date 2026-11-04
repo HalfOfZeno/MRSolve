@@ -12,7 +12,7 @@ o4 = fullfile(root, 'reports', 'MR004'); o5 = fullfile(root, 'reports', 'MR005')
 axle = 'front'; seedName = getenv('MR005F_SEED'); if isempty(seedName), seedName = 'generic'; end
 ns = str2double(getenv('MR005F_NSTARTS')); if isnan(ns), ns = 10; end
 prog = @(m) fprintf('  [%s] %s\n', datestr(now, 'HH:MM:SS'), m);
-car = carMR005(struct('geometry', false, 'frame', false)); Ly = load(fullfile(o5, 'MR005_layout.mat'));
+car = carMR005(struct('geometry', false, 'frame', false, 'layoutPath', mr005fLayout())); Ly = load(mr005fLayout());
 F4 = load(fullfile(o4, 'solve_front_car_trayC.mat')); R4 = load(fullfile(o5, 'solve_rear_MR004.mat'));
 car.geometry.hpFront = F4.hp; car.geometry.hpRear = R4.hp;
 if strcmp(seedName, 'mr005'), F5 = load(fullfile(o5, 'solve_front_car.mat')); car.geometry.hpFront = F5.hp; end
