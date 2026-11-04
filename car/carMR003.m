@@ -68,6 +68,13 @@ else
     car.meta.hardpointSet = 'MR003 seed: MR002E geometry moved with the stations';
 end
 car.geometry.wheelbaseBallJoint_mm = car.geometry.hpRear.lower.ballJoint0(1) - car.geometry.hpFront.lower.ballJoint0(1);
+% brakes (4 Nov 2026, team pedal box supplier drawings, cad/parts/PedalBox_*.png): floor-mount 3-pedal box, 240 W x 330 D
+% (MC tip to pad) x 230 H; brake pedal 188 mm pivot-to-pad / 43 mm pivot-to-pushrod; brake MCs 0.75 in + 0.75 in on a
+% balance bar (FSAE T.3.1.3 two circuits), clutch MC 0.625 in. Calipers Wilwood GP200 (cad/parts/Wilwood_GP200.stp).
+car.brakes.pedalRatio = 188 / 43;   % REAL (supplier drawing), 4.37 - inside Smith's 3:1-5:1 racing range (Tune to Win)
+car.brakes.MCBore_in = 0.75;        % REAL, both brake circuits (equal bores -> bias set by the balance bar)
+car.brakes.MCBore_clutch_in = 0.625;  % REAL (not used by the lap sim)
+car.brakes.pedalBox_mm = struct('width', 240, 'depth', 330, 'height', 230, 'mcHousingHeight', 112, 'pivotToPad', 188, 'pivotToPushrod', 43);
 car = carRederiveTotals(car);
 if isfield(car, 'derived'), car = rmfield(car, 'derived'); end
 end
