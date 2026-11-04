@@ -51,6 +51,32 @@ if isempty(F), F = C; warning('no feasible combination - taking the best infeasi
 near = F(F.points >= max(F.points) * (1 - 0.005), :); [~, ib] = min(near.maxToeLinkRatio);
 best = struct('f', near.front{ib}, 'r', near.rear{ib}, 'points', near.points(ib));
 fprintf('PICK (load first): %s + %s, %.2f pts (best %.2f)\n', best.f, best.r, best.points, max(F.points));
+% env MR004_FRAMEPICK = 1 (v2): the frame in the loop - the geometry points cannot see the frame mass the corner's loads set
+% (node windows, transmission angles), so the top combinations (within 1.5 pts) each get their frame optimised (imperial,
+% fatigue + kerb loads of the first one) and are re-scored with it; the best total wins
+if ~isempty(getenv('MR004_FRAMEPICK'))
+    G = sortrows(F(F.points >= max(F.points) - 1.5, :), 'points', 'descend'); G = G(1:min(4, height(G)), :); G.framePts = nan(height(G), 1); G.tube_kg = G.framePts;
+    for q = 1:height(G)
+        try
+            vq = ''; if isfield(sv.(G.front{q}), 'vr'), vq = sv.(G.front{q}).vr; end
+            cq = setGeo(carMR004(struct('geometry', false, 'frame', false, 'variant', vq)), sv.(G.front{q}).hp, sv.(G.rear{q}).hp);
+            lq = 'MR003_layout.mat'; if strcmp(vq, 'tray'), lq = 'MR004tray_layout.mat'; end
+            Lq = load(fullfile(o3, lq)); vfq = fullfile(tempdir, sprintf('mr004_pick_%d.txt', q)); exportFrameVariables(cq, Lq.S, Lq.B, vfq); FMq = frameMacroModel(vfq);
+            if q == 1, cq = withKerbFactors(cq); KF = cq.structure; FSq = frameFatigueSpectrum(cq, FMq, struct('designLife_km', 1100)); else, cq.structure = KF; end
+            secQ = repmat([25.4 1.2446], height(FMq.members), 1); cq.chassis.torsionalStiffness_NmPerDeg = frameFE(FMq, secQ, struct('name', {}, 'F', {}, 'kind', {})).K_NmPerDeg;
+            FSq.LCunit = frameLoadCasesFE(cq, FMq, struct('unit', true));     % this corner's own unit cases on its own frame
+            Rq = optimizeFrameMembers(FMq, cq, struct('family', 'imperial', 'fatigue', FSq, 'Kscale', 1, 'pointsPerKg', 1.3));
+            iq = find(contains({cq.mass.components.name}, 'Chassis frame'), 1);
+            cq.mass.components(iq).mass_kg = cq.mass.components(iq).mass_kg + Rq.mass_kg - Rq.baseline.mass_kg; cq.chassis.torsionalStiffness_NmPerDeg = Rq.Kcar_NmPerDeg;
+            cq = carRederiveTotals(cq); G.framePts(q) = mean(fsP(prep(cq))); G.tube_kg(q) = Rq.mass_kg;
+            fprintf('frame pick %s + %s: geometry %.2f, with its frame %.2f pts (%.2f kg tubes, stuck %d)\n', G.front{q}, G.rear{q}, G.points(q), G.framePts(q), Rq.mass_kg, numel(Rq.stuck));
+        catch err
+            fprintf('frame pick %s + %s failed: %s\n', G.front{q}, G.rear{q}, err.message);
+        end
+    end
+    disp(G); writetable(G, fullfile(out, 'MR004_frame_pick.csv'));
+    if any(isfinite(G.framePts)), [~, iq] = max(G.framePts); best = struct('f', G.front{iq}, 'r', G.rear{iq}, 'points', G.points(iq)); fprintf('PICK (frame in the loop): %s + %s\n', best.f, best.r); end
+end
 hpFront = sv.(best.f).hp; hpRear = sv.(best.r).hp; label = sprintf('MR004 designed geometry (%s + %s), %s', best.f, best.r, datestr(now, 'yyyy-mm-dd HH:MM'));
 variant = ''; if isfield(sv.(best.f), 'vr'), variant = sv.(best.f).vr; end
 save(fullfile(out, 'MR004_geometry.mat'), 'hpFront', 'hpRear', 'label', 'variant');

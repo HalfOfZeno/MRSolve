@@ -1,0 +1,1 @@
+Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*chain_mr005_final*' -or $_.CommandLine -like '*dev_mr005_nodes*' -or $_.CommandLine -like '*job_mr005_nodes*' } | ForEach-Object { "kill $($_.ProcessId) $($_.Name)"; Stop-Process -Id $_.ProcessId -Force }

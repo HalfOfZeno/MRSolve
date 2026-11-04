@@ -40,7 +40,10 @@ end
 SES = cell2table(ses, 'VariableNames', {'member', 'class', 'sku', 'od_mm', 'wall_mm', 'A_mm2', 'I_mm4', 'Amin_mm2', 'Imin_mm4', 'pass'});
 writetable(SES, fullfile(out, 'MR005_SES_tubes.csv')); fprintf('FS T 3.2.1 tube table: %d of %d rule-class members pass\n', nnz(SES.pass), height(SES));
 if ~all(SES.pass), disp(SES(~SES.pass, :)); warning('a rule-class member is below its FS T 3.2.1 minimum'); end
-frame = struct('dMass_kg', R.mass_kg - R.baseline.mass_kg, 'K_NmPerDeg', R.Kcar_NmPerDeg, 'tubeMass_kg', R.mass_kg, ...
+% gusset allowance (MR005 final, FAT 71 basis): a pair of 2 mm triangular gussets, 40 x 40 mm legs, per reinforced node =
+% 2 x 0.5 x 40 x 40 x 2 mm3 x 7.85e-6 kg/mm3 = 25 g; ~40 nodes (every joint of the fatigue / hotspot members) -> 1.0 kg
+gus = 0; if getfield_or(A.ctxF.FS, 'FAT', 45) > 45, gus = 1.0; end
+frame = struct('dMass_kg', R.mass_kg - R.baseline.mass_kg + gus, 'K_NmPerDeg', R.Kcar_NmPerDeg, 'tubeMass_kg', R.mass_kg, 'gusset_kg', gus, ...
     'label', sprintf('MR005 members (%s, %d SKUs, %d braces), %s', R.family, height(R.skus), height(R.braces) / 2, datestr(now, 'yyyy-mm-dd HH:MM')));
 save(fullfile(out, 'MR005_frame.mat'), 'frame', 'R', 'SW');
 car5 = carMR005(); [p5, T5, A5, per5] = mr005Score(car5);
@@ -81,11 +84,11 @@ for k = 1:numel(bn)
     f = fullfile(out, sprintf('bench_%s.mat', bn{k}));
     if isfile(f), Bm = load(f); bt(end + 1, :) = {bn{k}, Bm.Pd, Bm.Pu, Bm.Pl, Bm.mass(end)}; else, bt(end + 1, :) = {bn{k}, NaN, NaN, NaN, NaN}; end %#ok<SAGROW>
 end
-bt(end + 1, :) = {'MR005', p5, p5, p5, car5.mass.total_kg};
+bt(end + 1, :) = {'MR005 (design: gusseted nodes, FAT 71)', p5, NaN, NaN, car5.mass.total_kg};
+if isfile(fullfile(out, 'lfl45.mat')), L45 = load(fullfile(out, 'lfl45.mat')); bt(end + 1, :) = {'MR005 like-for-like (plain joints, FAT 45)', NaN, NaN, L45.P, L45.m}; end
 VB = cell2table(bt, 'VariableNames', {'car', 'asDesigned', 'withUnsprungModel', 'likeForLike', 'mass_kg'}); disp(VB);
 writetable(VB, fullfile(out, 'MR005_benchmark.csv'));
-fprintf('MR005 %.2f vs best earlier like-for-like %.2f (%+.2f) | vs best earlier as designed %.2f (%+.2f)\n', p5, max(VB.likeForLike(1:end - 1)), p5 - max(VB.likeForLike(1:end - 1)), ...
-    max(VB.asDesigned(1:end - 1)), p5 - max(VB.asDesigned(1:end - 1)));
+disp(VB);
 J = load(fullfile(o3, 'stage1j.mat'), 'Tmin'); Tmin = J.Tmin; T3 = T5; save(fullfile(out, 'stage1j.mat'), 'Tmin', 'T3');   % the app's Points tab
 save(fullfile(out, 'stage3c.mat'), 'SW', 'R', 'p5', 'T5', 'A5', 'per5', 'VB', 'HS', 'SES', 'MP');
 % one JSON summary for the CAD-package document

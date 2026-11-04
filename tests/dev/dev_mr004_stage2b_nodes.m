@@ -59,6 +59,9 @@ for q = 1:size(list, 1)
         fprintf('  the free solve already passes: copied as %s\n', sfx); copyfile(f, fullfile(out, sprintf('solve_%s_%s%s.mat', axle, tag, sfx))); continue
     end
     tries = {car, sfx}; if strcmp(axle, 'front'), tries(2, :) = {carC, 'C'}; end
+    % MR004_NODES_SKIPN = 1: straight to clearance-only (the car_tray front's node window was infeasible: no 3-D joint of the
+    % upper FBHS is reachable with the tube clearance and the 40 deg transmission angle)
+    if ~isempty(getenv('MR004_NODES_SKIPN')) && strcmp(axle, 'front'), tries = {carC, 'C'}; end
     for t = 1:size(tries, 1)
         cT = tries{t, 1}; rpT = rankedParams(cT, axle);
         [hp, RR] = optimizeCornerRanked(cT, axle, struct('seed', 'car', 'nStarts', 16, 'stages', 'actuation', 'rng', 11, 'progress', prog));

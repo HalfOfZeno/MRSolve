@@ -1,0 +1,21 @@
+name,mass_kg,x_mm,y_mm,z_mm,Ixx_kgm2,Iyy_kgm2,Izz_kgm2,sprung,corner,tag
+"Chassis frame (steel spaceframe)",40.4676683653813,875.538265348574,0,384,6,12,8,1,,CAD
+"Engine + gearbox (CBR600RR, dry)",58,1412.78821374947,0,270,3,4,2.5,1,,CAD
+"Driver",75,833.31916102983,0,439.680947782589,3,4,1.5,1,,CAD
+"Fuel + tank (full)",8,1114.72134175043,0,151.875,0.1,0.1,0.1,1,,PLACEHOLDER
+"Seat, pedals, controls, steering",10,670.31916102983,0,195.680947782589,0.3,0.5,0.5,1,,REAL
+"Front wing",5,-350,0,150,0.6,0.1,0.6,1,,PLACEHOLDER
+"Rear wing",8,1945.3125,0,850,1,0.2,1,1,,PLACEHOLDER
+"Undertray, sidepods, bodywork",12,732.815830514915,0,100,3,5,4,1,,PLACEHOLDER
+"Radiator + cooling",7,875.821341750428,254.375,200,0.1,0.1,0.1,1,,REAL
+"Electrics + battery",5,821.459722653472,17.5000000000001,128.125,0.05,0.05,0.05,1,,REAL
+"Exhaust",4,1364.72134175043,0,203.125,0.05,0.1,0.1,1,,REAL
+"Differential, sprockets, mounts",8,1726.31397059404,0,255.8,0.1,0.1,0.1,1,,CAD
+"Half shafts",3,1660.81323529702,0,229,0,0.1,0.1,1,,REAL
+"Brake hydraulics, pedal box",2,320.31916102983,0,200,0,0,0,1,,REAL
+"Suspension links, rockers, dampers (sprung share)",8,772.65625,0,270,0.5,1,1,1,,REAL
+"Misc: fasteners, looms, ballast allowance",18,937.5,0,151.25,0.5,1,1,1,,REAL
+"Wheel assembly FL (wheel, tyre, upright, hub, brake)",13.5600163034533,0,625,255.832,0.08,0.360159716491122,0.08,0,FL,MODEL
+"Wheel assembly FR",13.5600163034533,0,-625,255.832,0.08,0.360159716491122,0.08,0,FR,MODEL
+"Wheel assembly RL",14.7489076759268,1595.3125,605,255.832,0.08,0.36141775959285,0.08,0,RL,MODEL
+"Wheel assembly RR",14.7489076759268,1595.3125,-605,255.832,0.08,0.36141775959285,0.08,0,RR,MODEL

@@ -1,0 +1,6 @@
+basis,tube_kg,nSkus,stuck,pointsVsBaseline,stuckMembers
+FAT 71 (gusseted nodes) - reference,38.3462360315441,6,6,-5.51415172845635,"FBHS upper, damper lateral, rocker lateral, rear post, rear upper rail, engine mount B"
+FAT 71 + life 550 km,37.9845346781266,6,6,-5.08326819549748,"FBHS upper, damper lateral, rocker lateral, rear post, rear upper rail, engine mount B"
+FAT 71 + kerb 15 mm,38.0470320075851,6,6,-5.21070719283474,"FBHS upper, damper lateral, rocker lateral, rear post, rear upper rail, engine mount B"
+FAT 71 + gammaMf 1.0 (not justified),37.9845346781266,6,6,-5.08326819549748,"FBHS upper, damper lateral, rocker lateral, rear post, rear upper rail, engine mount B"
+FAT 71 + life 550 km + kerb 15 mm,37.5795166788313,6,6,-4.66610567772494,"FBHS upper, damper lateral, rocker lateral, rear post, rear upper rail, engine mount B"
