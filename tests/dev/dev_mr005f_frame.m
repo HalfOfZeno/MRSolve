@@ -32,7 +32,8 @@ if rbFree, fid = fopen(vf, 'a'); fprintf(fid, '\n"OPT_REAR_BOX_FREE" = 1\n'); fc
 Vv = struct(); Lv = splitlines(fileread(vf)); for iL = 1:numel(Lv), tk = regexp(Lv{iL}, '^"([A-Za-z0-9_]+)"\s*=\s*([-0-9.eE+]+)', 'tokens', 'once'); if ~isempty(tk), Vv.(tk{1}) = str2double(tk{2}); end, end
 g = car.geometry; Rt = 1000 * g.wheelRadius_m; tw = g.tireSectionWidth_m; ClA = car.aero.CL * car.aero.A; cp = car.aero.CoP_front_frac;
 cF = (cp * ClA / 2.8) / (g.trackFront_m + tw) * 1000; cR = ((1 - cp) * ClA / 2.4) / (g.trackRear_m + tw) * 1000;
-av = {'AFWL', [Vv.BH_X - 30, Vv.BH_Y, Vv.BH_Z0 + 20]; 'AFWU', [Vv.BH_X - 30, Vv.BH_Y, Vv.BH_Z1 - 20]; 'ARWU', [Vv.POST_X + 30, Vv.POST_Y, Vv.POST_ZTOP - 20]; 'ARWL', [Vv.POST_X + 30, Vv.POST_Y, Vv.RLRAI_Z]};
+av = {'AFWL', [Vv.BH_X - 35.5, Vv.BH_Y, Vv.BH_Z0 + 20]; 'AFWU', [Vv.BH_X - 35.5, Vv.BH_Y, Vv.BH_Z1 - 20]; 'ARWU', [Vv.POST_X + 35.5, Vv.POST_Y, Vv.POST_ZTOP - 20]; 'ARWL', [Vv.POST_X + 35.5, Vv.POST_Y, Vv.RLRAI_Z]};
+% aero tab arm 35.5 mm (5 Nov 2026): 19.6 mm tab on a 31.75 host, 22.8 on a 25.4 - inside [17.1 23] either way (was 30: 14.1 mm)
 fid = fopen(vf, 'a'); fprintf(fid, '\n');
 for iA = 1:size(av, 1), p = av{iA, 2}; fprintf(fid, '"%s_X" = %.4f\n"%s_Y" = %.4f\n"%s_Z" = %.4f\n', av{iA, 1}, p(1), av{iA, 1}, p(2), av{iA, 1}, p(3)); end
 fprintf(fid, '"AFW_CX" = %.4f\n"AFW_CZ" = %.4f\n"ARW_CX" = %.4f\n"ARW_CZ" = %.4f\n"AFW_CHORD" = %.1f\n"ARW_CHORD" = %.1f\n', -Rt - cF / 2, 100, Vv.RWC_X + Rt + 250 - cR / 2, 1100 - 0.15 * cR, cF, cR); fclose(fid);
@@ -54,6 +55,27 @@ bo = struct();
 if braceOn, bo = struct('includeEngine', true, 'toLoadNodes', true, 'maxLength', 600, 'perLoad', 4, 'footExempt', 50, 'forced', {{'ENG_A', 'ENG_B', 'ENG_C', 'ENG_D', 'FBCP', 'FDCP', 'RBCP', 'RDCP'}}); end
 o = struct('score', @(c) NaN, 'noScore', true, 'ppk', 1.208, 'ppK', 0.1087 / 100, 'structure', st, 'FS', FS, ...
     'family', fam, 'maxSkus', 4, 'braceOpts', bo, 'topologyLoaded', braceOn, 'viewCheck', @(FMx, act) frameViewTriangulation(FMx, act), 'debug', strcmp(gv('MR005F_DEBUG', '0'), '1'));
+% tab-preserving OD caps (5 Nov 2026): every suspension / actuation / aero pickup host may grow only to the OD that keeps
+% the tab (hole centre to tube surface) >= 17.1 mm (carMR004: MM-5 head R 11.1 + 6 mm weld toe; ISO 13920 B narrows the
+% 25 mm window to [17.1 23]); env MR005F_ODCAP = 0 turns it off. Engine / diff plates are not tabs.
+if ~strcmp(gv('MR005F_ODCAP', '1'), '0')
+    lpn = fieldnames(FM.loadNode); lpn = lpn(~startsWith(lpn, {'ENG_', 'DIFF'})); cn = {}; cod = []; cmin = [];
+    for k = 1:numel(lpn)
+        p = FM.loadPoint.(lpn{k}); n = FM.loadNode.(lpn{k});
+        es = find(any(FM.E == n, 2) & ~strcmp(FM.members.role(FM.elMember), 'engine')); if isempty(es), continue, end
+        % the rod-end head must clear the SURFACE of every tube at the joint: member i (centreline distance d_i from the
+        % hole centre) may grow to OD_i <= 2 (d_i - 17.1); the package reports the same per-surface clearance
+        dd = arrayfun(@(e) segDist(p, FM.X(FM.E(e, 1), :), FM.X(FM.E(e, 2), :)), es);
+        [~, qh] = min(dd);   % the tab is welded to the nearest surface: its length <= 23 sets a floor on THAT tube's OD
+        for q = 1:numel(es)
+            pr = FM.members.pair{FM.elMember(es(q))}; j = find(strcmp(cn, pr), 1); cap = 2 * (dd(q) - 17.1); fl = 0;
+            if q == qh, fl = 2 * (dd(q) - 23); end
+            if isempty(j), cn{end + 1} = pr; cod(end + 1) = cap; cmin(numel(cn)) = fl; else, cod(j) = min(cod(j), cap); cmin(j) = max(cmin(j), fl); end %#ok<AGROW>
+        end
+    end
+    o.odMax = struct('name', {cn}, 'od', cod, 'odMin', cmin);
+    fprintf('tab OD caps: %s\n', strjoin(arrayfun(@(i) sprintf('%s <= %.1f', cn{i}, cod(i)), 1:numel(cn), 'UniformOutput', false), ', '));
+end
 [R, carF, ~, info] = mr005Frame(car, vf, o);
 fprintf('RESULT %s: %.2f kg tubes, K %.0f N m/deg, %d sizes (%s), stuck %d: %s, %.0f s\n', tag, R.mass_kg, R.Kcar_NmPerDeg, height(R.skus), ...
     strjoin(string(R.skus{:, 1})', ' '), numel(R.stuck), strjoin(R.stuck', ', '), toc(t00));
@@ -63,4 +85,8 @@ fprintf('FRAME DONE %s\n', datestr(now));
 
 function v = ifempty(v, d)
 if isempty(v), v = d; end
+end
+function d = segDist(p, a, b)
+% distance from point p to segment a-b (mm)
+u = b - a; t = max(0, min(1, ((p - a) * u') / max(u * u', eps))); d = norm(p - (a + t * u));
 end

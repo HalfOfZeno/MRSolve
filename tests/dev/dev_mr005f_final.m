@@ -47,6 +47,8 @@ else
 end
 SB = load(fullfile(out, Fs(best).name)); RR = SB.RR; d1 = SB.d1; hp = hpS; slideInfo = sl; pickedFrom = Fs(best).name; %#ok<NASGU>
 save(fullfile(out, 'solve_front_final.mat'), 'hp', 'RR', 'd1', 'slideInfo', 'pickedFrom');
+% node windows + tube clearance on the slid front (actuation-only re-solve, MR004 pass 2 step; 5 Nov 2026)
+run(fullfile(root, 'tests', 'dev', 'dev_mr005f_nodes.m'));
 %% side studies on the picked front, in their own processes (not on the CAD path): adjustability (per-event setups ->
 %% shims / threads / bar range) and the equal-mass torsion test at K 1290 and 4800 N m/deg
 for jb = {'job_mr005f_adjust.bat', 'job_mr005f_k1290.bat', 'job_mr005f_k4800.bat'}, system(sprintf('powershell -NoProfile -Command "Start-Process -WindowStyle Minimized -FilePath ''%s''"', fullfile(root, 'tests', 'dev', jb{1}))); end

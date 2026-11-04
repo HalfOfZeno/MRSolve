@@ -138,6 +138,20 @@ R.FM = FM;
             % any tube - below Size C it is Non Structural Tubing, ignored for rule compliance (FSAE F.3.3, FS T 3.2.5), so it
             % must not be counted for any rule's triangulation (checkFrameRules does not) (4 Nov 2026)
             if ~gMand(gg) && strcmp(gRole{gg}, 'structural') && getfield_or(opts, 'optionalAsNS', true), ok = true(height(cat), 1); end
+            % opts.odMax (5 Nov 2026, MR005-F): struct('name', {member pairs}, 'od', [max OD mm]) - a pickup host may not grow
+            % past the OD that keeps its tab (hole centre to tube SURFACE) inside the hardware window: the corner solve placed
+            % the hardpoints for a 25.4 mm host, and upsizing to 31.75 took 3.2 mm off every tab (fallback R2: 12 of 36 in
+            % window). Kept only where some tube of the class survives the cap; a member stuck under it needs a node move.
+            om = getfield_or(opts, 'odMax', []);
+            if ~isempty(om)
+                jm = find(strcmp(om.name, grp{gg}), 1);
+                if ~isempty(jm)
+                    okc = ok & cat.od_mm <= om.od(jm) + 0.01;
+                    if isfield(om, 'odMin'), okc = okc & cat.od_mm >= om.odMin(jm) - 0.01; end   % tab <= 23 on its host
+                    if ~any(okc), okc = ok & cat.od_mm <= om.od(jm) + 0.01; end                 % floor unreachable: cap only
+                    if any(okc), ok = okc; end
+                end
+            end
             allowed{gg} = find(ok);                    % sorted light -> heavy (tubeCatalogue sorts by kg/m)
         end
         notes = {};

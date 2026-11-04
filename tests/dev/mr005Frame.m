@@ -33,7 +33,7 @@ else
 end
 ro = struct('pointsPerKg', max(ppk, 0), 'pointsPerNmPerDeg', max(ppK, 0), 'fatigue', FS, 'Kscale', 1, ...
     'family', getfield_or(opts, 'family', 'imperial'), 'maxSkus', getfield_or(opts, 'maxSkus', 6));
-for pf = {'braceOpts', 'topologyLoaded', 'viewCheck', 'maxTier', 'debug'}, if isfield(opts, pf{1}), ro.(pf{1}) = opts.(pf{1}); end, end
+for pf = {'braceOpts', 'topologyLoaded', 'viewCheck', 'maxTier', 'debug', 'odMax'}, if isfield(opts, pf{1}), ro.(pf{1}) = opts.(pf{1}); end, end
 t0 = tic; R = optimizeFrameMembers(FM, car, ro); tOpt = toc(t0);
 carF = car; carF.mass.components(i0).mass_kg = carF.mass.components(i0).mass_kg + R.mass_kg - R.baseline.mass_kg;
 carF.chassis.torsionalStiffness_NmPerDeg = R.Kcar_NmPerDeg; carF = carRederiveTotals(carF);

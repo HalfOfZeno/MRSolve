@@ -38,12 +38,25 @@ end
 SES = cell2table(ses, 'VariableNames', {'member', 'class', 'sku', 'od_mm', 'wall_mm', 'A_mm2', 'I_mm4', 'Amin_mm2', 'Imin_mm4', 'pass'});
 writetable(SES, fullfile(od, 'MR005F_SES_tubes.csv')); fprintf('FS T 3.2.1: %d of %d rule-class members pass\n', nnz(SES.pass), height(SES));
 % ---- every tab: hardpoint to its host tube SURFACE (host = the member through the load node, its real OD) ----
-MF = R.mountFlags; tabs = nan(height(MF), 1); hostOD = nan(height(MF), 1);
+% 5 Nov 2026: the tab is welded to the NEAREST tube surface at the joint (hole centre to surface along the tab), and the
+% rod-end head must clear every other tube surface there by the same 17.1 mm - tab = min over the built members through
+% the load node of (centreline distance - OD / 2); host = that member. (Was: arm to the node minus the mountFlags host
+% radius, which read FURAI 13.9 mm against a Front Hoop whose surface is 18.1 mm away.)
+MF = R.mountFlags; tabs = nan(height(MF), 1); hostOD = nan(height(MF), 1); hostNm = MF.member;
+FMr = R.FM; segD2 = @(p, a, b) norm(p - (a + max(0, min(1, ((p - a) * (b - a)') / max((b - a) * (b - a)', eps))) * (b - a)));
 for k = 1:height(MF)
-    j = find(strcmp(R.members.member, MF.member{k}) | strcmp(regexprep(R.members.member, '_[LR]$', ''), regexprep(MF.member{k}, '_[LR]$', '')), 1);
-    if ~isempty(j), hostOD(k) = R.members.od_mm(j); tabs(k) = MF.tabArm_mm(k) - hostOD(k) / 2; end
+    lp = MF.loadPoint{k}; if ~isfield(FMr.loadNode, lp), continue, end
+    n = FMr.loadNode.(lp); p = FMr.loadPoint.(lp); es = find(any(FMr.E == n, 2));
+    best = inf;
+    for e = es'
+        nm = FMr.members.name{FMr.elMember(e)}; j = find(strcmp(R.members.member, nm), 1);
+        if isempty(j) || R.members.removed(j) || strcmp(R.members.role{j}, 'engine') || ~(R.members.od_mm(j) > 0), continue, end
+        c = segD2(p, FMr.X(FMr.E(e, 1), :), FMr.X(FMr.E(e, 2), :)) - R.members.od_mm(j) / 2;
+        if c < best, best = c; hostOD(k) = R.members.od_mm(j); hostNm{k} = nm; end
+    end
+    if isfinite(best), tabs(k) = best; end
 end
-TB = table(MF.loadPoint, MF.member, hostOD, round(MF.tabArm_mm, 1), round(tabs, 1), tabs >= tabWin(1) - 0.05 & tabs <= tabWin(2) + 0.05, round(MF.toJunction_mm, 1), round(MF.Fmax_N), ...
+TB = table(MF.loadPoint, hostNm, hostOD, round(MF.tabArm_mm, 1), round(tabs, 1), tabs >= tabWin(1) - 0.05 & tabs <= tabWin(2) + 0.05, round(MF.toJunction_mm, 1), round(MF.Fmax_N), ...
     'VariableNames', {'loadPoint', 'hostMember', 'hostOD_mm', 'holeToCentreline_mm', 'tab_mm', 'inWindow_17p1_23', 'toJunction_mm', 'Fmax_N'});
 writetable(TB, fullfile(od, 'MR005F_tab_lengths.csv'));
 bad = TB(~TB.inWindow_17p1_23 & ~startsWith(TB.loadPoint, {'ENG_', 'DIFF'}), :);
