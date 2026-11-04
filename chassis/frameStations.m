@@ -42,6 +42,11 @@ pb = getfield_or(B, 'pedalBox', []);
 if isstruct(pb)
     t = S.driver.toe; o = pb.oversize;
     S.pedalEnv = [t(1) - pb.depth - o, t(1) + o; -(pb.width / 2 + o), pb.width / 2 + o; S.driver.foot(2), S.driver.foot(2) + pb.height + o];
+    % L-shape for the keep-outs (supplier top view: the MCs protrude ~110 mm ahead of the mounting plate, MC housing 112 high;
+    % the pedal arms fill the rest of the depth to the pad, 230 high)
+    mcD = getfield_or(pb, 'mcDepth', 110); mcH = getfield_or(pb, 'mcHeight', 112);
+    S.pedalEnvMC = [S.pedalEnv(1, 1), t(1) - pb.depth + mcD; S.pedalEnv(2, :); S.pedalEnv(3, 1), S.driver.foot(2) + mcH + o];
+    S.pedalEnvPedal = [t(1) - pb.depth + mcD - o, S.pedalEnv(1, 2); S.pedalEnv(2, :); S.pedalEnv(3, :)];
     S.bh.x = min(S.bh.x, S.pedalEnv(1, 1) - pb.clearance - B.tubeR);
 end
 S.fh = B.fh; S.fh.x = B.fh.x + d + dFH;

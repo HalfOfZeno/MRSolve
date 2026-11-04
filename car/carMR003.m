@@ -60,7 +60,7 @@ tabW = buildTolerance().tab; off = -(S.tubeR + fliplr(tabW));
 upLine = [S.bh.x, S.bh.z1, S.fh.x, 412];   % FUP_Z 412 (cad/exportFrameVariables.m)
 car.chassis.actuationPointZFront_mm = struct('pivot', off, 'pivotLine', upLine, 'damperChassis', off, 'damperLine', upLine);
 ko = struct('rockerLeverMax', 100, 'keepOutClearance', 15, 'rackR', 11.25);   % Narrco collar R11.25
-if isfield(S, 'pedalEnv'), ko.keepOutBoxes = {S.pedalEnv}; end
+if isfield(S, 'pedalEnvMC'), ko.keepOutBoxes = {S.pedalEnvMC, S.pedalEnvPedal}; elseif isfield(S, 'pedalEnv'), ko.keepOutBoxes = {S.pedalEnv}; end
 car.chassis.actuationKeepOutFront = ko;
 car.chassis.actuationKeepOutRear = struct('rockerLeverMax', 100);
 car.design.apexAngleRange_deg = [55 78];
