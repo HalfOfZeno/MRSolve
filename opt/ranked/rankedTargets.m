@@ -120,7 +120,11 @@ for axle = {'front', 'rear'}
     % bump steer (if first), RC, trail, Ackermann, KPI, scrub, caster, anti, then roll camber, then RC migration.
     if any(strcmp(getfield_or(car.design, 'bandsFirst', {}), a))
         names = cellfun(@(c) c.metric, T.(a).corner, 'UniformOutput', false);
-        pri = {'bumpSteer', 'rcHeight', 'trail', 'ackermann', 'kpi', 'scrub', 'caster', 'anti', 'rollCamber', 'rcMigration'};
+        pri = getfield_or(car.design, 'bandsOrder', {'bumpSteer', 'rcHeight', 'trail', 'ackermann', 'kpi', 'scrub', 'caster', 'anti', 'rollCamber', 'rcMigration'});
+        % car.design.bandsOrder (5 Nov 2026, MR005-F): the default order put roll camber 9th and it ended 1.24-1.28 deg/deg
+        % on both fronts (design A front 0.60) - 10 FS points lost on the QSS at ClA 5.45 (337.1 vs design A 347.2). The
+        % ranking study prices roll camber at ~19 points and scrub / caster / Ackermann at none, so the MR005-F re-solve
+        % puts roll camber straight after the RC band (and trail) and the unpriced steering bands after it.
         [~, ord] = ismember(pri, names); ord = ord(ord > 0); rst = setdiff(1:numel(names), ord, 'stable');
         T.(a).corner = T.(a).corner([ord rst]);
         for q = 1:numel(T.(a).corner)

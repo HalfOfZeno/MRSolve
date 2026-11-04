@@ -19,8 +19,12 @@ try, p = gcp('nocreate'); if isempty(p), parpool('Processes', 3); end, catch, en
 parfor i = 1:nc, P(i) = mr005fScore(mkCar(hFc{i}, hRc{i})); end
 feas = fF(iF) & fR(iR); miss = mF(iF) + mR(iR);
 for i = 1:nc, fprintf('%-24s + %-24s feasible %d, bands missed %d (%s | %s), QSS %.2f\n', Fs(iF(i)).name, Rs(iR(i)).name, feas(i), miss(i), nF{iF(i)}, nR{iR(i)}, P(i)); end
-[~, o] = sortrows([~feas, miss, -P]); best = o(1);
-tie = o(feas(o) == feas(best) & miss(o) == miss(best) & P(o) >= P(best) - 3); P7 = nan(nc, 1);
+% 5 Nov 2026: POINTS rank ahead of the band count. The bandsFirst fronts missed 4-5 bands each and the fewest-missed pick
+% scored 337.1 vs design A 347.2 (roll camber 1.28 vs 0.60 deg/deg); the bands are design guidance, the brief is lap time
+% and FS points, and the unpriced bands (scrub, caster, Ackermann, trail) are judged by the acceptance gates (steering
+% effort, transient) instead. Bands missed stay in the table.
+[~, o] = sortrows([~feas, -P, miss]); best = o(1);
+tie = o(feas(o) == feas(best) & P(o) >= P(best) - 3); P7 = nan(nc, 1);
 if numel(tie) > 1
     L = load(fullfile(o3, 'stage1i_surface.mat')); ctx = L.ctx; Vc = L.Vc; J = load(fullfile(o3, 'stage1j.mat'), 'Tmin'); Tmin = J.Tmin;
     hFt = hFc(tie); hRt = hRc(tie); p7 = nan(numel(tie), 1);

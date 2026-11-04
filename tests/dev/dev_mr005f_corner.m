@@ -20,6 +20,12 @@ car.geometry.hpFront = F4.hp; car.geometry.hpRear = translateCorner(R4.hp, dL);
 car.geometry.wheelbaseBallJoint_mm = car.geometry.hpRear.lower.ballJoint0(1) - car.geometry.hpFront.lower.ballJoint0(1);
 car.design.bandsFirst = {'front', 'rear'};
 seed = 'car'; if strcmp(seedName, 'generic'), seed = 'generic'; end
+% env MR005F_ORDER (5 Nov 2026): roll camber ranked right after the RC band (rcroll) or after RC + trail (rctrail); the
+% output file gets the order as a suffix so dev_mr005f_final picks it up beside the bandsFirst solves
+switch lower(getenv('MR005F_ORDER'))
+    case 'rcroll', car.design.bandsOrder = {'bumpSteer', 'rcHeight', 'rollCamber', 'trail', 'kpi', 'anti', 'scrub', 'caster', 'ackermann', 'rcMigration'}; seedName = [seedName '_rcroll'];
+    case 'rctrail', car.design.bandsOrder = {'bumpSteer', 'rcHeight', 'trail', 'rollCamber', 'kpi', 'anti', 'scrub', 'caster', 'ackermann', 'rcMigration'}; seedName = [seedName '_rctrail'];
+end
 fprintf('MR005-F %s solve, seed %s, nStarts %d, wheelbase %.1f, %s\n', axle, seedName, ns, 1000 * car.geometry.wheelbase_m, datestr(now));
 vf = fullfile(tempdir, sprintf('mr005f_front_%s.txt', seedName));
 exportFrameVariables(car, Ly.S, Ly.B, vf); FM = frameMacroModel(vf); ft = actuationFrameTubes(FM, axle);
