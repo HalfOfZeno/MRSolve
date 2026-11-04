@@ -21,11 +21,11 @@ J = load(fullfile(o3, 'stage1j.mat'), 'pick', 'Tmin'); Tmin = J.Tmin;
 base = mr005Base(); base.aero.CL = AT.target / base.aero.A; base.aero.CD = (AT.CdAb + AT.target / AT.LD) / base.aero.A;
 switch mode
     case 'surface'
-        lo = [0.36 0.285 295 1.525 900]; hi = [0.50 0.335 345 1.700 5000];
-        names = {'frontFrac', 'cgH_m', 'mass_kg', 'wheelbase_m', 'K_NmPerDeg'};
+        lo = [0.36 0.285 295 1.525 900 1.10 1.10]; hi = [0.50 0.335 345 1.700 5000 1.40 1.40];   % tracks 1.10..1.40 m: any pair keeps FS T 2.9.2 (>= 75 %)
+        names = {'frontFrac', 'cgH_m', 'mass_kg', 'wheelbase_m', 'K_NmPerDeg', 'trackFront_m', 'trackRear_m'};
         try, p = gcp('nocreate'); if isempty(p), parpool('Processes', 4); end, catch ME, fprintf('no pool: %s\n', ME.message); end
         t0 = tic;
-        RS = responseSurface(@(x) mr003SurrogateEvalTimes(x, base, ctx, aF, aR, Vc, arbFix), lo, hi, struct('N', 90, 'nHold', 18, 'names', {names}, 'parallel', true));
+        RS = responseSurface(@(x) mr003SurrogateEvalTimes(x, base, ctx, aF, aR, Vc, arbFix), lo, hi, struct('N', 130, 'nHold', 26, 'names', {names}, 'parallel', true));
         G = gpSurface(RS); fprintf('surface %.0f s, failed %d; GP R2 hold-out %s\n', toc(t0), RS.nFailed, mat2str(G.R2hold, 4));
         save(fullfile(out, 'stage1_surface.mat'), 'RS', 'G', 'lo', 'hi', 'names');
     case 'seed'
@@ -39,6 +39,8 @@ switch mode
         [cB, RB] = optimizeFrameLayout(base, sur, struct('base', B, 'configs', {{'full'}}, 'fixedVars', struct('lean', 8), 'x0', x0, 'nStarts', 1, ...
             'maxEvals', 3000, 'rules', struct('fast', true)));
         fprintf('\n== %s (%.0f s) ==\n', tag, toc(t1)); fprintf('  %s\n', RB.lines{:});
+        cB.geometry.trackFront_m = RB.setupX(1); cB.geometry.trackRear_m = RB.setupX(2); if isfield(cB, 'derived'), cB = rmfield(cB, 'derived'); end
+        fprintf('tracks %.0f / %.0f mm\n', 1000 * RB.setupX);
         [P3, T3, A3, per3] = mr003FsDirect(cB, 'full', ctx, Vc, Tmin);
         fm = cB.mass.components(find(contains({cB.mass.components.name}, 'Chassis frame'), 1)).mass_kg;
         fprintf('DIRECT %s: L %.1f, %.2f FS pts %s, frame %.2f kg, K %.0f, car %.1f kg\n', tag, RB.S.L, P3, mat2str(per3, 4), fm, cB.chassis.torsionalStiffness_NmPerDeg, cB.mass.total_kg);

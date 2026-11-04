@@ -21,6 +21,8 @@ o4 = struct('geometry', false, 'frame', false, 'layoutPath', lp, 'variant', getf
     'unsprung', getfield_or(opts, 'unsprung', true), 'rearDamper', getfield_or(opts, 'rearDamper', 'rail'));
 if isfield(opts, 'boxes'), o4.boxes = opts.boxes; end
 car = carMR004(o4);
+Lc = load(lp, 'car');   % MR005-F: the tracks the station search chose travel with the layout (design A layout: 1250 / 1210 as before)
+if isfield(Lc, 'car') && isfield(Lc.car.geometry, 'trackFront_m'), car.geometry.trackFront_m = Lc.car.geometry.trackFront_m; car.geometry.trackRear_m = Lc.car.geometry.trackRear_m; end
 car.meta.name = 'MR005'; car.meta.iteration = 'MR005';
 car.rules.ruleset = 'FS2027';
 % ---- geometry ----

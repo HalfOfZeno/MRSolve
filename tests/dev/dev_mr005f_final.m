@@ -45,7 +45,7 @@ SB = load(fullfile(out, Fs(best).name)); RR = SB.RR; d1 = SB.d1; hp = hpS; slide
 save(fullfile(out, 'solve_front_final.mat'), 'hp', 'RR', 'd1', 'slideInfo', 'pickedFrom');
 %% side studies on the picked front, in their own processes (not on the CAD path): adjustability (per-event setups ->
 %% shims / threads / bar range) and the equal-mass torsion test at K 1290 and 4800 N m/deg
-for jb = {'job_mr005f_adjust.bat', 'job_mr005f_k1290.bat', 'job_mr005f_k4800.bat'}, system(sprintf('start "" /min cmd /c tests\\dev\\%s', jb{1})); end
+for jb = {'job_mr005f_adjust.bat', 'job_mr005f_k1290.bat', 'job_mr005f_k4800.bat'}, system(sprintf('powershell -NoProfile -Command "Start-Process -WindowStyle Minimized -FilePath ''%s''"', fullfile(root, 'tests', 'dev', jb{1}))); end
 
 setenv('MR005F_FRONT', 'solve_front_final.mat'); setenv('MR005F_REAR', 'solve_rear_final.mat'); setenv('MR005F_TAG', 'final'); setenv('MR005F_FAMILY', 'auto'); setenv('MR005F_DEBUG', '0');
 run(fullfile(root, 'tests', 'dev', 'dev_mr005f_frame.m'));

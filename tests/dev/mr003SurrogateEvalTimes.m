@@ -11,6 +11,7 @@ try
     c.mass.useComponents = false; c.mass.frontFraction = x(1); c.mass.cgHeight_m = x(2);
     c.mass.car_kg = x(3) - c.mass.driver_kg; c.geometry.wheelbase_m = x(4);
     c.chassis.torsionalStiffness_NmPerDeg = x(5);
+    if numel(x) >= 7, c.geometry.trackFront_m = x(6); c.geometry.trackRear_m = x(7); end   % MR005-F: tracks free (FS T 2.9.2 held by the box)
     if isfield(c, 'derived'), c = rmfield(c, 'derived'); end
     if nargin >= 7 && ~isempty(arbFix)          % try 4: one fixed bar pair for every sample (smooth response); bars re-solved per car later
         c.setup.arbFront_NmPerDeg = arbFix(1); c.setup.arbRear_NmPerDeg = arbFix(2);

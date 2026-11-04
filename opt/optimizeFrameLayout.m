@@ -121,6 +121,7 @@ for s = 1:size(starts, 1)
     end
 end
 xb = toX(best.u); [Jb, gb, info] = evalX(xb);
+R.setupX = xb(nS+nF+1:end);   % the surface's extra free variables (MR005-F: track front / rear) at the optimum
 if getfield_or(rOpts, 'fast', false)                    % MR005: the search ran the fast rule layer - the pick gets the full one
     rF = rOpts; rF.fast = false; info.rules = checkFrameRules(info.S, rF); gb = [gb; info.rules.g(isfinite(info.rules.g))];
 end
