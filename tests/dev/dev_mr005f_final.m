@@ -61,13 +61,16 @@ BM = table({'MR004 (handoff B4)'; 'MR005 design A (handoff B4)'; 'MR005-F, B4 ba
     [337.43; 336.12; pB4; PK.pF], [NaN; 40.81; DB.R.mass_kg; PK.R.mass_kg], [1288; 1290; DB.R.Kcar_NmPerDeg; PK.R.Kcar_NmPerDeg], ...
     'VariableNames', {'car', 'fsPointsQSS', 'tube_kg', 'K_NmPerDeg'});
 disp(BM); writetable(BM, fullfile(out, 'R2', 'MR005F_benchmark.csv'));
-fprintf('FINAL DONE 
-
+fprintf('FINAL DONE %s\n', datestr(now));
+%% acceptance gates (steering, brakes, compliance, weldability, envelopes, transient, tyre box) beside the CAD
+system(sprintf('powershell -NoProfile -Command "Start-Process -WindowStyle Minimized -FilePath ''%s''"', fullfile(root, 'tests', 'dev', 'job_mr005f_accept.bat')));
 
 function B = bandList(K, ax)
 %% the bands the ranked solve holds on each axle (rankedTargets): front adds caster, trail, Ackermann
-B = {'rcHeight', K.rcHeight_mm; 'kpi', K.kpi_deg; 'scrub', K.scrub_mm; 'anti', K.anti_pct};
-if strcmp(ax, 'front'), B = [B; {'trail', K.trail_mm; 'ackermann', K.ackermannPct_fullLock; 'caster', K.caster_deg}]; end
+%% third column = the tolerance the ranked solve holds each band to (rankedTargets: RC 2, KPI 0.25, scrub 1, anti 1, trail 1,
+%% Ackermann 5, caster 0.25) - the pick judges a band exactly as the solver held it
+B = {'rcHeight', K.rcHeight_mm, 2; 'kpi', K.kpi_deg, 0.25; 'scrub', K.scrub_mm, 1; 'anti', K.anti_pct, 1};
+if strcmp(ax, 'front'), B = [B; {'trail', K.trail_mm, 1; 'ackermann', K.ackermannPct_fullLock, 5; 'caster', K.caster_deg, 0.25}]; end
 end
 
 function [h, feas, miss, names] = loadSet(F, bands)
@@ -78,7 +81,7 @@ for i = 1:n
     if ~isfield(S, 'd1'), names{i} = '(no metrics)'; continue, end
     mn = {};
     for b = 1:size(bands, 1)
-        v = S.d1.(bands{b, 1}); lo = bands{b, 2}(1); hi = bands{b, 2}(2); tol = 0.02 * (hi - lo);
+        v = S.d1.(bands{b, 1}); lo = bands{b, 2}(1); hi = bands{b, 2}(2); tol = bands{b, 3};
         if v < lo - tol || v > hi + tol, miss(i) = miss(i) + 1; mn{end + 1} = sprintf('%s %.1f', bands{b, 1}, v); end %#ok<AGROW>
     end
     names{i} = strjoin(mn, ', ');
