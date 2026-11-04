@@ -20,6 +20,7 @@ c.geometry.wheelbaseBallJoint_mm = Rr.hp.lower.ballJoint0(1) - F.hp.lower.ballJo
 c.chassis.torsionalStiffness_NmPerDeg = K;
 c.structure.compliance.model = 'rigid'; c.powertrain.engine.redline_rpm = 14400;
 if isfield(c.powertrain, 'control'), c.powertrain = rmfield(c.powertrain, 'control'); end
+c = mr005fAero(c);
 if isfield(c, 'derived'), c = rmfield(c, 'derived'); end
 res = struct();
 for bs = {'qss', 'mmm'}

@@ -15,7 +15,7 @@ tabWin = [17.1 23];                                                        % MM-
 carF = D.carF; gus = 1.0; i0 = find(contains({carF.mass.components.name}, 'Chassis frame'), 1);
 carF.mass.components(i0).mass_kg = carF.mass.components(i0).mass_kg + gus; carF = carRederiveTotals(carF);
 if isfield(carF, 'derived'), carF = rmfield(carF, 'derived'); end
-[pF, TF, AF, perF] = mr005Score(carF);
+[pF, TF, AF, perF] = mr005fScore(carF);
 P5 = massProperties(carF);
 fprintf('MR005-F with its frame: %.1f kg (tubes %.2f + gussets %.1f), K %.0f N m/deg -> %.2f FS points %s, times %s, bars %s\n', ...
     P5.total_kg, R.mass_kg, gus, carF.chassis.torsionalStiffness_NmPerDeg, pF, mat2str(perF, 4), mat2str(TF, 5), mat2str(round(AF)));

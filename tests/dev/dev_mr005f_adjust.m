@@ -24,6 +24,7 @@ if strcmp(fR, 'MR004'), Rr = load(fullfile(o5, 'solve_rear_MR004.mat')); else, R
 car.geometry.hpFront = F.hp; car.geometry.hpRear = Rr.hp; car.geometry.wheelbaseBallJoint_mm = Rr.hp.lower.ballJoint0(1) - F.hp.lower.ballJoint0(1);
 car.structure.compliance.model = 'rigid'; car.powertrain.engine.redline_rpm = 14400;
 if isfield(car.powertrain, 'control'), car.powertrain = rmfield(car.powertrain, 'control'); end
+car = mr005fAero(car);
 if isfield(car, 'derived'), car = rmfield(car, 'derived'); end
 c = aeroConfig(car, 'full');
 t0 = tic; [T, S] = perEventSetup(c, ctx); [Pt, per] = fsScore2027(T, Tmin);

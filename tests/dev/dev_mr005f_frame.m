@@ -20,6 +20,7 @@ if strcmp(fR, 'MR004'), Rr = load(fullfile(o5, 'solve_rear_MR004.mat')); else, R
 car = carMR005(struct('geometry', false, 'frame', false, 'layoutPath', mr005fLayout())); Ly = load(mr005fLayout());
 car.geometry.hpFront = F.hp; car.geometry.hpRear = Rr.hp;
 car.geometry.wheelbaseBallJoint_mm = car.geometry.hpRear.lower.ballJoint0(1) - car.geometry.hpFront.lower.ballJoint0(1);
+car = mr005fAero(car);   % aero target: wing-mount loads and chords follow it
 if isfield(car, 'derived'), car = rmfield(car, 'derived'); end
 vf = fullfile(out, sprintf('%s_variables.txt', tag)); X = exportFrameVariables(car, Ly.S, Ly.B, vf);
 rbFree = strcmp(gv('MR005F_RBFREE', '0'), '1');   % team 4 Nov: the rear box stays   % FS T 3.11.5: rear box optional, side-view triangulation is the test

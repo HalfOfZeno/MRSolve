@@ -16,7 +16,7 @@ bandsOf = @(ax) bandList(kinematicTargets(ax), ax);
 lay = mr005fLayout(); mkCar = @(a, b) mr005fSetFront(carMR005(struct('layoutPath', lay)), a, b);
 hFc = hF(iF); hRc = hR(iR); P = nan(nc, 1);
 try, p = gcp('nocreate'); if isempty(p), parpool('Processes', 3); end, catch, end
-parfor i = 1:nc, P(i) = mr005Score(mkCar(hFc{i}, hRc{i})); end
+parfor i = 1:nc, P(i) = mr005fScore(mkCar(hFc{i}, hRc{i})); end
 feas = fF(iF) & fR(iR); miss = mF(iF) + mR(iR);
 for i = 1:nc, fprintf('%-24s + %-24s feasible %d, bands missed %d (%s | %s), QSS %.2f\n', Fs(iF(i)).name, Rs(iR(i)).name, feas(i), miss(i), nF{iF(i)}, nR{iR(i)}, P(i)); end
 [~, o] = sortrows([~feas, miss, -P]); best = o(1);
@@ -55,9 +55,9 @@ run(fullfile(root, 'tests', 'dev', 'dev_mr005f_package.m'));
 %% basis MR004 (337.43) and design A (336.12) were scored on, so "outperforms or ties" compares like with like
 setenv('MR005F_FRONT', 'solve_front_final.mat'); setenv('MR005F_TAG', 'final_B4'); setenv('MR005F_FAMILY', 'auto'); setenv('MR005F_BASIS', 'B4');
 run(fullfile(root, 'tests', 'dev', 'dev_mr005f_frame.m')); setenv('MR005F_BASIS', 'team');
-DB = load(fullfile(out, 'frame_final_B4.mat')); pB4 = mr005Score(DB.carF);
+DB = load(fullfile(out, 'frame_final_B4.mat')); pB4 = mr005Score(mr005fAero(DB.carF, 4.55));   % strict like-for-like: MR004's scorer AND its aero (ClA 4.55)
 PK = load(fullfile(out, 'R2', 'package.mat'));
-BM = table({'MR004 (handoff B4)'; 'MR005 design A (handoff B4)'; 'MR005-F, B4 basis (like-for-like)'; 'MR005-F, team basis (CAD)'}, ...
+BM = table({'MR004 (handoff B4)'; 'MR005 design A (handoff B4)'; 'MR005-F, B4 basis, ClA 4.55, MR004 scorer (like-for-like)'; 'MR005-F, team basis, ClA target, best-bars scorer (CAD)'}, ...
     [337.43; 336.12; pB4; PK.pF], [NaN; 40.81; DB.R.mass_kg; PK.R.mass_kg], [1288; 1290; DB.R.Kcar_NmPerDeg; PK.R.Kcar_NmPerDeg], ...
     'VariableNames', {'car', 'fsPointsQSS', 'tube_kg', 'K_NmPerDeg'});
 disp(BM); writetable(BM, fullfile(out, 'R2', 'MR005F_benchmark.csv'));
