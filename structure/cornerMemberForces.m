@@ -66,7 +66,7 @@ if strcmp(pushOn, 'upper'), fP = fP2; end
 DC = hp.damper.chassisPoint(:)'; eD = u(DC - RD); piv = hp.bellcrank.pivot(:)'; uR = u(hp.bellcrank.axisDir);
 mP = dot(cross(RP - piv, -fP * eP), uR); mD = dot(cross(RD - piv, eD), uR);
 if abs(mD) < 1e-9, fD = NaN; else, fD = -mP / mD; end
-Rpiv = fP * eP - fD * eD;                                     % force the rocker puts on its pivot
+Rpiv = fP * eP - fD * eD;                                     % force the pivot puts ON THE ROCKER (rocker equilibrium)
 % ---- pack
 F.members = struct('upperFront', legAxial(RUf, legsU(1, :), UBJ), 'upperRear', legAxial(RUr, legsU(2, :), UBJ), ...
     'lowerFront', legAxial(RLf, legsL(1, :), LBJ), 'lowerRear', legAxial(RLr, legsL(2, :), LBJ), ...
@@ -75,7 +75,7 @@ F.members.lengths_mm = struct('upperFront', norm(legsU(1, :) - UBJ), 'upperRear'
     'lowerFront', norm(legsL(1, :) - LBJ), 'lowerRear', norm(legsL(2, :) - LBJ), 'tieRod', norm(TRI - TRO), ...
     'pushrod', norm(RP - PO), 'damper', norm(DC - RD));
 F.pivots = struct('upperFront', -RUf, 'upperRear', -RUr, 'lowerFront', -RLf, 'lowerRear', -RLr, ...
-    'tieRodInner', -fT * eT, 'rockerPivot', Rpiv, 'damperChassis', -fD * eD);
+    'tieRodInner', -fT * eT, 'rockerPivot', -Rpiv, 'damperChassis', -fD * eD);   % 4 Nov 2026: -Rpiv (was +Rpiv, the force on the rocker; magnitudes unchanged)
 F.pivotShear_N = struct('upperFront', shU(1), 'upperRear', shU(2), 'lowerFront', shL(1), 'lowerRear', shL(2));
 F.ballJoints = struct('upper', FU, 'lower', FL, 'tieRodOuter', fT * eT, ...
     'upper_N', norm(FU), 'lower_N', norm(FL), 'tieRodOuter_N', abs(fT));

@@ -71,7 +71,9 @@ mUax = M.mu(1) + M.mu(2); mUr = M.mu(3) + M.mu(4);        % unsprung mass per ax
 rf = [M.rollFactorF M.rollFactorF M.rollFactorR M.rollFactorR];
 w  = z - xs * th - yi .* rf * phi;
 wd = zd - xs * thd - yi .* rf * phd;
-trv = -w; vtrv = -wd;
+uDof = M.unsprungDof > 0.5;
+if uDof, zu = x(29:32).'; zud = x(33:36).'; else, zu = [0 0 0 0]; zud = [0 0 0 0]; end
+trv = zu - w; vtrv = zud - wd;                              % suspension compression (unsprung up relative to the body corner)
 trvMm = trv * 1000;
 Fk = lut1m(M.trvGrid0, M.trvGridD, M.FkTab, trvMm);        % integral of the wheel rate
 Fspring = max(M.Ws + Fk, 0);                                % a coil spring cannot pull
@@ -125,10 +127,31 @@ else
 end
 dLong = FxS * M.hs / M.L; dLongU = FxU * M.zU / M.L;
 dFzDirect = [-0.5 * (antiF * dLong + dLongU), -0.5 * (antiF * dLong + dLongU), 0.5 * (antiR * dLong + dLongU), 0.5 * (antiR * dLong + dLongU)];
-FzRaw = M.Wu + Fsusp + dFzLat + dFzDirect;
-Fz = max(FzRaw, 0);
-lift = min(FzRaw, 0);                                       % < 0 on a lifted wheel: the body loses that much support
-Fbody = Fsusp + lift;                                       % force each corner applies to the sprung mass
+FzLink = Fsusp + dFzLat + dFzDirect;                        % what the suspension (springs, dampers, bars, links) pushes down on the wheel with
+if uDof
+    % tyre: vertical spring + damper against the road under each wheel (cosine bumps at ground positions)
+    Xw = x(1) + xi * cos(psi) - yi * sin(psi); Yw = x(2) + xi * sin(psi) + yi * cos(psi);
+    Vgx = Vx0 * cos(psi) - Vy0 * sin(psi); Vgy = Vx0 * sin(psi) + Vy0 * cos(psi);
+    zr = [0 0 0 0]; zrd = [0 0 0 0];
+    for kb = 1:8
+        if kb > M.roadN, break, end
+        dxw = Xw - M.roadX(kb); dyw = Yw - M.roadY(kb); dd = sqrt(dxw.^2 + dyw.^2); on = dd < M.roadR(kb);
+        zr = zr + on .* (0.5 * M.roadH(kb) * (1 + cos(pi * dd / M.roadR(kb))));
+        dzdd = -0.5 * M.roadH(kb) * pi / M.roadR(kb) * sin(pi * dd / M.roadR(kb));
+        zrd = zrd + on .* dzdd .* (dxw .* Vgx + dyw .* Vgy) ./ max(dd, 1e-6);
+    end
+    FzRaw = M.Wu + M.Ws + M.kt .* (zr - zu) + M.ct .* (zrd - zud);
+    Fz = max(FzRaw, 0);
+    lift = [0 0 0 0];
+    Fbody = Fsusp;                                          % the body always feels its springs; a light wheel just droops
+    zudd = (Fz - M.Wu - FzLink) ./ M.mu;
+else
+    FzRaw = M.Wu + FzLink;
+    Fz = max(FzRaw, 0);
+    lift = min(FzRaw, 0);                                   % < 0 on a lifted wheel: the body loses that much support
+    Fbody = Fsusp + lift;                                   % force each corner applies to the sprung mass
+    zudd = [0 0 0 0];
+end
 
 % ---- tyres (fast path: inline clamps to the validity envelope) ----
 lim = M.tpLim;
@@ -224,7 +247,7 @@ if ~launching && M.Ie > 0
 end
 
 % ---- assemble ----
-xdot = zeros(28, 1);
+xdot = zeros(M.nStates, 1);
 xdot(1) = u * cos(psi) - v * sin(psi);
 xdot(2) = u * sin(psi) + v * cos(psi);
 xdot(3) = r;
@@ -235,11 +258,16 @@ xdot(13:16) = omd.';
 xdot(17:20) = FyDot.';
 xdot(21:24) = kDot.';
 xdot(25:28) = Tdot.';
+if uDof, xdot(29:32) = zud.'; xdot(33:36) = zudot2col(zudd); end
 if nargout > 1
     out = struct('Fz', Fz, 'Fx', Fx, 'Fy', FyLag, 'FySS', Fy, 'Mz', Mz, 'alpha_deg', alpha * 180/pi, 'kappa', kLag, ...
         'kappaSS', kappaSS, 'camber_deg', gam, 'toe_deg', toe, 'delta_deg', dlt * 180/pi, 'travel_mm', trvMm, 'Fsusp', Fsusp, ...
         'lift', lift, 'ax', ax, 'ay', ay, 'rpm', rpm, 'Te', Te, 'Tdrive', Tdrive, 'Tbrake', Tbr, 'Fdown', Fdown, 'Fdrag', Fdrag, ...
         'hRC', [hRCF hRCR], 'muy', tdiag.muy, 'mux', tdiag.mux, 'beta_deg', atan2(v, uP) * 180/pi, 'V', hypot(u, v), 'FxTot', FxTot, ...
-        'ud', ud, 'vd', vd, 'rd', rd, 'zdd', zdd, 'phidd', phidd, 'thdd', thdd, 'tyreT_C', Tt, 'gripT', gripT);
+        'ud', ud, 'vd', vd, 'rd', rd, 'zdd', zdd, 'phidd', phidd, 'thdd', thdd, 'tyreT_C', Tt, 'gripT', gripT, 'zu', zu, 'FzLink', FzLink);
 end
+end
+
+function c = zudot2col(v)
+c = v(:);
 end

@@ -40,6 +40,12 @@ M.Izz = car.mass.Izz_kgm2;
 M.Ixx = car.mass.Ixx_kgm2;
 M.Iyy = car.mass.Iyy_kgm2;
 M.Iw  = car.mass.wheelInertia_kgm2 * ones(1, 4);
+% per-corner unsprung masses / spin inertias from the component table when it is live (4 Nov 2026: the rear carries the
+% CV and half shaft, so front and rear differ - mass/unsprungModel.m)
+if isfield(car.mass, 'useComponents') && car.mass.useComponents && isfield(car.mass, 'components')
+    Pm = massProperties(car);
+    if all(isfinite(Pm.unsprung_kg)), M.mu = Pm.unsprung_kg; M.ms = M.m - sum(M.mu); end
+end
 % ---- geometry (x forward, y left, z up; body frame at the total CG) ----
 L = veh.wheelbase; w = veh.weight_dist_front;
 M.L = L; M.a = L * (1 - w); M.b = L * w;             % a = CG -> front axle
@@ -186,6 +192,20 @@ M.tyreTopt  = getfield_or(th, 'optimum_C', 75);
 M.tyreTw    = getfield_or(th, 'width_C', 40);                % +- width of the grip bell
 M.tyreKT    = getfield_or(th, 'gripLoss', 0.2);              % grip multiplier = 1 - kT*((T-Topt)/width)^2, floor 0.6
 M.nStates = 28;
+% ---- unsprung heave DOFs (4 Nov 2026, MR004): car.transient.unsprungDof = true adds per-corner unsprung vertical
+% position / velocity (states 29-32 zu, 33-36 zudot) on a tyre vertical spring + damper, so the tyre load follows
+% the wheel (wheel hop, load variation over kerbs / bumps). false (default) keeps the rigid-to-road 28-state model.
+tr = getfield_or(car, 'transient', struct());
+M.unsprungDof = double(getfield_or(tr, 'unsprungDof', false));
+M.kt = getfield_or(car.tires, 'verticalRate_Npmm', 140) * 1000 * ones(1, 4);          % N/m tyre radial rate
+M.ct = getfield_or(car.tires, 'verticalDamping_Nspm', 300) * ones(1, 4);              % N s/m tyre damping (PLACEHOLDER)
+% road: up to 8 cosine bumps / kerbs at ground positions (global X, Y, radius m, height m); n = how many are active
+rd = getfield_or(tr, 'road', struct());
+M.roadN = double(getfield_or(rd, 'n', 0)); M.roadX = zeros(1, 8); M.roadY = zeros(1, 8); M.roadR = ones(1, 8); M.roadH = zeros(1, 8);
+for k = 1:min(M.roadN, 8)
+    M.roadX(k) = rd.X(k); M.roadY(k) = rd.Y(k); M.roadR(k) = rd.R(k); M.roadH(k) = rd.H(k);
+end
+if M.unsprungDof > 0.5, M.nStates = 36; end
 % (state names: transientStateNames.m - kept out of M so M stays MEX-friendly)
 M.useMex = false;                                      % set by transientLapSim when transientDerivs_mex exists
 end

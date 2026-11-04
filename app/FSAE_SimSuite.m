@@ -16,6 +16,8 @@ classdef FSAE_SimSuite < handle
 %   Lap Sim      one event or all four, telemetry, G-G, GGV surface, balance, points
 %   Sweeps       one-factor-at-a-time sensitivity (tornado chart) on any parameter
 %   Optimizer    corner-hardpoint optimizer (opt/optimizeCorner.m)
+%   Design       the MR003 / MR004 frame pipeline of reports/<NAME>/: FS 2027 points, frame rules,
+%                weldability, frame members, packaging envelopes, unsprung, CAD variable export
 %   Rules        the FSAE Rules 2027 check table, exports
 %
 % The app is a thin layer: everything it computes is available from the
@@ -35,6 +37,7 @@ properties
     stability = []      % last stabilitySuite output
     structure = []      % last suspensionStructure output (Suspension > Loads)
     monteCarlo = []     % last monteCarloTracks output (Track > Monte Carlo)
+    design = []         % Design page state: reports/<NAME>/ folder, loaded files, per-sub-tab results / status
     stale = struct('kin', true, 'lap', true)
 end
 properties (SetAccess = private)
@@ -79,7 +82,7 @@ methods
         app.banner = uilabel(app.mainGrid, 'Text', '', 'FontWeight', 'bold', 'HorizontalAlignment', 'center');
         app.banner.Layout.Row = 1; app.banner.Layout.Column = [1 2];
         % navigation
-        app.pageNames = {'Vehicle', 'Mass', 'Suspension', 'Tires', 'Powertrain', 'Aero', 'Track', 'Lap Sim', 'Stability', 'Sweeps', 'Optimizer', 'Rules'};
+        app.pageNames = {'Vehicle', 'Mass', 'Suspension', 'Tires', 'Powertrain', 'Aero', 'Track', 'Lap Sim', 'Stability', 'Sweeps', 'Optimizer', 'Design', 'Rules'};
         app.nav = uilistbox(app.mainGrid, 'Items', app.pageNames, 'Value', 'Vehicle', 'FontSize', 14, ...
             'ValueChangedFcn', @(s, ~) app.showPage(s.Value));
         app.nav.Layout.Row = 2; app.nav.Layout.Column = 1;
@@ -105,6 +108,7 @@ methods
         app.buildStabilityPage();
         app.buildSweepsPage();
         app.buildOptimizerPage();
+        app.buildDesignPage();
         app.buildRulesPage();
         app.refreshBanner();
     end
@@ -119,6 +123,7 @@ methods
             case 'Tires',      app.refreshTires();
             case 'Powertrain', app.refreshPowertrain();
             case 'Aero',       app.refreshAero();
+            case 'Design',     app.onDesignTab();
         end
     end
 
@@ -1445,6 +1450,541 @@ methods
         app.setStatus('Optimizer result applied to the car (use Vehicle > Save car to keep it).');
     end
 
+    %% ------------------------------------------------------------- Design
+    % The MR003 / MR004 frame pipeline of one reports/<NAME>/ folder (4 Nov 2026), one sub-tab per design step.
+    % LAZY: the folder list is read when the page is first shown and a sub-tab loads / computes only when it is
+    % opened (once per folder; Reload clears). Every plot goes through designViz, so a viz/app function that is not
+    % written yet draws "viz pending" instead of failing. Files read from reports/<NAME>/: <NAME>_layout.mat (S frame
+    % stations, B base layout, car), stage1j.mat (Tmin, T3), stage5.mat (optional: Efficiency inputs), and
+    % <NAME>_benchmark / _mass_table / _frame_rules / _weldability / _envelopes (may not exist yet) / _tab_lengths /
+    % _mounting_points .csv. The design car is car<NAME>() when the suite has it (carMR003 = the layout car + the
+    % designed geometry, as the pipeline's dev scripts use it), else the car saved in the layout file.
+    function buildDesignPage(app)
+        p = app.pages.design; grey = [0.6 0.65 0.72];
+        g = uigridlayout(p, [2 1]); g.RowHeight = {40, '1x'};
+        tb = uigridlayout(g, [1 4]); tb.ColumnWidth = {95, 130, 80, '1x'}; tb.Padding = [0 0 0 0];
+        uilabel(tb, 'Text', 'Design folder:', 'Tooltip', 'reports/<NAME>/ folders whose <NAME>_layout.mat holds S (frame stations), B (base layout) and car');
+        app.ui.dsFolder = uidropdown(tb, 'Items', {'-'}, 'ValueChangedFcn', @(s, ~) app.onDesignFolder(s.Value));
+        uibutton(tb, 'Text', 'Reload', 'Tooltip', 'Rescan reports/ and re-read the folder (each sub-tab recomputes when opened)', 'ButtonPushedFcn', @(~, ~) app.onDesignReload());
+        app.ui.dsInfo = uilabel(tb, 'Text', 'MR003 / MR004 design pipeline: each sub-tab loads and computes when it is first opened.', 'FontColor', grey);
+        tabs = uitabgroup(g, 'SelectionChangedFcn', @(~, ~) app.onDesignTab()); app.ui.dsTabs = tabs;
+        % --- Points: FS 2027 dynamic points (D 9.1.1, rules/fsScore2027.m), Efficiency (D 9.4, fsEfficiency2027), benchmark
+        [c, b] = app.dsTab(tabs, 'Points', {'1x'});
+        app.ui.dsLbl.points = uilabel(c, 'Text', '', 'FontColor', grey, 'WordWrap', 'on');
+        gb = uigridlayout(b, [3 2]); gb.Layout.Row = 2; gb.RowHeight = {'1.2x', '1x', '1x'}; gb.ColumnWidth = {'1x', '1.1x'}; gb.Padding = [0 0 0 0];
+        app.ui.dsPtsTable = uitable(gb, 'ColumnName', {'Event', 'Time [s]', 'Tmin [s]', 'T / Tmin', 'Points', 'Max'}, 'RowName', {}, ...
+            'ColumnEditable', [false true false false false false], 'ColumnWidth', {150, 75, 75, 65, 70, 50}, ...
+            'Tooltip', 'Edit a time to see its points. fsScore2027 is uncapped below Tmin (an optimiser still sees the gain); A 1.2.8 caps the official score at Max.', ...
+            'CellEditCallback', @(s, e) app.onDsPointsEdit(s, e));
+        app.ui.dsPtsTable.Layout.Row = 1; app.ui.dsPtsTable.Layout.Column = 1;
+        app.ui.dsEffTable = uitable(gb, 'ColumnName', {'Efficiency (D 9.4)', 'Value', 'Units'}, 'RowName', {}, 'ColumnEditable', [false true false], ...
+            'ColumnWidth', {210, 90, 60}, 'Tooltip', 'Edit the first three rows. EF = T^2 E (T total Endurance driving time, E corrected fuel mass); points = 75 ((2 EFmin - EF) / EFmin)^2', ...
+            'CellEditCallback', @(s, e) app.onDsEffEdit(s, e));
+        app.ui.dsEffTable.Layout.Row = 2; app.ui.dsEffTable.Layout.Column = 1;
+        app.ui.dsBenchTable = uitable(gb, 'RowName', {}, 'Tooltip', '<NAME>_benchmark.csv: FS points of the reference cars on the same courses');
+        app.ui.dsBenchTable.Layout.Row = 3; app.ui.dsBenchTable.Layout.Column = 1;
+        app.ui.dsPtsAx = uiaxes(gb); app.ui.dsPtsAx.Layout.Row = [1 3]; app.ui.dsPtsAx.Layout.Column = 2;
+        % --- Frame rules: rules/checkFrameRules.m on the stations (or the pipeline CSV); margin = design margin + build tolerance
+        [c, b] = app.dsTab(tabs, 'Frame rules', {50, 250, 170, '1x'});
+        uilabel(c, 'Text', 'Source:');
+        app.ui.dsRulesSrc = uidropdown(c, 'Items', {'live: checkFrameRules(S)', 'pipeline CSV: <NAME>_frame_rules.csv'}, 'ValueChangedFcn', @(~, ~) app.redrawDesignTab());
+        app.ui.dsRulesTol = uicheckbox(c, 'Text', 'include build tolerance', 'Value', true, 'ValueChangedFcn', @(~, ~) app.redrawDesignTab(), ...
+            'Tooltip', 'ISO 13920 class B (chassis/buildTolerance.m) added to the margin of every gate / packaging row: pass = passes with design margin + build tolerance. Live source only.');
+        app.ui.dsLbl.rules = uilabel(c, 'Text', '', 'FontColor', grey, 'WordWrap', 'on');
+        gb = uigridlayout(b, [1 2]); gb.Layout.Row = 2; gb.ColumnWidth = {'1.3x', '1x'}; gb.Padding = [0 0 0 0];
+        app.ui.dsRulesTable = uitable(gb, 'RowName', {});
+        app.ui.dsRulesAx = uiaxes(gb);
+        % --- Weldability: rules/weldabilityCheck.m (report only, never a constraint)
+        [c, b] = app.dsTab(tabs, 'Weldability', {50, 250, '1x'});
+        uilabel(c, 'Text', 'Source:');
+        app.ui.dsWeldSrc = uidropdown(c, 'Items', {'live: weldabilityCheck(S)', 'pipeline CSV: <NAME>_weldability.csv'}, 'ValueChangedFcn', @(~, ~) app.redrawDesignTab(), ...
+            'Tooltip', 'The pipeline CSV also flags tabs within 1 OD of a crowded node (it ran with the tab feet of the CAD export)');
+        app.ui.dsLbl.weld = uilabel(c, 'Text', '', 'FontColor', grey, 'WordWrap', 'on');
+        gb = uigridlayout(b, [1 2]); gb.Layout.Row = 2; gb.ColumnWidth = {'1.2x', '1x'}; gb.Padding = [0 0 0 0];
+        app.ui.dsWeldTable = uitable(gb, 'RowName', {});
+        app.ui.dsWeldAx = uiaxes(gb);
+        % --- Frame members: optimizeFrameMembers (when it exists), meanwhile the beam FE of structure/frameTorsionFE.m
+        [c, b] = app.dsTab(tabs, 'Frame members', {140, 70, 110, '1x'});
+        uibutton(c, 'Text', 'Optimise members', 'FontWeight', 'bold', 'Tooltip', 'R = optimizeFrameMembers(V, car): V = the CAD variable set exported from the design car, S and B (the macro topology); minutes', ...
+            'ButtonPushedFcn', @(~, ~) app.onDsOptimizeMembers());
+        uilabel(c, 'Text', 'Colour by:');
+        app.ui.dsMembersMode = uidropdown(c, 'Items', {'sku', 'ruleClass', 'stress', 'energy'}, 'Value', 'energy', 'ValueChangedFcn', @(~, ~) app.drawDsMembers(), ...
+            'Tooltip', 'Tube SKU, FSAE size class, governing utilisation or torsional strain-energy share (the beam FE has only the energy share)');
+        app.ui.dsLbl.members = uilabel(c, 'Text', '', 'FontColor', grey, 'WordWrap', 'on');
+        gb = uigridlayout(b, [2 2]); gb.Layout.Row = 2; gb.ColumnWidth = {'1x', '1.2x'}; gb.RowHeight = {'1.3x', '1x'}; gb.Padding = [0 0 0 0];
+        app.ui.dsMembersTable = uitable(gb, 'RowName', {}); app.ui.dsMembersTable.Layout.Row = [1 2]; app.ui.dsMembersTable.Layout.Column = 1;
+        app.ui.dsMembersAx = uiaxes(gb); app.ui.dsMembersAx.Layout.Row = 1; app.ui.dsMembersAx.Layout.Column = 2;
+        app.ui.dsSkusAx = uiaxes(gb); app.ui.dsSkusAx.Layout.Row = 2; app.ui.dsSkusAx.Layout.Column = 2;
+        % --- Packaging: chassis/packagingEnvelopes.m keep-out boxes (fuel cell, radiator, electrics, muffler)
+        [c, b] = app.dsTab(tabs, 'Packaging', {50, 270, '1x'});
+        uilabel(c, 'Text', 'Source:');
+        app.ui.dsPkgSrc = uidropdown(c, 'Items', {'live: packagingEnvelopes (~3 s)', 'pipeline CSV: <NAME>_envelopes.csv'}, 'ValueChangedFcn', @(~, ~) app.redrawDesignTab());
+        app.ui.dsLbl.pkg = uilabel(c, 'Text', '', 'FontColor', grey, 'WordWrap', 'on');
+        gb = uigridlayout(b, [2 1]); gb.Layout.Row = 2; gb.RowHeight = {'2x', '1x'}; gb.Padding = [0 0 0 0];
+        app.ui.dsPkgAx = uiaxes(gb);
+        app.ui.dsPkgTable = uitable(gb, 'RowName', {});
+        % --- Unsprung: mass/unsprungModel.m (when it exists) and the car's current unsprung mass / wheel spin inertia
+        [c, b] = app.dsTab(tabs, 'Unsprung', {'1x'});
+        app.ui.dsLbl.unsprung = uilabel(c, 'Text', '', 'FontColor', grey, 'WordWrap', 'on');
+        gb = uigridlayout(b, [1 2]); gb.Layout.Row = 2; gb.ColumnWidth = {'1x', '1.3x'}; gb.Padding = [0 0 0 0];
+        app.ui.dsUnsTable = uitable(gb, 'ColumnName', {'Quantity', 'Value', 'Units'}, 'RowName', {}, 'ColumnWidth', {320, 130, 60});
+        app.ui.dsUnsAx = uiaxes(gb);
+        % --- CAD export: cad/exportFrameVariables.m (the SolidWorks variable file) + the pipeline's tab / mount tables
+        [c, b] = app.dsTab(tabs, 'CAD export', {150, '1x'});
+        uibutton(c, 'Text', 'Export variables...', 'FontWeight', 'bold', 'ButtonPushedFcn', @(~, ~) app.onDsExport(), ...
+            'Tooltip', 'cad/exportFrameVariables(car, S, B, file): every hardpoint and frame station the MR00x SolidWorks macros read ("NAME" = value, mm); link it in Tools > Equations');
+        app.ui.dsLbl.cad = uilabel(c, 'Text', '', 'FontColor', grey, 'WordWrap', 'on');
+        gb = uigridlayout(b, [1 2]); gb.Layout.Row = 2; gb.ColumnWidth = {'1x', '1.6x'}; gb.Padding = [0 0 0 0];
+        app.ui.dsTabTable = uitable(gb, 'RowName', {}, 'Tooltip', 'Tab lengths of the suspension pickups (pass_8_25: 8..25 mm)');
+        app.ui.dsMountTable = uitable(gb, 'RowName', {}, 'Tooltip', 'Every frame mounting point for the CAD (left side; the right mirrors except engine / diff)');
+        app.ui.dsTables = [app.ui.dsPtsTable, app.ui.dsEffTable, app.ui.dsBenchTable, app.ui.dsRulesTable, app.ui.dsWeldTable, ...
+            app.ui.dsMembersTable, app.ui.dsPkgTable, app.ui.dsUnsTable, app.ui.dsTabTable, app.ui.dsMountTable];
+        app.ui.dsAxes = [app.ui.dsPtsAx, app.ui.dsRulesAx, app.ui.dsWeldAx, app.ui.dsMembersAx, app.ui.dsSkusAx, app.ui.dsPkgAx, app.ui.dsUnsAx];
+        app.ui.dsList = struct('label', {}, 'name', {}, 'folder', {});
+    end
+
+    function [c, b] = dsTab(~, tabs, title, widths)
+        % one Design sub-tab: a control row (column widths) above row 2 of b, where the caller puts the body
+        t = uitab(tabs, 'Title', title);
+        b = uigridlayout(t, [2 1]); b.RowHeight = {38, '1x'};
+        c = uigridlayout(b, [1 numel(widths)]); c.ColumnWidth = widths; c.Padding = [0 0 0 0];
+    end
+
+    function scanDesignFolders(app)
+        % reports/<folder>/ holding a <NAME>_layout.mat with S, B and car (MR003 now, MR004 later); keeps the selection
+        root = fullfile(suiteRootDir(), 'reports'); d = dir(root); d = d([d.isdir] & ~startsWith({d.name}, '.'));
+        [~, o] = sort({d.name}); d = d(o);
+        L = struct('label', {}, 'name', {}, 'folder', {});
+        for k = 1:numel(d)
+            f = fullfile(root, d(k).name); m = dir(fullfile(f, '*_layout.mat')); if isempty(m), continue, end
+            nm = d(k).name; if ~any(strcmp({m.name}, [nm '_layout.mat'])), nm = regexprep(m(1).name, '_layout\.mat$', ''); end
+            try w = whos('-file', fullfile(f, [nm '_layout.mat'])); catch, continue, end
+            if ~all(ismember({'S', 'B', 'car'}, {w.name})), continue, end     % a design layout, not e.g. a mass-layout study
+            L(end+1) = struct('label', d(k).name, 'name', nm, 'folder', f); %#ok<AGROW>
+        end
+        prev = app.ui.dsFolder.Value; app.ui.dsList = L;
+        if isempty(L)
+            app.ui.dsFolder.Items = {'(none)'}; app.resetDesign(0);
+            app.ui.dsInfo.Text = 'No design folder: no reports/<NAME>/<NAME>_layout.mat holding S, B and car.'; return
+        end
+        app.ui.dsFolder.Items = {L.label};
+        k = find(strcmp({L.label}, prev), 1); if isempty(k), k = numel(L); end    % default: the newest iteration
+        app.ui.dsFolder.Value = L(k).label; app.resetDesign(k);
+    end
+
+    function resetDesign(app, k)
+        % select design folder k of app.ui.dsList (0 = none) and clear every sub-tab; each recomputes when next opened
+        keys = FSAE_SimSuite.dsTabList();
+        D = struct('folder', '', 'name', '', 'L', [], 'car', [], 'carSrc', '', 'points', [], 'rules', [], 'weld', [], ...
+            'fe', [], 'members', [], 'pkg', [], 'U', [], 'vizErrors', {{}}, 'drawn', struct(), 'status', struct());
+        for j = 1:numel(keys), D.drawn.(keys{j}) = false; D.status.(keys{j}) = ''; app.ui.dsLbl.(keys{j}).Text = ''; end
+        if k > 0, D.folder = app.ui.dsList(k).folder; D.name = app.ui.dsList(k).name; end
+        app.design = D;
+        for h = app.ui.dsTables, h.Data = []; end
+        for a = app.ui.dsAxes, cla(a, 'reset'); end
+        if k > 0
+            app.ui.dsInfo.Text = sprintf('reports/%s/%s_layout.mat (S stations, B base layout, car). Each sub-tab loads and computes when it is first opened.', app.ui.dsList(k).label, D.name);
+            app.setStatus(sprintf('Design folder: reports/%s', app.ui.dsList(k).label));
+        end
+    end
+
+    function onDesignFolder(app, label)
+        k = find(strcmp({app.ui.dsList.label}, label), 1); if isempty(k), return, end
+        app.resetDesign(k); app.onDesignTab();
+    end
+
+    function onDesignReload(app)
+        app.design = []; app.onDesignTab();                % rescans reports/ (keeps the folder when it still exists)
+    end
+
+    function showDesignTab(app, title)
+        % open a Design sub-tab by its title (scripts / tests: setting SelectedTab alone fires no callback)
+        if ~strcmp(app.nav.Value, 'Design'), app.showPage('Design'); end
+        t = app.ui.dsTabs.Children(strcmp({app.ui.dsTabs.Children.Title}, title));
+        app.ui.dsTabs.SelectedTab = t(1); app.onDesignTab();
+    end
+
+    function onDesignTab(app)
+        % the selected sub-tab is opened: load / compute it once per design folder (again after an error)
+        if isempty(app.design), app.scanDesignFolders(); end
+        k = app.dsKey();
+        if isempty(app.design.folder), app.dsMsg(k, 'No design folder: no reports/<NAME>/<NAME>_layout.mat holding S, B and car.', 'error'); return, end
+        if app.design.drawn.(k), return, end
+        drawnow;                                            % a newly shown tab has no size until it is drawn
+        app.design.status.(k) = '';
+        switch k
+            case 'points',   app.refreshDsPoints();
+            case 'rules',    app.refreshDsRules();
+            case 'weld',     app.refreshDsWeld();
+            case 'members',  app.refreshDsMembers();
+            case 'pkg',      app.refreshDsPkg();
+            case 'unsprung', app.refreshDsUnsprung();
+            case 'cad',      app.refreshDsCad();
+        end
+        app.design.drawn.(k) = ~strcmp(app.design.status.(k), 'error');
+    end
+
+    function redrawDesignTab(app)
+        % a control of the open sub-tab changed: compute it again
+        if isempty(app.design), return, end
+        app.design.drawn.(app.dsKey()) = false; app.onDesignTab();
+    end
+
+    function k = dsKey(app)
+        [keys, titles] = FSAE_SimSuite.dsTabList(); k = keys{strcmp(titles, app.ui.dsTabs.SelectedTab.Title)};
+    end
+
+    function f = dsFile(app, suffix)
+        f = fullfile(app.design.folder, [app.design.name suffix]);
+    end
+
+    function dsMsg(app, k, msg, status)
+        % the visible message of Design sub-tab k (an error also goes to the status bar); status 'ok' | 'pending' | 'error'
+        if nargin < 4, status = 'ok'; end
+        cols = struct('ok', [0.6 0.65 0.72], 'pending', [0.95 0.78 0.25], 'error', [1 0.6 0.4]);
+        lbl = app.ui.dsLbl.(k); lbl.Text = msg; lbl.Tooltip = msg; lbl.FontColor = cols.(status);
+        if ~isempty(app.design), app.design.status.(k) = status; end
+        if strcmp(status, 'error'), app.setStatus(['Design: ' msg]); end
+    end
+
+    function L = dsLayout(app, k)
+        % <NAME>_layout.mat (S frame stations, B base layout, car), loaded once per folder
+        L = app.design.L; if ~isempty(L), return, end
+        f = app.dsFile('_layout.mat');
+        try
+            L = load(f, 'S', 'B', 'car');
+            if ~isfield(L, 'S') || ~isstruct(L.S), error('FSAE:design', 'no frame stations S in the file'); end
+        catch ME
+            app.dsMsg(k, sprintf('Cannot load %s: %s', f, ME.message), 'error'); L = []; return
+        end
+        app.design.L = L;
+    end
+
+    function car = designCar(app, k)
+        % the designed car: car<NAME>() when the suite has it, else the car saved in <NAME>_layout.mat (built once)
+        car = app.design.car; if ~isempty(car), return, end
+        fn = ['car' app.design.name]; src = '';
+        if exist(fn, 'file') == 2
+            car = app.dsRun(@(prog) app.buildDesignCar(prog, fn), ['Design car: ' fn '()']);
+            if ~isempty(car), src = [fn '()']; else, src = sprintf(' (%s() failed)', fn); end
+        end
+        if isempty(car)
+            L = app.dsLayout(k); if isempty(L), return, end
+            if ~isfield(L, 'car'), app.dsMsg(k, sprintf('No car in %s_layout.mat', app.design.name), 'error'); return, end
+            car = L.car; src = sprintf('%s_layout.mat car "%s"%s', app.design.name, getfield_or(getfield_or(car, 'meta', struct()), 'name', '?'), src);
+        end
+        app.design.car = car; app.design.carSrc = src;
+    end
+
+    function out = dsRun(app, fn, ttl)
+        % runWithProgress, or a plain call when the window is hidden (tests): uiprogressdlg / uialert need a visible figure
+        if app.fig.Visible == "on", out = app.runWithProgress(fn, ttl); return, end
+        try
+            out = fn(@(~, ~) []);
+        catch ME
+            app.setStatus(['Error: ' ME.message]); out = [];
+        end
+    end
+
+    function car = buildDesignCar(~, prog, fn)
+        prog(0.1, [fn '(): layout + designed geometry']); car = feval(fn); prog(1, 'Done');
+    end
+
+    function ok = designViz(app, name, ax, varargin)
+        % draw with viz/app/<name>.m when it exists, else "viz pending" in the axes (the dashboards are written
+        % separately: the page works before and after they land); a viz error is shown in the axes, not raised
+        ok = false;
+        if exist(name, 'file') ~= 2, app.axesNote(ax, sprintf('%s: viz pending', name)); return, end
+        try
+            cla(ax, 'reset'); feval(name, ax, varargin{:}); ok = true;
+        catch ME
+            app.axesNote(ax, sprintf('%s failed: %s', name, ME.message));
+            if ~isempty(app.design), app.design.vizErrors{end+1} = sprintf('%s: %s', name, ME.message); end
+        end
+    end
+
+    function axesNote(~, ax, msg)
+        cla(ax, 'reset'); ax.XTick = []; ax.YTick = []; ax.Box = 'on';      % reset also deletes a legend / colorbar
+        text(ax, 0.5, 0.5, msg, 'Units', 'normalized', 'HorizontalAlignment', 'center', 'Color', [0.6 0.65 0.72], 'Interpreter', 'none', 'FontSize', 12);
+    end
+
+    % --- Points
+    function refreshDsPoints(app)
+        D = app.design; notes = {}; st = 'ok';
+        Pt = struct('T', nan(1, 4), 'Tmin', nan(1, 4), 'src', 'No times', 'endTotal_s', NaN, 'fuel_kg', NaN, 'EFmin', NaN, ...
+            'effSrc', 'type them: stage5.mat not in the folder yet', 'notes', {{}}, 'status', 'ok');
+        try
+            J = load(fullfile(D.folder, 'stage1j.mat'));
+            Pt.Tmin = reshape(J.Tmin, 1, 4);
+            if isfield(J, 'T3'), Pt.T = reshape(J.T3, 1, 4); Pt.src = 'Times: stage1j.mat T3 (the stage-1 pick)'; else, Pt.src = 'stage1j.mat has no T3: type the times'; end
+        catch ME
+            notes{end+1} = ['stage1j.mat: ' ME.message]; st = 'error';
+        end
+        f5 = fullfile(D.folder, 'stage5.mat');                % optional (tests/dev/dev_mr003_stage5.m): a note when it does not fit
+        if isfile(f5)
+            try
+                E = load(f5, 'EFmin', 'X0');
+                Pt.EFmin = E.EFmin; Pt.endTotal_s = E.X0.Tend_total_s; Pt.fuel_kg = E.X0.fuel_kg; Pt.effSrc = 'stage5.mat EFmin and X0 (baseline gearing)';
+            catch ME
+                notes{end+1} = ['stage5.mat: ' ME.message];
+            end
+        end
+        try
+            app.ui.dsBenchTable.Data = readtable(app.dsFile('_benchmark.csv'), 'TextType', 'char');
+        catch ME
+            app.ui.dsBenchTable.Data = []; notes{end+1} = sprintf('%s_benchmark.csv: %s', D.name, ME.message); st = 'error';
+        end
+        Pt.notes = notes; Pt.status = st; app.design.points = Pt;
+        app.drawDsPoints();
+    end
+
+    function drawDsPoints(app)
+        if isempty(app.design) || isempty(app.design.points), return, end
+        Pt = app.design.points;
+        [~, per] = fsScore2027(Pt.T, Pt.Tmin); per(~isfinite(Pt.T)) = NaN; P = sum(per);   % a missing time is not Pmin
+        [Pm, mx] = fsScore2027(Pt.Tmin, Pt.Tmin);                                           % at Tmin each event scores its Pmax
+        eff = NaN; EF = NaN;
+        if all(isfinite([Pt.endTotal_s, Pt.fuel_kg, Pt.EFmin])), [eff, EF] = fsEfficiency2027(Pt.endTotal_s, Pt.fuel_kg, Pt.EFmin); end
+        tot = P; if isfinite(eff), tot = P + eff; end
+        rows = [{'Acceleration'; 'Skidpad'; 'Autocross'; 'Endurance (lap)'}, num2cell(Pt.T'), num2cell(Pt.Tmin'), num2cell(Pt.T' ./ Pt.Tmin'), num2cell(per'), num2cell(mx')];
+        app.ui.dsPtsTable.Data = [rows; {'Efficiency (D 9.4)', [], [], [], eff, 75}; {'Total', [], [], [], tot, Pm + 75}];
+        app.ui.dsEffTable.Data = {'Endurance driving time (total)', Pt.endTotal_s, 's'; 'Fuel used (corrected)', Pt.fuel_kg, 'kg'
+            'Field best EF (EFmin)', Pt.EFmin, 's^2 kg'; 'EF = T^2 E', EF, 's^2 kg'; 'Efficiency points', eff, 'of 75'};
+        if isfinite(eff), es = sprintf('%.1f', eff); effS = struct('points', eff, 'EF', EF, 'EFmin', Pt.EFmin); else, es = 'pending'; effS = []; end
+        msg = sprintf('%s. FS 2027 dynamic points %.1f of %.0f, Efficiency %s of 75 (inputs: %s).', Pt.src, P, Pm, es, Pt.effSrc);
+        if ~isempty(Pt.notes), msg = [msg ' ' strjoin(Pt.notes, ' | ')]; end
+        app.dsMsg('points', msg, Pt.status);
+        app.designViz('vizFsPoints', app.ui.dsPtsAx, per, effS);            % effS = [] when Efficiency is not scored
+    end
+
+    function onDsPointsEdit(app, src, ev)
+        k = ev.Indices(1); v = ev.NewData; if ischar(v) || isstring(v), v = str2double(v); end
+        if k > 4 || isempty(v) || ~isfinite(v) || v <= 0, src.Data{k, ev.Indices(2)} = ev.PreviousData; return, end
+        app.design.points.T(k) = v; app.drawDsPoints();
+        app.setStatus(sprintf('Design > Points: %s time %.3f s', src.Data{k, 1}, v));
+    end
+
+    function onDsEffEdit(app, src, ev)
+        k = ev.Indices(1); v = ev.NewData; if ischar(v) || isstring(v), v = str2double(v); end
+        f = {'endTotal_s', 'fuel_kg', 'EFmin'};
+        if k > 3 || isempty(v) || ~isfinite(v) || v <= 0, src.Data{k, ev.Indices(2)} = ev.PreviousData; return, end
+        app.design.points.(f{k}) = v; app.design.points.effSrc = 'edited'; app.drawDsPoints();
+    end
+
+    % --- Frame rules
+    function refreshDsRules(app)
+        live = startsWith(app.ui.dsRulesSrc.Value, 'live'); app.ui.dsRulesTol.Enable = live;
+        if live
+            L = app.dsLayout('rules'); if isempty(L), return, end
+            tol = logical(app.ui.dsRulesTol.Value);
+            try
+                if tol, R = checkFrameRules(L.S); else, R = checkFrameRules(L.S, struct('tolerance', false)); end
+            catch ME
+                app.dsMsg('rules', ['checkFrameRules failed: ' ME.message], 'error'); return
+            end
+            T = R.table; src = sprintf('Live checkFrameRules(S), build tolerance %s', ternary(tol, 'ON', 'OFF'));
+        else
+            f = app.dsFile('_frame_rules.csv');
+            try
+                o = detectImportOptions(f, 'TextType', 'char'); o = setvartype(o, intersect({'limit', 'sense', 'note'}, o.VariableNames), 'char');
+                T = readtable(f, o); T.pass = logical(T.pass);
+            catch ME
+                app.dsMsg('rules', sprintf('Cannot read %s: %s', f, ME.message), 'error'); return
+            end
+            src = sprintf('%s_frame_rules.csv (pipeline record, run with the cockpit obstacles)', app.design.name);
+        end
+        app.design.rules = T; app.ui.dsRulesTable.Data = T;
+        removeStyle(app.ui.dsRulesTable);
+        bad = find(~T.pass); if ~isempty(bad), addStyle(app.ui.dsRulesTable, uistyle('BackgroundColor', [0.55 0.15 0.15]), 'row', bad); end
+        app.dsMsg('rules', sprintf('%s: %d rows, %d FAIL. A row passes when its value clears the limit + margin (design margin + build tolerance).', src, height(T), numel(bad)));
+        app.designViz('vizRuleMargins', app.ui.dsRulesAx, T);
+    end
+
+    % --- Weldability
+    function refreshDsWeld(app)
+        live = startsWith(app.ui.dsWeldSrc.Value, 'live'); L = [];
+        if live
+            L = app.dsLayout('weld'); if isempty(L), return, end
+            try
+                W = weldabilityCheck(L.S);
+            catch ME
+                app.dsMsg('weld', ['weldabilityCheck failed: ' ME.message], 'error'); return
+            end
+            src = 'Live weldabilityCheck(S) (node angles, tubes per node, bend radii; the tab flags are in the pipeline CSV)';
+        else
+            f = app.dsFile('_weldability.csv');
+            try
+                W = readtable(f, 'TextType', 'char');
+            catch ME
+                app.dsMsg('weld', sprintf('Cannot read %s: %s', f, ME.message), 'error'); return
+            end
+            src = sprintf('%s_weldability.csv (pipeline record, incl. tab-near-node flags)', app.design.name);
+            if ~isempty(app.design.L), L = app.design.L; elseif isfile(app.dsFile('_layout.mat')), L = app.dsLayout('weld'); end
+        end
+        app.design.weld = W; app.ui.dsWeldTable.Data = W;
+        app.dsMsg('weld', sprintf('%s: %d flags at %d nodes. REPORT ONLY - never a constraint.', src, height(W), numel(unique(W.node))));
+        if isempty(L), app.axesNote(app.ui.dsWeldAx, 'no frame stations (layout not loaded)'); else, app.designViz('vizWeldFlags', app.ui.dsWeldAx, L.S, W); end
+    end
+
+    % --- Frame members
+    function refreshDsMembers(app)
+        L = app.dsLayout('members'); if isempty(L), return, end
+        if isempty(app.design.members)
+            try
+                app.design.fe = frameTorsionFE(L.S);
+            catch ME
+                app.dsMsg('members', ['frameTorsionFE failed: ' ME.message], 'error'); return
+            end
+        end
+        app.drawDsMembers();
+    end
+
+    function drawDsMembers(app)
+        if isempty(app.design), return, end
+        R = app.design.members; T = app.design.fe; mode = app.ui.dsMembersMode.Value;
+        if ~isempty(R)
+            if isfield(R, 'members') && istable(R.members), app.ui.dsMembersTable.Data = FSAE_SimSuite.uiTable(R.members); n = height(R.members); else, n = NaN; end
+            app.dsMsg('members', sprintf('optimizeFrameMembers(V, car) on %s: %d members, tube mass %.1f kg, K %.0f N m/deg.', ...
+                app.design.carSrc, n, getfield_or(R, 'mass_kg', NaN), getfield_or(R, 'K_NmPerDeg', NaN)));
+            app.designViz('vizFrameMembers', app.ui.dsMembersAx, R, mode); app.designViz('vizFrameSkus', app.ui.dsSkusAx, R);
+        elseif ~isempty(T)
+            app.ui.dsMembersTable.Data = T.members;
+            if exist('optimizeFrameMembers', 'file') == 2, opt = 'Optimise members sizes every tube'; st = 'ok'; else, opt = 'optimizeFrameMembers: pending (not on the path yet)'; st = 'pending'; end
+            app.dsMsg('members', sprintf('Beam FE of the stations (structure/frameTorsionFE.m): K = %.0f N m/deg, tube mass %.1f kg, %d members. %s.', ...
+                T.K_NmPerDeg, T.mass_kg, height(T.members), opt), st);
+            app.designViz('vizFrameMembers', app.ui.dsMembersAx, T, mode);       % the FE result carries X / E / lab / members.energyShare
+            app.axesNote(app.ui.dsSkusAx, 'Tube SKUs: after Optimise members (optimizeFrameMembers)');
+        end
+    end
+
+    function onDsOptimizeMembers(app)
+        if isempty(app.design) || isempty(app.design.folder), return, end
+        if exist('optimizeFrameMembers', 'file') ~= 2
+            app.dsMsg('members', 'optimizeFrameMembers: pending - not on the path yet. The beam-FE view (frameTorsionFE) is shown meanwhile.', 'pending'); return
+        end
+        L = app.dsLayout('members'); if isempty(L), return, end
+        dc = app.designCar('members'); if isempty(dc), return, end
+        R = app.dsRun(@(prog) app.runDsMembers(prog, L, dc), 'Frame member optimizer (optimizeFrameMembers)');
+        if isempty(R), return, end
+        app.design.members = R; app.ui.dsMembersMode.Value = 'sku'; app.drawDsMembers();
+    end
+
+    function R = runDsMembers(~, prog, L, dc)
+        % optimizeFrameMembers works on the CAD variable set (structure/frameMacroModel): export it from the design car, S and B
+        prog(0.05, 'CAD variable set (exportFrameVariables)'); f = [tempname '.txt']; c = onCleanup(@() deleteIfFile(f));
+        X = exportFrameVariables(dc, L.S, L.B, f);
+        prog(0.15, 'optimizeFrameMembers(V, car)'); R = optimizeFrameMembers(X.vars, dc); prog(1, 'Done');
+    end
+
+    % --- Packaging
+    function refreshDsPkg(app)
+        live = startsWith(app.ui.dsPkgSrc.Value, 'live');
+        L = app.dsLayout('pkg'); if isempty(L), return, end
+        if live
+            dc = app.designCar('pkg'); if isempty(dc), return, end
+            mt = []; note = ''; st = 'ok';
+            try
+                mt = readtable(app.dsFile('_mass_table.csv'), 'TextType', 'char');
+            catch ME
+                note = sprintf(' Mass table not read (%s): the envelopes start from packagingEnvelopes'' default CoMs.', ME.message); st = 'error';
+            end
+            out = app.dsRun(@(prog) app.runDsPkg(prog, L.S, dc, mt), 'Packaging envelopes (chassis/packagingEnvelopes.m)');
+            if isempty(out), app.dsMsg('pkg', 'packagingEnvelopes did not finish (see the status bar).', 'error'); return, end
+            P = out.P;
+            msg = sprintf('Live packagingEnvelopes(S, car, massTable) with %s: %d envelopes, %d without free space; free volume behind the firewall %.1f L.%s', ...
+                app.design.carSrc, height(P), nnz(any(isnan(P.lo), 2)), out.info.freeBehindFW_L, note);
+        else
+            f = app.dsFile('_envelopes.csv'); st = 'ok';
+            if ~isfile(f)
+                app.ui.dsPkgTable.Data = []; app.axesNote(app.ui.dsPkgAx, 'no envelopes CSV yet');
+                app.dsMsg('pkg', sprintf('%s does not exist yet (tests/dev/dev_mr003_envelopes.m writes it): use the live source.', f), 'pending'); return
+            end
+            try
+                P = envelopesFromCsv(readtable(f, 'TextType', 'char'));
+            catch ME
+                app.dsMsg('pkg', sprintf('Cannot read %s: %s', f, ME.message), 'error'); return
+            end
+            msg = sprintf('%s_envelopes.csv (pipeline record): %d envelopes, %d without free space.', app.design.name, height(P), nnz(any(isnan(P.lo), 2)));
+        end
+        app.design.pkg = P; app.ui.dsPkgTable.Data = FSAE_SimSuite.uiTable(P);
+        app.dsMsg('pkg', msg, st);
+        app.designViz('vizPackaging', app.ui.dsPkgAx, L.S, P);
+    end
+
+    function out = runDsPkg(~, prog, S, car, mt)
+        prog(0.1, 'Voxel grid, obstacles, placement (~3 s)'); [P, info] = packagingEnvelopes(S, car, struct('massTable', mt)); prog(1, 'Done');
+        out = struct('P', P, 'info', info);
+    end
+
+    % --- Unsprung
+    function refreshDsUnsprung(app)
+        dc = app.designCar('unsprung'); if isempty(dc), return, end
+        m = dc.mass;
+        rows = {'Unsprung mass per corner (car.mass.unsprungPerCorner_kg)', app.fmt(getfield_or(m, 'unsprungPerCorner_kg', NaN)), 'kg'
+            'Wheel assembly spin inertia (car.mass.wheelInertia_kgm2)', app.fmt(getfield_or(m, 'wheelInertia_kgm2', NaN)), 'kg m^2'};
+        app.ui.dsUnsTable.Data = rows; src = sprintf('Car: %s.', app.design.carSrc);
+        if exist('unsprungModel', 'file') ~= 2
+            app.design.U = [];
+            app.dsMsg('unsprung', [src ' unsprungModel: pending (not on the path yet) - the car''s current values are shown.'], 'pending');
+            app.axesNote(app.ui.dsUnsAx, 'unsprungModel: pending'); return
+        end
+        try
+            U = unsprungModel(dc);
+        catch ME
+            app.dsMsg('unsprung', [src ' unsprungModel failed: ' ME.message], 'error'); return
+        end
+        app.design.U = U; app.ui.dsUnsTable.Data = [rows; structRows(U); cornerRows(U)];
+        app.dsMsg('unsprung', [src ' Rows 1-2: the car as it stands; U.*: unsprungModel(car), built up from the parts (vizUnsprung: by component).']);
+        app.designViz('vizUnsprung', app.ui.dsUnsAx, U);
+    end
+
+    % --- CAD export
+    function refreshDsCad(app)
+        notes = {}; tbls = {'_tab_lengths.csv', app.ui.dsTabTable; '_mounting_points.csv', app.ui.dsMountTable};
+        for k = 1:size(tbls, 1)
+            f = app.dsFile(tbls{k, 1}); h = tbls{k, 2};
+            try
+                h.Data = readtable(f, 'TextType', 'char');
+            catch ME
+                h.Data = []; notes{end+1} = sprintf('Cannot read %s: %s', f, ME.message); %#ok<AGROW>
+            end
+        end
+        app.styleDsTabs();
+        if isempty(notes)
+            app.dsMsg('cad', sprintf('%s_tab_lengths.csv and %s_mounting_points.csv (pipeline record). Export writes the SolidWorks variable file from the design car, S and B.', app.design.name, app.design.name));
+        else
+            app.dsMsg('cad', strjoin(notes, ' | '), 'error');
+        end
+    end
+
+    function styleDsTabs(app)
+        t = app.ui.dsTabTable; removeStyle(t);
+        if istable(t.Data) && ismember('pass_8_25', t.Data.Properties.VariableNames)
+            bad = find(~t.Data.pass_8_25); if ~isempty(bad), addStyle(t, uistyle('BackgroundColor', [0.55 0.15 0.15]), 'row', bad); end
+        end
+    end
+
+    function onDsExport(app, file)
+        % cad/exportFrameVariables: the one SolidWorks variable file of the iteration; file = a path skips the dialog
+        if isempty(app.design) || isempty(app.design.folder), return, end
+        if nargin < 2 || isempty(file)
+            [f, pth] = uiputfile('*.txt', 'SolidWorks variable file', sprintf('%s_variables_%s.txt', app.design.name, char(datetime('now', 'Format', 'yyyy-MM-dd'))));
+            if isequal(f, 0), return, end
+            file = fullfile(pth, f);
+        end
+        L = app.dsLayout('cad'); if isempty(L), return, end
+        if ~isfield(L, 'B'), app.dsMsg('cad', sprintf('No base layout B in %s_layout.mat', app.design.name), 'error'); return, end
+        dc = app.designCar('cad'); if isempty(dc), return, end
+        try
+            out = exportFrameVariables(dc, L.S, L.B, file);
+        catch ME
+            app.dsMsg('cad', ['exportFrameVariables failed: ' ME.message], 'error'); if app.fig.Visible == "on", uialert(app.fig, ME.message, 'Export failed'); end; return
+        end
+        app.ui.dsTabTable.Data = out.tabs(:, {'pickup', 'tube', 'tab_mm', 'pass_8_25'}); app.styleDsTabs();
+        app.dsMsg('cad', sprintf('Wrote %s: %d variables from %s, S and B. Tab lengths: this export; mounting points: the pipeline CSV.', out.file, out.n, app.design.carSrc));
+        app.setStatus(['SolidWorks variable file written: ' out.file]);
+    end
+
     %% -------------------------------------------------------------- Rules
     function buildRulesPage(app)
         p = app.pages.rules;
@@ -1576,6 +2116,21 @@ methods (Static)
     function s = passStr(ok)
         if ok, s = 'PASS'; else, s = 'FAIL'; end
     end
+    function [keys, titles] = dsTabList()
+        % the Design page's sub-tabs: state keys (app.design.drawn / status) and tab titles
+        keys = {'points', 'rules', 'weld', 'members', 'pkg', 'unsprung', 'cad'};
+        titles = {'Points', 'Frame rules', 'Weldability', 'Frame members', 'Packaging', 'Unsprung', 'CAD export'};
+    end
+    function T = uiTable(T)
+        % a table a uitable can show: each multi-column numeric variable becomes one text column '[x y z]'
+        for v = T.Properties.VariableNames
+            x = T.(v{1});
+            if (isnumeric(x) || islogical(x)) && size(x, 2) > 1
+                s = cell(size(x, 1), 1); for r = 1:size(x, 1), s{r} = mat2str(x(r, :), 4); end
+                T.(v{1}) = s;
+            end
+        end
+    end
 end
 end
 
@@ -1599,4 +2154,42 @@ end
 
 function v = ternary(c, a, b)
 if c, v = a; else, v = b; end
+end
+
+function P = envelopesFromCsv(C)
+% chassis/packagingEnvelopes' table P from <NAME>_envelopes.csv (writetable split each 1 x 3 column into _1 .. _3)
+g = @(n) C{:, strcat(n, {'_1', '_2', '_3'})};
+P = table(C.name, g('size_mm'), g('centre'), g('lo'), g('hi'), g('massTableCoM'), C.shift_mm, C.region, C.basis, ...
+    'VariableNames', {'name', 'size_mm', 'centre', 'lo', 'hi', 'comMassTable', 'shift_mm', 'region', 'note'});
+end
+
+function rows = structRows(U)
+% the scalar / short-vector / text fields of a result struct as {name, value, units} rows (units from the _suffix)
+rows = cell(0, 3);
+if ~isstruct(U) || isempty(U), return, end
+for f = fieldnames(U)'
+    x = U(1).(f{1});
+    if (isnumeric(x) || islogical(x)) && ~isempty(x) && numel(x) <= 6, s = FSAE_SimSuite.fmt(x);
+    elseif ischar(x) || (isstring(x) && isscalar(x)), s = char(x);
+    else, continue
+    end
+    u = regexp(f{1}, '_(\w+)$', 'tokens', 'once'); if isempty(u), u = {''}; end
+    rows(end+1, :) = {['U.' f{1}], s, u{1}}; %#ok<AGROW>
+end
+end
+
+function rows = cornerRows(U)
+% one {name, value, units} row per corner of an unsprungModel result: mass / spin inertia / CG height
+rows = cell(0, 3);
+if ~isstruct(U) || ~isfield(U, 'corner'), return, end
+nm = {'FL', 'FR', 'RL', 'RR'};
+for k = 1:numel(U.corner)
+    c = U.corner(k); n = getfield_or(c, 'name', nm{min(k, 4)}); if isempty(n), n = nm{min(k, 4)}; end
+    rows(end+1, :) = {sprintf('U.corner %s: mass / spin inertia / CG height', n), sprintf('%.2f / %.3f / %.3f', ...
+        getfield_or(c, 'mass_kg', NaN), getfield_or(c, 'wheelInertia_kgm2', NaN), getfield_or(c, 'cgHeight_m', NaN)), 'kg / kg m^2 / m'}; %#ok<AGROW>
+end
+end
+
+function deleteIfFile(f)
+if isfile(f), delete(f); end
 end
