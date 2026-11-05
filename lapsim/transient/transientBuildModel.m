@@ -167,6 +167,22 @@ M.maxSteerKinematic = deg2rad(d.maxSteerOuter_deg);    % what the rack can actua
 M.maxSteer = deg2rad(max(d.maxSteerOuter_deg, 20));    % driver limit: floor of 20 deg so the model itself can be validated
                                                        % (transientLapSim opts.maxSteer_deg overrides; res reports if the kinematic limit was exceeded)
 M.maxSteerRate = deg2rad(600);
+% Ackermann (5 Nov 2026, MR002F - team: steering must count in the scoring because a human drives the car). Until now
+% both front wheels took the same road-wheel angle (parallel steer). The front corner's own rack-to-toe grid
+% (carDerive: left-wheel toe at rack -half, -half/2, 0, +half/2, +half) gives each wheel's steer, + = left turn:
+%   left  dL(r) = toeL(r) - toeL(0)           right  dR(r) = -(toeL(-r) - toeL(0))   (mirror)
+% The driver's command delta is the MEAN front road-wheel angle (dL + dR)/2; ackTab holds each wheel's departure from
+% it (dL - delta, dR - delta) on a uniform delta grid for lut1m. Parallel steer (zeros) when the grid failed to solve.
+M.ackGrid0 = 0; M.ackGridD = 1; M.ackTab = zeros(2, 2);
+tl = getfield_or(d, 'steerToeLeftGrid_deg', []);
+if numel(tl) == 5 && all(isfinite(tl))
+    t0 = tl(3); dL = tl - t0; dR = -(fliplr(tl) - t0); dm = (dL + dR) / 2;
+    if all(diff(dm) > 0) || all(diff(dm) < 0)
+        [dms, o] = sort(dm); g = linspace(dms(1), dms(end), 41);
+        DL = interp1(dms, dL(o) - dms, g, 'pchip'); DR = interp1(dms, dR(o) - dms, g, 'pchip');
+        M.ackGrid0 = g(1) * pi/180; M.ackGridD = (g(2) - g(1)) * pi/180; M.ackTab = [DL(:) DR(:)] * pi/180;
+    end
+end
 M.vMin = 0.5;                                          % m/s floor for slip definitions
 % ---- elastokinematic compliance (hp.compliance, PLACEHOLDER zeros until measured) ----
 % per-wheel: toe (toe-out positive) / camber (SAE) change per N of OUTBOARD

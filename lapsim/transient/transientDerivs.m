@@ -99,7 +99,8 @@ camCh = lut1m(M.trvGrid0, M.trvGridD, M.camTab, trvMm);
 FyOut = sg .* FyLag;
 toe = toe + M.compToeFy .* FyOut;
 camCh = camCh + M.compCamFy .* FyOut;
-dlt = [delta delta 0 0] + sg .* (toe * pi/180);
+ack = lut1m(M.ackGrid0, M.ackGridD, M.ackTab, [delta delta]);   % per-wheel Ackermann departure (transientBuildModel)
+dlt = [delta + ack(1), delta + ack(2), 0, 0] + sg .* (toe * pi/180);
 gam = camCh + sg .* rf * (phi * 180/pi);                   % camber to ground [deg], SAE per-wheel sign (axle roll = body roll x frame factor)
 Vx0 = u - yi * r;  Vy0 = v + xi * r;
 cd = cos(dlt); sd = sin(dlt);

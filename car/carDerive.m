@@ -157,6 +157,8 @@ half = car.steering.rackTravel_mm / 2;
 gS = runSteerBumpGrid(hpF, dF, 0, [-half, -half/2, 0, half/2, half]);
 d.steerAtFullRack_deg = gS.toeDeg([1 3 5]);       % left wheel toe at rack = [-half 0 +half] (NaN = solve failed)
 d.steerAtHalfRack_deg = gS.toeDeg([2 4]);
+% the whole 5-point left-wheel toe vs rack grid (5 Nov 2026): the 7-DOF builds its per-wheel (Ackermann) steer from it
+d.steerToeLeftGrid_deg = gS.toeDeg(:)'; d.steerRackGrid_mm = [-half, -half/2, 0, half/2, half];
 d.steerFullLockConverged = all(gS.converged([1 5]));
 % relative to rack 0: the left wheel toed IN is the OUTER wheel of the turn,
 % toed OUT the inner wheel (2026-10-05 review fix: max|toe| reported the
@@ -208,6 +210,7 @@ function key = carDerivedKey(car)
 [hpF, hpR] = carHardpoints(car);
 k = struct();
 k.hpF = hpF; k.hpR = hpR;
+k.schema = 'steerGrid-20261105';   % bump when carDerive adds fields (5 Nov 2026: steerToeLeftGrid_deg for the 7-DOF Ackermann)
 k.springs = [car.setup.springRateFront_Npmm, car.setup.springRateRear_Npmm, ...
              car.setup.arbFront_NmPerDeg, car.setup.arbRear_NmPerDeg];
 k.damper = [car.setup.damper.stroke_mm, car.setup.rideHeightCompressionFrac, car.setup.designWheelTravel_mm];
