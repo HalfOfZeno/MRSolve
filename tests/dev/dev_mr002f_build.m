@@ -25,7 +25,12 @@ try, p = gcp('nocreate'); if isempty(p), parpool('Processes', min(4, n)); end, c
 P = nan(n, 1); HF = {hF(iF).hp}; HR = {hR(iR).hp};
 parfor i = 1:n, P(i) = mr005fScore(mr005fSetFront(car0, HF{i}, HR{i})); end
 for i = 1:n, fprintf('%-28s + %-28s feasible %d  %.2f FS pts\n', Fs(iF(i)).name, Rs(iR(i)).name, feas(i), P(i)); end
-[~, o] = sortrows([~feas, -P]); b = o(1);
+% 5 Nov (team): Ackermann must sit in its band (opt/kinematicTargets [50 100] %, solver tolerance 5) - fronts outside it
+% only win when no front is inside
+ack = arrayfun(@(k) hF(k).d1.ackermann, 1:numel(hF))'; ackErr = max(45 - ack, 0) + max(ack - 105, 0);
+for k = 1:numel(hF), fprintf('%-30s Ackermann %.1f %%, roll camber %.3f, RC %.1f, trail %.1f, caster %.2f, scrub %.1f\n', Fs(k).name, ack(k), hF(k).d1.rollCamber, hF(k).d1.rcHeight, hF(k).d1.trail, hF(k).d1.caster, hF(k).d1.scrub); end
+ackBad = ackErr(iF) > min(ackErr) + 1e-6;
+[~, o] = sortrows([~feas, ackBad, -P]); b = o(1);
 car = mr005fSetFront(car0, HF{b}, HR{b}); pts = P(b);
 fprintf('PICK %s + %s: %.2f FS pts (MR002E on the same scorer: 365.63)\n', Fs(iF(b)).name, Rs(iR(b)).name, pts);
 end
@@ -45,6 +50,9 @@ for k = 1:size(host, 1), nm = host{k, 1}; V.([nm '_TFX']) = V.([nm '_X']); V.([n
 V.RTLI_TFX = V.RTLI_X; V.RTLI_TFY = V.RTLI_Y - (tabMid + r); V.RTLI_TFZ = V.RTLI_Z;
 V.TRI_TFX = V.TRI_X - (tabMid + r); V.TRI_TFY = V.TRI_Y; V.TRI_TFZ = V.TRI_Z; V.RACK_LAT_X = V.TRI_TFX; V.RACK_LAT_Z = V.TRI_Z;
 for nm = {'FBCP', 'FRP1', 'FRP2', 'FDCP'}, V.([nm{1} '_TFX']) = V.([nm{1} '_X']); V.([nm{1} '_TFY']) = V.([nm{1} '_Y']); V.([nm{1} '_TFZ']) = V.([nm{1} '_Z']) + tabMid + r; end
+for nm = {'RBCP', 'RDCP'}, if isfield(V, [nm{1} '_X']), V.([nm{1} '_TFX']) = V.([nm{1} '_X']); V.([nm{1} '_TFY']) = V.([nm{1} '_Y']); V.([nm{1} '_TFZ']) = V.([nm{1} '_Z']) + tabMid + r; end, end
+% team pedal box envelope for the macro packaging sketch (PEDAL_*), at the Percy toe (mr005FrameBase().pedalBox)
+pb0 = mr005FrameBase().pedalBox; V.PEDAL_X0 = V.DRV_TOE_X - pb0.depth - pb0.oversize; V.PEDAL_X1 = V.DRV_TOE_X + pb0.oversize; V.PEDAL_Y = pb0.width / 2 + pb0.oversize; V.PEDAL_Z0 = V.DRV_FOOT_Z; V.PEDAL_Z1 = V.DRV_FOOT_Z + pb0.height + pb0.oversize;
 V.MH_LEAN = 8.0;
 % ---- FS 2027 rows on the stations, with the smallest moves that pass ----
 B = frameBaseMR002E(); B.mh.lean = 8.0; B.mh.x = B.mh.x + 3.5; V.MH_X = B.mh.x; pb = mr005FrameBase().pedalBox; moves = {};

@@ -59,6 +59,13 @@ else
     car.chassis.actuationKeepOutRear = struct('rockerLeverMax', 100, 'keepOutClearance', 15, 'keepOutBoxes', {{eng}});
 end
 fprintf('MR002F %s local re-solve, nStarts %d, %s\nfundamentals removed: %s\nUSIS band %s, base band %s, tab %s\n', axle, ns, datestr(now), strjoin(lg, '; '), mat2str(usis, 4), mat2str(base), mat2str(tab));
+% env MR002F_ACK = 1 (5 Nov, team: "the Ackermann cannot be so far out of band"): the front Ackermann band [50 100] %
+% (opt/kinematicTargets) is ranked right after roll camber, RC height and bump steer and HELD (bandsFirst machinery);
+% the unpriced steering bands follow. Roll camber stays first (priced ~19 pts by the ranking study).
+if strcmp(getenv('MR002F_ACK'), '1') && strcmp(axle, 'front')
+    car.design.bandsFirst = {'front'}; car.design.bandsOrder = {'rollCamber', 'rcHeight', 'bumpSteer', 'ackermann', 'rcMigration', 'anti', 'kpi', 'scrub', 'caster', 'trail'};
+    fprintf('Ackermann held after roll camber / RC / bump steer\n');
+end
 T = rankedTargets(car, ''); rp = rankedParams(car, axle);
 if strcmp(axle, 'front'), hp0 = car.geometry.hpFront; else, hp0 = car.geometry.hpRear; end
 c0 = hpToCorner(hp0, rp, axle); [d0, g0] = evaluateCornerR(c0, rp); fprintf('MR002E corner under the new constraints: gMax %.3g\n', max(g0));
