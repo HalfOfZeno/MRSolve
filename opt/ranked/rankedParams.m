@@ -28,6 +28,9 @@ rp.damperStroke         = vp.shockStrokeMax;
 rp.damperRideFraction   = vp.shockRideHeightCompressionFrac;
 rp.springRatesLbIn      = vp.springCatalogLbIn;
 rp.targetRideFreqHz     = vp.rideFreqTargetHz;
+% car.design.wheelRateTarget_Npmm [F R] (5 Nov 2026, MR002F): the actuation stage designs the motion ratio for THESE wheel
+% rates (springSetupR) instead of the ride-frequency target - e.g. the QSS-validated MR002E setup's rates
+rp.targetWheelRate      = getfield_or(getfield_or(car, 'design', struct()), 'wheelRateTarget_Npmm', []);
 rp.rollGradientTarget   = vp.rollGradientTargetDegPerG;
 rp.rackTravel = vp.steeringRackTravelMm;
 rp.rackXRange = getfield_or(car.steering, 'rackXRange_mm', []);   % [] = the optimizer's default box (25 Oct 2026)

@@ -115,6 +115,13 @@ if ~isempty(sf)
     if strcmp(axle, 'front'), car.geometry.hpFront = Sf.hp; else, car.geometry.hpRear = Sf.hp; end
     fprintf('seed corner: %s\n', sf);
 end
+% env MR002F_KW = ref (5 Nov): design the rockers for MR002E's wheel rates (its QSS-validated setup) instead of the
+% 3.0 / 3.2 Hz default - at the default the front motion ratio fell to 0.615 and needed a 550 lb/in spring
+if strcmp(getenv('MR002F_KW'), 'ref')
+    c0d = applyFundamentals(mr005fAero(carMR002Eref())); if isfield(c0d, 'derived'), c0d = rmfield(c0d, 'derived'); end; c0d = carDerive(c0d);
+    car.design.wheelRateTarget_Npmm = [c0d.derived.wheelRateFront_Npmm, c0d.derived.wheelRateRear_Npmm];
+    fprintf('wheel-rate target (MR002E) %s N/mm\n', mat2str(round(car.design.wheelRateTarget_Npmm, 2)));
+end
 T = rankedTargets(car, ''); rp = rankedParams(car, axle);
 % env MR002F_ACKLO (5 Nov, team: "at least 30 % Ackermann"; Veneri & Massaro, VSD 2020: FSAE baseline ~32 %, the
 % parallel-to-100 % spread moves lap time 0.1-0.4 %): the Ackermann band becomes [ACKLO 100]; the solver tolerance (5)
@@ -130,7 +137,8 @@ if strcmp(getenv('MR002F_DRY'), '1')
     i = find(g0 > 1e-6); fprintf('DRY: violated g rows %s (%s)\n', mat2str(i'), mat2str(g0(i)', 3)); return
 end
 t0 = tic;
-[hp, RR] = optimizeCornerRanked(car, axle, struct('seed', seed, 'nStarts', ns, 'stages', 'both', 'rng', rs, 'progress', prog, 'targets', T));
+stg = getenv('MR002F_STAGES'); if isempty(stg), stg = 'both'; end   % 'actuation' = rockers only, on the SEEDFILE corner
+[hp, RR] = optimizeCornerRanked(car, axle, struct('seed', seed, 'nStarts', ns, 'stages', stg, 'rng', rs, 'progress', prog, 'targets', T));
 c1 = hpToCorner(hp, rp, axle); [d1, g1] = evaluateCornerR(c1, rp);
 fprintf('%s done in %.0f s: feasible %d gMax %.3g\n', upper(axle), toc(t0), RR.feasible, RR.gMax);
 fn = fieldnames(d1);
