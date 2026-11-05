@@ -97,9 +97,12 @@ end
 % (held) and roll camber is minimised in the geometry that clears the inner tyre at lock (team: the band is a requirement).
 if strcmp(getenv('MR002F_ACK'), '3') && strcmp(axle, 'front')
     car.design.bandsFirst = {'front'}; car.design.bandsOrder = {'ackermann', 'rollCamber', 'rcHeight', 'bumpSteer', 'rcMigration', 'anti', 'kpi', 'scrub', 'caster', 'trail'};
-    car.design.bumpSteerTolFront = 0.1;
-    fprintf('Ackermann band FIRST (held), then roll camber / RC / bump steer (tol 0.1 deg RMS)\n');
+    fprintf('Ackermann band FIRST (held), then roll camber / RC / bump steer\n');
 end
+% env MR002F_BSTOL (deg RMS over +-25 mm): explicit front bump-steer hold tolerance. Default = rankedTargets' 0.02
+% (team, 5 Nov: "don't compromise on any solves" - the ACK=3 chains no longer relax it to 0.1)
+bt = str2double(getenv('MR002F_BSTOL'));
+if isfinite(bt) && strcmp(axle, 'front'), car.design.bumpSteerTolFront = bt; fprintf('bump-steer tolerance %g deg RMS\n', bt); end
 % env MR002F_BEND = mm (5 Nov, team: "why can't we adopt an eccentric or not straight rear arm?"): the two front REAR
 % wishbone legs are cranked this far away from the tyre at the inner-wheel lock zone (rankedParams rearLegBend). Probe on
 % r21's frozen arms (tie rod only): 10 mm -> 42 %, 20 mm -> 71 %, 30 mm -> 104 % Ackermann, roll camber / RC untouched.
