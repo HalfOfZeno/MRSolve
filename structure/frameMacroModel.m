@@ -100,6 +100,16 @@ if dmode
     if GO('OPT_FLFAI_POST', 1) ~= 0 && isfield(V, 'FLFAI_X') && all(abs(pxs - G('FLFAI_X')) > 30)
         pn{end + 1} = 'FLFAI post'; pxs(end + 1) = G('FLFAI_X');
     end
+    % OPT_ACT_POST (5 Nov 2026, MR005-F): a post at the front rocker-pivot X (and at the damper-eye X when > 30 mm from
+    % it) unless a post is within 30 mm - the rocker / damper laterals then end on a 3-D joint (post + FBHS + lateral)
+    % instead of mid-rail. The bandsFirst front put the rocker at X -4 and the damper eye at X 14, 103 mm behind the
+    % nearest FBHS joint: FBHS upper ran at 1.78, the damper lateral at 1.99 (no placeable mount brace).
+    if GO('OPT_ACT_POST', 0) ~= 0 && isfield(V, 'FBCP_X')
+        ax = G('FBCP_X'); if isfield(V, 'FDCP_X') && abs(G('FDCP_X') - ax) > 30, ax(end + 1) = G('FDCP_X'); end
+        for q = 1:numel(ax)
+            if all(abs(pxs - ax(q)) > 30), pn{end + 1} = sprintf('actuation post %d', q); pxs(end + 1) = ax(q); end %#ok<AGROW>
+        end
+    end
     for k = 1:numel(pxs)
         t = (pxs(k) - bx) / (fx - bx);
         % OPT_PEDAL_TRAY (MR004 pass 2): a floor lateral at the FLFAI / FUFAI post feet - the pedal tray - carries the

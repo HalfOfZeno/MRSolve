@@ -17,17 +17,24 @@ lay = mr005fLayout(); Ly = load(lay);
 car = mr005fSetFront(carMR005(struct('geometry', false, 'frame', false, 'layoutPath', lay)), L.hp, Rr.hp);
 vf = fullfile(tempdir, 'mr005f_nodes.txt'); exportFrameVariables(car, Ly.S, Ly.B, vf); FM = frameMacroModel(vf);
 [ft, nodes, info] = actuationFrameSets(FM); disp(info);
+% 5 Nov 2026: the upper-FBHS joints only (MR004's set) were infeasible on the bandsFirst generic front (window g 175 mm:
+% rocker pivot at X -4, damper eye at X 14 / Y 30, nearest FBHS joint 103 mm forward). Every front-bay junction where
+% >= 3 tubes meet (bulkhead, FBHS, posts, Front Hoop; actuation laterals and engine runs excluded) is the node set.
+nodes = frontBayJoints(FM); fprintf('node set: %d front-bay joints\n', size(nodes, 1));
 ak = getfield_or(car.chassis, 'actuationKeepOutFront', struct());
 ak.frameTubes = ft; ak.pushrodR = car.structure.compliance.linkTube_mm(1) / 2; ak.damperBodyR = car.setup.damper.envelope.bodyR_mm;
 ak.hostClearance = 5; carC = car; carC.chassis.actuationKeepOutFront = ak;
 ak.actuationNodes = struct('pivot', nodes, 'damperChassis', nodes, 'window', 25.4); carN = car; carN.chassis.actuationKeepOutFront = ak;
+% second try at 60 mm: the suite's own bracket threshold (optimizeFrameMembers mountFlags: > 60 mm from a junction
+% needs a bracket), so inside it the CAD closes the joint with a gusset plate rather than a span
+ak.actuationNodes.window = 60; carN60 = car; carN60.chassis.actuationKeepOutFront = ak;
 rp = rankedParams(carN, 'front'); c0 = hpToCorner(L.hp, rp, 'front'); [da0, ga0] = evaluateActuationR(c0, rp);
 fprintf('picked front as solved: tube clearance g %.1f mm, node window g %.1f mm, max g %.3g (%d tubes, %d nodes)\n', da0.tubeClearanceG, da0.nodeWindowG, max(ga0), size(ft, 1), size(nodes, 1));
-tries = {carN, 'N'; carC, 'C'}; done = max(ga0) <= 1e-4;
+tries = {carN, 'N'; carN60, 'N60'; carC, 'C'}; done = max(ga0) <= 1e-4;
 if done, fprintf('already passes - unchanged\n'); end
-for t = 1:2 * ~done
+for t = 1:3 * ~done
     cT = tries{t, 1}; rpT = rankedParams(cT, 'front');
-    [hp, RR] = optimizeCornerRanked(cT, 'front', struct('seed', 'car', 'nStarts', 16, 'stages', 'actuation', 'rng', 11, 'progress', prog));
+    [hp, RR] = optimizeCornerRanked(cT, 'front', struct('seed', 'car', 'nStarts', 10, 'stages', 'actuation', 'rng', 11, 'progress', prog));
     c1 = hpToCorner(hp, rpT, 'front'); [d1, g1] = evaluateCornerR(c1, rpT); [da1, ga1] = evaluateActuationR(c1, rpT);
     fprintf('[%s] feasible %d gMax %.3g | MR %.3f prog %.3f | tube g %.1f node g %.1f | pivot %s damper eye %s\n', tries{t, 2}, RR.feasible, RR.gMax, ...
         da1.motionRatio, da1.progression, da1.tubeClearanceG, da1.nodeWindowG, mat2str(round((c1.rocker.p1 + c1.rocker.p2) / 2, 1)), mat2str(round(c1.damper.chassis, 1)));
@@ -42,6 +49,12 @@ end
 if ~done, fprintf('NODES: no feasible actuation - picked front kept as is\n'); end
 fprintf('NODES DONE %s\n', datestr(now));
 
+function P = frontBayJoints(FM)
+X = FM.X; E = FM.E; mem = FM.members; em = FM.elMember; V = FM.V;
+nm = mem.name(em); skip = strcmp(mem.role(em), 'engine') | contains(nm, {'rocker lateral', 'damper lateral'});
+cnt = accumarray(reshape(E(~skip, :), [], 1), 1, [size(X, 1) 1]);
+P = X(cnt >= 3 & X(:, 1) < V.FH_X + 150 & X(:, 2) > -30, :);
+end
 function [ft, nodes, info] = actuationFrameSets(FM)
 % = dev_mr004_stage2b_nodes (front): tubes near the front axle (left side + laterals, actuation laterals and engine excluded)
 % for the clearance check, and the 3-D joints of the upper FBHS (a member out of the rail / lateral plane by >= 25 deg)

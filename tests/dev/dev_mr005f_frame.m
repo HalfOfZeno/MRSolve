@@ -36,7 +36,10 @@ av = {'AFWL', [Vv.BH_X - 35.5, Vv.BH_Y, Vv.BH_Z0 + 20]; 'AFWU', [Vv.BH_X - 35.5,
 % aero tab arm 35.5 mm (5 Nov 2026): 19.6 mm tab on a 31.75 host, 22.8 on a 25.4 - inside [17.1 23] either way (was 30: 14.1 mm)
 fid = fopen(vf, 'a'); fprintf(fid, '\n');
 for iA = 1:size(av, 1), p = av{iA, 2}; fprintf(fid, '"%s_X" = %.4f\n"%s_Y" = %.4f\n"%s_Z" = %.4f\n', av{iA, 1}, p(1), av{iA, 1}, p(2), av{iA, 1}, p(3)); end
-fprintf(fid, '"AFW_CX" = %.4f\n"AFW_CZ" = %.4f\n"ARW_CX" = %.4f\n"ARW_CZ" = %.4f\n"AFW_CHORD" = %.1f\n"ARW_CHORD" = %.1f\n', -Rt - cF / 2, 100, Vv.RWC_X + Rt + 250 - cR / 2, 1100 - 0.15 * cR, cF, cR); fclose(fid);
+fprintf(fid, '"AFW_CX" = %.4f\n"AFW_CZ" = %.4f\n"ARW_CX" = %.4f\n"ARW_CZ" = %.4f\n"AFW_CHORD" = %.1f\n"ARW_CHORD" = %.1f\n', -Rt - cF / 2, 100, Vv.RWC_X + Rt + 250 - cR / 2, 1100 - 0.15 * cR, cF, cR);
+% env MR005F_ACTPOST (default 0): frameMacroModel OPT_ACT_POST - posts at the front rocker / damper X (5 Nov 2026)
+if strcmp(gv('MR005F_ACTPOST', '0'), '1'), fprintf(fid, '"OPT_ACT_POST" = 1\n'); fprintf('OPT_ACT_POST on\n'); end
+fclose(fid);
 fprintf('aero pickups: front chord %.0f mm, rear chord %.0f mm (ClA %.2f, CoP %.2f)\n', cF, cR, ClA, cp);
 FM = frameMacroModel(vf);
 fprintf('load points: %s\n', strjoin(fieldnames(FM.loadNode)', ' '));
