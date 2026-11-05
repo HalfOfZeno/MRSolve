@@ -56,6 +56,11 @@ end
 links = {poses.UBJ, c.upper.mf; poses.UBJ, c.upper.mr; poses.LBJ, c.lower.mf; ...
          poses.LBJ, c.lower.mr; poses.TRO, poses.TRI};
 d.tyreClearance = tyreClearanceR(c, poses, links);
+% cranked rear legs (5 Nov 2026, MR002F): rp.rearLegBend mm of offset away from the tyre on the two REAR legs (links 2, 4)
+bend = getfield_or(rp, 'rearLegBend', 0);
+if isFront && bend > 0
+    d.tyreClearance = min(tyreClearanceR(c, poses, links([1 3 5], :)), tyreClearanceR(c, poses, links([2 4], :)) + bend);
+end
 d.groundClearance = groundClearance(c, poses);
 rim = @(p) radialAxial(p, c.wheel.center, c.wheel.spin);
 [rU, aU] = rim(c.upper.bj);

@@ -17,9 +17,13 @@ car0 = applyFundamentals(mr005fAero(carMR002Eref()));
 testMode = strcmp(getenv('MR002F_TEST'), '1');   % station / rules / frame dry run on MR002E's own corners
 if testMode, car = car0; pts = NaN; P = NaN; Fs = struct('name', 'MR002E'); Rs = Fs; iF = 1; iR = 1; b = 1;
 else
-Fs = dir(fullfile(out, 'solve_front_generic_r*.mat')); Fs = Fs(~contains({Fs.name}, 'rackInPedalBox'));   % 5 Nov: fronts solved before the rack box are invalid Rs = dir(fullfile(out, 'solve_rear_generic_r*.mat'));
+% 5 Nov: fronts solved before the rack box are invalid (*_rackInPedalBox); generic and seeded ('car') fronts both count
+Fs = dir(fullfile(out, 'solve_front_*_r*.mat')); Fs = Fs(~contains({Fs.name}, 'rackInPedalBox'));
+Rs = dir(fullfile(out, 'solve_rear_generic_r*.mat'));
 [iF, iR] = ndgrid(1:numel(Fs), 1:numel(Rs)); iF = iF(:); iR = iR(:); n = numel(iF);
-hF = arrayfun(@(k) load(fullfile(out, Fs(k).name)), 1:numel(Fs)); hR = arrayfun(@(k) load(fullfile(out, Rs(k).name)), 1:numel(Rs));
+hF = arrayfun(@(k) load(fullfile(out, Fs(k).name), 'hp', 'RR', 'd1'), 1:numel(Fs));   % common fields (later files add 'bd')
+bend = arrayfun(@(k) getfield_or(load(fullfile(out, Fs(k).name)), 'bd', 0), 1:numel(Fs))';   % cranked front rear-leg offset, mm (0 = straight)
+hR = arrayfun(@(k) load(fullfile(out, Rs(k).name)), 1:numel(Rs));
 feas = arrayfun(@(i) hF(iF(i)).RR.feasible && hR(iR(i)).RR.feasible, 1:n)';
 try, p = gcp('nocreate'); if isempty(p), parpool('Processes', min(4, n)); end, catch, end
 P = nan(n, 1); HF = {hF(iF).hp}; HR = {hR(iR).hp};
@@ -27,10 +31,11 @@ parfor i = 1:n, P(i) = mr005fScore(mr005fSetFront(car0, HF{i}, HR{i})); end
 for i = 1:n, fprintf('%-28s + %-28s feasible %d  %.2f FS pts\n', Fs(iF(i)).name, Rs(iR(i)).name, feas(i), P(i)); end
 % 5 Nov (team): Ackermann must sit in its band (opt/kinematicTargets [50 100] %, solver tolerance 5) - fronts outside it
 % only win when no front is inside
-ack = arrayfun(@(k) hF(k).d1.ackermann, 1:numel(hF))'; ackErr = max(45 - ack, 0) + max(ack - 105, 0);
-for k = 1:numel(hF), fprintf('%-30s Ackermann %.1f %%, roll camber %.3f, RC %.1f, trail %.1f, caster %.2f, scrub %.1f\n', Fs(k).name, ack(k), hF(k).d1.rollCamber, hF(k).d1.rcHeight, hF(k).d1.trail, hF(k).d1.caster, hF(k).d1.scrub); end
+% 5 Nov (team): straight legs preferred, Ackermann >= 30 % (Veneri & Massaro 2020: FSAE baseline ~32 %, small lap effect)
+ack = arrayfun(@(k) hF(k).d1.ackermann, 1:numel(hF))'; ackErr = max(30 - ack, 0) + max(ack - 105, 0);
+for k = 1:numel(hF), fprintf('%-30s crank %g mm, Ackermann %.1f %%, roll camber %.3f, RC %.1f, trail %.1f, caster %.2f, scrub %.1f\n', Fs(k).name, bend(k), ack(k), hF(k).d1.rollCamber, hF(k).d1.rcHeight, hF(k).d1.trail, hF(k).d1.caster, hF(k).d1.scrub); end
 ackBad = ackErr(iF) > min(ackErr) + 1e-6;
-[~, o] = sortrows([~feas, ackBad, -P]); b = o(1);
+[~, o] = sortrows([~feas, ackBad, bend(iF) > 0, -P]); b = o(1);   % team: straight legs for the package, cranked = comparison
 car = mr005fSetFront(car0, HF{b}, HR{b}); pts = P(b);
 fprintf('PICK %s + %s: %.2f FS pts (MR002E on the same scorer: 365.63)\n', Fs(iF(b)).name, Rs(iR(b)).name, pts);
 end

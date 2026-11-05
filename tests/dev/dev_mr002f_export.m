@@ -27,14 +27,18 @@ for c = 1:numel(LCs)
         b = F.ballJoints; p = F.pivots; m = F.members;
         rows(end + 1, :) = {L.name, k, round(tr, 1), f(1), f(2), f(3), b.upper(1), b.upper(2), b.upper(3), b.upper_N, b.lower(1), b.lower(2), b.lower(3), b.lower_N, ...
             b.tieRodOuter(1), b.tieRodOuter(2), b.tieRodOuter(3), b.tieRodOuter_N, m.pushrod, m.damper, p.rockerPivot(1), p.rockerPivot(2), p.rockerPivot(3), norm(p.rockerPivot), ...
-            p.damperChassis(1), p.damperChassis(2), p.damperChassis(3)}; %#ok<AGROW>
+            p.damperChassis(1), p.damperChassis(2), p.damperChassis(3), m.upperFront, m.upperRear, m.lowerFront, m.lowerRear, m.tieRod}; %#ok<AGROW>
     end
 end
 T = cell2table(rows, 'VariableNames', {'case', 'wheel', 'travel_mm', 'tyreFx', 'tyreFy', 'tyreFz', 'UBJx', 'UBJy', 'UBJz', 'UBJ_N', 'LBJx', 'LBJy', 'LBJz', 'LBJ_N', ...
-    'TROx', 'TROy', 'TROz', 'TRO_N', 'pushrod_N', 'damper_N', 'rockerPivotX', 'rockerPivotY', 'rockerPivotZ', 'rockerPivot_N', 'damperChassisX', 'damperChassisY', 'damperChassisZ'});
+    'TROx', 'TROy', 'TROz', 'TRO_N', 'pushrod_N', 'damper_N', 'rockerPivotX', 'rockerPivotY', 'rockerPivotZ', 'rockerPivot_N', 'damperChassisX', 'damperChassisY', 'damperChassisZ', ...
+    'upperFrontLeg_N', 'upperRearLeg_N', 'lowerFrontLeg_N', 'lowerRearLeg_N', 'tieRod_N'});   % leg axial forces, + tension
 writetable(T, fullfile(od, 'MR002F_upright_rocker_loads.csv'));
 fprintf('loads: %d rows; envelope: UBJ %.0f N, LBJ %.0f N, tie rod %.0f N, pushrod %.0f N, damper %.0f N, rocker pivot %.0f N\n', height(T), ...
     max(T.UBJ_N), max(T.LBJ_N), max(T.TRO_N), max(abs(T.pushrod_N)), max(abs(T.damper_N)), max(T.rockerPivot_N));
+fr = startsWith(T.wheel, 'F');
+fprintf('front leg envelope (|axial| N): UF %.0f, UR %.0f, LF %.0f, LR %.0f, tie %.0f\n', max(abs(T.upperFrontLeg_N(fr))), ...
+    max(abs(T.upperRearLeg_N(fr))), max(abs(T.lowerFrontLeg_N(fr))), max(abs(T.lowerRearLeg_N(fr))), max(abs(T.tieRod_N(fr))));
 % application points for the study (left corners, car frame, mm)
 pts = {};
 for ax = 'FR'

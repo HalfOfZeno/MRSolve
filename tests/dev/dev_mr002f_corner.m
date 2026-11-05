@@ -79,7 +79,48 @@ if strcmp(getenv('MR002F_ACK'), '1') && strcmp(axle, 'front')
     car.design.bandsFirst = {'front'}; car.design.bandsOrder = {'rollCamber', 'rcHeight', 'bumpSteer', 'ackermann', 'rcMigration', 'anti', 'kpi', 'scrub', 'caster', 'trail'};
     fprintf('Ackermann held after roll camber / RC / bump steer\n');
 end
+% env MR002F_ACK = 2 (5 Nov, r21/r22 diagnosis): with bump steer held at ~0.001 inside the default 0.02 deg RMS
+% tolerance, the rack-above-MC fronts reached only 11.6 / 11.9 % Ackermann (band 50-100). The planar steering
+% check (scratch ack/sweep.py) reaches 94-100 % from that rack X, which points at the bump-steer hold rather than the box.
+% Ackermann ranks ahead of bump steer, and bump steer is held at 0.1 deg RMS over +-25 mm (rankedTargets MR004 note:
+% "~0.1 deg RMS is still a well-sorted FSAE front").
+if strcmp(getenv('MR002F_ACK'), '2') && strcmp(axle, 'front')
+    car.design.bandsFirst = {'front'}; car.design.bandsOrder = {'rollCamber', 'rcHeight', 'ackermann', 'bumpSteer', 'rcMigration', 'anti', 'kpi', 'scrub', 'caster', 'trail'};
+    car.design.bumpSteerTolFront = 0.1;
+    fprintf('Ackermann held after roll camber / RC, ahead of bump steer (tol 0.1 deg RMS)\n');
+end
+% env MR002F_ACK = 3 (5 Nov, r26 + mr002f_ackprobe): ranking Ackermann ahead of bump steer still capped it at 27 %. The
+% binding constraint is the inner-wheel TYRE CLEARANCE at lock (evaluateCornerR row 26, 5 mm) against the REAR wishbone
+% legs, which run to FURAI / FLRAI on the Front Hoop 414 mm behind the axle: with the hairpin outer lock held at 21.8 deg
+% (D.11.1.1.d), 100 % Ackermann needs ~30.6 deg on the inner wheel (r21 reaches 22.5 with 5.0 mm left; the tie rod alone
+% at 179 % puts the tyre 45 mm into both rear legs). Only the ARMS can make that room, so the Ackermann band goes FIRST
+% (held) and roll camber is minimised in the geometry that clears the inner tyre at lock (team: the band is a requirement).
+if strcmp(getenv('MR002F_ACK'), '3') && strcmp(axle, 'front')
+    car.design.bandsFirst = {'front'}; car.design.bandsOrder = {'ackermann', 'rollCamber', 'rcHeight', 'bumpSteer', 'rcMigration', 'anti', 'kpi', 'scrub', 'caster', 'trail'};
+    car.design.bumpSteerTolFront = 0.1;
+    fprintf('Ackermann band FIRST (held), then roll camber / RC / bump steer (tol 0.1 deg RMS)\n');
+end
+% env MR002F_BEND = mm (5 Nov, team: "why can't we adopt an eccentric or not straight rear arm?"): the two front REAR
+% wishbone legs are cranked this far away from the tyre at the inner-wheel lock zone (rankedParams rearLegBend). Probe on
+% r21's frozen arms (tie rod only): 10 mm -> 42 %, 20 mm -> 71 %, 30 mm -> 104 % Ackermann, roll camber / RC untouched.
+bd = str2double(getenv('MR002F_BEND')); if ~isfinite(bd), bd = 0; end
+if bd > 0 && strcmp(axle, 'front'), car.chassis.rearLegBendFront_mm = bd; fprintf('cranked rear legs: %g mm\n', bd); end
+% env MR002F_SEEDFILE = a reports/MR002F solve .mat: local re-solve from that corner (seed 'car')
+sf = getenv('MR002F_SEEDFILE');
+if ~isempty(sf)
+    Sf = load(fullfile(out, sf)); seed = 'car';
+    if strcmp(axle, 'front'), car.geometry.hpFront = Sf.hp; else, car.geometry.hpRear = Sf.hp; end
+    fprintf('seed corner: %s\n', sf);
+end
 T = rankedTargets(car, ''); rp = rankedParams(car, axle);
+% env MR002F_ACKLO (5 Nov, team: "at least 30 % Ackermann"; Veneri & Massaro, VSD 2020: FSAE baseline ~32 %, the
+% parallel-to-100 % spread moves lap time 0.1-0.4 %): the Ackermann band becomes [ACKLO 100]; the solver tolerance (5)
+% then accepts >= ACKLO - 5, so ACKLO 35 holds >= 30 %
+alo = str2double(getenv('MR002F_ACKLO'));
+if isfinite(alo) && strcmp(axle, 'front')
+    ia = find(strcmp({T.front.corner.metric}, 'ackermann')); T.front.corner(ia).target = [alo 100];
+    fprintf('Ackermann band [%g 100] (tol %g)\n', alo, T.front.corner(ia).tol);
+end
 if strcmp(axle, 'front'), hp0 = car.geometry.hpFront; else, hp0 = car.geometry.hpRear; end
 c0 = hpToCorner(hp0, rp, axle); [d0, g0] = evaluateCornerR(c0, rp); fprintf('MR002E corner under the new constraints: gMax %.3g\n', max(g0));
 if strcmp(getenv('MR002F_DRY'), '1')
@@ -92,5 +133,5 @@ fprintf('%s done in %.0f s: feasible %d gMax %.3g\n', upper(axle), toc(t0), RR.f
 fn = fieldnames(d1);
 for k = 1:numel(fn), if isnumeric(d1.(fn{k})) && isscalar(d1.(fn{k})), fprintf('%-18s MR002E %10.4f  MR002F %10.4f\n', fn{k}, d0.(fn{k}), d1.(fn{k})); end, end
 da1 = struct(); if isfield(c1, 'rocker'), da1 = evaluateActuationR(c1, rp); fprintf('actuation: MR %.3f prog %.3f\n', da1.motionRatio, da1.progression); end
-save(fullfile(out, sprintf('solve_%s_%s_r%d.mat', axle, seed, rs)), 'hp', 'RR', 'd0', 'd1', 'g1', 'da1', 'axle', 'ns', 'lg', 'usis', 'base', 'tab');
+save(fullfile(out, sprintf('solve_%s_%s_r%d%s.mat', axle, seed, rs, getenv('MR002F_TAG'))), 'hp', 'RR', 'd0', 'd1', 'g1', 'da1', 'axle', 'ns', 'lg', 'usis', 'base', 'tab', 'bd');
 fprintf('MR002F CORNER DONE %s %s\n', axle, datestr(now));

@@ -68,6 +68,10 @@ if nargin >= 2
     if strcmpi(axle, 'rear'), rp.hoopCoupling = getfield_or(car.chassis, 'hoopCouplingRear', []);
     else, rp.hoopCoupling = getfield_or(car.chassis, 'hoopCouplingFront', []); end
 end
+% 5 Nov 2026 (MR002F, team): cranked REAR wishbone legs on the front corner - the leg is offset this far (mm) away from
+% the tyre where it passes the inner wheel at lock; kinematics unchanged (BJ-to-pickup axis), see evaluateCornerR
+rp.rearLegBend = 0;
+if nargin >= 2 && ~strcmpi(axle, 'rear'), rp.rearLegBend = getfield_or(car.chassis, 'rearLegBendFront_mm', 0); end
 rp.travelDesign    = vp.travelDesignMm;
 rp.minUsableTravel = 50;                                   % V.3.1.1
 rp.minGroundClearance = vp.minGroundClearanceMm;           % V.1.4.1 screen
