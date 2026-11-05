@@ -1,0 +1,70 @@
+% dev_mr002f_corner (5 Nov 2026, MR002F = MR002E finalised for CAD, team: "the optimised suspension that accounts for tabs").
+% LOCAL re-solve of one MR002E corner (seed = MR002E's own corner, ranked points order, fundamentals switch on) with the
+% frame rules the CAD needs written in as per-point boxes and couplings:
+%  tabs: every inboard pickup in the [17.1 23] mm window from its host tube SURFACE (carMR004: MM-5 head R 11.1 + 6 mm weld
+%        toe, ISO 13920 class B), host tubes at the MR002E station lines and the rule-size radius 12.7 (Size A / B / C 25.4 OD)
+%  front: FURAI on the Front Hoop in the FS T 3.15.1 USIS band (+-3 build tol), FLRAI on the hoop base band (team MR002
+%        82.7..200), both at FH X 416 +-2 (one vertical hoop plane; the FH X is held by FS T 2.8.6 / T 2.8.8 / T 4.1.1)
+%  rear: RUFAI (USIS band) and RLFAI (base band) on the Main Hoop at 8.0 deg lean (team), base X 1238.9 +-2; RURAI / RLRAI on
+%        the rear post X 1720 +-2 (MH brace + diff on the post)
+%  actuation: front rocker / damper inside the bulkhead bay AND ahead of the FS T 4.2.1 internal-cross-section sweep (starts
+%        100 mm behind the Percy toe; MR002E's damper sat over the legs), clear of the pedal box and the rack by 15 mm; rear
+%        rocker / damper clear of the engine envelope (ENGBOX) by 15 mm (MR002E rev C open item 1: RRP2 1.6 mm from the mesh);
+%        rocker levers <= 100 mm (carMR003)
+% env MR002F_AXLE = front | rear, MR002F_NSTARTS (default 6). Writes reports/MR002F/solve_<axle>.mat.
+warning('off', 'all');
+root = fileparts(fileparts(fileparts(mfilename('fullpath')))); out = fullfile(root, 'reports', 'MR002F'); if ~isfolder(out), mkdir(out); end
+axle = getenv('MR002F_AXLE'); if isempty(axle), axle = 'front'; end
+ns = str2double(getenv('MR002F_NSTARTS')); if isnan(ns), ns = 6; end
+prog = @(m) fprintf('  [%s] %s\n', datestr(now, 'HH:MM:SS'), m);
+[car, lg] = applyFundamentals(mr005fAero(carMR002Eref()));
+B = frameBaseMR002E(); S = frameStations(B, struct()); r = S.tubeR; tab = [17.1 23];
+usis = [S.sisLoZ + 2 * r + 240, S.sisLoZ + 320] + [3 -3];          % FS T 3.15.1 centreline band, +-3 build tolerance
+base = [82.7 200]; ty = @(yTube) yTube + r + tab;                 % pickup Y band for a tube centreline at yTube
+lean = 8; mhX0 = 1238.9; mhX = @(z) mhX0 + (z - 82.7) * tand(lean); postX = 1720; tol = 2;
+if strcmp(axle, 'front')
+    fhX = 416; fhY = 191.5; rail = 190.5;                          % MR002E FH_Y, front-bay rail line at the FLFAI / FUFAI posts
+    yh = ty(fhY); yr = ty(rail); cb = struct();
+    cb.upper_mr = [fhX - tol, yh(1), usis(1); fhX + tol, yh(2), usis(2)];
+    cb.lower_mr = [fhX - tol, yh(1), base(1); fhX + tol, yh(2), base(2)];
+    cb.upper_mf = [-400, yr(1), 75; 400, yr(2), 420];
+    cb.lower_mf = [-400, yr(1), 75; 400, yr(2), 420];
+    car.chassis.cornerBoxFront_mm = cb;
+    car.chassis.hoopCouplingFront = struct('tol', tol, 'lean', 0);
+    pb = mr005FrameBase().pedalBox; t = S.driver.toe; o = pb.oversize;
+    pedal = [t(1) - pb.depth - o, t(1) + o; -(pb.width / 2 + o), pb.width / 2 + o; S.driver.foot(2), S.driver.foot(2) + pb.height + o];
+    xT12 = S.driver.toe(1) + 100 - 24.6 - 15;                      % FS T 4.2.1 sweep start - TTX25 body R 24.6 - 15 mm
+    % FS T 3.20.1: pedals and master cylinders >= 25 mm behind all front-bulkhead structure. The team 3-pedal box at the
+    % Percy toe reaches X -407, so MR002E's bulkhead (X -300) moves forward (station only: the front-leg posts follow)
+    bhx = min(S.bh.x, pedal(1, 1) - 25 - r);
+    car.chassis.actuationBoxFront_mm = [bhx + r + 15, min(fhX - r - 15, xT12); 30 180; 75 420];
+    car.chassis.actuationKeepOutFront = struct('rockerLeverMax', 100, 'keepOutClearance', 15, 'rackR', 11.25, 'keepOutBoxes', {{pedal}});
+    fprintf('pedal box env %s; bulkhead X %.1f -> %.1f (FS T 3.20.1: pedals >= 25 mm behind)\n', mat2str(round(pedal)), S.bh.x, bhx);
+else
+    mhY = 255; poY = 255;
+    ym = ty(mhY); yp = ty(poY); cb = struct();
+    cb.upper_mf = [mhX(usis(1)) - tol, ym(1), usis(1); mhX(usis(2)) + tol, ym(2), usis(2)];
+    cb.lower_mf = [mhX(base(1)) - tol, ym(1), base(1); mhX(base(2)) + tol, ym(2), base(2)];
+    cb.upper_mr = [postX - tol, yp(1), 75; postX + tol, yp(2), 420];
+    cb.lower_mr = [postX - tol, yp(1), 75; postX + tol, yp(2), 420];
+    car.chassis.cornerBoxRear_mm = cb;
+    car.chassis.hoopCouplingRear = struct('tol', tol, 'lean', lean);
+    eng = [1141 1629; -230 230; 81 640];                           % MR002E ENGBOX (team CBR600RR envelope)
+    car.chassis.actuationKeepOutRear = struct('rockerLeverMax', 100, 'keepOutClearance', 15, 'keepOutBoxes', {{eng}});
+end
+fprintf('MR002F %s local re-solve, nStarts %d, %s\nfundamentals removed: %s\nUSIS band %s, base band %s, tab %s\n', axle, ns, datestr(now), strjoin(lg, '; '), mat2str(usis, 4), mat2str(base), mat2str(tab));
+T = rankedTargets(car, ''); rp = rankedParams(car, axle);
+if strcmp(axle, 'front'), hp0 = car.geometry.hpFront; else, hp0 = car.geometry.hpRear; end
+c0 = hpToCorner(hp0, rp, axle); [d0, g0] = evaluateCornerR(c0, rp); fprintf('MR002E corner under the new constraints: gMax %.3g\n', max(g0));
+if strcmp(getenv('MR002F_DRY'), '1')
+    i = find(g0 > 1e-6); fprintf('DRY: violated g rows %s (%s)\n', mat2str(i'), mat2str(g0(i)', 3)); return
+end
+t0 = tic;
+[hp, RR] = optimizeCornerRanked(car, axle, struct('seed', 'car', 'nStarts', ns, 'stages', 'both', 'rng', 11, 'progress', prog, 'targets', T));
+c1 = hpToCorner(hp, rp, axle); [d1, g1] = evaluateCornerR(c1, rp);
+fprintf('%s done in %.0f s: feasible %d gMax %.3g\n', upper(axle), toc(t0), RR.feasible, RR.gMax);
+fn = fieldnames(d1);
+for k = 1:numel(fn), if isnumeric(d1.(fn{k})) && isscalar(d1.(fn{k})), fprintf('%-18s MR002E %10.4f  MR002F %10.4f\n', fn{k}, d0.(fn{k}), d1.(fn{k})); end, end
+da1 = struct(); if isfield(c1, 'rocker'), da1 = evaluateActuationR(c1, rp); fprintf('actuation: MR %.3f prog %.3f\n', da1.motionRatio, da1.progression); end
+save(fullfile(out, sprintf('solve_%s.mat', axle)), 'hp', 'RR', 'd0', 'd1', 'g1', 'da1', 'axle', 'ns', 'lg', 'usis', 'base', 'tab');
+fprintf('MR002F CORNER DONE %s %s\n', axle, datestr(now));
