@@ -14,7 +14,7 @@ w{end+1} = '';
 w{end+1} = '## Pick';
 w{end+1} = a('- Front corner: `%s` (rear wishbone legs %s)', S1.front, ternary(bd > 0, a('cranked %g mm', bd), 'straight'));
 w{end+1} = a('- Rear corner: `%s`', S1.rear);
-w{end+1} = a('- FS points (QSS + FS 2027 scoring, frame mass included): **%.2f** (MR002E on the same scorer: 365.63; before frame mass %.2f)', S1.points, S1.pointsBeforeFrame);
+w{end+1} = a('- FS points (QSS + FS 2027 scoring, frame mass included): **%.2f** (MR002E on the same, trim-solve scorer: 367.77; before frame mass %.2f)', S1.points, S1.pointsBeforeFrame);
 w{end+1} = a('- Car mass %.1f kg, front fraction %.3f', S1.mass_kg, S1.frontFrac);
 w{end+1} = '';
 w{end+1} = '## Kinematics (solver metrics, left corners)';
@@ -32,6 +32,25 @@ w{end+1} = a('- Tie rod inner (rack end) %s mm, outer %s mm', mat2str(round(F.hp
 w{end+1} = '- Rack above the master cylinders, box [-405.7 125 297.8; -283.2 230 436.6] mm (FS T 3.20.1 bulkhead at X -444.6).';
 w{end+1} = '- Limiter found 5 Nov: inner-tyre clearance at lock against the rear wishbone legs (FURAI / FLRAI on the Front Hoop).';
 w{end+1} = '';
+w{end+1} = '## Springs, rockers';
+if isfield(S1, 'springLbIn')
+    w{end+1} = a('- Springs %s lb/in (team: 250 lb/in DBB 2.25 on the TTX25 MkII until measured), motion ratios %s, wheel rates %s N/mm (MR002E tuned setup %s)', ...
+        mat2str(round(S1.springLbIn(:)')), mat2str(round(S1.motionRatio(:)', 3)), mat2str(round(S1.wheelRate_Npmm(:)', 1)), '[35.6 42.1]');
+end
+w{end+1} = '- Stiffness tuning without spare springs: damper-mount hole set on each rocker (wheel rate ~ MR^2: +-5 % MR = +-10 % rate), blade / multi-hole anti-roll bars; preload collar = ride height only.';
+w{end+1} = '';
+if bd > 0
+    w{end+1} = '## Cranked front rear wishbone legs';
+    w{end+1} = a('- Both front REAR legs (upper and lower, to FURAI / FLRAI) cranked %g mm away from the tyre where they pass the inner wheel at full lock. Kinematics are set by the leg end points only (unchanged); the crank buys the inner-tyre clearance that Ackermann >= 30 %% needs (straight legs: 6.6 %% max on these arms).', bd);
+    if ismember('lowerRearLeg_N', LD.Properties.VariableNames)
+        FL = max(abs(LD.lowerRearLeg_N(startsWith(LD.wheel, 'F')))); FU = max(abs(LD.upperRearLeg_N(startsWith(LD.wheel, 'F'))));
+        D = 19.05; t = 1.245; I = pi / 64 * (D^4 - (D - 2*t)^4); Z = I / (D / 2); A = pi * (D - t) * t;
+        sL = FL * bd / Z + FL / A; sU = FU * bd / Z + FU / A;
+        w{end+1} = a('- Peak axial leg force (load cases): lower %.0f N, upper %.0f N -> crank moment %.0f / %.0f N m.', FL, FU, FL * bd / 1000, FU * bd / 1000);
+        w{end+1} = a('- 3/4 x 0.049 in 4130 (Z %.0f mm^3): lower %.0f MPa, upper %.0f MPa combined -> SF %.1f / %.1f on 435 MPa (normalised 4130). Mandrel-bend the crank (no mitre weld at the peak moment); check the beam-column in compression in FEA.', Z, sL, sU, 435 / sL, 435 / sU);
+    end
+    w{end+1} = '';
+end
 w{end+1} = '## Frame';
 w{end+1} = a('- Rule-minimum frame %.2f kg in %d sizes (FS T 3.2.1 / FSAE F.3.4.1: A 1.0x0.095, B 1.0x0.065, C 1.0x0.049), AISI 1020 density', S1.frame_kg, S1.sizes);
 w{end+1} = a('- FS rules checked %d, failed %d; torsion %.0f N m/deg (beam FE, information only - FEA after CAD)', height(RU), S1.rulesFailed, S1.K_info);

@@ -19,7 +19,7 @@ if testMode, car = car0; pts = NaN; P = NaN; Fs = struct('name', 'MR002E'); Rs =
 else
 % 5 Nov: fronts solved before the rack box are invalid (*_rackInPedalBox); generic and seeded ('car') fronts both count
 Fs = dir(fullfile(out, 'solve_front_*_r*.mat')); Fs = Fs(~contains({Fs.name}, 'rackInPedalBox'));
-Rs = dir(fullfile(out, 'solve_rear_generic_r*.mat'));
+Rs = dir(fullfile(out, 'solve_rear_*_r*.mat'));
 % env MR002F_FRONTS / MR002F_REARS (regexp on the file names): limit the scored pool (one mr005fScore is 10-20 min)
 if ~isempty(getenv('MR002F_FRONTS')), Fs = Fs(~cellfun(@isempty, regexp({Fs.name}, getenv('MR002F_FRONTS')))); end
 if ~isempty(getenv('MR002F_REARS')), Rs = Rs(~cellfun(@isempty, regexp({Rs.name}, getenv('MR002F_REARS')))); end
@@ -114,6 +114,8 @@ writetable(R.table, fullfile(od, 'MR002F_frame_rules.csv'));
 
 S1 = struct('points', pF, 'pointsBeforeFrame', pts, 'frame_kg', mF, 'sizes', height(G), 'K_info', K, 'rulesFailed', R.nFailed, ...
     'tabsOut', nnz(~TB.in_17p1_23), 'moves', {um'}, 'front', Fs(iF(b)).name, 'rear', Rs(iR(b)).name, 'mass_kg', MP.total_kg, 'frontFrac', MP.frontFraction);
+if exist('spr', 'var'), S1.springLbIn = spr.springLbIn; S1.wheelRate_Npmm = spr.wheelRate_Npmm; S1.motionRatio = spr.motionRatio; end
+if exist('bend', 'var'), S1.crank_mm = bend(iF(b)); else, S1.crank_mm = 0; end
 fid = fopen(fullfile(od, 'MR002F_summary.json'), 'w'); fprintf(fid, '%s', jsonencode(S1, 'PrettyPrint', true)); fclose(fid);
 save(fullfile(od, 'MR002F_package.mat'), 'car', 'cF', 'V', 'S', 'B', 'R', 'TB', 'TM', 'G', 'pF', 'pts', 'P', 'K');
 fprintf('MR002F BUILD DONE %s\n', datestr(now));
