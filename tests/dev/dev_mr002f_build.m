@@ -17,7 +17,7 @@ car0 = applyFundamentals(mr005fAero(carMR002Eref()));
 testMode = strcmp(getenv('MR002F_TEST'), '1');   % station / rules / frame dry run on MR002E's own corners
 if testMode, car = car0; pts = NaN; P = NaN; Fs = struct('name', 'MR002E'); Rs = Fs; iF = 1; iR = 1; b = 1;
 else
-Fs = dir(fullfile(out, 'solve_front_generic_r*.mat')); Rs = dir(fullfile(out, 'solve_rear_generic_r*.mat'));
+Fs = dir(fullfile(out, 'solve_front_generic_r*.mat')); Fs = Fs(~contains({Fs.name}, 'rackInPedalBox'));   % 5 Nov: fronts solved before the rack box are invalid Rs = dir(fullfile(out, 'solve_rear_generic_r*.mat'));
 [iF, iR] = ndgrid(1:numel(Fs), 1:numel(Rs)); iF = iF(:); iR = iR(:); n = numel(iF);
 hF = arrayfun(@(k) load(fullfile(out, Fs(k).name)), 1:numel(Fs)); hR = arrayfun(@(k) load(fullfile(out, Rs(k).name)), 1:numel(Rs));
 feas = arrayfun(@(i) hF(iF(i)).RR.feasible && hR(iR(i)).RR.feasible, 1:n)';

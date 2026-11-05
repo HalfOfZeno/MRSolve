@@ -33,6 +33,19 @@ if strcmp(axle, 'front')
     cb.lower_mr = [fhX - tol, yh(1), base(1); fhX + tol, yh(2), base(2)];
     cb.upper_mf = [-400, yr(1), 75; 400, yr(2), 420];
     cb.lower_mf = [-400, yr(1), 75; 400, yr(2), 420];
+    % RACK (5 Nov, team): above the master cylinders OR above the pedals, against the team pedal box as its L-shape
+    % (supplier top view: 240 w x 330 d x 230 h, MCs 110 deep / 112 high ahead of the pedal arms; +20 mm envelope for
+    % adjustment / travel, mr005FrameBase().pedalBox) - a cuboid over-reserved the MC zone. Rack clearance: team 15 mm +
+    % Narrco collar R 11.25. Upper limit: 15 mm under the upper FBHS (BH_Z1 493.3 -> FUP_Z 412). env MR002F_RACK = mc | pedal
+    pb0 = mr005FrameBase().pedalBox; t0 = S.driver.toe(1); o0 = pb0.oversize; fz = S.driver.foot(2); rk = 15 + 11.25;
+    xMC = [t0 - pb0.depth - o0, t0 - pb0.depth + pb0.mcDepth + o0]; zMC = fz + pb0.mcHeight + o0; zPed = fz + pb0.height + o0;
+    zFB = @(x) 493.3 + (412 - 493.3) * (x - (-444.6)) / (416 + 444.6) - r - rk;   % under the upper FBHS line
+    switch lower(getenv('MR002F_RACK'))
+        case 'mc',    cb.tie_inner = [-444.6 + r + rk, 125, zMC + rk; xMC(2) - rk, 230, zFB(xMC(2))];
+        case 'pedal'   % X limited to where the rack has >= 10 mm of height room under the upper FBHS
+            xr = fzero(@(x) zFB(x) - (zPed + rk + 10), [-444.6 416]); cb.tie_inner = [xMC(2) - rk, 125, zPed + rk; min(xr, t0 + o0), 230, zFB(xMC(2) - rk)];
+    end
+    if isfield(cb, 'tie_inner'), fprintf('rack box (%s): %s\n', getenv('MR002F_RACK'), mat2str(round(cb.tie_inner, 1))); end
     car.chassis.cornerBoxFront_mm = cb;
     car.chassis.hoopCouplingFront = struct('tol', tol, 'lean', 0);
     pb = mr005FrameBase().pedalBox; t = S.driver.toe; o = pb.oversize;
