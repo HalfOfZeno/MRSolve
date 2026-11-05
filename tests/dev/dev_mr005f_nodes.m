@@ -12,7 +12,14 @@ warning('off', 'all');
 root = fileparts(fileparts(fileparts(mfilename('fullpath')))); out = fullfile(root, 'reports', 'MR005F');
 prog = @(m) fprintf('  [%s] %s\n', datestr(now, 'HH:MM:SS'), m);
 fprintf('MR005-F nodes start %s\n', datestr(now));
-fF = fullfile(out, 'solve_front_final.mat'); L = load(fF); Rr = load(fullfile(out, 'solve_rear_final.mat'));
+% env MR005F_NODES_IN / _OUT (defaults solve_front_final.mat both) and MR005F_NODES_MODES (default 'N,N60,C')
+fIn = getenv('MR005F_NODES_IN'); if isempty(fIn), fIn = 'solve_front_final.mat'; end
+fOut = getenv('MR005F_NODES_OUT'); if isempty(fOut), fOut = fIn; end
+modes = strsplit(getenv('MR005F_NODES_MODES'), ','); if isempty(modes{1}), modes = {'N', 'C'}; end
+% N60 is OFF by default (5 Nov 2026): on the rctrail front it was feasible but the sized frame came out with 16 stuck
+% members (FBHS upper 13x, rocker lateral 12.7x, mountFlags 58 kN at FBCP / FDCP vs 11-13 kN from frameLoadCasesFE -
+% unresolved); clearance-only C gave the usual 7. Re-enable with MR005F_NODES_MODES=N,N60,C once that is understood.
+fF = fullfile(out, fIn); L = load(fF); Rr = load(fullfile(out, 'solve_rear_final.mat'));
 lay = mr005fLayout(); Ly = load(lay);
 car = mr005fSetFront(carMR005(struct('geometry', false, 'frame', false, 'layoutPath', lay)), L.hp, Rr.hp);
 vf = fullfile(tempdir, 'mr005f_nodes.txt'); exportFrameVariables(car, Ly.S, Ly.B, vf); FM = frameMacroModel(vf);
@@ -30,9 +37,10 @@ ak.actuationNodes = struct('pivot', nodes, 'damperChassis', nodes, 'window', 25.
 ak.actuationNodes.window = 60; carN60 = car; carN60.chassis.actuationKeepOutFront = ak;
 rp = rankedParams(carN, 'front'); c0 = hpToCorner(L.hp, rp, 'front'); [da0, ga0] = evaluateActuationR(c0, rp);
 fprintf('picked front as solved: tube clearance g %.1f mm, node window g %.1f mm, max g %.3g (%d tubes, %d nodes)\n', da0.tubeClearanceG, da0.nodeWindowG, max(ga0), size(ft, 1), size(nodes, 1));
-tries = {carN, 'N'; carN60, 'N60'; carC, 'C'}; done = max(ga0) <= 1e-4;
+tries = {carN, 'N'; carN60, 'N60'; carC, 'C'};
+tries = tries(ismember(tries(:, 2), modes), :); done = max(ga0) <= 1e-4;
 if done, fprintf('already passes - unchanged\n'); end
-for t = 1:3 * ~done
+for t = 1:size(tries, 1) * ~done
     cT = tries{t, 1}; rpT = rankedParams(cT, 'front');
     [hp, RR] = optimizeCornerRanked(cT, 'front', struct('seed', 'car', 'nStarts', 10, 'stages', 'actuation', 'rng', 11, 'progress', prog));
     c1 = hpToCorner(hp, rpT, 'front'); [d1, g1] = evaluateCornerR(c1, rpT); [da1, ga1] = evaluateActuationR(c1, rpT);
@@ -40,9 +48,9 @@ for t = 1:3 * ~done
         da1.motionRatio, da1.progression, da1.tubeClearanceG, da1.nodeWindowG, mat2str(round((c1.rocker.p1 + c1.rocker.p2) / 2, 1)), mat2str(round(c1.damper.chassis, 1)));
     disp(RR.actuationStages);
     if RR.feasible
-        copyfile(fF, fullfile(out, 'solve_front_final_prenodes.mat'));
+        if strcmp(fIn, fOut), copyfile(fF, fullfile(out, strrep(fIn, '.mat', '_prenodes.mat'))); end
         RR.cornerStages = L.RR.cornerStages; nodesMode = tries{t, 2}; S = L; S.hp = hp; S.RR = RR; S.d1 = d1; S.da1 = da1; S.nodesMode = nodesMode; %#ok<STRNU>
-        save(fF, '-struct', 'S'); fprintf('solve_front_final.mat rewritten (mode %s)\n', nodesMode); done = true; break
+        save(fullfile(out, fOut), '-struct', 'S'); fprintf('%s written (mode %s)\n', fOut, nodesMode); done = true; break
     end
     fprintf('  INFEASIBLE [%s]\n', tries{t, 2});
 end
