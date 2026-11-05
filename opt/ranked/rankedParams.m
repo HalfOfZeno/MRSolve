@@ -63,6 +63,11 @@ if nargin >= 2
     if strcmpi(axle, 'rear'), rp.cornerBox = getfield_or(car.chassis, 'cornerBoxRear_mm', struct());
     else, rp.cornerBox = getfield_or(car.chassis, 'cornerBoxFront_mm', struct()); end
 end
+rp.hoopCoupling = [];   % MR006 (5 Nov 2026): car.chassis.hoopCouplingFront / hoopCouplingRear, see evaluateCornerR
+if nargin >= 2
+    if strcmpi(axle, 'rear'), rp.hoopCoupling = getfield_or(car.chassis, 'hoopCouplingRear', []);
+    else, rp.hoopCoupling = getfield_or(car.chassis, 'hoopCouplingFront', []); end
+end
 rp.travelDesign    = vp.travelDesignMm;
 rp.minUsableTravel = 50;                                   % V.3.1.1
 rp.minGroundClearance = vp.minGroundClearanceMm;           % V.1.4.1 screen

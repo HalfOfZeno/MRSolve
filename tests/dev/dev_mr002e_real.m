@@ -1,0 +1,4 @@
+warning('off','all'); c = mr005fAero(carMR002Eref()); i0 = find(contains({c.mass.components.name}, 'Chassis frame'), 1); t0 = tic;
+ca = c; ca.chassis.torsionalStiffness_NmPerDeg = 1216; if isfield(ca,'derived'), ca = rmfield(ca,'derived'); end; pa = mr005fScore(ca); fprintf('MR002E ClA 5.45, K 1216 (sized-frame K): %.2f FS pts (%.0f s)\n', pa, toc(t0));
+cb = ca; cb.mass.components(i0).mass_kg = cb.mass.components(i0).mass_kg + (40.18 - 29.73); cb = carRederiveTotals(cb); if isfield(cb,'derived'), cb = rmfield(cb,'derived'); end; pb = mr005fScore(cb); fprintf('MR002E ClA 5.45, K 1216, +10.45 kg tubes (design A frame sized at 5.45): %.2f FS pts (%.0f s)\n', pb, toc(t0));
+fprintf('MR002E REAL DONE %s\n', datestr(now));

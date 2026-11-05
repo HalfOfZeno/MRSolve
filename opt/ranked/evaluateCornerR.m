@@ -90,6 +90,21 @@ fl = getfield_or(rp, 'lowerMfFloorLine', []);
 if numel(fl) == 4
     g = [g; fl(2) + (fl(4) - fl(2)) * (c.lower.mf(1) - fl(1)) / (fl(3) - fl(1)) - c.lower.mf(3)];
 end
+% hoop couplings (5 Nov 2026, MR006 - team process: the suspension AXES define the stations, the frame follows them):
+% rp.hoopCoupling = struct('tol', mm, 'lean', deg). Front: FURAI (upper.mr) and FLRAI (lower.mr) on ONE vertical Front Hoop
+% plane (same X). Rear: RUFAI (upper.mf) and RLFAI (lower.mf) on the Main Hoop plane leaned 'lean' deg rearward
+% (X_RUFAI - X_RLFAI = (Z_RUFAI - Z_RLFAI) tan(lean)); RURAI (upper.mr) and RLRAI (lower.mr) on one vertical rear post
+% (same X) that carries the Main Hoop brace and the diff. The Z bands (USIS / hoop base) and the X ranges come in as
+% per-point boxes (rp.cornerBox). tol = the ISO 13920 class B build tolerance the team uses (+-2 mm).
+hc = getfield_or(rp, 'hoopCoupling', []);
+if isstruct(hc)
+    if isFront
+        g = [g; abs(c.upper.mr(1) - c.lower.mr(1)) - hc.tol];
+    else
+        g = [g; abs((c.upper.mf(1) - c.lower.mf(1)) - (c.upper.mf(3) - c.lower.mf(3)) * tand(hc.lean)) - hc.tol];
+        g = [g; abs(c.upper.mr(1) - c.lower.mr(1)) - hc.tol];
+    end
+end
 % steering / toe link axial load per unit lateral tyre force (2 Nov 2026,
 % MR003: MR002E's rear went to 3.0 kN per kN because nothing priced it)
 d.toeLinkRatio = toeLinkRatio(c);
