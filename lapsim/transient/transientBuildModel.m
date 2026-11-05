@@ -175,6 +175,7 @@ M.maxSteerRate = deg2rad(600);
 % it (dL - delta, dR - delta) on a uniform delta grid for lut1m. Parallel steer (zeros) when the grid failed to solve.
 M.ackGrid0 = 0; M.ackGridD = 1; M.ackTab = zeros(2, 2);
 tl = getfield_or(d, 'steerToeLeftGrid_deg', []);
+if getfield_or(getfield_or(car, 'sim', struct()), 'parallelSteer', false), tl = []; end   % car.sim.parallelSteer: old behaviour
 if numel(tl) == 5 && all(isfinite(tl))
     t0 = tl(3); dL = tl - t0; dR = -(fliplr(tl) - t0); dm = (dL + dR) / 2;
     if all(diff(dm) > 0) || all(diff(dm) < 0)

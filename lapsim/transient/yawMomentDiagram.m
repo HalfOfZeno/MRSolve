@@ -39,6 +39,15 @@ M = getfield_or(opts, 'M', []); if isempty(M), M = transientBuildModel(car, veh)
 % default grids: the steer range follows the speed so the trimmed limit is
 % inside the map at low speed too (Ackermann steer for 2 g at V, +25 %)
 dmax = min(40, max(12, ceil(1.25 * rad2deg(M.L * 2 * M.g / V^2))));
+% opts.trimSolve (5 Nov 2026, MR002F): the trimmed limit by DIRECT trim solves instead of grid interpolation. The
+% one-sided calibration grid (14 x 13) was not converged: MR002E 1.700 g / MR002F r21 1.591 g on it, 1.515 / 1.506 g on a
+% 25 x 30 grid - corner comparisons were ranked on grid noise (-37 FS pts for r21). For each steer delta the N = 0 sideslip
+% on the branch through the origin is found by root-finding (continuation from delta = 0), and the trimmed |ay| is
+% maximised over delta (1 deg scan + golden-section refine). Returns ayMaxTrim_g, limitPoint, stabilityIndexAtLimit.
+if getfield_or(opts, 'trimSolve', false)
+    mmd = trimLimitDirect(M, V, getfield_or(opts, 'dmax', max(dmax, 20)), getfield_or(opts, 'side', -1));
+    return
+end
 betaG = getfield_or(opts, 'beta_deg', -10:1:10);
 deltaG = getfield_or(opts, 'delta_deg', (-12:12) * (dmax / 12));
 nB = numel(betaG); nD = numel(deltaG);
@@ -114,4 +123,66 @@ else
     mmd.understeerGradient_degPerG = NaN;
 end
 mmd.usFit = struct('ay_g', ayT / M.g, 'delta_deg', rad2deg(dT), 'ackermann_deg', rad2deg(M.L * ayT / V^2));
+end
+
+function mmd = trimLimitDirect(M, V, dmax, side)
+% side = -1: right turns (delta < 0, the one-sided convention), +1 left. Continuation in |delta| from 0 in 1 deg steps;
+% stop when no trim exists on the origin branch or |ay| has fallen 3 % below the best; then refine the best bracket.
+state = struct('bPrev', 0);
+function [a, b] = trimAt(dDeg, bGuess)
+    a = NaN; b = NaN; dl = deg2rad(side * dDeg);
+    Nf = @(bd) Nonly(M, V, deg2rad(bd), dl);
+    % bracket outward from the guess in 0.25 deg steps on both sides (to +-8 deg), comparing each side with its own last
+    % finite value so an unconverged point (NaN) neither ends the search nor fakes a sign change
+    lo = NaN; hi = NaN; f0 = Nf(bGuess); bU = bGuess; fU = f0; bD = bGuess; fD = f0;
+    for h = 0.25:0.25:8
+        fp = Nf(bGuess + h);
+        if isfinite(fp)
+            if isfinite(fU) && sign(fp) ~= sign(fU), lo = bU; hi = bGuess + h; break, end
+            bU = bGuess + h; fU = fp;
+        end
+        fm = Nf(bGuess - h);
+        if isfinite(fm)
+            if isfinite(fD) && sign(fm) ~= sign(fD), lo = bGuess - h; hi = bD; break, end
+            bD = bGuess - h; fD = fm;
+        end
+    end
+    if ~isfinite(lo), return, end
+    try, b = fzero(Nf, [lo hi], optimset('TolX', 1e-3)); catch, return, end
+    [ay, ~, ~, ~, ~, ok] = steadyStateTurn(M, V, deg2rad(b), dl);
+    if ok, a = abs(ay) / M.g; else, b = NaN; end
+end
+ds = 1:1:ceil(dmax); A = nan(size(ds)); B = nan(size(ds)); bg = 0; best = 0;
+for i = 1:numel(ds)
+    [A(i), B(i)] = trimAt(ds(i), bg);
+    if ~isfinite(A(i)), break, end
+    bg = B(i);
+    if A(i) > best, best = A(i); elseif A(i) < 0.97 * best, break, end
+end
+[aBest, iB] = max(A);
+if isempty(aBest) || ~isfinite(aBest)
+    mmd = struct('V', V, 'ayMaxTrim_g', NaN, 'limitPoint', struct('delta_deg', NaN, 'beta_deg', NaN), 'stabilityIndexAtLimit', NaN, 'method', 'trimSolve'); return
+end
+% golden-section refine of |ay_trim(delta)| on the bracket around the best scan point
+lo = ds(max(iB - 1, 1)); hi = ds(min(iB + 1, numel(ds))); bRef = B(iB);
+g = @(dd) -trimOrNaN(dd);
+function v = trimOrNaN(dd)
+    [v, bb] = trimAt(dd, bRef); if ~isfinite(v), v = 0; else, bRef = bb; end
+end
+if hi > lo
+    [dOpt, fOpt] = fminbnd(g, lo, hi, optimset('TolX', 0.05));
+    if -fOpt > aBest, aBest = -fOpt; dBest = dOpt; else, dBest = ds(iB); end
+else
+    dBest = ds(iB);
+end
+[aF, bF] = trimAt(dBest, bRef); if isfinite(aF), aBest = max(aBest, aF); else, bF = B(iB); end
+hb = deg2rad(0.1); dl = deg2rad(side * dBest);
+[~, Np] = steadyStateTurn(M, V, deg2rad(bF) + hb, dl); [~, Nm] = steadyStateTurn(M, V, deg2rad(bF) - hb, dl);
+mmd = struct('V', V, 'ayMaxTrim_g', aBest, 'limitPoint', struct('delta_deg', side * dBest, 'beta_deg', bF), ...
+    'stabilityIndexAtLimit', (Np - Nm) / 0.2, 'scan', struct('delta_deg', side * ds, 'ay_g', A, 'beta_deg', B), 'method', 'trimSolve');
+end
+
+function N = Nonly(M, V, b, d)
+[~, N, ~, ~, ~, ok] = steadyStateTurn(M, V, b, d);
+if ~ok, N = NaN; end
 end
