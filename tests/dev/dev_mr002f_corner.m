@@ -24,7 +24,8 @@ prog = @(m) fprintf('  [%s] %s\n', datestr(now, 'HH:MM:SS'), m);
 B = frameBaseMR002E(); S = frameStations(B, struct()); r = S.tubeR; tab = [17.1 23];
 usis = [S.sisLoZ + 2 * r + 240, S.sisLoZ + 320] + [3 -3];          % FS T 3.15.1 centreline band, +-3 build tolerance
 base = [82.7 200]; ty = @(yTube) yTube + r + tab;                 % pickup Y band for a tube centreline at yTube
-lean = 8; mhX0 = 1238.9 + 3.5;   % MH base +3.5 mm: FS T 5.7.2/3 head-restraint room at the 8.0 deg lean (dev_mr002f_build rule pass) mhX = @(z) mhX0 + (z - 82.7) * tand(lean); postX = 1720; tol = 2;
+% MH base +3.5 mm: FS T 5.7.2/3 head-restraint room at the 8.0 deg lean (dev_mr002f_build rule pass)
+lean = 8; mhX0 = 1238.9 + 3.5; mhX = @(z) mhX0 + (z - 82.7) * tand(lean); postX = 1720; tol = 2;
 if strcmp(axle, 'front')
     fhX = 416; fhY = 191.5; rail = 190.5;                          % MR002E FH_Y, front-bay rail line at the FLFAI / FUFAI posts
     yh = ty(fhY); yr = ty(rail); cb = struct();
