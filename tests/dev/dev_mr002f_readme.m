@@ -14,7 +14,8 @@ w{end+1} = '';
 w{end+1} = '## Pick';
 w{end+1} = a('- Front corner: `%s` (rear wishbone legs %s)', S1.front, ternary(bd > 0, a('cranked %g mm', bd), 'straight'));
 w{end+1} = a('- Rear corner: `%s`', S1.rear);
-w{end+1} = a('- FS points (QSS + FS 2027 scoring, frame mass included): **%.2f** (MR002E on the same, trim-solve scorer: 367.77; before frame mass %.2f)', S1.points, S1.pointsBeforeFrame);
+if isnumeric(S1.points) && ~isempty(S1.points) && isfinite(S1.points), pts1 = sprintf('%.2f', S1.points); else, pts1 = 'pending (frame-mass re-score running)'; end
+w{end+1} = a('- FS points, corner pair (QSS + FS 2027, trim-solve MMM): **%.2f**; with the rule-minimum frame mass: %s. MR002E on the same scorer: 367.77 (fronts with the MR002E rear: r21 367.41, r43 367.64 - the anti-roll-bar search''s own spread is about +-2 pts).', S1.pointsBeforeFrame, pts1);
 w{end+1} = a('- Car mass %.1f kg, front fraction %.3f', S1.mass_kg, S1.frontFrac);
 w{end+1} = '';
 w{end+1} = '## Kinematics (solver metrics, left corners)';
@@ -47,7 +48,9 @@ if bd > 0
         D = 19.05; t = 1.245; I = pi / 64 * (D^4 - (D - 2*t)^4); Z = I / (D / 2); A = pi * (D - t) * t;
         sL = FL * bd / Z + FL / A; sU = FU * bd / Z + FU / A;
         w{end+1} = a('- Peak axial leg force (load cases): lower %.0f N, upper %.0f N -> crank moment %.0f / %.0f N m.', FL, FU, FL * bd / 1000, FU * bd / 1000);
-        w{end+1} = a('- 3/4 x 0.049 in 4130 (Z %.0f mm^3): lower %.0f MPa, upper %.0f MPa combined -> SF %.1f / %.1f on 435 MPa (normalised 4130). Mandrel-bend the crank (no mitre weld at the peak moment); check the beam-column in compression in FEA.', Z, sL, sU, 435 / sL, 435 / sU);
+        w{end+1} = a('- 3/4 x 0.049 in 4130 (Z %.0f mm^3): lower %.0f MPa, upper %.0f MPa combined -> SF %.1f / %.1f on 435 MPa (normalised 4130).', Z, sL, sU, 435 / sL, 435 / sU);
+        t2 = 1.651; I2 = pi / 64 * (D^4 - (D - 2*t2)^4); Z2 = I2 / (D / 2); A2 = pi * (D - t2) * t2; sL2 = FL * bd / Z2 + FL / A2;
+        w{end+1} = a('- Spec: upper rear leg 3/4 x 0.049; LOWER rear leg 3/4 x 0.065 (Z %.0f mm^3: %.0f MPa, SF %.1f). Mandrel-bend the crank (no mitre weld at the peak moment); FEA the beam-column in compression.', Z2, sL2, 435 / sL2);
     end
     w{end+1} = '';
 end

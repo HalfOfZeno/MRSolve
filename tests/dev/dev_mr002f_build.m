@@ -34,7 +34,10 @@ for i = 1:n
     [~, nf] = fileparts(Fs(iF(i)).name); [~, nr] = fileparts(Rs(iR(i)).name); sc = fullfile(out, sprintf('score_%s__%s.mat', nf, nr));
     if isfile(sc), Sc = load(sc, 'P'); P(i) = Sc.P; end
 end
-miss = find(isnan(P)); Pm = nan(numel(miss), 1);
+% env MR002F_SKIPSCORE = 1 (5 Nov): package now, points later (dev_mr002f_score / the frame re-score fill them in) -
+% one trim-solve score is ~25-30 min and nothing in the CAD files depends on it
+skipScore = strcmp(getenv('MR002F_SKIPSCORE'), '1');
+miss = find(isnan(P)); if skipScore, miss = []; end; Pm = nan(numel(miss), 1);
 if numel(miss) > 1, try, p = gcp('nocreate'); if isempty(p), parpool('Processes', min(4, numel(miss))); end, catch, end, end
 c0d = car0; if isfield(c0d, 'derived'), c0d = rmfield(c0d, 'derived'); end; c0d = carDerive(c0d);
 kw = [c0d.derived.wheelRateFront_Npmm, c0d.derived.wheelRateRear_Npmm];   % MR002E wheel rates (car/matchSprings)
@@ -108,7 +111,7 @@ fprintf('FRAME rule-minimum: %.2f kg tubes in %d sizes, beam-FE K %.0f N m/deg (
 % ---- re-score with the rule-minimum frame mass ----
 i0 = find(contains({car.mass.components.name}, 'Chassis frame'), 1); cF = car;
 cF.mass.components(i0).mass_kg = cF.mass.components(i0).mass_kg + (mF - 29.73); cF = carRederiveTotals(cF); if isfield(cF, 'derived'), cF = rmfield(cF, 'derived'); end
-pF = NaN; if ~testMode, pF = mr005fScore(cF); end; MP = massProperties(cF);
+pF = NaN; if ~testMode && ~strcmp(getenv('MR002F_SKIPSCORE'), '1'), pF = mr005fScore(cF); end; MP = massProperties(cF);
 fprintf('MR002F with its rule-minimum frame: %.2f FS pts, %.1f kg car, %.1f %% front, CG %.0f mm\n', pF, MP.total_kg, 100 * MP.frontFraction, 1000 * MP.cgHeight_m);
 writetable(R.table, fullfile(od, 'MR002F_frame_rules.csv'));
 
