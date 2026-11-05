@@ -1,10 +1,10 @@
 # MR002F CAD package
-Generated 05 Nov 2026 14:48 by tests/dev/dev_mr002f_readme.m from the build / export outputs in this folder.
+Generated 05 Nov 2026 14:59 by tests/dev/dev_mr002f_readme.m from the build / export outputs in this folder.
 
 ## Pick
 - Front corner: `solve_front_car_r90_kw.mat` (rear wishbone legs cranked 12 mm)
 - Rear corner: `solve_rear_car_r91_kw.mat`
-- FS points, corner pair (QSS + FS 2027, trim-solve MMM): **365.47**; with the rule-minimum frame mass: pending (frame-mass re-score running). MR002E on the same scorer: 367.77 (fronts with the MR002E rear: r21 367.41, r43 367.64 - the anti-roll-bar search's own spread is about +-2 pts).
+- FS points, corner pair (QSS + FS 2027, trim-solve MMM): **365.47**; with the rule-minimum frame mass: 362.81. MR002E on the same scorer: 367.77 (fronts with the MR002E rear: r21 367.41, r43 367.64 - the anti-roll-bar search's own spread is about +-2 pts).
 - Car mass 316.5 kg, front fraction 0.386
 
 ## Kinematics (solver metrics, left corners)
