@@ -20,14 +20,24 @@ else
 % 5 Nov: fronts solved before the rack box are invalid (*_rackInPedalBox); generic and seeded ('car') fronts both count
 Fs = dir(fullfile(out, 'solve_front_*_r*.mat')); Fs = Fs(~contains({Fs.name}, 'rackInPedalBox'));
 Rs = dir(fullfile(out, 'solve_rear_generic_r*.mat'));
+% env MR002F_FRONTS / MR002F_REARS (regexp on the file names): limit the scored pool (one mr005fScore is 10-20 min)
+if ~isempty(getenv('MR002F_FRONTS')), Fs = Fs(~cellfun(@isempty, regexp({Fs.name}, getenv('MR002F_FRONTS')))); end
+if ~isempty(getenv('MR002F_REARS')), Rs = Rs(~cellfun(@isempty, regexp({Rs.name}, getenv('MR002F_REARS')))); end
 [iF, iR] = ndgrid(1:numel(Fs), 1:numel(Rs)); iF = iF(:); iR = iR(:); n = numel(iF);
 hF = arrayfun(@(k) load(fullfile(out, Fs(k).name), 'hp', 'RR', 'd1'), 1:numel(Fs));   % common fields (later files add 'bd')
 bend = arrayfun(@(k) getfield_or(load(fullfile(out, Fs(k).name)), 'bd', 0), 1:numel(Fs))';   % cranked front rear-leg offset, mm (0 = straight)
 hR = arrayfun(@(k) load(fullfile(out, Rs(k).name)), 1:numel(Rs));
 feas = arrayfun(@(i) hF(iF(i)).RR.feasible && hR(iR(i)).RR.feasible, 1:n)';
-try, p = gcp('nocreate'); if isempty(p), parpool('Processes', min(4, n)); end, catch, end
 P = nan(n, 1); HF = {hF(iF).hp}; HR = {hR(iR).hp};
-parfor i = 1:n, P(i) = mr005fScore(mr005fSetFront(car0, HF{i}, HR{i})); end
+% scores cached by dev_mr002f_score (score_<front>__<rear>.mat) are reused; only the missing pairs are scored here
+for i = 1:n
+    [~, nf] = fileparts(Fs(iF(i)).name); [~, nr] = fileparts(Rs(iR(i)).name); sc = fullfile(out, sprintf('score_%s__%s.mat', nf, nr));
+    if isfile(sc), Sc = load(sc, 'P'); P(i) = Sc.P; end
+end
+miss = find(isnan(P)); Pm = nan(numel(miss), 1);
+if numel(miss) > 1, try, p = gcp('nocreate'); if isempty(p), parpool('Processes', min(4, numel(miss))); end, catch, end, end
+parfor j = 1:numel(miss), Pm(j) = mr005fScore(mr005fSetFront(car0, HF{miss(j)}, HR{miss(j)})); end
+P(miss) = Pm;
 for i = 1:n, fprintf('%-28s + %-28s feasible %d  %.2f FS pts\n', Fs(iF(i)).name, Rs(iR(i)).name, feas(i), P(i)); end
 % 5 Nov (team): Ackermann must sit in its band (opt/kinematicTargets [50 100] %, solver tolerance 5) - fronts outside it
 % only win when no front is inside
