@@ -19,7 +19,8 @@ if isRef
     [P, T, A] = mr005fScore(car);                                   % MR002E's own best bars (365.63 at ClA 5.45)
 else
     F = load(fullfile(out, fF), 'hp'); R = load(fullfile(out, fR), 'hp');
-    car = mr005fSetFront(car0, F.hp, R.hp);
+    c0d = car0; if isfield(c0d, 'derived'), c0d = rmfield(c0d, 'derived'); end; c0d = carDerive(c0d);
+    car = matchSprings(mr005fSetFront(car0, F.hp, R.hp), [c0d.derived.wheelRateFront_Npmm, c0d.derived.wheelRateRear_Npmm]);
     [~, nf] = fileparts(fF); [~, nr] = fileparts(fR); tag = sprintf('%s__%s', nf, nr);
     sc = fullfile(out, sprintf('score_%s.mat', tag));
     if isfile(sc), S = load(sc); P = S.P; T = S.T; A = S.A; else, [P, T, A] = mr005fScore(car); end

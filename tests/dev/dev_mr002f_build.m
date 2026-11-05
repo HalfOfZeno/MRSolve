@@ -36,7 +36,9 @@ for i = 1:n
 end
 miss = find(isnan(P)); Pm = nan(numel(miss), 1);
 if numel(miss) > 1, try, p = gcp('nocreate'); if isempty(p), parpool('Processes', min(4, numel(miss))); end, catch, end, end
-parfor j = 1:numel(miss), Pm(j) = mr005fScore(mr005fSetFront(car0, HF{miss(j)}, HR{miss(j)})); end
+c0d = car0; if isfield(c0d, 'derived'), c0d = rmfield(c0d, 'derived'); end; c0d = carDerive(c0d);
+kw = [c0d.derived.wheelRateFront_Npmm, c0d.derived.wheelRateRear_Npmm];   % MR002E wheel rates (car/matchSprings)
+parfor j = 1:numel(miss), Pm(j) = mr005fScore(matchSprings(mr005fSetFront(car0, HF{miss(j)}, HR{miss(j)}), kw)); end
 P(miss) = Pm;
 for i = 1:n, fprintf('%-28s + %-28s feasible %d  %.2f FS pts\n', Fs(iF(i)).name, Rs(iR(i)).name, feas(i), P(i)); end
 % 5 Nov (team): Ackermann must sit in its band (opt/kinematicTargets [50 100] %, solver tolerance 5) - fronts outside it
@@ -46,7 +48,8 @@ ack = arrayfun(@(k) hF(k).d1.ackermann, 1:numel(hF))'; ackErr = max(30 - ack, 0)
 for k = 1:numel(hF), fprintf('%-30s crank %g mm, Ackermann %.1f %%, roll camber %.3f, RC %.1f, trail %.1f, caster %.2f, scrub %.1f\n', Fs(k).name, bend(k), ack(k), hF(k).d1.rollCamber, hF(k).d1.rcHeight, hF(k).d1.trail, hF(k).d1.caster, hF(k).d1.scrub); end
 ackBad = ackErr(iF) > min(ackErr) + 1e-6;
 [~, o] = sortrows([~feas, ackBad, bend(iF) > 0, -P]); b = o(1);   % team: straight legs for the package, cranked = comparison
-car = mr005fSetFront(car0, HF{b}, HR{b}); pts = P(b);
+[car, spr] = matchSprings(mr005fSetFront(car0, HF{b}, HR{b}), kw); pts = P(b);
+fprintf('springs %s lb/in, wheel rates %s N/mm (MR002E %s), MR %s\n', mat2str(round(spr.springLbIn)), mat2str(round(spr.wheelRate_Npmm, 1)), mat2str(round(kw, 1)), mat2str(round(spr.motionRatio, 3)));
 fprintf('PICK %s + %s: %.2f FS pts (MR002E on the same scorer: 365.63)\n', Fs(iF(b)).name, Rs(iR(b)).name, pts);
 end
 % ---- stations on the pickups: MR002E variables + new hardpoints + tab feet on the host lines ----
