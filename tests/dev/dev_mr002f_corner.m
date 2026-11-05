@@ -1,5 +1,6 @@
 % dev_mr002f_corner (5 Nov 2026, MR002F = MR002E finalised for CAD, team: "the optimised suspension that accounts for tabs").
-% LOCAL re-solve of one MR002E corner (seed = MR002E's own corner, ranked points order, fundamentals switch on) with the
+% FROM-SCRATCH re-solve of one corner by the MR001/MR002 procedure (generic seed, ranked points order, fundamentals switch on;
+% env MR002F_SEED = car for a local re-solve from MR002E) at the MR002 wheelbase / tracks, with the
 % frame rules the CAD needs written in as per-point boxes and couplings:
 %  tabs: every inboard pickup in the [17.1 23] mm window from its host tube SURFACE (carMR004: MM-5 head R 11.1 + 6 mm weld
 %        toe, ISO 13920 class B), host tubes at the MR002E station lines and the rule-size radius 12.7 (Size A / B / C 25.4 OD)
@@ -15,7 +16,8 @@
 warning('off', 'all');
 root = fileparts(fileparts(fileparts(mfilename('fullpath')))); out = fullfile(root, 'reports', 'MR002F'); if ~isfolder(out), mkdir(out); end
 axle = getenv('MR002F_AXLE'); if isempty(axle), axle = 'front'; end
-ns = str2double(getenv('MR002F_NSTARTS')); if isnan(ns), ns = 6; end
+ns = str2double(getenv('MR002F_NSTARTS')); if isnan(ns), ns = 10; end
+seed = getenv('MR002F_SEED'); if isempty(seed), seed = 'generic'; end   % 5 Nov: FROM SCRATCH (team), the MR001/MR002 generic seed
 prog = @(m) fprintf('  [%s] %s\n', datestr(now, 'HH:MM:SS'), m);
 [car, lg] = applyFundamentals(mr005fAero(carMR002Eref()));
 B = frameBaseMR002E(); S = frameStations(B, struct()); r = S.tubeR; tab = [17.1 23];
@@ -60,11 +62,11 @@ if strcmp(getenv('MR002F_DRY'), '1')
     i = find(g0 > 1e-6); fprintf('DRY: violated g rows %s (%s)\n', mat2str(i'), mat2str(g0(i)', 3)); return
 end
 t0 = tic;
-[hp, RR] = optimizeCornerRanked(car, axle, struct('seed', 'car', 'nStarts', ns, 'stages', 'both', 'rng', 11, 'progress', prog, 'targets', T));
+[hp, RR] = optimizeCornerRanked(car, axle, struct('seed', seed, 'nStarts', ns, 'stages', 'both', 'rng', 11, 'progress', prog, 'targets', T));
 c1 = hpToCorner(hp, rp, axle); [d1, g1] = evaluateCornerR(c1, rp);
 fprintf('%s done in %.0f s: feasible %d gMax %.3g\n', upper(axle), toc(t0), RR.feasible, RR.gMax);
 fn = fieldnames(d1);
 for k = 1:numel(fn), if isnumeric(d1.(fn{k})) && isscalar(d1.(fn{k})), fprintf('%-18s MR002E %10.4f  MR002F %10.4f\n', fn{k}, d0.(fn{k}), d1.(fn{k})); end, end
 da1 = struct(); if isfield(c1, 'rocker'), da1 = evaluateActuationR(c1, rp); fprintf('actuation: MR %.3f prog %.3f\n', da1.motionRatio, da1.progression); end
-save(fullfile(out, sprintf('solve_%s.mat', axle)), 'hp', 'RR', 'd0', 'd1', 'g1', 'da1', 'axle', 'ns', 'lg', 'usis', 'base', 'tab');
+save(fullfile(out, sprintf('solve_%s_%s.mat', axle, seed)), 'hp', 'RR', 'd0', 'd1', 'g1', 'da1', 'axle', 'ns', 'lg', 'usis', 'base', 'tab');
 fprintf('MR002F CORNER DONE %s %s\n', axle, datestr(now));

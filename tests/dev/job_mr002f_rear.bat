@@ -1,3 +1,3 @@
 @echo off
 cd /d C:\Users\yoges\Documents\FSAE_SimSuite
-"E:\MATLAB\R2026a\bin\matlab.exe" -batch "setup; setenv('MR002F_AXLE','rear'); run('tests/dev/dev_mr002f_corner.m')" > tests\results\mr002f_rear.log 2>&1
+"E:\MATLAB\R2026a\bin\matlab.exe" -batch "setup; setenv('MR002F_AXLE','rear'); setenv('MR002F_SEED','generic'); run('tests/dev/dev_mr002f_corner.m')" > tests\results\mr002f_rear_generic.log 2>&1
