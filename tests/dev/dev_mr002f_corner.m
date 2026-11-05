@@ -17,13 +17,14 @@ warning('off', 'all');
 root = fileparts(fileparts(fileparts(mfilename('fullpath')))); out = fullfile(root, 'reports', 'MR002F'); if ~isfolder(out), mkdir(out); end
 axle = getenv('MR002F_AXLE'); if isempty(axle), axle = 'front'; end
 ns = str2double(getenv('MR002F_NSTARTS')); if isnan(ns), ns = 10; end
-seed = getenv('MR002F_SEED'); if isempty(seed), seed = 'generic'; end   % 5 Nov: FROM SCRATCH (team), the MR001/MR002 generic seed
+seed = getenv('MR002F_SEED'); if isempty(seed), seed = 'generic'; end
+rs = str2double(getenv('MR002F_RNG')); if isnan(rs), rs = 11; end   % independent chains for wall-time (5 Nov)   % 5 Nov: FROM SCRATCH (team), the MR001/MR002 generic seed
 prog = @(m) fprintf('  [%s] %s\n', datestr(now, 'HH:MM:SS'), m);
 [car, lg] = applyFundamentals(mr005fAero(carMR002Eref()));
 B = frameBaseMR002E(); S = frameStations(B, struct()); r = S.tubeR; tab = [17.1 23];
 usis = [S.sisLoZ + 2 * r + 240, S.sisLoZ + 320] + [3 -3];          % FS T 3.15.1 centreline band, +-3 build tolerance
 base = [82.7 200]; ty = @(yTube) yTube + r + tab;                 % pickup Y band for a tube centreline at yTube
-lean = 8; mhX0 = 1238.9; mhX = @(z) mhX0 + (z - 82.7) * tand(lean); postX = 1720; tol = 2;
+lean = 8; mhX0 = 1238.9 + 3.5;   % MH base +3.5 mm: FS T 5.7.2/3 head-restraint room at the 8.0 deg lean (dev_mr002f_build rule pass) mhX = @(z) mhX0 + (z - 82.7) * tand(lean); postX = 1720; tol = 2;
 if strcmp(axle, 'front')
     fhX = 416; fhY = 191.5; rail = 190.5;                          % MR002E FH_Y, front-bay rail line at the FLFAI / FUFAI posts
     yh = ty(fhY); yr = ty(rail); cb = struct();
@@ -43,7 +44,9 @@ if strcmp(axle, 'front')
     car.chassis.actuationKeepOutFront = struct('rockerLeverMax', 100, 'keepOutClearance', 15, 'rackR', 11.25, 'keepOutBoxes', {{pedal}});
     fprintf('pedal box env %s; bulkhead X %.1f -> %.1f (FS T 3.20.1: pedals >= 25 mm behind)\n', mat2str(round(pedal)), S.bh.x, bhx);
 else
-    mhY = 255; poY = 255;
+    % 5 Nov: MH half-width from the FS 2027 stations (frameStations: FS T 4.1.1 cockpit-opening template + engine-bay
+    % clearance) - MR002E's CAD 255 fails FS T 4.1.1 by 41 mm; the rear post stays at 255
+    Bl = frameBaseMR002E(); Bl.mh.lean = lean; Sl = frameStations(Bl, struct()); mhY = Sl.mh.y; poY = Sl.post.y;
     ym = ty(mhY); yp = ty(poY); cb = struct();
     cb.upper_mf = [mhX(usis(1)) - tol, ym(1), usis(1); mhX(usis(2)) + tol, ym(2), usis(2)];
     cb.lower_mf = [mhX(base(1)) - tol, ym(1), base(1); mhX(base(2)) + tol, ym(2), base(2)];
@@ -62,11 +65,11 @@ if strcmp(getenv('MR002F_DRY'), '1')
     i = find(g0 > 1e-6); fprintf('DRY: violated g rows %s (%s)\n', mat2str(i'), mat2str(g0(i)', 3)); return
 end
 t0 = tic;
-[hp, RR] = optimizeCornerRanked(car, axle, struct('seed', seed, 'nStarts', ns, 'stages', 'both', 'rng', 11, 'progress', prog, 'targets', T));
+[hp, RR] = optimizeCornerRanked(car, axle, struct('seed', seed, 'nStarts', ns, 'stages', 'both', 'rng', rs, 'progress', prog, 'targets', T));
 c1 = hpToCorner(hp, rp, axle); [d1, g1] = evaluateCornerR(c1, rp);
 fprintf('%s done in %.0f s: feasible %d gMax %.3g\n', upper(axle), toc(t0), RR.feasible, RR.gMax);
 fn = fieldnames(d1);
 for k = 1:numel(fn), if isnumeric(d1.(fn{k})) && isscalar(d1.(fn{k})), fprintf('%-18s MR002E %10.4f  MR002F %10.4f\n', fn{k}, d0.(fn{k}), d1.(fn{k})); end, end
 da1 = struct(); if isfield(c1, 'rocker'), da1 = evaluateActuationR(c1, rp); fprintf('actuation: MR %.3f prog %.3f\n', da1.motionRatio, da1.progression); end
-save(fullfile(out, sprintf('solve_%s_%s.mat', axle, seed)), 'hp', 'RR', 'd0', 'd1', 'g1', 'da1', 'axle', 'ns', 'lg', 'usis', 'base', 'tab');
+save(fullfile(out, sprintf('solve_%s_%s_r%d.mat', axle, seed, rs)), 'hp', 'RR', 'd0', 'd1', 'g1', 'da1', 'axle', 'ns', 'lg', 'usis', 'base', 'tab');
 fprintf('MR002F CORNER DONE %s %s\n', axle, datestr(now));
