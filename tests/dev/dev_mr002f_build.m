@@ -87,17 +87,19 @@ for it = 1:40
     elseif contains(c, 'rim behind'), B.sw.top(1) = B.sw.top(1) + 1; B.sw.bot(1) = B.sw.bot(1) + 1; moves{end + 1} = 'steering wheel +1 mm rearward (rim vs FH)'; %#ok<AGROW>
     elseif contains(c, 'Heel'), B.bh.z0 = B.bh.z0 - 1; moves{end + 1} = 'bulkhead bottom -1 mm (heel vs lower FBHS)'; %#ok<AGROW>
     elseif contains(c, 'HR pad'), B.mh.x = B.mh.x + 0.5; V.MH_X = B.mh.x; moves{end + 1} = 'Main Hoop base +0.5 mm rearward (head-restraint room, FS T 5.7.2/3; inside the +-2 mm pickup box)'; %#ok<AGROW>
+    elseif contains(c, 'Shoulder belt'), B.harnessZ = B.harnessZ + 1; B.mh.zTaper = B.mh.zTaper + 1; moves{end + 1} = 'shoulder-harness bar / MH taper +1 mm (strap tangent, FS T 5.5.5)'; %#ok<AGROW>
     else, fprintf('unhandled rule row: %s (%s)\n', c, f.rule{1}); break, end
 end
 [um, ~, ic] = unique(moves, 'stable'); cnt = accumarray(ic(:), 1);
 fprintf('station moves: %s\n', strjoin(arrayfun(@(k) sprintf('%s x%d', um{k}, cnt(k)), 1:numel(um), 'UniformOutput', false), '; '));
 fprintf('FS 2027 frame rules: %d of %d rows fail\n', R.nFailed, height(R.table)); if R.nFailed, disp(R.table(~R.table.pass, :)); end
+V.MH_ZTAPER = B.mh.zTaper; V.PAD_T = X.vars{strcmp(X.vars(:, 1), 'PAD_T'), 2};   % 5 Nov: was MR002E's FSAE 38; exportFrameVariables gives FS T 5.7.2 40
 V.MH_ZBEND = B.mh.zBend; V.MH_BRACE_Z = B.mh.braceZ; V.BH_Z0 = B.bh.z0; V.SW_TOP_X = B.sw.top(1); V.SW_BOT_X = B.sw.bot(1);
 vf = fullfile(od, 'MR002F_variables.txt'); writeVars(vf, V);
 % ---- tabs (hole to tube surface) ----
-pk = {'FLFAI','FUFAI','FLRAI','FURAI','RLFAI','RUFAI','RLRAI','RURAI','RTLI','FBCP','FDCP','TRI'}; tb = cell(numel(pk), 3);
-for k = 1:numel(pk), p = [V.([pk{k} '_X']) V.([pk{k} '_Y']) V.([pk{k} '_Z'])]; q = [V.([pk{k} '_TFX']) V.([pk{k} '_TFY']) V.([pk{k} '_TFZ'])]; t = norm(p - q) - r; tb(k, :) = {pk{k}, round(t, 2), t >= 17.1 - 1e-6 && t <= 23 + 1e-6}; end
-TB = cell2table(tb, 'VariableNames', {'pickup', 'tab_mm', 'in_17p1_23'}); disp(TB); writetable(TB, fullfile(od, 'MR002F_tabs.csv'));
+% 5 Nov 2026: measured on the tubes frameMacroModel builds (cad/frameTabCheck). The old table measured to the written
+% feet above, which pass by construction even where no tube is (RTLI inside its post, RBCP plane off the post).
+TB = frameTabCheck(frameMacroModel(V), V); TB.in_17p1_23 = TB.in_window; disp(TB); writetable(TB, fullfile(od, 'MR002F_tabs.csv'));
 % ---- rule-minimum frame ----
 FM = frameMacroModel(vf); M = FM.members; kgm = @(d, t) 7.87e-3 * pi * (d - t) * t;   % AISI 1020 DOM (tubeCatalogue), kg/m
 sz = struct('A', {{'1.000x0.095', 25.4, 2.413}}, 'B', {{'1.000x0.065', 25.4, 1.651}}, 'C', {{'1.000x0.049', 25.4, 1.245}}, 'NS', {{'1.000x0.049', 25.4, 1.245}});

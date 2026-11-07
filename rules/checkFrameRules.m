@@ -92,8 +92,12 @@ else
     rows = add(rows, 'USIS centreline band (low)', 'F.6.4.4.b', lo, NaN, 'info', 0, 'info', sprintf('top edge 290..345 above the LSIS bottom -> centreline %.1f..%.1f', lo, hi));
 end
 % --- FS T 5 / T.2 driver restraint ------------------------------------------
-shAng = atand((S.harness(2) - S.driver.sh(2)) / (S.harness(1) - S.driver.sh(1)));
-rows = add(rows, 'Shoulder belt angle (above +, below -)', cite('FS T 5.5.5', 'T.2.6.1'), shAng, [-20 10], 'in', 0, 'gate', 'shoulder centre to the harness bar');
+% 5 Nov 2026: the belt runs from the TOP of the shoulders ("from the driver's shoulders rearwards") over the bar, i.e. the
+% upper common tangent of the Percy shoulder circle (D200, FS T 4.3.2 template) and the bar - not shoulder centre to bar
+% centre, which read +3.0 deg on MR002F where the strap line is -20.2 deg
+shC = S.harness - S.driver.sh; dC = norm(shC); rSh = 100; rBar = getfield_or(S, 'tubeR', 12.7);
+shAng = atan2d(shC(2), shC(1)) - asind((rSh - rBar) / dC);
+rows = add(rows, 'Shoulder belt angle (above +, below -)', cite('FS T 5.5.5', 'T.2.6.1'), shAng, [-20 10], 'in', 0, 'gate', sprintf('strap = upper tangent shoulder circle R%g -> bar (centre-to-centre %.1f deg)', rSh, atan2d(shC(2), shC(1))));
 nrm = [cosd(S.mh.lean), -sind(S.mh.lean)];                               % hoop-plane normal (forward)
 dHoop = abs((hd - [S.mh.x, S.mh.baseZ]) * nrm');                            % head centre to the hoop centreline plane
 % backing plate for the pad: FS T 5.7.3 890 N (FSAE T.2.8.5.a 900 N) rearward at any point, plate

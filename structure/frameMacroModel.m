@@ -193,6 +193,19 @@ else
 end
 lat(px, py, sisz, 'rear base lateral', 'structural', 'F.3.2.1.o structural', false);
 lat(px, py, G('ENG_LAT_R_Z'), 'rear engine lateral', 'mount', 'engine mount (F.3.3)', false);
+% OPT_REAR_ROCKER_LAT (5 Nov 2026, MR002F frameTabCheck): the rear rocker clevis plane (normal = rocker axis through RBCP)
+% cut the rear post 66 mm from the pivot (window 17.1-23). A lateral between the rear posts at the Z where that plane
+% cuts it at tab-window centre (20 mm + tube radius from the pivot); the higher root (above the diff and chain)
+if GO('OPT_REAR_ROCKER_LAT', 1) ~= 0 && isfield(V, 'RBCP_X') && isfield(V, 'RBCAX_X')
+    p = [G('RBCP_X') G('RBCP_Y') G('RBCP_Z')]; a = [G('RBCAX_X') G('RBCAX_Y') G('RBCAX_Z')]; a = a / norm(a);
+    dR = GO('TUBE_OD', 25.4) / 2 + 20; dx = px - p(1);
+    if abs(a(2)) > 1e-6 && abs(dx) < dR
+        % dy(w) = -(a1 dx + a3 w) / a2;  dx^2 + dy^2 + w^2 = dR^2  ->  quadratic in w = z - p3
+        cq = [1 + (a(3) / a(2))^2, 2 * a(1) * a(3) * dx / a(2)^2, dx^2 + (a(1) * dx / a(2))^2 - dR^2];
+        w = roots(cq); w = real(w(abs(imag(w)) < 1e-9));
+        if ~isempty(w), lat(px, py, p(3) + max(w), 'rear rocker lateral', 'mount', 'rear rocker mount (F.3.3)', false); end
+    end
+end
 lat(px, py, pzt, 'rear top lateral', 'support', 'F.3.2.1.i MH bracing support (brace-end tie)', ~rbFree);
 % ---------------- engine mount runs (outboard); the crankcase ties the four lugs ----------------
 EA = [G('ENG_A_X') G('ENG_A_Y') G('ENG_A_Z')]; EB = [G('ENG_B_X') G('ENG_B_Y') G('ENG_B_Z')];
@@ -215,6 +228,52 @@ end
 if GO('OPT_REAR_DAMPER_BRIDGE', 0) ~= 0
     xb = G('RDB_X'); ecT = [px G('ENG_C_TY') erz]; edT = [px G('ENG_D_TY') erz];
     one(lerp(EC, ecT, (xb - EC(1)) / (ecT(1) - EC(1))), lerp(ED, edT, (xb - ED(1)) / (edT(1) - ED(1))), 'rear damper bridge', 'mount', 'rear damper mount (F.3.3)', false);
+end
+% OPT_MOUNT_STRUTS (5 Nov 2026, MR002F r65 rear): a rocker pivot / damper eye that has no frame tube inside its tab window
+% (hole centre 17.1-23 mm from the tube surface, buildTolerance().tab) gets a strut between two existing tubes, placed so
+% its axis passes the pickup at window centre (r + 20 mm): for a rocker where the strut crosses the clevis plane (the
+% plane normal to the rocker axis through the pivot - the ears lie in it), for a two-force eye at closest approach.
+% Shortest such strut wins (mass); it is mirrored. The rear rocker lateral above is tried first. (ms* names: this is the
+% parent workspace of the nested add / one / lat helpers)
+if GO('OPT_MOUNT_STRUTS', 1) ~= 0
+    msR = GO('TUBE_OD', 25.4) / 2; msW = msR + [17.1 23]; msD = msR + 20; msG = linspace(0, 1, 41);
+    % keep-outs the strut must clear by r + 15 mm (actuationKeepOut keepOutClearance): engine envelope, diff (chain odR 272)
+    msK = zeros(0, 6); msC0 = msR + 15;
+    if isfield(V, 'ENGBOX_X0'), msK(end + 1, :) = [G('ENGBOX_X0') G('ENGBOX_X1') -G('ENGBOX_Y') G('ENGBOX_Y') G('ENGBOX_Z0') G('ENGBOX_Z1')]; end
+    if isfield(V, 'DIFF_X') && isfield(V, 'DIFF_HALF'), msK(end + 1, :) = [G('DIFF_X') + [-136 136], G('DIFF_Y') + [-1 1] * G('DIFF_HALF'), G('DIFF_Z') + [-136 136]]; end
+    msK = msK + [-1 1 -1 1 -1 1] * msC0; msTs = linspace(0, 1, 25).';
+    for msC = {'FBCP', 'FDCP', 'RBCP', 'RDCP'}
+        msN = msC{1}; if ~isfield(V, [msN '_X']), continue, end
+        msP = [G([msN '_X']) G([msN '_Y']) G([msN '_Z'])]; msAx = []; msX = [msN(1) 'BCAX'];
+        % two-force eye: the link (eye -> its rocker end <F|R>BCPR) must not run through the strut - the tube sits behind the eye
+        msO = []; if any(strcmp(msN, {'FDCP', 'RDCP'})) && isfield(V, [msN(1) 'BCPR_X']), msO = [G([msN(1) 'BCPR_X']) G([msN(1) 'BCPR_Y']) G([msN(1) 'BCPR_Z'])] - msP; msO = msO / norm(msO); end
+        if any(strcmp(msN, {'FBCP', 'RBCP'})) && isfield(V, [msX '_X']), msAx = [G([msX '_X']) G([msX '_Y']) G([msX '_Z'])]; msAx = msAx / norm(msAx); end
+        msA = reshape([seg.a], 3, [])'; msB = reshape([seg.b], 3, [])'; msT = ~strcmp({seg.role}, 'engine') & ~startsWith({seg.grp}, 'engine mount');   % engine runs come off with the engine: not hosts
+        if hostDist(msP, msAx, msA(msT, :), msB(msT, :)) <= msW(2) + 0.05, continue, end   % a tube in the window (or inside it: frameTabCheck reports that)
+        msS = sign(msP(2)); if msS == 0, msS = 1; end
+        msNr = find(msT & (msS * msA(:, 2).' > -1 | msS * msB(:, 2).' > -1));
+        msDn = arrayfun(@(k) pointSeg(msP, msA(k, :), msB(k, :)), msNr); msNr = msNr(msDn < 400);
+        msBest = inf; msBa = []; msBb = [];
+        for mi = 1:numel(msNr)
+            for mj = mi + 1:numel(msNr)
+                for msU = msG
+                    msPa = msA(msNr(mi), :) + msU * (msB(msNr(mi), :) - msA(msNr(mi), :));
+                    for msV = msG
+                        msPb = msA(msNr(mj), :) + msV * (msB(msNr(mj), :) - msA(msNr(mj), :)); msL = norm(msPb - msPa);
+                        if msL < 60, continue, end
+                        msDd = strutDist(msP, msAx, msPa, msPb); if isnan(msDd), continue, end
+                        if ~isempty(msO), [~, msF] = pointSeg(msP, msPa, msPb); if (msF - msP) * msO.' > 0, continue, end, end
+                        if ~isempty(msK), msQ = msPa + msTs * (msPb - msPa); if any(any(msQ(:, 1) > msK(:, 1).' & msQ(:, 1) < msK(:, 2).' & msQ(:, 2) > msK(:, 3).' & msQ(:, 2) < msK(:, 4).' & msQ(:, 3) > msK(:, 5).' & msQ(:, 3) < msK(:, 6).')), continue, end, end
+                        msCc = abs(msDd - msD) + 0.01 * msL;
+                        if msCc < msBest, msBest = msCc; msBa = msPa; msBb = msPb; end
+                    end
+                end
+            end
+        end
+        if ~isempty(msBa) && abs(strutDist(msP, msAx, msBa, msBb) - msD) < (msW(2) - msW(1)) / 2
+            add(msBa, msBb, [msN ' mount strut'], 'mount', 'rocker / damper mount (F.3.3)', false);
+        end
+    end
 end
 % ---------------- load points ----------------
 lp = struct();
@@ -283,6 +342,21 @@ for k = 1:numel(fn)
         % the CAD's own tab foot (cad/exportFrameVariables <hp>_TFX/Y/Z) wins (4 Nov 2026 review: a projection onto the
         % nearest tube put FUFAI on the FBHS upper, 66 mm from its CAD foot, when the post was missing) - snapped onto the
         % tube it lies on; a foot that is on no tube is reported (footCheck) and the projection is used
+        % rockers (5 Nov 2026): the rocker body fixes the clevis plane, so the foot is where that plane cuts the nearest tube
+        % axis (the perpendicular projection gave a foot the clevis never reaches)
+        rax = [nm(1) 'BCAX'];
+        if any(strcmp(nm, {'FBCP', 'RBCP'})) && isfield(V, [rax '_X'])
+            u = [V.([rax '_X']), sgn * V.([rax '_Y']), V.([rax '_Z'])]; u = u / norm(u); bc = inf;
+            for i = find(isTube)
+                da = (A(i, :) - q) * u'; db = (B(i, :) - q) * u';
+                if da * db <= 0 && abs(da - db) > 1e-9
+                    c2 = A(i, :) + da / (da - db) * (B(i, :) - A(i, :));
+                    if norm(c2 - q) < bc, bc = norm(c2 - q); f = c2; end
+                end
+            end
+            X(end + 1, :) = f; loadFoot.(n2) = f; loadPoint.(n2) = q; %#ok<AGROW>
+            continue
+        end
         if isfield(V, [nm '_TFX'])
             tf = [V.([nm '_TFX']), sgn * V.([nm '_TFY']), V.([nm '_TFZ'])]; bt = inf; ft = tf;
             for i = find(isTube), [dd, ff] = pointSeg(tf, A(i, :), B(i, :)); if dd < bt, bt = dd; ft = ff; end, end
@@ -384,4 +458,29 @@ end
 
 function v = getOpt(V, n, d)
 if isfield(V, n), v = V.(n); else, v = d; end
+end
+
+
+function d = hostDist(p, ax, A, B)
+%HOSTDIST tab distance (axis) from pickup p to the nearest tube: rocker (ax given) = clevis-plane cut, else closest point
+d = inf;
+for i = 1:size(A, 1)
+    di = strutDist(p, ax, A(i, :), B(i, :), 0); if ~isnan(di), d = min(d, di); end
+end
+end
+
+function d = strutDist(p, ax, a, b, e)
+%STRUTDIST axis distance from p to the segment a-b; with a rocker axis ax, the distance to where a-b crosses the plane
+%through p normal to ax (NaN when it does not cross between e and 1-e of its length; e = 0.05 for a new strut - the
+%gusseted ears need tube both sides - and 0 for an existing host)
+if nargin < 5, e = 0.05; end
+if isempty(ax)
+    u = b - a; t = max(0, min(1, ((p - a) * u') / (u * u'))); d = norm(a + t * u - p);
+    if t < e || t > 1 - e, d = NaN; end
+    return
+end
+da = (a - p) * ax'; db = (b - p) * ax';
+if da * db > 0 || abs(da - db) < 1e-9, d = NaN; return, end
+t = da / (da - db); if t < e || t > 1 - e, d = NaN; return, end
+d = norm(a + t * (b - a) - p);
 end

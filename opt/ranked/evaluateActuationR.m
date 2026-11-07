@@ -71,6 +71,36 @@ if isstruct(an)
     if ~isempty(getfield_or(an, 'damperChassis', [])), nw = max(nw, min(vecnorm(an.damperChassis(:, 1:2) - c.damper.chassis(1:2), 2, 2)) - w); end
 end
 d.tubeClearanceG = tc; d.nodeWindowG = nw;
+% host tabs (6 Nov 2026, MR002F team wireframe): rp.hostTab = [lo hi], tube SURFACE to bolt centre, mm (buildTolerance().tab,
+% MM-5 head R 11.1 + 6 mm weld toe .. 23). With rp.frameTubes set, the rocker pivot's clevis plane (normal = the pivot axis,
+% through the bearing mid-point - the ears lie in it) must cut a frame tube lo..hi from the bolt, and the damper chassis eye
+% must be lo..hi from the nearest tube surface, that tube BEHIND the eye (on the far side from the damper body, so the
+% damper never sweeps into its own host). Nearest wins: a tube closer than lo is a violation, not ignored.
+hb = -ones(8, 1); htw = getfield_or(rp, 'hostTab', []); d.hostTabPivot = NaN; d.hostTabDamper = NaN;
+if ~isempty(htw) && ~isempty(ft)
+    pmh = (c.rocker.p1 + c.rocker.p2) / 2; dpv = inf;
+    for kh = 1:size(ft, 1)
+        ah = ft(kh, 1:3); bh = ft(kh, 4:6); dah = (ah - pmh) * u.'; dbh = (bh - pmh) * u.';
+        if dah * dbh <= 0 && abs(dah - dbh) > 1e-9, qh = ah + dah / (dah - dbh) * (bh - ah); dpv = min(dpv, norm(qh - pmh) - ft(kh, 7)); end
+    end
+    eh = c.damper.chassis; ddh = unit(pose.RD(i0, :) - eh); deh = inf;
+    for kh = 1:size(ft, 1)
+        ah = ft(kh, 1:3); wh = ft(kh, 4:6) - ah; th = max(0, min(1, ((eh - ah) * wh.') / (wh * wh.'))); fh = ah + th * wh;
+        if (fh - eh) * ddh.' <= 0, deh = min(deh, norm(fh - eh) - ft(kh, 7)); end
+    end
+    d.hostTabPivot = dpv; d.hostTabDamper = deh;
+    if isfinite(dpv), hb(1:2) = [htw(1) - dpv; dpv - htw(2)]; else, hb(1:2) = 100; end
+    if isfinite(deh), hb(3:4) = [htw(1) - deh; deh - htw(2)]; else, hb(3:4) = 100; end
+    % with hosts the solver will trade the motion ratio for a mount (r76: MR 0.06 on the bulkhead) - the kinematicTargets band
+    % |MR| 0.9-1.3 becomes a hard row here (spring catalogue / wheel-rate match needs it)
+    mra = getfield_or(rp, 'motionRatioAbs', [0.9 1.3]); hb = [hb; mra(1) - abs(d.motionRatio); abs(d.motionRatio) - mra(2)];
+    % pushrod / damper force lines within the rod-end misalignment of the rocker plane over the travel (Aurora MM-5T: 14 deg,
+    % applied.com, 6 Nov 2026) - beyond it the rod end binds, and the force component along the pivot axis only loads the bearings
+    mis = getfield_or(rp, 'rodEndMisalign', 14); okp = find(pose.valid);
+    vP = pose.RP(okp, :) - pose.PO(okp, :); vD = eh - pose.RD(okp, :);
+    aP = max(asind(abs((vP ./ vecnorm(vP, 2, 2)) * u.'))); aD = max(asind(abs((vD ./ vecnorm(vD, 2, 2)) * u.')));
+    d.pushrodOutOfPlane_deg = aP; d.damperOutOfPlane_deg = aD; hb = [hb; aP - mis; aD - mis];
+end
 % transmission angle (4 Nov 2026 review): the pushrod's and the damper's force lines must stay clear of the rocker pivot over
 % the whole travel - effective arm |(r x d) . u| over the geometric arm |r_perp| = sin(mu), mu the transmission angle.
 % Norton (Design of Machinery): mu >= 40 deg from toggle. MR004's first rockers ran 16 mm (front) / 37 mm (rear) effective
@@ -84,6 +114,14 @@ for kk = find(pose.valid(:)).'
     end
 end
 d.transmissionAngleMin_deg = asind(min(sMin, 1));
+% rocker flatness (5 Nov 2026, MR002F review): the solve treated the rocker as any rigid body on its axis, and MR002F's
+% pushrod ends landed 95 / 106 mm along the pivot axis from the bearing mid-plane, outside the 40 mm bearing span - a
+% load outside the span of a shaft on two bearings multiplies the reactions by (1 + a / L) (statics), so the pivot
+% bearings carried ~2.4-3.6x the pushrod force. rp.rockerPlanar = true keeps the pushrod and damper attachments
+% within the bearing span (|axial offset| <= |p2 - p1| / 2): the bearings then share the load (reactions <= F)
+pl = -1; pm = (c.rocker.p1 + c.rocker.p2) / 2;
+d.rockerAxialOffset = max(abs([(c.rocker.pushrod - pm) * u.'; (c.rocker.damper - pm) * u.']));
+if getfield_or(rp, 'rockerPlanar', false), pl = d.rockerAxialOffset - norm(c.rocker.p2 - c.rocker.p1) / 2; end
 g = [sum(~pose.valid)
      abs(L(i0) - rideLength) - 0.5
      rp.minUsableTravel - d.usableTravel
@@ -104,7 +142,9 @@ g = [sum(~pose.valid)
      ko
      tc
      nw
-     sind(muMin) - sMin];
+     sind(muMin) - sMin
+     pl
+     hb];
 end
 
 function d = boxDistance(P, B)

@@ -66,6 +66,8 @@ if nargin >= 2
     if strcmpi(axle, 'rear'), rp.cornerBox = getfield_or(car.chassis, 'cornerBoxRear_mm', struct());
     else, rp.cornerBox = getfield_or(car.chassis, 'cornerBoxFront_mm', struct()); end
 end
+rp.toeLinkPost = [];    % 5 Nov 2026 (MR002F review): car.chassis.toeLinkPostRear, the toe-link post on the lower rail (evaluateCornerR)
+if nargin >= 2 && strcmpi(axle, 'rear'), rp.toeLinkPost = getfield_or(car.chassis, 'toeLinkPostRear', []); end
 rp.hoopCoupling = [];   % MR006 (5 Nov 2026): car.chassis.hoopCouplingFront / hoopCouplingRear, see evaluateCornerR
 if nargin >= 2
     if strcmpi(axle, 'rear'), rp.hoopCoupling = getfield_or(car.chassis, 'hoopCouplingRear', []);

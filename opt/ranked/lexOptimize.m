@@ -25,11 +25,18 @@ swarmSize = getfield_or(opts, 'swarmSize', max(60, nStarts));
 swarmIters = getfield_or(opts, 'swarmIters', 80);
 maxSwarms = getfield_or(opts, 'maxSwarms', 6);
 polishEvals = getfield_or(opts, 'polishEvals', 8000);
+% 5 Nov 2026: parallel evaluation (opts.useParallel or env SIMSUITE_PARALLEL = 1, and an open pool). Only WHERE the
+% evaluations run changes - the swarm members of each iteration and the finite-difference gradient points of each SQP
+% step are evaluated on the pool workers; every random number is still drawn on the client in the same order, so the
+% iterates (and the result) are the serial ones. Run the solve as a batch job with a 'Pool' (a pool cannot open
+% inside a pool worker).
+up = getfield_or(opts, 'useParallel', strcmp(getenv('SIMSUITE_PARALLEL'), '1'));
+if up, try, up = ~isempty(gcp('nocreate')); catch, up = false; end, end
 [cacheX, cacheD, cacheG] = deal([]);
 held = zeros(1, 0);
 sqp = optimoptions('fmincon', 'Algorithm', 'sqp', 'Display', 'off', ...
     'MaxFunctionEvaluations', polishEvals, 'MaxIterations', 500, 'ConstraintTolerance', 1e-6, ...
-    'FiniteDifferenceStepSize', 1e-5, 'StepTolerance', 1e-9);
+    'FiniteDifferenceStepSize', 1e-5, 'StepTolerance', 1e-9, 'UseParallel', up);
 report = struct('metric', {}, 'value', {}, 'error', {}, 'target', {}, 'type', {}, 'tol', {}, 'held', {});
 history = struct('metrics', {}, 'x', {});
 for k = 1:numel(stages)
@@ -74,7 +81,7 @@ for k = 1:numel(stages)
         end
         init = [x; min(max(x + (rand(nStarts - 1, numel(x)) - 0.5) .* (ub - lb) * wide, lb), ub)];
         pso = optimoptions('particleswarm', 'SwarmSize', max(swarmSize, nStarts), 'MaxIterations', swarmIters, ...
-            'InitialSwarmMatrix', init, 'Display', 'off');
+            'InitialSwarmMatrix', init, 'Display', 'off', 'UseParallel', up);
         starts = particleswarm(@penalised, numel(x), lb, ub, pso);
         if swarm == 1, starts = [x; starts]; end
         for x0 = starts.'

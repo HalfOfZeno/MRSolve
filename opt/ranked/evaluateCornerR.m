@@ -110,6 +110,15 @@ if isstruct(hc)
         g = [g; abs(c.upper.mr(1) - c.lower.mr(1)) - hc.tol];
     end
 end
+% toe-link post (5 Nov 2026, MR002F review): the post stands on the rear lower rail at X = RTLI_X (frameMacroModel), the
+% rail runs (x0, y0) -> (x1, y1) in plan view. The toe-link tab must reach from the post SURFACE to the pickup inside the
+% team tab window: r + tab(1) <= side * (Y_RTLI - railY(X_RTLI)) <= r + tab(2), side +1 outboard / -1 inboard. Without it
+% MR002F's solve left RTLI 8 mm from the post axis (inside the tube).
+tp = getfield_or(rp, 'toeLinkPost', []);
+if isstruct(tp) && ~isFront
+    yr = tp.y0 + (tp.y1 - tp.y0) * (c.tie.inner(1) - tp.x0) / (tp.x1 - tp.x0); dy = tp.side * (c.tie.inner(2) - yr);
+    g = [g; (tp.r + tp.tab(1)) - dy; dy - (tp.r + tp.tab(2))];
+end
 % steering / toe link axial load per unit lateral tyre force (2 Nov 2026,
 % MR003: MR002E's rear went to 3.0 kN per kN because nothing priced it)
 d.toeLinkRatio = toeLinkRatio(c);

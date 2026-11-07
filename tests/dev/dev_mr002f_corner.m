@@ -26,6 +26,12 @@ usis = [S.sisLoZ + 2 * r + 240, S.sisLoZ + 320] + [3 -3];          % FS T 3.15.1
 base = [82.7 200]; ty = @(yTube) yTube + r + tab;                 % pickup Y band for a tube centreline at yTube
 % MH base +3.5 mm: FS T 5.7.2/3 head-restraint room at the 8.0 deg lean (dev_mr002f_build rule pass)
 lean = 8; mhX0 = 1238.9 + 3.5; mhX = @(z) mhX0 + (z - 82.7) * tand(lean); postX = 1720; tol = 2;
+% env MR002F_LOWBASE = 1 (5 Nov 2026, team): the lower inboard pickups on the hoops (FLRAI on the Front Hoop, RLFAI on
+% the Main Hoop) sit AT the hoop base node, not anywhere in the 82.7..200 band - a pickup mid-leg bends the hoop (FLRAI at
+% Z 200: ~160-340 N m in the FH leg under the 4.7 kN braking leg load) and needs the Z 200 lateral + A-frame. +-tol build
+if strcmp(getenv('MR002F_LOWBASE'), '1'), base = 82.7 + [-tol tol]; end
+% env MR002F_PLANAR = 1 (5 Nov 2026): rocker pushrod / damper attachments inside the pivot-bearing span (evaluateActuationR)
+planar = strcmp(getenv('MR002F_PLANAR'), '1');
 if strcmp(axle, 'front')
     fhX = 416; fhY = 191.5; rail = 190.5;                          % MR002E FH_Y, front-bay rail line at the FLFAI / FUFAI posts
     yh = ty(fhY); yr = ty(rail); cb = struct();
@@ -55,7 +61,7 @@ if strcmp(axle, 'front')
     % Percy toe reaches X -407, so MR002E's bulkhead (X -300) moves forward (station only: the front-leg posts follow)
     bhx = min(S.bh.x, pedal(1, 1) - 25 - r);
     car.chassis.actuationBoxFront_mm = [bhx + r + 15, min(fhX - r - 15, xT12); 30 180; 75 420];
-    car.chassis.actuationKeepOutFront = struct('rockerLeverMax', 100, 'keepOutClearance', 15, 'rackR', 11.25, 'keepOutBoxes', {{pedal}});
+    car.chassis.actuationKeepOutFront = struct('rockerLeverMax', 100, 'keepOutClearance', 15, 'rackR', 11.25, 'keepOutBoxes', {{pedal}}, 'rockerPlanar', planar);
     fprintf('pedal box env %s; bulkhead X %.1f -> %.1f (FS T 3.20.1: pedals >= 25 mm behind)\n', mat2str(round(pedal)), S.bh.x, bhx);
 else
     % 5 Nov: MH half-width from the FS 2027 stations (frameStations: FS T 4.1.1 cockpit-opening template + engine-bay
@@ -66,11 +72,30 @@ else
     cb.lower_mf = [mhX(base(1)) - tol, ym(1), base(1); mhX(base(2)) + tol, ym(2), base(2)];
     cb.upper_mr = [postX - tol, yp(1), 75; postX + tol, yp(2), 420];
     cb.lower_mr = [postX - tol, yp(1), 75; postX + tol, yp(2), 420];
+    % 5 Nov 2026 (frameTabCheck): the rear toe-link inner had NO box, so the solver left RTLI 8 mm from the toe-link post
+    % axis (inside the tube). The post stands on the lower rail at X = RTLI_X (frameMacroModel / rev F) and the rail runs
+    % MH base (mhY) -> post base (poY), so the tab window is a band either side of railY(X). Inside an X window of
+    % +-TLX mm about the seed the band that is in the window at BOTH ends is a box: outboard (default) or inboard
+    % (env MR002F_TLSIDE = in; inboard runs at the ENGBOX side, ~2 mm rod-end clearance)
+    % (rev 2, 5 Nov: the +-TLX X window replaced by the exact coupling in evaluateCornerR, rp.toeLinkPost - the post
+    % follows RTLI along the whole rail.) Box: anywhere along the rail one tube diameter clear of its end nodes, Z from
+    % the lower rail to the lowest upper-rail node (USIS band floor), Y loose; the coupling sets the real Y band.
+    sgn = 1 - 2 * strcmp(getenv('MR002F_TLSIDE'), 'in');
+    cb.tie_inner = [mhX0 + 2 * r, min(mhY, poY) - r - tab(2) - 5, base(1) - tol; postX - 2 * r, max(mhY, poY) + r + tab(2) + 5, usis(1)];
+    car.chassis.toeLinkPostRear = struct('x0', mhX0, 'y0', mhY, 'x1', postX, 'y1', poY, 'r', r, 'tab', tab, 'side', sgn);
+    sd = {'outboard', 'inboard'}; fprintf('rear toe-link inner: %s of the post (coupled to the rail), box %s\n', sd{1 + (sgn < 0)}, mat2str(round(cb.tie_inner, 1)));
     car.chassis.cornerBoxRear_mm = cb;
     car.chassis.hoopCouplingRear = struct('tol', tol, 'lean', lean);
     eng = [1141 1629; -230 230; 81 640];                           % MR002E ENGBOX (team CBR600RR envelope)
-    car.chassis.actuationKeepOutRear = struct('rockerLeverMax', 100, 'keepOutClearance', 15, 'keepOutBoxes', {{eng}});
+    % 5 Nov 2026 (r63_lb review): the diff + rear sprocket keep-out of carMR004 (S.chain.odR, the sprocket OD, about the diff
+    % axis over the diff width) was missing here - the r63 rocker stage put the damper chassis eye inside the diff
+    odR = getfield_or(S.chain, 'odR', 272);
+    diffBox = [S.diff.x + [-1 1] * odR / 2; S.diff.y + [-1 1] * S.diff.half; S.diff.z + [-1 1] * odR / 2];
+    car.chassis.actuationKeepOutRear = struct('rockerLeverMax', 100, 'keepOutClearance', 15, 'keepOutBoxes', {{eng, diffBox}}, 'rockerPlanar', planar);
 end
+% env MR002F_HOSTS (6 Nov 2026) = a reports/MR002F csv of the team wireframe tubes [ax ay az bx by bz r]: the actuation clears
+% them and puts the rocker pivot / damper eye on one of them, 17.1-23 mm off its surface (evaluateActuationR hostTab)
+hf = getenv('MR002F_HOSTS'); if ~isempty(hf), HT = readmatrix(fullfile(out, hf)); for akn = {'actuationKeepOutFront', 'actuationKeepOutRear'}, car.chassis.(akn{1}).frameTubes = HT; car.chassis.(akn{1}).hostTab = [17.1 23]; end, fprintf('host tubes: %d from %s\n', size(HT, 1), hf); end
 fprintf('MR002F %s local re-solve, nStarts %d, %s\nfundamentals removed: %s\nUSIS band %s, base band %s, tab %s\n', axle, ns, datestr(now), strjoin(lg, '; '), mat2str(usis, 4), mat2str(base), mat2str(tab));
 % env MR002F_ACK = 1 (5 Nov, team: "the Ackermann cannot be so far out of band"): the front Ackermann band [50 100] %
 % (opt/kinematicTargets) is ranked right after roll camber, RC height and bump steer and HELD (bandsFirst machinery);
@@ -136,6 +161,20 @@ c0 = hpToCorner(hp0, rp, axle); [d0, g0] = evaluateCornerR(c0, rp); fprintf('MR0
 if strcmp(getenv('MR002F_DRY'), '1')
     i = find(g0 > 1e-6); fprintf('DRY: violated g rows %s (%s)\n', mat2str(i'), mat2str(g0(i)', 3)); return
 end
+% env MR002F_TIEACK = Ackermann floor (%) (5 Nov 2026): the designer step of the MR002F front, made reproducible - wishbones
+% frozen at the SEEDFILE corner, tie rod (outer + rack end) placed by mr002f_tiedesign for the least bump steer at
+% Ackermann >= TIEACK with every evaluateCornerR constraint (rearLegBend from MR002F_BEND). Bounds: steering arm
+% [-110 465 150] .. [150 560 420] (tests/dev/mr002f_ackprobe2) and the rack box. Writes solve_front_design_r<rng><tag>.mat
+ta = str2double(getenv('MR002F_TIEACK'));
+if isfinite(ta) && strcmp(axle, 'front')
+    lbT = [-110 465 150, cb.tie_inner(1, :)]; ubT = [150 560 420, cb.tie_inner(2, :)];
+    [c1, d1, g1] = mr002f_tiedesign(c0, rp, ta, lbT, ubT);
+    hp = cornerToHp(c1, hp0); RR = struct('feasible', all(g1 <= 1e-6), 'gMax', max(g1), 'time_s', 0); da1 = struct();
+    note = sprintf('tie rod by mr002f_tiedesign: Ackermann >= %g %%, crank %g mm, seed %s', ta, bd, sf);
+    fprintf('TIE DESIGN: Ackermann %.1f %%, bump steer %.4f deg RMS, feasible %d (gMax %.3g)\n', d1.ackermann, d1.bumpSteer, RR.feasible, RR.gMax);
+    save(fullfile(out, sprintf('solve_front_design_r%d%s.mat', rs, getenv('MR002F_TAG'))), 'hp', 'RR', 'd0', 'd1', 'g1', 'da1', 'axle', 'ns', 'lg', 'usis', 'base', 'tab', 'bd', 'note');
+    return
+end
 t0 = tic;
 stg = getenv('MR002F_STAGES'); if isempty(stg), stg = 'both'; end   % 'actuation' = rockers only, on the SEEDFILE corner
 [hp, RR] = optimizeCornerRanked(car, axle, struct('seed', seed, 'nStarts', ns, 'stages', stg, 'rng', rs, 'progress', prog, 'targets', T));
@@ -146,3 +185,4 @@ for k = 1:numel(fn), if isnumeric(d1.(fn{k})) && isscalar(d1.(fn{k})), fprintf('
 da1 = struct(); if isfield(c1, 'rocker'), da1 = evaluateActuationR(c1, rp); fprintf('actuation: MR %.3f prog %.3f\n', da1.motionRatio, da1.progression); end
 save(fullfile(out, sprintf('solve_%s_%s_r%d%s.mat', axle, seed, rs, getenv('MR002F_TAG'))), 'hp', 'RR', 'd0', 'd1', 'g1', 'da1', 'axle', 'ns', 'lg', 'usis', 'base', 'tab', 'bd');
 fprintf('MR002F CORNER DONE %s %s\n', axle, datestr(now));
+
