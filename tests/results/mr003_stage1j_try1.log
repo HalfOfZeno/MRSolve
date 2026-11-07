@@ -1,0 +1,4 @@
+MR003 stage 1j start 03-Nov-2026 13:03:21
+Tmin (FSG26-based): [3.369 4.678 61.901 64.659]; MR002E sim / FSG26 winner: accel 1.129 skid 1.030 -> AX/End factor 1.080
+MR002E full aero: times [3.803 4.8205 66.831 69.808], ARB [438 250] -> FS points 327.97 [34.13 42.09 67.73 184] 
+event-time GP hold-out R2 [0.9999 0.2825 -0.3122 -0.02516]; FS points hold-out R2 0.9811 rmse 6.47 pts

@@ -1,0 +1,65 @@
+MR005-F rear solve, seed car, nStarts 10, wheelbase 1595.3, 05-Nov-2026 00:27:51
+    {'bumpSteer'}    {'rcHeight'}    {'kpi'}    {'scrub'}    {'anti'}    {'rollCamber'}    {'rcMigration'}
+    {[        1]}    {[       1]}    {[  1]}    {[    1]}    {[   1]}    {[         1]}    {[          0]}
+
+rear     stage  1  bumpSteer         0.0002   error 0.0002
+  [00:34:12] rear     stage  1  bumpSteer         0.0002   error 0.0002
+rear     stage  2  rcHeight         71.4149   error 0.0000
+  [00:34:12] rear     stage  2  rcHeight         71.4149   error 0.0000
+rear     stage  3  kpi               1.4670   error 0.0000
+  [00:34:12] rear     stage  3  kpi               1.4670   error 0.0000
+rear     stage  4  scrub            15.2783   error 0.0000
+  [00:34:12] rear     stage  4  scrub            15.2783   error 0.0000
+rear     stage  5  anti             17.4427   error 0.0000
+  [00:34:12] rear     stage  5  anti             17.4427   error 0.0000
+rear     stage  6  rollCamber        0.5775   error 0.5775
+  [00:42:21] rear     stage  6  rollCamber        0.5775   error 0.5775
+rear     stage  7  rcMigration      26.6928   error 26.6928
+  [00:53:37] rear     stage  7  rcMigration      26.6928   error 26.6928
+  [00:53:37] rear joint polish of the kinematic targets
+rear     polish   rcMigration traded (bumpSteer, rcHeight, kpi, scrub, anti, rollCamber kept): objective 7.125 -> 7.125 (improved)
+  [00:54:23] rear     polish   rcMigration traded (bumpSteer, rcHeight, kpi, scrub, anti, rollCamber kept): objective 7.125 -> 7.125 (improved)
+rear act stage  1  motionRatio       0.8869   error 0.0000
+  [01:01:50] rear act stage  1  motionRatio       0.8869   error 0.0000
+rear act stage  2  progression       1.0500   error 0.0000
+  [01:03:20] rear act stage  2  progression       1.0500   error 0.0000
+  [01:03:20] rear ranked optimizer done in 2126 s: feasible (max constraint 1.03e-08)
+REAR done in 2127 s: feasible 1 gMax 1.03e-08
+  1ž7 struct array with fields:
+
+    metric
+    value
+    error
+    target
+    type
+    tol
+    held
+
+  1ž2 struct array with fields:
+
+    metric
+    value
+    error
+    target
+    type
+    tol
+    held
+
+rcHeight           seed    62.5904  solved    60.0119
+rcMigration        seed    28.2942  solved    26.6928
+camberGain         seed    -0.0387  solved    -0.0391
+rollCamber         seed     0.5910  solved     0.5875
+bumpSteer          seed     0.0054  solved     0.0202
+heaveCamber        seed     0.9866  solved     1.0000
+caster             seed     0.0000  solved     3.8985
+kpi                seed     2.7787  solved     5.4532
+scrub              seed     9.0907  solved    -1.0000
+trail              seed   -60.0000  solved   -34.0475
+anti               seed    15.2679  solved    14.0000
+kingpinLength      seed   188.7795  solved   176.5351
+tyreClearance      seed     7.1743  solved     5.9915
+groundClearance    seed   140.5477  solved   155.8696
+toeLinkRatio       seed     0.8603  solved     0.2623
+toeLinkCapRatio    seed     2.2686  solved     2.9091
+actuation: MR 0.891 prog 1.050, transmission angle min 40.1 deg, tube clearance g -1.0 mm, max g 0
+S2F DONE rear 05-Nov-2026 01:03:20

@@ -1,0 +1,11 @@
+  frame (imperial, <= 6 SKUs): 37.27 kg tubes (MR003 sizes 33.47), K 1296 N m/deg, 8 SKUs, stuck 6 FBHS upper, damper lateral, rocker lateral, rear post, rear upper rail, engine mount B -> NaN FS points (262 s)
+FAT 71: 37.27 kg tubes, K 1296, stuck 6, -4.17 pts vs baseline
+  frame (imperial, <= 6 SKUs): 37.14 kg tubes (MR003 sizes 33.47), K 1291 N m/deg, 8 SKUs, stuck 5 FBHS upper, damper lateral, rocker lateral, rear upper rail, engine mount B -> NaN FS points (244 s)
+FAT 90: 37.14 kg tubes, K 1291, stuck 5, -4.03 pts vs baseline
+    FAT_MPa    tube_kg    K_NmPerDeg    stuck    pointsVsBaseline                                           stuckMembers                                       
+    _______    _______    __________    _____    ________________    __________________________________________________________________________________________
+
+      71       37.269       1296.1        6           -4.173         {'FBHS upper, damper lateral, rocker lateral, rear post, rear upper rail, engine mount B'}
+      90       37.144       1290.8        5          -4.0284         {'FBHS upper, damper lateral, rocker lateral, rear upper rail, engine mount B'           }
+
+FATSENS DONE 04-Nov-2026 17:35:30

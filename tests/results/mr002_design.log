@@ -1,0 +1,121 @@
+MR002 design 2026-10-26 08:35: hoops 416 / 1223, rails 200 / 253, post 1660
+front    stage  1  rollCamber        0.5634   error 0.5634
+  front    stage  1  rollCamber        0.5634   error 0.5634
+front    stage  2  rcHeight         23.5728   error 0.0000
+  front    stage  2  rcHeight         23.5728   error 0.0000
+front    stage  3  bumpSteer         0.0120   error 0.0120
+  front    stage  3  bumpSteer         0.0120   error 0.0120
+front    stage  4  rcMigration      21.2707   error 21.2707
+  front    stage  4  rcMigration      21.2707   error 21.2707
+front    stage  5  anti              0.7330   error 19.2670
+  front    stage  5  anti              0.7330   error 19.2670
+front    stage  6  kpi              12.9316   error 4.9316
+  front    stage  6  kpi              12.9316   error 4.9316
+front    stage  7  scrub            20.7104   error 0.7104
+  front    stage  7  scrub            20.7104   error 0.7104
+front    stage  8  caster           -4.2762   error 7.2762
+  front    stage  8  caster           -4.2762   error 7.2762
+front    stage  9  trail            16.5649   error 0.0000
+  front    stage  9  trail            16.5649   error 0.0000
+front    stage 10  ackermann       -88.1763   error 138.1763
+  front    stage 10  ackermann       -88.1763   error 138.1763
+  front joint polish of the kinematic targets
+front    polish   bumpSteer, rcMigration, anti, kpi, scrub, caster, ackermann traded (rollCamber, rcHeight, trail kept): objective 2521.236 -> 2521.236 (kept)
+  front    polish   bumpSteer, rcMigration, anti, kpi, scrub, caster, ackermann traded (rollCamber, rcHeight, trail kept): objective 2521.236 -> 2521.236 (kept)
+front act stage  1  motionRatio       0.8932   error 0.0000
+  front act stage  1  motionRatio       0.8932   error 0.0000
+front act stage  2  progression       1.0500   error 0.0000
+  front act stage  2  progression       1.0500   error 0.0000
+  front ranked optimizer done in 1469 s: feasible (max constraint 2.42e-12)
+FRONT done in 1469 s: feasible 1 gMax 0.000
+  1ž10 struct array with fields:
+
+    metric
+    value
+    error
+    target
+    type
+    tol
+    held
+
+  1ž2 struct array with fields:
+
+    metric
+    value
+    error
+    target
+    type
+    tol
+    held
+
+rear     stage  1  bumpSteer         0.0002   error 0.0002
+  rear     stage  1  bumpSteer         0.0002   error 0.0002
+rear     stage  2  rollCamber        0.5784   error 0.5784
+  rear     stage  2  rollCamber        0.5784   error 0.5784
+rear     stage  3  rcHeight          9.9852   error 0.0148
+  rear     stage  3  rcHeight          9.9852   error 0.0148
+rear     stage  4  rcMigration      18.6554   error 18.6554
+  rear     stage  4  rcMigration      18.6554   error 18.6554
+rear     stage  5  anti             24.0502   error 0.0000
+  rear     stage  5  anti             24.0502   error 0.0000
+rear     stage  6  kpi               7.4129   error 0.0000
+  rear     stage  6  kpi               7.4129   error 0.0000
+rear     stage  7  scrub             0.0027   error 0.0000
+  rear     stage  7  scrub             0.0027   error 0.0000
+  rear joint polish of the kinematic targets
+rear     polish   rcMigration traded (bumpSteer, rollCamber, rcHeight, anti, kpi, scrub kept): objective 4.945 -> 3.966 (improved)
+  rear     polish   rcMigration traded (bumpSteer, rollCamber, rcHeight, anti, kpi, scrub kept): objective 4.945 -> 3.966 (improved)
+rear act stage  1  motionRatio       0.9900   error 0.0000
+  rear act stage  1  motionRatio       0.9900   error 0.0000
+rear act stage  2  progression       1.0500   error 0.0000
+  rear act stage  2  progression       1.0500   error 0.0000
+  rear ranked optimizer done in 289 s: feasible (max constraint 1.18e-08)
+REAR done in 289 s: feasible 1 gMax 0.000
+  1ž7 struct array with fields:
+
+    metric
+    value
+    error
+    target
+    type
+    tol
+    held
+
+  1ž2 struct array with fields:
+
+    metric
+    value
+    error
+    target
+    type
+    tol
+    held
+
+          armTubeMin_mm: -20.7000
+           armTubeWorst: 'upper rear leg vs front hoop L (pose 1)'
+         pedalBoxMin_mm: 55.9536
+       lowestPickupZ_mm: 95.5260
+    tyreSidePanelMin_mm: 219.2910
+              halfShaft: [1ž1 struct]
+
+            length_mm: [422.4396 431.1218]
+            plunge_mm: 8.6821
+        planSweep_deg: 22.4384
+     inboardJoint_deg: 22.7221
+    outboardJoint_deg: 22.7129
+       totalJoint_deg: 45.3214
+      armClearance_mm: -17.6166
+             armWorst: 'upper rear leg (pose 13)'
+
+steering: Unrecognized field name "report".
+    accel_s    skidpad_s    autocross_s    endurance_lap_s
+    _______    _________    ___________    _______________
+
+    3.8332      4.6642        66.613           69.536     
+
+MR001 (same setup):     accel_s    skidpad_s    autocross_s    endurance_lap_s
+    _______    _________    ___________    _______________
+
+    3.8332      4.6593        66.565           69.482     
+
+ALL DONE in 1821 s

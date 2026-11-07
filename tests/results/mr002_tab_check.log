@@ -1,0 +1,16 @@
+ARM-LEG vs FRAME-TUBE clearance [mm] (leg from 40 mm past the pickup to 85%; tube radius + 8 mm arm tube radius subtracted)
+  FRONT upper front leg   min    61.2 mm  (tube V1)
+  FRONT upper rear leg    min    74.0 mm  (tube FH_leg)
+  FRONT lower front leg   min    54.3 mm  (tube BS_low)
+  FRONT lower rear leg    min    76.2 mm  (tube BS_diag)
+  FRONT tie / toe rod     min    20.8 mm  (tube V1)
+  REAR  upper front leg   min    61.7 mm  (tube rear_diag)
+  REAR  upper rear leg    min    57.9 mm  (tube post)
+  REAR  lower front leg   min    67.4 mm  (tube MH_leg)
+  REAR  lower rear leg    min    47.3 mm  (tube post)
+  REAR  tie / toe rod     min    59.3 mm  (tube toestrut)
+WORST arm-to-tube clearance (tabbed): 20.8 mm  [tie / toe rod vs V1]
+half-shaft: length [423.99 429.44] plunge 5.4, plan sweep 22.4 deg, inboard joint 22.7 deg, outboard 22.8 deg, total 45.6 deg, arm clearance 17.8 mm (lower front leg (pose 1))
+tyre vs side panel (front, panel -330/190 -> 416/191.5): 221.1 mm
+PREVIOUS MR002 (no tabs): arm-tube min 21.4 (upper front leg vs rear upper rail L (pose 13)); tyre/panel 211.5; half-shaft total joint 45.5 deg, arm clearance 22.3 mm
+TAB CHECK DONE

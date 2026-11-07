@@ -1,0 +1,43 @@
+Running test_app_design_page
+[Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).] 
+[> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In engine_torque_cached (line 43)
+In wheel_force_at_speed (line 41)
+In solve_ax_limits (line 105)
+In build_ggv (line 80)
+In loadCases (line 30)
+In carMR003 (line 28)
+In FSAE_SimSuite/buildDesignCar (line 1690)
+In FSAE_SimSuite>@(prog)app.buildDesignCar(prog,fn) (line 1668)
+In FSAE_SimSuite/dsRun (line 1683)
+In FSAE_SimSuite/designCar (line 1668)
+In FSAE_SimSuite/refreshDsPkg (line 1884)
+In FSAE_SimSuite/onDesignTab (line 1620)
+In FSAE_SimSuite/showDesignTab (line 1604)
+In test_app_design_page>testDesignPage (line 27)]
+[Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.] 
+[> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ax_limits/axleCaps (line 173)
+In solve_ax_limits/accelOK (line 189)
+In solve_ax_limits>widenBracket (line 221)
+In solve_ax_limits (line 122)
+In build_ggv_surface (line 63)
+In build_ggv (line 127)
+In loadCases (line 30)
+In carMR003 (line 28)
+In FSAE_SimSuite/buildDesignCar (line 1690)
+In FSAE_SimSuite>@(prog)app.buildDesignCar(prog,fn) (line 1668)
+In FSAE_SimSuite/dsRun (line 1683)
+In FSAE_SimSuite/designCar (line 1668)
+In FSAE_SimSuite/refreshDsPkg (line 1884)
+In FSAE_SimSuite/onDesignTab (line 1620)
+In FSAE_SimSuite/showDesignTab (line 1604)
+In test_app_design_page>testDesignPage (line 27)]
+.
+Done test_app_design_page
+__________
+
+Wrote C:\Users\yoges\Documents\FSAE_SimSuite\tests\results\design_page.txt: 1 passed, 0 failed

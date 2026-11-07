@@ -1,0 +1,58 @@
+rack box (mc): [-405.7 125 297.8;-283.2 230 436.6]
+pedal box env [-407 -37;-140 140;140 390]; bulkhead X -300.0 -> -444.6 (FS T 3.20.1: pedals >= 25 mm behind)
+MR002F front local re-solve, nStarts 5, 05-Nov-2026 11:26:36
+fundamentals removed: chassis.cornerBoxFront_mm; chassis.cornerBoxRear_mm; chassis.pickupStandoff_mm [12 25] -> [15 40] (suite default, car/carToVp)
+USIS band [351.1 399.7], base band [82.7 200], tab [17.1 23]
+Ackermann band FIRST (held), then roll camber / RC / bump steer (tol 0.1 deg RMS)
+seed corner: solve_front_generic_r22.mat
+Ackermann band [35 100] (tol 5)
+MR002E corner under the new constraints: gMax 1.19e-07
+front    stage  1  ackermann        34.8019   error 0.1981
+  [11:43:08] front    stage  1  ackermann        34.8019   error 0.1981
+front    stage  2  rollCamber        0.5643   error 0.5643
+  [11:58:21] front    stage  2  rollCamber        0.5643   error 0.5643
+front    stage  3  rcHeight         68.4492   error 18.4492
+  [12:12:14] front    stage  3  rcHeight         68.4492   error 18.4492
+front    stage  4  bumpSteer         0.8100   error 0.8100
+  [12:27:40] front    stage  4  bumpSteer         0.8100   error 0.8100
+front    stage  5  rcMigration      24.1133   error 24.1133
+  [12:33:28] front    stage  5  rcMigration      24.1133   error 24.1133
+front    stage  6  anti             20.0912   error 0.0000
+  [12:37:29] front    stage  6  anti             20.0912   error 0.0000
+front    stage  7  kpi               8.9226   error 0.9226
+  [12:55:24] front    stage  7  kpi               8.9226   error 0.9226
+front    stage  8  scrub            55.2803   error 35.2803
+  [13:12:03] front    stage  8  scrub            55.2803   error 35.2803
+front    stage  9  caster           10.2143   error 4.2143
+  [13:28:42] front    stage  9  caster           10.2143   error 4.2143
+front    stage 10  trail            28.8399   error 8.8399
+  [13:41:22] front    stage 10  trail            28.8399   error 8.8399
+  [13:41:22] front joint polish of the kinematic targets
+front    polish   bumpSteer, rcMigration traded (ackermann, rollCamber, rcHeight, anti, kpi, scrub, caster, trail kept): objective 89.457 -> 89.457 (kept)
+  [13:42:44] front    polish   bumpSteer, rcMigration traded (ackermann, rollCamber, rcHeight, anti, kpi, scrub, caster, trail kept): objective 89.457 -> 89.457 (kept)
+front act stage  1  motionRatio       0.6241   error 0.0000
+  [13:43:57] front act stage  1  motionRatio       0.6241   error 0.0000
+front act stage  2  progression       1.0500   error 0.0000
+  [13:44:57] front act stage  2  progression       1.0500   error 0.0000
+  [13:44:57] front ranked optimizer done in 8299 s: feasible (max constraint 6.02e-05)
+FRONT done in 8299 s: feasible 1 gMax 6.02e-05
+rcHeight           MR002E    52.0142  MR002F    70.4492
+rcMigration        MR002E    25.0646  MR002F    25.7752
+camberGain         MR002E    -0.0393  MR002F    -0.0390
+rollCamber         MR002E     0.5714  MR002F     0.5743
+bumpSteer          MR002E     0.0208  MR002F     0.9100
+heaveCamber        MR002E     1.0000  MR002F     0.9858
+caster             MR002E     2.9575  MR002F    10.2141
+kpi                MR002E     7.3547  MR002F     8.2576
+scrub              MR002E    48.7438  MR002F    55.8361
+trail              MR002E    38.3382  MR002F    28.8399
+anti               MR002E    31.0000  MR002F    19.0000
+kingpinLength      MR002E   203.2323  MR002F   197.0135
+ackermann          MR002E     6.8862  MR002F    29.8020
+outerLock          MR002E    21.7720  MR002F    21.7720
+innerLock          MR002E    22.2793  MR002F    24.3189
+tyreClearance      MR002E     5.0000  MR002F     4.9999
+groundClearance    MR002E   121.7795  MR002F   145.8092
+toeLinkRatio       MR002E     0.5488  MR002F     0.4470
+actuation: MR 0.620 prog 1.050
+MR002F CORNER DONE front 05-Nov-2026 13:44:58

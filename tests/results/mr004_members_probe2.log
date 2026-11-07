@@ -1,0 +1,302 @@
+frame model: 110 nodes, 165 elements, 63 members; snapped ends: 2
+load cases (8) in 8 s, chain pull 7589 N
+    {'Max lateral (lap sim peak, left turn)'                              }
+    {'Max braking (lap sim peak)'                                         }
+    {'Max traction (lap sim peak)'                                        }
+    {'Combined braking + lateral (friction ellipse, 45 deg)'              }
+    {'Bump 3.0 g vertical (one wheel) - FL'                               }
+    {'Bump 3.0 g vertical (one wheel) - RL'                               }
+    {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FL'}
+    {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RL'}
+
+      <strong>pickup</strong>       <strong>GroupCount</strong>    <strong>max_F_N</strong>
+    <strong>___________</strong>    <strong>__________</strong>    <strong>_______</strong>
+
+    {'FBCP_L' }        8         5213.5 
+    {'FBCP_R' }        8         5136.3 
+    {'FDCP_L' }        8         2479.4 
+    {'FDCP_R' }        8           2482 
+    {'FLFAI_L'}        8         6401.3 
+    {'FLFAI_R'}        8         6401.3 
+    {'FLRAI_L'}        8         4450.3 
+    {'FLRAI_R'}        8         4830.3 
+    {'FUFAI_L'}        8         2505.4 
+    {'FUFAI_R'}        8         2505.4 
+    {'FURAI_L'}        8         2290.9 
+    {'FURAI_R'}        8         2557.6 
+    {'RBCP_L' }        8         1827.7 
+    {'RBCP_R' }        8         2122.1 
+    {'RDCP_L' }        8         5139.7 
+    {'RDCP_R' }        8         3116.5 
+    {'RLFAI_L'}        8         2405.6 
+    {'RLFAI_R'}        8         3272.1 
+    {'RLRAI_L'}        8         3910.7 
+    {'RLRAI_R'}        8         2994.1 
+    {'RTLI_L' }        8           2595 
+    {'RTLI_R' }        8         3330.1 
+    {'RUFAI_L'}        8         1609.6 
+    {'RUFAI_R'}        8         1753.8 
+    {'RURAI_L'}        8         1327.4 
+    {'RURAI_R'}        8         1760.2 
+    {'TRI_L'  }        8         223.34 
+    {'TRI_R'  }        8         235.12 
+
+Max lateral (lap sim peak, left turn)              sum F [0 5239 5598] N
+Max braking (lap sim peak)                         sum F [6741 0 5598] N
+Max traction (lap sim peak)                        sum F [-3900 0 3369] N
+Combined braking + lateral (friction ellipse, 45 d sum F [4767 3705 5598] N
+Bump 3.0 g vertical (one wheel) - FL               sum F [0 0 4336] N
+Bump 3.0 g vertical (one wheel) - RL               sum F [0 0 4934] N
+Curb strike 3.0 g vertical + 2.0 g lateral inboard sum F [0 -1246 4336] N
+Curb strike 3.0 g vertical + 2.0 g lateral inboard sum F [0 -1844 4934] N
+lumped sprung mass 231.0 kg
+baseline FE: K 986 N m/deg, tubes 31.78 kg, support residuals [0 0 0 0 0 0 0 0] N
+  baseline rear post_R                   613 MPa (axial part    18)
+  baseline rocker lateral                595 MPa (axial part    44)
+  baseline rear post_L                   424 MPa (axial part    11)
+  baseline rear upper rail_L             329 MPa (axial part    27)
+  baseline rear upper rail_R             310 MPa (axial part    26)
+  baseline toe-link post_R               296 MPa (axial part     6)
+  baseline SIS lower_L                   259 MPa (axial part    28)
+  baseline FBHS diagonal_R               259 MPa (axial part    50)
+  baseline rack post_L                   259 MPa (axial part    31)
+  baseline rack post_R                   259 MPa (axial part    31)
+  baseline FBHS diagonal_L               256 MPa (axial part    51)
+  baseline Front Hoop                    252 MPa (axial part     6)
+  baseline engine mount C                248 MPa (axial part    57)
+  baseline rear base lateral             248 MPa (axial part    19)
+  baseline rear diagonal_R               246 MPa (axial part    39)
+[imperial] fully stressed: 41.34 kg, K 1555, P -32.270, stuck 7 (Front Hoop, FBHS lower, SIS lower, rocker lateral, rear post, rear upper rail, toe-link post)
+[imperial] mount brace brace RBCP 1 added (host rear upper rail): frame 40.75 kg, stuck 6
+[imperial] mount brace brace FLFAI 3 added (host FBHS lower): frame 39.28 kg, stuck 6
+[imperial] mount brace brace FDCP 1 added (host damper lateral): frame 38.89 kg, stuck 6
+[imperial] mount brace brace TRI 2 added (host rack lateral): frame 38.83 kg, stuck 6
+[imperial] mount brace brace RTLI 1 added (host toe-link post): frame 38.84 kg, stuck 6
+optimiser 146 s
+family imperial: frame 43.17 kg (baseline 31.78), K_FE 1583 (baseline 986), car K 3645, points -8.58
+          <strong>sku</strong>          <strong>od_mm</strong>     <strong>wall_mm</strong>    <strong>count</strong>    <strong>totalLength_m</strong>    <strong>stock6m</strong>
+    <strong>_______________</strong>    <strong>______</strong>    <strong>_______</strong>    <strong>_____</strong>    <strong>_____________</strong>    <strong>_______</strong>
+
+    {'0.625x0.035'}    15.875     0.889       5          1.8048          1   
+    {'0.750x0.035'}     19.05     0.889       3          1.0788          1   
+    {'1.000x0.035'}      25.4     0.889       2         0.62117          1   
+    {'1.000x0.095'}      25.4     2.413      15          7.5162          2   
+    {'1.125x0.049'}    28.575    1.2446       8          2.6394          1   
+    {'1.250x0.049'}     31.75    1.2446      17          10.421          2   
+    {'1.250x0.065'}     31.75     1.651       2           1.162          1   
+    {'1.250x0.083'}     31.75    2.1082      12           9.541          2   
+    {'1.375x0.049'}    34.925    1.2446       8          3.3223          1   
+
+  imperial: 43.17 kg, K 1583, pts -33.780, skus 0.625x0.035, 0.750x0.035, 1.000x0.035, 1.125x0.049, 1.250x0.049, 1.375x0.049, 1.250x0.065, 1.000x0.095, 1.250x0.083
+              <strong>member</strong>                    <strong>role</strong>         <strong>ruleClass</strong>          <strong>sku</strong>          <strong>mass_kg</strong>     <strong>stressRatio</strong>    <strong>bucklingRatio</strong>                                 <strong>governingCase</strong>                                 <strong>energyShare</strong>    <strong>removed</strong>
+    <strong>___________________________</strong>    <strong>______________</strong>    <strong>_________</strong>    <strong>_______________</strong>    <strong>________</strong>    <strong>___________</strong>    <strong>_____________</strong>    <strong>_______________________________________________________________________</strong>    <strong>___________</strong>    <strong>_______</strong>
+
+    {'rear post_L'            }    {'support'   }     {'C' }      {'1.250x0.083'}     0.75561       2.0888        0.0018679      {'Max traction (lap sim peak)'                                        }    0.00097188      false 
+    {'rear post_R'            }    {'support'   }     {'C' }      {'1.250x0.083'}     0.75561       2.0888        0.0018679      {'Max traction (lap sim peak)'                                        }    0.00099112      false 
+    {'rocker lateral'         }    {'mount'     }     {'NS'}      {'1.250x0.083'}     0.58647       1.9855        0.0020311      {'Max braking (lap sim peak)'                                         }      0.018248      false 
+    {'Front Hoop'             }    {'hoop'      }     {'A' }      {'1.250x0.083'}      2.2753        1.343       0.00045035      {'Combined braking + lateral (friction ellipse, 45 deg)'              }      0.083668      false 
+    {'FBHS lower_L'           }    {'support'   }     {'C' }      {'1.250x0.083'}      0.8676         1.34         0.018477      {'Max braking (lap sim peak)'                                         }      0.024896      false 
+    {'FBHS lower_R'           }    {'support'   }     {'C' }      {'1.250x0.083'}      0.8676         1.34         0.018477      {'Max braking (lap sim peak)'                                         }      0.024884      false 
+    {'engine mount C'         }    {'mount'     }     {'NS'}      {'1.250x0.083'}      0.3726       1.0194        0.0082418      {'Max traction (lap sim peak)'                                        }    0.00015388      false 
+    {'SIS lower_L'            }    {'impact'    }     {'B' }      {'1.250x0.083'}      1.5362      0.99936        0.0024662      {'Max lateral (lap sim peak, left turn)'                              }      0.059238      false 
+    {'SIS lower_R'            }    {'impact'    }     {'B' }      {'1.250x0.083'}      1.5362      0.99936        0.0024662      {'Max lateral (lap sim peak, left turn)'                              }      0.059244      false 
+    {'brace RBCP 1_L'         }    {'mount'     }     {'NS'}      {'1.000x0.035'}      0.1669      0.99857         0.021667      {'Max lateral (lap sim peak, left turn)'                              }    4.4674e-05      false 
+    {'brace RBCP 1_R'         }    {'mount'     }     {'NS'}      {'1.000x0.035'}      0.1669      0.99857         0.021667      {'Max lateral (lap sim peak, left turn)'                              }    4.5107e-05      false 
+    {'rack post_L'            }    {'mount'     }     {'NS'}      {'1.375x0.049'}     0.25394      0.99499        0.0025287      {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FL'}    0.00060332      false 
+    {'rack post_R'            }    {'mount'     }     {'NS'}      {'1.375x0.049'}     0.25394      0.99499        0.0025287      {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FL'}    0.00060336      false 
+    {'Main Hoop'              }    {'hoop'      }     {'A' }      {'1.250x0.083'}      4.1777      0.92519       0.00021867      {'Max lateral (lap sim peak, left turn)'                              }      0.010707      false 
+    {'rear engine lateral'    }    {'mount'     }     {'NS'}      {'1.375x0.049'}     0.52723      0.91962        0.0015304      {'Max traction (lap sim peak)'                                        }    6.8351e-05      false 
+    {'engine mount A'         }    {'mount'     }     {'NS'}      {'1.250x0.083'}     0.18682      0.91844       0.00084191      {'Bump 3.0 g vertical (one wheel) - RL'                               }     0.0016462      false 
+    {'engine mount D'         }    {'mount'     }     {'NS'}      {'1.125x0.049'}      0.2026      0.91828          0.01533      {'Max traction (lap sim peak)'                                        }    0.00010488      false 
+    {'rear diagonal_L'        }    {'support'   }     {'C' }      {'1.250x0.065'}     0.71202       0.9089         0.042746      {'Max traction (lap sim peak)'                                        }      0.018387      false 
+    {'rear diagonal_R'        }    {'support'   }     {'C' }      {'1.250x0.065'}     0.71202       0.9089         0.042746      {'Max traction (lap sim peak)'                                        }      0.018433      false 
+    {'rear lower rail_L'      }    {'support'   }     {'C' }      {'1.375x0.049'}     0.56527      0.90743        0.0041625      {'Max traction (lap sim peak)'                                        }      0.016978      false 
+    {'rear lower rail_R'      }    {'support'   }     {'C' }      {'1.375x0.049'}     0.56527      0.90743        0.0041625      {'Max traction (lap sim peak)'                                        }      0.016997      false 
+    {'toe-link post_L'        }    {'mount'     }     {'NS'}      {'1.250x0.049'}     0.31884      0.90465       7.4497e-05      {'Max lateral (lap sim peak, left turn)'                              }     0.0026464      false 
+    {'toe-link post_R'        }    {'mount'     }     {'NS'}      {'1.250x0.049'}     0.31884      0.90465       7.4497e-05      {'Max lateral (lap sim peak, left turn)'                              }     0.0026352      false 
+    {'rack lateral'           }    {'mount'     }     {'NS'}      {'0.750x0.035'}     0.15155        0.895                0      {'Max lateral (lap sim peak, left turn)'                              }     0.0019319      false 
+    {'rear upper rail_L'      }    {'support'   }     {'C' }      {'1.375x0.049'}     0.56614      0.88692        0.0048402      {'Max lateral (lap sim peak, left turn)'                              }     0.0014188      false 
+    {'rear upper rail_R'      }    {'support'   }     {'C' }      {'1.375x0.049'}     0.56614      0.88692        0.0048402      {'Max lateral (lap sim peak, left turn)'                              }     0.0014809      false 
+    {'rear base lateral'      }    {'structural'}     {'C' }      {'1.250x0.083'}     0.78597      0.88257                0      {'Bump 3.0 g vertical (one wheel) - RL'                               }    0.00018503      false 
+    {'engine mount B'         }    {'mount'     }     {'NS'}      {'1.375x0.049'}     0.13657       0.8816        0.0008743      {'Bump 3.0 g vertical (one wheel) - RL'                               }     0.0015016      false 
+    {'brace FDCP 1_L'         }    {'mount'     }     {'NS'}      {'1.125x0.049'}    0.097343      0.86662       0.00064567      {'Max braking (lap sim peak)'                                         }     0.0022487      false 
+    {'brace FDCP 1_R'         }    {'mount'     }     {'NS'}      {'1.125x0.049'}    0.097343      0.86662       0.00064567      {'Max braking (lap sim peak)'                                         }     0.0022487      false 
+    {'FUFAI post_L'           }    {'mount'     }     {'NS'}      {'1.125x0.049'}     0.22488      0.86365        0.0033393      {'Max braking (lap sim peak)'                                         }     0.0014335      false 
+    {'FUFAI post_R'           }    {'mount'     }     {'NS'}      {'1.125x0.049'}     0.22488      0.86365        0.0033393      {'Max braking (lap sim peak)'                                         }     0.0014336      false 
+    {'damper lateral'         }    {'mount'     }     {'NS'}      {'1.250x0.049'}     0.35596      0.85879        0.0018842      {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FL'}     0.0059596      false 
+    {'FBHS upper_L'           }    {'support'   }     {'C' }      {'1.125x0.049'}     0.46964      0.72465         0.018848      {'Max braking (lap sim peak)'                                         }       0.01292      false 
+    {'FBHS upper_R'           }    {'support'   }     {'C' }      {'1.125x0.049'}     0.46964      0.72465         0.018848      {'Max braking (lap sim peak)'                                         }      0.012919      false 
+    {'brace FLFAI 3_L'        }    {'mount'     }     {'NS'}      {'0.750x0.035'}     0.13899      0.66148         0.075122      {'Max braking (lap sim peak)'                                         }     0.0013943      false 
+    {'brace FLFAI 3_R'        }    {'mount'     }     {'NS'}      {'0.750x0.035'}     0.13899      0.66148         0.075122      {'Max braking (lap sim peak)'                                         }     0.0013943      false 
+    {'FBHS diagonal_L'        }    {'support'   }     {'C' }      {'1.000x0.095'}     0.94318       0.6289                0      {'Max braking (lap sim peak)'                                         }     0.0039282      false 
+    {'FBHS diagonal_R'        }    {'support'   }     {'C' }      {'1.000x0.095'}     0.94318       0.6289                0      {'Max braking (lap sim peak)'                                         }     0.0039265      false 
+    {'MH base lateral'        }    {'impact'    }     {'B' }      {'1.250x0.049'}     0.56553      0.59713        0.0058749      {'Max lateral (lap sim peak, left turn)'                              }     0.0024854      false 
+    {'SIS upper_L'            }    {'impact'    }     {'B' }      {'1.250x0.049'}     0.97037      0.56773         0.065597      {'Max lateral (lap sim peak, left turn)'                              }      0.067993      false 
+    {'SIS upper_R'            }    {'impact'    }     {'B' }      {'1.250x0.049'}     0.97037      0.56773         0.065597      {'Max lateral (lap sim peak, left turn)'                              }      0.067839      false 
+    {'floor X-brace_L'        }    {'structural'}     {'C' }      {'1.000x0.095'}      1.1541      0.50973        0.0025742      {'Max lateral (lap sim peak, left turn)'                              }      0.019952      false 
+    {'floor X-brace_R'        }    {'structural'}     {'C' }      {'1.000x0.095'}      1.1541      0.50973        0.0025742      {'Max lateral (lap sim peak, left turn)'                              }      0.019961      false 
+    {'brace RTLI 1_L'         }    {'mount'     }     {'NS'}      {'1.000x0.095'}     0.39183      0.49474                0      {'Combined braking + lateral (friction ellipse, 45 deg)'              }     0.0032138      false 
+    {'brace RTLI 1_R'         }    {'mount'     }     {'NS'}      {'1.000x0.095'}     0.39183      0.49474                0      {'Combined braking + lateral (friction ellipse, 45 deg)'              }     0.0032017      false 
+    {'floor lateral 1'        }    {'structural'}     {'C' }      {'1.000x0.095'}     0.69058       0.4877       0.00089348      {'Max lateral (lap sim peak, left turn)'                              }     0.0076552      false 
+    {'FH base lateral'        }    {'structural'}     {'C' }      {'1.000x0.095'}     0.52391      0.47868        0.0021025      {'Max lateral (lap sim peak, left turn)'                              }       0.01099      false 
+    {'SIS diagonal_L'         }    {'impact'    }     {'B' }      {'1.250x0.049'}      1.0059      0.42675          0.18251      {'Max lateral (lap sim peak, left turn)'                              }       0.14109      false 
+    {'SIS diagonal_R'         }    {'impact'    }     {'B' }      {'1.250x0.049'}      1.0059      0.42675          0.18251      {'Max lateral (lap sim peak, left turn)'                              }       0.14102      false 
+    {'FH A-frame_L'           }    {'structural'}     {'C' }      {'1.000x0.095'}     0.30719      0.40333       0.00020555      {'Combined braking + lateral (friction ellipse, 45 deg)'              }     0.0031082      false 
+    {'FH A-frame_R'           }    {'structural'}     {'C' }      {'1.000x0.095'}     0.30719      0.40333       0.00020555      {'Combined braking + lateral (friction ellipse, 45 deg)'              }     0.0031097      false 
+    {'floor lateral 2'        }    {'impact'    }     {'B' }      {'1.250x0.049'}     0.50612      0.39457        0.0049008      {'Max lateral (lap sim peak, left turn)'                              }     0.0050511      false 
+    {'brace TRI 2_L'          }    {'mount'     }     {'NS'}      {'0.625x0.035'}    0.041225      0.35521                0      {'Max lateral (lap sim peak, left turn)'                              }    2.1997e-05      false 
+    {'brace TRI 2_R'          }    {'mount'     }     {'NS'}      {'0.625x0.035'}    0.041225      0.35521                0      {'Max lateral (lap sim peak, left turn)'                              }    2.1997e-05      false 
+    {'rear top lateral'       }    {'support'   }     {'C' }      {'1.125x0.049'}     0.42782      0.34449        0.0061577      {'Bump 3.0 g vertical (one wheel) - RL'                               }    7.4062e-05      false 
+    {'bulkhead side_L'        }    {'impact'    }     {'B' }      {'1.250x0.049'}     0.29026      0.31048        0.0027317      {'Max braking (lap sim peak)'                                         }     0.0040765      false 
+    {'bulkhead side_R'        }    {'impact'    }     {'B' }      {'1.250x0.049'}     0.29026      0.31048        0.0027317      {'Max braking (lap sim peak)'                                         }     0.0040764      false 
+    {'harness-bar strut_L'    }    {'support'   }     {'C' }      {'1.000x0.095'}     0.64907      0.29394                0      {'Max traction (lap sim peak)'                                        }    7.8309e-05      false 
+    {'harness-bar strut_R'    }    {'support'   }     {'C' }      {'1.000x0.095'}     0.64907      0.29394                0      {'Max traction (lap sim peak)'                                        }    8.3949e-05      false 
+    {'bulkhead bottom'        }    {'impact'    }     {'B' }      {'1.250x0.049'}      0.3558      0.27217         0.008007      {'Max lateral (lap sim peak, left turn)'                              }       0.01116      false 
+    {'FH lower-pickup lateral'}    {'structural'}     {'C' }      {'1.000x0.095'}     0.52391       0.2709        0.0091083      {'Combined braking + lateral (friction ellipse, 45 deg)'              }     0.0050848      false 
+    {'bulkhead top'           }    {'impact'    }     {'B' }      {'1.250x0.049'}      0.3558      0.26797                0      {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FL'}       0.01197      false 
+    {'MH lower-pickup lateral'}    {'structural'}     {'C' }      {'1.000x0.095'}     0.82621      0.25321        0.0069961      {'Bump 3.0 g vertical (one wheel) - RL'                               }     0.0031175      false 
+    {'MH brace_L'             }    {'impact'    }     {'B' }      {'1.250x0.049'}     0.67572      0.24845        0.0067048      {'Bump 3.0 g vertical (one wheel) - RL'                               }    2.9596e-05      false 
+    {'MH brace_R'             }    {'impact'    }     {'B' }      {'1.250x0.049'}     0.67572      0.24845        0.0067048      {'Bump 3.0 g vertical (one wheel) - RL'                               }    2.9444e-05      false 
+    {'FH brace_L'             }    {'impact'    }     {'B' }      {'1.250x0.049'}     0.54784       0.2434        0.0042412      {'Combined braking + lateral (friction ellipse, 45 deg)'              }      0.022399      false 
+    {'FH brace_R'             }    {'impact'    }     {'B' }      {'1.250x0.049'}     0.54784       0.2434        0.0042412      {'Combined braking + lateral (friction ellipse, 45 deg)'              }      0.022402      false 
+    {'front engine lateral'   }    {'mount'     }     {'NS'}      {'0.625x0.035'}     0.19844      0.22977                0      {'Bump 3.0 g vertical (one wheel) - RL'                               }    0.00013318      false 
+    {'shoulder-harness bar'   }    {'hoop'      }     {'A' }      {'1.000x0.095'}     0.82621      0.17927                0      {'Max lateral (lap sim peak, left turn)'                              }    2.7896e-05      false 
+    {'HR bar Z1020'           }    {'mount'     }     {'NS'}      {'0.625x0.035'}     0.14037     0.094001        0.0032407      {'Bump 3.0 g vertical (one wheel) - RL'                               }    2.1201e-07      false 
+    {'HR bar Z830'            }    {'mount'     }     {'NS'}      {'0.625x0.035'}      0.1717     0.085335        0.0033297      {'Max lateral (lap sim peak, left turn)'                              }    7.6802e-07      false 
+    {'engine block'           }    {'engine'    }     {'-' }      {'engine'     }           0            0                0      {'Max lateral (lap sim peak, left turn)'                              }    2.3541e-05      false 
+
+              <strong>member</strong>                    <strong>sku</strong>         <strong>stressRatio</strong>    <strong>bucklingRatio</strong>                                 <strong>governingCase</strong>                             
+    <strong>___________________________</strong>    <strong>_____________</strong>    <strong>___________</strong>    <strong>_____________</strong>    <strong>_______________________________________________________________________</strong>
+
+    {'rear post_R'            }    {'25.4x1.24'}       5.1356        0.0060085      {'Max traction (lap sim peak)'                                        }
+    {'rocker lateral'         }    {'25.4x1.24'}       4.9822         0.008305      {'Max braking (lap sim peak)'                                         }
+    {'rear post_L'            }    {'25.4x1.24'}       3.5483        0.0014175      {'Bump 3.0 g vertical (one wheel) - RL'                               }
+    {'FBHS lower_R'           }    {'25.4x1.24'}       3.4375         0.057791      {'Max braking (lap sim peak)'                                         }
+    {'FBHS lower_L'           }    {'25.4x1.24'}       3.4372          0.05781      {'Max braking (lap sim peak)'                                         }
+    {'rear upper rail_L'      }    {'25.4x1.24'}       2.7421         0.011338      {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RL'}
+    {'rear upper rail_R'      }    {'25.4x1.24'}       2.7253         0.011714      {'Max lateral (lap sim peak, left turn)'                              }
+    {'toe-link post_R'        }    {'25.4x1.24'}       2.5875        0.0036198      {'Max lateral (lap sim peak, left turn)'                              }
+    {'rack post_R'            }    {'25.4x1.24'}       2.1813         0.011507      {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FL'}
+    {'rack post_L'            }    {'25.4x1.24'}       2.1745         0.011504      {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FL'}
+    {'FBHS diagonal_R'        }    {'25.4x1.24'}       2.1467                0      {'Combined braking + lateral (friction ellipse, 45 deg)'              }
+    {'FBHS diagonal_L'        }    {'25.4x1.24'}       2.1241                0      {'Max braking (lap sim peak)'                                         }
+    {'SIS lower_L'            }    {'25.4x1.6' }       2.1144         2.26e-06      {'Max lateral (lap sim peak, left turn)'                              }
+    {'Front Hoop'             }    {'25x2.5'   }       2.1126        0.0009194      {'Combined braking + lateral (friction ellipse, 45 deg)'              }
+    {'rear base lateral'      }    {'25.4x1.24'}       2.0728                0      {'Bump 3.0 g vertical (one wheel) - RL'                               }
+    {'engine mount C'         }    {'25.4x1.24'}       2.0679         0.029127      {'Max traction (lap sim peak)'                                        }
+    {'rear diagonal_R'        }    {'25.4x1.24'}       2.0616          0.11373      {'Max traction (lap sim peak)'                                        }
+    {'toe-link post_L'        }    {'25.4x1.24'}       2.0481        0.0032966      {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RL'}
+    {'FBHS upper_R'           }    {'25.4x1.24'}       2.0219          0.02729      {'Combined braking + lateral (friction ellipse, 45 deg)'              }
+    {'FBHS upper_L'           }    {'25.4x1.24'}       1.9541         0.032845      {'Max braking (lap sim peak)'                                         }
+    {'damper lateral'         }    {'25.4x1.24'}       1.9427        0.0037356      {'Combined braking + lateral (friction ellipse, 45 deg)'              }
+    {'engine mount A'         }    {'25.4x1.24'}        1.924        0.0043169      {'Bump 3.0 g vertical (one wheel) - RL'                               }
+    {'rear lower rail_R'      }    {'25.4x1.24'}       1.8945         0.010128      {'Max traction (lap sim peak)'                                        }
+    {'engine mount B'         }    {'25.4x1.24'}       1.8076        0.0045444      {'Bump 3.0 g vertical (one wheel) - RL'                               }
+    {'rear engine lateral'    }    {'25.4x1.24'}       1.6645        0.0040283      {'Max traction (lap sim peak)'                                        }
+    {'SIS lower_R'            }    {'25.4x1.6' }        1.568       6.1316e-06      {'Max lateral (lap sim peak, left turn)'                              }
+    {'FUFAI post_L'           }    {'25.4x1.24'}       1.5103        0.0058988      {'Max braking (lap sim peak)'                                         }
+    {'FUFAI post_R'           }    {'25.4x1.24'}         1.51        0.0050223      {'Max braking (lap sim peak)'                                         }
+    {'engine mount D'         }    {'25.4x1.24'}       1.4766         0.025474      {'Max traction (lap sim peak)'                                        }
+    {'Main Hoop'              }    {'25x2.5'   }       1.4024        0.0017548      {'Max lateral (lap sim peak, left turn)'                              }
+    {'rear diagonal_L'        }    {'25.4x1.24'}       1.2105         0.078701      {'Max traction (lap sim peak)'                                        }
+    {'rear lower rail_L'      }    {'25.4x1.24'}       1.1759                0      {'Bump 3.0 g vertical (one wheel) - RL'                               }
+    {'floor X-brace_L'        }    {'25.4x1.24'}       1.0584       0.00085681      {'Max lateral (lap sim peak, left turn)'                              }
+    {'rack lateral'           }    {'25.4x1.24'}       1.0092                0      {'Max lateral (lap sim peak, left turn)'                              }
+    {'MH base lateral'        }    {'25.4x1.6' }       1.0065         0.010825      {'Max lateral (lap sim peak, left turn)'                              }
+    {'floor X-brace_R'        }    {'25.4x1.24'}      0.97884        0.0063499      {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FL'}
+    {'FH base lateral'        }    {'25.4x1.24'}      0.83003         0.003142      {'Max lateral (lap sim peak, left turn)'                              }
+    {'SIS upper_L'            }    {'25.4x1.6' }      0.80443          0.12658      {'Max lateral (lap sim peak, left turn)'                              }
+    {'floor lateral 1'        }    {'25.4x1.24'}      0.77286        0.0014686      {'Max lateral (lap sim peak, left turn)'                              }
+    {'FH A-frame_R'           }    {'25.4x1.24'}      0.74568       0.00028487      {'Combined braking + lateral (friction ellipse, 45 deg)'              }
+    {'harness-bar strut_R'    }    {'25.4x1.24'}      0.72848        0.0073207      {'Max traction (lap sim peak)'                                        }
+    {'front engine lateral'   }    {'25.4x1.24'}      0.63911                0      {'Bump 3.0 g vertical (one wheel) - RL'                               }
+    {'SIS upper_R'            }    {'25.4x1.6' }      0.62311          0.10545      {'Max lateral (lap sim peak, left turn)'                              }
+    {'FH A-frame_L'           }    {'25.4x1.24'}      0.60476        0.0003162      {'Max braking (lap sim peak)'                                         }
+    {'bulkhead side_R'        }    {'25.4x1.6' }      0.59407        0.0059839      {'Max braking (lap sim peak)'                                         }
+    {'bulkhead side_L'        }    {'25.4x1.6' }      0.58999         0.006436      {'Max braking (lap sim peak)'                                         }
+    {'rear top lateral'       }    {'25.4x1.24'}      0.56492         0.011262      {'Bump 3.0 g vertical (one wheel) - RL'                               }
+    {'SIS diagonal_L'         }    {'25.4x1.6' }      0.55675          0.28154      {'Max lateral (lap sim peak, left turn)'                              }
+    {'SIS diagonal_R'         }    {'25.4x1.6' }      0.50686          0.28018      {'Max braking (lap sim peak)'                                         }
+    {'FH lower-pickup lateral'}    {'25.4x1.24'}      0.50028         0.015776      {'Combined braking + lateral (friction ellipse, 45 deg)'              }
+    {'floor lateral 2'        }    {'25.4x1.6' }       0.4923        0.0081713      {'Max lateral (lap sim peak, left turn)'                              }
+    {'harness-bar strut_L'    }    {'25.4x1.24'}      0.48882        0.0047252      {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RL'}
+    {'MH lower-pickup lateral'}    {'25.4x1.24'}       0.4801           0.0148      {'Bump 3.0 g vertical (one wheel) - RL'                               }
+    {'MH brace_R'             }    {'25.4x1.6' }      0.45497         0.011007      {'Max traction (lap sim peak)'                                        }
+    {'bulkhead top'           }    {'25.4x1.6' }      0.40598                0      {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FL'}
+    {'MH brace_L'             }    {'25.4x1.6' }      0.40298         0.014185      {'Bump 3.0 g vertical (one wheel) - RL'                               }
+    {'bulkhead bottom'        }    {'25.4x1.6' }      0.37272          0.01254      {'Max lateral (lap sim peak, left turn)'                              }
+    {'FH brace_R'             }    {'25.4x1.6' }      0.32096        0.0073901      {'Combined braking + lateral (friction ellipse, 45 deg)'              }
+    {'FH brace_L'             }    {'25.4x1.6' }      0.22196         0.006473      {'Max braking (lap sim peak)'                                         }
+    {'shoulder-harness bar'   }    {'25x2.5'   }       0.2096       0.00038527      {'Max lateral (lap sim peak, left turn)'                              }
+    {'HR bar Z1020'           }    {'25.4x1.24'}      0.12893       0.00028745      {'Bump 3.0 g vertical (one wheel) - RL'                               }
+    {'HR bar Z830'            }    {'25.4x1.24'}     0.089676        0.0009139      {'Combined braking + lateral (friction ellipse, 45 deg)'              }
+    {'engine block'           }    {'60x6'     }            0                0      {'Max lateral (lap sim peak, left turn)'                              }
+
+    {'mount brace brace RBCP 1 added (host rear upper rail): frame 40.75 kg, stuck 6'                                                          }
+    {'mount brace brace FLFAI 3 added (host FBHS lower): frame 39.28 kg, stuck 6'                                                              }
+    {'mount brace brace FDCP 1 added (host damper lateral): frame 38.89 kg, stuck 6'                                                           }
+    {'mount brace brace TRI 2 added (host rack lateral): frame 38.83 kg, stuck 6'                                                              }
+    {'mount brace brace RTLI 1 added (host toe-link post): frame 38.84 kg, stuck 6'                                                            }
+    {'could not merge to 4 sizes'                                                                                                              }
+    {'Front Hoop: no catalogue tube passes (ratio 1.34, Combined braking + lateral (friction ellipse, 45 deg)) - needs a node / bracket change'}
+    {'FBHS lower: no catalogue tube passes (ratio 1.34, Max braking (lap sim peak)) - needs a node / bracket change'                           }
+    {'rocker lateral: no catalogue tube passes (ratio 1.99, Max braking (lap sim peak)) - needs a node / bracket change'                       }
+    {'rear post: no catalogue tube passes (ratio 2.09, Max traction (lap sim peak)) - needs a node / bracket change'                           }
+    {'engine mount C: no catalogue tube passes (ratio 1.02, Max traction (lap sim peak)) - needs a node / bracket change'                      }
+
+          <strong>member</strong>              <strong>joinedTo</strong>        <strong>gap_mm</strong>
+    <strong>___________________</strong>    <strong>_______________</strong>    <strong>______</strong>
+
+    {'toe-link post_L'}    {'SIS upper_L'}    29.177
+    {'toe-link post_R'}    {'SIS upper_R'}    29.177
+
+          <strong>pair</strong>            <strong>loadPoint</strong>            <strong>host</strong>                          <strong>toMember</strong>                   <strong>length_mm</strong>     <strong>score</strong>  
+    <strong>_________________</strong>    <strong>___________</strong>    <strong>___________________</strong>    <strong>_____________________________________</strong>    <strong>_________</strong>    <strong>________</strong>
+
+    {'brace FLFAI 3'}    {'FLFAI_L'}    {'FBHS lower'     }    {'FBHS upper_L / damper lateral'    }     349.07      -0.34505
+    {'brace RTLI 1' }    {'RTLI_L' }    {'toe-link post'  }    {'SIS lower_L / floor lateral 2'    }     286.44       0.62005
+    {'brace TRI 2'  }    {'TRI_L'  }    {'rack lateral'   }    {'bulkhead side_L / bulkhead bottom'}     125.47       0.19548
+    {'brace FDCP 1' }    {'FDCP_L' }    {'damper lateral' }    {'FBHS diagonal_L / FUFAI post_L'   }     116.04      0.051298
+    {'brace RBCP 1' }    {'RBCP_L' }    {'rear upper rail'}    {'Main Hoop / shoulder-harness bar' }     310.59       0.63165
+
+     <strong>loadPoint</strong>            <strong>member</strong>            <strong>tabArm_mm</strong>    <strong>toJunction_mm</strong>    <strong>Fmax_N</strong>    <strong>needsBracket</strong>
+    <strong>___________</strong>    <strong>_____________________</strong>    <strong>_________</strong>    <strong>_____________</strong>    <strong>______</strong>    <strong>____________</strong>
+
+    {'FLFAI_L'}    {'FBHS lower_L'     }     40.231              0        6401.3       false    
+    {'FLFAI_R'}    {'FBHS lower_R'     }     40.231              0        6401.3       false    
+    {'FUFAI_L'}    {'FUFAI post_L'     }     29.997         53.063        2505.4       false    
+    {'FUFAI_R'}    {'FUFAI post_R'     }     29.997         53.063        2505.4       false    
+    {'FLRAI_L'}    {'Front Hoop'       }       28.7              0        4450.3       false    
+    {'FLRAI_R'}    {'Front Hoop'       }       28.7              0        4830.3       false    
+    {'FURAI_L'}    {'Front Hoop'       }       35.7              0        2290.9       false    
+    {'FURAI_R'}    {'Front Hoop'       }       35.7              0        2557.6       false    
+    {'RLFAI_L'}    {'Main Hoop'        }     30.804              0        2405.6       false    
+    {'RLFAI_R'}    {'Main Hoop'        }     30.804              0        3272.1       false    
+    {'RUFAI_L'}    {'Main Hoop'        }     29.074              0        1609.6       false    
+    {'RUFAI_R'}    {'Main Hoop'        }     29.074              0        1753.8       false    
+    {'RLRAI_L'}    {'rear post_L'      }       28.7         106.28        3910.7       true     
+    {'RLRAI_R'}    {'rear post_R'      }       28.7         106.28        2994.1       true     
+    {'RURAI_L'}    {'rear post_L'      }       35.7          197.2        1327.4       true     
+    {'RURAI_R'}    {'rear post_R'      }       35.7          197.2        1760.2       true     
+    {'RTLI_L' }    {'toe-link post_L'  }     33.331              0          2595       false    
+    {'RTLI_R' }    {'toe-link post_R'  }     33.331              0        3330.1       false    
+    {'TRI_L'  }    {'rack lateral'     }         35              0        223.34       false    
+    {'TRI_R'  }    {'rack lateral'     }         35              0        235.12       false    
+    {'FBCP_L' }    {'rocker lateral'   }     32.262         117.56        5213.5       true     
+    {'FBCP_R' }    {'rocker lateral'   }     32.262         117.56        5136.3       true     
+    {'FDCP_L' }    {'damper lateral'   }     28.837              0        2479.4       false    
+    {'FDCP_R' }    {'damper lateral'   }     28.837              0          2482       false    
+    {'RBCP_L' }    {'rear upper rail_L'}     125.05              0        1827.7       true     
+    {'RBCP_R' }    {'rear upper rail_R'}     125.05              0        2122.1       true     
+    {'RDCP_L' }    {'engine mount D'   }     98.044         241.51        5139.7       true     
+    {'RDCP_R' }    {'engine mount C'   }     99.155         241.77        3116.5       true     
+    {'ENG_A'  }    {'engine mount A'   }          0         121.22        1897.3       true     
+    {'ENG_B'  }    {'engine mount B'   }          0         132.11        1897.3       true     
+    {'ENG_C'  }    {'engine mount C'   }          0         241.77        3116.5       true     
+    {'ENG_D'  }    {'engine mount D'   }          0         241.51        5139.7       true     
+    {'DIFF_L' }    {'rear post_L'      }     244.55          173.1        2071.4       true     
+    {'DIFF_R' }    {'rear post_R'      }     293.12          173.1        5517.9       true     
+
+stuck: Front Hoop, FBHS lower, rocker lateral, rear post, engine mount C
+candidates generated: 13 pairs
+MEMBERS PROBE DONE 04-Nov-2026 07:50:54

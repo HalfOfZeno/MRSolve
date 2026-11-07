@@ -1,0 +1,78 @@
+MR005-F frame protoA3: front A, rear MR004, family metric, pickup-first 1, 04-Nov-2026 22:21:40
+load points: FLFAI_L FLFAI_R FUFAI_L FUFAI_R FLRAI_L FLRAI_R FURAI_L FURAI_R RLFAI_L RLFAI_R RUFAI_L RUFAI_R RLRAI_L RLRAI_R RURAI_L RURAI_R RTLI_L RTLI_R TRI_L TRI_R FBCP_L FBCP_R FDCP_L FDCP_R RBCP_L RBCP_R RDCP_L RDCP_R ENG_A ENG_B ENG_C ENG_D ENG_CG DIFF_L DIFFU_L DIFF_R DIFFU_R
+kerb 15 mm: vertical factor [2.29 2.12], curb lateral 1.69 g
+[metric] fully stressed: 38.56 kg, K 1179, P -45.294, stuck 5 (Front Hoop, rear post, rear upper rail, engine mount B, mount FDCP 1)
+[metric] cand brace FLFAI 1: stuck 5 -> 5 (Front Hoop,rear post,rear upper rail,engine mount B,mount FDCP 1), P -45.294 -> -45.435, admissible 1
+      overload 1.369 -> 1.366, improves 0
+[metric] cand brace FUFAI 1: stuck 5 -> 5 (Front Hoop,rear post,rear upper rail,engine mount B,mount FDCP 1), P -45.294 -> -45.227, admissible 1
+      overload 1.369 -> 1.364, improves 1
+[metric] cand brace FUFAI 2: stuck 5 -> 5 (Front Hoop,rear post,rear upper rail,engine mount B,mount FDCP 1), P -45.294 -> -45.156, admissible 1
+      overload 1.364 -> 1.365, improves 1
+[metric] cand brace FUFAI 3: stuck 5 -> 5 (Front Hoop,rear post,rear upper rail,engine mount B,mount FDCP 1), P -45.294 -> -45.732, admissible 1
+      overload 1.365 -> 1.363, improves 0
+[metric] cand brace RLRAI 1: stuck 5 -> 5 (Front Hoop,rear post,rear upper rail,engine mount B,mount FDCP 1), P -45.294 -> -45.270, admissible 1
+      overload 1.365 -> 1.415, improves 0
+[metric] cand brace RTLI 1: stuck 5 -> 5 (Front Hoop,rear post,rear upper rail,engine mount B,mount FDCP 1), P -45.294 -> -44.910, admissible 1
+      overload 1.365 -> 1.402, improves 0
+[metric] cand brace RTLI 2: stuck 5 -> 5 (Front Hoop,rear post,rear upper rail,engine mount B,mount FDCP 1), P -45.294 -> -45.161, admissible 1
+      overload 1.365 -> 1.393, improves 0
+[metric] cand brace RTLI 3: stuck 5 -> 5 (Front Hoop,rear post,rear upper rail,engine mount B,mount FDCP 1), P -45.294 -> -44.948, admissible 1
+      overload 1.365 -> 1.410, improves 0
+[metric] cand brace RTLI 4: stuck 5 -> 5 (Front Hoop,rear post,rear upper rail,engine mount B,mount FDCP 1), P -45.294 -> -45.131, admissible 1
+      overload 1.365 -> 1.367, improves 1
+[metric] mount brace brace RTLI 4 added (host toe-link post): frame 38.42 kg, stuck 5
+[metric] cand brace FLFAI 1: stuck 5 -> 5 (Front Hoop,rear post,rear upper rail,engine mount B,mount FDCP 1), P -45.131 -> -45.271, admissible 1
+      overload 1.367 -> 1.364, improves 0
+[metric] cand brace FUFAI 1: stuck 5 -> 4 (Front Hoop,rear upper rail,engine mount B,mount FDCP 1), P -45.131 -> -45.064, admissible 1
+      overload 1.367 -> 1.364, improves 1
+[metric] cand brace FUFAI 2: stuck 5 -> 4 (Front Hoop,rear upper rail,engine mount B,mount FDCP 1), P -45.131 -> -44.993, admissible 1
+      overload 1.364 -> 1.364, improves 1
+[metric] cand brace FUFAI 3: stuck 5 -> 5 (Front Hoop,rear post,rear upper rail,engine mount B,mount FDCP 1), P -45.131 -> -45.569, admissible 0
+      overload 1.364 -> 1.361, improves 0
+[metric] cand brace RLRAI 1: stuck 5 -> 5 (Front Hoop,rear post,rear upper rail,engine mount B,mount FDCP 1), P -45.131 -> -45.106, admissible 0
+      overload 1.364 -> 1.425, improves 0
+[metric] cand brace RTLI 1: stuck 5 -> 5 (Front Hoop,rear post,rear upper rail,engine mount B,mount FDCP 1), P -45.131 -> -45.015, admissible 0
+      overload 1.364 -> 1.399, improves 0
+[metric] cand brace RTLI 2: stuck 5 -> 5 (Front Hoop,rear post,rear upper rail,engine mount B,mount FDCP 1), P -45.131 -> -45.135, admissible 0
+      overload 1.364 -> 1.391, improves 0
+[metric] cand brace RTLI 3: stuck 5 -> 5 (Front Hoop,rear post,rear upper rail,engine mount B,mount FDCP 1), P -45.131 -> -45.052, admissible 0
+      overload 1.364 -> 1.403, improves 0
+[metric] mount brace brace FUFAI 2 added (host FUFAI post): frame 38.27 kg, stuck 4
+[metric] cand brace FLFAI 1: stuck 4 -> 5 (Front Hoop,rear post,rear upper rail,engine mount B,mount FDCP 1), P -44.993 -> -44.757, admissible 1
+      overload 1.364 -> 1.360, improves 0
+[metric] cand brace FUFAI 1: stuck 4 -> 4 (Front Hoop,rear upper rail,engine mount B,mount FDCP 1), P -44.993 -> -44.369, admissible 1
+      overload 1.364 -> 1.361, improves 1
+[metric] cand brace FUFAI 3: stuck 4 -> 5 (Front Hoop,rear post,rear upper rail,engine mount B,mount FDCP 1), P -44.993 -> -45.340, admissible 1
+      overload 1.361 -> 1.359, improves 0
+[metric] cand brace RLRAI 1: stuck 4 -> 5 (Front Hoop,rear post,rear upper rail,engine mount B,mount FDCP 1), P -44.993 -> -44.968, admissible 0
+      overload 1.361 -> 1.421, improves 0
+[metric] cand brace RTLI 1: stuck 4 -> 5 (Front Hoop,rear post,rear upper rail,engine mount B,mount FDCP 1), P -44.993 -> -44.877, admissible 0
+      overload 1.361 -> 1.395, improves 0
+[metric] cand brace RTLI 2: stuck 4 -> 5 (Front Hoop,rear post,rear upper rail,engine mount B,mount FDCP 1), P -44.993 -> -44.997, admissible 0
+      overload 1.361 -> 1.387, improves 0
+[metric] cand brace RTLI 3: stuck 4 -> 5 (Front Hoop,rear post,rear upper rail,engine mount B,mount FDCP 1), P -44.993 -> -44.914, admissible 0
+      overload 1.361 -> 1.399, improves 0
+[metric] mount brace brace FUFAI 1 added (host FUFAI post): frame 37.74 kg, stuck 4
+[metric] cand brace FLFAI 1: stuck 4 -> 4 (Front Hoop,rear upper rail,engine mount B,mount FDCP 1), P -44.369 -> -44.571, admissible 1
+      overload 1.361 -> 1.356, improves 0
+[metric] cand brace FUFAI 3: stuck 4 -> 5 (Front Hoop,rear post,rear upper rail,engine mount B,mount FDCP 1), P -44.369 -> -44.711, admissible 1
+      overload 1.361 -> 1.352, improves 0
+[metric] cand brace RLRAI 1: stuck 4 -> 5 (Front Hoop,rear post,rear upper rail,engine mount B,mount FDCP 1), P -44.369 -> -44.345, admissible 0
+      overload 1.361 -> 1.417, improves 0
+[metric] cand brace RTLI 1: stuck 4 -> 5 (Front Hoop,rear post,rear upper rail,engine mount B,mount FDCP 1), P -44.369 -> -44.254, admissible 0
+      overload 1.361 -> 1.391, improves 0
+[metric] cand brace RTLI 2: stuck 4 -> 5 (Front Hoop,rear post,rear upper rail,engine mount B,mount FDCP 1), P -44.369 -> -44.374, admissible 0
+      overload 1.361 -> 1.384, improves 0
+[metric] cand brace RTLI 3: stuck 4 -> 5 (Front Hoop,rear post,rear upper rail,engine mount B,mount FDCP 1), P -44.369 -> -44.291, admissible 0
+      overload 1.361 -> 1.395, improves 0
+[metric] dropped 25x1.5: 4 sizes, 38.78 kg, P -45.548
+[metric] dropped 16x1.0: 3 sizes, 38.98 kg, P -45.755
+  frame (metric, <= 4 SKUs): 38.98 kg tubes (MR003 sizes 34.86), K 1229 N m/deg, 3 SKUs, stuck 2 rear upper rail, engine mount B -> NaN FS points (308 s)
+RESULT protoA3: 38.98 kg tubes, K 1229 N m/deg, 3 sizes (20x1.0 30x1.5 30x2.0), stuck 2: rear upper rail, engine mount B, 400 s
+notes:
+  mount brace brace RTLI 4 added (host toe-link post): frame 38.42 kg, stuck 5
+  mount brace brace FUFAI 2 added (host FUFAI post): frame 38.27 kg, stuck 4
+  mount brace brace FUFAI 1 added (host FUFAI post): frame 37.74 kg, stuck 4
+  rear upper rail: no catalogue tube passes (ratio 1.58, Max lateral (lap sim peak, right turn)) - needs a node / bracket change
+  engine mount B: no catalogue tube passes (ratio 1.65, Max traction (lap sim peak)) - needs a node / bracket change
+FRAME DONE 04-Nov-2026 22:28:21

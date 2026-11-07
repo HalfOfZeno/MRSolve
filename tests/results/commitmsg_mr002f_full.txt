@@ -1,0 +1,7 @@
+MR002F: full-quality chains (generic seed, nStarts 12, default bump-steer tol), parameterised scorewait/build/score jobs
+
+Team 5 Nov: "don't compromise on any solves". ACK=3 no longer relaxes the front bump-steer tolerance
+(MR002F_BSTOL sets it explicitly); fronts r51/r52 and rears r53/r54 from scratch at the optimizer default 12 starts.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BF8X3k683U4b9FE3qWtaVc

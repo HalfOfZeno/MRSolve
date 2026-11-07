@@ -1,0 +1,10 @@
+MR002F designer-led front: tie rod placed on the r43 arms (mr002f_tiedesign), 12 mm crank; build/README
+
+Fixed scorer: MR002E 367.77, r21 front 367.41, r43 front 367.64 (with MR002E rear) - the tab / hoop / rack
+constraints cost nothing measurable. Front design r90: r43 wishbones, tie rod for least bump steer at
+Ackermann >= 33 % with 12 mm cranked rear legs (36.8 %, 0.033 deg, hairpin lock met). Rockers re-solved for MR002E
+wheel rates on 250 lb/in springs (actuation-only, MR002F_KW=ref). Build: any-seed rear glob, springs / crank in
+the summary; README: springs/rockers and cranked-leg sizing sections.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BF8X3k683U4b9FE3qWtaVc

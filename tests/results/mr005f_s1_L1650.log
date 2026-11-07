@@ -1,0 +1,11 @@
+MR005-F stage 1 (seed) start 05-Nov-2026 00:14:08
+frame model calibrated to frame_A_team: design A stations -> 34.70 kg frame, K 1136 N m/deg (ref 34.19 kg, K0 1198; FE ratios 1.015 / 0.948)
+
+== L1650 (276 s) ==
+  stations: dxD -79.7  dzH -4.3  dFH -89.4  dMH +21.4  lean 8.00 deg  gE 38.7  L 1639.1  dd +18.5 (mm) -> FH X 246.9, MH base X 1164.7, post X 1798.6
+  front 38.4 % -> 40.9 %, CG 316 -> 308 mm, mass 320.4 -> 323.7 kg, Izz 119.2 -> 132.6, K 1198 -> 1305 N m/deg
+  predicted points (full): 4.9551e+05 -> 363.61
+  feasible 0, rules failing 1
+tracks 1400 / 1400 mm
+DIRECT L1650: L 1639.1, 364.55 FS pts [30.71 52.69 76.87 204.3], frame 36.04 kg, K 1305, car 323.7 kg
+STAGE1 seed DONE 05-Nov-2026 00:23:22

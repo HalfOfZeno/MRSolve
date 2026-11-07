@@ -1,0 +1,8 @@
+Actuation can target explicit wheel rates (car.design.wheelRateTarget_Npmm); MR002F_KW=ref, MR002F_STAGES
+
+The 3.0/3.2 Hz default put the MR002F front motion ratio at 0.615 (550 lb/in needed for MR002E rates).
+MR002F_KW=ref designs the rockers for MR002E's wheel rates; MR002F_STAGES=actuation re-solves only the rockers
+on a SEEDFILE corner.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BF8X3k683U4b9FE3qWtaVc

@@ -1,0 +1,51 @@
+optimizeEverything 630 s
+compliance model: derived (front toe +1.54 / camber -0.19, rear toe -2.05 / camber -0.35 deg at 1.5 kN on the loaded wheel; frame rigid)
+baseline: 494.0 robust points (4 courses per event), 519.0 rule-capped points on the fixed layouts
+chassis: ACCEPTED 494.0 -> 505.2 points; best 600 N m/deg (505.2 pts, 297.6 kg); knee NaN, plateau 634 N m/deg; 0.6x the axle roll stiffness 962 N m/deg; K 1.76 deg/g; tyre box: gain -2.0 (grip lo) / +10.5 (grip hi) points - DOES NOT survive
+chassis: best 600 N m/deg (505.2 pts, 297.6 kg); knee NaN, plateau 634 N m/deg; 0.6x the axle roll stiffness 962 N m/deg
+  Kc    600 N m/deg  mass  297.6 kg  points  505.19
+  Kc    900 N m/deg  mass  298.8 kg  points  501.71
+  Kc   1200 N m/deg  mass  300.0 kg  points  499.06
+  Kc   1600 N m/deg  mass  301.6 kg  points  496.16
+  Kc   2200 N m/deg  mass  304.0 kg  points  492.49
+  Kc   3000 N m/deg  mass  307.2 kg  points  488.17
+  Kc   4000 N m/deg  mass  311.2 kg  points  483.20
+  Kc    Inf N m/deg  mass  304.8 kg  points  488.60
+aero: ACCEPTED 505.2 -> 539.2 points; flat map; CdA = 0.55 + ClA / 3.5; box ClA <= 4.55 (front 2.17 + rear 1.66 + floor 0.72, T.7); ride heights have no effect until car.aero.map is a real map; tyre box: gain +28.7 (grip lo) / +36.5 (grip hi) points - survives
+aero: ClA 2.20 -> 4.55 m^2, CdA 1.00 -> 1.85, CoP 0.45 -> 0.45, wing 8.0 -> 8.0 deg, ride 35/45 -> 35/45 mm; points 505.2 -> 539.2 (47 evals)
+flat map; CdA = 0.55 + ClA / 3.5; box ClA <= 4.55 (front 2.17 + rear 1.66 + floor 0.72, T.7); ride heights have no effect until car.aero.map is a real map
+steering: ACCEPTED 539.2 -> 539.2 points; fastest feasible: 1.20 turns (105.5 mm), overall ratio 9.2:1, hairpin needs 21.4 deg = 53 mm of rack, handwheel 7.0 N m at the limit; design preference (Smith ch. 3), not a lap-time quantity the QSS can see; tyre box: gain +0.0 (grip lo) / +0.0 (grip hi) points - survives
+steering: rack travel 105.5 -> 105.5 mm (1.20 -> 1.20 turns); fastest feasible: 1.20 turns (105.5 mm), overall ratio 9.2:1, hairpin needs 21.4 deg = 53 mm of rack, handwheel 7.0 N m at the limit; design preference (Smith ch. 3), not a lap-time quantity the QSS can see
+brakes: ACCEPTED 539.2 -> 539.2 points; bore 0.700 -> 0.750 in, pedal ratio 5.0 -> 5.0: lock margins 74 / 141 -> 51 / 110 % (T.3.1.2.c, floor 5 %), lock pedal force 441 N (target 450); no lap-time effect - a driver / pedal-travel choice; tyre box: gain +0.0 (grip lo) / +0.0 (grip hi) points - survives
+brakes: bore 0.700 -> 0.750 in, pedal ratio 5.0 -> 5.0: lock margins 74 / 141 -> 51 / 110 % (T.3.1.2.c, floor 5 %), lock pedal force 441 N (target 450); no lap-time effect - a driver / pedal-travel choice
+marginal returns aero.CL: not available (Conversion to double from struct is not possible.)
+DONE: 4 of 4 stages accepted, robust points 494.0 -> 539.2, 630 s
+       stage        accepted    pointsBefore    pointsAfter    time_s                                                                                                                                            note                                                                                                                                        
+    ____________    ________    ____________    ___________    ______    ____________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+
+    {'chassis' }     true          494.05         505.19       142.06    {'best 600 N m/deg (505.2 pts, 297.6 kg); knee NaN, plateau 634 N m/deg; 0.6x the axle roll stiffness 962 N m/deg; K 1.76 deg/g; tyre box: gain -2.0 (grip lo) / +10.5 (grip hi) points - DOES NOT survive'                                                                        }
+    {'aero'    }     true          505.19         539.24       284.42    {'flat map; CdA = 0.55 + ClA / 3.5; box ClA <= 4.55 (front 2.17 + rear 1.66 + floor 0.72, T.7); ride heights have no effect until car.aero.map is a real map; tyre box: gain +28.7 (grip lo) / +36.5 (grip hi) points - survives'                                                  }
+    {'steering'}     true          539.24         539.24       68.698    {'fastest feasible: 1.20 turns (105.5 mm), overall ratio 9.2:1, hairpin needs 21.4 deg = 53 mm of rack, handwheel 7.0 N m at the limit; design preference (Smith ch. 3), not a lap-time quantity the QSS can see; tyre box: gain +0.0 (grip lo) / +0.0 (grip hi) points - survives'}
+    {'brakes'  }     true          539.24         539.24       106.53    {'bore 0.700 -> 0.750 in, pedal ratio 5.0 -> 5.0: lock margins 74 / 141 -> 51 / 110 % (T.3.1.2.c, floor 5 %), lock pedal force 441 N (target 450); no lap-time effect - a driver / pedal-travel choice; tyre box: gain +0.0 (grip lo) / +0.0 (grip hi) points - survives'          }
+
+chassis: best 600 N m/deg (505.2 pts, 297.6 kg); knee NaN, plateau 634 N m/deg; 0.6x the axle roll stiffness 962 N m/deg
+  Kc    600 N m/deg  mass  297.6 kg  points  505.19
+  Kc    900 N m/deg  mass  298.8 kg  points  501.71
+  Kc   1200 N m/deg  mass  300.0 kg  points  499.06
+  Kc   1600 N m/deg  mass  301.6 kg  points  496.16
+  Kc   2200 N m/deg  mass  304.0 kg  points  492.49
+  Kc   3000 N m/deg  mass  307.2 kg  points  488.17
+  Kc   4000 N m/deg  mass  311.2 kg  points  483.20
+  Kc    Inf N m/deg  mass  304.8 kg  points  488.60
+aero: ClA 2.20 -> 4.55 m^2, CdA 1.00 -> 1.85, CoP 0.45 -> 0.45, wing 8.0 -> 8.0 deg, ride 35/45 -> 35/45 mm; points 505.2 -> 539.2 (47 evals)
+flat map; CdA = 0.55 + ClA / 3.5; box ClA <= 4.55 (front 2.17 + rear 1.66 + floor 0.72, T.7); ride heights have no effect until car.aero.map is a real map
+  struct with no fields.
+
+Chassis pickup tab stiffness (structure.compliance.pickupStiffness_Npmm) swept 3000 .. 6e+04 N/mm in 7 steps on points: lower is better.
+Peak marginal gain 0.000202 per N/mm (0.0812 per 1 % of the range); 1.73 at stake end to end.
+No knee inside the range: the slope never drops below the threshold, so the parameter is still paying at the range edge.
+Plateau from 5280 N/mm: beyond it the remaining gain is within 0.50 of the best.
+The car sits at 1.5e+04 N/mm (outside the swept range).
+Steering system stiffness (steering.stiffness_NmPerDeg) swept 10 .. 300 N m/deg in 7 steps on points: flat.
+The metric does not respond to this parameter over the range (no slope to kill): nothing to buy here.
+DONE

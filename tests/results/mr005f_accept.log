@@ -1,0 +1,20 @@
+MR005-F acceptance gates, 05-Nov-2026 06:32:59
+steering design A : {"rack":{"lengthInnerPivots_mm":289.5,"centre_mm":[-269.68083897016982,0,434.78820847949066],"mmPerTurn":87.88,"travelLockToLock_mm":105.45599999999999,"turnsLockToLock":1.2,"aheadOfFrontHoop":true},"ratio":{"roadWheelPerRackMm_degPerMm":0.41395544538681683,"overall":9.8959809960408744,"outerLock_deg":22.408709214782508,"innerLock_deg":21.245376233929647,"hairpinNeed_deg":22.408709200702742,"rackForHairpin_mm":52.7279999697239,"handwheelForHairpin_deg":215.99999987597411,"hairpinOk":true},"effort":{"ayG":1.4553321445981828,"Fz_N":[1319.4461472812068,78.90589476339926],"Fy_N":[1689.3123790100417,101.02474062722405],"slipAngle_deg":[24.99994307884263,24.99994307884263],"pneumaticTrail_mm":[6.1725560660174983,0.46696845093147987],"kingpinTorque_Nm":[107.92753628487232,5.8501177228584167],"steeringArm_mm":100.08435391255637,"mechanicalTrail_mm":57.248255460888011,"tieRodForce_N":[1078.3657191729342,58.451870788611579],"rackForce_N":796.38360959604211,"handwheelTorque_Nm":13.104292168370547,"rimForce_N":103.18340290055549},"column":{"handwheelCentre_mm":[635,0,620],"pinion_mm":[-269.68083897016982,0,434.78820847949066],"length_mm":923.4450866824767,"angleFromHorizontal_deg":11.570065718879079,"lateralOffset_mm":0,"uJoints":1}}
+steering MR005-F  : {"rack":{"lengthInnerPivots_mm":289.5,"centre_mm":[-269.68083897016982,0,434.78820847949066],"mmPerTurn":87.88,"travelLockToLock_mm":105.45599999999999,"turnsLockToLock":1.2,"aheadOfFrontHoop":true},"ratio":{"roadWheelPerRackMm_degPerMm":0.420251935098129,"overall":9.7477129279584211,"outerLock_deg":22.408709200702727,"innerLock_deg":21.909378867005557,"hairpinNeed_deg":22.408709200702742,"rackForHairpin_mm":null,"handwheelForHairpin_deg":null,"hairpinOk":false},"effort":{"ayG":1.42586941792304,"Fz_N":[1250.6902257793627,163.68858386395573],"Fy_N":[1571.2954566724859,205.64894714381552],"slipAngle_deg":[24.99994307884263,24.99994307884263],"pneumaticTrail_mm":[5.9368541639062569,0.95484521514899956],"kingpinTorque_Nm":[43.39095695050942,4.5961859342088776],"steeringArm_mm":98.444455572342747,"mechanicalTrail_mm":21.000000000000039,"tieRodForce_N":[440.765878568176,46.688113693018813],"rackForce_N":339.61072692460812,"handwheelTorque_Nm":5.5882091689332629,"rimForce_N":44.001646999474509},"column":{"handwheelCentre_mm":[635,0,620],"pinion_mm":[-269.68083897016982,0,434.78820847949066],"length_mm":923.4450866824767,"angleFromHorizontal_deg":11.570065718879079,"lateralOffset_mm":0,"uJoints":1}}
+brakes design A : hardware 4249 N front + 2072 N rear = 6321 N vs tyre-limited 6115 N at 1.9 g -> margin 3 %
+brakes MR005-F  : hardware 4249 N front + 2072 N rear = 6321 N vs tyre-limited 6183 N at 1.9 g -> margin 2 %
+compliance design A  front: toe -1.764 deg/kN, camber 0.150 deg/kN (per outboard Fy)
+compliance design A  rear : toe -0.188 deg/kN, camber 0.217 deg/kN (per outboard Fy)
+compliance MR005-F   front: toe -0.962 deg/kN, camber 0.149 deg/kN (per outboard Fy)
+compliance MR005-F   rear : toe -0.061 deg/kN, camber 0.190 deg/kN (per outboard Fy)
+weldability: 17 flags (report only)
+envelopes: 2 placed (26700 engine voxels as obstacle), max shift from mass-table CoM 412 mm
+transient gate (MR005-F vs design A): PASS - transient gate: slalom 14.8 -> 14.8 m/s, overshoot 5 -> 3 %, settling 0.18 -> 0.10 s (197 s)
+tyre box (514 s):
+       design       nominal     mean       sd      worst      worstScenario     meanRegret
+    ____________    _______    ______    ______    ______    _______________    __________
+
+    {'design A'}    519.05     508.96    40.457    402.29    {'lambdaMu-lo'}           0  
+    {'MR005-F' }    505.22     496.93    39.362    393.03    {'lambdaMu-lo'}      12.036  
+
+ACCEPT DONE 05-Nov-2026 06:45:39

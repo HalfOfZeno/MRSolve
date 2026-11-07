@@ -1,0 +1,6 @@
+MR005: commit late-sprint scripts and reports before the clean sprint
+
+Design A package, MR005-B/trail/rear4/designbasis/nodes/final scripts, MR004/MR005 report folders, handoff.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: MR005 clean sprint 2026-11-04

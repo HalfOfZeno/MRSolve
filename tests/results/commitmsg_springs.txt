@@ -1,0 +1,9 @@
+MR002F scoring: match springs to MR002E wheel rates (car/matchSprings)
+
+Re-solved corners kept MR002E 250 lb/in springs at their new motion ratios: r21 + r11 was scored at a
+front wheel rate of 16.5 N/mm (2.7 Hz) vs MR002E 35.6 N/mm (3.75 Hz) and lost 31.8 pts. Springs are a
+setup choice: score, driven and build now pick the catalogue springs that give MR002E's wheel rates
+(r21 + r11: 550 / 300 lb/in -> 36.4 / 40.3 N/mm, 3.78 / 3.11 Hz).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BF8X3k683U4b9FE3qWtaVc

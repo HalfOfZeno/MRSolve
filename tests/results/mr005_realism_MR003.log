@@ -1,0 +1,6 @@
+MR005 realism MR003 start 04-Nov-2026 15:42:18
+Acceleration QSS 3.872 s, transient 3.958 s (+2.2 %) (84 s)
+Skidpad      QSS 4.700 s, transient 5.004 s (+6.5 %) (84 s)
+Autocross    QSS 65.701 s, transient 72.448 s (+10.3 %) (136 s)
+MR003 QSS: 340.94 pts [31.89 48.73 70.66 189.7] | 7-DOF: 214.82 pts [29.24 32.97 36.81 115.8] (times [3.958 5.004 72.448 76.317])
+REALISM MR003 DONE 04-Nov-2026 15:58:51

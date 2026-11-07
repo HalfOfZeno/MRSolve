@@ -1,0 +1,20 @@
+MODE layout  accepted car: front 38.6 %  h_cg 317.7 mm  times [3.7325 4.7762 67.846 70.923]
+                      component                      coord    from_mm    to_mm 
+    _____________________________________________    _____    _______    ______
+
+    {'Fuel + tank (full)'                       }    {'z'}      200      150.01
+    {'Radiator + cooling'                       }    {'x'}     1100      823.05
+    {'Radiator + cooling'                       }    {'y'}      350      250.02
+    {'Radiator + cooling'                       }    {'z'}      300         200
+    {'Electrics + battery'                      }    {'x'}     1250      723.02
+    {'Electrics + battery'                      }    {'y'}     -350       5.708
+    {'Electrics + battery'                      }    {'z'}      200      120.01
+    {'Exhaust'                                  }    {'z'}      250      200.01
+    {'Misc: fasteners, looms, ballast allowance'}    {'x'}      600      400.05
+    {'Misc: fasteners, looms, ballast allowance'}    {'z'}      200      150.01
+
+Front fraction 0.386 -> 0.401, CG height 318 -> 309 mm, Izz 113.2 -> 115.2 kg m^2
+Points (map, relative) 518.5 -> 524.6; objective -501.00 -> -507.33
+12 position variables over 5 components; 10 moved
+LAYOUT result: front 40.1 %  h_cg 309.4 mm  times [3.7497 4.7477 67.517 70.59]  (accepted [3.7325 4.7762 67.846 70.923])
+FINAL layout DONE

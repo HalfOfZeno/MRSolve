@@ -1,0 +1,12 @@
+7-DOF: per-wheel (Ackermann) front steer from the corner's rack-to-toe grid; MR002F driven score
+
+- carDerive: keeps the 5-point left-wheel toe vs rack grid (steerToeLeftGrid_deg); cache key schema bump.
+- transientBuildModel / transientDerivs: front wheels took one road-wheel angle (parallel steer). Each wheel now
+  departs from the driver's mean angle by its own Ackermann (ackTab, lut1m). Check: MR002E -11..-21 % across
+  lock (solver -12 %), MR002F r21 +6..+12 % (solver +6.6 %).
+- transientMexOk: verifies with a steered input so a parallel-steer MEX cannot pass.
+- dev_mr002f_driven: 7-DOF autocross (preview driver) + transientGate vs MR002E; driven FS points scale the
+  autocross / endurance times by the car's 7-DOF/QSS ratio relative to MR002E's.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BF8X3k683U4b9FE3qWtaVc

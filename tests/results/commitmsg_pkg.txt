@@ -1,0 +1,7 @@
+MR002F CAD package: fast build path (MR002F_SKIPSCORE), bar check, README points/leg spec
+
+Package built 14:47: pair r90_kw + r91_kw, 0 of 54 FS frame rules fail, all tabs in window, 32.41 kg
+rule-minimum frame, loads with leg forces. Pair score 365.47 vs MR002E 367.77 (trim-solve scorer).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BF8X3k683U4b9FE3qWtaVc

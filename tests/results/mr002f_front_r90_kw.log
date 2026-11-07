@@ -1,0 +1,36 @@
+rack box (mc): [-405.7 125 297.8;-283.2 230 436.6]
+pedal box env [-407 -37;-140 140;140 390]; bulkhead X -300.0 -> -444.6 (FS T 3.20.1: pedals >= 25 mm behind)
+MR002F front local re-solve, nStarts 12, 05-Nov-2026 14:10:05
+fundamentals removed: chassis.cornerBoxFront_mm; chassis.cornerBoxRear_mm; chassis.pickupStandoff_mm [12 25] -> [15 40] (suite default, car/carToVp)
+USIS band [351.1 399.7], base band [82.7 200], tab [17.1 23]
+Ackermann held after roll camber / RC, ahead of bump steer (tol 0.1 deg RMS)
+cranked rear legs: 12 mm
+seed corner: solve_front_design_r90.mat
+wheel-rate target (MR002E) [35.62 42.07] N/mm
+MR002E corner under the new constraints: gMax 2.59e-13
+front act stage  1  motionRatio       0.9020   error 0.0000
+  [14:12:40] front act stage  1  motionRatio       0.9020   error 0.0000
+front act stage  2  progression       1.0500   error 0.0000
+  [14:13:41] front act stage  2  progression       1.0500   error 0.0000
+  [14:13:41] front ranked optimizer done in 197 s: feasible (max constraint 2.59e-13)
+FRONT done in 198 s: feasible 1 gMax 2.59e-13
+rcHeight           MR002E    52.0179  MR002F    52.0179
+rcMigration        MR002E    24.5245  MR002F    24.5245
+camberGain         MR002E    -0.0393  MR002F    -0.0393
+rollCamber         MR002E     0.5714  MR002F     0.5714
+bumpSteer          MR002E     0.0331  MR002F     0.0331
+heaveCamber        MR002E     0.9989  MR002F     0.9989
+caster             MR002E     3.0001  MR002F     3.0001
+kpi                MR002E     8.1448  MR002F     8.1448
+scrub              MR002E    34.8414  MR002F    34.8414
+trail              MR002E    10.9766  MR002F    10.9766
+anti               MR002E    19.0000  MR002F    19.0000
+kingpinLength      MR002E   187.4837  MR002F   187.4837
+ackermann          MR002E    36.8178  MR002F    36.8178
+outerLock          MR002E    21.7720  MR002F    21.7720
+innerLock          MR002E    24.9855  MR002F    24.9855
+tyreClearance      MR002E     5.0000  MR002F     5.0000
+groundClearance    MR002E   132.9633  MR002F   132.9633
+toeLinkRatio       MR002E     0.1393  MR002F     0.1393
+actuation: MR 0.908 prog 1.050
+MR002F CORNER DONE front 05-Nov-2026 14:13:41

@@ -1,0 +1,170 @@
+MR003 stage 3 start 04-Nov-2026 07:32:30
+front generic: feasible 1 gMax 0.000 toeLink 0.35 N/N
+front car: feasible 1 gMax 0.000 toeLink 0.35 N/N
+rear generic: feasible 1 gMax 0.000 toeLink 1.81 N/N
+rear car: feasible 1 gMax 0.000 toeLink 2.82 N/N
+combo front_generic  + rear_generic feasible 1 points 353.4 mean 353.40
+combo front_generic  + rear_car     feasible 1 points 350.92 mean 350.92
+combo front_car      + rear_generic feasible 1 points 243.73 mean 243.73
+combo front_car      + rear_car     feasible 1 points 351.62 mean 351.62
+          front                rear          feasible    points    maxToeLinkRatio
+    _________________    ________________    ________    ______    _______________
+
+    {'front_generic'}    {'rear_generic'}     true        353.4        1.8088     
+    {'front_generic'}    {'rear_car'    }     true       350.92        2.8191     
+    {'front_car'    }    {'rear_generic'}     true       243.73        1.8088     
+    {'front_car'    }    {'rear_car'    }     true       351.62        2.8191     
+
+PICK (load first): front_generic + rear_generic, 353.40 pts (best 353.40), max toe-link 1.81 N/N
+              rule                                                    check                                            value          limit         sense      pass 
+    _________________________    _______________________________________________________________________________    ___________    ____________    ________    _____
+
+    {'F.5.6.4.a'            }    {'Helmet to FH-top / MH-top line'                                             }         74.987    {'50'      }    {'>='  }    true 
+    {'F.5.6.4.b'            }    {'Helmet to MH-top / brace-foot line'                                         }         264.86    {'50'      }    {'>='  }    true 
+    {'F.5.8.3.a'            }    {'Main Hoop lean above the USIS'                                              }              8    {'10'      }    {'<'   }    true 
+    {'F.5.8.3.b'            }    {'Main Hoop lean below the USIS (rearward)'                                   }              8    {'10'      }    {'<='  }    true 
+    {'F.5.8.4'              }    {'Main Hoop inside width at the base'                                         }         578.59    {'380'     }    {'>='  }    true 
+    {'F.5.9.4'              }    {'MH brace attachment below the MH top'                                       }         139.68    {'160'     }    {'<='  }    true 
+    {'F.5.9.3.b'            }    {'MH braces on the lean side (rearward)'                                      }         391.41    {'0'       }    {'>='  }    true 
+    {'F.5.9.5'              }    {'MH-to-brace included angle'                                                 }         41.075    {'30'      }    {'>='  }    true 
+    {'F.5.7.5'              }    {'FH rear surface to wheel rim front'                                         }         196.29    {'250'     }    {'<='  }    true 
+    {'packaging'            }    {'Wheel rim behind the Front Hoop'                                            }         196.29    {'0'       }    {'>='  }    true 
+    {'F.5.7.4'              }    {'FH top above the steering wheel top'                                        }         8.6191    {'0'       }    {'>='  }    true 
+    {'F.5.7.6'              }    {'FH above the USIS, angle from vertical (side view)'                         }              0    {'20'      }    {'<'   }    true 
+    {'F.6.3.5'              }    {'FH rearward lean needing extra rearward braces'                             }              0    {'10'      }    {'<='  }    true 
+    {'F.6.3.4'              }    {'FH brace attachment below the FH top'                                       }           37.7    {'50'      }    {'<='  }    true 
+    {'F.6.4.4.b'            }    {'USIS centreline band (low)'                                                 }          347.3    {'NaN'     }    {'info'}    true 
+    {'T.2.6.1'              }    {'Shoulder belt angle (above +, below -)'                                     }         6.0017    {'[-20 10]'}    {'in'  }    true 
+    {'T.2.8.5/T.2.8.7.b'    }    {'Room for HR pad 38 mm + 2.4 mm plate'                                       }         6.6757    {'0'       }    {'>='  }    true 
+    {'T.2.8.6.a'            }    {'Helmet to HR pad face'                                                      }         6.6757    {'25'      }    {'info'}    true 
+    {'T.1.3.1'              }    {'Hips inside the major structure (hip circle bottom)'                        }         45.681    {'0'       }    {'>='  }    true 
+    {'T.1.3.2'              }    {'Knee below the structural tubing ahead of the FH'                           }         240.84    {'0'       }    {'>='  }    true 
+    {'T.1.3.2'              }    {'Toes below the structural tubing'                                           }         276.63    {'0'       }    {'>='  }    true 
+    {'packaging'            }    {'Heel above the lower front-bulkhead support'                                }         10.941    {'0'       }    {'>='  }    true 
+    {'packaging'            }    {'Feet behind the front bulkhead'                                             }            378    {'0'       }    {'>='  }    true 
+    {'F.8.6.3 / FS T 3.20.1'}    {'Pedal box + master cylinders (envelope) behind the front-bulkhead structure'}             28    {'25'      }    {'>='  }    true 
+    {'FS T 4.3.4'           }    {'Percy hip centre to pedal face (toe point until the pedal box)'             }         924.97    {'915'     }    {'info'}    true 
+    {'FS T 3.12.1'          }    {'FH bracing: 2 straight tubes >= 100 mm apart at the FH (side view)'         }            NaN    {'100'     }    {'info'}    true 
+    {'FS T 3.8.3'           }    {'No primary structure > 30 mm below the roll-hoop ends'                      }            NaN    {'30'      }    {'info'}    true 
+    {'FS T 3.9.3'           }    {'MH bends above the SIS braced to a MH-bracing-support node'                 }            NaN    {'NaN'     }    {'info'}    true 
+    {'V.1.2'                }    {'Wheelbase'                                                                  }           1550    {'1525'    }    {'>='  }    true 
+    {'packaging'            }    {'Chain wrap on the 13T sprocket'                                             }         120.92    {'120'     }    {'>='  }    true 
+    {'packaging'            }    {'Sprocket ODs clear'                                                         }         26.411    {'15'      }    {'>='  }    true 
+    {'packaging'            }    {'Chain centre distance (max)'                                                }         199.36    {'1270'    }    {'<='  }    true 
+    {'packaging'            }    {'Half-shaft static plan angle'                                               }         9.3297    {'NaN'     }    {'info'}    true 
+    {'packaging'            }    {'Half shaft clear of the engine box'                                         }          54.82    {'15'      }    {'>='  }    true 
+    {'packaging'            }    {'Engine box ahead of the rear post'                                          }         140.01    {'15'      }    {'>='  }    true 
+    {'packaging'            }    {'MH base lateral crosses the engine bay'                                     }         1164.7    {'NaN'     }    {'info'}    true 
+    {'packaging'            }    {'Diff sprocket above the rear-post lower lateral'                            }         24.415    {'15'      }    {'>='  }    true 
+    {'packaging'            }    {'Diff output joints inside the rear rails'                                   }           66.7    {'15'      }    {'>='  }    true 
+    {'packaging'            }    {'Diff sprocket above the ground'                                             }         119.81    {'NaN'     }    {'info'}    true 
+    {'packaging'            }    {'Engine (CAD) to nearest frame tube: M3-M3_R'                                }         18.083    {'15'      }    {'>='  }    true 
+    {'packaging'            }    {'Diff (CAD) to nearest frame tube: PB-PB_R'                                  }         80.054    {'15'      }    {'>='  }    true 
+    {'packaging'            }    {'MH base lateral under the engine (drop-out path)'                           }         304.08    {'NaN'     }    {'info'}    true 
+    {'T.1.1'                }    {'Cockpit-opening template: width margin at the USIS'                         }              2    {'0'       }    {'>='  }    true 
+    {'T.1.1'                }    {'Cockpit-opening template: length room FH -> MH'                             }         401.09    {'0'       }    {'>='  }    true 
+    {'T.1.2'                }    {'Internal cross-section template: vertical room (min)'                       }         64.379    {'0'       }    {'>='  }    true 
+    {'F.8.4.3'              }    {'Front bulkhead outside profile 405 x 335 mm'                                }              1    {'NaN'     }    {'info'}    true 
+    {'F.3.4.1'              }    {'SES A: 25 x 2.5'                                                            }              0    {'-0.001'  }    {'>='  }    true 
+    {'F.3.4.1'              }    {'SES B: 25.4 x 1.6'                                                          }    -2.1717e-05    {'-0.001'  }    {'>='  }    true 
+    {'F.3.4.1'              }    {'SES C: 25.4 x 1.24'                                                         }          0.016    {'-0.001'  }    {'>='  }    true 
+    {'F.3.4.1'              }    {'SES D: 35 x 1.2'                                                            }              0    {'-0.001'  }    {'>='  }    true 
+
+    status               rule                                                                               check                                                                     value      limit                                    note                                    kind 
+    ______    __________________________    _____________________________________________________________________________________________________________________________________    ________    ______    __________________________________________________________________    ______
+
+    "PASS"    "V.1.2"                       "Wheelbase"                                                                                                                                  1550      1525    "mm, must be >="                                                      "gate"
+    "PASS"    "V.1.3.2"                     "Track ratio (smaller/larger)"                                                                                                               96.8        75    "%, must be >="                                                       "gate"
+    "PASS"    "V.1.3.1 / IN.11.2.2"         "CG height vs 60-deg tilt test (rigid-body pivot about the downhill contact line)"                                                         308.77     349.3    "mm, must be <="                                                      "gate"
+    "PASS"    "V.3.1.1"                     "Front usable wheel travel (stroke-limited)"                                                                                               65.524        50    "mm, must be >="                                                      "gate"
+    "PASS"    "V.3.1.1"                     "Rear usable wheel travel (stroke-limited)"                                                                                                59.803        50    "mm, must be >="                                                      "gate"
+    "PASS"    "V.3.1.1"                     "Front damper compresses in bump (dL_damper/dz_wheel at ride; engineering reading of "fully operational suspension")"                    -0.83929         0    "must be <"                                                           "gate"
+    "PASS"    "V.3.1.1"                     "Rear damper compresses in bump (dL_damper/dz_wheel at ride; engineering reading of "fully operational suspension")"                     -0.99072         0    "must be <"                                                           "gate"
+    "PASS"    "V.1.4.2"                     "Lower Side Impact Structure height above ground (chassis input)"                                                                              75        90    "mm, must be <= (should be <= 75)"                                    "gate"
+    "PASS"    "packaging"                   "Lowest suspension-linkage point (ground-strike/packaging check for the LINKAGE itself - NOT a V.1.4.2 compliance check, see header)"      152.83        25    "mm above the (moving) ground, informal target >="                    "info"
+    "PASS"    "V.4.1"                       "Wheel (rim) diameter"                                                                                                                      330.2     203.2    "mm, must be >="                                                      "gate"
+    "PASS"    "IC.1.1.1.b"                  "Engine displacement"                                                                                                                         599       710    "cc, must be <="                                                      "gate"
+    "PASS"    "IC.2.4.3.a"                  "Restrictor diameter (gasoline)"                                                                                                               20        20    "mm, must be <="                                                      "gate"
+    "PASS"    "T.3.1.2.c"                   "Front brake hardware lock margin at max pedal force"                                                                                      24.894         0    "%, must be >= (hardware force over tyre capacity)"                   "gate"
+    "PASS"    "T.3.1.2.c"                   "Rear brake hardware lock margin at max pedal force"                                                                                       36.003         0    "%, must be >="                                                       "gate"
+    "PASS"    "F.6.4.4 / F.7.5 (screen)"    "Side-impact keep-out clearance, worst fixed pickup (front upper wishbone inboard (rear leg))"                                               35.7         0    "mm outside the zone, want >="                                        "info"
+    "PASS"    "packaging"                   "Front link-to-tyre clearance (lower wishbone)"                                                                                            123.39         0    "mm centreline-to-tyre, want >"                                       "info"
+    "PASS"    "packaging"                   "Rear link-to-tyre clearance (lower wishbone)"                                                                                             53.944         0    "mm centreline-to-tyre, want >"                                       "info"
+    "PASS"    "D.11.1.1.d (design)"         "Outer-wheel steer at full lock vs the 9 m hairpin"                                                                                        21.772    21.772    "deg, want >= (20.8 no-slip + 1 margin; inner wheel reaches 28.8)"    "info"
+
+     pickup               tube                          foot                           hardpoint              tab_mm    pass_8_25
+    _________    _______________________    _____________________________    _____________________________    ______    _________
+
+    {'FLFAI'}    {'FBHS post'          }    -308.15     190.47     162.37    -308.15      220.2     162.37    17.031      true   
+    {'FUFAI'}    {'FBHS post'          }    -167.16     190.77     364.61    -167.16      220.2     364.61     16.73      true   
+    {'FLRAI'}    {'Front Hoop base'    }     174.23      191.5     179.89     174.23      227.2     179.89        23      true   
+    {'FURAI'}    {'Front Hoop at USIS' }     174.23      191.5      351.1     174.23      227.2      351.1        23      true   
+    {'RLFAI'}    {'Main Hoop base'     }     1181.2        302        200       1170      330.7        200    18.104      true   
+    {'RUFAI'}    {'Main Hoop at USIS'  }     1204.6        302     366.23     1209.2      330.7     366.23    16.374      true   
+    {'RLRAI'}    {'rear post'          }     1709.5        255     188.98     1709.5      283.7     188.98        16      true   
+    {'RURAI'}    {'rear post'          }     1709.5        255      315.8     1709.5      290.7      315.8        23      true   
+    {'RTLI' }    {'toe-link post'      }       1155        302        157       1155     336.16        157    21.467      true   
+    {'TRI'  }    {'rack lateral'       }    -404.68     144.75     411.43    -369.68     144.75     411.43      22.3      true   
+    {'FBCP' }    {'upper FBHS (rocker)'}     -99.69     126.73     443.75     -99.69     126.73     411.38     19.67      true   
+    {'FDCP' }    {'upper FBHS (damper)'}    -200.88     30.988     455.47    -200.88     30.988     426.35    16.419      true   
+
+                           mount                               X          Y         Z                          member                                                                    source                                             
+    ____________________________________________________    _______    _______    ______    ____________________________________________    ________________________________________________________________________________________________
+
+    {'FLFAI'                                           }    -308.15      220.2    162.37    {'FBHS post'                               }    {'suspension pickup, tab 17.0 mm'                                                              }
+    {'FUFAI'                                           }    -167.16      220.2    364.61    {'FBHS post'                               }    {'suspension pickup, tab 16.7 mm'                                                              }
+    {'FLRAI'                                           }     174.23      227.2    179.89    {'Front Hoop base'                         }    {'suspension pickup, tab 23.0 mm'                                                              }
+    {'FURAI'                                           }     174.23      227.2     351.1    {'Front Hoop at USIS'                      }    {'suspension pickup, tab 23.0 mm'                                                              }
+    {'RLFAI'                                           }       1170      330.7       200    {'Main Hoop base'                          }    {'suspension pickup, tab 18.1 mm'                                                              }
+    {'RUFAI'                                           }     1209.2      330.7    366.23    {'Main Hoop at USIS'                       }    {'suspension pickup, tab 16.4 mm'                                                              }
+    {'RLRAI'                                           }     1709.5      283.7    188.98    {'rear post'                               }    {'suspension pickup, tab 16.0 mm'                                                              }
+    {'RURAI'                                           }     1709.5      290.7     315.8    {'rear post'                               }    {'suspension pickup, tab 23.0 mm'                                                              }
+    {'RTLI'                                            }       1155     336.16       157    {'toe-link post'                           }    {'suspension pickup, tab 21.5 mm'                                                              }
+    {'TRI'                                             }    -369.68     144.75    411.43    {'rack lateral'                            }    {'suspension pickup, tab 22.3 mm'                                                              }
+    {'FBCP'                                            }     -99.69     126.73    411.38    {'upper FBHS (rocker)'                     }    {'suspension pickup, tab 19.7 mm'                                                              }
+    {'FDCP'                                            }    -200.88     30.988    426.35    {'upper FBHS (damper)'                     }    {'suspension pickup, tab 16.4 mm'                                                              }
+    {'FBCP (rocker pivot)'                             }     -99.69     126.73    411.38    {'FBHS / rear structure'                   }    {'ranked actuation solve'                                                                      }
+    {'RBCP (rocker pivot)'                             }     1541.2     246.02    372.59    {'FBHS / rear structure'                   }    {'ranked actuation solve'                                                                      }
+    {'FDCP (damper chassis eye)'                       }    -200.88     30.988    426.35    {'FBHS / rear structure'                   }    {'ranked actuation solve, Ohlins TTX25 length'                                                 }
+    {'RDCP (damper chassis eye)'                       }     1556.7     32.384    430.45    {'FBHS / rear structure'                   }    {'ranked actuation solve, Ohlins TTX25 length'                                                 }
+    {'TRI (rack end / tie-rod inner)'                  }    -369.68     144.75    411.43    {'rack lateral'                            }    {'front ranked solve'                                                                          }
+    {'ENG_A (engine mount)'                            }     1197.1      185.7       374    {'engine laterals'                         }    {'team CAD (MR002E) mounts moved with the engine block'                                        }
+    {'ENG_B (engine mount)'                            }     1204.4     -176.3     380.5    {'engine laterals'                         }    {'team CAD (MR002E) mounts moved with the engine block'                                        }
+    {'ENG_C (engine mount)'                            }     1523.3      -75.8     513.1    {'engine laterals'                         }    {'team CAD (MR002E) mounts moved with the engine block'                                        }
+    {'ENG_D (engine mount)'                            }     1523.3       73.2     513.1    {'engine laterals'                         }    {'team CAD (MR002E) mounts moved with the engine block'                                        }
+    {'DIFF centre'                                     }     1624.8       25.6     255.8    {'diff carriers on the rear post'          }    {'stage 1 (diff X), team CAD (Y, Z)'                                                           }
+    {'DIFF carrier hole, sprocket side (ref. instance)'}     1668.8       -9.4     255.8    {'diff carrier plate (Y face)'             }    {'Drexler STEP: D8 on R44, face Y = -9.4; count from native model'                             }
+    {'DIFF carrier hole, far side (ref. instance)'     }     1662.9       60.6     277.8    {'diff carrier plate (Y face)'             }    {'Drexler STEP: D8 on R44, face Y = +60.6, 30 deg from the other face; count from native model'}
+    {'Rack housing clamp (Y +120.35)'                  }    -369.68     120.35    411.43    {'rack clamp to FBHS / front lower lateral'}    {'Narrco STEP collar R11.25 (D22.5), on the rack axis'                                         }
+    {'Rack housing clamp (Y -120.35)'                  }    -369.68    -120.35    411.43    {'rack clamp to FBHS / front lower lateral'}    {'Narrco STEP collar R11.25 (D22.5), on the rack axis'                                         }
+    {'Engine sprocket'                                 }     1454.8     -115.8       360    {'-'                                       }    {'engine block'                                                                                }
+    {'Shoulder-harness bar (centre, side)'             }       1247        302    667.84    {'Main Hoop'                               }    {'T.2.6.1 + engine clearance'                                                                  }
+    {'Head-restraint bar Z 830'                        }     1269.7          0       830    {'Main Hoop'                               }    {'T.2.8.5 (team CAD HR_Z)'                                                                     }
+    {'Head-restraint bar Z 1020'                       }     1296.5          0      1020    {'Main Hoop'                               }    {'T.2.8.5 (team CAD HR_Z)'                                                                     }
+
+      node                                  issue                               value     guideline                                           action                                        
+    _________    ___________________________________________________________    ______    _________    _____________________________________________________________________________________
+
+    {'BT'   }    {'included angle < 30 deg'                                }    20.749        30       {'tubes to PU / FB: lengthen / re-route one tube or add a gusset'                   }
+    {'F1'   }    {'coincident (collinear) members in the SimSuite topology'}         0         1       {'M1 / FL1: one tube in the CAD, not two'                                           }
+    {'F1'   }    {'included angle < 30 deg'                                }    3.7346        30       {'tubes to F1_R / F7_R: lengthen / re-route one tube or add a gusset'               }
+    {'F1'   }    {'more than 5 tubes welded at the node'                   }         9         5       {'split the node (stagger by ~1 OD) or merge members'                               }
+    {'F7'   }    {'included angle < 30 deg'                                }    3.7346        30       {'tubes to F7_R / F1_R: lengthen / re-route one tube or add a gusset'               }
+    {'M1'   }    {'coincident (collinear) members in the SimSuite topology'}         0         1       {'F1 / FL2: one tube in the CAD, not two'                                           }
+    {'M8'   }    {'included angle < 30 deg'                                }    15.735        30       {'tubes to F8 / F1: lengthen / re-route one tube or add a gusset'                   }
+    {'PB'   }    {'included angle < 30 deg'                                }    2.6348        30       {'tubes to M1 / M7: lengthen / re-route one tube or add a gusset'                   }
+    {'FL2'  }    {'included angle < 30 deg'                                }    24.555        30       {'tubes to FL1 / F1_R: lengthen / re-route one tube or add a gusset'                }
+    {'BT_R' }    {'included angle < 30 deg'                                }    20.749        30       {'tubes to PU_R / FB_R: lengthen / re-route one tube or add a gusset'               }
+    {'BT_R' }    {'more than 5 tubes welded at the node'                   }         6         5       {'split the node (stagger by ~1 OD) or merge members'                               }
+    {'F1_R' }    {'coincident (collinear) members in the SimSuite topology'}         0         1       {'M1_R / FL1_R: one tube in the CAD, not two'                                       }
+    {'F1_R' }    {'included angle < 30 deg'                                }    3.7346        30       {'tubes to F1 / F7: lengthen / re-route one tube or add a gusset'                   }
+    {'F1_R' }    {'more than 5 tubes welded at the node'                   }         9         5       {'split the node (stagger by ~1 OD) or merge members'                               }
+    {'F7_R' }    {'included angle < 30 deg'                                }    3.7346        30       {'tubes to F7 / F1: lengthen / re-route one tube or add a gusset'                   }
+    {'M1_R' }    {'coincident (collinear) members in the SimSuite topology'}         0         1       {'F1_R / FL2_R: one tube in the CAD, not two'                                       }
+    {'M8_R' }    {'included angle < 30 deg'                                }    15.735        30       {'tubes to F8_R / F1_R: lengthen / re-route one tube or add a gusset'               }
+    {'PB_R' }    {'included angle < 30 deg'                                }    2.6348        30       {'tubes to M1_R / M7_R: lengthen / re-route one tube or add a gusset'               }
+    {'FL2_R'}    {'included angle < 30 deg'                                }    24.555        30       {'tubes to FL1_R / F1: lengthen / re-route one tube or add a gusset'                }
+    {'F8'   }    {'FURAI tab foot 24 mm from a node with >= 3 tubes'       }      23.9      25.4       {'move the tab ~1 OD along the tube inside its box, or plan the weld order / access'}
+    {'M8'   }    {'RUFAI tab foot 9 mm from a node with >= 3 tubes'        }    8.8552      25.4       {'move the tab ~1 OD along the tube inside its box, or plan the weld order / access'}
+
+CAD EXPORT DONE 04-Nov-2026 08:00:01

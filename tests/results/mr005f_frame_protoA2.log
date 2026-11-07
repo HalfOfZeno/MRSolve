@@ -1,0 +1,28 @@
+MR005-F frame protoA2: front A, rear MR004, family metric, pickup-first 1, 04-Nov-2026 22:16:12
+load points: FLFAI_L FLFAI_R FUFAI_L FUFAI_R FLRAI_L FLRAI_R FURAI_L FURAI_R RLFAI_L RLFAI_R RUFAI_L RUFAI_R RLRAI_L RLRAI_R RURAI_L RURAI_R RTLI_L RTLI_R TRI_L TRI_R FBCP_L FBCP_R FDCP_L FDCP_R RBCP_L RBCP_R RDCP_L RDCP_R ENG_A ENG_B ENG_C ENG_D ENG_CG DIFF_L DIFFU_L DIFF_R DIFFU_R
+kerb 15 mm: vertical factor [2.29 2.12], curb lateral 1.69 g
+[metric] fully stressed: 38.44 kg, K 1172, P -45.159, stuck 7 (Front Hoop, FBHS upper, damper lateral, rocker lateral, rear post, rear upper rail, engine mount B)
+[metric] cand brace FLFAI 1: stuck 7 -> 7 (Front Hoop,FBHS upper,damper lateral,rocker lateral,rear post,rear upper rail,engine mount B), P -45.159 -> -45.342, admissible 0
+[metric] cand brace FUFAI 1: stuck 7 -> 7 (Front Hoop,FBHS upper,damper lateral,rocker lateral,rear post,rear upper rail,engine mount B), P -45.159 -> -45.146, admissible 0
+[metric] cand brace FUFAI 2: stuck 7 -> 7 (Front Hoop,FBHS upper,damper lateral,rocker lateral,rear post,rear upper rail,engine mount B), P -45.159 -> -44.961, admissible 0
+[metric] cand brace FUFAI 3: stuck 7 -> 7 (Front Hoop,FBHS upper,damper lateral,rocker lateral,rear post,rear upper rail,engine mount B), P -45.159 -> -45.294, admissible 0
+[metric] cand brace RLRAI 1: stuck 7 -> 7 (Front Hoop,FBHS upper,damper lateral,rocker lateral,rear post,rear upper rail,engine mount B), P -45.159 -> -45.371, admissible 0
+[metric] cand brace RTLI 1: stuck 7 -> 7 (Front Hoop,FBHS upper,damper lateral,rocker lateral,rear post,rear upper rail,engine mount B), P -45.159 -> -45.013, admissible 0
+[metric] cand brace RTLI 2: stuck 7 -> 7 (Front Hoop,FBHS upper,damper lateral,rocker lateral,rear post,rear upper rail,engine mount B), P -45.159 -> -45.264, admissible 0
+[metric] cand brace RTLI 3: stuck 7 -> 7 (Front Hoop,FBHS upper,damper lateral,rocker lateral,rear post,rear upper rail,engine mount B), P -45.159 -> -45.140, admissible 0
+[metric] cand brace RTLI 4: stuck 7 -> 7 (Front Hoop,FBHS upper,damper lateral,rocker lateral,rear post,rear upper rail,engine mount B), P -45.159 -> -44.996, admissible 0
+[metric] cand brace FBCP 1: stuck 7 -> 5 (Front Hoop,damper lateral,rear post,rear upper rail,engine mount B), P -45.159 -> -46.321, admissible 0
+[metric] cand brace FDCP 1: stuck 7 -> 7 (Front Hoop,FBHS upper,rocker lateral,rear post,rear upper rail,engine mount B,brace FDCP 1), P -45.159 -> -45.303, admissible 0
+[metric] cand brace RBCP 1: stuck 7 -> 7 (Front Hoop,FBHS upper,damper lateral,rocker lateral,rear post,rear upper rail,engine mount B), P -45.159 -> -45.434, admissible 0
+[metric] cand brace RDCP 1: stuck 7 -> 7 (Front Hoop,FBHS upper,damper lateral,rocker lateral,rear post,rear upper rail,engine mount B), P -45.159 -> -45.538, admissible 0
+  frame (metric, <= 4 SKUs): 38.44 kg tubes (MR003 sizes 34.56), K 1172 N m/deg, 5 SKUs, stuck 6 FBHS upper, damper lateral, rocker lateral, rear post, rear upper rail, engine mount B -> NaN FS points (323 s)
+RESULT protoA2: 38.44 kg tubes, K 1172 N m/deg, 5 sizes (16x1.0 20x1.0 25x1.5 30x1.5 30x2.0), stuck 6: FBHS upper, damper lateral, rocker lateral, rear post, rear upper rail, engine mount B, 407 s
+notes:
+  could not reduce to 4 sizes
+  FBHS upper: no catalogue tube passes (ratio 1.10, Max lateral (lap sim peak, left turn)) - needs a node / bracket change
+  damper lateral: no catalogue tube passes (ratio 1.36, Max braking (lap sim peak)) - needs a node / bracket change
+  rocker lateral: no catalogue tube passes (ratio 1.21, Max lateral (lap sim peak, left turn)) - needs a node / bracket change
+  rear post: no catalogue tube passes (ratio 1.03, Fatigue (lap spectrum)) - needs a node / bracket change
+  rear upper rail: no catalogue tube passes (ratio 1.74, Max lateral (lap sim peak, right turn)) - needs a node / bracket change
+  engine mount B: no catalogue tube passes (ratio 1.66, Max traction (lap sim peak)) - needs a node / bracket change
+FRAME DONE 04-Nov-2026 22:23:00

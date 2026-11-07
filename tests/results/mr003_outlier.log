@@ -1,0 +1,4 @@
+front car      rear generic : 243.73 pts | times [3.8217 5.1476 70.167 74.067] | ARB F/R [350 375] | per event [33.52 26.66 46.73 136.8]
+front generic  rear generic : 353.40 pts | times [3.8217 4.6695 65.253 68.683] | ARB F/R [350 375] | per event [33.52 50.5 73.38 196]
+front car      rear car     : 351.62 pts | times [3.8217 4.6765 65.325 68.76] | ARB F/R [350 406.2] | per event [33.52 50.09 72.94 195.1]
+OUTLIER DONE 04-Nov-2026 11:49:49

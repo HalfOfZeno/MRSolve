@@ -1,0 +1,38 @@
+Running test_mr001
+.[Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).] 
+[> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In checkRules (line 62)
+In test_mr001>testSeedCarDerivesAndPassesRules (line 46)]
+[Warning: ep.redline_rpm (15500) exceeds the dyno curve's max RPM (14400): the top of the operating range this simulation actually uses is a CLAMPED extrapolation, not measured
+data (this warning fires once per MATLAB session).] 
+[> In cbr600rr_torque_unrestricted (line 68)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In checkRules (line 62)
+In test_mr001>testSeedCarDerivesAndPassesRules (line 46)]
+.MR001 CONFIRMED   geometry.wheelbase_m                          1.5600  (was 1.535)  [unit test]
+MR001 CANDIDATE   powertrain.driveline.gear_ratios(6)           1.1667  (was 1.083)  [unit test]
+MR001 CONFIRMED   mass.components(2).mass_kg                    57.3000  (was 58)  [unit test]
+MR001 CONFIRMED   tires.identity                                Hoosier 16x7.5-10 LCO  (was UNCONFIRMED - Hoosier-class 10 in slick assumed (tires/tire_params_prior.m))  [unit test]
+Next inputs to confirm (walk order):
+     # status      path                                           current                  units        label
+     2 unconfirmed powertrain.engine.identity                     UNCONFIRMED - Honda C... -            Engine (model / year)
+     3 unconfirmed setup.damper.model                             Ohlins TTX25 MkII (2015) -            Damper
+     4 unconfirmed steering.rackModel                             Narrco 15T               -            Steering rack
+     5 unconfirmed tires.unloadedDiameter_mm                      457.2                    mm           Tyre unloaded diameter
+     6 unconfirmed tires.treadWidth_mm                            190                      mm           Tyre tread width
+     7 unconfirmed tires.rimWidth_in                              8                        in           Rim width
+    10 unconfirmed geometry.hpRear.driveshaft.inboardPoint        [1530 60 123.36]         mm           Differential output (half-shaft inboard joint)
+    12 unconfirmed geometry.trackFront_m                          1.22                     m            Track, front
+    13 unconfirmed geometry.trackRear_m                           1.18                     m            Track, rear
+    14 unconfirmed geometry.wheelRadius_m                         0.22336                  m            Tyre loaded radius
+    15 unconfirmed geometry.tireSectionWidth_m                    0.19                     m            Tyre section width
+    20 unconfirmed geometry.rimRadius_m                           0.127                    m            Rim radius
+  ... 114 more (mr001Status('list'))
+.
+Done test_mr001
+__________
+
+Wrote C:\Users\yoges\Documents\FSAE_SimSuite\tests\results\mr001_tests3.txt: 3 passed, 0 failed

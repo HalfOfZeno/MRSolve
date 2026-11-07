@@ -1,0 +1,114 @@
+MR003 stage 1i start 03-Nov-2026 14:39:14
+ensemble context 29 s
+cornering speeds 10/50/90 %: [9.79 10.4 15.8] m/s; calibration at 15.76 m/s
+fixed bar pair (MR002E best at 15.76 m/s): [438 250], 136 s
+smoke 21 s: times [3.8919 4.7204 66.257 69.457] ay 1.623 ARB [438 250]
+Starting parallel pool (parpool) using the 'Processes' profile ...
+Connected to parallel pool with 6 workers.
+Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In transientBuildModel (line 128)
+In yawMomentDiagram (line 36)
+In mr003SurrogateEvalTimes (line 17)
+In dev_mr003_stage1i>@(x)mr003SurrogateEvalTimes(x,base,ctx,aF,aR,Vc,arbFix) (line 37)
+Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In transientBuildModel (line 128)
+In yawMomentDiagram (line 36)
+In mr003SurrogateEvalTimes (line 17)
+In dev_mr003_stage1i>@(x)mr003SurrogateEvalTimes(x,base,ctx,aF,aR,Vc,arbFix) (line 37)
+Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In transientBuildModel (line 128)
+In yawMomentDiagram (line 36)
+In mr003SurrogateEvalTimes (line 17)
+In dev_mr003_stage1i>@(x)mr003SurrogateEvalTimes(x,base,ctx,aF,aR,Vc,arbFix) (line 37)
+Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In transientBuildModel (line 128)
+In yawMomentDiagram (line 36)
+In mr003SurrogateEvalTimes (line 17)
+In dev_mr003_stage1i>@(x)mr003SurrogateEvalTimes(x,base,ctx,aF,aR,Vc,arbFix) (line 37)
+Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In transientBuildModel (line 128)
+In yawMomentDiagram (line 36)
+In mr003SurrogateEvalTimes (line 17)
+In dev_mr003_stage1i>@(x)mr003SurrogateEvalTimes(x,base,ctx,aF,aR,Vc,arbFix) (line 37)
+Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In transientBuildModel (line 128)
+In yawMomentDiagram (line 36)
+In mr003SurrogateEvalTimes (line 17)
+In dev_mr003_stage1i>@(x)mr003SurrogateEvalTimes(x,base,ctx,aF,aR,Vc,arbFix) (line 37)
+Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.
+> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ay_limit/feasible (line 80)
+In solve_ay_limit (line 60)
+In build_ggv (line 77)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEvalTimes (line 22)
+In dev_mr003_stage1i>@(x)mr003SurrogateEvalTimes(x,base,ctx,aF,aR,Vc,arbFix) (line 37)
+Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.
+> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ay_limit/feasible (line 80)
+In solve_ay_limit (line 60)
+In build_ggv (line 77)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEvalTimes (line 22)
+In dev_mr003_stage1i>@(x)mr003SurrogateEvalTimes(x,base,ctx,aF,aR,Vc,arbFix) (line 37)
+Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.
+> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ay_limit (line 56)
+In build_ggv (line 77)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEvalTimes (line 22)
+In dev_mr003_stage1i>@(x)mr003SurrogateEvalTimes(x,base,ctx,aF,aR,Vc,arbFix) (line 37)
+Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.
+> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ay_limit (line 56)
+In build_ggv (line 77)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEvalTimes (line 22)
+In dev_mr003_stage1i>@(x)mr003SurrogateEvalTimes(x,base,ctx,aF,aR,Vc,arbFix) (line 37)
+Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.
+> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ay_limit (line 56)
+In build_ggv (line 77)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEvalTimes (line 22)
+In dev_mr003_stage1i>@(x)mr003SurrogateEvalTimes(x,base,ctx,aF,aR,Vc,arbFix) (line 37)
+Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.
+> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ay_limit (line 56)
+In build_ggv (line 77)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEvalTimes (line 22)
+In dev_mr003_stage1i>@(x)mr003SurrogateEvalTimes(x,base,ctx,aF,aR,Vc,arbFix) (line 37)
+surface 455 s, failed 0; quadratic R2 hold-out [0.9966 0.6175 0.5959 0.6167 0.6071 -Inf -Inf]
+GP R2 hold-out [0.9969 0.8478 0.8432 0.8482 0.8842 -Inf -Inf], rmse [0.00267 0.0964 0.985 1.08 0.0472 4.02e-14 6.39e-14]
+STAGE1I DONE 03-Nov-2026 14:51:14

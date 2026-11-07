@@ -1,0 +1,14 @@
+endurance ensemble: V mean 15.0 m/s, V95 22.4 | cornering (|ay| >= 70 % of max) V median 12.8, V95 18.5 m/s
+h  25 mm, V  12.8 m/s ( 46 km/h): factor F 2.83 R 2.41 | struck wheel lifts 1 | min Fz [0 75 0 384]
+h  25 mm, V  16.7 m/s ( 60 km/h): factor F 3.16 R 2.77 | struck wheel lifts 1 | min Fz [0 167 0 505]
+h  25 mm, V  18.5 m/s ( 67 km/h): factor F 3.27 R 2.88 | struck wheel lifts 1 | min Fz [0 231 0 543]
+h  25 mm, V  22.4 m/s ( 81 km/h): factor F 3.46 R 3.00 | struck wheel lifts 1 | min Fz [0 374 0 626]
+h  50 mm, V  12.8 m/s ( 46 km/h): factor F 4.52 R 3.81 | struck wheel lifts 1 | min Fz [0 0 0 0]
+h  50 mm, V  16.7 m/s ( 60 km/h): factor F 5.12 R 4.26 | struck wheel lifts 1 | min Fz [0 0 0 107]
+h  50 mm, V  18.5 m/s ( 67 km/h): factor F 5.33 R 4.31 | struck wheel lifts 1 | min Fz [0 0 0 0]
+h  50 mm, V  22.4 m/s ( 81 km/h): factor F 5.65 R 4.36 | struck wheel lifts 1 | min Fz [0 0 0 0]
+h  75 mm, V  12.8 m/s ( 46 km/h): factor F 8.50 R 6.85 | struck wheel lifts 1 | min Fz [0 0 0 0]
+h  75 mm, V  16.7 m/s ( 60 km/h): factor F 13.27 R 5.82 | struck wheel lifts 1 | min Fz [0 0 0 0]
+h  75 mm, V  18.5 m/s ( 67 km/h): factor F 13.26 R 5.83 | struck wheel lifts 1 | min Fz [0 0 0 0]
+h  75 mm, V  22.4 m/s ( 81 km/h): factor F 15.85 R 5.89 | struck wheel lifts 1 | min Fz [0 0 0 0]
+KERB GRID DONE 04-Nov-2026 11:35:39

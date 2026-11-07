@@ -1,0 +1,80 @@
+MR004 front solve, seed car (MR003 designed geometry (front_generic + rear_generic), 2026-11-04 08:26), variant 'bs08', nStarts 12, 04-Nov-2026 08:42:43
+     upper_mr: [2ž3 double]
+     lower_mr: [2ž3 double]
+     upper_mf: [2ž3 double]
+     lower_mf: [2ž3 double]
+    tie_inner: [2ž3 double]
+
+    {'bumpSteer'}    {'rollCamber'}    {'rcHeight'}    {'rcMigration'}    {'anti'}    {'kpi'}    {'scrub'}    {'caster'}    {'trail'}    {'ackermann'}
+    {[        1]}    {[         1]}    {[       1]}    {[          0]}    {[   0]}    {[  0]}    {[    0]}    {[     0]}    {[    0]}    {[        0]}
+
+front    stage  1  bumpSteer         0.0108   error 0.0108
+  [08:58:15] front    stage  1  bumpSteer         0.0108   error 0.0108
+front    stage  2  rollCamber        0.5644   error 0.5644
+  [09:13:31] front    stage  2  rollCamber        0.5644   error 0.5644
+front    stage  3  rcHeight        113.8886   error 38.8886
+  [09:32:10] front    stage  3  rcHeight        113.8886   error 38.8886
+front    stage  4  rcMigration      22.1937   error 22.1937
+  [09:53:01] front    stage  4  rcMigration      22.1937   error 22.1937
+front    stage  5  anti             24.2851   error 0.0000
+  [09:56:21] front    stage  5  anti             24.2851   error 0.0000
+front    stage  6  kpi               7.4877   error 0.0000
+  [09:56:21] front    stage  6  kpi               7.4877   error 0.0000
+front    stage  7  scrub            20.0019   error 0.0019
+  [09:56:25] front    stage  7  scrub            20.0019   error 0.0019
+front    stage  8  caster           12.3757   error 6.3757
+  [10:14:23] front    stage  8  caster           12.3757   error 6.3757
+front    stage  9  trail            46.8769   error 26.8769
+  [10:32:11] front    stage  9  trail            46.8769   error 26.8769
+front    stage 10  ackermann        96.6455   error 0.0000
+  [10:32:11] front    stage 10  ackermann        96.6455   error 0.0000
+  [10:32:12] front joint polish of the kinematic targets
+front    polish   rcMigration, scrub, caster, trail traded (bumpSteer, rollCamber, rcHeight, anti, kpi, ackermann kept): objective 1393.737 -> 1393.737 (kept)
+  [10:33:26] front    polish   rcMigration, scrub, caster, trail traded (bumpSteer, rollCamber, rcHeight, anti, kpi, ackermann kept): objective 1393.737 -> 1393.737 (kept)
+front act stage  1  motionRatio       0.8262   error 0.0000
+  [10:34:35] front act stage  1  motionRatio       0.8262   error 0.0000
+front act stage  2  progression       1.0500   error 0.0000
+  [10:35:24] front act stage  2  progression       1.0500   error 0.0000
+  [10:35:25] front ranked optimizer done in 6759 s: feasible (max constraint 0)
+FRONT done in 6759 s: feasible 1 gMax 0.000
+  1ž10 struct array with fields:
+
+    metric
+    value
+    error
+    target
+    type
+    tol
+    held
+
+  1ž2 struct array with fields:
+
+    metric
+    value
+    error
+    target
+    type
+    tol
+    held
+
+rcHeight         seed    77.0044  solved   115.8886
+rcMigration      seed    24.5569  solved    25.0504
+camberGain       seed    -0.0370  solved    -0.0369
+rollCamber       seed     0.5963  solved     0.5976
+bumpSteer        seed     0.7341  solved     0.0908
+heaveCamber      seed     0.9483  solved     0.9368
+caster           seed     9.2637  solved    12.4425
+kpi              seed     8.2788  solved     7.9273
+scrub            seed    21.1261  solved    21.0019
+trail            seed    27.6508  solved    46.8769
+anti             seed    30.2863  solved    31.0000
+kingpinLength    seed   228.1291  solved   226.4201
+ackermann        seed    73.6259  solved    96.6455
+outerLock        seed    21.7720  solved    21.7794
+innerLock        seed    28.8440  solved    31.7020
+tyreClearance    seed     5.0000  solved     5.0000
+groundClearance  seed   130.4597  solved   156.3025
+toeLinkRatio     seed     0.3526  solved     0.6089
+toeLinkCapRatio  seed     3.1287  solved     3.1572
+actuation: MR 0.822 prog 1.050, max g 0.000
+S2 DONE 04-Nov-2026 10:35:25

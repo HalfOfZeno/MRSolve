@@ -1,0 +1,6 @@
+bars [525 281]
+ayScale 0.808 at Vc 15.76
+MR002E + unsprung: times [3.8566 5.3276 72.028 76.16] -> 207.90 [32.39 19.79 38.52 117.2]
+with bars 438/250: ayScale 0.8138, times [3.8566 5.314 71.898 76.019] -> 210.18 [32.39 20.26 39.06 118.5]
+LLTD 0.569, rideFreq 3.75 / 3.16 Hz, wheel rates 35.6 / 42.1 N/mm, unsprung 14.15 kg
+DIAG DONE 04-Nov-2026 15:39:34

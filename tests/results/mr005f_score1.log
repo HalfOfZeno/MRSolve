@@ -1,0 +1,11 @@
+{Error using load
+Unable to find file or directory "C:\Users\yoges\Documents\FSAE_SimSuite\tests\dev\reports\MR005F\solve_front_generic_rctrail.mat".
+
+Error in dev_mr005f_score1 (line 2)
+F = load(fullfile(out, 'solve_front_generic_rctrail.mat')); R = load(fullfile(out, 'solve_rear_car.mat'));
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in run (line 100)
+evalin('caller', strcat(scriptStem, ';'));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 
+ERROR: MATLAB error Exit Status: 0x00000001

@@ -1,0 +1,148 @@
+MR003 stage 1j2 start 03-Nov-2026 16:50:23
+  lean 0.0: MH base X 1319.2, top X 1319.2, failing 1 Engine (CAD) to nearest frame tube: M1-M1_R
+  lean 0.5: MH base X 1308.5, top X 1319.2, failing 0 
+lean pick 0.5 deg (free run 9.96)
+
+== PICK ==
+  stations: dxD -142.8  dzH -8.6  dFH -172.1  dMH +228.3  lean 0.50 deg  gE 48.5  L 1550.0  dd +52.7 (mm) -> FH X 101.1, MH base X 1308.5, post X 1709.5
+  front 38.6 % -> 40.4 %, CG 318 -> 308 mm, mass 313.8 -> 315.7 kg, Izz 113.2 -> 116.0, K 2302 -> 1760 N m/deg
+  predicted points (full): 275.9 -> 354.61
+  feasible 1, rules failing 0
+DIRECT full aero: MR003 355.39 [33.42 50.99 73.88 197.1] (times [3.8246 4.661 65.172 68.594], bars [394 313]) vs MR002E 354.79
+DIRECT no aero: MR003 304.60 vs MR002E 307.23
+            rule                                             check                                        value          limit        pass 
+    _____________________    ______________________________________________________________________    ___________    ____________    _____
+
+    {'F.5.6.4.a'        }    {'Helmet to FH-top / MH-top line'                                    }         68.072    {'50'      }    true 
+    {'F.5.6.4.b'        }    {'Helmet to MH-top / brace-foot line'                                }         311.79    {'50'      }    true 
+    {'F.5.8.3.a'        }    {'Main Hoop lean above the USIS'                                     }            0.5    {'10'      }    true 
+    {'F.5.8.3.b'        }    {'Main Hoop lean below the USIS (rearward)'                          }            0.5    {'10'      }    true 
+    {'F.5.8.4'          }    {'Main Hoop inside width at the base'                                }         569.79    {'380'     }    true 
+    {'F.5.9.4'          }    {'MH brace attachment below the MH top'                              }         140.76    {'160'     }    true 
+    {'F.5.9.3.b'        }    {'MH braces on the lean side (rearward)'                             }         391.48    {'0'       }    true 
+    {'F.5.9.5'          }    {'MH-to-brace included angle'                                        }          33.58    {'30'      }    true 
+    {'F.5.7.5'          }    {'FH rear surface to wheel rim front'                                }          206.3    {'250'     }    true 
+    {'packaging'        }    {'Wheel rim behind the Front Hoop'                                   }          206.3    {'0'       }    true 
+    {'F.5.7.4'          }    {'FH top above the steering wheel top'                               }           12.9    {'0'       }    true 
+    {'F.5.7.6'          }    {'FH above the USIS, angle from vertical (side view)'                }              0    {'20'      }    true 
+    {'F.6.3.5'          }    {'FH rearward lean needing extra rearward braces'                    }              0    {'10'      }    true 
+    {'F.6.3.4'          }    {'FH brace attachment below the FH top'                              }           37.7    {'50'      }    true 
+    {'F.6.4.4.b'        }    {'USIS centreline band (low)'                                        }          347.3    {'NaN'     }    true 
+    {'T.2.6.1'          }    {'Shoulder belt angle (above +, below -)'                            }         3.5439    {'[-20 10]'}    true 
+    {'T.2.8.5/T.2.8.7.b'}    {'Room for HR pad 38 mm + 2.4 mm plate'                              }         105.21    {'0'       }    true 
+    {'T.2.8.6.a'        }    {'Helmet to HR pad face'                                             }         105.21    {'25'      }    true 
+    {'T.1.3.1'          }    {'Hips inside the major structure (hip circle bottom)'               }           41.4    {'0'       }    true 
+    {'T.1.3.2'          }    {'Knee below the structural tubing ahead of the FH'                  }         261.76    {'0'       }    true 
+    {'T.1.3.2'          }    {'Toes below the structural tubing'                                  }         261.48    {'0'       }    true 
+    {'packaging'        }    {'Heel above the lower front-bulkhead support'                       }        0.15405    {'0'       }    true 
+    {'packaging'        }    {'Feet behind the front bulkhead'                                    }          230.4    {'0'       }    true 
+    {'FS T 4.3.4'       }    {'Percy hip centre to pedal face (toe point until the pedal box)'    }         924.97    {'915'     }    true 
+    {'FS T 3.12.1'      }    {'FH bracing: 2 straight tubes >= 100 mm apart at the FH (side view)'}            NaN    {'100'     }    true 
+    {'FS T 3.8.3'       }    {'No primary structure > 30 mm below the roll-hoop ends'             }            NaN    {'30'      }    true 
+    {'FS T 3.9.3'       }    {'MH bends above the SIS braced to a MH-bracing-support node'        }            NaN    {'NaN'     }    true 
+    {'V.1.2'            }    {'Wheelbase'                                                         }           1550    {'1525'    }    true 
+    {'packaging'        }    {'Chain wrap on the 13T sprocket'                                    }         120.93    {'120'     }    true 
+    {'packaging'        }    {'Sprocket ODs clear'                                                }         26.442    {'15'      }    true 
+    {'packaging'        }    {'Chain centre distance (max)'                                       }         199.39    {'1270'    }    true 
+    {'packaging'        }    {'Half-shaft static plan angle'                                      }         6.6068    {'NaN'     }    true 
+    {'packaging'        }    {'Half shaft clear of the engine box'                                }         58.734    {'15'      }    true 
+    {'packaging'        }    {'Engine box ahead of the rear post'                                 }          162.1    {'15'      }    true 
+    {'packaging'        }    {'MH base lateral crosses the engine bay'                            }         1308.5    {'NaN'     }    true 
+    {'packaging'        }    {'Diff sprocket above the rear-post lower lateral'                   }         24.415    {'15'      }    true 
+    {'packaging'        }    {'Diff output joints inside the rear rails'                          }           66.7    {'15'      }    true 
+    {'packaging'        }    {'Diff sprocket above the ground'                                    }         119.81    {'NaN'     }    true 
+    {'packaging'        }    {'Engine (CAD) to nearest frame tube: M1-M1_R'                       }         25.322    {'15'      }    true 
+    {'packaging'        }    {'Diff (CAD) to nearest frame tube: PB-PB_R'                         }         90.771    {'15'      }    true 
+    {'packaging'        }    {'MH base lateral under the engine (drop-out path)'                  }          71.34    {'NaN'     }    true 
+    {'T.1.1'            }    {'Cockpit-opening template: width margin at the USIS'                }              0    {'0'       }    true 
+    {'T.1.1'            }    {'Cockpit-opening template: length room FH -> MH'                    }          584.2    {'0'       }    true 
+    {'T.1.2'            }    {'Internal cross-section template: vertical room (min)'              }         64.379    {'0'       }    true 
+    {'F.8.4.3'          }    {'Front bulkhead outside profile 405 x 335 mm'                       }              1    {'NaN'     }    true 
+    {'F.3.4.1'          }    {'SES A: 25 x 2.5'                                                   }              0    {'-0.001'  }    true 
+    {'F.3.4.1'          }    {'SES B: 25.4 x 1.6'                                                 }    -2.1717e-05    {'-0.001'  }    true 
+    {'F.3.4.1'          }    {'SES C: 25.4 x 1.24'                                                }          0.016    {'-0.001'  }    true 
+    {'F.3.4.1'          }    {'SES D: 35 x 1.2'                                                   }              0    {'-0.001'  }    true 
+
+                      component                        kg      x_from     x_to      y_to     z_from     z_to 
+    _____________________________________________    ______    ______    ______    ______    ______    ______
+
+    {'Chassis frame (steel spaceframe)'         }    34.657      841     805.12         0      384        384
+    {'Engine + gearbox (CBR600RR, dry)'         }        58     1385     1290.7         0      270        270
+    {'Driver'                                   }        75      813      670.2         0      444      435.4
+    {'Fuel + tank (full)'                       }         8     1000     1373.3         0      200     150.16
+    {'Seat, pedals, controls, steering'         }        10      650      507.2         0      200      191.4
+    {'Undertray, sidepods, bodywork'            }        12      700      628.6         0      100        100
+    {'Radiator + cooling'                       }         7     1100     1494.6    251.72      300        200
+    {'Electrics + battery'                      }         5     1250     1438.3     4.375      200     120.94
+    {'Exhaust'                                  }         4     1300       1470         0      250     203.12
+    {'Differential, sprockets, mounts'          }         8     1712     1602.7         0    255.8      255.8
+    {'Half shafts'                              }         3     1535     1576.3         0      229        229
+    {'Brake hydraulics, pedal box'              }         2      300      157.2         0      200        200
+    {'Misc: fasteners, looms, ballast allowance'}        18      600     853.12         0      200     151.25
+
+name               mm/deg
+BH_X              -442.80
+BH_Y               190.00
+BH_Z0              183.30
+BH_Z1              493.30
+FH_X               101.10
+FH_Y               191.50
+FH_BASE_Z           82.70
+FH_ZTOP            695.00
+FH_R               150.00
+FHB_Z              670.00
+MH_X              1308.49
+MH_Y               297.59
+MH_BASE_Z           82.70
+MH_LEAN              0.50
+MH_ZTAPER          661.87
+MH_YBEND           171.70
+MH_ZBEND          1187.03
+MH_R               150.00
+MH_BRACE_Z        1174.00
+MH_TOP_X          1319.24
+MH_TOP_Z_SURF     1314.76
+MH_BRACE_X        1318.02
+POST_X            1709.50
+POST_Y             255.00
+POST_ZTOP          573.00
+SIS_LO_Z            82.70
+HARNESS_X         1313.55
+HARNESS_Z          661.87
+DRV_HIP_X          721.20
+DRV_HIP_Z          211.40
+DRV_SH_X           958.80
+DRV_SH_Z           639.90
+DRV_HEAD_X        1007.40
+DRV_HEAD_Z         915.70
+DRV_HEADR          150.00
+DRV_KNEE_X         294.60
+DRV_KNEE_Z         383.40
+DRV_FOOT_X         -90.00
+DRV_FOOT_Z         130.90
+DRV_TOE_X         -199.70
+DRV_TOE_Z          298.10
+SW_TOP_X           332.80
+SW_TOP_Z           682.10
+SW_BOT_X           373.60
+SW_BOT_Z           450.70
+ENGBOX_X0         1046.70
+ENGBOX_X1         1534.70
+ENGBOX_Y           230.00
+ENGBOX_Z0           81.00
+ENGBOX_Z1          640.00
+SPR_X             1432.70
+SPR_Y             -115.80
+SPR_Z              360.00
+DIFF_X            1602.70
+DIFF_Y              25.60
+DIFF_Z             255.80
+WHEELBASE         1550.00
+FWC_X                0.00
+FWC_Y              625.00
+RWC_X             1550.00
+RWC_Y              605.00
+WC_Z               255.83
+TUBE_OD             25.40
+WROTE C:\Users\yoges\Documents\FSAE_SimSuite\reports\MR003\MR003_stations.txt
+STAGE1J DONE 03-Nov-2026 17:20:06

@@ -1,0 +1,65 @@
+10969d3|2026-11-04 17:46:08 +0400|MR005: final pre-CAD sprint - FS 2027 rules only, spec-sheet inputs, wheelbase-free stations, frame-in-the-loop pick
+bd50498|2026-11-04 12:15:33 +0400|MR004 frame review fixes: loads, allowables, statics, actuation constraints, dashboard wiring
+3c89f65|2026-11-04 08:39:44 +0400|MR004 pipeline: carMR004, bump-steer-first front, rear actuation on tubes, mount synthesis, rev E CAD macros
+59fd8bb|2026-11-04 07:35:42 +0400|MR004 building blocks: frame beam FE + member optimiser, unsprung model + wheel-hop DOF, Design page
+88492be|2026-11-04 05:39:34 +0400|MR003 v3: L-shaped pedal / MC keep-outs; front-corner-only re-solve chain (rack above the pedal box, wishbones free)
+69329e7|2026-11-04 05:05:19 +0400|MR003 v3 front bay: pedal-box envelope drives the bulkhead (F.8.6.3 / FS T 3.20.1), rack above the pedals, rocker under the upper FBHS with a 100 mm lever cap and keep-outs; packaging envelopes
+745568e|2026-11-04 04:45:34 +0400|MR003 brakes: real pedal ratio (188/43 = 4.37) and 0.75 in brake MCs from the team pedal box drawings; GP200 STEP + datasheet in cad/parts
+123efd6|2026-11-04 02:27:00 +0400|MR003 v2c: actuation Z bands as offsets from the sloped FBHS tube lines (tab window 16..23 below the tube); chain F
+e74b3cd|2026-11-04 01:09:23 +0400|MR003 v2: bracket-reach Z bands for the front rocker pivot / damper eye; actuation-only re-solve; stage 3 forced-pick export
+db6ac86|2026-11-03 23:39:37 +0400|Add weldabilityCheck (report-only) and hook into MR003 stage 3
+9583c9e|2026-11-03 23:32:46 +0400|stage 3: load-first geometry pick (within 0.5% of best FS points, lowest toe-link load) - user 3 Nov
+b8f7d2b|2026-11-03 23:26:07 +0400|test_frameMR003: testBuildTolerance (10/10 pass)
+5523516|2026-11-03 22:55:06 +0400|Efficiency + Endurance strategy + driveline on FS 2027: fuelModelSI (restricted-engine isfc/AFR/fmep/pumping, DFCO), fsEfficiency2027 (D 9.4), mr003FsDirectEff, stage 5 (rear sprocket scan, Endurance-only rev limit); runs after chain E
+50a1e93|2026-11-03 22:42:44 +0400|Build tolerances (ISO 13920 class B) on every frame rule / packaging row; T.1.1 width +2/side, USIS band -3/side, tabs 16..23; optimizeFrameLayout x0 seed + maxEvals; stage 1l + chain E
+689b7d7|2026-11-03 19:50:40 +0400|MR003 v1 CAD package: variables, mounting points, tabs 14..25, frame rules (all pass), stations, mass table, geometry
+ef4dc9c|2026-11-03 19:08:55 +0400|tabRange: suspension tab 14..25 mm (5/16 in rod ends: head R 9.5 + fillet ~3 + 1 clearance); boxes + export use it; chain D re-solves all four corners -> stage 3
+ee9ec4f|2026-11-03 19:05:36 +0400|carMR003: front rocker/damper box ahead of the T.1.2 sweep (stage 3 found the damper over the legs, T.1.2 room -73 mm); chain C re-solves the front corners, then stage 3
+46bcd10|2026-11-03 17:33:15 +0400|stage 1j2: lean fixed at 8 deg (user; rotate about the top) - lean 0.5 result kept as MR003_layout_lean05.mat
+be9d825|2026-11-03 16:50:05 +0400|stage 1j2: lean by rule margin - hoop rotated about its top, lowest lean passing every gate; free components re-solved; direct FS check. chain B: 1j2 -> (1k || solves) -> stage 3
+29d1af5|2026-11-03 14:55:20 +0400|stage 1k: own-bar front-fraction cross-check of the fixed-bar surrogate pick (runs beside the suspension solves)
+4d1efab|2026-11-03 14:39:23 +0400|stage 1i try 4: one fixed bar pair (MR002E best) for all samples - per-sample bar search swamped the layout signal (try 3 time hold-out R2 < 0); stage 1j: true hold-out check + R2 >= 0.9 gate
+f08bd89|2026-11-03 13:46:28 +0400|stage 1i try 3: single calibration speed (90% cornering speed, 15.8 m/s) - low-speed MMM trimmed limit is grid-sensitive (dev_mmdgrid_probe)
+51ec34c|2026-11-03 13:29:56 +0400|bestArbMMM: min trimmed limit over several speeds + coarse search grid; stage 1i try 2 (bars at both ends of the cornering-speed range; try 1 bimodal: 25% of samples collapsed at 9.8 m/s)
+15a82c0|2026-11-03 12:38:40 +0400|frameCornerBoxes: FBHS-rail (front-arm front legs) Y box = [wider end + 8, narrower end + 25] so every tab is 8..25 anywhere along the tapered rail
+b227c46|2026-11-03 11:58:00 +0400|stage 1j/3: Tmin from FSG 2026 results (accel 3.369 s, skid 4.678 s; AX/End via the mean sim-to-winner ratio)
+bdd3f92|2026-11-03 11:56:37 +0400|stage 3: CAD export first (right after the geometry pick, stage3_export.mat), benchmark/7-DOF/CoP after; perEventSetup + stage 4 setup sheet (post-CAD)
+c62737b|2026-11-03 11:42:05 +0400|optimizeCoP: aero-balance target maximising FS points subject to limit yaw stability (dN/dbeta > 0); stage 3 runs it after the CAD export
+4dd8fe8|2026-11-03 11:39:44 +0400|MR003 re-targeted to FS Alpe Adria: FS 2027 D 9.1.1 scoring (rules/fsScore2027), full aero, Tmin 0.8 x MR002E, 6-course ensemble, event-time surrogate (stage 1i), multi-speed grip calibration; FS T 3.15.1 USIS band intersected with FSAE F.6.4.4.b; FS rows in checkFrameRules; stage 1j (layout) and stage 3 on FS points; chain script 1i->1j->solves->3.
+3762098|2026-11-03 11:13:11 +0400|checkFrameRules: add F.5.7.6, F.6.3.5, F.6.3.4 Front Hoop rows (2027 SES F.3.4 tab)
+09fa0b6|2026-11-03 11:11:21 +0400|MR003 stage 1g2: lean by rule margin (bisection to lowest tie lean from the free run), watcher stops held-lean runs
+aa22fa0|2026-11-03 10:38:38 +0400|optimizeFrameLayout: drop setup inputs when the surface has none (ARB solved inside samples)
+a6eeff8|2026-11-03 09:05:44 +0400|stage1g: trim surrogate to frontFrac >= 0.36 (oversteer-bound regime below; data-driven), GP hold-out 0.963/0.923/0.980
+7036aff|2026-11-03 08:18:22 +0400|sweep/gpSurface: GP (ARD Matern-5/2) surrogate with responseSurface interface; stage1g picks GP vs quadratic by worst hold-out R2
+887463b|2026-11-03 05:43:49 +0400|bestArbMMM: start compass search from best of a 3x3 box scan
+eb38c24|2026-11-03 02:47:16 +0400|MR003: ARB solved inside every sample (bestArbMMM) - stage1f surrogate failed (oversteer cliff in ARB plane)
+b4ccca7|2026-11-03 01:41:01 +0400|MR003: QSS lateral limit calibrated to the yaw-moment diagram (ayCalibration, build_ggv hook); ARB as layout setup vars; T.1.1/T.1.2 cockpit templates; CBR600RR / Drexler / Narrco / TTX25 team CAD clouds + clearance rows; rack clevis span fixes tie-rod inner Y; F.8.4.3 row
+8b415a4|2026-11-02 23:44:03 +0400|MR003 step 1 final: lean 8.0 by tie-break, engine/diff clearance + access rows, derived engine-bay widths, team lower-pickup band; variants lean80/90/99, cock0, fh0
+4598e84|2026-11-02 19:01:28 +0000|MR003 step 1 done: stations + CoM (MR003_layout.mat, MR003_stations.txt); fix nF clash in optimizeFrameLayout; variant + stations scripts
+d5d7e18|2026-11-02 17:19:22 +0400|SimSuite Dev II / MR003: frame-station + CoM optimizer, SES/regulation layer, beam-FE frame, aero configs, LHS response surface, toe-link capacity, TC/LC hook, CAD variable export; resume point reports/MR003/RESUME.md
+2ac68e0|2026-11-02 15:53:52 +0400|MR002E (rev D) work: leaned main hoop, tabs, final check scripts and reports
+321f04d|2026-10-26 07:57:15 +0000|MR002 run 3: rear legs straddle the half-shaft; README, CHANGELOG
+e5b72ec|2026-10-26 06:09:56 +0000|MR002: frame-driven pickup constraints (per-point boxes in the ranked optimizer), carMR002, design script with half-shaft / clearance checks; runs 1-2
+23e197f|2026-10-25 22:17:17 +0000|MR001 run 4 setup accepted; stabilityWorse allows one bisection step on the late-brake limit
+c0a82e2|2026-10-25 20:06:47 +0000|test_everything: dimensions test expects the wheel row at x = wheelbase; stageDimensions places the wheel rows after the hardpoints move
+234eb4e|2026-10-25 19:59:55 +0000|MR001 README: setup-stage rejection, run 4; run 3 exports
+09f923f|2026-10-25 19:58:33 +0000|MR001 design-report figures; optimizeSetup ride-frequency band + seed-relative late-brake test
+408f359|2026-10-25 19:22:22 +0000|MR001: cockpit reach sized for the 5th-percentile driver (wheel X 635, Front Hoop 410); ledger + carMR001
+179c6a0|2026-10-25 18:53:28 +0000|AGENTS.md current status (25 Oct, MR001 geometry sprint) + next actions; ledger classification export; test fixes (gate cache, dimension expectation)
+58990da|2026-10-25 18:27:28 +0000|MR001 first geometry (run3 front in packaging boxes + run2 rear): chassis nodes, hardpoints, ledger; rack X box and actuation boxes as inputs
+af16322|2026-10-25 17:26:10 +0000|Gap 6: aero map loader (aeroMapFromTable) and the platform report (aeroPlatformReport); docs for gaps 1-3, 6, 7
+45463f8|2026-10-25 16:59:49 +0000|Gaps 1-3, 7: K-gradient band + bar bounds, dimensions stage, transient-confirmation gate, rcMigration tolerance; MR001 envelope derived; chassis-node export
+c484e11|2026-10-25 15:11:01 +0000|MR001 ledger: tyre, rim, geometry batch confirmed; loaded radius derived from the catalogued tyre
+06fe9d1|2026-10-25 14:57:50 +0000|MR001 from-scratch iteration + confirmation ledger; QSS gearshift losses with a held-gear schedule; PC37 gearbox candidates
+73f4cbb|2026-10-24 13:18:01 +0000|tests: full suite after session 2 (312 passed of 314; MEX stale, app smoke needs desktop); AGENTS.md status
+dab2127|2026-10-24 13:03:41 +0000|Posed-CAD event viewer: cadModel/poseCar/cadViewer + animateEvent (transient manoeuvres with grip-use overlays, insight lines) + cadKinematicSweep; tests + docs
+d9746c2|2026-10-24 12:59:22 +0000|Deformation effects: derived link/steering compliance, frame twist in the per-axle roll, chassis stiffness-vs-mass stage in optimizeEverything
+6250953|2026-10-24 12:11:20 +0000|Marginal-returns tools + chassis torsional stiffness; optimal driving (racing line, driver model); whole-car optimizeEverything
+8a0a4b4|2026-10-23 22:03:27 +0000|Verify rule-course generator + Monte Carlo + all dashboards headless; fix stray legend entries
+9cc5830|2026-10-23 21:44:52 +0000|Setup pass on the fresh geometry (tyre-robust, wins all 19 scenarios); designAero how-to from Smith/Katz; tireEnsemble tolerant of a stale box; docs
+51c7f4c|2026-10-23 21:19:04 +0000|Design under uncertainty (24 Oct 2026): tyre prior + robustness, solver-driven aero targets, mass-layout optimizer, 1.2-turn rack decision, rear bump-steer-first ranked order, fresh geometry from the generic seed
+1f5741e|2026-10-23 23:47:39 +0400|tests: refresh full-suite results after the refactor/clean (283 passed)
+a910ef8|2026-10-23 23:46:34 +0400|docs: diagnose rear ranked bump-steer as a hold-dominance tradeoff (not a bug)
+a529bb6|2026-10-23 23:32:51 +0400|Refactor & clean: strip stale lint suppressions, modernize deprecations, delete _to_delete
+25000d2|2026-10-23 22:35:13 +0400|docs: record git init + add AGENTS.md handoff doc
+ab75f03|2026-10-23 22:32:49 +0400|Initial commit: FSAE_SimSuite under version control

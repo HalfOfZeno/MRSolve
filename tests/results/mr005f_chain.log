@@ -1,0 +1,198 @@
+[00:13:09] chain start
+[00:13:10] aero target ClA 5.45 m^2
+[00:13:10] stage-1 surface already written - resuming
+[00:13:12] launched mr005f_s1_L1530 (status 0) 
+[00:13:15] launched mr005f_s1_L1585 (status 0) 
+[00:13:18] launched mr005f_s1_L1650 (status 0) 
+[00:13:24] launched mr005f_s1_ref (status 0) 
+[00:25:56] stage-1 seeds finished
+MR005-F stage 1 (pick) start 05-Nov-2026 00:25:58
+            file              L       feasible    direct    frame_kg      K                     times              
+    ____________________    ______    ________    ______    ________    ______    _________________________________
+
+    {'stage1_L1530.mat'}    1592.9     false      293.62     35.605     1302.9    {'[3.9042 4.9162 67.692 71.244]'}
+    {'stage1_L1585.mat'}    1590.5     false      294.32     35.583     1302.8    {'[3.904 4.913 67.662 71.21]'   }
+    {'stage1_L1650.mat'}    1639.1     false      364.55      36.04     1304.7    {'[3.9097 4.6322 64.696 68.011]'}
+    {'stage1_ref.mat'  }    1595.3     true       355.17     34.697     1136.3    {'[3.8879 4.6547 65.127 68.5]'  }
+
+PICK stage1_ref.mat: L 1595.3, direct 355.17 (best 355.17), frame 34.70 kg - 1 candidates inside 2 sigma, lightest frame taken
+design A stations kept (inside 2 sigma and lightest) - the running front solves stay valid
+LAYOUT stage1_ref.mat
+STAGE1 pick DONE 05-Nov-2026 00:26:19
+[00:26:19] stage-1 pick: stage1_ref.mat
+[00:26:21] launched mr005f_front_generic_s (status 0) 
+[00:26:24] launched mr005f_front_car_s (status 0) 
+[00:26:27] launched mr005f_rear_generic_s (status 0) 
+[00:26:32] launched mr005f_rear_car_s (status 0) 
+[02:04:36] corner solves finished
+MR005-F final start 05-Nov-2026 02:04:38
+Starting parallel pool (parpool) using the 'Processes' profile ...
+Connected to parallel pool with 3 workers.
+Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In engine_torque_cached (line 43)
+In wheel_force_at_speed (line 41)
+In solve_ax_limits (line 105)
+In build_ggv (line 80)
+In loadCases (line 30)
+In carMR003 (line 29)
+In carMR004 (line 40)
+In carMR005 (line 23)
+In dev_mr005f_final>@(a,b)mr005fSetFront(carMR005(struct('layoutPath',lay)),a,b) (line 16)
+Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In engine_torque_cached (line 43)
+In wheel_force_at_speed (line 41)
+In solve_ax_limits (line 105)
+In build_ggv (line 80)
+In loadCases (line 30)
+In carMR003 (line 29)
+In carMR004 (line 40)
+In carMR005 (line 23)
+In dev_mr005f_final>@(a,b)mr005fSetFront(carMR005(struct('layoutPath',lay)),a,b) (line 16)
+Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In engine_torque_cached (line 43)
+In wheel_force_at_speed (line 41)
+In solve_ax_limits (line 105)
+In build_ggv (line 80)
+In loadCases (line 30)
+In carMR003 (line 29)
+In carMR004 (line 40)
+In carMR005 (line 23)
+In dev_mr005f_final>@(a,b)mr005fSetFront(carMR005(struct('layoutPath',lay)),a,b) (line 16)
+Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.
+> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ax_limits/axleCaps (line 173)
+In solve_ax_limits/accelOK (line 189)
+In solve_ax_limits>widenBracket (line 221)
+In solve_ax_limits (line 122)
+In build_ggv_surface (line 63)
+In build_ggv (line 127)
+In loadCases (line 30)
+In carMR003 (line 29)
+In carMR004 (line 40)
+In carMR005 (line 23)
+In dev_mr005f_final>@(a,b)mr005fSetFront(carMR005(struct('layoutPath',lay)),a,b) (line 16)
+Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.
+> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ax_limits/axleCaps (line 173)
+In solve_ax_limits/accelOK (line 189)
+In solve_ax_limits>widenBracket (line 221)
+In solve_ax_limits (line 122)
+In build_ggv_surface (line 63)
+In build_ggv (line 127)
+In loadCases (line 30)
+In carMR003 (line 29)
+In carMR004 (line 40)
+In carMR005 (line 23)
+In dev_mr005f_final>@(a,b)mr005fSetFront(carMR005(struct('layoutPath',lay)),a,b) (line 16)
+Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.
+> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ax_limits/axleCaps (line 173)
+In solve_ax_limits/accelOK (line 189)
+In solve_ax_limits>widenBracket (line 221)
+In solve_ax_limits (line 122)
+In build_ggv_surface (line 63)
+In build_ggv (line 127)
+In loadCases (line 30)
+In carMR003 (line 29)
+In carMR004 (line 40)
+In carMR005 (line 23)
+In dev_mr005f_final>@(a,b)mr005fSetFront(carMR005(struct('layoutPath',lay)),a,b) (line 16)
+solve_front_car.mat      + solve_rear_car.mat       feasible 1, bands missed 5 (rcHeight 52.0, scrub 55.8, trail 9.0, ackermann 15.9, caster 7.0 | ), QSS 279.17
+solve_front_generic.mat  + solve_rear_car.mat       feasible 1, bands missed 4 (scrub 36.5, anti -8.8, ackermann 17.7, caster 9.3 | ), QSS 337.13
+solve_front_car.mat      + solve_rear_generic.mat   feasible 1, bands missed 5 (rcHeight 52.0, scrub 55.8, trail 9.0, ackermann 15.9, caster 7.0 | ), QSS 335.00
+solve_front_generic.mat  + solve_rear_generic.mat   feasible 1, bands missed 4 (scrub 36.5, anti -8.8, ackermann 17.7, caster 9.3 | ), QSS 333.52
+PICK: solve_front_generic.mat + solve_rear_car.mat (QSS 337.13, 7-DOF NaN)
+slide: front legs to X -107.0 (2 posts), tabs [23 18.7] mm, slide [57.7 92] mm
+MR005-F frame final: front solve_front_final.mat, rear solve_rear_final.mat, family auto, pickup-first 1, 05-Nov-2026 02:27:00
+aero pickups: front chord 457 mm, rear chord 1018 mm (ClA 5.45, CoP 0.35)
+load points: FLFAI_L FLFAI_R FUFAI_L FUFAI_R FLRAI_L FLRAI_R FURAI_L FURAI_R RLFAI_L RLFAI_R RUFAI_L RUFAI_R RLRAI_L RLRAI_R RURAI_L RURAI_R RTLI_L RTLI_R TRI_L TRI_R FBCP_L FBCP_R FDCP_L FDCP_R RBCP_L RBCP_R RDCP_L RDCP_R AFWU_L AFWU_R AFWL_L AFWL_R ARWU_L ARWU_R ARWL_L ARWL_R ENG_A ENG_B ENG_C ENG_D ENG_CG DIFF_L DIFFU_L DIFF_R DIFFU_R
+kerb 15 mm: vertical factor [2.25 2.07], curb lateral 1.67 g
+  frame (imperial, <= 4 SKUs): 38.25 kg tubes (MR003 sizes 36.29), K 1304 N m/deg, 8 SKUs, stuck 6 FBHS upper, FUFAI post, damper lateral, rocker lateral, rear upper rail, engine mount B -> NaN FS points (688 s)
+RESULT final: 38.25 kg tubes, K 1304 N m/deg, 8 sizes (0.625x0.035 0.750x0.035 1.000x0.035 1.000x0.049 1.000x0.095 1.250x0.049 1.250x0.065 1.250x0.083), stuck 6: FBHS upper, FUFAI post, damper lateral, rocker lateral, rear upper rail, engine mount B, 778 s
+notes:
+  could not reduce to 4 sizes
+  FBHS upper: no catalogue tube passes (ratio 1.78, Combined braking + lateral (friction ellipse, 45 deg)) - needs a node / bracket change
+  FUFAI post: no catalogue tube passes (ratio 1.44, Max braking (lap sim peak)) - needs a node / bracket change
+  damper lateral: no catalogue tube passes (ratio 1.99, Combined braking + lateral (friction ellipse, 45 deg) (right turn)) - needs a node / bracket change
+  rocker lateral: no catalogue tube passes (ratio 1.30, Combined braking + lateral (friction ellipse, 45 deg)) - needs a node / bracket change
+  rear upper rail: no catalogue tube passes (ratio 1.72, Max lateral (lap sim peak, left turn)) - needs a node / bracket change
+  engine mount B: no catalogue tube passes (ratio 1.41, Max traction (lap sim peak)) - needs a node / bracket change
+FRAME DONE 05-Nov-2026 02:39:59
+MR005-F package R2 from frame_final, 05-Nov-2026 02:40:02
+MR005-F with its frame: 323.7 kg (tubes 38.25 + gussets 1.0), K 1304 N m/deg -> 342.11 FS points [31.26 48.81 71.08 191], times [3.8922 4.6986 65.63 69.102], bars [350 0]
+FS T 3.2.1: 37 of 37 rule-class members pass
+tabs: 12 of 36 in the 17.1-23 mm window (engine / diff use plates)
+     loadPoint          hostMember          hostOD_mm    holeToCentreline_mm    tab_mm    inWindow_17p1_23    toJunction_mm    Fmax_N
+    ___________    _____________________    _________    ___________________    ______    ________________    _____________    ______
+
+    {'FLFAI_L'}    {'FUFAI post_L'     }      31.75             31.4             15.5          false               80.3         6304 
+    {'FLFAI_R'}    {'FUFAI post_R'     }      31.75             31.4             15.5          false               80.3         6304 
+    {'FURAI_L'}    {'Front Hoop'       }      31.75             29.8             13.9          false                  0         1516 
+    {'FURAI_R'}    {'Front Hoop'       }      31.75             29.8             13.9          false                  0         1516 
+    {'RLRAI_L'}    {'rear post_L'      }      31.75             29.8             13.9          false              113.1         2844 
+    {'RLRAI_R'}    {'rear post_R'      }      31.75             29.8             13.9          false              113.1         2844 
+    {'RTLI_L' }    {'toe-link post_L'  }      19.05             38.4             28.9          false                  0          288 
+    {'RTLI_R' }    {'toe-link post_R'  }      19.05             38.4             28.9          false              128.2          288 
+    {'FBCP_L' }    {'rocker lateral'   }      31.75             32.3             16.4          false               23.2         8374 
+    {'FBCP_R' }    {'rocker lateral'   }      31.75             32.3             16.4          false               23.2         8374 
+    {'FDCP_L' }    {'damper lateral'   }      31.75             30.5             14.6          false              160.8         6603 
+    {'FDCP_R' }    {'damper lateral'   }      31.75             30.5             14.6          false              160.8         6603 
+    {'RBCP_L' }    {'rear upper rail_L'}      31.75             43.6             27.7          false                  0         5118 
+    {'RBCP_R' }    {'rear upper rail_R'}      31.75             43.6             27.7          false                  0         5118 
+    {'RDCP_L' }    {'rear upper rail_L'}      31.75             31.2             15.3          false                  0         2862 
+    {'RDCP_R' }    {'rear upper rail_R'}      31.75             31.2             15.3          false                  0         2862 
+    {'AFWU_L' }    {'bulkhead side_L'  }      31.75               30             14.1          false                 20          285 
+    {'AFWU_R' }    {'bulkhead side_R'  }      31.75               30             14.1          false                 20          285 
+    {'AFWL_L' }    {'bulkhead side_L'  }      31.75               30             14.1          false                 20          266 
+    {'AFWL_R' }    {'bulkhead side_R'  }      31.75               30             14.1          false                 20          266 
+    {'ARWU_L' }    {'rear post_L'      }      31.75               30             14.1          false                 20          492 
+    {'ARWU_R' }    {'rear post_R'      }      31.75               30             14.1          false                 20          492 
+    {'ARWL_L' }    {'rear post_L'      }      31.75               30             14.1          false              113.1         2844 
+    {'ARWL_R' }    {'rear post_R'      }      31.75               30             14.1          false              113.1         2844 
+
+frame rules: 0 of 55 rows fail
+front corner gMax 9.03e-07, actuation gMax 5.78
+rear corner gMax 1.03e-08, actuation gMax 0
+PACKAGE DONE 05-Nov-2026 02:50:54
+MR005-F frame final_B4: front solve_front_final.mat, rear solve_rear_final.mat, family auto, pickup-first 1, 05-Nov-2026 02:50:56
+aero pickups: front chord 457 mm, rear chord 1018 mm (ClA 5.45, CoP 0.35)
+load points: FLFAI_L FLFAI_R FUFAI_L FUFAI_R FLRAI_L FLRAI_R FURAI_L FURAI_R RLFAI_L RLFAI_R RUFAI_L RUFAI_R RLRAI_L RLRAI_R RURAI_L RURAI_R RTLI_L RTLI_R TRI_L TRI_R FBCP_L FBCP_R FDCP_L FDCP_R RBCP_L RBCP_R RDCP_L RDCP_R AFWU_L AFWU_R AFWL_L AFWL_R ARWU_L ARWU_R ARWL_L ARWL_R ENG_A ENG_B ENG_C ENG_D ENG_CG DIFF_L DIFFU_L DIFF_R DIFFU_R
+kerb 25 mm: vertical factor [2.92 2.66], curb lateral 1.67 g
+  frame (imperial, <= 4 SKUs): 42.33 kg tubes (MR003 sizes 36.29), K 1493 N m/deg, 8 SKUs, stuck 8 FBHS upper, FUFAI post, damper lateral, rocker lateral, rear post, rear upper rail, engine mount B, engine mount C -> NaN FS points (718 s)
+RESULT final_B4: 42.33 kg tubes, K 1493 N m/deg, 8 sizes (0.625x0.035 0.750x0.035 1.000x0.035 1.000x0.049 1.000x0.095 1.250x0.049 1.250x0.065 1.250x0.083), stuck 8: FBHS upper, FUFAI post, damper lateral, rocker lateral, rear post, rear upper rail, engine mount B, engine mount C, 759 s
+notes:
+  mount brace brace FLFAI 2 added (host FUFAI post): frame 41.87 kg, stuck 8
+  mount brace brace FUFAI 4 added (host FUFAI post): frame 42.31 kg, stuck 8
+  mount brace brace RTLI 3 added (host toe-link post): frame 42.33 kg, stuck 8
+  could not reduce to 4 sizes
+  FBHS upper: no catalogue tube passes (ratio 1.79, Combined braking + lateral (friction ellipse, 45 deg)) - needs a node / bracket change
+  FUFAI post: no catalogue tube passes (ratio 1.81, Fatigue (lap spectrum)) - needs a node / bracket change
+  damper lateral: no catalogue tube passes (ratio 1.99, Combined braking + lateral (friction ellipse, 45 deg)) - needs a node / bracket change
+  rocker lateral: no catalogue tube passes (ratio 1.30, Combined braking + lateral (friction ellipse, 45 deg)) - needs a node / bracket change
+  rear post: no catalogue tube passes (ratio 1.63, Fatigue (lap spectrum)) - needs a node / bracket change
+  rear upper rail: no catalogue tube passes (ratio 1.68, Max lateral (lap sim peak, left turn)) - needs a node / bracket change
+  engine mount B: no catalogue tube passes (ratio 2.00, Fatigue (lap spectrum)) - needs a node / bracket change
+  engine mount C: no catalogue tube passes (ratio 1.10, Fatigue (lap spectrum)) - needs a node / bracket change
+FRAME DONE 05-Nov-2026 03:03:35
+                                 car                                 fsPointsQSS    tube_kg    K_NmPerDeg
+    _____________________________________________________________    ___________    _______    __________
+
+    {'MR004 (handoff B4)'                                       }      337.43          NaN         1288  
+    {'MR005 design A (handoff B4)'                              }      336.12        40.81         1290  
+    {'MR005-F, B4 basis, ClA 4.55, MR004 scorer (like-for-like)'}       337.7       42.329       1493.4  
+    {'MR005-F, team basis, ClA target, best-bars scorer (CAD)'  }      342.11       38.248       1303.8  
+
+FINAL DONE 05-Nov-2026 03:08:07
+[03:08:10] CHAIN DONE

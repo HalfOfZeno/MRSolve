@@ -1,0 +1,56 @@
+MR004 stage 2b nodes start 04-Nov-2026 12:08:27
+
+front car_tray FREE solve: tube clearance g 45.7 mm, node window g 91.6 mm, max g 91.6 (50 tubes, 5 nodes)
+             node_mm               outOfPlaneMember      angle_deg
+    __________________________    ___________________    _________
+
+    -527.3       190     493.3    {'bulkhead side_L'}      83.4   
+     174.2     191.5       412    {'Front Hoop'     }      83.4   
+    -186.5     190.7     453.8    {'FUFAI post_L'   }      83.4   
+    -404.7     190.3     479.1    {'rack post_L'    }      83.4   
+    -227.7     190.6     458.6    {'FLFAI post_L'   }      83.4   
+
+front act stage  1  motionRatio       0.8582   error 0.0325
+  [12:23:32] front act stage  1  motionRatio       0.8582   error 0.0325
+front act stage  2  progression       1.0650   error 0.0150
+  [12:36:00] front act stage  2  progression       1.0650   error 0.0150
+  [12:36:00] front ranked optimizer done in 1616 s: INFEASIBLE (max constraint 90.9)
+front car_tray [N]: feasible 0 gMax 90.9 | MR 0.858 prog 1.065 | tube clearance g 45.3 node g 90.9 | pivot [-88.9 127.4 407.6] damper eye [-254.6 169.2 429.9]
+  1ž2 struct array with fields:
+
+    metric
+    value
+    error
+    target
+    type
+    tol
+    held
+
+  INFEASIBLE [N]
+front act stage  1  motionRatio       0.8259   error 0.0001
+  [12:47:02] front act stage  1  motionRatio       0.8259   error 0.0001
+front act stage  2  progression       1.0500   error 0.0000
+  [12:48:13] front act stage  2  progression       1.0500   error 0.0000
+  [12:48:13] front ranked optimizer done in 732 s: feasible (max constraint 5.38e-05)
+front car_tray [C]: feasible 1 gMax 5.38e-05 | MR 0.825 prog 1.050 | tube clearance g -1.0 node g -1.0 | pivot [-116.3 141.2 413.6] damper eye [-318.9 117.1 433.9]
+  1ž2 struct array with fields:
+
+    metric
+    value
+    error
+    target
+    type
+    tol
+    held
+
+
+front generic_tray FREE solve: tube clearance g 8.4 mm, node window g 135.4 mm, max g 135 (49 tubes, 5 nodes)
+             node_mm               outOfPlaneMember      angle_deg
+    __________________________    ___________________    _________
+
+    -527.3       190     493.3    {'bulkhead side_L'}      83.4   
+    -171.8     190.8     452.1    {'FUFAI post_L'   }        79   
+     174.2     191.5       412    {'Front Hoop'     }      83.4   
+    -404.7     190.3     479.1    {'rack post_L'    }      83.4   
+    -242.1     190.6     460.2    {'FLFAI post_L'   }      83.4   
+

@@ -1,0 +1,50 @@
+MR004 stage 2b nodes start 04-Nov-2026 12:08:28
+
+rear car FREE solve: tube clearance g -1.0 mm, node window g -1.0 mm, max g 0.0713 (46 tubes, 2 nodes)
+             node_mm              outOfPlaneMember    angle_deg
+    __________________________    ________________    _________
+
+    1709.5       255       573     {'MH brace_L'}       76.3   
+    1206.7       302     381.3     {'Main Hoop' }       61.1   
+
+rear act stage  1  motionRatio       0.9901   error 0.0001
+  [12:14:32] rear act stage  1  motionRatio       0.9901   error 0.0001
+rear act stage  2  progression       1.0500   error 0.0000
+  [12:15:43] rear act stage  2  progression       1.0500   error 0.0000
+  [12:15:43] rear ranked optimizer done in 399 s: feasible (max constraint 0)
+rear car [C]: feasible 1 gMax 0 | MR 0.982 prog 1.050 | tube clearance g -0.9 node g -1.0 | pivot [1420 282.1 429.8] damper eye [1637.7 255.4 515.6]
+  1ž2 struct array with fields:
+
+    metric
+    value
+    error
+    target
+    type
+    tol
+    held
+
+
+rear generic FREE solve: tube clearance g -1.0 mm, node window g -1.0 mm, max g 0.259 (46 tubes, 2 nodes)
+             node_mm              outOfPlaneMember    angle_deg
+    __________________________    ________________    _________
+
+    1709.5       255       573     {'MH brace_L'}       76.3   
+    1206.6       302     380.5     {'Main Hoop' }       61.1   
+
+rear act stage  1  motionRatio       0.9904   error 0.0004
+  [12:25:34] rear act stage  1  motionRatio       0.9904   error 0.0004
+rear act stage  2  progression       1.0500   error 0.0000
+  [12:27:03] rear act stage  2  progression       1.0500   error 0.0000
+  [12:27:03] rear ranked optimizer done in 671 s: feasible (max constraint 5.81e-07)
+rear generic [C]: feasible 1 gMax 5.81e-07 | MR 0.985 prog 1.050 | tube clearance g -1.0 node g -1.0 | pivot [1518.2 272.9 467.6] damper eye [1304.6 285.1 389.1]
+  1ž2 struct array with fields:
+
+    metric
+    value
+    error
+    target
+    type
+    tol
+    held
+
+S2B NODES DONE 04-Nov-2026 12:27:04

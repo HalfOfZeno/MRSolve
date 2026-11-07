@@ -1,0 +1,48 @@
+wheelbase (ball joint) original 1619.69 -> rev C 1619.69 mm; front hardpoints identical: 1
+MR002 original done in 27 s
+    accel_s    skidpad_s    autocross_s    endurance_lap_s    endurance_laps    endurance_total_s    fuel_L_per_lap    CO2_kg_per_lap    points_available
+    _______    _________    ___________    _______________    ______________    _________________    ______________    ______________    ________________
+
+    3.8332      4.6595        66.573           69.484               23               1598.1              0.1854           0.42827               0        
+
+MR002 rev C (tabbed rear) done in 9 s
+    accel_s    skidpad_s    autocross_s    endurance_lap_s    endurance_laps    endurance_total_s    fuel_L_per_lap    CO2_kg_per_lap    points_available
+    _______    _________    ___________    _______________    ______________    _________________    ______________    ______________    ________________
+
+    3.8332      4.6565         66.54           69.448               23               1597.3             0.18537            0.4282               0        
+
+                                 accel_s    skidpad_s    autocross_s    endurance_lap_s    endurance_laps    endurance_total_s    fuel_L_per_lap    CO2_kg_per_lap    points_available
+                                 _______    _________    ___________    _______________    ______________    _________________    ______________    ______________    ________________
+
+    MR002 original               3.8332      4.6595        66.573           69.484               23               1598.1              0.1854           0.42827               0        
+    MR002 rev C (tabbed rear)    3.8332      4.6565         66.54           69.448               23               1597.3             0.18537            0.4282               0        
+
+
+DELTA rev C - original:
+  accel_s               +0.0000   (+0.000 %)
+  skidpad_s             -0.0030   (-0.065 %)
+  autocross_s           -0.0331   (-0.050 %)
+  endurance_lap_s       -0.0361   (-0.052 %)
+  endurance_laps        +0.0000   (+0.000 %)
+  endurance_total_s     -0.8292   (-0.052 %)
+  fuel_L_per_lap        -0.0000   (-0.015 %)
+  CO2_kg_per_lap        -0.0001   (-0.015 %)
+  points_available      +0.0000   (NaN %)
+
+scalar car.derived fields that changed:
+  motionRatioRear              -0.98819 -> -0.99533
+  wheelRateRear_Npmm           42.753 -> 43.374
+  KphiRear_NmPerDeg            759.76 -> 767.68
+  pctRollStiffnessFront        60.768 -> 60.52
+  LLTD_front                   0.60768 -> 0.6052
+  LLTD_front_rigid             0.60768 -> 0.6052
+  rollGradient_degPerG         0.28336 -> 0.28277
+  rcHeightRear_m               0.053928 -> 0.053148
+  rollCamberCoeffRear          0.59792 -> 0.59727
+  rollSteerRear_degPerDeg      0.00033592 -> 0.0093016
+  rideFreqRear_Hz              3.4042 -> 3.4228
+  usableTravelRear_mm          56.654 -> 56.179
+  antiSquatRear_pct            14 -> 21.1
+  antiLiftRear_pct             -43.851 -> -35.357
+  solveTime_s                  2.4445 -> 0.88458
+ALL DONE

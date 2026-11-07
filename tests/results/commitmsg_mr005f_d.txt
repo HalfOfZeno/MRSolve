@@ -1,0 +1,9 @@
+MR005-F: best-of-bars scorer, aero target carried through, like-for-like benchmark at MR004 aero
+
+- mr005fScore: better of the coarse and fine bar searches (bars are a setup choice); design A at ClA 5.45 scored 355.17 coarse vs 305.82 fine
+- mr005fAero: aero target on every MR005-F car (frame wing loads, scoring, studies); benchmark also scored at ClA 4.55 with mr005Score
+- s1check: the wide-track stage-1 layout cannot be made legal by the engine gap (3 rules fail at +40 mm); design A stations kept
+- dev_mr005f_aero2: aero target re-checked on the best-of-bars scorer
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BF8X3k683U4b9FE3qWtaVc

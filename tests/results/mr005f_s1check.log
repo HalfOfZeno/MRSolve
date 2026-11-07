@@ -1,0 +1,5 @@
+s1check start 05-Nov-2026 00:38:32
+repair: gE 38.7 -> 78.7 mm, rules failing 3
+design A stations                      fine bars [656 250]: QSS 305.82 pts [3.8879 4.8507 67.213 70.73] (360 s)
+design A stations                      7-DOF 230.13 pts [3.97 5.008 71.348 75.082]
+wide track L 1639, tracks 1400/1400    fine bars [350 344]: QSS 285.28 pts [3.9064 4.9553 68.05 71.648] (502 s)

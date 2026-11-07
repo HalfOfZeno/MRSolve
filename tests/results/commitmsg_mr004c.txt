@@ -1,0 +1,36 @@
+MR004 frame review fixes: loads, allowables, statics, actuation constraints, dashboard wiring
+
+Independent review of the frame optimiser + the user's load-case questions (4 Nov 2026):
+- structure/frameLoadCasesFE.m: unsprung corners react their own inertia / weight at the tyre (pickup loads were
+  ~17 % high); chain pull on the tight top strand with rigid lug / carrier distribution (net load now exactly
+  (0, T rR, 0); the old version left ~1.3 kN m of fictitious moment); engine mass at its CG node; right-turn mirror cases
+  and all four wheels struck; unit-case basis for the fatigue spectrum
+- structure/frameFatigueSpectrum.m (new): lap-sim load history on the endurance ensemble -> per-fibre stress histories
+  on the unit-case basis; rainflow + Miner, EN 1993-1-9 Table 8.7 CHS joints (45 MPa at t0/ti = 1 .. 90 at >= 2, m 5,
+  gammaMf 1.15), design life 1100 km (one season, team decision)
+- structure/kerbStrikeLoads.m (new): the rare vertical case from the 36-state transient (25 mm kerb at the cornering
+  V95 = 3.3 g F / 2.9 g R); curb lateral = GGV peak ay capped by the weakest link (replaces the 3 g / 2 g placeholders)
+- structure/loadCases.m: per-axle design factors
+- structure/cornerMemberForces.m: along-axis pivot split by the legs' axial forces (was 50/50, contradicting the upright
+  solve by up to 1 kN at RUFAI / RURAI)
+- structure/frameFE.m: buckling length between brace points (Lb), dead-node mass relumping, support-residual check,
+  free-free torsion test (default; the 8-rear-pickup test over-stated K 27-37 %)
+- structure/frameMacroModel.m: load feet from the CAD tab feet (_TF*) with FM.footCheck; engine CG node tied to the lugs
+- opt/optimizeFrameMembers.m: lap-spectrum fatigue (opts.fatigue) with the static peak check at 180 / 1.15; Johnson /
+  Euler columns + AISC H1-1 interaction; exact-section resizing; admissibility on brace additions and size drops; fair
+  size-drop comparison; brace keep-outs vs the pushrods / rockers / dampers at 5 % steps and the mirrored brace; 30 deg
+  brace angle (AWS D1.1); optional 'structural' members may be Non-Structural Tubing (FSAE F.3.3 / FS T 3.2.5);
+  car.structure.frame settings; R.elementRatios / R.fatigue
+- opt/ranked/evaluateActuationR.m: transmission angle >= 40 deg over the travel (the first MR004 rockers were at 6.5-35
+  deg - near toggle), frame-tube clearance (rp.frameTubes) and node windows (rp.actuationNodes)
+- cad/exportFrameVariables.m: ENG_CG_X/Y/Z
+- lapsim/transient/maneuverSim.m, transientLapSim.m: log FzLink and zu
+- app/FSAE_SimSuite.m + viz/app (vizWheelHop, vizFrameMembers, vizFrameSkus, vizUnsprung, vizPackaging): frame tab shows
+  the whole optimiser contract (R / R2, car K vs FE K, fatigue, hotspots, mount flags, CAD feet, braces, kerb loads),
+  fatigue / life / SF controls; Lap Sim unsprung DOF + kerbs + wheel hop; actuation readout; unsprung apply; smoke-tested
+- tests/dev: stage 2b node / clearance re-solve, stage 3 (exchange rates by finite difference on the direct scorer,
+  Kscale 1, fatigue, kerb factors, hotspots from R.elementRatios, benchmark + stage1j for the app), frame dry run 2,
+  kerb grid, MR003 outlier probe, app smoke test, MEX rebuild + regression
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BF8X3kXig5gkDs6z8hGp1h

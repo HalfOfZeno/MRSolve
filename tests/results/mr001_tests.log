@@ -1,0 +1,104 @@
+Running test_mr001
+.[Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).] 
+[> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In checkRules (line 62)
+In test_mr001>testSeedCarDerivesAndPassesRules (line 46)]
+[Warning: ep.redline_rpm (15500) exceeds the dyno curve's max RPM (14400): the top of the operating range this simulation actually uses is a CLAMPED extrapolation, not measured
+data (this warning fires once per MATLAB session).] 
+[> In cbr600rr_torque_unrestricted (line 68)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In checkRules (line 62)
+In test_mr001>testSeedCarDerivesAndPassesRules (line 46)]
+.MR001 CONFIRMED   geometry.wheelbase_m                          1.5600  (was 1.535)  [unit test]
+MR001 CANDIDATE   powertrain.driveline.gear_ratios(6)           1.1667  (was 1.083)  [unit test]
+MR001 CONFIRMED   mass.components(2).mass_kg                    57.3000  (was 58)  [unit test]
+MR001 CONFIRMED   tires.identity                                Hoosier 16x7.5-10 LCO  (was UNCONFIRMED - Hoosier-class 10 in slick assumed (tires/tire_params_prior.m))  [unit test]
+Next inputs to confirm (walk order):
+     # status      path                                           current                  units        label
+     2 unconfirmed powertrain.engine.identity                     UNCONFIRMED - Honda C... -            Engine (model / year)
+     3 unconfirmed setup.damper.model                             Ohlins TTX25 MkII (2015) -            Damper
+     4 unconfirmed steering.rackModel                             Narrco 15T               -            Steering rack
+     7 unconfirmed geometry.hpRear.driveshaft.inboardPoint        [1530 60 128.6]          mm           Differential output (half-shaft inboard joint)
+     9 unconfirmed geometry.trackFront_m                          1.22                     m            Track, front
+    10 unconfirmed geometry.trackRear_m                           1.18                     m            Track, rear
+    11 unconfirmed geometry.wheelRadius_m                         0.2286                   m            Tyre loaded radius
+    12 unconfirmed geometry.tireSectionWidth_m                    0.19                     m            Tyre section width
+    17 unconfirmed geometry.rimRadius_m                           0.127                    m            Rim radius
+    18 unconfirmed mass.components(1).mass_kg                     32                       kg           Mass: Chassis frame (steel spaceframe)
+    20 unconfirmed mass.components(3).mass_kg                     75                       kg           Mass: Driver
+    21 unconfirmed mass.components(4).mass_kg                     8                        kg           Mass: Fuel + tank (full)
+  ... 110 more (mr001Status('list'))
+.
+Done test_mr001
+__________
+
+Running test_shift_schedule
+..[Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.] 
+[> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ay_limit/feasible (line 82)
+In solve_ay_limit (line 60)
+In build_ggv (line 77)
+In runEvent (line 64)
+In test_shift_schedule>testAccelerationChargesEachUpshiftOnce (line 60)]
+
+================================================================================
+Verification failed in test_shift_schedule/testAccelerationChargesEachUpshiftOnce.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyGreaterThan failed.
+    --> The value must be greater than the minimum value.
+    
+    Actual Value:
+       0.084805198904957
+    Minimum Value (Exclusive):
+       0.096000000000000
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\lapsim\test_shift_schedule.m (testAccelerationChargesEachUpshiftOnce) at 71
+================================================================================
+.
+Done test_shift_schedule
+__________
+
+Running test_solver_physics
+.......... .......... .[Warning: Wheelbase 1.520 m is below the FSAE minimum of 1.525 m (rule V.1.2). The default comes from the suspension hardpoints' wheel centres -- move the rear pickups back (or the
+front forward) by at least 5 mm. Shown once per session.] 
+[> In build_vehicle (line 104)
+In test_solver_physics>testSuspensionExportImport (line 265)]
+[Warning: The export flags its damper installation as invalid (damper extends in bump): LLTD_front and roll_gradient_deg_per_g were NOT imported.] 
+[> In import_susp_sim_export (line 66)
+In test_solver_physics>testSuspensionExportImport (line 277)]
+.....import_gps_track: 201 raw points (200 m) -> 201 resampled nodes (200 m), ds=1.00 m, smoothing cutoff 26.3 m
+  curvature range: [-0.0000, -0.0000] 1/m  (min radius seen: none (straight))
+.... ....
+Done test_solver_physics
+__________
+
+Running test_driveline
+...
+Done test_driveline
+__________
+
+Running test_suite_merge
+......
+Done test_suite_merge
+__________
+
+Running test_everything
+....
+Done test_everything
+__________
+
+Failure Summary:
+
+     Name                                                        Failed  Incomplete  Reason(s)
+    =========================================================================================================
+     test_shift_schedule/testAccelerationChargesEachUpshiftOnce    X                 Failed by verification.
+Wrote C:\Users\yoges\Documents\FSAE_SimSuite\tests\results\mr001_tests.txt: 52 passed, 1 failed

@@ -1,0 +1,27 @@
+FF 0.447: 7-DOF 72.634  QSS 66.707 | steer max 21.8 deg, saturated 95.2 % of time | e_lat rms 0.402 max 1.120 m | beta max 7.1 | alphaF/alphaR p95 0.0 / 0.0 deg
+                           usedMex: 0
+                  maxYawRate_degps: 115.8901
+                   maxSideslip_deg: 7.0668
+                       maxRoll_deg: 0.6283
+                      maxPitch_deg: 0.6322
+                          offTrack: 0
+                    pathErrorRms_m: 0.4017
+                    maxPathError_m: 1.1202
+                      maxSteer_deg: 21.7720
+                  steerExceedsRack: 0
+                rackSteerLimit_deg: 21.7720
+                             steps: 36682
+                                dt: 0.0020
+                        qssLapTime: 66.7070
+                       speedMargin: 0.9850
+                         thermalOn: 0
+                        tyreTopt_C: 75
+               driverPreviewTime_s: 0.2500
+             driverReactionDelay_s: 0.0400
+          driverSteerRateMax_degps: 1000
+    driverRoadWheelRateLimit_degps: 100.7964
+                       driverSkill: 1
+                        tyreTmax_C: 25
+                        tyreTend_C: [25 25 25 25]
+
+  speed deficit vs QSS: mean 1.07 m/s; at steer-saturated samples 1.10 m/s

@@ -1,0 +1,22 @@
+MR005-F package R2 from frame_final_C, 05-Nov-2026 06:36:06
+MR005-F with its frame: 325.0 kg (tubes 39.56 + gussets 1.0), K 1164 N m/deg -> 346.74 FS points [31.13 49.99 72.2 193.4], times [3.8964 4.6781 65.447 68.897], bars [481 31]
+FS T 3.2.1: 37 of 37 rule-class members pass
+tabs: 26 of 36 in the 17.1-23 mm window (engine / diff use plates)
+     loadPoint          hostMember          hostOD_mm    holeToCentreline_mm    tab_mm    inWindow_17p1_23    toJunction_mm    Fmax_N
+    ___________    _____________________    _________    ___________________    ______    ________________    _____________    ______
+
+    {'FUFAI_L'}    {'FUFAI post_L'     }       25               35.7             23.2          false                 59         1207 
+    {'FUFAI_R'}    {'FUFAI post_R'     }       25               35.7             23.2          false               58.9         1207 
+    {'RURAI_L'}    {'rear post_L'      }       25               35.7             23.2          false              197.2         1423 
+    {'RURAI_R'}    {'rear post_R'      }       25               35.7             23.2          false              197.2         1423 
+    {'RTLI_L' }    {'toe-link post_L'  }       16               38.4             30.4          false                  0          288 
+    {'RTLI_R' }    {'toe-link post_R'  }       16               38.4             30.4          false              128.2          288 
+    {'RBCP_L' }    {'rear upper rail_L'}       30               43.6             25.7          false                  0         5118 
+    {'RBCP_R' }    {'rear upper rail_R'}       30               43.6             25.7          false                  0         5118 
+    {'RDCP_L' }    {'rear upper rail_L'}       30               31.2             14.5          false                  0         2862 
+    {'RDCP_R' }    {'rear upper rail_R'}       30               31.2             14.5          false                  0         2862 
+
+frame rules: 0 of 55 rows fail
+front corner gMax 8.53e-14, actuation gMax 0
+rear corner gMax 1.03e-08, actuation gMax 0
+PACKAGE DONE 05-Nov-2026 06:49:43

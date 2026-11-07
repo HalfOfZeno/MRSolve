@@ -1,0 +1,10 @@
+MR005-F K test: front solve_front_final.mat, K 1290, 05-Nov-2026 05:56:14
+  [qss] Acceleration QSS 3.906 s, 7-DOF 3.986 s (99 s)
+  [qss] Skidpad      QSS 4.686 s, 7-DOF 5.044 s (99 s)
+  [qss] Autocross    QSS 65.573 s, 7-DOF 72.508 s (156 s)
+K 1290 bars qss [393.8 0]: QSS 343.38 pts | 7-DOF 211.61 pts
+  [mmm] Acceleration QSS 3.906 s, 7-DOF 3.986 s (102 s)
+  [mmm] Skidpad      QSS 4.686 s, 7-DOF 5.044 s (115 s)
+  [mmm] Autocross    QSS 65.573 s, 7-DOF 72.508 s (163 s)
+K 1290 bars mmm [393.8 0]: QSS 343.38 pts | 7-DOF 211.61 pts
+KTEST DONE 05-Nov-2026 06:21:58

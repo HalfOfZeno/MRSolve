@@ -1,0 +1,75 @@
+MR005 front solve, seed generic, nStarts 8, wheelbase 1595.3 (rear seed moved +45.3 mm), 04-Nov-2026 14:58:39
+51 frame tubes in the clearance set; spring catalogue [250 300 350 400 450 500 550 600 650 700 750] lb/in
+    {'bumpSteer'}    {'rollCamber'}    {'rcHeight'}    {'rcMigration'}    {'anti'}    {'kpi'}    {'scrub'}    {'caster'}    {'trail'}    {'ackermann'}
+    {[        1]}    {[         1]}    {[       1]}    {[          0]}    {[   0]}    {[  0]}    {[    0]}    {[     0]}    {[    0]}    {[        0]}
+
+front    stage  1  bumpSteer         0.0109   error 0.0109
+  [15:15:20] front    stage  1  bumpSteer         0.0109   error 0.0109
+front    stage  2  rollCamber        0.5643   error 0.5643
+  [15:30:04] front    stage  2  rollCamber        0.5643   error 0.5643
+front    stage  3  rcHeight        166.3079   error 91.3079
+  [15:44:03] front    stage  3  rcHeight        166.3079   error 91.3079
+front    stage  4  rcMigration      24.4188   error 24.4188
+  [15:56:23] front    stage  4  rcMigration      24.4188   error 24.4188
+front    stage  5  anti             20.0526   error 0.0000
+  [15:58:30] front    stage  5  anti             20.0526   error 0.0000
+front    stage  6  kpi               8.0003   error 0.0003
+  [15:58:33] front    stage  6  kpi               8.0003   error 0.0003
+front    stage  7  scrub            31.8187   error 11.8187
+  [16:09:27] front    stage  7  scrub            31.8187   error 11.8187
+front    stage  8  caster            5.1945   error 0.0000
+  [16:11:29] front    stage  8  caster            5.1945   error 0.0000
+front    stage  9  trail            56.3942   error 36.3942
+  [16:22:11] front    stage  9  trail            56.3942   error 36.3942
+front    stage 10  ackermann       -13.8462   error 63.8462
+  [16:32:11] front    stage 10  ackermann       -13.8462   error 63.8462
+  [16:32:11] front joint polish of the kinematic targets
+front    polish   rcMigration, anti, kpi, scrub, trail, ackermann traded (bumpSteer, rollCamber, rcHeight, caster kept): objective 1734.444 -> 1734.444 (kept)
+  [16:33:05] front    polish   rcMigration, anti, kpi, scrub, trail, ackermann traded (bumpSteer, rollCamber, rcHeight, caster kept): objective 1734.444 -> 1734.444 (kept)
+front act stage  1  motionRatio       0.6167   error 0.0002
+  [16:44:25] front act stage  1  motionRatio       0.6167   error 0.0002
+front act stage  2  progression       1.0500   error 0.0000
+  [16:45:25] front act stage  2  progression       1.0500   error 0.0000
+  [16:45:25] front ranked optimizer done in 6400 s: feasible (max constraint 4.71e-05)
+FRONT done in 6401 s: feasible 1 gMax 4.71e-05
+  1ž10 struct array with fields:
+
+    metric
+    value
+    error
+    target
+    type
+    tol
+    held
+
+  1ž2 struct array with fields:
+
+    metric
+    value
+    error
+    target
+    type
+    tol
+    held
+
+rcHeight           seed   119.3118  solved   168.2859
+rcMigration        seed    24.8507  solved    25.9671
+camberGain         seed    -0.0369  solved    -0.0369
+rollCamber         seed     0.5976  solved     0.5974
+bumpSteer          seed     0.0880  solved     0.0908
+heaveCamber        seed     0.9380  solved     0.9385
+caster             seed    12.5425  solved     5.4972
+kpi                seed     7.9670  solved     8.2503
+scrub              seed    20.8431  solved    32.8187
+trail              seed    47.5089  solved    57.3942
+anti               seed    32.2074  solved    19.0000
+kingpinLength      seed   225.6241  solved   253.0119
+ackermann          seed    99.7624  solved   -13.8462
+outerLock          seed    21.7841  solved    22.4087
+innerLock          seed    31.6645  solved    21.2590
+tyreClearance      seed     5.0000  solved     5.0000
+groundClearance    seed   158.3953  solved   126.8232
+toeLinkRatio       seed     0.6176  solved     0.5655
+toeLinkCapRatio    seed     3.2061  solved     4.1659
+actuation: MR 0.610 prog 1.050, transmission angle min 40.2 deg, tube clearance g -0.3 mm, max g 0
+S2 DONE 04-Nov-2026 16:45:25

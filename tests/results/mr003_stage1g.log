@@ -1,0 +1,5 @@
+trimmed to frontFrac >= 0.36: 70 fit + 21 hold-out samples
+hold-out R2 quadratic [0.963 0.703 0.97] | GP [0.963 0.922 0.98]
+using the GP surrogate
+MR003 stage 1g start 03-Nov-2026 10:38:53; calibrated surface R2 hold-out [0.963 0.9225 0.9797] rmse [3.2 9.39 3.01]
+MR002E (calibrated, own best ARB per config [700 0;306 250;438 250]): [457.48 407.3 499.36] mean 454.71

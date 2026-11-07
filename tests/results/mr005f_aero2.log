@@ -1,0 +1,6 @@
+aero re-check start 05-Nov-2026 01:00:48
+ClA 4.55: 336.12 FS pts (coarse 336.12 / fine 203.02, used coarse) [3.8846 4.7122 65.873 69.437] (625 s)
+ClA 5.00: 341.76 FS pts (coarse 341.76 / fine 322.83, used coarse) [3.8956 4.6917 65.641 69.151] (547 s)
+ClA 5.45: 347.24 FS pts (coarse 347.24 / fine 326.87, used coarse) [3.9063 4.6716 65.416 68.877] (547 s)
+AERO TARGET (best bars): ClA 5.45 m^2 -> 347.24 pts
+AERO2 DONE 05-Nov-2026 01:30:21

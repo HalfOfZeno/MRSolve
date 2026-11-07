@@ -1,0 +1,10 @@
+MODE ksweep  accepted car: front 38.6 %  h_cg 317.7 mm  times [3.7325 4.7762 67.846 70.923]
+Kc    900 N m/deg  LLTD_front(derived) 0.5272  Kf 1177 Kr 751  LLTD_rigid 0.6104  Kc/(Kf+Kr) 0.47  times [3.7325 4.8077 68.108 71.285]
+Kc   1200 N m/deg  LLTD_front(derived) 0.5423  Kf 1177 Kr 751  LLTD_rigid 0.6104  Kc/(Kf+Kr) 0.62  times [3.7325 4.8003 68.037 71.203]
+Kc   1600 N m/deg  LLTD_front(derived) 0.5555  Kf 1177 Kr 751  LLTD_rigid 0.6104  Kc/(Kf+Kr) 0.83  times [3.7325 4.794 67.98 71.134]
+Kc   2302 N m/deg  LLTD_front(derived) 0.5695  Kf 1177 Kr 751  LLTD_rigid 0.6104  Kc/(Kf+Kr) 1.19  times [3.7325 4.7874 67.921 71.065]
+Kc   3000 N m/deg  LLTD_front(derived) 0.5777  Kf 1177 Kr 751  LLTD_rigid 0.6104  Kc/(Kf+Kr) 1.56  times [3.7325 4.7835 67.889 71.012]
+Kc   4000 N m/deg  LLTD_front(derived) 0.5851  Kf 1177 Kr 751  LLTD_rigid 0.6104  Kc/(Kf+Kr) 2.07  times [3.7325 4.7801 67.861 70.978]
+Kc   6000 N m/deg  LLTD_front(derived) 0.5929  Kf 1177 Kr 751  LLTD_rigid 0.6104  Kc/(Kf+Kr) 3.11  times [3.7325 4.7767 67.848 70.951]
+Kc    Inf N m/deg  LLTD_front(derived) 0.6104  Kf 1177 Kr 751  LLTD_rigid 0.6104  Kc/(Kf+Kr) Inf  times [3.7325 4.7762 67.846 70.923]
+FINAL ksweep DONE

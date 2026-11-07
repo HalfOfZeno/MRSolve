@@ -1,0 +1,66 @@
+MR005 rear solve, seed generic, nStarts 10, wheelbase 1595.3 (rear seed moved +45.3 mm), 04-Nov-2026 14:58:52
+45 frame tubes in the clearance set; spring catalogue [250 300 350 400 450 500 550 600 650 700 750] lb/in
+    {'bumpSteer'}    {'rollCamber'}    {'rcHeight'}    {'rcMigration'}    {'anti'}    {'kpi'}    {'scrub'}
+    {[        1]}    {[         1]}    {[       1]}    {[          0]}    {[   0]}    {[  0]}    {[    0]}
+
+rear     stage  1  bumpSteer         0.0005   error 0.0005
+  [15:09:30] rear     stage  1  bumpSteer         0.0005   error 0.0005
+rear     stage  2  rollCamber        0.5779   error 0.5779
+  [15:16:32] rear     stage  2  rollCamber        0.5779   error 0.5779
+rear     stage  3  rcHeight         93.8864   error 0.0000
+  [15:17:16] rear     stage  3  rcHeight         93.8864   error 0.0000
+rear     stage  4  rcMigration      24.7719   error 24.7719
+  [15:27:29] rear     stage  4  rcMigration      24.7719   error 24.7719
+rear     stage  5  anti             15.6629   error 0.0000
+  [15:28:12] rear     stage  5  anti             15.6629   error 0.0000
+rear     stage  6  kpi               6.6615   error 0.0000
+  [15:28:12] rear     stage  6  kpi               6.6615   error 0.0000
+rear     stage  7  scrub             0.0044   error 0.0000
+  [15:28:12] rear     stage  7  scrub             0.0044   error 0.0000
+  [15:28:12] rear joint polish of the kinematic targets
+rear     polish   rcMigration traded (bumpSteer, rollCamber, rcHeight, anti, kpi, scrub kept): objective 6.953 -> 6.575 (improved)
+  [15:29:17] rear     polish   rcMigration traded (bumpSteer, rollCamber, rcHeight, anti, kpi, scrub kept): objective 6.953 -> 6.575 (improved)
+rear act stage  1  motionRatio       0.8868   error 0.0000
+  [15:36:38] rear act stage  1  motionRatio       0.8868   error 0.0000
+rear act stage  2  progression       1.0500   error 0.0000
+  [15:38:37] rear act stage  2  progression       1.0500   error 0.0000
+  [15:38:37] rear ranked optimizer done in 2381 s: feasible (max constraint 7.72e-09)
+REAR done in 2382 s: feasible 1 gMax 7.72e-09
+  1ž7 struct array with fields:
+
+    metric
+    value
+    error
+    target
+    type
+    tol
+    held
+
+  1ž2 struct array with fields:
+
+    metric
+    value
+    error
+    target
+    type
+    tol
+    held
+
+rcHeight           seed    62.5904  solved    53.3779
+rcMigration        seed    28.2942  solved    25.6417
+camberGain         seed    -0.0387  solved    -0.0381
+rollCamber         seed     0.5910  solved     0.5973
+bumpSteer          seed     0.0054  solved     0.0205
+heaveCamber        seed     0.9866  solved     0.9928
+caster             seed     0.0000  solved     0.0000
+kpi                seed     2.7787  solved     6.4435
+scrub              seed     9.0907  solved    -1.0000
+trail              seed   -60.0000  solved   -60.0000
+anti               seed    15.2679  solved    21.1869
+kingpinLength      seed   188.7795  solved   169.8413
+tyreClearance      seed     7.1743  solved     6.0199
+groundClearance    seed   140.5477  solved   165.7999
+toeLinkRatio       seed     0.8603  solved     0.5996
+toeLinkCapRatio    seed     2.2686  solved     3.3082
+actuation: MR 0.886 prog 1.050, transmission angle min 40.1 deg, tube clearance g -1.0 mm, max g 0
+S2 DONE 04-Nov-2026 15:38:38

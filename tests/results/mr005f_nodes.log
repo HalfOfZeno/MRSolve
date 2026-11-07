@@ -1,0 +1,45 @@
+MR005-F nodes start 05-Nov-2026 03:23:51
+             node_mm               outOfPlaneMember      angle_deg
+    __________________________    ___________________    _________
+
+    -427.3       190     493.3    {'bulkhead side_L'}      84.1   
+     361.4     191.5       412    {'Front Hoop'     }      84.1   
+      -107     190.6     460.3    {'FUFAI post_L'   }      84.1   
+    -304.7     190.2     480.7    {'rack post_L'    }      84.1   
+
+picked front as solved: tube clearance g -0.3 mm, node window g 175.5 mm, max g 175 (44 tubes, 4 nodes)
+front act stage  1  motionRatio       0.6063   error 0.0106
+  [03:39:56] front act stage  1  motionRatio       0.6063   error 0.0106
+front act stage  2  progression       1.0709   error 0.0209
+  [03:56:18] front act stage  2  progression       1.0709   error 0.0209
+  [03:56:18] front ranked optimizer done in 1901 s: INFEASIBLE (max constraint 175)
+[N] feasible 0 gMax 175 | MR 0.606 prog 1.071 | tube g -1.0 node g 175.5 | pivot [-4.3 167.2 417.5] damper eye [13.7 30 417.3]
+  1ž2 struct array with fields:
+
+    metric
+    value
+    error
+    target
+    type
+    tol
+    held
+
+  INFEASIBLE [N]
+front act stage  1  motionRatio       0.6168   error 0.0001
+  [03:58:17] front act stage  1  motionRatio       0.6168   error 0.0001
+front act stage  2  progression       1.0500   error 0.0000
+  [03:59:31] front act stage  2  progression       1.0500   error 0.0000
+  [03:59:31] front ranked optimizer done in 193 s: feasible (max constraint 9.03e-07)
+[C] feasible 1 gMax 9.03e-07 | MR 0.608 prog 1.050 | tube g -0.1 node g -1.0 | pivot [-3.4 166.4 417.4] damper eye [13.2 30 416.8]
+  1ž2 struct array with fields:
+
+    metric
+    value
+    error
+    target
+    type
+    tol
+    held
+
+solve_front_final.mat rewritten (mode C)
+NODES DONE 05-Nov-2026 03:59:32

@@ -1,0 +1,109 @@
+Running test_cad_viewer
+.
+================================================================================
+Verification failed in test_cad_viewer/testPoseCarZeroAndTravel.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+            Index    Actual    Expected    Error    RelativeError    AbsoluteTolerance
+            _____    ______    ________    _____    _____________    _________________
+                                                                                      
+              1       -40         40        -80          -2                1e-06      
+    
+    Actual Value:
+       1.0e+02 *
+    
+      -0.400000000000000   6.100000000000000   2.286000000000001
+    Expected Value:
+       1.0e+02 *
+    
+       0.400000000000000   6.100000000000000   2.286000000000000
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\viz\test_cad_viewer.m (testPoseCarZeroAndTravel) at 31
+================================================================================
+
+================================================================================
+Verification failed in test_cad_viewer/testPoseCarZeroAndTravel.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+            Index    Actual    Expected    Error    RelativeError    AbsoluteTolerance
+            _____    ______    ________    _____    _____________    _________________
+                                                                                      
+              1       -40         40        -80          -2                1e-06      
+    
+    Actual Value:
+       1.0e+02 *
+    
+      -0.400000000000000  -6.100000000000000   2.286000000000001
+    Expected Value:
+       1.0e+02 *
+    
+       0.400000000000000  -6.100000000000000   2.286000000000000
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\viz\test_cad_viewer.m (testPoseCarZeroAndTravel) at 32
+================================================================================
+..[Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).] 
+[> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In maneuverStepSteer (line 28)
+In animateEvent (line 56)
+In test_cad_viewer>testAnimateStepSteerHeadless (line 52)]
+[Warning: ep.redline_rpm (15500) exceeds the dyno curve's max RPM (14400): the top of the operating range this simulation actually uses is a CLAMPED extrapolation, not measured
+data (this warning fires once per MATLAB session).] 
+[> In cbr600rr_torque_unrestricted (line 68)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In maneuverStepSteer (line 28)
+In animateEvent (line 56)
+In test_cad_viewer>testAnimateStepSteerHeadless (line 52)]
+
+================================================================================
+Error occurred in test_cad_viewer/testAnimateStepSteerHeadless and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:maxrhs'
+    --------------
+    Error Details:
+    --------------
+    Error using isempty
+    Too many input arguments.
+    
+    Error in getfield_or (line 10)
+    if isstruct(s) && isfield(s, field) && ~isempty(s.(field))
+    
+    Error in cadViewer (line 60)
+    show = getfield_or(opts, 'show', {'forces', 'gripUse', 'rollCentre'});
+    
+    Error in animateEvent (line 86)
+    H = cadViewer(axCar, car, struct('show', show, 'title', name));
+    
+    Error in test_cad_viewer>testAnimateStepSteerHeadless (line 52)
+    out = animateEvent(car, 'stepSteer', struct('headless', true, 'fps', 5, 'maxFrames', 10, 'show', {{'gripUse', 'forces'}}));
+================================================================================
+..
+Done test_cad_viewer
+__________
+
+Failure Summary:
+
+     Name                                          Failed  Incomplete  Reason(s)
+    ===========================================================================================
+     test_cad_viewer/testPoseCarZeroAndTravel        X                 Failed by verification.
+    -------------------------------------------------------------------------------------------
+     test_cad_viewer/testAnimateStepSteerHeadless    X         X       Errored.
+Wrote C:\Users\yoges\Documents\FSAE_SimSuite\tests\results\cad.txt: 3 passed, 2 failed

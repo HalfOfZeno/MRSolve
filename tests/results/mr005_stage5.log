@@ -1,0 +1,33 @@
+MR005 stage 5 start 04-Nov-2026 17:41:52
+MR002E: fuel 3.034 kg (4.07 L) over 22 laps, EF 6.92e+06 -> FS points 411.42 [34.13 50.49 73.69 196.5 56.63]
+MR005 baseline (13/52, final 4.000): fuel 3.078 kg, FS 387.28 [31.5 48.03 69.62 187 51.16]
+Starting parallel pool (parpool) using the 'Processes' profile ...
+04-Nov-2026 17:52:52: Job Queued. Waiting for parallel pool job with ID 2 to start ...
+Connected to parallel pool with 3 workers.
+  13/44 (3.385): FS 382.96 [27.8 48.03 67.56 185.4 54.21] fuel 3.003 kg
+  13/46 (3.538): FS 383.82 [28.96 48.03 68.24 186 52.59] fuel 3.041 kg
+  13/48 (3.692): FS 385.01 [30.03 48.03 68.87 186.4 51.69] fuel 3.063 kg
+  13/50 (3.846): FS 386.58 [30.83 48.03 69.3 186.8 51.61] fuel 3.068 kg
+  13/52 (4.000): FS 387.28 [31.5 48.03 69.62 187 51.16] fuel 3.078 kg
+  13/54 (4.154): FS 387.37 [31.63 48.03 69.7 187 51.02] fuel 3.082 kg
+  13/58 (4.462): FS 385.86 [31.21 48.03 69.52 186.5 50.57] fuel 3.087 kg
+  13/56 (4.308): FS 386.24 [31.43 48.03 69.54 186.7 50.54] fuel 3.089 kg
+  13/53 (4.077): FS 387.17
+  13/55 (4.231): FS 386.81
+                           check                           value      limit      margin    pass 
+    ___________________________________________________    ______    ________    ______    _____
+
+    {'Chain wrap on the 13T sprocket'                 }    118.01    {'120' }     0.75     false
+    {'Sprocket ODs clear'                             }    22.685    {'15'  }        3     true 
+    {'Chain centre distance (max)'                    }     200.7    {'1270'}        3     true 
+    {'Diff sprocket above the rear-post lower lateral'}    19.356    {'15'  }        3     true 
+    {'Diff sprocket above the ground'                 }    114.76    {'NaN' }        0     true 
+
+  Endurance limit 11500 rpm: FS 393.91 [31.63 48.03 69.7 181.3 63.22] fuel 2.798 kg, end total 1538.2 s
+  Endurance limit 10500 rpm: FS 400.44 [31.63 48.03 69.7 177.4 73.71] fuel 2.583 kg, end total 1545.7 s
+  Endurance limit 12500 rpm: FS 391.88 [31.63 48.03 69.7 184.6 57.92] fuel 2.923 kg, end total 1532.0 s
+  Endurance limit 14400 rpm: FS 387.37 [31.63 48.03 69.7 187 51.02] fuel 3.082 kg, end total 1527.6 s
+  Endurance limit 13500 rpm: FS 389.46 [31.63 48.03 69.7 186.2 53.92] fuel 3.015 kg, end total 1529.1 s
+
+BEST: 13/54 (final 4.154), Endurance rev limit 10500 rpm -> FS 400.44 (MR005 baseline 387.28, MR002E 411.42)
+STAGE5 DONE 04-Nov-2026 17:56:52

@@ -1,0 +1,4 @@
+MR002F rear local re-solve, nStarts 10, 05-Nov-2026 08:18:54
+fundamentals removed: chassis.cornerBoxFront_mm; chassis.cornerBoxRear_mm; chassis.pickupStandoff_mm [12 25] -> [15 40] (suite default, car/carToVp)
+USIS band [351.1 399.7], base band [82.7 200], tab [17.1 23]
+MR002E corner under the new constraints: gMax 1.11

@@ -1,0 +1,25 @@
+MR004 pipeline: carMR004, bump-steer-first front, rear actuation on tubes, mount synthesis, rev E CAD macros
+
+- car/carMR004.m: MR003 v3 stations as the seed; MM-5 tab window 17.1..23; front bump steer ranked first and
+  held in the polish; rear rocker under the rear upper rail, rear damper eye under a rear damper bridge (engine
+  envelope + diff keep-outs, 100 mm lever cap); FLFAI on its post (lower.mf at or above the lower FBHS rail);
+  diff chain pull into the rear-post nodes; built-up unsprung model; optimiser frame mass / K from MR004_frame.mat;
+  variant 'heel' (FLFAI behind the pedal box, tied by a heel lateral)
+- opt/ranked: rankedTargets frontBumpSteerFirst / holdBumpSteer; rankedActuationVariables per-point X / Y bands;
+  evaluateCornerR + rankedParams lowerMfFloorLine constraint
+- opt/optimizeFrameMembers.m: no-pass handling (strongest tube, stuck list), brace-or-upsize mount synthesis
+  (ground structure of braces / pickup laterals in frame planes, pedal box + T.1.2 template + engine / diff /
+  chain / half-shaft keep-outs, >= 25 deg weld angles), tier-1 tubes only, size-set selection by drop-and-resize
+  (<= 6 sizes, drops cheaper than 0.25 pt taken), two-tier allowables (recurring lap-sim cases 180 / 1.5 =
+  fatigue, rare bump / curb cases 180 / 1.15), mount flags, report filtering
+- structure: frameMacroModel rear damper bridge, diff-to-nodes, rev E toe-link post; frameLoadCasesFE case kind
+  and the diff split by height
+- cad/exportFrameVariables.m: rear damper bridge, diff nodes, RBCP / RDCP tab feet on the rear tubes
+- cad/MR004_build_car_E.bas + MR004_weldment_E.bas: frame sketches per optimised tube size (SKU variables),
+  mount braces, rear damper bridge, FLFAI post, toe-link post on the USIS, packaging; profiles per size
+- lapsim/transient/steadyStateTurn.m: unsprung masses at their own balance in the 36-state trim (the trim steer
+  was 8 % high with zu held at 0; the yaw gain r/delta already matched the 28-state model to 0.1 %)
+- tests/dev: MR004 stage 2 / 3 / 4 / 5 scripts, frame dry run, transient check, background runner, chain A
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BF8X3kXig5gkDs6z8hGp1h

@@ -1,0 +1,12 @@
+MR005-F: bands-first front, pickup-node mounts, aero pickups, FS aero box, axis slide, R1 release
+
+- rankedTargets: car.design.bandsFirst ranks RC/trail/Ackermann/KPI/scrub/caster/anti ahead of roll camber (design A front RC 169 mm came from roll camber first)
+- optimizeFrameMembers: brace adoption ranks stuck count, then total overload, then points (old rule rejected every brace); forced pickup-node mounts for engine bosses, rockers, dampers; engine-boss tubes exempt from the engine bounding box; braces may land on load-point feet; loaded hosts removable once braced (opts.topologyLoaded)
+- rules/frameViewTriangulation: FS T 1.1.11 / T 3.11.5 member-level planar truss null-space test
+- structure/aeroMountLoads + frameMacroModel AFWU/AFWL/ARWU/ARWL load points + frameLoadCasesFE: wing downforce and drag at the aero pickups at each case speed
+- aero/designAero: FS 2027 T 8.2 box (rear wing to the outer tyre faces between 700 and 1100 mm)
+- chassis/slideFrontLegs: slide FUFAI/FLFAI along their hinge axes onto one post (kinematics invariant)
+- dev_mr005f_* scripts: front re-solve, frame, package, final chain, adjustability, torsion test; R1 package (stations + primary structure)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BF8X3k683U4b9FE3qWtaVc

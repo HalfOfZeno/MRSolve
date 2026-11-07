@@ -1,0 +1,23 @@
+pedal box env [-407 -37;-140 140;140 390]; bulkhead X -300.0 -> -444.6 (FS T 3.20.1: pedals >= 25 mm behind)
+MR002F front local re-solve, nStarts 5, 05-Nov-2026 08:22:50
+fundamentals removed: chassis.cornerBoxFront_mm; chassis.cornerBoxRear_mm; chassis.pickupStandoff_mm [12 25] -> [15 40] (suite default, car/carToVp)
+USIS band [351.1 399.7], base band [82.7 200], tab [17.1 23]
+MR002E corner under the new constraints: gMax 2.96e-05
+front    stage  1  rollCamber        0.5602   error 0.5602
+  [08:37:57] front    stage  1  rollCamber        0.5602   error 0.5602
+front    stage  2  rcHeight         48.4057   error 0.0000
+  [08:40:49] front    stage  2  rcHeight         48.4057   error 0.0000
+front    stage  3  bumpSteer         0.0003   error 0.0003
+  [08:56:21] front    stage  3  bumpSteer         0.0003   error 0.0003
+front    stage  4  rcMigration      24.2176   error 24.2176
+  [09:14:31] front    stage  4  rcMigration      24.2176   error 24.2176
+front    stage  5  anti             26.7745   error 0.0000
+  [09:14:31] front    stage  5  anti             26.7745   error 0.0000
+front    stage  6  kpi               7.9645   error 0.0000
+  [09:14:43] front    stage  6  kpi               7.9645   error 0.0000
+front    stage  7  scrub            19.7689   error 0.0000
+  [09:16:49] front    stage  7  scrub            19.7689   error 0.0000
+front    stage  8  caster            2.9983   error 0.0017
+  [09:16:55] front    stage  8  caster            2.9983   error 0.0017
+front    stage  9  trail            18.9543   error 0.0000
+  [09:19:08] front    stage  9  trail            18.9543   error 0.0000

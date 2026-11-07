@@ -1,0 +1,11 @@
+FSAE_SimSuite tests  2026-10-25 18:57:04  (50.3 s)
+PASSED 7  FAILED 0  INCOMPLETE 0  of 7
+
+All tests:
+true      4.87s  test_shift_schedule/testScheduleIsMonotoneAndLegal
+true      0.40s  test_shift_schedule/testHysteresisHoldsTheGear
+true      6.63s  test_shift_schedule/testAccelerationChargesEachUpshiftOnce
+true      0.16s  test_compliance/testManualDefaultIsByteIdentical
+true      1.09s  test_compliance/testDerivedComplianceIsPhysical
+true      0.43s  test_compliance/testFrameTwistSplitsTheRoll
+true     33.66s  test_compliance/testChassisStagePicksAndPricesStiffness

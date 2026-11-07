@@ -1,0 +1,12 @@
+MR004 front solve, seed generic (MR003 designed geometry (front_generic + rear_generic), 2026-11-04 07:59), variant 'heel', nStarts 12, 04-Nov-2026 08:19:43
+     upper_mr: [2ž3 double]
+     lower_mr: [2ž3 double]
+     upper_mf: [2ž3 double]
+     lower_mf: [2ž3 double]
+    tie_inner: [2ž3 double]
+
+    {'bumpSteer'}    {'rollCamber'}    {'rcHeight'}    {'rcMigration'}    {'anti'}    {'kpi'}    {'scrub'}    {'caster'}    {'trail'}    {'ackermann'}
+    {[        1]}    {[         1]}    {[       1]}    {[          0]}    {[   0]}    {[  0]}    {[    0]}    {[     0]}    {[    0]}    {[        0]}
+
+front    stage  1  bumpSteer         6.3450   error 6.3450
+  [08:33:30] front    stage  1  bumpSteer         6.3450   error 6.3450

@@ -1,0 +1,7 @@
+MR005 bench MR003 start 04-Nov-2026 14:07:55
+MR003 as designed (its own package): 353.40 FS points, 315.0 kg (414 s)
+MR003 + unsprung model (real tyre): 340.94 FS points, 321.9 kg
+  kerb strike 25 mm x 1.0 m at 18.4 m/s: vertical factor F 3.18 / R 2.79, curb lateral 1.69 g (24 s)
+  frame (imperial, <= 6 SKUs): 42.64 kg tubes (MR003 sizes 32.91), K 1202 N m/deg, 6 SKUs, stuck 12 Main Hoop, FBHS lower, FBHS upper, SIS lower, rear post, rear lower rail, rear diagonal, toe-link post, engine mount A, engine mount B, engine mount C, engine mount D -> 332.66 FS points (416 s)
+MR003 LIKE-FOR-LIKE (unsprung model + own frame by the MR005 method): 332.66 FS points, 331.6 kg car, 42.64 kg tubes, K 1202, stuck 12
+BENCH MR003 DONE 04-Nov-2026 14:53:03

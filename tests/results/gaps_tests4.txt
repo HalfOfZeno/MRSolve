@@ -1,0 +1,33 @@
+FSAE_SimSuite tests  2026-10-26 00:01:50  (137.4 s)
+PASSED 5  FAILED 1  INCOMPLETE 0  of 6
+
+--- test_everything/testDimensionsStageResizesTheCar
+Verification failed in test_everything/testDimensionsStageResizesTheCar.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+            Actual    Expected          Error             RelativeError       AbsoluteTolerance
+            ______    ________    _________________    ___________________    _________________
+                                                                                               
+             1600       1640      -40.0000000000002    -0.0243902439024392          1e-09      
+    
+    Actual Value:
+            1600
+    Expected Value:
+         1.640000000000000e+03
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\opt\test_everything.m (testDimensionsStageResizesTheCar) at 119
+
+All tests:
+true      5.53s  test_everything/testCatalogueResolvesOnTheCar
+true     30.97s  test_everything/testSteeringAndBrakesStages
+true     46.13s  test_everything/testAeroStageStaysInTheBoxAndOnTheDragRule
+true     13.74s  test_everything/testGroupHoldSkipsTheStage
+false    24.78s  test_everything/testDimensionsStageResizesTheCar
+true     12.31s  test_everything/testTransientGateAcceptsTheSameCar

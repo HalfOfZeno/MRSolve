@@ -1,0 +1,35 @@
+[Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).] 
+[> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In transientCompile (line 11)
+In run (line 100)] 
+[Warning: ep.redline_rpm (15500) exceeds the dyno curve's max RPM (14400): the top of the operating range this simulation actually uses is a CLAMPED extrapolation, not measured
+data (this warning fires once per MATLAB session).] 
+[> In cbr600rr_torque_unrestricted (line 68)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In transientCompile (line 11)
+In run (line 100)] 
+Building transientStep_mex (MATLAB Coder)...
+[Warning: File not found or permission denied.] 
+[> In emcBuildLLVMTarget
+In emlcprivate
+In coder.internal.cliapi/GuardedProject/compile
+In coder.internal.compile
+In coder.internal.cli/FoundationSupport/performCompile
+In coder.internal.cliapi/CodegenExtensionDispatcher/dispatchFulfillable
+In coder.internal.cliapi/CodegenExtensionDispatcher/performCompile
+In coder.internal.cliapi/CodegenExtensionDispatcher/dispatch
+In coder.internal/CodegenKernel/invokePhase
+In coder.internal/CodegenKernel/doExecute
+In coder.internal/CodegenKernel/execute
+In coder.internal.cli.invokeDefaultCodegenKernel
+In codegen
+In transientCompile (line 20)
+In run (line 100)] 
+Code generation successful.
+
+[Warning: MEX built but did not verify against the MATLAB version.] 
+[> In transientCompile (line 23)
+In run (line 100)] 

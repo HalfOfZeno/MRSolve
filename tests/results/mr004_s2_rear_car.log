@@ -1,0 +1,82 @@
+MR004 rear solve, seed car (MR004 designed geometry (front_generic + rear_generic), 2026-11-04 09:39), variant '', nStarts 12, 04-Nov-2026 09:45:15
+     upper_mf: [2ž3 double]
+     lower_mf: [2ž3 double]
+     upper_mr: [2ž3 double]
+     lower_mr: [2ž3 double]
+    tie_inner: [2ž3 double]
+
+             pivot: [-35.7000 -28.7000]
+         pivotLine: [1.2058e+03 375.2000 1.7095e+03 573]
+     damperChassis: [-35.7000 -28.7000]
+        damperLine: [1.2058e+03 375.2000 1.7095e+03 573]
+            pivotX: [1.4068e+03 1.6818e+03]
+            pivotY: [-8 8]
+        pivotYLine: [1.2058e+03 301.9971 1.7095e+03 255]
+    damperChassisX: [1.2658e+03 1.6818e+03]
+    damperChassisY: [-8 8]
+       damperYLine: [1.2058e+03 301.9971 1.7095e+03 255]
+
+    {'bumpSteer'}    {'rollCamber'}    {'rcHeight'}    {'rcMigration'}    {'anti'}    {'kpi'}    {'scrub'}
+    {[        1]}    {[         1]}    {[       1]}    {[          0]}    {[   0]}    {[  0]}    {[    0]}
+
+rear     stage  1  bumpSteer         0.0002   error 0.0002
+  [09:52:23] rear     stage  1  bumpSteer         0.0002   error 0.0002
+rear     stage  2  rollCamber        0.5782   error 0.5782
+  [10:00:53] rear     stage  2  rollCamber        0.5782   error 0.5782
+rear     stage  3  rcHeight         59.9487   error 0.0000
+  [10:01:05] rear     stage  3  rcHeight         59.9487   error 0.0000
+rear     stage  4  rcMigration      28.5078   error 28.5078
+  [10:08:52] rear     stage  4  rcMigration      28.5078   error 28.5078
+rear     stage  5  anti             16.5094   error 0.0000
+  [10:08:52] rear     stage  5  anti             16.5094   error 0.0000
+rear     stage  6  kpi               2.7727   error 0.0000
+  [10:08:52] rear     stage  6  kpi               2.7727   error 0.0000
+rear     stage  7  scrub             9.1284   error 0.0000
+  [10:08:52] rear     stage  7  scrub             9.1284   error 0.0000
+  [10:08:52] rear joint polish of the kinematic targets
+rear     polish   rcMigration traded (bumpSteer, rollCamber, rcHeight, anti, kpi, scrub kept): objective 8.127 -> 8.006 (improved)
+  [10:09:29] rear     polish   rcMigration traded (bumpSteer, rollCamber, rcHeight, anti, kpi, scrub kept): objective 8.127 -> 8.006 (improved)
+rear act stage  1  motionRatio       0.9899   error 0.0001
+  [10:20:52] rear act stage  1  motionRatio       0.9899   error 0.0001
+rear act stage  2  progression       1.0500   error 0.0000
+  [10:21:45] rear act stage  2  progression       1.0500   error 0.0000
+  [10:21:45] rear ranked optimizer done in 2188 s: feasible (max constraint 0)
+REAR done in 2188 s: feasible 1 gMax 0.000
+  1ž7 struct array with fields:
+
+    metric
+    value
+    error
+    target
+    type
+    tol
+    held
+
+  1ž2 struct array with fields:
+
+    metric
+    value
+    error
+    target
+    type
+    tol
+    held
+
+rcHeight         seed    49.0032  solved    62.5904
+rcMigration      seed    27.1364  solved    28.2942
+camberGain       seed    -0.0382  solved    -0.0387
+rollCamber       seed     0.5971  solved     0.5910
+bumpSteer        seed     0.0202  solved     0.0054
+heaveCamber      seed     0.9802  solved     0.9866
+caster           seed     0.0000  solved     0.0000
+kpi              seed     3.1550  solved     2.7787
+scrub            seed     7.0285  solved     9.0907
+trail            seed   -60.0000  solved   -60.0000
+anti             seed    14.0010  solved    14.8140
+kingpinLength    seed   163.6656  solved   188.7795
+tyreClearance    seed     5.0000  solved     7.1743
+groundClearance  seed   165.7999  solved   140.5477
+toeLinkRatio     seed     0.5996  solved     0.8603
+toeLinkCapRatio  seed     2.3244  solved     2.3096
+actuation: MR 0.991 prog 1.050, max g 0.000
+S2 DONE 04-Nov-2026 10:21:46

@@ -1,0 +1,115 @@
+Running test_aeroMap
+[Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).] 
+[> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In test_aeroMap>testFlatMapReproducesTheConstants (line 11)]
+[Warning: ep.redline_rpm (15500) exceeds the dyno curve's max RPM (14400): the top of the operating range this simulation actually uses is a CLAMPED extrapolation, not measured
+data (this warning fires once per MATLAB session).] 
+[> In cbr600rr_torque_unrestricted (line 68)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In test_aeroMap>testFlatMapReproducesTheConstants (line 11)]
+....[Warning: Tyre model evaluated outside its validity envelope (camber outside [-6, 6] deg) - inputs were clamped. Shown once per session; see tire_params_mf52.m.] 
+[> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ax_limits/axleCaps (line 168)
+In solve_ax_limits/accelOK (line 185)
+In solve_ax_limits>widenBracket (line 217)
+In solve_ax_limits (line 118)
+In build_ggv (line 80)
+In runEvent (line 64)
+In test_aeroMap>testLapSimRunsWithTheExampleMap (line 65)]
+....
+Done test_aeroMap
+__________
+
+Running test_everything
+....[Warning: Wheelbase 1.500 m is below the FSAE minimum of 1.525 m (rule V.1.2). The default comes from the suspension hardpoints' wheel centres -- move the rear pickups back (or the
+front forward) by at least 25 mm. Shown once per session.] 
+[> In build_vehicle (line 104)
+In checkRules (line 62)
+In stageDimensions (line 52)
+In optimizeEverything>runStage (line 359)
+In optimizeEverything (line 173)
+In test_everything>testDimensionsStageResizesTheCar (line 108)]
+
+================================================================================
+Verification failed in test_everything/testDimensionsStageResizesTheCar.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+            Actual    Expected         Error            RelativeError       AbsoluteTolerance
+            ______    ________    ________________    __________________    _________________
+                                                                                             
+             1640       1600      40.0000000000002    0.0250000000000001          1e-09      
+    
+    Actual Value:
+         1.640000000000000e+03
+    Expected Value:
+            1600
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\opt\test_everything.m (testDimensionsStageResizesTheCar) at 115
+================================================================================
+.
+================================================================================
+Verification failed in test_everything/testTransientGateAcceptsTheSameCar.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> Classes do not match.
+        
+        Actual Class:
+            uint64
+        Expected Class:
+            double
+    
+    Actual Value:
+      uint64
+    
+       0
+    Expected Value:
+         1
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\opt\test_everything.m (testTransientGateAcceptsTheSameCar) at 131
+================================================================================
+
+================================================================================
+Verification failed in test_everything/testTransientGateAcceptsTheSameCar.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThan failed.
+    --> The value must be less than the maximum value.
+    
+    Actual Value:
+      31.046651900000001
+    Maximum Value (Exclusive):
+       6.947453860000000
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\opt\test_everything.m (testTransientGateAcceptsTheSameCar) at 134
+================================================================================
+.
+Done test_everything
+__________
+
+Failure Summary:
+
+     Name                                                Failed  Incomplete  Reason(s)
+    =================================================================================================
+     test_everything/testDimensionsStageResizesTheCar      X                 Failed by verification.
+    -------------------------------------------------------------------------------------------------
+     test_everything/testTransientGateAcceptsTheSameCar    X                 Failed by verification.
+Wrote C:\Users\yoges\Documents\FSAE_SimSuite\tests\results\gaps_tests2.txt: 12 passed, 2 failed

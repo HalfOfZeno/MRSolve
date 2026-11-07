@@ -1,0 +1,165 @@
+MR003 stage 1h start 03-Nov-2026 02:42:04
+smoke: MR002E none best ARB 350 / 312, ay 1.4589 g, 16 MMM evals, 92 s
+smoke: worst 1f sample, none, own ARB: 344.79 pts (1f had 197.8)
+Starting parallel pool (parpool) using the 'Processes' profile ...
+Connected to parallel pool with 6 workers.
+Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In transientBuildModel (line 128)
+In yawMomentDiagram (line 36)
+In bestArbMMM>mmdAy (line 32)
+In bestArbMMM>@(u)mmdAy(c,aF(1)+u(1)*diff(aF),aR(1)+u(2)*diff(aR),mo,V) (line 15)
+In bestArbMMM (line 16)
+In mr003SurrogateEvalArb (line 17)
+In dev_mr003_stage1h>@(x)mr003SurrogateEvalArb(x,base,ctx,cfg,aF,aR) (line 22)
+Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In transientBuildModel (line 128)
+In yawMomentDiagram (line 36)
+In bestArbMMM>mmdAy (line 32)
+In bestArbMMM>@(u)mmdAy(c,aF(1)+u(1)*diff(aF),aR(1)+u(2)*diff(aR),mo,V) (line 15)
+In bestArbMMM (line 16)
+In mr003SurrogateEvalArb (line 17)
+In dev_mr003_stage1h>@(x)mr003SurrogateEvalArb(x,base,ctx,cfg,aF,aR) (line 22)
+Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In transientBuildModel (line 128)
+In yawMomentDiagram (line 36)
+In bestArbMMM>mmdAy (line 32)
+In bestArbMMM>@(u)mmdAy(c,aF(1)+u(1)*diff(aF),aR(1)+u(2)*diff(aR),mo,V) (line 15)
+In bestArbMMM (line 16)
+In mr003SurrogateEvalArb (line 17)
+In dev_mr003_stage1h>@(x)mr003SurrogateEvalArb(x,base,ctx,cfg,aF,aR) (line 22)
+Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In transientBuildModel (line 128)
+In yawMomentDiagram (line 36)
+In bestArbMMM>mmdAy (line 32)
+In bestArbMMM>@(u)mmdAy(c,aF(1)+u(1)*diff(aF),aR(1)+u(2)*diff(aR),mo,V) (line 15)
+In bestArbMMM (line 16)
+In mr003SurrogateEvalArb (line 17)
+In dev_mr003_stage1h>@(x)mr003SurrogateEvalArb(x,base,ctx,cfg,aF,aR) (line 22)
+Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In transientBuildModel (line 128)
+In yawMomentDiagram (line 36)
+In bestArbMMM>mmdAy (line 32)
+In bestArbMMM>@(u)mmdAy(c,aF(1)+u(1)*diff(aF),aR(1)+u(2)*diff(aR),mo,V) (line 15)
+In bestArbMMM (line 16)
+In mr003SurrogateEvalArb (line 17)
+In dev_mr003_stage1h>@(x)mr003SurrogateEvalArb(x,base,ctx,cfg,aF,aR) (line 22)
+Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In transientBuildModel (line 128)
+In yawMomentDiagram (line 36)
+In bestArbMMM>mmdAy (line 32)
+In bestArbMMM>@(u)mmdAy(c,aF(1)+u(1)*diff(aF),aR(1)+u(2)*diff(aR),mo,V) (line 15)
+In bestArbMMM (line 16)
+In mr003SurrogateEvalArb (line 17)
+In dev_mr003_stage1h>@(x)mr003SurrogateEvalArb(x,base,ctx,cfg,aF,aR) (line 22)
+Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.
+> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ax_limits/axleCaps (line 171)
+In solve_ax_limits/brakeOK (line 200)
+In solve_ax_limits>widenBracket (line 221)
+In solve_ax_limits (line 147)
+In build_ggv_surface (line 63)
+In build_ggv (line 125)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEvalArb (line 19)
+In dev_mr003_stage1h>@(x)mr003SurrogateEvalArb(x,base,ctx,cfg,aF,aR) (line 22)
+Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.
+> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ax_limits/axleCaps (line 173)
+In solve_ax_limits/accelOK (line 189)
+In solve_ax_limits>widenBracket (line 221)
+In solve_ax_limits (line 122)
+In build_ggv_surface (line 63)
+In build_ggv (line 125)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEvalArb (line 19)
+In dev_mr003_stage1h>@(x)mr003SurrogateEvalArb(x,base,ctx,cfg,aF,aR) (line 22)
+Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.
+> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ax_limits/axleCaps (line 173)
+In solve_ax_limits/accelOK (line 189)
+In solve_ax_limits>widenBracket (line 221)
+In solve_ax_limits (line 122)
+In build_ggv_surface (line 63)
+In build_ggv (line 125)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEvalArb (line 19)
+In dev_mr003_stage1h>@(x)mr003SurrogateEvalArb(x,base,ctx,cfg,aF,aR) (line 22)
+Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.
+> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ax_limits/axleCaps (line 173)
+In solve_ax_limits/accelOK (line 189)
+In solve_ax_limits>widenBracket (line 221)
+In solve_ax_limits (line 122)
+In build_ggv_surface (line 63)
+In build_ggv (line 125)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEvalArb (line 19)
+In dev_mr003_stage1h>@(x)mr003SurrogateEvalArb(x,base,ctx,cfg,aF,aR) (line 22)
+Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.
+> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ax_limits/axleCaps (line 173)
+In solve_ax_limits/accelOK (line 189)
+In solve_ax_limits>widenBracket (line 221)
+In solve_ax_limits (line 122)
+In build_ggv_surface (line 63)
+In build_ggv (line 125)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEvalArb (line 19)
+In dev_mr003_stage1h>@(x)mr003SurrogateEvalArb(x,base,ctx,cfg,aF,aR) (line 22)
+Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.
+> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ax_limits/axleCaps (line 171)
+In solve_ax_limits/brakeOK (line 200)
+In solve_ax_limits>widenBracket (line 221)
+In solve_ax_limits (line 147)
+In build_ggv_surface (line 63)
+In build_ggv (line 125)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEvalArb (line 19)
+In dev_mr003_stage1h>@(x)mr003SurrogateEvalArb(x,base,ctx,cfg,aF,aR) (line 22)
+surface 8835 s, failed 0; R2 fit [0.7477 0.6379 0.7726], R2 hold-out [0.4531 0.1851 0.6429], rmse [29.4 68.3 17.1] pts, max err [81.4 124 48.2] pts
+                pair                 out1       out2       out3  
+    ____________________________    _______    _______    _______
+
+    {'frontFrac x cgH_m'       }     6.6307     24.475     25.467
+    {'frontFrac x mass_kg'     }    -27.434     84.411     54.115
+    {'frontFrac x wheelbase_m' }      47.02    -232.97     44.609
+    {'frontFrac x K_NmPerDeg'  }    -102.09      64.58    -36.546
+    {'cgH_m x mass_kg'         }     44.136    -33.061      11.35
+    {'cgH_m x wheelbase_m'     }    -22.158    -29.349    -2.5069
+    {'cgH_m x K_NmPerDeg'      }    -41.709     47.423    0.92307
+    {'mass_kg x wheelbase_m'   }     17.224     17.219    -24.454
+    {'mass_kg x K_NmPerDeg'    }    -14.708     46.733    -10.189
+    {'wheelbase_m x K_NmPerDeg'}    -1.2075     165.66    -17.974
+
+STAGE1H DONE 03-Nov-2026 05:13:34

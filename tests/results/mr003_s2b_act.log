@@ -1,0 +1,42 @@
+ -351.9808  -76.1808
+       NaN       NaN
+       NaN       NaN
+
+            pivot: [150.2692 156.1787]
+    damperChassis: [461.2343 476.7536]
+
+front act stage  1  motionRatio       0.8306   error 0.0000
+  [00:59:10] front act stage  1  motionRatio       0.8306   error 0.0000
+front act stage  2  progression       1.0500   error 0.0000
+  [01:00:55] front act stage  2  progression       1.0500   error 0.0000
+  [01:00:56] front ranked optimizer done in 233 s: feasible (max constraint 5.68e-09)
+generic: feasible 1 gMax 5.68e-09 | pivot Z 156.2 150.4 damper eye Z 476.8
+  1ž2 struct array with fields:
+
+    metric
+    value
+    error
+    target
+    type
+    tol
+    held
+
+wishbone points unchanged: 0
+front act stage  1  motionRatio       0.8306   error 0.0000
+  [01:04:17] front act stage  1  motionRatio       0.8306   error 0.0000
+front act stage  2  progression       1.0500   error 0.0000
+  [01:06:43] front act stage  2  progression       1.0500   error 0.0000
+  [01:06:43] front ranked optimizer done in 344 s: feasible (max constraint 1.77e-06)
+car: feasible 1 gMax 1.77e-06 | pivot Z 156.2 151.3 damper eye Z 474.0
+  1ž2 struct array with fields:
+
+    metric
+    value
+    error
+    target
+    type
+    tol
+    held
+
+wishbone points unchanged: 0
+S2B DONE 04-Nov-2026 01:06:43

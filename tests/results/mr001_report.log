@@ -1,0 +1,4 @@
+seed   rules 1  accel 3.833 skid 4.830 ax 68.64 end 71.71 | RC -40.4/-52.3 rollCam 0.72/0.61 bump - f 1.52/2.68 travel 142/110 LLTD 0.408
+MR001  rules 1  accel 3.833 skid 4.766 ax 67.90 end 70.91 | RC 2.1/8.0 rollCam 0.59/0.60 bump - f 2.74/3.64 travel 63/57 LLTD 0.386
+v6     rules 1  accel 3.857 skid 4.687 ax 67.15 end 69.96 | RC 21.1/53.2 rollCam 0.38/0.35 bump - f 2.55/2.61 travel 71/83 LLTD 0.560
+ERROR: MATLAB error Exit Status: 0x40010004

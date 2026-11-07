@@ -1,0 +1,76 @@
+[23:06:51] chain start
+[23:10:19] aero cap ClA 5.45: 347.24 FS pts (times [3.9063 4.6716 65.416 68.877])
+[23:10:20] aero target ClA 5.45 m^2
+MR005-F stage 1 (surface) start 04-Nov-2026 23:10:20
+Starting parallel pool (parpool) using the 'Processes' profile ...
+Connected to parallel pool with 4 workers.
+Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In transientBuildModel (line 134)
+In yawMomentDiagram (line 36)
+In mr003SurrogateEvalTimes (line 18)
+In dev_mr005f_stage1>@(x)mr003SurrogateEvalTimes(x,base,ctx,aF,aR,Vc,arbFix) (line 28)
+Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In transientBuildModel (line 134)
+In yawMomentDiagram (line 36)
+In mr003SurrogateEvalTimes (line 18)
+In dev_mr005f_stage1>@(x)mr003SurrogateEvalTimes(x,base,ctx,aF,aR,Vc,arbFix) (line 28)
+Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In transientBuildModel (line 134)
+In yawMomentDiagram (line 36)
+In mr003SurrogateEvalTimes (line 18)
+In dev_mr005f_stage1>@(x)mr003SurrogateEvalTimes(x,base,ctx,aF,aR,Vc,arbFix) (line 28)
+Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In transientBuildModel (line 134)
+In yawMomentDiagram (line 36)
+In mr003SurrogateEvalTimes (line 18)
+In dev_mr005f_stage1>@(x)mr003SurrogateEvalTimes(x,base,ctx,aF,aR,Vc,arbFix) (line 28)
+Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.
+> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ay_limit (line 56)
+In build_ggv (line 77)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEvalTimes (line 23)
+In dev_mr005f_stage1>@(x)mr003SurrogateEvalTimes(x,base,ctx,aF,aR,Vc,arbFix) (line 28)
+Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.
+> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ay_limit (line 56)
+In build_ggv (line 77)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEvalTimes (line 23)
+In dev_mr005f_stage1>@(x)mr003SurrogateEvalTimes(x,base,ctx,aF,aR,Vc,arbFix) (line 28)
+Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.
+> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ay_limit (line 56)
+In build_ggv (line 77)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEvalTimes (line 23)
+In dev_mr005f_stage1>@(x)mr003SurrogateEvalTimes(x,base,ctx,aF,aR,Vc,arbFix) (line 28)
+Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.
+> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ay_limit (line 56)
+In build_ggv (line 77)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEvalTimes (line 23)
+In dev_mr005f_stage1>@(x)mr003SurrogateEvalTimes(x,base,ctx,aF,aR,Vc,arbFix) (line 28)
+surface 1964 s, failed 0; GP R2 hold-out [0.9998 0.5692 0.5906 0.6092 0.675 -Inf -Inf]
+STAGE1 surface DONE 04-Nov-2026 23:44:34

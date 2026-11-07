@@ -1,0 +1,31 @@
+page Design      ok
+design folder: MR004
+design tab Points         ok  points=error
+     [points error] No times. FS 2027 dynamic points NaN of NaN, Efficiency pending of 75 (inputs: type them: stage5.mat not in the folder yet). stage1j.mat: Unable to find file or directory "C:\Users\yoges\Documents\FSAE_SimSuite\reports\MR004\stage1j.mat". | MR004_benchmark.csv: Unable to find or open 'C:\Users\yoges\Documents\FSAE_SimSuite\reports\MR004\MR004_benchmark.csv'. Check the path and filename or file permissions.
+design tab Frame rules    ok  points=error rules=ok
+     [points error] No times. FS 2027 dynamic points NaN of NaN, Efficiency pending of 75 (inputs: type them: stage5.mat not in the folder yet). stage1j.mat: Unable to find file or directory "C:\Users\yoges\Documents\FSAE_SimSuite\reports\MR004\stage1j.mat". | MR004_benchmark.csv: Unable to find or open 'C:\Users\yoges\Documents\FSAE_SimSuite\reports\MR004\MR004_benchmark.csv'. Check the path and filename or file permissions.
+design tab Weldability    ok  points=error rules=ok weld=ok
+     [points error] No times. FS 2027 dynamic points NaN of NaN, Efficiency pending of 75 (inputs: type them: stage5.mat not in the folder yet). stage1j.mat: Unable to find file or directory "C:\Users\yoges\Documents\FSAE_SimSuite\reports\MR004\stage1j.mat". | MR004_benchmark.csv: Unable to find or open 'C:\Users\yoges\Documents\FSAE_SimSuite\reports\MR004\MR004_benchmark.csv'. Check the path and filename or file permissions.
+design tab Frame members  ok  points=error rules=ok weld=ok members=pending
+     [points error] No times. FS 2027 dynamic points NaN of NaN, Efficiency pending of 75 (inputs: type them: stage5.mat not in the folder yet). stage1j.mat: Unable to find file or directory "C:\Users\yoges\Documents\FSAE_SimSuite\reports\MR004\stage1j.mat". | MR004_benchmark.csv: Unable to find or open 'C:\Users\yoges\Documents\FSAE_SimSuite\reports\MR004\MR004_benchmark.csv'. Check the path and filename or file permissions.
+     [members pending] design (R) [MR004_frame.mat], imperial: tubes 44.01 kg (MR003 sizes 33.02), car K 4066 N m/deg (frame FE 1767, Kscale 2.30), -7.90 pts vs baseline, static SF 1.50 lap / 1.15 rare; no fatigue check (the lap SF stands in for it); 4 mount braces, 20 mount brackets, 0 CAD feet off a tube, 7 stuck (FBHS lower, FBHS diagonal, rear post, rear upper rail, rear engine lateral, engine mount C, rear damper bridge).
+design tab Packaging      ok  points=error rules=ok weld=ok members=pending pkg=ok
+     [points error] No times. FS 2027 dynamic points NaN of NaN, Efficiency pending of 75 (inputs: type them: stage5.mat not in the folder yet). stage1j.mat: Unable to find file or directory "C:\Users\yoges\Documents\FSAE_SimSuite\reports\MR004\stage1j.mat". | MR004_benchmark.csv: Unable to find or open 'C:\Users\yoges\Documents\FSAE_SimSuite\reports\MR004\MR004_benchmark.csv'. Check the path and filename or file permissions.
+     [members pending] design (R) [MR004_frame.mat], imperial: tubes 44.01 kg (MR003 sizes 33.02), car K 4066 N m/deg (frame FE 1767, Kscale 2.30), -7.90 pts vs baseline, static SF 1.50 lap / 1.15 rare; no fatigue check (the lap SF stands in for it); 4 mount braces, 20 mount brackets, 0 CAD feet off a tube, 7 stuck (FBHS lower, FBHS diagonal, rear post, rear upper rail, rear engine lateral, engine mount C, rear damper bridge).
+design tab Unsprung       ok  points=error rules=ok weld=ok members=pending pkg=ok unsprung=ok
+     [points error] No times. FS 2027 dynamic points NaN of NaN, Efficiency pending of 75 (inputs: type them: stage5.mat not in the folder yet). stage1j.mat: Unable to find file or directory "C:\Users\yoges\Documents\FSAE_SimSuite\reports\MR004\stage1j.mat". | MR004_benchmark.csv: Unable to find or open 'C:\Users\yoges\Documents\FSAE_SimSuite\reports\MR004\MR004_benchmark.csv'. Check the path and filename or file permissions.
+     [members pending] design (R) [MR004_frame.mat], imperial: tubes 44.01 kg (MR003 sizes 33.02), car K 4066 N m/deg (frame FE 1767, Kscale 2.30), -7.90 pts vs baseline, static SF 1.50 lap / 1.15 rare; no fatigue check (the lap SF stands in for it); 4 mount braces, 20 mount brackets, 0 CAD feet off a tube, 7 stuck (FBHS lower, FBHS diagonal, rear post, rear upper rail, rear engine lateral, engine mount C, rear damper bridge).
+design tab CAD export     ok  points=error rules=ok weld=ok members=pending pkg=ok unsprung=ok cad=ok
+     [points error] No times. FS 2027 dynamic points NaN of NaN, Efficiency pending of 75 (inputs: type them: stage5.mat not in the folder yet). stage1j.mat: Unable to find file or directory "C:\Users\yoges\Documents\FSAE_SimSuite\reports\MR004\stage1j.mat". | MR004_benchmark.csv: Unable to find or open 'C:\Users\yoges\Documents\FSAE_SimSuite\reports\MR004\MR004_benchmark.csv'. Check the path and filename or file permissions.
+     [members pending] design (R) [MR004_frame.mat], imperial: tubes 44.01 kg (MR003 sizes 33.02), car K 4066 N m/deg (frame FE 1767, Kscale 2.30), -7.90 pts vs baseline, static SF 1.50 lap / 1.15 rare; no fatigue check (the lap SF stands in for it); 4 mount braces, 20 mount brackets, 0 CAD feet off a tube, 7 stuck (FBHS lower, FBHS diagonal, rear post, rear upper rail, rear engine lateral, engine mount C, rear damper bridge).
+members view members          ok
+members view FEA hotspots     ok
+members view mount flags      ok
+members view CAD foot check   ok
+members view braces           ok
+members view alternatives     ok
+members view notes / stuck    ok
+members view settings / fatigue ok
+members view kerb loads       ok
+APP SMOKE: 0 errors
+  

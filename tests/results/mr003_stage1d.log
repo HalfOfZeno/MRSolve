@@ -1,0 +1,28 @@
+
+== lean9 (839 s) ==
+  stations: dxD -171.1  dzH -8.6  dFH -170.4  dMH +0.9  lean 9.00 deg  gE 0.0  L 1550.0  dd -27.4 (mm) -> FH X 74.4, MH base X 1052.8, post X 1709.5
+  front 38.6 % -> 45.2 %, CG 318 -> 308 mm, mass 313.8 -> 316.1 kg, Izz 113.2 -> 106.6, K 2302 -> 2341 N m/deg
+  predicted points (none/front/full): [456.54 455.42 494.32] -> [461.7 459.11 504.05]
+  feasible 1, rules failing 0
+  direct points [461.96 458.88 504.78]  mean 475.21
+
+== fh0 (677 s) ==
+  stations: dxD -139.4  dzH +5.6  dFH +0.0  dMH +50.8  lean 5.44 deg  gE 0.1  L 1550.0  dd +4.4 (mm) -> FH X 276.6, MH base X 1134.4, post X 1709.5
+  front 38.6 % -> 44.5 %, CG 318 -> 311 mm, mass 313.8 -> 315.3 kg, Izz 113.2 -> 107.8, K 2302 -> 2240 N m/deg
+  predicted points (none/front/full): [456.54 455.42 494.32] -> [461.94 458.82 503.6]
+  feasible 0, rules failing 2
+  direct points [461.5 458.49 503.57]  mean 474.52
+        rule                              check                     
+    _____________    _______________________________________________
+
+    {'F.5.7.4'  }    {'FH top above the steering wheel top'        }
+    {'packaging'}    {'Heel above the lower front-bulkhead support'}
+
+
+== cock0 (621 s) ==
+  stations: dxD +0.0  dzH -8.6  dFH -170.4  dMH -13.2  lean 9.99 deg  gE 0.0  L 1550.0  dd +143.7 (mm) -> FH X 245.6, MH base X 1209.8, post X 1709.5
+  front 38.6 % -> 40.1 %, CG 318 -> 307 mm, mass 313.8 -> 314.2 kg, Izz 113.2 -> 115.2, K 2302 -> 2060 N m/deg
+  predicted points (none/front/full): [456.54 455.42 494.32] -> [461.06 458.25 500.03]
+  feasible 1, rules failing 0
+  direct points [460.31 458.04 499.34]  mean 472.56
+STAGE1D DONE 02-Nov-2026 23:33:48

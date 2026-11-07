@@ -1,0 +1,11 @@
+MMM trimmed limit by direct trim solves (yawMomentDiagram opts.trimSolve); mmdOneSided uses it
+
+The scorer's one-sided MMM grid (14 x 13) was not converged: at Vc 15.76 m/s MR002E 1.700 g vs MR002F r21
+1.591 g on it (ayScale 1.038 vs 0.973, -37 FS pts) while the raw QSS times were identical; a 25 x 30 grid gave
+1.515 / 1.506 g. trimSolve finds N = 0 by root-finding along the origin branch (continuation in delta, robust
+0.25 deg bracketing past unconverged points) and maximises the trimmed |ay| over delta: 1.705 / 1.694 g.
+car.sim.mmdGrid = true restores the grids. transientBuildModel: car.sim.parallelSteer switch.
+Grid-era MR002F scores renamed *_gridMMM.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BF8X3k683U4b9FE3qWtaVc

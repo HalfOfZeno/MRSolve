@@ -1,0 +1,54 @@
+rev D done in 34 s
+    accel_s    skidpad_s    autocross_s    endurance_lap_s    endurance_laps    endurance_total_s    fuel_L_per_lap    CO2_kg_per_lap    points_available
+    _______    _________    ___________    _______________    ______________    _________________    ______________    ______________    ________________
+
+    3.8332      4.6529        66.501           69.406               23               1596.3             0.18533           0.42812               0        
+
+                      accel_s    skidpad_s    autocross_s    endurance_lap_s    endurance_laps    endurance_total_s    fuel_L_per_lap    CO2_kg_per_lap    points_available
+                      _______    _________    ___________    _______________    ______________    _________________    ______________    ______________    ________________
+
+    MR002 original    3.8332      4.6595        66.573           69.484               23               1598.1              0.1854           0.42827               0        
+    MR002 rev C       3.8332      4.6565         66.54           69.448               23               1597.3             0.18537            0.4282               0        
+    MR002 rev D b     3.8332      4.6529        66.501           69.406               23               1596.3             0.18533           0.42812               0        
+
+
+DELTA rev D - MR002 original:
+  accel_s               +0.0000   (+0.000 %)
+  skidpad_s             -0.0066   (-0.141 %)
+  autocross_s           -0.0721   (-0.108 %)
+  endurance_lap_s       -0.0786   (-0.113 %)
+  endurance_laps        +0.0000   (+0.000 %)
+  endurance_total_s     -1.8070   (-0.113 %)
+  fuel_L_per_lap        -0.0001   (-0.035 %)
+  CO2_kg_per_lap        -0.0002   (-0.035 %)
+  points_available      +0.0000   (NaN %)
+
+DELTA rev D - MR002 rev C:
+  accel_s               +0.0000   (+0.000 %)
+  skidpad_s             -0.0036   (-0.077 %)
+  autocross_s           -0.0390   (-0.059 %)
+  endurance_lap_s       -0.0425   (-0.061 %)
+  endurance_laps        +0.0000   (+0.000 %)
+  endurance_total_s     -0.9779   (-0.061 %)
+  fuel_L_per_lap        -0.0000   (-0.020 %)
+  CO2_kg_per_lap        -0.0001   (-0.020 %)
+  points_available      +0.0000   (NaN %)
+
+scalar car.derived fields that changed (rev C -> rev D):
+  motionRatioRear              -0.99533 -> -0.98026
+  wheelRateRear_Npmm           43.374 -> 42.07
+  KphiRear_NmPerDeg            767.68 -> 751.03
+  pctRollStiffnessFront        60.52 -> 61.043
+  LLTD_front                   0.6052 -> 0.61043
+  LLTD_front_rigid             0.6052 -> 0.61043
+  rollGradient_degPerG         0.28277 -> 0.28215
+  rcHeightRear_m               0.053148 -> 0.057326
+  rollCamberCoeffRear          0.59727 -> 0.59703
+  rollSteerRear_degPerDeg      0.0093016 -> 0.0061753
+  rideFreqRear_Hz              3.4228 -> 3.3834
+  usableTravelRear_mm          56.179 -> 57.07
+  antiSquatRear_pct            21.1 -> 14
+  antiLiftRear_pct             -35.357 -> -48.81
+  trailRear_mm                 -60 -> -59.443
+  solveTime_s                  0.88458 -> 1.9365
+ALL DONE

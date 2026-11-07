@@ -1,0 +1,51 @@
+    % FORCED pickup-node mounts (4 Nov 2026, MR005-F, team convention): engine bosses, rocker pivots and damper eyes get
+    % their OWN two tubes landing on suspension-pickup nodes (station junctions as fallback), the pair preferring two nodes
+    % that share a frame member so the mount closes its own triangle. They are always built (not optional), and the old
+    % single host (engine run, rocker / damper lateral) becomes removable through opts.topologyLoaded.
+    isF = ~isempty(forcedP) && any(cellfun(@(pp) startsWith(nmL, pp), forcedP));
+    if isF
+        cF = unique([find(jn); pkN(:)]); cF = cF(cF ~= n);
+        if ~isEngL, cF = cF(sign(X(cF, 2)) == sign(X(n, 2)) | abs(X(cF, 2)) < 30); end
+        scF = -inf(numel(cF), 1);
+        for q = 1:numel(cF)
+            j = cF(q); v = X(j, :) - X(n, :); L = norm(v); if L < Lmin || L > Lmax, continue, end
+            u = v / L; if tubeAngle(X, E, em, Mt.role, j, -u) < angMin, continue, end
+            if ~isEngL && tubeAngle(X, E, em, Mt.role, n, u) < angMin, continue, end
+            if any(all(sort(E, 2) == sort([n j]), 2)), continue, end
+            if ~placeable(X(n, :), X(j, :), isEngL), continue, end
+            scF(q) = max(abs(Fn * u')) / Fm - 0.5 * L / Lmax + 1.0 * ismember(j, pkN);
+        end
+        [ssF, oF] = sort(scF, 'descend'); oF = oF(isfinite(ssF)); oF = oF(1:min(8, numel(oF)));
+        best2 = []; bsc = -inf;
+        for a1 = 1:numel(oF)
+            for a2 = a1 + 1:numel(oF)
+                j1 = cF(oF(a1)); j2 = cF(oF(a2));
+                u1 = (X(j1, :) - X(n, :)) / norm(X(j1, :) - X(n, :)); u2 = (X(j2, :) - X(n, :)) / norm(X(j2, :) - X(n, :));
+                if acosd(min(max(u1 * u2', -1), 1)) < angMin, continue, end
+                shared = any(ismember(unique(em(any(E == j1, 2))), unique(em(any(E == j2, 2)))));
+                s12 = scF(oF(a1)) + scF(oF(a2)) + 0.5 * shared;
+                if s12 > bsc, bsc = s12; best2 = [j1 j2]; end
+            end
+        end
+        if isempty(best2) && ~isempty(oF), best2 = cF(oF(1)); end
+        for q = 1:numel(best2)
+            j = best2(q); base = sprintf('mount %s %d', regexprep(nmL, '_L$', ''), q);
+            pairsF = {n, j, base, 'C'};
+            if ~isempty(nmR)
+                nR = FM.loadNode.(nmR); [dj, jR] = min(vecnorm(X - X(j, :) .* [1 -1 1], 2, 2));
+                if dj <= 2 && placeable(X(nR, :), X(jR, :), false)
+                    pairsF = {n, j, [base '_L'], 'L'; nR, jR, [base '_R'], 'R'};
+                else
+                    pairsF = {n, j, [base '_L'], 'L'};
+                end
+            end
+            for p = 1:size(pairsF, 1)
+                E(end + 1, :) = [pairsF{p, 1} pairsF{p, 2}]; %#ok<AGROW>
+                Mt = [Mt; {pairsF{p, 3}, 'mount', 'pickup-node mount (team convention; F.3.3 / FS T 3.2.5 non-structural allowed)', 'NS', base, pairsF{p, 4}, ...
+                    norm(X(pairsF{p, 2}, :) - X(pairsF{p, 1}, :)), false, false, false, ''}]; %#ok<AGROW>
+                em(end + 1, 1) = height(Mt); added(end + 1, :) = [pairsF{p, 1} pairsF{p, 2}]; %#ok<AGROW>
+            end
+            rows(end + 1, :) = {base, nmL, 'forced', targetName(FM, j), norm(X(j, :) - X(n, :)), scF(cF == j), X(n, :), X(j, :)}; %#ok<AGROW>
+        end
+        continue
+    end

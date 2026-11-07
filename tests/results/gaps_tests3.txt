@@ -1,0 +1,62 @@
+FSAE_SimSuite tests  2026-10-25 23:02:09  (183.7 s)
+PASSED 13  FAILED 1  INCOMPLETE 0  of 14
+
+--- test_everything/testDimensionsStageResizesTheCar
+Verification failed in test_everything/testDimensionsStageResizesTheCar.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+            Actual    Expected         Error            RelativeError       AbsoluteTolerance
+            ______    ________    ________________    __________________    _________________
+                                                                                             
+             1640       1600      40.0000000000002    0.0250000000000001          1e-09      
+    
+    Actual Value:
+         1.640000000000000e+03
+    Expected Value:
+            1600
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\opt\test_everything.m (testDimensionsStageResizesTheCar) at 115
+Verification failed in test_everything/testDimensionsStageResizesTheCar.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+            Actual    Expected          Error             RelativeError       AbsoluteTolerance
+            ______    ________    _________________    ___________________    _________________
+                                                                                               
+             1600       1640      -40.0000000000002    -0.0243902439024392          1e-09      
+    
+    Actual Value:
+            1600
+    Expected Value:
+         1.640000000000000e+03
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\opt\test_everything.m (testDimensionsStageResizesTheCar) at 119
+
+All tests:
+true      5.54s  test_everything/testCatalogueResolvesOnTheCar
+true     28.19s  test_everything/testSteeringAndBrakesStages
+true     57.15s  test_everything/testAeroStageStaysInTheBoxAndOnTheDragRule
+true     16.59s  test_everything/testGroupHoldSkipsTheStage
+false    30.02s  test_everything/testDimensionsStageResizesTheCar
+true     21.70s  test_everything/testTransientGateAcceptsTheSameCar
+true      0.29s  test_aeroMap/testFlatMapReproducesTheConstants
+true      0.11s  test_aeroMap/testExampleMapConvergesAndAddsDownforce
+true      0.27s  test_aeroMap/testRearWingAngleIsLinear
+true      0.20s  test_aeroMap/testVectorCentreOfPressureInTheLoadTransfer
+true      4.61s  test_aeroMap/testLapSimRunsWithTheExampleMap
+true     12.08s  test_aeroMap/testAeroChartDraws
+true      0.95s  test_aeroMap/testMapLoaderRoundTripsGridAndScatter
+true      0.42s  test_aeroMap/testPlatformReportReadsTheMap

@@ -1,0 +1,320 @@
+MR003 stage 1 start 02-Nov-2026 16:18:50
+reference MR002E: ff 0.386 h 318 mm m 313.8 kg Izz 113.2 K 2302
+bench: benchFromCar: reference car x 0.97
+Starting parallel pool (parpool) using the 'Processes' profile ...
+Connected to parallel pool with 6 workers.
+Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEval (line 18)
+In dev_mr003_stage1>@(x)mr003SurrogateEval(x,base,ctx,cfg) (line 23)
+Warning: ep.redline_rpm (15300) exceeds the dyno curve's max RPM (14400): the top of the operating range this simulation actually uses is a CLAMPED extrapolation, not measured data (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 68)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEval (line 18)
+In dev_mr003_stage1>@(x)mr003SurrogateEval(x,base,ctx,cfg) (line 23)
+Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEval (line 18)
+In dev_mr003_stage1>@(x)mr003SurrogateEval(x,base,ctx,cfg) (line 23)
+Warning: ep.redline_rpm (15300) exceeds the dyno curve's max RPM (14400): the top of the operating range this simulation actually uses is a CLAMPED extrapolation, not measured data (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 68)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEval (line 18)
+In dev_mr003_stage1>@(x)mr003SurrogateEval(x,base,ctx,cfg) (line 23)
+Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEval (line 18)
+In dev_mr003_stage1>@(x)mr003SurrogateEval(x,base,ctx,cfg) (line 23)
+Warning: ep.redline_rpm (15300) exceeds the dyno curve's max RPM (14400): the top of the operating range this simulation actually uses is a CLAMPED extrapolation, not measured data (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 68)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEval (line 18)
+In dev_mr003_stage1>@(x)mr003SurrogateEval(x,base,ctx,cfg) (line 23)
+Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEval (line 18)
+In dev_mr003_stage1>@(x)mr003SurrogateEval(x,base,ctx,cfg) (line 23)
+Warning: ep.redline_rpm (15300) exceeds the dyno curve's max RPM (14400): the top of the operating range this simulation actually uses is a CLAMPED extrapolation, not measured data (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 68)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEval (line 18)
+In dev_mr003_stage1>@(x)mr003SurrogateEval(x,base,ctx,cfg) (line 23)
+Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEval (line 18)
+In dev_mr003_stage1>@(x)mr003SurrogateEval(x,base,ctx,cfg) (line 23)
+Warning: ep.redline_rpm (15300) exceeds the dyno curve's max RPM (14400): the top of the operating range this simulation actually uses is a CLAMPED extrapolation, not measured data (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 68)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEval (line 18)
+In dev_mr003_stage1>@(x)mr003SurrogateEval(x,base,ctx,cfg) (line 23)
+Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEval (line 18)
+In dev_mr003_stage1>@(x)mr003SurrogateEval(x,base,ctx,cfg) (line 23)
+Warning: ep.redline_rpm (15300) exceeds the dyno curve's max RPM (14400): the top of the operating range this simulation actually uses is a CLAMPED extrapolation, not measured data (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 68)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEval (line 18)
+In dev_mr003_stage1>@(x)mr003SurrogateEval(x,base,ctx,cfg) (line 23)
+Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.
+> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ax_limits/axleCaps (line 173)
+In solve_ax_limits/accelOK (line 189)
+In solve_ax_limits>widenBracket (line 221)
+In solve_ax_limits (line 122)
+In build_ggv_surface (line 63)
+In build_ggv (line 115)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEval (line 18)
+In dev_mr003_stage1>@(x)mr003SurrogateEval(x,base,ctx,cfg) (line 23)
+Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.
+> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ax_limits/axleCaps (line 173)
+In solve_ax_limits/accelOK (line 189)
+In solve_ax_limits>widenBracket (line 221)
+In solve_ax_limits (line 122)
+In build_ggv_surface (line 63)
+In build_ggv (line 115)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEval (line 18)
+In dev_mr003_stage1>@(x)mr003SurrogateEval(x,base,ctx,cfg) (line 23)
+Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.
+> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ax_limits/axleCaps (line 173)
+In solve_ax_limits/accelOK (line 189)
+In solve_ax_limits>widenBracket (line 221)
+In solve_ax_limits (line 122)
+In build_ggv_surface (line 63)
+In build_ggv (line 115)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEval (line 18)
+In dev_mr003_stage1>@(x)mr003SurrogateEval(x,base,ctx,cfg) (line 23)
+Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.
+> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ax_limits/axleCaps (line 173)
+In solve_ax_limits/accelOK (line 189)
+In solve_ax_limits>widenBracket (line 221)
+In solve_ax_limits (line 122)
+In build_ggv_surface (line 63)
+In build_ggv (line 115)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEval (line 18)
+In dev_mr003_stage1>@(x)mr003SurrogateEval(x,base,ctx,cfg) (line 23)
+Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.
+> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ax_limits/axleCaps (line 173)
+In solve_ax_limits/accelOK (line 189)
+In solve_ax_limits>widenBracket (line 221)
+In solve_ax_limits (line 122)
+In build_ggv_surface (line 63)
+In build_ggv (line 115)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEval (line 18)
+In dev_mr003_stage1>@(x)mr003SurrogateEval(x,base,ctx,cfg) (line 23)
+Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.
+> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ax_limits/axleCaps (line 173)
+In solve_ax_limits/accelOK (line 189)
+In solve_ax_limits>widenBracket (line 221)
+In solve_ax_limits (line 122)
+In build_ggv_surface (line 63)
+In build_ggv (line 115)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEval (line 18)
+In dev_mr003_stage1>@(x)mr003SurrogateEval(x,base,ctx,cfg) (line 23)
+surface: 447 s, 0 failed samples
+R2 fit [0.9866 0.9998 0.9897]  R2 hold-out [0.9769 0.9997 0.9847]  rmse hold-out [1.27 0.131 1.55] pts  max err [2.66 0.513 3.38] pts
+                pair                  out1         out2        out3  
+    ____________________________    _________    ________    ________
+
+    {'frontFrac x cgH_m'       }       4.0341     0.40636     -1.7273
+    {'frontFrac x mass_kg'     }       1.7926      5.4781      1.8712
+    {'frontFrac x wheelbase_m' }       1.1811     -1.0658      2.5356
+    {'frontFrac x K_NmPerDeg'  }       1.0201    -0.68753    -0.71118
+    {'cgH_m x mass_kg'         }    -0.072295    -0.90478       0.172
+    {'cgH_m x wheelbase_m'     }      0.60586     0.18528     0.26434
+    {'cgH_m x K_NmPerDeg'      }       1.9834     0.78656      2.7877
+    {'mass_kg x wheelbase_m'   }       3.1169     0.33076       4.018
+    {'mass_kg x K_NmPerDeg'    }       1.2769     0.10748      2.0563
+    {'wheelbase_m x K_NmPerDeg'}       3.0153     0.14332       3.572
+
+
+== A_free (404 s) ==
+  stations: dxD -100.0  dFH +2.9  dMH -0.3  lean 7.72 deg  gE 0.0  L 1573.5  dd +12.0 (mm) -> FH X 318.9, MH base X 1138.6, post X 1743.5
+  front 38.6 % -> 43.6 %, CG 318 -> 310 mm, mass 313.8 -> 314.5 kg, Izz 113.2 -> 109.4, K 2302 -> 2332 N m/deg
+  predicted points (none/front/full): [456.61 454.53 494.61] -> [461.96 457.62 505.1]
+  feasible 1, rules failing 0
+                          component                            kg      x_from     x_to      y_to     z_from     z_to 
+    _____________________________________________________    ______    ______    ______    ______    ______    ______
+
+    {'Chassis frame (steel spaceframe)'                 }    33.523      841     774.18         0       384       384
+    {'Engine + gearbox (CBR600RR, dry)'                 }        58     1385       1285         0       270       270
+    {'Driver'                                           }        75      813        713         0       444       444
+    {'Fuel + tank (full)'                               }         8     1000     988.65         0       200    150.01
+    {'Seat, pedals, controls, steering'                 }        10      650        550         0       200       200
+    {'Rear wing'                                        }         8     1900     1923.5         0       850       850
+    {'Undertray, sidepods, bodywork'                    }        12      700     661.73         0       100       100
+    {'Radiator + cooling'                               }         7     1100     738.71    250.02       300       200
+    {'Electrics + battery'                              }         5     1250     719.42    5.6055       200    120.01
+    {'Exhaust'                                          }         4     1300     1238.6         0       250    200.01
+    {'Differential, sprockets, mounts'                  }         8     1712     1585.5         0     255.8     255.8
+    {'Half shafts'                                      }         3     1535     1579.5         0       229       229
+    {'Brake hydraulics, pedal box'                      }         2      300        200         0       200       200
+    {'Suspension links, rockers, dampers (sprung share)'}         8      750     761.73         0       270       270
+    {'Misc: fasteners, looms, ballast allowance'        }        18      600     719.42         0       200    150.01
+    {'Wheel assembly RL'                                }      12.5     1550     1573.5       605    255.83    255.83
+    {'Wheel assembly RR'                                }      12.5     1550     1573.5      -605    255.83    255.83
+
+
+== B_lean8p5 (699 s) ==
+  stations: dxD -100.0  dFH +2.9  dMH -24.5  lean 9.39 deg  gE 0.1  L 1558.8  dd +26.7 (mm) -> FH X 318.9, MH base X 1114.4, post X 1728.8
+  front 38.6 % -> 43.5 %, CG 318 -> 310 mm, mass 313.8 -> 314.4 kg, Izz 113.2 -> 108.9, K 2302 -> 2416 N m/deg
+  predicted points (none/front/full): [456.61 454.53 494.61] -> [461.88 458.01 505]
+  feasible 1, rules failing 0
+                          component                            kg      x_from     x_to      y_to     z_from     z_to 
+    _____________________________________________________    ______    ______    ______    ______    ______    ______
+
+    {'Chassis frame (steel spaceframe)'                 }    33.435      841     765.17         0       384       384
+    {'Engine + gearbox (CBR600RR, dry)'                 }        58     1385     1285.1         0       270       270
+    {'Driver'                                           }        75      813     713.03         0       444       444
+    {'Fuel + tank (full)'                               }         8     1000     964.47         0       200    150.02
+    {'Seat, pedals, controls, steering'                 }        10      650     550.03         0       200       200
+    {'Rear wing'                                        }         8     1900     1908.8         0       850       850
+    {'Undertray, sidepods, bodywork'                    }        12      700     654.43         0       100       100
+    {'Radiator + cooling'                               }         7     1100     714.68    250.04       300    200.03
+    {'Electrics + battery'                              }         5     1250     693.13    5.7468       200    120.02
+    {'Exhaust'                                          }         4     1300     1214.6         0       250    200.01
+    {'Differential, sprockets, mounts'                  }         8     1712     1585.5         0     255.8     255.8
+    {'Half shafts'                                      }         3     1535     1572.2         0       229       229
+    {'Brake hydraulics, pedal box'                      }         2      300     200.03         0       200       200
+    {'Suspension links, rockers, dampers (sprung share)'}         8      750     754.42         0       270       270
+    {'Misc: fasteners, looms, ballast allowance'        }        18      600     692.81         0       200    150.03
+    {'Wheel assembly RL'                                }      12.5     1550     1558.8       605    255.83    255.83
+    {'Wheel assembly RR'                                }      12.5     1550     1558.8      -605    255.83    255.83
+
+
+== C_L1550 (474 s) ==
+  stations: dxD -100.0  dFH +2.9  dMH -0.3  lean 7.72 deg  gE 0.0  L 1550.0  dd +35.4 (mm) -> FH X 318.9, MH base X 1138.6, post X 1720.0
+  front 38.6 % -> 43.4 %, CG 318 -> 310 mm, mass 313.8 -> 314.4 kg, Izz 113.2 -> 108.9, K 2302 -> 2340 N m/deg
+  predicted points (none/front/full): [456.61 454.53 494.61] -> [462.04 457.88 504.67]
+  feasible 1, rules failing 0
+                      component                        kg      x_from     x_to      y_to     z_from     z_to 
+    _____________________________________________    ______    ______    ______    ______    ______    ______
+
+    {'Chassis frame (steel spaceframe)'         }    33.383      841      767.7         0      384        384
+    {'Engine + gearbox (CBR600RR, dry)'         }        58     1385       1285         0      270        270
+    {'Driver'                                   }        75      813        713         0      444        444
+    {'Fuel + tank (full)'                       }         8     1000     988.65         0      200     150.01
+    {'Seat, pedals, controls, steering'         }        10      650        550         0      200        200
+    {'Undertray, sidepods, bodywork'            }        12      700        650         0      100        100
+    {'Radiator + cooling'                       }         7     1100     738.71    250.02      300        200
+    {'Electrics + battery'                      }         5     1250     656.11     5.708      200     120.01
+    {'Exhaust'                                  }         4     1300     1238.6         0      250     200.01
+    {'Differential, sprockets, mounts'          }         8     1712     1585.4         0    255.8      255.8
+    {'Half shafts'                              }         3     1535     1567.7         0      229        229
+    {'Brake hydraulics, pedal box'              }         2      300        200         0      200        200
+    {'Misc: fasteners, looms, ballast allowance'}        18      600     656.03         0      200     150.01
+
+        rule                            check                           value          limit         sense      pass       kind                                                     note                                                
+    _____________    ____________________________________________    ___________    ____________    ________    _____    ________    ___________________________________________________________________________________________________
+
+    {'F.5.6.4.a'}    {'Helmet to FH-top / MH-top line'          }         59.803    {'50'      }    {'>='  }    true     {'gate'}    {'top surfaces of the hoops; Percy head circle R150'                                              }
+    {'F.5.6.4.b'}    {'Helmet to MH-top / brace-foot line'      }         296.62    {'50'      }    {'>='  }    true     {'gate'}    {'braces run rearward to the rear post top'                                                       }
+    {'F.5.8.3.a'}    {'Main Hoop lean above the USIS'           }         7.7207    {'10'      }    {'<'   }    true     {'gate'}    {'rearward lean, whole hoop in one plane'                                                         }
+    {'F.5.8.3.b'}    {'Main Hoop lean below the USIS (rearward)'}         7.7207    {'10'      }    {'<='  }    true     {'gate'}    {0ž0 char                                                                                         }
+    {'F.5.8.4'  }    {'Main Hoop inside width at the base'      }          484.6    {'380'     }    {'>='  }    true     {'gate'}    {0ž0 char                                                                                         }
+    {'F.5.9.4'  }    {'MH brace attachment below the MH top'    }         154.08    {'160'     }    {'<='  }    true     {'gate'}    {'measured along the hoop'                                                                        }
+    {'F.5.9.3.b'}    {'MH braces on the lean side (rearward)'   }         456.19    {'0'       }    {'>='  }    true     {'gate'}    {'brace foot X minus attachment X'                                                                }
+    {'F.5.9.5'  }    {'MH-to-brace included angle'              }         52.733    {'30'      }    {'>='  }    true     {'gate'}    {'side view'                                                                                      }
+    {'F.5.7.5'  }    {'FH rear surface to wheel rim front'      }       0.024023    {'250'     }    {'<='  }    true     {'gate'}    {'horizontal, straight ahead'                                                                     }
+    {'packaging'}    {'Wheel rim behind the Front Hoop'         }       0.024023    {'0'       }    {'>='  }    true     {'pack'}    {'the rim cannot sit inside the hoop tube'                                                        }
+    {'F.5.7.4'  }    {'FH top above the steering wheel top'     }            5.9    {'0'       }    {'>='  }    true     {'gate'}    {0ž0 char                                                                                         }
+    {'F.6.4.4.b'}    {'USIS centreline band (low)'              }          347.3    {'NaN'     }    {'info'}    true     {'info'}    {'top edge 290..345 above the LSIS bottom -> centreline 347.3..402.3'                             }
+    {'T.2.6.1'  }    {'Shoulder belt angle (above +, below -)'  }         3.0573    {'[-20 10]'}    {'in'  }    true     {'gate'}    {'shoulder centre to the harness bar'                                                             }
+    {'T.2.8.7.b'}    {'Room for the head-restraint pad (38 mm)' }      0.0084313    {'0'       }    {'>='  }    true     {'gate'}    {'pad on the MH bars'                                                                             }
+    {'T.2.8.6.a'}    {'Helmet to pad face with spacers'         }      0.0084313    {'75'      }    {'<='  }    true     {'pack'}    {'gap closable to <= 25 mm with <= 50 mm of spacer / thicker pad'                                 }
+    {'V.1.2'    }    {'Wheelbase'                               }         1573.5    {'1525'    }    {'>='  }    true     {'gate'}    {0ž0 char                                                                                         }
+    {'packaging'}    {'Chain centre distance (min)'             }         189.65    {'189.6'   }    {'>='  }    true     {'pack'}    {'13/52 520: sprocket PDs 66 / 263 mm + 25 mm'                                                    }
+    {'packaging'}    {'Chain centre distance (max)'             }         189.65    {'450'     }    {'<='  }    true     {'pack'}    {'no tensioner'                                                                                   }
+    {'packaging'}    {'Half-shaft static plan angle'            }         1.5107    {'12'      }    {'<='  }    true     {'pack'}    {'tripod CV: leaves the travel / steer articulation budget'                                       }
+    {'packaging'}    {'Half shaft clear of the engine box'      }         54.346    {'25'      }    {'>='  }    true     {'pack'}    {'at the engine-box side'                                                                         }
+    {'packaging'}    {'Engine box ahead of the rear post'       }         214.46    {'20'      }    {'>='  }    true     {'pack'}    {0ž0 char                                                                                         }
+    {'F.3.4.1'  }    {'SES A: 25 x 2.5'                         }              0    {'-0.001'  }    {'>='  }    true     {'gate'}    {'I 11321/11320 mm4, A 176.7/173 mm2, OD 25.00/25.0, t 2.50/2.0 (0.1 % rounding tolerance, F.2.4)'}
+    {'F.3.4.1'  }    {'SES B: 25.4 x 1.6'                       }    -2.1717e-05    {'-0.001'  }    {'>='  }    true     {'gate'}    {'I 8509/8509 mm4, A 119.6/114 mm2, OD 25.40/25.0, t 1.60/1.2 (0.1 % rounding tolerance, F.2.4)'  }
+    {'F.3.4.1'  }    {'SES C: 25.4 x 1.24'                      }          0.016    {'-0.001'  }    {'>='  }    true     {'gate'}    {'I 6885/6695 mm4, A 94.1/91 mm2, OD 25.40/25.0, t 1.24/1.2 (0.1 % rounding tolerance, F.2.4)'    }
+    {'F.3.4.1'  }    {'SES D: 35 x 1.2'                         }              0    {'-0.001'  }    {'>='  }    true     {'gate'}    {'I 18220/18015 mm4, A 127.4/126 mm2, OD 35.00/35.0, t 1.20/1.2 (0.1 % rounding tolerance, F.2.4)'}
+
+MR002E     points [455.96 454.28 494.05]   full-aero times [3.825 4.714 66.965 69.747]
+A_free     points [460.67 457.38 504.03]   full-aero times [3.8798 4.6587 66.512 69.134]
+B_lean8p5  points [460.88 457.64 504.13]   full-aero times [3.8765 4.6592 66.516 69.141]
+C_L1550    points [460.83 457.63 503.87]   full-aero times [3.8734 4.6611 66.532 69.161]
+                  none     front      full 
+                 ______    ______    ______
+
+    MR002E       455.96    454.28    494.05
+    A_free       460.67    457.38    504.03
+    B_lean8p5    460.88    457.64    504.13
+    C_L1550      460.83    457.63    503.87
+
+STAGE1 DONE 02-Nov-2026 16:54:52

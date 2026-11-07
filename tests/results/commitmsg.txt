@@ -1,0 +1,7 @@
+MR003 v3: L-shaped pedal / MC keep-outs; front-corner-only re-solve chain (rack above the pedal box, wishbones free)
+
+Fixed-wishbone rack raise failed: bump steer 3.83 deg RMS (target 0.02) with the tie-rod inner >= Z 411, and a rack over the
+toes would sit inside the Percy foot; user chose a front-corner re-solve (rear untouched).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BF8X3kXig5gkDs6z8hGp1h

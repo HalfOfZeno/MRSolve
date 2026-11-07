@@ -1,0 +1,192 @@
+FSAE_SimSuite tests  2026-10-25 21:29:44  (244.6 s)
+PASSED 22  FAILED 3  INCOMPLETE 0  of 25
+
+--- test_aeroMap/testPlatformReportReadsTheMap
+Verification failed in test_aeroMap/testPlatformReportReadsTheMap.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+                   Actual           Expected           Error            RelativeError    AbsoluteTolerance
+            ____________________    ________    ____________________    _____________    _________________
+                                                                                                          
+            0.000272068621951449       0        0.000272068621951449         Inf               1e-09      
+    
+    Actual Value:
+         2.720686219514490e-04
+    Expected Value:
+         0
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\lapsim\test_aeroMap.m (testPlatformReportReadsTheMap) at 117
+
+--- test_everything/testDimensionsStageResizesTheCar
+Verification failed in test_everything/testDimensionsStageResizesTheCar.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+            Actual    Expected           Error              RelativeError       AbsoluteTolerance
+            ______    ________    ___________________    ___________________    _________________
+                                                                                                 
+            1.535       1.6       -0.0650000000000002    -0.0406250000000001          1e-09      
+    
+    Actual Value:
+       1.535000000000000
+    Expected Value:
+       1.600000000000000
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\opt\test_everything.m (testDimensionsStageResizesTheCar) at 111
+Verification failed in test_everything/testDimensionsStageResizesTheCar.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+            Actual    Expected    Error    RelativeError    AbsoluteTolerance
+            ______    ________    _____    _____________    _________________
+                                                                             
+             1575       1600       -25       -0.015625            1e-09      
+    
+    Actual Value:
+            1575
+    Expected Value:
+            1600
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\opt\test_everything.m (testDimensionsStageResizesTheCar) at 112
+Verification failed in test_everything/testDimensionsStageResizesTheCar.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+            Actual    Expected    Error    RelativeError    AbsoluteTolerance
+            ______    ________    _____    _____________    _________________
+                                                                             
+              0          65        -65          -1                1e-09      
+    
+    Actual Value:
+         0
+    Expected Value:
+        65
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\opt\test_everything.m (testDimensionsStageResizesTheCar) at 113
+Verification failed in test_everything/testDimensionsStageResizesTheCar.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+            Actual    Expected    Error    RelativeError    AbsoluteTolerance
+            ______    ________    _____    _____________    _________________
+                                                                             
+             1535       1600       -65       -0.040625            1e-09      
+    
+    Actual Value:
+            1535
+    Expected Value:
+            1600
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\opt\test_everything.m (testDimensionsStageResizesTheCar) at 116
+
+--- test_everything/testTransientGateAcceptsTheSameCar
+Verification failed in test_everything/testTransientGateAcceptsTheSameCar.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> Classes do not match.
+        
+        Actual Class:
+            uint64
+        Expected Class:
+            double
+    
+    Actual Value:
+      uint64
+    
+       0
+    Expected Value:
+         1
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\opt\test_everything.m (testTransientGateAcceptsTheSameCar) at 128
+Verification failed in test_everything/testTransientGateAcceptsTheSameCar.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\opt\test_everything.m (testTransientGateAcceptsTheSameCar) at 129
+Verification failed in test_everything/testTransientGateAcceptsTheSameCar.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThan failed.
+    --> The value must be less than the maximum value.
+    
+    Actual Value:
+       0.210241300000000
+    Maximum Value (Exclusive):
+       0.048322020000000
+    ------------------
+    Stack Information:
+    ------------------
+    In C:\Users\yoges\Documents\FSAE_SimSuite\tests\opt\test_everything.m (testTransientGateAcceptsTheSameCar) at 131
+
+All tests:
+true      8.42s  test_aeroMap/testFlatMapReproducesTheConstants
+true      0.50s  test_aeroMap/testExampleMapConvergesAndAddsDownforce
+true      1.24s  test_aeroMap/testRearWingAngleIsLinear
+true      0.13s  test_aeroMap/testVectorCentreOfPressureInTheLoadTransfer
+true      5.58s  test_aeroMap/testLapSimRunsWithTheExampleMap
+true     15.99s  test_aeroMap/testAeroChartDraws
+true      1.13s  test_aeroMap/testMapLoaderRoundTripsGridAndScatter
+false     4.43s  test_aeroMap/testPlatformReportReadsTheMap
+true      0.58s  test_everything/testCatalogueResolvesOnTheCar
+true     24.16s  test_everything/testSteeringAndBrakesStages
+true     54.32s  test_everything/testAeroStageStaysInTheBoxAndOnTheDragRule
+true     14.49s  test_everything/testGroupHoldSkipsTheStage
+false    28.11s  test_everything/testDimensionsStageResizesTheCar
+false     1.07s  test_everything/testTransientGateAcceptsTheSameCar
+true      0.34s  test_mr001/testSeedComesFromTheInputsOnly
+true      1.69s  test_mr001/testSeedCarDerivesAndPassesRules
+true      1.67s  test_mr001/testLedgerRoundTrip
+true      0.62s  test_ranked/testSolverMatchesSuiteSolver
+true      0.22s  test_ranked/testMetricsAgreeWithTheSuiteSweep
+true      0.13s  test_ranked/testCornerHardpointRoundTrip
+true      0.21s  test_ranked/testSeedAndEvaluationAreFinite
+true      0.41s  test_ranked/testTargetsOrderAndSpringSetup
+true     55.45s  test_ranked/testJointPolishTradesTheKinematicTargets
+true     13.81s  test_ranked/testShortRankedRunImprovesTheFirstStage
+true      3.36s  test_ranked/testOptimizeCornerRankedHook

@@ -1,0 +1,44 @@
+MR002F rear local re-solve, nStarts 12, 05-Nov-2026 12:15:32
+fundamentals removed: chassis.cornerBoxFront_mm; chassis.cornerBoxRear_mm; chassis.pickupStandoff_mm [12 25] -> [15 40] (suite default, car/carToVp)
+USIS band [351.1 399.7], base band [82.7 200], tab [17.1 23]
+MR002E corner under the new constraints: gMax 1.11
+rear     stage  1  bumpSteer         0.0002   error 0.0002
+  [12:24:15] rear     stage  1  bumpSteer         0.0002   error 0.0002
+rear     stage  2  rollCamber        0.5733   error 0.5733
+  [12:33:55] rear     stage  2  rollCamber        0.5733   error 0.5733
+rear     stage  3  rcHeight         74.0357   error 0.0000
+  [12:34:02] rear     stage  3  rcHeight         74.0357   error 0.0000
+rear     stage  4  rcMigration      25.2034   error 25.2034
+  [12:47:59] rear     stage  4  rcMigration      25.2034   error 25.2034
+rear     stage  5  anti             24.9439   error 0.0000
+  [12:49:20] rear     stage  5  anti             24.9439   error 0.0000
+rear     stage  6  kpi               5.3289   error 0.0000
+  [12:49:21] rear     stage  6  kpi               5.3289   error 0.0000
+rear     stage  7  scrub             2.3677   error 0.0000
+  [12:49:21] rear     stage  7  scrub             2.3677   error 0.0000
+  [12:49:21] rear joint polish of the kinematic targets
+rear     polish   bumpSteer, rcMigration traded (rollCamber, rcHeight, anti, kpi, scrub kept): objective 8.905 -> 6.911 (improved)
+  [12:51:28] rear     polish   bumpSteer, rcMigration traded (rollCamber, rcHeight, anti, kpi, scrub kept): objective 8.905 -> 6.911 (improved)
+rear act stage  1  motionRatio       0.8799   error 0.0003
+  [13:04:58] rear act stage  1  motionRatio       0.8799   error 0.0003
+rear act stage  2  progression       1.0500   error 0.0000
+  [13:05:55] rear act stage  2  progression       1.0500   error 0.0000
+  [13:05:55] rear ranked optimizer done in 3020 s: feasible (max constraint 0)
+REAR done in 3021 s: feasible 1 gMax 0
+rcHeight           MR002E    57.3258  MR002F    69.4167
+rcMigration        MR002E    22.9831  MR002F    26.1817
+camberGain         MR002E    -0.0382  MR002F    -0.0395
+rollCamber         MR002E     0.5970  MR002F     0.5833
+bumpSteer          MR002E     0.0200  MR002F     0.0048
+heaveCamber        MR002E     1.0000  MR002F     1.0000
+caster             MR002E     0.0837  MR002F     4.2028
+kpi                MR002E     7.4334  MR002F     5.4785
+scrub              MR002E    -1.0000  MR002F     0.0052
+trail              MR002E   -59.4433  MR002F   -35.1357
+anti               MR002E    11.5960  MR002F    14.0205
+kingpinLength      MR002E   179.3336  MR002F   150.0000
+tyreClearance      MR002E    17.5536  MR002F    20.0000
+groundClearance    MR002E    88.0452  MR002F    77.1492
+toeLinkRatio       MR002E     3.0247  MR002F     0.4862
+actuation: MR 0.874 prog 1.050
+MR002F CORNER DONE rear 05-Nov-2026 13:05:56

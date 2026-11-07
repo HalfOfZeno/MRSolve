@@ -1,0 +1,103 @@
+MR006 P1 (ff) start 05-Nov-2026 07:48:37
+mass model: 325.3 kg, CG 309 mm, front 38.2 %, K 1216 N m/deg, ClA 5.45
+Starting parallel pool (parpool) using the 'Processes' profile ...
+05-Nov-2026 07:50:37: Job Queued. Waiting for parallel pool job with ID 3 to start ...
+Connected to parallel pool with 4 workers.
+Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In transientBuildModel (line 134)
+In yawMomentDiagram (line 36)
+In bestArbMMM>minAy (line 41)
+In bestArbMMM>@(u)minAy(c,aF(1)+u(1)*diff(aF),aR(1)+u(2)*diff(aR),V,co) (line 19)
+In bestArbMMM>@(i)f(G(i,:)) (line 22)
+In bestArbMMM (line 22)
+In mr003SurrogateEvalTimes (line 20)
+In dev_mr006_p1>@(x)mr003SurrogateEvalTimes(x,base,ctx,aF,aR,Vc,[]) (line 20)
+Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In transientBuildModel (line 134)
+In yawMomentDiagram (line 36)
+In bestArbMMM>minAy (line 41)
+In bestArbMMM>@(u)minAy(c,aF(1)+u(1)*diff(aF),aR(1)+u(2)*diff(aR),V,co) (line 19)
+In bestArbMMM>@(i)f(G(i,:)) (line 22)
+In bestArbMMM (line 22)
+In mr003SurrogateEvalTimes (line 20)
+In dev_mr006_p1>@(x)mr003SurrogateEvalTimes(x,base,ctx,aF,aR,Vc,[]) (line 20)
+Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In transientBuildModel (line 134)
+In yawMomentDiagram (line 36)
+In bestArbMMM>minAy (line 41)
+In bestArbMMM>@(u)minAy(c,aF(1)+u(1)*diff(aF),aR(1)+u(2)*diff(aR),V,co) (line 19)
+In bestArbMMM>@(i)f(G(i,:)) (line 22)
+In bestArbMMM (line 22)
+In mr003SurrogateEvalTimes (line 20)
+In dev_mr006_p1>@(x)mr003SurrogateEvalTimes(x,base,ctx,aF,aR,Vc,[]) (line 20)
+Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In transientBuildModel (line 134)
+In yawMomentDiagram (line 36)
+In bestArbMMM>minAy (line 41)
+In bestArbMMM>@(u)minAy(c,aF(1)+u(1)*diff(aF),aR(1)+u(2)*diff(aR),V,co) (line 19)
+In bestArbMMM>@(i)f(G(i,:)) (line 22)
+In bestArbMMM (line 22)
+In mr003SurrogateEvalTimes (line 20)
+In dev_mr006_p1>@(x)mr003SurrogateEvalTimes(x,base,ctx,aF,aR,Vc,[]) (line 20)
+Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.
+> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ay_limit (line 56)
+In build_ggv (line 77)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEvalTimes (line 23)
+In dev_mr006_p1>@(x)mr003SurrogateEvalTimes(x,base,ctx,aF,aR,Vc,[]) (line 20)
+Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.
+> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ay_limit (line 56)
+In build_ggv (line 77)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEvalTimes (line 23)
+In dev_mr006_p1>@(x)mr003SurrogateEvalTimes(x,base,ctx,aF,aR,Vc,[]) (line 20)
+Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.
+> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ay_limit (line 56)
+In build_ggv (line 77)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEvalTimes (line 23)
+In dev_mr006_p1>@(x)mr003SurrogateEvalTimes(x,base,ctx,aF,aR,Vc,[]) (line 20)
+Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.
+> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ay_limit (line 56)
+In build_ggv (line 77)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003SurrogateEvalTimes (line 23)
+In dev_mr006_p1>@(x)mr003SurrogateEvalTimes(x,base,ctx,aF,aR,Vc,[]) (line 20)
+    frontFrac    FSpts     accel_s    skid_s    autoX_s    endur_s    ayMMM_g
+    _________    ______    _______    ______    _______    _______    _______
+
+      0.38       353.62    3.8954     4.6575    65.181     68.567     1.6778 
+       0.4       354.62    3.9016     4.6491    65.143     68.528     1.6819 
+      0.42        324.2    3.9128     4.7568    66.456     69.873     1.6658 
+      0.44       347.19    3.9278     4.6647    65.474      68.83     1.6792 
+      0.46       336.31    3.9467     4.7063    65.912     69.269     1.6722 
+      0.48       328.66    3.9681     4.7304    66.237     69.583     1.6586 
+       0.5       319.94    3.9913     4.7409    66.682     69.998     1.6337 
+      0.52       312.59    4.0168     4.7508    67.072     70.332     1.6167 
+
+BEST frontFrac = 0.4: 354.62 FS pts (834 s for 8 cars)
+MR006 P1 ff DONE 05-Nov-2026 08:05:43

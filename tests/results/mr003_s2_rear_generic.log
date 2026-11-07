@@ -1,0 +1,68 @@
+layout file MR003_layout.mat
+MR003 rear solve, seed generic, nStarts 16, 03-Nov-2026 23:08:55
+     upper_mf: [2ž3 double]
+     lower_mf: [2ž3 double]
+     upper_mr: [2ž3 double]
+     lower_mr: [2ž3 double]
+    tie_inner: [2ž3 double]
+
+rear     stage  1  bumpSteer         0.0001   error 0.0001
+  [23:10:26] rear     stage  1  bumpSteer         0.0001   error 0.0001
+rear     stage  2  rollCamber        0.5782   error 0.5782
+  [23:14:37] rear     stage  2  rollCamber        0.5782   error 0.5782
+rear     stage  3  rcHeight         88.7573   error 0.0000
+  [23:14:37] rear     stage  3  rcHeight         88.7573   error 0.0000
+rear     stage  4  rcMigration      26.6311   error 26.6311
+  [23:20:22] rear     stage  4  rcMigration      26.6311   error 26.6311
+rear     stage  5  anti             15.0004   error 0.0000
+  [23:21:00] rear     stage  5  anti             15.0004   error 0.0000
+rear     stage  6  kpi               4.7261   error 0.0000
+  [23:21:00] rear     stage  6  kpi               4.7261   error 0.0000
+rear     stage  7  scrub             1.1205   error 0.0000
+  [23:21:00] rear     stage  7  scrub             1.1205   error 0.0000
+  [23:21:00] rear joint polish of the kinematic targets
+rear     polish   bumpSteer, rcMigration traded (rollCamber, rcHeight, anti, kpi, scrub kept): objective 8.367 -> 7.322 (improved)
+  [23:21:22] rear     polish   bumpSteer, rcMigration traded (rollCamber, rcHeight, anti, kpi, scrub kept): objective 8.367 -> 7.322 (improved)
+rear act stage  1  motionRatio       0.9900   error 0.0000
+  [23:22:20] rear act stage  1  motionRatio       0.9900   error 0.0000
+rear act stage  2  progression       1.0500   error 0.0000
+  [23:22:51] rear act stage  2  progression       1.0500   error 0.0000
+  [23:22:51] rear ranked optimizer done in 835 s: feasible (max constraint 3.79e-05)
+REAR done in 835 s: feasible 1 gMax 0.000
+  1ž7 struct array with fields:
+
+    metric
+    value
+    error
+    target
+    type
+    tol
+    held
+
+  1ž2 struct array with fields:
+
+    metric
+    value
+    error
+    target
+    type
+    tol
+    held
+
+rcHeight         seed    57.3258  solved    40.1467
+rcMigration      seed    22.9831  solved    27.0348
+camberGain       seed    -0.0382  solved    -0.0387
+rollCamber       seed     0.5970  solved     0.5909
+bumpSteer        seed     0.0200  solved     0.0023
+heaveCamber      seed     1.0000  solved     1.0000
+caster           seed     0.0837  solved     0.0000
+kpi              seed     7.4334  solved     4.1953
+scrub            seed    -1.0000  solved     3.1285
+trail            seed   -59.4433  solved   -60.0000
+anti             seed    11.9308  solved    14.7408
+kingpinLength    seed   179.3336  solved   166.3094
+tyreClearance    seed    17.5536  solved     8.7456
+groundClearance  seed    88.0452  solved   126.9995
+toeLinkRatio     seed     3.0247  solved     1.8088
+toeLinkCapRatio  seed     5.3782  solved     2.2881
+S2 DONE 03-Nov-2026 23:22:51

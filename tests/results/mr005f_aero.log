@@ -1,0 +1,86 @@
+MR005-F aero scan start 04-Nov-2026 22:45:22
+FS T 8.2 box can deliver ClA 5.45 m^2; scanning [0 2.5 3.5 4 4.55 5] at L/D 3.5
+Starting parallel pool (parpool) using the 'Processes' profile ...
+04-Nov-2026 22:47:59: Job Queued. Waiting for parallel pool job with ID 2 to start ...
+Connected to parallel pool with 3 workers.
+Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In transientBuildModel (line 134)
+In yawMomentDiagram (line 36)
+In bestArbMMM>minAy (line 41)
+In bestArbMMM>@(u)minAy(c,aF(1)+u(1)*diff(aF),aR(1)+u(2)*diff(aR),V,co) (line 19)
+In bestArbMMM>@(i)f(G(i,:)) (line 22)
+In bestArbMMM (line 22)
+In mr003FsDirect (line 9)
+In mr005Score (line 14)
+Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In transientBuildModel (line 134)
+In yawMomentDiagram (line 36)
+In bestArbMMM>minAy (line 41)
+In bestArbMMM>@(u)minAy(c,aF(1)+u(1)*diff(aF),aR(1)+u(2)*diff(aR),V,co) (line 19)
+In bestArbMMM>@(i)f(G(i,:)) (line 22)
+In bestArbMMM (line 22)
+In mr003FsDirect (line 9)
+In mr005Score (line 14)
+Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).
+> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In transientBuildModel (line 134)
+In yawMomentDiagram (line 36)
+In bestArbMMM>minAy (line 41)
+In bestArbMMM>@(u)minAy(c,aF(1)+u(1)*diff(aF),aR(1)+u(2)*diff(aR),V,co) (line 19)
+In bestArbMMM>@(i)f(G(i,:)) (line 22)
+In bestArbMMM (line 22)
+In mr003FsDirect (line 9)
+In mr005Score (line 14)
+Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.
+> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ay_limit/feasible (line 82)
+In solve_ay_limit (line 60)
+In build_ggv (line 77)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003FsDirect (line 11)
+In mr005Score (line 14)
+Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.
+> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ay_limit/feasible (line 82)
+In solve_ay_limit (line 60)
+In build_ggv (line 77)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003FsDirect (line 11)
+In mr005Score (line 14)
+Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.
+> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ax_limits/axleCaps (line 173)
+In solve_ax_limits/accelOK (line 189)
+In solve_ax_limits>widenBracket (line 221)
+In solve_ax_limits (line 122)
+In build_ggv_surface (line 63)
+In build_ggv (line 127)
+In robustPoints (line 24)
+In eventPoints (line 9)
+In mr003FsDirect (line 11)
+In mr005Score (line 14)
+    ClA_m2    CdA_m2    fsPoints                  times_s               
+    ______    ______    ________    ____________________________________
+
+        0       0.55     284.93     3.7801    4.8781    68.177    72.354
+      2.5     1.2643     320.17     3.8348     4.752    66.685    70.344
+      3.5       1.55     319.75     3.8591    4.7619    66.696     70.26
+        4     1.6929        204     3.8713    5.3351    72.207    76.433
+     4.55       1.85     336.12     3.8846    4.7122    65.873    69.437
+        5     1.9786     341.76     3.8956    4.6917    65.641    69.151
+
+AERO TARGET: ClA 5.00 m^2, CdA 1.98 m^2 (L/D 3.5 on body 0.55) -> 341.76 FS pts; box cap 5.45
+AERO DONE 04-Nov-2026 22:57:17

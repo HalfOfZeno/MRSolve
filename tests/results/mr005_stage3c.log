@@ -1,0 +1,93 @@
+MR005 stage 3c start 04-Nov-2026 17:35:12
+       family       maxSkus    nSkus    tube_kg    K_NmPerDeg    stuck    pointsVsBaseline                                                   sizes                                               
+    ____________    _______    _____    _______    __________    _____    ________________    ___________________________________________________________________________________________________
+
+    {'imperial'}       2         7      40.844       1390.6       12          -8.3905         {'0.625x0.035 | 0.750x0.035 | 1.000x0.035 | 1.000x0.049 | 1.250x0.049 | 1.250x0.065 | 1.250x0.083'}
+    {'imperial'}       3         7      40.844       1390.6       12          -8.3905         {'0.625x0.035 | 0.750x0.035 | 1.000x0.035 | 1.000x0.049 | 1.250x0.049 | 1.250x0.065 | 1.250x0.083'}
+    {'imperial'}       4         7      40.844       1390.6       12          -8.3905         {'0.625x0.035 | 0.750x0.035 | 1.000x0.035 | 1.000x0.049 | 1.250x0.049 | 1.250x0.065 | 1.250x0.083'}
+    {'imperial'}       5         7      40.844       1390.6       12          -8.3905         {'0.625x0.035 | 0.750x0.035 | 1.000x0.035 | 1.000x0.049 | 1.250x0.049 | 1.250x0.065 | 1.250x0.083'}
+    {'imperial'}       6         7      40.844       1390.6       12          -8.3905         {'0.625x0.035 | 0.750x0.035 | 1.000x0.035 | 1.000x0.049 | 1.250x0.049 | 1.250x0.065 | 1.250x0.083'}
+    {'metric'  }       3         5      40.813       1290.1       12           -8.462         {'16x1.0 | 20x1.0 | 25x1.5 | 30x1.5 | 30x2.0'                                                     }
+    {'metric'  }       4         5      40.813       1290.1       12           -8.462         {'16x1.0 | 20x1.0 | 25x1.5 | 30x1.5 | 30x2.0'                                                     }
+    {'metric'  }       6         5      40.813       1290.1       12           -8.462         {'16x1.0 | 20x1.0 | 25x1.5 | 30x1.5 | 30x2.0'                                                     }
+
+SKU PICK: metric, 5 sizes (16x1.0 | 20x1.0 | 25x1.5 | 30x1.5 | 30x2.0): 40.81 kg tubes, -8.46 pts vs baseline (best of sweep -8.39)
+       sku        od_mm    wall_mm    count    totalLength_m    stock6m
+    __________    _____    _______    _____    _____________    _______
+
+    {'16x1.0'}     16          1       10         4.9187           1   
+    {'20x1.0'}     20          1        6         2.2653           1   
+    {'25x1.5'}     25        1.5        4         1.1464           1   
+    {'30x1.5'}     30        1.5       18         11.533           3   
+    {'30x2.0'}     30          2       28         17.941           4   
+
+    pair    loadPoint    host    toMember    length_mm    score    from    to
+    ____    _________    ____    ________    _________    _____    ____    __
+
+
+     loadPoint            member            tabArm_mm    toJunction_mm    Fmax_N    needsBracket
+    ___________    _____________________    _________    _____________    ______    ____________
+
+    {'RLRAI_L'}    {'rear post_L'      }     29.812          113.1        3486.4       true     
+    {'RLRAI_R'}    {'rear post_R'      }     29.812          113.1        3486.4       true     
+    {'RURAI_L'}    {'rear post_L'      }       35.7          197.2        1506.3       true     
+    {'RURAI_R'}    {'rear post_R'      }       35.7          197.2        1506.3       true     
+    {'RTLI_L' }    {'toe-link post_L'  }     40.542          83.19        875.16       true     
+    {'RTLI_R' }    {'toe-link post_R'  }     40.542          83.19        875.16       true     
+    {'RBCP_L' }    {'rear upper rail_L'}     44.403          227.3          4835       true     
+    {'RBCP_R' }    {'rear upper rail_R'}     44.403          227.3          4835       true     
+    {'ENG_A'  }    {'engine mount A'   }          0         122.48        1306.1       true     
+    {'ENG_B'  }    {'engine mount B'   }          0         133.35        3414.9       true     
+    {'ENG_C'  }    {'engine mount C'   }          0         202.67        2267.9       true     
+    {'ENG_D'  }    {'engine mount D'   }          0         202.37        1617.7       true     
+    {'DIFF_L' }    {'rear post_L'      }     288.79              0        1427.5       true     
+    {'DIFFU_L'}    {'rear post_L'      }     345.82              0        663.57       true     
+    {'DIFF_R' }    {'rear post_R'      }     330.93              0          3165       true     
+    {'DIFFU_R'}    {'rear post_R'      }     381.71              0        2400.4       true     
+
+    {'could not reduce to 3 sizes'                                                                                                                                    }
+    {'Front Hoop: no catalogue tube passes (ratio 1.42, Fatigue (lap spectrum)) - needs a node / bracket change'                                                      }
+    {'Main Hoop: no catalogue tube passes (ratio 1.16, Fatigue (lap spectrum)) - needs a node / bracket change'                                                       }
+    {'FBHS upper: no catalogue tube passes (ratio 1.39, Max lateral (lap sim peak, left turn)) - needs a node / bracket change'                                       }
+    {'FLFAI post: no catalogue tube passes (ratio 1.19, Fatigue (lap spectrum)) - needs a node / bracket change'                                                      }
+    {'damper lateral: no catalogue tube passes (ratio 1.61, Max lateral (lap sim peak, right turn)) - needs a node / bracket change'                                  }
+    {'rocker lateral: no catalogue tube passes (ratio 1.53, Max lateral (lap sim peak, left turn)) - needs a node / bracket change'                                   }
+    {'rear post: no catalogue tube passes (ratio 1.96, Fatigue (lap spectrum)) - needs a node / bracket change'                                                       }
+    {'rear upper rail: no catalogue tube passes (ratio 2.07, Curb strike 3.3/2.7 g vertical + 1.7 g lateral inboard (one wheel) - RL) - needs a node / bracket change'}
+    {'rear base lateral: no catalogue tube passes (ratio 1.55, Fatigue (lap spectrum)) - needs a node / bracket change'                                               }
+    {'engine mount B: no catalogue tube passes (ratio 2.72, Fatigue (lap spectrum)) - needs a node / bracket change'                                                  }
+    {'engine mount C: no catalogue tube passes (ratio 1.20, Fatigue (lap spectrum)) - needs a node / bracket change'                                                  }
+    {'engine mount D: no catalogue tube passes (ratio 1.24, Fatigue (lap spectrum)) - needs a node / bracket change'                                                  }
+
+           member                  nodeA_mm                nodeB_mm          staticRatio    bucklingRatio    fatigueRatio      governs                                      staticCase                                 
+    _____________________    ____________________    ____________________    ___________    _____________    ____________    ___________    ___________________________________________________________________________
+
+    {'engine mount B'   }    1304    -176     381    1301    -303     340       1.59            1.58             2.72        {'fatigue'}    {'Max traction (lap sim peak)'                                            }
+    {'rear upper rail_L'}    1520     280     482    1309     303     400       2.07            2.02             1.36        {'static' }    {'Curb strike 3.3/2.7 g vertical + 1.7 g lateral inboard (one wheel) - RL'}
+    {'rear upper rail_R'}    1520    -280     482    1309    -303     400       2.06            2.01             1.33        {'static' }    {'Curb strike 3.3/2.7 g vertical + 1.7 g lateral inboard (one wheel) - RR'}
+    {'rear post_R'      }    1755    -255      83    1755    -255     196          1               0             1.96        {'fatigue'}    {'Bump 3.3/2.7 g vertical (one wheel) - RR'                               }
+    {'rear post_R'      }    1755    -255     196    1755    -255     316       0.81               0              1.9        {'fatigue'}    {'Max lateral (lap sim peak, right turn)'                                 }
+    {'rear post_L'      }    1755     255      83    1755     255     196          1               0             1.88        {'fatigue'}    {'Bump 3.3/2.7 g vertical (one wheel) - RL'                               }
+    {'rear post_L'      }    1755     255     196    1755     255     316       0.81               0             1.84        {'fatigue'}    {'Max lateral (lap sim peak, left turn)'                                  }
+    {'rear upper rail_L'}    1727     258     562    1520     280     482       1.66            0.89             1.13        {'static' }    {'Curb strike 3.3/2.7 g vertical + 1.7 g lateral inboard (one wheel) - RL'}
+    {'rear upper rail_R'}    1727    -258     562    1520    -280     482       1.65            0.89              1.1        {'static' }    {'Curb strike 3.3/2.7 g vertical + 1.7 g lateral inboard (one wheel) - RR'}
+    {'damper lateral'   }    -331     190     483    -331     131     483       1.61            1.26             0.64        {'static' }    {'Max lateral (lap sim peak, right turn)'                                 }
+    {'damper lateral'   }    -331    -131     483    -331    -190     483       1.61            1.26             0.63        {'static' }    {'Max lateral (lap sim peak, left turn)'                                  }
+    {'rear base lateral'}    1755     255      83    1755    -255      83       0.62               0             1.55        {'fatigue'}    {'Max lateral (lap sim peak, left turn)'                                  }
+    {'rocker lateral'   }    -130    -150     463    -130    -191     463       1.53            0.96             0.97        {'static' }    {'Max lateral (lap sim peak, left turn)'                                  }
+    {'rocker lateral'   }    -130     191     463    -130     150     463       1.53            0.96             0.98        {'static' }    {'Max lateral (lap sim peak, right turn)'                                 }
+    {'Front Hoop'       }     361     124     670     361      99     684       0.77            0.76             1.42        {'fatigue'}    {'Bump 3.3/2.7 g vertical (one wheel) - FL'                               }
+
+FS T 3.2.1 tube table: 37 of 37 rule-class members pass
+MR005 with its frame: 328.1 kg car, K 1290 N m/deg -> 336.12 FS points [31.5 48.03 69.62 187], times [3.8846 4.7122 65.873 69.437], bars [350 250]
+envelopes: 3 placed, free behind the firewall 28.2 L
+       car        asDesigned    withUnsprungModel    likeForLike    mass_kg
+    __________    __________    _________________    ___________    _______
+
+    {'MR002E'}      354.79            207.9            207.55       327.43 
+    {'MR003' }       353.4           340.94            332.66       331.62 
+    {'MR004' }       346.3           345.76            337.43       328.81 
+    {'MR005' }      336.12           336.12            336.12       328.09 
+
+MR005 336.12 vs best earlier like-for-like 337.43 (-1.30) | vs best earlier as designed 354.79 (-18.66)
+STAGE3C DONE 04-Nov-2026 17:40:54

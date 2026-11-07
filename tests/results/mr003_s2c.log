@@ -1,0 +1,21 @@
+bulkhead X -379.7 -> -527.3 (147.6 mm forward); pedal envelope X -486.6..-116.6, Y +-140.0, Z 135.2..385.2
+other stations moved: [0 0 0 0 0] (must be 0)
+              rule                                                    check                                         value    limit     sense     pass       kind                                                                             note                                                                           margin
+    _________________________    _______________________________________________________________________________    _____    ______    ______    _____    ________    __________________________________________________________________________________________________________________________________________________    ______
+
+    {'F.8.6.3 / FS T 3.20.1'}    {'Pedal box + master cylinders (envelope) behind the front-bulkhead structure'}     28      {'25'}    {'>='}    true     {'gate'}    {'team pedal box 240 x 330 x 230 + 20 mm envelope, pads at the Percy toe [+3 build tol: pedal box to bulkhead: bulkhead position, 120-400 class]'}      3   
+
+ -369.6808  144.7500  411.4309
+ -229.6808  144.7500  458.8102
+
+      rockerLeverMax: 100
+    keepOutClearance: 15
+               rackR: 11.2500
+        keepOutBoxes: {[3ž2 double]}
+
+front    stage  1  rollCamber        0.4714   error 0.4714
+  [05:06:19] front    stage  1  rollCamber        0.4714   error 0.4714
+front    stage  2  rcHeight         45.3153   error 0.0000
+  [05:15:35] front    stage  2  rcHeight         45.3153   error 0.0000
+front    stage  3  bumpSteer         3.8317   error 3.8317
+  [05:24:01] front    stage  3  bumpSteer         3.8317   error 3.8317

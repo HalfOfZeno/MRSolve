@@ -1,0 +1,14 @@
+MR005-F front solve, seed generic, nStarts 10, wheelbase 1595.3, 04-Nov-2026 22:06:37
+    {'bumpSteer'}    {'rcHeight'}    {'trail'}    {'ackermann'}    {'kpi'}    {'scrub'}    {'caster'}    {'anti'}    {'rollCamber'}    {'rcMigration'}
+    {[        1]}    {[       1]}    {[    1]}    {[        1]}    {[  1]}    {[    1]}    {[     1]}    {[   1]}    {[         1]}    {[          0]}
+
+front    stage  1  bumpSteer         0.0270   error 0.0270
+  [22:22:26] front    stage  1  bumpSteer         0.0270   error 0.0270
+front    stage  2  rcHeight         49.3500   error 0.0000
+  [22:22:32] front    stage  2  rcHeight         49.3500   error 0.0000
+front    stage  3  trail            19.4594   error 0.0000
+  [22:22:32] front    stage  3  trail            19.4594   error 0.0000
+front    stage  4  ackermann        22.7353   error 27.2647
+  [22:36:07] front    stage  4  ackermann        22.7353   error 27.2647
+front    stage  5  kpi               4.4742   error 0.0000
+  [22:36:07] front    stage  5  kpi               4.4742   error 0.0000
