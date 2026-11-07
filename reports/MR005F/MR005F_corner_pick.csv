@@ -1,0 +1,9 @@
+front,rear,feasible,bandsMissed,qssPoints,sevenDofPoints
+solve_front_car.mat,solve_rear_car.mat,1,5,279.172653325765,NaN
+solve_front_generic.mat,solve_rear_car.mat,1,4,337.128706575673,NaN
+solve_front_generic_rcroll.mat,solve_rear_car.mat,1,6,343.335616068588,211.12946169813
+solve_front_generic_rctrail.mat,solve_rear_car.mat,1,5,343.03020203353,212.126699501505
+solve_front_car.mat,solve_rear_generic.mat,1,5,335.001645201734,NaN
+solve_front_generic.mat,solve_rear_generic.mat,1,4,333.524409606593,NaN
+solve_front_generic_rcroll.mat,solve_rear_generic.mat,1,6,341.690882845517,NaN
+solve_front_generic_rctrail.mat,solve_rear_generic.mat,1,5,345.57085774583,211.402842041623

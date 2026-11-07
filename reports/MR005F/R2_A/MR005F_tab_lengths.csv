@@ -1,0 +1,46 @@
+loadPoint,hostMember,hostOD_mm,holeToCentreline_mm,tab_mm,inWindow_17p1_23,toJunction_mm,Fmax_N
+FLFAI_L,FLFAI post_L,31.75,35.2,19.4,1,44.2,4830
+FLFAI_R,FLFAI post_R,31.75,35.2,19.4,1,44.2,4830
+FUFAI_L,FUFAI post_L,25.4,35,22.3,1,0,1051
+FUFAI_R,FUFAI post_R,25.4,35,22.3,1,0,1051
+FLRAI_L,Front Hoop,25.4,32.4,19.7,1,0,2331
+FLRAI_R,Front Hoop,25.4,32.4,19.7,1,0,2331
+FURAI_L,SIS upper_L,31.75,29.8,13.7,0,0,1311
+FURAI_R,SIS upper_R,31.75,29.8,13.7,0,0,1311
+RLFAI_L,brace RTLI 4_L,25.4,58.4,35.4,0,0,2616
+RLFAI_R,brace RTLI 4_R,25.4,58.4,35.4,0,0,2616
+RUFAI_L,SIS upper_L,31.75,62.9,19.1,1,0,807
+RUFAI_R,SIS upper_R,31.75,62.9,19.1,1,0,807
+RLRAI_L,rear post_L,25.4,30.7,18,1,97.2,2673
+RLRAI_R,rear post_R,25.4,30.7,18,1,97.2,2673
+RURAI_L,rear post_L,25.4,32,19.3,1,197.2,1168
+RURAI_R,rear post_R,25.4,32,19.3,1,197.2,1168
+RTLI_L,toe-link post_L,25.4,34.3,21.6,1,0,1357
+RTLI_R,toe-link post_R,25.4,34.3,21.6,1,0,1357
+TRI_L,rack lateral,25.4,35,22.3,1,45.5,600
+TRI_R,rack lateral,25.4,35,22.3,1,45.5,600
+FBCP_L,mount FBCP 1_L,31.75,34.7,7.2,0,0,17182
+FBCP_R,mount FBCP 1_R,31.75,34.7,7.2,0,0,17182
+FDCP_L,damper lateral,31.75,35.7,19.8,1,0,16653
+FDCP_R,damper lateral,31.75,35.7,19.8,1,0,16653
+RBCP_L,rear upper rail_L,31.75,19.8,2.6,0,0,5323
+RBCP_R,rear upper rail_R,31.75,19.8,2.6,0,0,5323
+RDCP_L,rear upper rail_L,31.75,27.7,10.1,0,0,2393
+RDCP_R,rear upper rail_R,31.75,27.7,10.1,0,0,2393
+AFWU_L,bulkhead side_L,31.75,35.5,19.6,1,20,281
+AFWU_R,bulkhead side_R,31.75,35.5,19.6,1,20,281
+AFWL_L,bulkhead side_L,31.75,35.5,19.6,1,20,268
+AFWL_R,bulkhead side_R,31.75,35.5,19.6,1,20,268
+ARWU_L,rear post_L,25.4,35.5,22.8,1,20,491
+ARWU_R,rear post_R,25.4,35.5,22.8,1,20,491
+ARWL_L,rear post_L,25.4,35.5,22.8,1,97.2,2673
+ARWL_R,rear post_R,25.4,35.5,22.8,1,97.2,2673
+ENG_A,mount ENG_A 2,31.75,0,-15.9,0,0,1306
+ENG_B,engine mount B,31.75,0,-15.9,0,0,3415
+ENG_C,engine mount C,19.05,0,-9.5,0,0,2268
+ENG_D,engine mount D,25.4,0,-12.7,0,0,1618
+ENG_CG,,NaN,0,NaN,0,0,0
+DIFF_L,rear base lateral,25.4,288.8,162.7,0,0,1428
+DIFFU_L,rear post_L,25.4,345.8,226.1,0,0,664
+DIFF_R,rear base lateral,25.4,330.9,162.7,0,0,3165
+DIFFU_R,rear post_R,25.4,381.7,275.7,0,0,2400

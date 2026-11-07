@@ -1,13 +1,13 @@
 pickup,tube,tab_mm,pass_8_25
-FLFAI,FBHS post,15.075567114847,1
-FUFAI,FBHS post,15.1696227148764,1
-FLRAI,Front Hoop base,14,1
-FURAI,Front Hoop at USIS,25,1
-RLFAI,Main Hoop base,14.3450698369369,1
-RUFAI,Main Hoop at USIS,15.1200655571188,1
-RLRAI,rear post,14,1
-RURAI,rear post,25,1
-RTLI,toe-link post,14,1
+FLFAI,FBHS post,17.0314432265123,1
+FUFAI,FBHS post,16.7299679846195,1
+FLRAI,Front Hoop base,23,1
+FURAI,Front Hoop at USIS,23,1
+RLFAI,Main Hoop base,18.1042672621351,1
+RUFAI,Main Hoop at USIS,16.3738668347616,1
+RLRAI,rear post,16,1
+RURAI,rear post,23,1
+RTLI,toe-link post,21.4668725525228,1
 TRI,rack lateral,22.3,1
-FBCP,lower FBHS (rocker),63.0818429782551,1
-FDCP,upper FBHS (damper),78.5851143039945,1
+FBCP,upper FBHS (rocker),19.66987171328,1
+FDCP,upper FBHS (damper),16.4192514511555,1

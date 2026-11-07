@@ -1,0 +1,12 @@
+pair,loadPoint,host,toMember,length_mm
+brace FLFAI 3,FLFAI_L,FUFAI post,FBHS upper_L / damper lateral,415.685957494581
+mount RBCP 1,RBCP_L,forced,Main Hoop / shoulder-harness bar,250.295009570132
+mount RDCP 1,RDCP_L,forced,Main Hoop / HR bar Z830,446.563113192006
+mount ENG_A 1,ENG_A,forced,Main Hoop / SIS upper_L,120.992202104166
+mount ENG_A 2,ENG_A,forced,Main Hoop / SIS upper_R,489.82814918093
+mount ENG_B 1,ENG_B,forced,Main Hoop / MH lower-pickup lateral,233.760092182941
+mount ENG_B 2,ENG_B,forced,toe-link post_L,506.6191858391
+mount ENG_C 1,ENG_C,forced,Main Hoop / SIS upper_L,505.156772866153
+mount ENG_C 2,ENG_C,forced,Main Hoop / shoulder-harness bar,387.692562845221
+mount ENG_D 1,ENG_D,forced,Main Hoop / MH lower-pickup lateral,527.644576355598
+mount ENG_D 2,ENG_D,forced,Main Hoop / HR bar Z830,525.641688813659

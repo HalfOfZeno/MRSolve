@@ -1,0 +1,9 @@
+axle,adjustment,range,hardware,cadNote,basis_mm,travel_mm,steps_or_turns
+front,static camber,"-4.00 .. -3.03 deg (nominal -3.52, mid-range)","shims at the upper ball-joint clevis: 0.82 mm per 0.312 deg step, pack 2.55 mm (4 steps)",UBJ hardpoint drawn at mid-pack; upright clevis length = pack + bolt engagement,151.072186581646,2.55471458401794,4
+front,static toe,"0.00 .. 0.75 deg","tie-rod length 1.36 mm over the range = 1.28 turns of one MM-5 (1.058 mm/turn); 0.292 deg per half turn",tie-rod nominal at mid-thread; jam nut + min engagement 1 x D (5/16 in) at both ends,103.762038458243,1.35824190725799,1.28337818008629
+front,anti-roll bar,"394 .. 481 N m/deg","bar hardware must span this (arm holes or blade angle)",bar hardware is a team placeholder; mounts sized for the stiffest setting,NaN,87.5,NaN
+front,ride height,"30 .. 40 mm (nominal 35)","pushrod rod-end threads (wheel-to-pushrod ratio from the actuation solve, R3)",pushrod drawn at mid-thread,NaN,10,NaN
+rear,static camber,"-1.58 .. -0.33 deg (nominal -0.96, mid-range)","shims at the upper ball-joint clevis: 0.96 mm per 0.312 deg step, pack 3.83 mm (4 steps)",UBJ hardpoint drawn at mid-pack; upright clevis length = pack + bolt engagement,175.333139053155,3.82578270387496,4
+rear,static toe,"0.00 .. 0.00 deg","tie-rod length 0.00 mm over the range = 0.00 turns of one MM-5 (1.058 mm/turn); 0.245 deg per half turn",tie-rod nominal at mid-thread; jam nut + min engagement 1 x D (5/16 in) at both ends,123.885385883733,0,0
+rear,anti-roll bar,"250 .. 375 N m/deg","bar hardware must span this (arm holes or blade angle)",bar hardware is a team placeholder; mounts sized for the stiffest setting,NaN,125,NaN
+rear,ride height,"30 .. 60 mm (nominal 45)","pushrod rod-end threads (wheel-to-pushrod ratio from the actuation solve, R3)",pushrod drawn at mid-thread,NaN,30,NaN

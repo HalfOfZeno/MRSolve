@@ -1,0 +1,46 @@
+loadPoint,hostMember,hostOD_mm,holeToCentreline_mm,tab_mm,inWindow_17p1_23,toJunction_mm,Fmax_N
+FLFAI_L,FUFAI post_L,25,30.7,18.2,1,0,5203
+FLFAI_R,FUFAI post_R,25,30.7,18.2,1,0,5203
+FUFAI_L,FUFAI post_L,25,35.7,23.2,0,59,1207
+FUFAI_R,FUFAI post_R,25,35.7,23.2,0,58.9,1207
+FLRAI_L,Front Hoop,25,29.8,17.3,1,0,3627
+FLRAI_R,Front Hoop,25,29.8,17.3,1,0,3627
+FURAI_L,SIS upper_L,25,29.8,17.1,1,0,1556
+FURAI_R,SIS upper_R,25,29.8,17.1,1,0,1556
+RLFAI_L,Main Hoop,30,33.2,18.1,1,0,2157
+RLFAI_R,Main Hoop,30,33.2,18.1,1,0,2157
+RUFAI_L,Main Hoop,30,35,20,1,0,1330
+RUFAI_R,Main Hoop,30,35,20,1,0,1330
+RLRAI_L,rear post_L,25,29.8,17.3,1,113.1,2846
+RLRAI_R,rear post_R,25,29.8,17.3,1,113.1,2846
+RURAI_L,rear post_L,25,35.7,23.2,0,197.2,1423
+RURAI_R,rear post_R,25,35.7,23.2,0,197.2,1423
+RTLI_L,toe-link post_L,16,38.4,30.4,0,0,288
+RTLI_R,toe-link post_R,16,38.4,30.4,0,128.2,288
+TRI_L,rack lateral,25,35,22.5,1,45.5,630
+TRI_R,rack lateral,25,35,22.5,1,45.5,630
+FBCP_L,rocker lateral,30,32.2,17.2,1,44.2,6179
+FBCP_R,rocker lateral,30,32.2,17.2,1,44.2,6179
+FDCP_L,damper lateral,25,30,17.5,1,126.3,6356
+FDCP_R,damper lateral,25,30,17.5,1,126.3,6356
+RBCP_L,rear upper rail_L,30,43.6,25.7,0,0,5118
+RBCP_R,rear upper rail_R,30,43.6,25.7,0,0,5118
+RDCP_L,rear upper rail_L,30,31.2,14.5,0,0,2862
+RDCP_R,rear upper rail_R,30,31.2,14.5,0,0,2862
+AFWU_L,bulkhead side_L,30,35.5,20.5,1,20,281
+AFWU_R,bulkhead side_R,30,35.5,20.5,1,20,281
+AFWL_L,bulkhead side_L,30,35.5,20.5,1,20,268
+AFWL_R,bulkhead side_R,30,35.5,20.5,1,20,268
+ARWU_L,rear post_L,25,35.5,23,1,20,490
+ARWU_R,rear post_R,25,35.5,23,1,20,490
+ARWL_L,rear post_L,25,35.5,23,1,113.1,2846
+ARWL_R,rear post_R,25,35.5,23,1,113.1,2846
+ENG_A,mount ENG_A 1,30,0,-15,0,0,1306
+ENG_B,engine mount B,30,0,-15,0,0,3415
+ENG_C,engine mount C,25,0,-12.5,0,0,2268
+ENG_D,engine mount D,25,0,-12.5,0,0,1618
+ENG_CG,,NaN,0,NaN,0,0,0
+DIFF_L,rear base lateral,25,288.8,162.9,0,0,1428
+DIFFU_L,rear post_L,25,345.8,226.3,0,0,664
+DIFF_R,rear base lateral,25,330.9,162.9,0,0,3165
+DIFFU_R,rear post_R,25,381.7,275.9,0,0,2400
