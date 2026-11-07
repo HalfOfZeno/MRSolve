@@ -1,0 +1,108 @@
+# 6 Nov: classes per FSAE 2027 F.3.2.1 (harness strut = shoulder harness bar bracing, Size C); profiles FSAE/Chromoloy/A-D
+# MR002F team frame (wireframe STEP 6 Nov 2026) -> MR002F_2_Weldment. Classes FS T 3.2.1 Table 2: A 25.4x2.413, B 25.4x1.651, C 25.4x1.245
+POINT,BH_BOT_L,STATION,-444.6000,190.0000,179.3000,
+POINT,BH_BOT_R,STATION,-444.6000,-190.0000,179.3000,
+POINT,BH_TOP_L,STATION,-444.6000,190.0000,493.3000,
+POINT,BH_TOP_R,STATION,-444.6000,-190.0000,493.3000,
+POINT,FH_BASE_L,STATION,416.0000,191.5000,82.7000,
+POINT,FH_BASE_R,STATION,416.0000,-191.5000,82.7000,
+POINT,FH_BRACE_L,STATION,416.0000,136.6000,670.0000,
+POINT,FH_BRACE_R,STATION,416.0000,-136.6000,670.0000,
+POINT,FH_CORNER_L,STATION,416.0000,191.5000,704.0000,
+POINT,FH_CORNER_R,STATION,416.0000,-191.5000,704.0000,
+POINT,FH_FBHS_UP_L,STATION,416.0000,191.5000,554.0000,
+POINT,FH_FBHS_UP_R,STATION,416.0000,-191.5000,554.0000,
+POINT,FH_USIS_L,STATION,416.0000,191.5000,351.1000,
+POINT,FH_USIS_R,STATION,416.0000,-191.5000,351.1000,
+POINT,FH_Z200_L,STATION,416.0000,191.5000,200.0000,
+POINT,FH_Z200_R,STATION,416.0000,-191.5000,200.0000,
+POINT,FLFAI_N_L,STATION,-113.0000,190.0000,149.8000,
+POINT,FLFAI_N_R,STATION,-113.0000,-190.0000,149.8000,
+POINT,FUFAI_N_L,STATION,-107.8000,190.0000,300.0000,
+POINT,FUFAI_N_R,STATION,-107.8000,-190.0000,300.0000,
+POINT,HR1020_L,STATION,1374.0390,218.9640,1019.3570,
+POINT,HR1020_R,STATION,1374.0390,-218.9640,1019.3570,
+POINT,HR830_L,STATION,1347.3860,264.7550,829.7130,
+POINT,HR830_R,STATION,1347.3860,-264.7550,829.7130,
+POINT,MHB_N_L,STATION,1701.0000,251.0000,605.0000,
+POINT,MHB_N_R,STATION,1701.0000,-251.0000,605.0000,
+POINT,MH_BASE_L,STATION,1242.4000,304.7670,82.7000,
+POINT,MH_BASE_R,STATION,1242.4000,-304.7670,82.7000,
+POINT,MH_BEND_L,STATION,1401.5480,171.7000,1215.1000,
+POINT,MH_BEND_R,STATION,1401.5480,-171.7000,1215.1000,
+POINT,MH_CORNER_L,STATION,1417.5696,144.1746,1329.0968,
+POINT,MH_CORNER_R,STATION,1417.5696,-144.1746,1329.0968,
+POINT,MH_TAPER_L,STATION,1324.0960,304.7670,664.0000,
+POINT,MH_TAPER_R,STATION,1324.0960,-304.7670,664.0000,
+POINT,MH_USIS_L,STATION,1282.4070,304.7670,367.3650,
+POINT,MH_USIS_R,STATION,1282.4070,-304.7670,367.3650,
+POINT,RACK_N_L,STATION,-276.2000,190.0000,396.6500,
+POINT,RACK_N_R,STATION,-276.2000,-190.0000,396.6500,
+POINT,RL_N_L,STATION,1718.0000,252.1000,186.1540,
+POINT,RL_N_R,STATION,1718.0000,-252.1000,186.1540,
+POINT,RU_N_L,STATION,1718.0000,258.0000,250.5000,
+POINT,RU_N_R,STATION,1718.0000,-258.0000,250.5000,
+POINT,TOE_N_L,STATION,1345.9220,293.3040,105.2180,
+POINT,TOE_N_R,STATION,1345.9220,-293.3040,105.2180,
+POINT,USIS_N_L,STATION,792.2010,240.6820,358.1630,
+POINT,USIS_N_R,STATION,792.2010,-240.6820,358.1630,
+HOOP,Front_Hoop,hoop,A,25.4,2.413,FH_BASE_L:0;FH_CORNER_L:150;FH_CORNER_R:150;FH_BASE_R:0,,,FS T 3.10 Front Hoop
+HOOP,Main_Hoop,hoop,A,25.4,2.413,MH_BASE_L:0;MH_TAPER_L:0;MH_CORNER_L:150;MH_CORNER_R:150;MH_TAPER_R:0;MH_BASE_R:0,,,FS T 3.9 Main Hoop
+MEMBER,bulkhead_side_L,BH_BOT_L,BH_TOP_L,impact,B,25.4,1.651,1,,,team wireframe
+MEMBER,bulkhead_side_R,BH_BOT_R,BH_TOP_R,impact,B,25.4,1.651,1,,,team wireframe
+MEMBER,bulkhead_top,BH_TOP_L,BH_TOP_R,impact,B,25.4,1.651,1,,,team wireframe
+MEMBER,bulkhead_bottom,BH_BOT_L,BH_BOT_R,impact,B,25.4,1.651,1,,,team wireframe
+MEMBER,FH_brace_L,BH_TOP_L,FH_BRACE_L,impact,B,25.4,1.651,1,,,team wireframe
+MEMBER,FH_brace_R,BH_TOP_R,FH_BRACE_R,impact,B,25.4,1.651,1,,,team wireframe
+MEMBER,FBHS_lower_front_L,BH_BOT_L,FLFAI_N_L,support,C,25.4,1.245,1,,,team wireframe
+MEMBER,FBHS_lower_rear_L,FLFAI_N_L,FH_BASE_L,support,C,25.4,1.245,1,,,team wireframe
+MEMBER,rack_lateral,RACK_N_L,RACK_N_R,mount,C,25.4,1.245,1,,,team wireframe
+MEMBER,FBHS_Z200_lower_L,FH_Z200_L,FLFAI_N_L,support,C,25.4,1.245,1,,,team wireframe
+MEMBER,FBHS_post_L,FUFAI_N_L,FLFAI_N_L,support,C,25.4,1.245,1,,,team wireframe
+MEMBER,FH_brace_2_L,BH_TOP_L,FH_FBHS_UP_L,impact,B,25.4,1.651,1,,,team wireframe
+MEMBER,FH_base_lateral,FH_BASE_R,FH_BASE_L,structural,C,25.4,1.245,1,,,team wireframe
+MEMBER,FBHS_upper_rear_L,FH_USIS_L,FUFAI_N_L,support,C,25.4,1.245,1,,,team wireframe
+MEMBER,FBHS_upper_front_L,BH_TOP_L,FUFAI_N_L,support,C,25.4,1.245,1,,,team wireframe
+MEMBER,FBHS_top_diagonal_L,FH_FBHS_UP_L,FUFAI_N_L,support,C,25.4,1.245,1,,,team wireframe
+MEMBER,FBHS_diagonal_L,FUFAI_N_L,BH_BOT_L,support,C,25.4,1.245,1,,,team wireframe
+MEMBER,FBHS_Z200_upper_L,FH_Z200_L,FUFAI_N_L,support,C,25.4,1.245,1,,,team wireframe
+MEMBER,SIS_upper_L,MH_USIS_L,FH_USIS_L,impact,B,25.4,1.651,1,,,team wireframe
+MEMBER,SIS_lower_L,MH_BASE_L,FH_BASE_L,impact,B,25.4,1.651,1,,,team wireframe
+MEMBER,SIS_diagonal_L,FH_BASE_L,MH_USIS_L,impact,B,25.4,1.651,1,,,team wireframe
+MEMBER,MH_base_lateral,MH_BASE_L,MH_BASE_R,impact,B,25.4,1.651,1,,,team wireframe
+MEMBER,FH_USIS_tie_L,FH_FBHS_UP_L,USIS_N_L,support,C,25.4,1.245,1,,,team wireframe
+MEMBER,rear_upper_rail_L,MH_USIS_L,RU_N_L,support,C,25.4,1.245,1,,,team wireframe
+MEMBER,rear_post_L,RU_N_L,RL_N_L,support,C,25.4,1.245,1,,,team wireframe
+MEMBER,rear_lower_rail_L,RL_N_L,MH_BASE_L,support,C,25.4,1.245,1,,,team wireframe
+MEMBER,rear_lower_rail_R,RL_N_R,MH_BASE_R,support,C,25.4,1.245,1,,,team wireframe
+MEMBER,rear_post_R,RU_N_R,RL_N_R,support,C,25.4,1.245,1,,,team wireframe
+MEMBER,rear_upper_rail_R,MH_USIS_R,RU_N_R,support,C,25.4,1.245,1,,,team wireframe
+MEMBER,SIS_lower_R,MH_BASE_R,FH_BASE_R,impact,B,25.4,1.651,1,,,team wireframe
+MEMBER,SIS_diagonal_R,FH_BASE_R,MH_USIS_R,impact,B,25.4,1.651,1,,,team wireframe
+MEMBER,SIS_upper_R,MH_USIS_R,FH_USIS_R,impact,B,25.4,1.651,1,,,team wireframe
+MEMBER,FH_USIS_tie_R,FH_FBHS_UP_R,USIS_N_R,support,C,25.4,1.245,1,,,team wireframe
+MEMBER,FBHS_lower_rear_R,FLFAI_N_R,FH_BASE_R,support,C,25.4,1.245,1,,,team wireframe
+MEMBER,FBHS_upper_rear_R,FH_USIS_R,FUFAI_N_R,support,C,25.4,1.245,1,,,team wireframe
+MEMBER,FBHS_Z200_lower_R,FH_Z200_R,FLFAI_N_R,support,C,25.4,1.245,1,,,team wireframe
+MEMBER,FBHS_post_R,FUFAI_N_R,FLFAI_N_R,support,C,25.4,1.245,1,,,team wireframe
+MEMBER,FBHS_Z200_upper_R,FH_Z200_R,FUFAI_N_R,support,C,25.4,1.245,1,,,team wireframe
+MEMBER,FBHS_diagonal_R,FUFAI_N_R,BH_BOT_R,support,C,25.4,1.245,1,,,team wireframe
+MEMBER,FBHS_lower_front_R,BH_BOT_R,FLFAI_N_R,support,C,25.4,1.245,1,,,team wireframe
+MEMBER,FH_brace_2_R,BH_TOP_R,FH_FBHS_UP_R,impact,B,25.4,1.651,1,,,team wireframe
+MEMBER,FBHS_top_diagonal_R,FH_FBHS_UP_R,FUFAI_N_R,support,C,25.4,1.245,1,,,team wireframe
+MEMBER,FBHS_upper_front_R,BH_TOP_R,FUFAI_N_R,support,C,25.4,1.245,1,,,team wireframe
+MEMBER,damper_strut_L,RU_N_L,MHB_N_L,support,C,25.4,1.245,1,,,team wireframe
+MEMBER,MH_brace_removable_L,MH_BEND_L,MHB_N_L,impact,B,25.4,1.651,1,,,team wireframe
+MEMBER,harness_strut_L,MHB_N_L,MH_TAPER_L,support,C,25.4,1.245,1,,,team wireframe
+MEMBER,rear_upper_diagonal_L,MH_USIS_L,MHB_N_L,support,C,25.4,1.245,1,,,team wireframe
+MEMBER,shoulder-harness_bar,MH_TAPER_R,MH_TAPER_L,hoop,A,25.4,2.413,1,,,team wireframe
+MEMBER,damper_strut_R,RU_N_R,MHB_N_R,support,C,25.4,1.245,1,,,team wireframe
+MEMBER,rear_upper_diagonal_R,MH_USIS_R,MHB_N_R,support,C,25.4,1.245,1,,,team wireframe
+MEMBER,harness_strut_R,MHB_N_R,MH_TAPER_R,support,C,25.4,1.245,1,,,team wireframe
+MEMBER,MH_brace_removable_R,MH_BEND_R,MHB_N_R,impact,B,25.4,1.651,1,,,team wireframe
+MEMBER,damper_lateral,MHB_N_R,MHB_N_L,mount,C,25.4,1.245,1,,,team wireframe
+MEMBER,HR_bar_Z830,HR830_R,HR830_L,mount,C,25.4,1.245,1,,,team wireframe
+MEMBER,HR_bar_Z1020,HR1020_L,HR1020_R,mount,C,25.4,1.245,1,,,team wireframe
+MEMBER,toe_lateral,TOE_N_L,TOE_N_R,mount,C,25.4,1.245,1,,,team wireframe
+MEMBER,rear_lower_diagonal_L,MH_BASE_L,RU_N_L,support,C,25.4,1.245,1,,,team wireframe
+MEMBER,rear_lower_diagonal_R,MH_BASE_R,RU_N_R,support,C,25.4,1.245,1,,,team wireframe

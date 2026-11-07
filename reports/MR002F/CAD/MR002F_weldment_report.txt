@@ -1,0 +1,84 @@
+MR002F WELDMENT  2026-11-06 02:09   C:\Users\yoges\OneDrive\MR002F_TubeFrame.SLDPRT
+built in place on the part's own sketches (associative)
+58 structural members, 2 not built; 48 coped trims, 9 failed; 0 crossing splits; 166 s
+NOT BUILT:
+  Front_Hoop
+  Main_Hoop
+centreline sources: MR002F_Hoops (12) MR002F_Bulkhead (4) MR002F_Tubes (54) 
+  Front_Hoop (5 segments, C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2025\weldment profiles\FSAE\Chromoloy\SizeA.SLDLFP): v5:  | v5 cfg Default:  | v4: 
+  Main_Hoop (7 segments, C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2025\weldment profiles\FSAE\Chromoloy\SizeA.SLDLFP): v5:  | v5 cfg Default:  | v4: 
+  TRIM FAILED FH_brace_L against Front_Hoop 
+  TRIM FAILED FH_brace_R against Front_Hoop 
+  TRIM FAILED SIS_diagonal_L against Front_Hoop Main_Hoop 
+  TRIM FAILED SIS_diagonal_R against Front_Hoop Main_Hoop 
+  TRIM FAILED MH_brace_removable_L against Main_Hoop 
+  TRIM FAILED shoulder-harness_bar against Main_Hoop 
+  TRIM FAILED MH_brace_removable_R against Main_Hoop 
+  TRIM FAILED HR_bar_Z830 against Main_Hoop 
+  TRIM FAILED HR_bar_Z1020 against Main_Hoop 
+
+FS T 3.8.2: Main_Hoop has a SHARP corner at MH_TAPER_L (drawn as a kink; the bent tube needs R >= 76.2 mm)
+FS T 3.8.2: Main_Hoop has a SHARP corner at MH_TAPER_R (drawn as a kink; the bent tube needs R >= 76.2 mm)
+
+MEMBER	CLASS	PROFILE	NOTE
+bulkhead_side_L	B	FSAE/Chromoloy/SizeB	team wireframe
+bulkhead_side_R	B	FSAE/Chromoloy/SizeB	team wireframe
+bulkhead_top	B	FSAE/Chromoloy/SizeB	team wireframe
+bulkhead_bottom	B	FSAE/Chromoloy/SizeB	team wireframe
+FH_brace_L	B	FSAE/Chromoloy/SizeB	team wireframe
+FH_brace_R	B	FSAE/Chromoloy/SizeB	team wireframe
+FBHS_lower_front_L	C	FSAE/Chromoloy/SizeC	team wireframe
+FBHS_lower_rear_L	C	FSAE/Chromoloy/SizeC	team wireframe
+rack_lateral	C	FSAE/Chromoloy/SizeC	team wireframe
+FBHS_Z200_lower_L	C	FSAE/Chromoloy/SizeC	team wireframe
+FBHS_post_L	C	FSAE/Chromoloy/SizeC	team wireframe
+FH_brace_2_L	B	FSAE/Chromoloy/SizeB	team wireframe
+FH_base_lateral	C	FSAE/Chromoloy/SizeC	team wireframe
+FBHS_upper_rear_L	C	FSAE/Chromoloy/SizeC	team wireframe
+FBHS_upper_front_L	C	FSAE/Chromoloy/SizeC	team wireframe
+FBHS_top_diagonal_L	C	FSAE/Chromoloy/SizeC	team wireframe
+FBHS_diagonal_L	C	FSAE/Chromoloy/SizeC	team wireframe
+FBHS_Z200_upper_L	C	FSAE/Chromoloy/SizeC	team wireframe
+SIS_upper_L	B	FSAE/Chromoloy/SizeB	team wireframe
+SIS_lower_L	B	FSAE/Chromoloy/SizeB	team wireframe
+SIS_diagonal_L	B	FSAE/Chromoloy/SizeB	team wireframe
+MH_base_lateral	B	FSAE/Chromoloy/SizeB	team wireframe
+FH_USIS_tie_L	C	FSAE/Chromoloy/SizeC	team wireframe
+rear_upper_rail_L	C	FSAE/Chromoloy/SizeC	team wireframe
+rear_post_L	C	FSAE/Chromoloy/SizeC	team wireframe
+rear_lower_rail_L	C	FSAE/Chromoloy/SizeC	team wireframe
+rear_lower_rail_R	C	FSAE/Chromoloy/SizeC	team wireframe
+rear_post_R	C	FSAE/Chromoloy/SizeC	team wireframe
+rear_upper_rail_R	C	FSAE/Chromoloy/SizeC	team wireframe
+SIS_lower_R	B	FSAE/Chromoloy/SizeB	team wireframe
+SIS_diagonal_R	B	FSAE/Chromoloy/SizeB	team wireframe
+SIS_upper_R	B	FSAE/Chromoloy/SizeB	team wireframe
+FH_USIS_tie_R	C	FSAE/Chromoloy/SizeC	team wireframe
+FBHS_lower_rear_R	C	FSAE/Chromoloy/SizeC	team wireframe
+FBHS_upper_rear_R	C	FSAE/Chromoloy/SizeC	team wireframe
+FBHS_Z200_lower_R	C	FSAE/Chromoloy/SizeC	team wireframe
+FBHS_post_R	C	FSAE/Chromoloy/SizeC	team wireframe
+FBHS_Z200_upper_R	C	FSAE/Chromoloy/SizeC	team wireframe
+FBHS_diagonal_R	C	FSAE/Chromoloy/SizeC	team wireframe
+FBHS_lower_front_R	C	FSAE/Chromoloy/SizeC	team wireframe
+FH_brace_2_R	B	FSAE/Chromoloy/SizeB	team wireframe
+FBHS_top_diagonal_R	C	FSAE/Chromoloy/SizeC	team wireframe
+FBHS_upper_front_R	C	FSAE/Chromoloy/SizeC	team wireframe
+damper_strut_L	C	FSAE/Chromoloy/SizeC	team wireframe
+MH_brace_removable_L	B	FSAE/Chromoloy/SizeB	team wireframe
+harness_strut_L	C	FSAE/Chromoloy/SizeC	team wireframe
+rear_upper_diagonal_L	C	FSAE/Chromoloy/SizeC	team wireframe
+shoulder-harness_bar	A	FSAE/Chromoloy/SizeA	team wireframe
+damper_strut_R	C	FSAE/Chromoloy/SizeC	team wireframe
+rear_upper_diagonal_R	C	FSAE/Chromoloy/SizeC	team wireframe
+harness_strut_R	C	FSAE/Chromoloy/SizeC	team wireframe
+MH_brace_removable_R	B	FSAE/Chromoloy/SizeB	team wireframe
+damper_lateral	C	FSAE/Chromoloy/SizeC	team wireframe
+HR_bar_Z830	C	FSAE/Chromoloy/SizeC	team wireframe
+HR_bar_Z1020	C	FSAE/Chromoloy/SizeC	team wireframe
+toe_lateral	C	FSAE/Chromoloy/SizeC	team wireframe
+rear_lower_diagonal_L	C	FSAE/Chromoloy/SizeC	team wireframe
+rear_lower_diagonal_R	C	FSAE/Chromoloy/SizeC	team wireframe
+Front_Hoop	A	FSAE/Chromoloy/SizeA	FS T 3.10 Front Hoop
+Main_Hoop	A	FSAE/Chromoloy/SizeA	FS T 3.9 Main Hoop
+

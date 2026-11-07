@@ -1,0 +1,41 @@
+MR002F UPDATE  2026-11-06 01:37
+old C:\Users\yoges\Documents\FSAE_SimSuite\reports\MR002F\CAD\MR002F_skeleton_built.csv
+new C:\Users\yoges\Documents\FSAE_SimSuite\reports\MR002F\CAD\MR002F_skeleton_r77_r78.csv
+64 points changed in the export; 72 sketch points moved, 2 held, 53 s
+
+  MR002F_Suspension: 72 sketch points moved
+  3DSketch29: FLRAI_TF_L NOT moved (its relations hold it) - drag it to (416.0, 191.5, 199.5)
+  3DSketch29: FLRAI_TF_R NOT moved (its relations hold it) - drag it to (416.0, -191.5, 199.5)
+  3DSketch29: 0 sketch points moved, 2 held
+
+Moved in the export but found in NO sketch (not drawn by macro 1, e.g. tab feet - fine):
+  FLFAI_TF_L -> (-107.8, 190.6, 149.8)
+  FLFAI_TF_R -> (-107.8, -190.6, 149.8)
+  FUFAI_TF_L -> (-107.8, 190.6, 300.0)
+  FUFAI_TF_R -> (-107.8, -190.6, 300.0)
+  FLRAI_TF_L -> (416.0, 191.5, 199.5)
+  FLRAI_TF_R -> (416.0, -191.5, 199.5)
+  TRI_TF_L -> (-316.4, 190.2, 297.8)
+  TRI_TF_R -> (-316.4, -190.2, 297.8)
+  FBCP_TF_L -> (-107.8, 190.6, 312.0)
+  FBCP_TF_R -> (-107.8, -190.6, 312.0)
+  FDCP_TF_L -> (-274.7, 2.8, 424.2)
+  FDCP_TF_R -> (-274.7, -2.8, 424.2)
+  RBCP_TF_L -> (1708.4, 256.3, 442.4)
+  RBCP_TF_R -> (1708.4, -256.3, 442.4)
+  RDCP_TF_L -> (1710.3, 83.4, 590.8)
+  RDCP_TF_R -> (1710.3, -83.4, 590.8)
+  N001 -> (-107.8, 190.6, 141.5)
+  N002 -> (-107.8, 190.6, 332.6)
+  N003 -> (-107.8, -190.6, 141.5)
+  N004 -> (-107.8, -190.6, 332.6)
+  N005 -> (-316.4, 190.2, 164.9)
+  N006 -> (-316.4, 190.2, 432.1)
+  N007 -> (-316.4, -190.2, 164.9)
+  N008 -> (-316.4, -190.2, 432.1)
+  N014 -> (-257.7, 190.3, 475.6)
+  N015 -> (-257.7, -190.3, 475.6)
+  N016 -> (-117.9, 190.6, 142.6)
+  N017 -> (-117.9, -190.6, 142.6)
+
+Next: check the report, Rebuild the assembly (Ctrl+Q), then rerun macros 3 and 4.

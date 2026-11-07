@@ -1,0 +1,14 @@
+MR002F SKELETON  2026-11-05 23:10   source C:\Users\yoges\Documents\FSAE_SimSuite\reports\MR002F\CAD\MR002F_skeleton_r90_r65.csv
+159 points, 44 links in the export; drawn: MR002F_Hoops, MR002F_Bulkhead, MR002F_Stations, MR002F_Suspension, MR002F_Mounts
+64 sketch entities (0 arcs drawn as chords), 15 s
+
+BULKHEAD: X -444.6, 380.0 wide x 314.0 tall (centrelines)
+CHAIN: engine sprocket (1527.0, -115.8, 360.0) -> diff sprocket (1712.0, -115.8, 255.8), centres 212.3 mm, chain plane Y -115.8
+
+HOOP NOTES
+FS T 3.8.2: Main_Hoop has a SHARP corner at MH_TAPER_L (drawn as a kink; the bent tube needs R >= 76.2 mm)
+FS T 3.8.2: Main_Hoop has a SHARP corner at MH_TAPER_R (drawn as a kink; the bent tube needs R >= 76.2 mm)
+crossing: floor_lateral_1 split at X001 on floor_X-brace_L (axes 0.0 mm apart)
+crossing: floor_lateral_1 split at X002 on floor_X-brace_R (axes 0.0 mm apart)
+crossing: floor_X-brace_R split at X003 on floor_X-brace_L (axes 0.0 mm apart)
+

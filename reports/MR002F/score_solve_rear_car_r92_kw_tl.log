@@ -1,0 +1,2 @@
+springs [250 250] lb/in -> wheel rates [36.1 41.8] N/mm (MR002E [35.6 42.1]), MR [0.908 0.978]
+SCORE solve_front_car_r90_kw.mat + solve_rear_car_r92_kw_tl.mat: 363.65 FS pts (1550 s); per event [33.41 52.06 75.92 202.26]

@@ -1,32 +1,33 @@
 {
-  "points": 362.80908455213012,
-  "pointsBeforeFrame": 365.4664928217598,
-  "frame_kg": 32.411211476925352,
+  "points": null,
+  "pointsBeforeFrame": null,
+  "frame_kg": 33.242363599721983,
   "sizes": 3,
-  "K_info": 916.7303208805647,
+  "K_info": 916.72943398452958,
   "rulesFailed": 0,
-  "tabsOut": 0,
+  "tabsOut": 1,
   "moves": [
     "bulkhead X -300.0 -> -444.6 (FS T 3.20.1: team pedal box + 25 mm)",
     "Main Hoop bend / brace +2 mm (helmet, FS T 4.3.1.a)",
     "steering wheel +1 mm rearward (rim vs FH)",
+    "shoulder-harness bar / MH taper +1 mm (strap tangent, FS T 5.5.5)",
     "bulkhead bottom -1 mm (heel vs lower FBHS)"
   ],
-  "front": "solve_front_car_r90_kw.mat",
-  "rear": "solve_rear_car_r91_kw.mat",
-  "mass_kg": 316.48121147692535,
-  "frontFrac": 0.3862027743275388,
+  "front": "solve_front_car_r77_act75v3.mat",
+  "rear": "solve_rear_car_r78_act65v3.mat",
+  "mass_kg": 317.31236359972195,
+  "frontFrac": 0.38638931547393052,
   "springLbIn": [
     250,
     250
   ],
   "wheelRate_Npmm": [
-    36.073640862505158,
-    42.777006560573852
+    35.459866462395219,
+    41.897528071463888
   ],
   "motionRatio": [
-    0.907712738585177,
-    0.98845894705954884
+    0.89995747699579032,
+    0.97824501151349474
   ],
-  "crank_mm": 12
+  "crank_mm": 0
 }

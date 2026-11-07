@@ -1,0 +1,65 @@
+name,role,ruleClass,length_mm,sku,mass_kg
+bulkhead side_L,impact,B,314,1.000x0.065,0.304
+bulkhead side_R,impact,B,314,1.000x0.065,0.304
+bulkhead top,impact,B,380,1.000x0.065,0.368
+bulkhead bottom,impact,B,380,1.000x0.065,0.368
+Front Hoop,hoop,A,1494.242934242,1.000x0.095,2.049
+Main Hoop,hoop,A,2769.02530612433,1.000x0.095,3.797
+FBHS lower_L,support,C,866.005871804574,1.000x0.049,0.644
+FBHS lower_R,support,C,866.005871804574,1.000x0.049,0.644
+FBHS upper_L,support,C,864.432935513218,1.000x0.049,0.643
+FBHS upper_R,support,C,864.432935513218,1.000x0.049,0.643
+FBHS diagonal_L,support,C,953.533937518744,1.000x0.049,0.709
+FBHS diagonal_R,support,C,953.533937518744,1.000x0.049,0.709
+FUFAI post_L,mount,NS,187.070443876365,1.000x0.049,0.139
+FUFAI post_R,mount,NS,187.070443876365,1.000x0.049,0.139
+rack post_L,mount,NS,267.024052986289,1.000x0.049,0.199
+rack post_R,mount,NS,267.024052986289,1.000x0.049,0.199
+FH brace_L,impact,B,880.174309790479,1.000x0.065,0.853
+FH brace_R,impact,B,880.174309790479,1.000x0.065,0.853
+SIS lower_L,impact,B,834.126181435549,1.000x0.065,0.809
+SIS lower_R,impact,B,834.126181435549,1.000x0.065,0.809
+SIS upper_L,impact,B,877.526395972446,1.000x0.065,0.851
+SIS upper_R,impact,B,877.526395972446,1.000x0.065,0.851
+SIS diagonal_L,impact,B,931.15769222425,1.000x0.065,0.903
+SIS diagonal_R,impact,B,931.15769222425,1.000x0.065,0.903
+FH base lateral,structural,C,383,1.000x0.049,0.285
+FH lower-pickup lateral,structural,C,383,1.000x0.049,0.285
+FH A-frame_L,structural,C,224.569677383212,1.000x0.049,0.167
+FH A-frame_R,structural,C,224.569677383212,1.000x0.049,0.167
+floor lateral 1,structural,C,488.263117134559,1.000x0.049,0.363
+floor lateral 2,impact,B,532.122749273959,1.000x0.065,0.516
+floor X-brace_L,structural,C,710.84345081015,1.000x0.049,0.529
+floor X-brace_R,structural,C,710.84345081015,1.000x0.049,0.529
+rack lateral,mount,NS,380.448814780386,1.000x0.049,0.283
+damper lateral,mount,NS,381.426744015803,1.000x0.049,0.284
+rocker lateral,mount,NS,381.24395874971,1.000x0.049,0.283
+MH base lateral,impact,B,609.535,1.000x0.065,0.591
+MH lower-pickup lateral,structural,C,609.535,1.000x0.049,0.453
+front engine lateral,mount,NS,609.535,1.000x0.049,0.453
+HR bar Z830,mount,NS,529.37094628924,1.000x0.049,0.394
+HR bar Z1020,mount,NS,437.616908909454,1.000x0.049,0.325
+shoulder-harness bar,hoop,A,609.535,1.000x0.095,0.836
+MH brace_L,impact,B,580.990410207912,1.000x0.065,0.563
+MH brace_R,impact,B,580.990410207912,1.000x0.065,0.563
+rear post_L,support,C,640.2,1.000x0.049,0.476
+rear post_R,support,C,640.2,1.000x0.049,0.476
+rear lower rail_L,support,C,480.185968200082,1.000x0.049,0.357
+rear lower rail_R,support,C,480.185968200082,1.000x0.049,0.357
+rear upper rail_L,support,C,546.568854660583,1.000x0.049,0.406
+rear upper rail_R,support,C,546.568854660583,1.000x0.049,0.406
+rear diagonal_L,support,C,536.376689207297,1.000x0.049,0.399
+rear diagonal_R,support,C,536.376689207297,1.000x0.049,0.399
+harness-bar strut_L,impact,B,403.343135152248,1.000x0.065,0.391
+harness-bar strut_R,impact,B,403.343135152248,1.000x0.065,0.391
+toe-link post_L,mount,NS,160.635088931171,1.000x0.049,0.119
+toe-link post_R,mount,NS,160.635088931171,1.000x0.049,0.119
+rear base lateral,structural,C,510,1.000x0.049,0.379
+rear engine lateral,mount,NS,510,1.000x0.049,0.379
+rear rocker lateral,mount,NS,510,1.000x0.049,0.379
+rear top lateral,support,C,510,1.000x0.049,0.379
+engine mount A,mount,NS,124.172616067105,1.000x0.049,0.092
+engine mount B,mount,NS,134.714493251923,1.000x0.049,0.1
+engine mount C,mount,NS,198.186528300992,1.000x0.049,0.147
+engine mount D,mount,NS,197.875465887007,1.000x0.049,0.147
+engine block,engine,-,2109.53752413149,,0

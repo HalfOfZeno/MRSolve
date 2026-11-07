@@ -1,0 +1,106 @@
+1 shoulder-harness_bar OK (7 boundaries)
+2 SIS_diagonal_L OK (12 boundaries)
+3 SIS_diagonal_R OK (12 boundaries)
+4 FH_brace_L OK (5 boundaries)
+5 FH_brace_R OK (5 boundaries)
+6 SIS_upper_L OK (13 boundaries)
+7 SIS_upper_R OK (13 boundaries)
+8 FH_brace_2_L OK (6 boundaries)
+9 FH_brace_2_R OK (6 boundaries)
+10 SIS_lower_L OK (13 boundaries)
+11 SIS_lower_R OK (13 boundaries)
+12 MH_brace_removable_L OK (7 boundaries)
+13 MH_brace_removable_R OK (7 boundaries)
+14 MH_base_lateral SKIPPED (bodies missing)
+15 bulkhead_top OK (4 boundaries)
+16 bulkhead_side_L OK (4 boundaries)
+17 bulkhead_side_R OK (4 boundaries)
+18 FBHS_top_diagonal_L OK (6 boundaries)
+19 FBHS_top_diagonal_R OK (6 boundaries)
+20 FBHS_Z200_upper_L OK (6 boundaries)
+21 FBHS_Z200_upper_R OK (6 boundaries)
+22 FBHS_lower_rear_L OK (7 boundaries)
+23 FBHS_lower_rear_R OK (7 boundaries)
+24 FBHS_Z200_lower_L OK (7 boundaries)
+25 FBHS_Z200_lower_R OK (7 boundaries)
+26 FBHS_upper_rear_L OK (8 boundaries)
+27 FBHS_upper_rear_R OK (8 boundaries)
+28 rear_lower_diagonal_L OK (8 boundaries)
+29 rear_lower_diagonal_R OK (8 boundaries)
+30 rear_lower_rail_L OK (9 boundaries)
+31 rear_lower_rail_R OK (9 boundaries)
+32 rear_upper_diagonal_L OK (10 boundaries)
+33 rear_upper_diagonal_R OK (10 boundaries)
+34 rear_upper_rail_L OK (11 boundaries)
+35 rear_upper_rail_R OK (11 boundaries)
+36 FH_USIS_tie_L OK (8 boundaries)
+37 FH_USIS_tie_R OK (8 boundaries)
+38 FBHS_upper_front_L OK (7 boundaries)
+39 FBHS_upper_front_R OK (7 boundaries)
+40 harness_strut_L OK (10 boundaries)
+41 harness_strut_R OK (10 boundaries)
+42 FBHS_diagonal_L OK (6 boundaries)
+43 FBHS_diagonal_R OK (6 boundaries)
+44 damper_strut_L OK (5 boundaries)
+45 damper_strut_R OK (5 boundaries)
+46 FBHS_lower_front_L OK (5 boundaries)
+47 FBHS_lower_front_R OK (5 boundaries)
+48 FBHS_post_L OK (8 boundaries)
+49 FBHS_post_R OK (8 boundaries)
+50 rear_post_L OK (4 boundaries)
+51 rear_post_R OK (4 boundaries)
+52 FH_base_lateral SKIPPED (bodies missing)
+53 toe_lateral OK (2 boundaries)
+54 HR_bar_Z830 OK (7 boundaries)
+55 damper_lateral OK (8 boundaries)
+56 HR_bar_Z1020 OK (7 boundaries)
+57 rack_lateral OK (2 boundaries)
+14 MH_base_lateral OK (9 boundaries)
+15 bulkhead_top already trimmed
+16 bulkhead_side_L already trimmed
+17 bulkhead_side_R already trimmed
+18 FBHS_top_diagonal_L already trimmed
+19 FBHS_top_diagonal_R already trimmed
+20 FBHS_Z200_upper_L already trimmed
+21 FBHS_Z200_upper_R already trimmed
+22 FBHS_lower_rear_L already trimmed
+23 FBHS_lower_rear_R already trimmed
+24 FBHS_Z200_lower_L already trimmed
+25 FBHS_Z200_lower_R already trimmed
+26 FBHS_upper_rear_L already trimmed
+27 FBHS_upper_rear_R already trimmed
+28 rear_lower_diagonal_L already trimmed
+29 rear_lower_diagonal_R already trimmed
+30 rear_lower_rail_L already trimmed
+31 rear_lower_rail_R already trimmed
+32 rear_upper_diagonal_L already trimmed
+33 rear_upper_diagonal_R already trimmed
+34 rear_upper_rail_L already trimmed
+35 rear_upper_rail_R already trimmed
+36 FH_USIS_tie_L already trimmed
+37 FH_USIS_tie_R already trimmed
+38 FBHS_upper_front_L already trimmed
+39 FBHS_upper_front_R already trimmed
+40 harness_strut_L already trimmed
+41 harness_strut_R already trimmed
+42 FBHS_diagonal_L already trimmed
+43 FBHS_diagonal_R already trimmed
+44 damper_strut_L already trimmed
+45 damper_strut_R already trimmed
+46 FBHS_lower_front_L already trimmed
+47 FBHS_lower_front_R already trimmed
+48 FBHS_post_L already trimmed
+49 FBHS_post_R already trimmed
+50 rear_post_L already trimmed
+51 rear_post_R already trimmed
+52 FH_base_lateral OK (11 boundaries)
+53 toe_lateral already trimmed
+54 HR_bar_Z830 already trimmed
+55 damper_lateral already trimmed
+56 HR_bar_Z1020 already trimmed
+57 rack_lateral already trimmed
+53 toe_lateral OK (2 boundaries)
+54 HR_bar_Z830 already trimmed
+55 damper_lateral already trimmed
+56 HR_bar_Z1020 already trimmed
+57 rack_lateral already trimmed

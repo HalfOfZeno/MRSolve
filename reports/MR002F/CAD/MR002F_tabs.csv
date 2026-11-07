@@ -1,0 +1,15 @@
+pickup,mount,host,tab_mm,in_window,footShift_mm,note,in_17p1_23
+FLFAI,wishbone,FUFAI post_L,17.03,1,5.2,pickup slides 5.2 mm along the pivot axis (neutral),1
+FLRAI,wishbone,Front Hoop,17.1,1,1.9,pickup slides 1.8 mm along the pivot axis (neutral),1
+FUFAI,wishbone,FUFAI post_L,17.19,1,0.1,pickup slides -0.4 mm along the pivot axis (neutral),1
+FURAI,wishbone,Front Hoop,23.02,0,2,pickup slides 1.5 mm along the pivot axis (neutral),0
+RLFAI,wishbone,SIS lower_L,17.35,1,2,pickup slides 2.7 mm along the pivot axis (neutral),1
+RLRAI,wishbone,rear post_L,16.75,1,2,pickup slides 5.0 mm along the pivot axis (neutral),1
+RUFAI,wishbone,SIS upper_L,22.86,1,0.1,pickup slides 3.9 mm along the pivot axis (neutral),1
+RURAI,wishbone,rear post_L,22.59,1,1.8,pickup slides 5.7 mm along the pivot axis (neutral),1
+FBCP,rocker,FUFAI post_L,17.49,1,48.9,,1
+RBCP,rocker,RBCP mount strut_L,20.67,1,46.9,,1
+RTLI,two-force,toe-link post_L,16.84,1,3.2,,1
+FDCP,two-force,FDCP mount strut_L,19.68,1,43,,1
+RDCP,two-force,RDCP mount strut_L,20.05,1,42.5,,1
+TRI,rack end,,NaN,1,NaN,not a tab: moving rack end - rack housing clamps on the rack lateral,1

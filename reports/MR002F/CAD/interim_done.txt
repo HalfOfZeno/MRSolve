@@ -1,0 +1,14 @@
+05-Nov-2026 22:38:35
+Index in position 1 exceeds array bounds.
+
+Error in exportSkeletonCSV (line 104)
+    a = Q(i, :); b = Q(j, :); u = (b - a) / norm(b - a);
+        ^^^^^^^
+Error in mr002f_interim_job (line 8)
+    exportSkeletonCSV(fullfile(od, 'MR002F_variables.txt'));
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in @(~,~)mr002f_interim_job()
+
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
