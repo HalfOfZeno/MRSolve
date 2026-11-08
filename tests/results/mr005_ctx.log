@@ -1,5 +1,0 @@
-MR005 frame context start 04-Nov-2026 15:06:10
-  kerb strike 25 mm x 1.0 m at 18.5 m/s: vertical factor F 3.33 / R 2.73, curb lateral 1.69 g (38 s)
-  frame (imperial, <= 6 SKUs): 42.23 kg tubes (MR003 sizes 33.52), K 1399 N m/deg, 6 SKUs, stuck 9 Front Hoop, FBHS upper, rocker lateral, rear post, rear upper rail, rear base lateral, engine mount B, engine mount C, engine mount D -> 338.09 FS points (382 s)
-context: 1.208 pt/kg, 0.1087 pt per 100 N m/deg (base 348.45 pts); seed-geometry frame 42.23 kg -> 338.09 pts
-CTX DONE 04-Nov-2026 15:36:48

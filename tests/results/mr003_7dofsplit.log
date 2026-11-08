@@ -1,5 +1,0 @@
-ARB 691/214 MR002E geom / MR002E layout    7-DOF 71.910  QSS 66.991 |
-  transient fields: t, X, Y, psi, u, v, r, beta_deg, phi_deg, theta_deg, z, delta_deg, e_lat, s, gear, throttle, brake, rpm, ax, ay, V, thrLim, brkLim, steerSat, Vt, alpha_deg, kappa, camber_deg, travel_mm, Fx, Fy, Fz, toe_deg, tyreT_C, summary, M
-ARB 691/214 MR003 geom / MR002E layout     7-DOF 71.706  QSS 66.932 |
-ARB 691/214 MR002E geom / MR003 layout     7-DOF 72.458  QSS 66.492 |
-ARB 691/214 MR003 geom / MR003 layout      7-DOF 72.706  QSS 66.407 |

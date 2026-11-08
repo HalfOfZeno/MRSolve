@@ -1,9 +1,0 @@
-MR005 rear actuation on nodes (front solve_front_car.mat, rear solve_rear_MR004.mat) start 04-Nov-2026 18:30:24
-             node_mm              outOfPlaneMember    angle_deg
-    __________________________    ________________    _________
-
-    1754.8       255       573     {'MH brace_L'}         81   
-    1306.7     303.3     381.3     {'Main Hoop' }       58.8   
-
-rear act stage  1  motionRatio      -1.1091   error 1.9959
-  [18:44:11] rear act stage  1  motionRatio      -1.1091   error 1.9959

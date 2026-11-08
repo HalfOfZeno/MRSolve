@@ -1,8 +1,0 @@
-MR005-F: tracks free in the station search; resumable chain with a working detached launcher
-
-- stage-1 surface 7 inputs (track front / rear 1.10..1.40 m: any pair satisfies FS T 2.9.2); optimizeFrameLayout returns R.setupX; carMR005 carries the layout car's tracks
-- aero target = FS T 8.2 box cap (ClA 5.45 m^2 scored 347.24, best of the scan)
-- chain: Start-Process launcher (plain start did not fire from -batch), stages skip when their output exists
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01BF8X3k683U4b9FE3qWtaVc

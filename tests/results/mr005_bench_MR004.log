@@ -1,7 +1,0 @@
-MR005 bench MR004 start 04-Nov-2026 14:08:10
-MR004 as designed (its own package): 346.30 FS points, 321.6 kg (500 s)
-MR004 + unsprung model (real tyre): 345.76 FS points, 321.9 kg
-  kerb strike 25 mm x 1.0 m at 18.4 m/s: vertical factor F 3.14 / R 2.79, curb lateral 1.70 g (28 s)
-  frame (imperial, <= 6 SKUs): 40.94 kg tubes (MR003 sizes 34.01), K 1288 N m/deg, 7 SKUs, stuck 9 Front Hoop, FBHS upper, FLFAI post, rear post, rear upper rail, rear base lateral, engine mount B, engine mount C, engine mount D -> 337.43 FS points (390 s)
-MR004 LIKE-FOR-LIKE (unsprung model + own frame by the MR005 method): 337.43 FS points, 328.8 kg car, 40.94 kg tubes, K 1288, stuck 9
-BENCH MR004 DONE 04-Nov-2026 15:04:50

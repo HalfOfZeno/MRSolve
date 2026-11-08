@@ -1,2 +1,0 @@
-springs [550 250] lb/in -> wheel rates [36.4 42.1] N/mm (MR002E [35.6 42.1]), MR [0.615 0.98]
-SCORE solve_front_generic_r21.mat + ref_rear_MR002E.mat: 367.41 FS pts (1547 s); per event [33.41 52.95 76.84 204.21]

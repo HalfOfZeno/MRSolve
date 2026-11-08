@@ -1,4 +1,0 @@
-MR002F: per-front scoring as chains finish (dev_mr002f_score + cache), build pool filters, scorewait launcher
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01BF8X3k683U4b9FE3qWtaVc

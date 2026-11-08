@@ -1,7 +1,0 @@
-rear toe-link inner: outboard of the post (coupled to the rail), box [1267.8 214.3 78.7;1694.6 345.5 351.1]
-MR002F rear local re-solve, nStarts 12, 05-Nov-2026 18:25:47
-fundamentals removed: chassis.cornerBoxFront_mm; chassis.cornerBoxRear_mm; chassis.pickupStandoff_mm [12 25] -> [15 40] (suite default, car/carToVp)
-USIS band [351.1 399.7], base band [80.7 84.7], tab [17.1 23]
-wheel-rate target (MR002E) [35.62 42.07] N/mm
-MR002E corner under the new constraints: gMax 37.2
-DRY: violated g rows [33 35] ([1.11 37.2])

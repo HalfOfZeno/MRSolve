@@ -18,7 +18,7 @@ function testEngineCAD(tc)
 % real CBR600RR surface: placement reproduces the team mount sketch; every tube >= 15 mm from the engine on MR003 stations
 B = frameBaseMR002E(); B.ruleset = 'FSAE2027'; B.deriveEngineBay = false; S = frameStations(B, struct('dd', 162));
 EG = partGeometry(S, 'engine'); verifyEqual(tc, [min(EG(:, 3)) max(EG(:, 3))], [80.9 640.1], 'AbsTol', 0.5);   % = ENGBOX Z 81..640
-B2 = frameBaseMR003REF(); B2.ruleset = 'FSAE2027'; D = load(fullfile(fileparts(fileparts(fileparts(mfilename('fullpath')))), 'reports', 'MR003', 'MR003_layout_lean80.mat'));
+B2 = frameBaseMR003REF(); B2.ruleset = 'FSAE2027'; D = load(fullfile(fileparts(fileparts(fileparts(mfilename('fullpath')))), 'tests', 'fixtures', 'MR003_layout_lean80.mat'));
 R = checkFrameRules(frameStations(B2, D.S.v)); v = R.table.value(startsWith(R.table.check, 'Engine (CAD)'));
 verifyGreaterThanOrEqual(tc, v, 15);
 end

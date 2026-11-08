@@ -1,5 +1,0 @@
-name,size_mm_1,size_mm_2,size_mm_3,lo_1,lo_2,lo_3,hi_1,hi_2,hi_3,centre_1,centre_2,centre_3,shift_mm,region,basis
-fuel cell,290,240,190,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,behindFirewall,"NO FREE SPACE - sim Endurance fuel 4.1 L (scoring/fuelModelSI) +50% margin +10% ullage = 6.8 L -> 7.5 L inner; behind the firewall, <= Z 450; box options +20/side, side-of-engine tank options +10/side (the free gap beside the CBR600 is ~110 mm)"
-radiator,380,150,290,685,315,85,1065,465,375,875,390,230,138.90577823572,sidePod,"single-core FSAE radiator ~300 x 250 x 32 core + ~70 fan/shroud; side pod, plane X-Z"
-electrics,390,170,210,615,-475,85,1005,-305,295,810,-390,190,412.330075144046,sidePodOut,"LiFePO4 battery ~150 x 90 x 130 + MaxxECU ~160 x 110 x 40 + fuse / relay box"
-muffler,440,170,170,1605,-475,405,2045,-305,575,1825,-390,490,668.022236804305,rear,"muffler ~D130 x 400; outlet <= 450 mm behind the rear axle and <= 600 mm above ground (FSAE IC.6 / FS CV 3.2 style limits - check)"

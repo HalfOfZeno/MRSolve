@@ -1,5 +1,0 @@
-pair,loadPoint,host,toMember,length_mm,score
-brace FLFAI 2,FLFAI_L,FLFAI post,rack post_L / rack lateral,275.638816865382,-0.0527669697638158
-brace FLFAI 3,FLFAI_L,FLFAI post,FBHS diagonal_L / rack post_L,284.066608749341,-0.0665770313448738
-brace FBCP 1,FBCP_L,rocker lateral,Front Hoop / FH brace_L,345.339026188192,0.157508560210611
-brace FDCP 2,FDCP_L,damper lateral,FBHS upper_L / rocker lateral,203.357367726017,0.562050218533454

@@ -1,6 +1,0 @@
-MR005 realism MR005nf start 04-Nov-2026 17:44:02
-Acceleration QSS 3.862 s, transient 3.942 s (+2.1 %) (133 s)
-Skidpad      QSS 4.681 s, transient 5.150 s (+10.0 %) (110 s)
-Autocross    QSS 65.446 s, transient 73.020 s (+11.6 %) (157 s)
-MR005nf QSS: 346.94 pts [32.23 49.82 72.2 192.7] | 7-DOF: 201.23 pts [29.72 26.56 34.57 110.4] (times [3.942 5.15 73.02 76.938])
-REALISM MR005nf DONE 04-Nov-2026 18:01:47

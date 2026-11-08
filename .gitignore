@@ -28,3 +28,12 @@ ehthumbs.db
 desktop.ini
 .DS_Store
 $RECYCLE.BIN/
+
+# --- refactor 8 Nov: run output, scratch, logs, snapshots ---
+tests/results/
+tests/dev/out/
+*.log
+*.err
+*_done.txt
+*.tgz
+_handoff_snap/

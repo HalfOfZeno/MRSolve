@@ -8,7 +8,7 @@ end
 
 function setupOnce(testCase)
 root = fileparts(fileparts(fileparts(mfilename('fullpath'))));
-f = fullfile(root, 'reports', 'MR003', 'MR003_layout.mat');
+f = fullfile(root, 'tests', 'fixtures', 'MR003_layout.mat');
 testCase.TestData.root = root; testCase.TestData.hasLayout = isfile(f);
 if testCase.TestData.hasLayout
     L = load(f, 'S', 'car'); testCase.TestData.S = L.S; testCase.TestData.car = L.car;
@@ -21,7 +21,7 @@ testCase.addTeardown(@() close(fig));
 end
 
 function S = layout(testCase)
-assumeTrue(testCase, testCase.TestData.hasLayout, 'reports/MR003/MR003_layout.mat not found');
+assumeTrue(testCase, testCase.TestData.hasLayout, 'tests/fixtures/MR003_layout.mat not found');
 S = testCase.TestData.S;
 end
 
@@ -78,7 +78,7 @@ end
 % ---- 3. packaging -----------------------------------------------------------------------------------------------
 function testPackaging(testCase)
 S = layout(testCase); car = testCase.TestData.car;
-mt = readtable(fullfile(testCase.TestData.root, 'reports', 'MR003', 'MR003_mass_table.csv'));
+mt = readtable(fullfile(testCase.TestData.root, 'tests', 'fixtures', 'MR003_mass_table.csv'));
 try
     P = packagingEnvelopes(S, car, struct('massTable', mt));
 catch

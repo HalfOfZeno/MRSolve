@@ -1,8 +1,0 @@
-
-== lean 9.0 ==
-  stations: dxD -146.8  dzH -8.6  dFH -170.5  dMH +0.9  lean 9.00 deg  gE 0.0  L 1550.0  dd -3.0 (mm) -> FH X 98.8, MH base X 1077.2, post X 1709.5
-  front 38.6 % -> 44.7 %, CG 318 -> 308 mm, mass 313.8 -> 315.8 kg, Izz 113.2 -> 107.2, K 2302 -> 2295 N m/deg
-  predicted points (none/front/full): [456.54 455.42 494.32] -> [462.11 459.22 504.14]
-  feasible 1, rules failing 0
-  direct points [462.017 458.967 504.451] mean 475.145
-LEANSCAN DONE 02-Nov-2026 23:40:50

@@ -1,7 +1,0 @@
-FSAE_SimSuite tests  2026-10-25 19:10:00  (13.5 s)
-PASSED 3  FAILED 0  INCOMPLETE 0  of 3
-
-All tests:
-true      1.06s  test_mr001/testSeedComesFromTheInputsOnly
-true      8.23s  test_mr001/testSeedCarDerivesAndPassesRules
-true      1.65s  test_mr001/testLedgerRoundTrip

@@ -1,5 +1,0 @@
-FUNDAMENTALS rear solve, seed car, nStarts 10, wheelbase 1550, tracks 1250 / 1210, 05-Nov-2026 07:34:58
-removed: chassis.cornerBoxFront_mm; chassis.cornerBoxRear_mm; chassis.pickupStandoff_mm [12 25] -> [15 40] (suite default, car/carToVp)
-    {'bumpSteer'}    {'rollCamber'}    {'rcHeight'}    {'rcMigration'}    {'anti'}    {'kpi'}    {'scrub'}
-    {[        0]}    {[         1]}    {[       1]}    {[          0]}    {[   0]}    {[  0]}    {[    0]}
-

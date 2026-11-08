@@ -1,8 +1,0 @@
-start 05-Oct-2026 23:16:38
-v6                     overshoot 25.8 % | rear margin 0.015 | pathErrMax 0.67 m | spun 0 | lateLimit 2.88 m | verdict oversteer entry: 26 % yaw-rate overshoot, 3.2 deg sideslip | maxSteer 8.2 deg (rack limit 8.9) | overlap 0.55 s
-v6                     slalom pathRms 0.276 m phase 20.9 deg spun 0 | step overshoot 0.3 % settle 0.99 s zeta 0.88
-geomOpt                overshoot 24.9 % | rear margin 0.034 | pathErrMax 0.76 m | spun 0 | lateLimit NaN m | verdict understeer entry: ran 0.76 m wide with the fronts saturated | maxSteer 11.3 deg (rack limit 21.8) | overlap 0.58 s
-geomOpt                slalom pathRms 0.320 m phase 8.8 deg spun 0 | step overshoot 2.0 % settle 0.10 s zeta 0.78
-geomOpt+setup+dampers  overshoot 40.0 % | rear margin -0.000 | pathErrMax 1.15 m | spun 0 | lateLimit NaN m | verdict oversteer entry: 40 % yaw-rate overshoot, 3.3 deg sideslip | maxSteer 13.8 deg (rack limit 21.8) | overlap 1.30 s
-geomOpt+setup+dampers  slalom pathRms 0.315 m phase 8.5 deg spun 0 | step overshoot 2.9 % settle 0.09 s zeta 0.75
-DONE 05-Oct-2026 23:17:11

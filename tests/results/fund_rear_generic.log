@@ -1,7 +1,0 @@
-FUNDAMENTALS rear solve, seed generic, nStarts 10, wheelbase 1550, tracks 1250 / 1210, 05-Nov-2026 07:35:11
-removed: chassis.cornerBoxFront_mm; chassis.cornerBoxRear_mm; chassis.pickupStandoff_mm [12 25] -> [15 40] (suite default, car/carToVp)
-    {'bumpSteer'}    {'rollCamber'}    {'rcHeight'}    {'rcMigration'}    {'anti'}    {'kpi'}    {'scrub'}
-    {[        0]}    {[         1]}    {[       1]}    {[          0]}    {[   0]}    {[  0]}    {[    0]}
-
-rear     stage  1  bumpSteer         0.0001   error 0.0001
-  [07:37:14] rear     stage  1  bumpSteer         0.0001   error 0.0001

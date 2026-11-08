@@ -9,7 +9,7 @@ end
 function car = freshCar()
 persistent C
 if isempty(C)
-    f = fullfile(fileparts(fileparts(fileparts(mfilename('fullpath')))), 'reports', 'design_2026-10-24', 'setup_fresh.mat');
+    f = fullfile(fileparts(fileparts(fileparts(mfilename('fullpath')))), 'tests', 'fixtures', 'setup_fresh.mat');
     D = carDefault();
     if isfile(f), S = load(f, 'car'); C = S.car; else, C = D; end
     % a car saved before the 24 Oct fields existed: take them from carDefault

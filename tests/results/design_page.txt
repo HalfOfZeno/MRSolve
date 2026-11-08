@@ -1,5 +1,0 @@
-FSAE_SimSuite tests  2026-11-04 07:25:07  (244.5 s)
-PASSED 1  FAILED 0  INCOMPLETE 0  of 1
-
-All tests:
-true    235.99s  test_app_design_page/testDesignPage

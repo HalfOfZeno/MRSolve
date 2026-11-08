@@ -1,4 +1,0 @@
-MR002F package verified: frame-mass score 362.81, driven 368.41 vs MR002E 367.77, drivability gate pass
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01BF8X3k683U4b9FE3qWtaVc

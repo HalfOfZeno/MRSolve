@@ -1,8 +1,0 @@
-start 08-Oct-2026 15:04:11
-1    5.86s  test_closedForm/testPosesMatchTheIterativeSolver
-1    0.37s  test_closedForm/testLoopsCloseToRoundOff
-1    0.36s  test_closedForm/testSweepIsIdentical
-1    0.02s  test_closedForm/testLockOutIsFlagged
-1    0.53s  test_closedForm/testClosedFormIsFast
-TOTAL 5 passed / 0 failed
-DONE 08-Oct-2026 15:04:30

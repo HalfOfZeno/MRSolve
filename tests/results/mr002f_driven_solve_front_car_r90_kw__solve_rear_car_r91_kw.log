@@ -1,3 +1,0 @@
-solve_front_car_r90_kw__solve_rear_car_r91_kw: QSS 365.47 pts, autocross QSS 66.799 s, 7-DOF 71.374 s (ratio 1.0685), 180 s
-DRIVEN solve_front_car_r90_kw__solve_rear_car_r91_kw: 368.41 pts (QSS 365.47; MR002E QSS = driven 367.77); gate ok 1: transient gate: slalom 15.4 -> 15.2 m/s, overshoot 6 -> 7 %, settling 0.18 -> 0.19 s
-DRIVEN DONE solve_front_car_r90_kw__solve_rear_car_r91_kw (316 s)
