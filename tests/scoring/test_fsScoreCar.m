@@ -1,5 +1,7 @@
 function tests = test_fsScoreCar
-%TEST_FSSCORECAR MRSolve Step 1: the one FS 2027 scorer (scoring/fsScoreCar.m) and its sealed context.
+%TEST_FSSCORECAR MRSolve Step 1 / 1b: the one FS 2027 scorer (scoring/fsScoreCar.m) against the LEGACY context
+% (FS2027_ctx_v2_legacyFSG26: frozen FSG26-scaled Tmin, mean lap, FS 2027 Table 1 maxima) - the bit-for-bit baseline.
+% The default FSAA26-CV context is tested in test_fsScoringContextCV.m.
 % Long (~12-15 min: one legacy score ~410 s + one qss score): run it with
 %   runTestsInBackground({'test_fsScoreCar'}, 'step1_fsScoreCar')
 % The legacy score is computed ONCE in setupOnce (from an empty temporary folder, with a snapshot of the repository
@@ -71,6 +73,9 @@ tc.verifyEmpty(tc.TestData.repoChanges, 'fsScoreCar changed repository files (ca
 root = tc.TestData.root;
 for f = {fullfile(root, 'scoring', 'fsScoreCar.m'), fullfile(root, 'scoring', 'private', 'fsEventTimesQSS.m'), ...
         fullfile(root, 'scoring', 'private', 'fsDynamicPoints.m'), fullfile(root, 'scoring', 'scoringContextHash.m'), ...
+        fullfile(root, 'scoring', 'fsScoreTimes.m'), fullfile(root, 'scoring', 'fsTminTransfer.m'), ...
+        fullfile(root, 'scoring', 'private', 'fsQssVehicle.m'), fullfile(root, 'scoring', 'private', 'fsApplyScoringConventions.m'), ...
+        fullfile(root, 'rules', 'fsScore2027.m'), fullfile(root, 'rules', 'fsEfficiency2027.m'), ...
         fullfile(root, 'util', 'contentHash.m')}
     code = regexprep(fileread(f{1}), '%[^\n]*', '');
     hit = regexp(code, '\<(load|save|fopen|fileread|readtable|readmatrix|getenv|persistent|global|cd|dir|exist|isfile|evalin|assignin)\>', 'match');
@@ -108,6 +113,14 @@ S = tc.TestData.S; ctx = tc.TestData.ctx;
 [P, per] = fsScore2027(S.times, ctx.Tmin);
 tc.verifyEqual(S.pointsUncapped.total, P, 'ctx.rules reproduce rules/fsScore2027 exactly');
 tc.verifyEqual(S.pointsUncapped.perEvent, per);
+[P3, per3] = fsScore2027(S.times, ctx.Tmin, ctx.Pmax.dynamic);
+tc.verifyEqual(S.pointsUncapped.total, P3, 'explicit Table 1 Pmax = the 2-input fsScore2027 (bit for bit)');
+tc.verifyEqual(S.pointsUncapped.perEvent, per3);
+tc.verifyEqual(ctx.Pmax.dynamic, [50 50 100 250], 'legacy context: FS 2027 Table 1 maxima');
+tc.verifyEqual(ctx.Pmax.efficiency, 75);
+tc.verifyEqual(ctx.scoringMode, 'meanLap');
+tc.verifyEqual(S.pointsCapped.Pmax, [50 50 100 250]);
+tc.verifyEqual(S.stretch.Pmax, [50 50 100 250]);
 [Ps, pers] = fsScore2027(S.times, ctx.stretch.Tmin);
 tc.verifyEqual(S.stretch.pointsUncapped.total, Ps);
 tc.verifyEqual(S.stretch.pointsUncapped.perEvent, pers);
@@ -143,29 +156,16 @@ tc.verifyError(@() fsScoreCar(car, rmfield(ctx, 'Tmin'), 'qss'), 'fsScoreCar:ctx
 tc.verifyError(@() buildScoringContext(struct('TminSource', 'FSG26')), 'buildScoringContext:TminSource');
 end
 
-function testDefaultCvContextNeedsFsaaLayout(tc)
-% FS2027_ctx_v1 default = FSAA26 CV Tmin; AX / Endurance need the FSAA 2026 layouts (course correction)
-csv = fullfile(tc.TestData.root, 'data', 'scoring', 'FSAA26_CV_Tmin.csv');
-if isfile(csv)
-    tc.verifyError(@() buildScoringContext(), 'fsaaCourseCorrection:noLayout');
-else
-    tc.verifyError(@() buildScoringContext(), 'buildScoringContext:csv');
-end
-tc.verifyError(@() fsaaCourseCorrection([49.515 1346.517], {'lap', 'total'}, tc.TestData.ctx.tracks, [], tc.TestData.car), ...
-    'fsaaCourseCorrection:noLayout');
-end
-
-function testCourseCorrectionArithmetic(tc)
-% FSAA "layout" = the first ensemble course and an ensemble of that one course: ratio 1 (per lap), 1/2 (total of 2 laps)
-tr = tc.TestData.ctx.tracks; car = buildScoringCar(tc.TestData.car);
-one = struct('autocross', {tr.autocross(1)}, 'endurance', {tr.endurance(1)});
-lay = struct('autocross', tr.autocross{1}, 'endurance', tr.endurance{1}, 'enduranceLaps', 2);
-[T1, i1] = fsaaCourseCorrection([50 1000], {'lap', 'lap'}, one, lay, car);
-tc.verifyEqual(T1, [50 1000], 'AbsTol', 1e-9);
-tc.verifyEqual(i1.ratio, [1 1], 'AbsTol', 1e-12);
-T2 = fsaaCourseCorrection([50 1000], {'lap', 'total'}, one, lay, car);
-tc.verifyEqual(T2, [50 500], 'AbsTol', 1e-9);
-tc.verifyError(@() fsaaCourseCorrection([50 1000], {'lap', 'total'}, one, rmfield(lay, 'enduranceLaps'), car), 'fsaaCourseCorrection:laps');
+function testLegacyContextOptions(tc)
+% the legacy source takes no FSAA26-CV option (loud error, before any file is read); the scorer rejects a v1 context
+tc.verifyError(@() buildScoringContext(struct('TminSource', 'legacy-FSG26-scaled', 'realWeight', 0.3)), 'buildScoringContext:opts');
+tc.verifyError(@() buildScoringContext(struct('TminSource', 'legacy-FSG26-scaled', 'axSpeedRatio', 0.9)), 'buildScoringContext:opts');
+tc.verifyError(@() buildScoringContext(struct('tminFile', 'x.mat')), 'buildScoringContext:opts');
+old = tc.TestData.ctx; old.version = 'FS2027_ctx_v1';
+tc.verifyError(@() fsScoreCar(tc.TestData.car, old, 'qss'), 'fsScoreCar:ctx');
+tc.verifyEqual(tc.TestData.ctx.realWeight, 0);
+tc.verifyTrue(all(strcmp(tc.TestData.ctx.courses.endurance.kind, 'generated')));
+tc.verifyTrue(all(isnan(tc.TestData.ctx.courseTmin.endurance)));
 end
 
 function testSaveScoringContext(tc)
@@ -178,7 +178,7 @@ J = jsondecode(fileread(j));
 tc.verifyEqual(J.hash, ctx.hash);
 tc.verifyEqual(J.TminSource, 'legacy-FSG26-scaled');
 tc.verifyFalse(isfield(J, 'tracks'));
-[~, nm] = fileparts(m); tc.verifyEqual(nm, 'FS2027_ctx_v1_legacyFSG26');
+[~, nm] = fileparts(m); tc.verifyEqual(nm, 'FS2027_ctx_v2_legacyFSG26');
 bad = ctx; bad.Vc = bad.Vc + 1;
 tc.verifyError(@() saveScoringContext(bad, d), 'saveScoringContext:hash');
 rmdir(d, 's');
@@ -193,10 +193,6 @@ F = load(fullfile(rep, 'solve_front_car_r77_act75v3.mat'), 'hp'); R = load(fullf
 c0d = car0; if isfield(c0d, 'derived'), c0d = rmfield(c0d, 'derived'); end; c0d = carDerive(c0d);
 kw = [c0d.derived.wheelRateFront_Npmm, c0d.derived.wheelRateRear_Npmm];
 [car, spr] = matchSprings(mr005fSetFront(car0, F.hp, R.hp), kw);
-end
-
-function c = buildScoringCar(car)
-c = aeroConfig(car, 'full'); if isfield(c, 'derived'), c = rmfield(c, 'derived'); end
 end
 
 function s = repoSnapshot(root)

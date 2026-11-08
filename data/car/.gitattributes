@@ -1,0 +1,3 @@
+# MRSolve car data files: keep LF so the sha256 in each spec is stable (buildCar also normalises CRLF)
+*.csv text eol=lf
+*.json text eol=lf

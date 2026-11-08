@@ -10,22 +10,23 @@ function S = fsScoreCar(car, ctx, fidelity, opts)
 %
 % INPUTS
 %   car       car struct (car/carDefault.m layout). car.derived is ignored (re-derived). The scoring conventions of
-%             ctx.scoringCar are applied on a copy: aero config (aeroConfig), compliance model, scoring redline,
-%             launch / traction control removed. The car's own anti-roll bars are NOT used: the bars are a setup
+%             ctx.scoringCar are applied on a copy (fsApplyScoringConventions): aero config, compliance model, scoring
+%             redline, launch / traction control removed. The car's own anti-roll bars are NOT used: the bars are a setup
 %             choice the scorer makes (see fidelity).
-%   ctx       sealed scoring context from buildScoringContext (or loaded from data/scoring/<name>.mat). Its hash is
-%             recomputed and must equal ctx.hash (opts.verifyCtx).
+%   ctx       sealed scoring context (FS2027_ctx_v2) from buildScoringContext, or loaded from data/scoring/<name>.mat.
+%             Its hash is recomputed and must equal ctx.hash (opts.verifyCtx). Default context buildScoringContext():
+%             FS Alpe Adria 2026 CV-class winners, per-course Tmin on real tier-A + generated courses, FSAA Pmax.
 %   fidelity  'legacy'   the frozen MR005-F chain (tests/dev/mr005fScore.m): two bar searches on the same calibrated
 %                        QSS - 'coarse' (bestArbMMM at the calibration speed(s) ctx.Vc, coarse MMM grid flag) and
 %                        'fine' (bestArbMMM at ctx.barSearch.legacyFineV_mps = 15 m/s) - each followed by ayCalibration
-%                        at ctx.Vc and the event times; the branch with the HIGHER uncapped total is returned
+%                        at ctx.Vc and the event times; the branch with the HIGHER uncapped dynamic total is returned
 %                        ("max of two bar searches"; kept ONLY here). Reproduces tests/baseline/MR002F_score.mat
 %                        against the 'legacy-FSG26-scaled' context.
 %             'qss'      one deterministic bar solve: bestArbMMM over ctx.barSearch.box_NmPerDeg at the calibration
 %                        speed(s) ctx.Vc (min and max of ctx.Vc), fine MMM grid flag; ayCalibration at ctx.Vc; event
 %                        times. With the default trim-solve MMM (car.sim.mmdGrid false) this equals the legacy
 %                        'coarse' branch exactly.
-%             'qss-fine' / '7dof'  not implemented in Step 1 (error fsScoreCar:notImplemented).
+%             'qss-fine' / '7dof'  not implemented yet (error fsScoreCar:notImplemented).
 %   opts      struct, all optional (unknown fields are an error):
 %             .verifyCtx   true (default) | false - recompute and check the context hash (~seconds)
 %             .barBox      2 x 2 N m/deg [front lo hi; rear lo hi] replacing ctx.barSearch.box_NmPerDeg (flagged in
@@ -33,18 +34,26 @@ function S = fsScoreCar(car, ctx, fidelity, opts)
 %             .efficiency  'auto' (default: score D 9.4 when ctx.efficiency.EFmin is finite) | true (error if it is
 %                          not) | false
 %
+% POINTS: fsScoreTimes(times, ctx) - see its header for the meanLap (legacy) and perCourse (CV) rules. Per-event maxima
+% are the context's (ctx.Pmax.dynamic / .efficiency: the event handbook's, FSAA 2026 [75 75 100 325] / 100; legacy
+% context: FS 2027 Table 1 [50 50 100 250] / 75).
+%
 % OUTPUT S (units: points, s, N m/deg)
-%   .fidelity, .ctxName, .ctxVersion, .ctxHash, .ctxVerified, .TminSource, .carHash (content hash of car without .derived)
+%   .fidelity, .ctxName, .ctxVersion, .ctxHash, .ctxVerified, .TminSource, .scoringMode, .carHash (car without .derived)
 %   .eventNames      {Acceleration Skidpad Autocross Endurance}
-%   .times           1 x 4 s: accel run, skidpad run, mean AX lap on ctx.tracks, mean Endurance LAP on ctx.tracks
-%   .Tmin            1 x 4 s, ctx.Tmin (same basis as .times)
+%   .times           1 x 4 s: accel run, skidpad run, AX and END lap summaries (meanLap: plain means over ctx.tracks, the
+%                    scored times; perCourse: course-weighted means, informational - points come from S.courses)
+%   .Tmin            1 x 4 s, ctx.Tmin (perCourse: [accel skid NaN NaN]; the course Tmin are in S.courses)
+%   .courses         .autocross / .endurance per course: .slug, .kind, .weight, .t_s, .Tmin_s, .pointsUncapped,
+%                    .pointsCapped, .stretchTmin_s, .stretchPointsUncapped (ctx.tracks order)
 %   .pointsUncapped  .total, .perEvent (1 x 4): FS 2027 D 9.1.1 formula, NOT capped at Pmax below Tmin (an optimiser
 %                    still sees gains past the benchmark); floored at Pmin above Tmax. .efficiency (NaN when not scored)
-%   .pointsCapped    .perEvent = min(per, Pmax), .total = their sum (the dynamic-event competition prediction, A 1.2.8),
-%                    .Pmax; .efficiency = min(Efficiency, 75) or NaN, .efficiencyNote, .totalWithEfficiency
-%   .stretch         same points against ctx.stretch.Tmin (FSG 2026 EV-class winners, the legacy Tmin): .name, .Tmin,
+%   .pointsCapped    .perEvent (A 1.2.8 cap; perCourse: each course capped, then weighted), .total = their sum (the
+%                    dynamic-event competition prediction), .Pmax; .efficiency (capped at ctx.Pmax.efficiency) or NaN,
+%                    .efficiencyNote, .totalWithEfficiency
+%   .stretch         same points against ctx.stretch (FSG 2026 EV-class winners): .name, .Tmin, .Pmax,
 %                    .pointsUncapped (.total, .perEvent), .pointsCapped (.total, .perEvent)
-%   .efficiency      [] or .EF_s2kg, .EFmin_s2kg, .fuel_kg, .laps, .enduranceTotal_s
+%   .efficiency      [] or .EF_s2kg, .EFmin_s2kg, .fuel_kg, .laps, .enduranceTotal_s (per course in perCourse mode)
 %   .bars            1 x 2 N m/deg [front rear] the scored anti-roll bars; .barBox 2 x 2 N m/deg
 %   .barsBoundActive 1 x 2 logical: the bar sits on a bound of its box (decision D4: a bound-active score is flagged,
 %                    the optimum may lie outside the box); .boundActive = any(.barsBoundActive)
@@ -62,7 +71,7 @@ fidelity = lower(char(fidelity));
 switch fidelity
     case {'legacy', 'qss'}
     case {'qss-fine', '7dof'}
-        error('fsScoreCar:notImplemented', 'fidelity ''%s'' is not implemented in Step 1 of the MRSolve refactor (use ''legacy'' or ''qss'').', fidelity);
+        error('fsScoreCar:notImplemented', 'fidelity ''%s'' is not implemented yet in the MRSolve refactor (use ''legacy'' or ''qss'').', fidelity);
     otherwise
         error('fsScoreCar:fidelity', 'Unknown fidelity ''%s'' (legacy | qss | qss-fine | 7dof).', fidelity);
 end
@@ -89,7 +98,7 @@ if ~isempty(o.barBox)
     box = o.barBox; warn{end + 1} = sprintf('bar box overridden by opts.barBox: %s N m/deg', mat2str(box));
 end
 
-c0 = scoringCar(car, ctx.scoringCar);
+c0 = fsApplyScoringConventions(car, ctx.scoringCar);
 Vc = ctx.Vc; Vsearch = unique(Vc([1 end]));
 switch fidelity
     case 'legacy'
@@ -105,16 +114,22 @@ switch fidelity
         B = solveBranch(c0, box, Vsearch, false, ctx);
         timing = struct('branch', B.timing);
 end
-if any(~isfinite(B.T)) || ~isfinite(B.P)
-    error('fsScoreCar:eventFailed', 'Non-finite event time(s) %s s for car %s: the car does not complete an event.', mat2str(B.T, 6), carHash);
+if ~isfinite(B.P)
+    error('fsScoreCar:eventFailed', 'Non-finite points for car %s (times %s s).', carHash, mat2str(B.T, 6));
 end
 
-% ---------------------------------------------------------------- points
-Pmax = ctx.rules.Pmax;
-capped = min(B.per, Pmax);
-[Ps, pers] = fsDynamicPoints(B.T, ctx.stretch.Tmin, ctx.rules);
-[effU, effInfo, effNote] = efficiencyPoints(B, ctx, o.efficiency);
-if isnan(effU), warn{end + 1} = ['Efficiency not scored: ' effNote]; end
+% ---------------------------------------------------------------- points (dynamic events + Efficiency)
+tm = B.times;
+if ~isequal(o.efficiency, false) && isfinite(ctx.efficiency.EFmin)
+    rr = B.ev.enduranceLaps; fk = zeros(1, numel(rr)); Lm = fk;
+    for q = 1:numel(rr)
+        Fq = fuelModelSI(rr{q}, B.ev.veh); fk(q) = Fq.fuel_kg; Lm(q) = Fq.lap_m;
+    end
+    tm.enduranceFuel_kg = fk; tm.enduranceLapLength_m = Lm;
+end
+R = fsScoreTimes(tm, ctx, o.efficiency);
+eff = R.efficiency;
+if isnan(eff.uncapped), warn{end + 1} = ['Efficiency not scored: ' eff.note]; end
 bound = abs(B.bars(:) - box(:, 1)) <= 1e-9 * diff(box, 1, 2) | abs(B.bars(:) - box(:, 2)) <= 1e-9 * diff(box, 1, 2);
 bound = reshape(bound, 1, 2);
 ax = {'front', 'rear'};
@@ -126,18 +141,19 @@ S = struct();
 S.fidelity = fidelity;
 S.ctxName = ctx.name; S.ctxVersion = ctx.version; S.ctxHash = ctx.hash; S.ctxVerified = o.verifyCtx;
 S.TminSource = ctx.TminSource;
+S.scoringMode = ctx.scoringMode;
 S.carHash = carHash;
 S.eventNames = ctx.eventNames;
-S.times = B.T;
+S.times = R.timesSummary;
 S.Tmin = ctx.Tmin;
-S.pointsUncapped = struct('total', B.P, 'perEvent', B.per, 'efficiency', effU);
-effC = effU; if ~isnan(effC), effC = min(effC, ctx.efficiency.Pmax); end   % min() would turn NaN into Pmax
-S.pointsCapped = struct('total', sum(capped), 'perEvent', capped, 'Pmax', Pmax, 'efficiency', effC, ...
-    'efficiencyNote', effNote, 'totalWithEfficiency', sum(capped) + effC);
-S.stretch = struct('name', ctx.stretch.name, 'Tmin', ctx.stretch.Tmin, ...
-    'pointsUncapped', struct('total', Ps, 'perEvent', pers), ...
-    'pointsCapped', struct('total', sum(min(pers, Pmax)), 'perEvent', min(pers, Pmax)));
-S.efficiency = effInfo;
+S.courses = R.courses;
+S.pointsUncapped = struct('total', R.totalUncapped, 'perEvent', R.perEventUncapped, 'efficiency', eff.uncapped);
+S.pointsCapped = struct('total', R.totalCapped, 'perEvent', R.perEventCapped, 'Pmax', R.Pmax, 'efficiency', eff.capped, ...
+    'efficiencyNote', eff.note, 'totalWithEfficiency', R.totalCapped + eff.capped);
+S.stretch = struct('name', R.stretch.name, 'Tmin', R.stretch.Tmin, 'Pmax', R.stretch.Pmax, ...
+    'pointsUncapped', struct('total', R.stretch.totalUncapped, 'perEvent', R.stretch.perEventUncapped), ...
+    'pointsCapped', struct('total', R.stretch.totalCapped, 'perEvent', R.stretch.perEventCapped));
+S.efficiency = eff.info;
 S.bars = B.bars;
 S.barBox = box;
 S.barsBoundActive = bound;
@@ -173,22 +189,13 @@ end
 
 function checkCtx(ctx)
 if ~isstruct(ctx) || ~isscalar(ctx), error('fsScoreCar:ctx', 'ctx must be a scalar struct from buildScoringContext.'); end
-need = {'version', 'name', 'TminSource', 'eventNames', 'Tmin', 'stretch', 'Vc', 'tracks', 'rules', 'efficiency', 'barSearch', 'scoringCar', 'hash'};
+need = {'version', 'name', 'TminSource', 'scoringMode', 'eventNames', 'Tmin', 'courseTmin', 'Pmax', 'stretch', 'Vc', ...
+    'tracks', 'courses', 'rules', 'efficiency', 'barSearch', 'scoringCar', 'hash'};
 miss = setdiff(need, fieldnames(ctx));
 if ~isempty(miss), error('fsScoreCar:ctx', 'ctx lacks field(s): %s (build it with buildScoringContext).', strjoin(miss, ', ')); end
-if ~strcmp(ctx.version, 'FS2027_ctx_v1')
-    error('fsScoreCar:ctx', 'ctx.version ''%s'' is not supported (expected FS2027_ctx_v1).', ctx.version);
+if ~strcmp(ctx.version, 'FS2027_ctx_v2')
+    error('fsScoreCar:ctx', 'ctx.version ''%s'' is not supported (expected FS2027_ctx_v2; rebuild it with buildScoringContext).', ctx.version);
 end
-end
-
-function c = scoringCar(car, sc)
-% mr005Score lines 11-13 + mr003FsDirect lines 6-8, with the conventions taken from ctx.scoringCar (same order)
-car.structure.compliance.model = sc.complianceModel; car.powertrain.engine.redline_rpm = sc.redline_rpm;
-if sc.removeDriverControl && isfield(car.powertrain, 'control'), car.powertrain = rmfield(car.powertrain, 'control'); end
-if isfield(car, 'derived'), car = rmfield(car, 'derived'); end
-c = aeroConfig(car, sc.aeroConfig);
-if isfield(c, 'derived'), c = rmfield(c, 'derived'); end
-if isfield(c.sim, 'ayScale'), c.sim = rmfield(c.sim, 'ayScale'); end
 end
 
 function B = solveBranch(c0, box, V, coarse, ctx)
@@ -197,32 +204,17 @@ t = tic; [c, ai] = bestArbMMM(c0, box(1, :), box(2, :), V, struct('coarse', coar
 bars = [c.setup.arbFront_NmPerDeg, c.setup.arbRear_NmPerDeg];
 t = tic; k = ayCalibration(c, ctx.Vc, @mmdOneSided); c.sim.ayScale = k; tc = toc(t);
 t = tic; [T, ev] = fsEventTimesQSS(c, ctx.tracks); te = toc(t);
-[P, per] = fsDynamicPoints(T, ctx.Tmin, ctx.rules);
-B = struct('P', P, 'per', per, 'T', T, 'bars', bars, 'ayScale', k, 'ev', ev, ...
+times = struct('accel_s', T(1), 'skidpad_s', T(2), 'autocross_s', ev.autocrossLap_s, 'endurance_s', ev.enduranceLap_s);
+if any(~isfinite([T, ev.autocrossLap_s, ev.enduranceLap_s]))
+    error('fsScoreCar:eventFailed', 'Non-finite event time(s) %s s (AX courses %s, END courses %s): the car does not complete an event.', ...
+        mat2str(T, 6), mat2str(ev.autocrossLap_s, 6), mat2str(ev.enduranceLap_s, 6));
+end
+R = fsScoreTimes(times, ctx, false);   % branch selection on the dynamic events only (as mr005fScore)
+B = struct('P', R.totalUncapped, 'per', R.perEventUncapped, 'T', T, 'times', times, 'bars', bars, 'ayScale', k, 'ev', ev, ...
     'search', struct('V_mps', V, 'coarse', coarse, 'nEval', ai.nEval, 'ayMMM_g', ai.ayMMM_g), ...
     'timing', struct('barSearch_s', tb, 'calibration_s', tc, 'events_s', te));
 end
 
 function b = stripBranch(B)
 b = rmfield(B, 'ev');
-end
-
-function [eff, info, note] = efficiencyPoints(B, ctx, want)
-% FS 2027 D 9.4 on the ensemble Endurance (tests/dev/mr003FsDirectEff.m lines 21-27 with ctx constants)
-E = ctx.efficiency; eff = NaN; info = [];
-if isequal(want, false), note = 'not requested (opts.efficiency = false)'; return, end
-if ~isfinite(E.EFmin)
-    if isequal(want, true), error('fsScoreCar:efficiency', 'opts.efficiency = true but ctx.efficiency.EFmin is not set: %s', E.note); end
-    note = E.note; return
-end
-rr = B.ev.enduranceLaps; fk = zeros(1, numel(rr)); Lm = fk;
-for q = 1:numel(rr)
-    Fq = fuelModelSI(rr{q}, B.ev.veh); fk(q) = Fq.fuel_kg; Lm(q) = Fq.lap_m;
-end
-nL = round(E.raceDistance_m / mean(Lm));
-fuel = mean(fk) * nL * E.fuelCorrection; Ttot = B.T(4) * nL;
-EF = Ttot^2 * fuel; EFmax = E.EFmaxFactor * E.EFmin;
-eff = E.Pmax * ((EFmax - min(EF, EFmax)) / (EFmax - E.EFmin))^2;
-info = struct('EF_s2kg', EF, 'EFmin_s2kg', E.EFmin, 'fuel_kg', fuel, 'laps', nL, 'enduranceTotal_s', Ttot);
-note = sprintf('D 9.4 on the ensemble Endurance (uncalibrated fuelModelSI): %s', E.note);
 end

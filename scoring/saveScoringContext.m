@@ -5,11 +5,12 @@ function [matFile, jsonFile] = saveScoringContext(ctx, outDir)
 %   [matFile, jsonFile] = saveScoringContext(ctx)           outDir = <repo>/data/scoring
 %   [matFile, jsonFile] = saveScoringContext(ctx, outDir)
 %
-% ctx.name is 'FS2027_ctx_v1' for the default (FSAA26-CV) context, 'FS2027_ctx_v1_legacyFSG26' for the legacy one.
+% ctx.name is 'FS2027_ctx_v2' for the default (FSAA26-CV) context, 'FS2027_ctx_v2_legacyFSG26' for the legacy one
+% (or opts.name of buildScoringContext).
 % The seal is checked first (scoringContextHash(ctx) must equal ctx.hash), so a modified context is never saved.
 % Load it back with  L = load(matFile, 'ctx'); ctx = L.ctx;  (fsScoreCar re-checks the hash on every call).
-% The .json holds everything except the courses (summarised: count and length per event): version, name, hash,
-% TminSource, Tmin, stretch Tmin, Vc, rules, efficiency, barSearch, scoringCar, provenance.
+% The .json holds everything except the course geometry (ctx.tracks, summarised: count and length per event); the
+% per-course table ctx.courses (slug, kind, weights, reference / winner speeds) and ctx.courseTmin are included.
 if nargin < 2 || isempty(outDir), outDir = fullfile(fileparts(fileparts(mfilename('fullpath'))), 'data', 'scoring'); end
 if ~isstruct(ctx) || ~isfield(ctx, 'hash') || ~isfield(ctx, 'name')
     error('saveScoringContext:ctx', 'ctx must be a buildScoringContext output (fields hash, name).');
