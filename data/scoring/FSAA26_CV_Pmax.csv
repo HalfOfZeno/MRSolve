@@ -1,0 +1,9 @@
+event,pmax,basis,source
+BusinessPlan,75,winner score,data/scoring/FSAA26/FSAA26-CV-Preliminary-Results-v2.pdf
+CostManufacturing,100,winner score,data/scoring/FSAA26/FSAA26-CV-Preliminary-Results-v2.pdf
+EngineeringDesign,150,winner score,data/scoring/FSAA26/FSAA26-CV-Preliminary-Results-v2.pdf
+Skidpad,75,winner score (FS 2027 Table 1: 50; FSAA CV redistributes DV points),data/scoring/FSAA26/FSAA26-CV-Preliminary-Results-v2.pdf
+Acceleration,75,winner score (FS 2027 Table 1: 50),data/scoring/FSAA26/FSAA26-CV-Preliminary-Results-v2.pdf
+Autocross,100,winner score,data/scoring/FSAA26/FSAA26-CV-Preliminary-Results-v2.pdf
+Endurance,325,winner score (FS 2027 Table 1: 250),data/scoring/FSAA26/FSAA26-CV-Preliminary-Results-v2.pdf
+Efficiency,100,winner score (FS 2027 Table 1: 75),data/scoring/FSAA26/FSAA26-CV-Preliminary-Results-v2.pdf

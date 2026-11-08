@@ -1,0 +1,5 @@
+event,tmin_s,team,classified,time_basis,source,status,retrieved
+Acceleration,3.369,DE Aachen RWTH,,best run (corrected),data/scoring/FSG26/FSG26_Acceleration_Results_v2_rp00026.pdf,final v2,2026-11-08
+Skidpad,4.678,DE Muenchen TU,,best run (corrected),data/scoring/FSG26/FSG26_Skidpad_Results_v2_rp00029.pdf,final v2,2026-11-08
+Autocross,72.925,CZ Prague CTU,,best run (corrected),data/scoring/FSG26/FSG26_Autocross_Results_v4_rp00032.pdf,final v4,2026-11-08
+Endurance,1325.67,CH Zuerich ETH,,total (corrected; 1319.67 s raw + penalties; 18 laps),data/scoring/FSG26/FSG26_Endurance_Results_v2_rp00036.pdf,final v2,2026-11-08
