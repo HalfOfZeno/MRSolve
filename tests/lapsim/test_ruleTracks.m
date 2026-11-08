@@ -4,6 +4,10 @@ function tests = test_ruleTracks
 % exact closure, no self-approach, the Dubins helper, calibration of the
 % average speed to the rule's band for the default car, the ensemble, the
 % Monte Carlo with a compared car, and the robust optimizer objective.
+% 8 Nov 2026: the FSAE-band tests run the generator with ruleset
+% 'FSAE-legacy' (the default is now FS2027, tested in
+% tests/track/test_generateRuleTrack_fs2027.m); the ensemble / Monte Carlo
+% / robust-objective tests run on the FS2027 default.
 tests = functiontests(localfunctions);
 end
 
@@ -30,7 +34,7 @@ end
 function testEveryFeatureInsideItsBand(testCase)
 for ev = {'autocross', 'endurance'}
     for sd = 1:10
-        t = generateRuleTrack(ev{1}, struct('seed', sd));
+        t = generateRuleTrack(ev{1}, struct('seed', sd, 'ruleset', 'FSAE-legacy'));
         T = t.features;
         verifyTrue(testCase, t.rules.allPass, sprintf('%s seed %d: %s', ev{1}, sd, strjoin(T.type(~T.pass)', ',')));
         R = t.rules_bands;
@@ -68,9 +72,20 @@ end
 
 function testSlalomIsZeroNet(testCase)
 % a slalom inside a straight returns the car to the straight's line and heading
-t = generateRuleTrack('autocross', struct('seed', 3, 'severity', 1));
-T = t.features; k = find(strcmp(T.type, 'slalom'), 1); verifyNotEmpty(testCase, k);
-i0 = find(t.s >= T.s0(k), 1); i1 = find(t.s >= T.s1(k), 1);
+t = generateRuleTrack('autocross', struct('seed', 3, 'severity', 1, 'ruleset', 'FSAE-legacy'));
+checkZeroNet(testCase, t, 'slalom');
+% FS2027: the first course of seeds 1..30 that has a slalom, and a chicane
+for kind = {'slalom', 'chicane'}
+    for sd = 1:30
+        t = generateRuleTrack('autocross', struct('seed', sd));
+        if any(strcmp(t.features.type, kind{1})), checkZeroNet(testCase, t, kind{1}); break, end
+    end
+end
+end
+
+function checkZeroNet(testCase, t, kind)
+T = t.features; k = find(strcmp(T.type, kind), 1); verifyNotEmpty(testCase, k);
+i0 = find(t.s >= T.s0(k) - 1e-9, 1); i1 = find(t.s >= T.s1(k) - 1e-9, 1);
 h0 = t.heading(i0); h1 = t.heading(i1);
 verifyEqual(testCase, mod(h1 - h0 + pi, 2*pi) - pi, 0, 'AbsTol', 1e-6);
 d = [t.x(i1) - t.x(i0), t.y(i1) - t.y(i0)]; lateral = abs(-sin(h0) * d(1) + cos(h0) * d(2));
@@ -80,14 +95,14 @@ end
 function testCalibrationPutsTheCarInTheBand(testCase)
 s = fixture();
 for sd = 1:3
-    t = generateRuleTrack('autocross', struct('seed', sd, 'veh', s.veh, 'ggv', s.ggv));
+    t = generateRuleTrack('autocross', struct('seed', sd, 'veh', s.veh, 'ggv', s.ggv, 'ruleset', 'FSAE-legacy'));
     verifyTrue(testCase, t.avgSpeed_kmh >= 40 && t.avgSpeed_kmh <= 48, sprintf('autocross seed %d: %.1f km/h', sd, t.avgSpeed_kmh));
-    t = generateRuleTrack('endurance', struct('seed', sd, 'veh', s.veh, 'ggv', s.ggv));
+    t = generateRuleTrack('endurance', struct('seed', sd, 'veh', s.veh, 'ggv', s.ggv, 'ruleset', 'FSAE-legacy'));
     verifyTrue(testCase, t.avgSpeed_kmh >= 48 && t.avgSpeed_kmh <= 57, sprintf('endurance seed %d: %.1f km/h', sd, t.avgSpeed_kmh));
     verifyLessThan(testCase, t.topSpeed_kmh, 120);
 end
 % severity makes a course slower for the same seed
-a = generateRuleTrack('endurance', struct('seed', 9, 'severity', 0)); b = generateRuleTrack('endurance', struct('seed', 9, 'severity', 1));
+a = generateRuleTrack('endurance', struct('seed', 9, 'severity', 0, 'ruleset', 'FSAE-legacy')); b = generateRuleTrack('endurance', struct('seed', 9, 'severity', 1, 'ruleset', 'FSAE-legacy'));
 ra = lap_sim(a, s.veh, s.ggv, 1); rb = lap_sim(b, s.veh, s.ggv, 1);
 verifyLessThan(testCase, ra.lap_time / a.length, rb.lap_time / b.length);       % seconds per metre
 end

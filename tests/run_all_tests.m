@@ -8,7 +8,7 @@ function results = run_all_tests(subset, outName)
 import matlab.unittest.TestSuite
 here = fileparts(mfilename('fullpath'));
 setup();
-if nargin < 1 || isempty(subset), subset = {'car', 'kinematics', 'lapsim', 'tires', 'sweep', 'opt', 'cad', 'app'}; end
+if nargin < 1 || isempty(subset), subset = {'car', 'kinematics', 'lapsim', 'track', 'tires', 'sweep', 'opt', 'cad', 'app', 'solveline'}; end   % 'track' added 8 Nov 2026
 if ischar(subset) || isstring(subset), subset = cellstr(subset); end
 if nargin < 2 || isempty(outName), outName = 'last'; end
 suite = [];

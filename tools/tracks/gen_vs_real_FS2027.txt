@@ -1,0 +1,44 @@
+
+=== autocross: real 4 courses (fsg2006_autocross,fsg2023_layout,fsaen2013_autocross,fsg2012_autocross); generated 180 (0 failed), ruleset FS2027; FS2027 rule violations in 0 courses
+metric                     real p10 / p50 / p90        gen p10 / p50 / p90  gen-in?
+length_m               606.19  1006.70  1254.12     800.30   801.91   804.16   yes
+pct_straight            21.40    23.36    27.68      16.28    23.57    28.84   yes
+corners_per_km          29.76    33.24    39.84      29.98    36.10    42.31   yes
+hairpin_share            0.16     0.18     0.28       0.13     0.19     0.25   yes
+hairpins_per_km          5.09     5.92    11.19       4.98     6.24     8.73   yes
+R_p10_m                  4.19     7.22     7.71       5.48     6.83     8.40   yes
+R_p50_m                  6.80    10.41    13.06      10.00    10.40    12.06   yes
+R_p90_m                 10.19    20.11    25.13      11.26    13.49    15.45   yes
+longest_straight_m      40.61    49.49    66.10      26.99    48.51    70.12   yes
+straight_p50_m          15.45    22.00    34.15      16.01    26.02    40.06   yes
+n_slaloms                1.00     1.50     2.00       0.00     1.00     2.00   yes
+vavg_proxyB_mps         12.86    15.40    16.48      13.68    14.48    15.35   yes
+turn_abs_p50_deg        48.06    53.69    64.86      47.34    57.38    71.51   yes
+turn_abs_p90_deg       161.64   178.59   195.77     155.36   166.78   181.71   yes
+total_abs_turn_deg_per_km  2470.04  2799.50  3967.13    2428.75  2821.32  3242.88   yes
+n_straights_ge10m        3.20     7.50    11.10       2.00     4.00     6.00   yes
+n_slaloms_gen            1.00     1.50     2.00       0.00     1.00     2.00   yes
+pooled corners  real: {"n_corners": 125, "hairpin_share_pooled": 0.2, "hp_R_p10": 3.045, "hp_R_p50": 7.232, "hp_R_p90": 9.028, "hp_turn_p50": 179.992, "all_R_p10": 5.299, "all_R_p50": 10.355, "all_R_p90": 21.832}
+pooled corners  gen : {"n_corners": 5169, "hairpin_share_pooled": 0.185, "hp_R_p10": 4.787, "hp_R_p50": 7.187, "hp_R_p90": 10.0, "hp_turn_p50": 174.7, "all_R_p10": 6.325, "all_R_p50": 10.166, "all_R_p90": 14.069}
+
+=== endurance: real 10 courses (fsg2023_layout,fsaen2019_endurance_openlap_perrin,fsa2012_endurance,fsaea2011_endurance,fsaem2014_endurance,fsaen2012_endurance,fsaen2019_endurance_oltra,fsc2011_endurance,fsg2010_endurance,fsg2012_endurance); generated 180 (0 failed), ruleset FS2027; FS2027 rule violations in 0 courses
+metric                     real p10 / p50 / p90        gen p10 / p50 / p90  gen-in?
+length_m               796.41  1196.10  1408.44    1000.00  1002.22  1006.43   yes
+pct_straight            22.75    29.95    35.26      21.70    28.83    36.56   yes
+corners_per_km          24.45    28.20    44.45      23.00    27.89    33.86   yes
+hairpin_share            0.02     0.16     0.24       0.10     0.15     0.20   yes
+hairpins_per_km          1.14     4.69     5.11       2.98     3.99     5.98   yes
+R_p10_m                  7.16     8.44     9.77       8.13     8.82    10.76   yes
+R_p50_m                 10.21    13.08    16.73      11.66    13.48    18.36   yes
+R_p90_m                 19.77    23.40    30.54      16.50    21.30    28.79   yes
+longest_straight_m      39.81    67.01    82.18      35.89    56.99    76.12   yes
+straight_p50_m          20.46    25.50    42.29      16.50    25.25    42.10   yes
+n_slaloms                0.00     1.00     2.00       0.00     1.00     2.00   yes
+vavg_proxyB_mps         15.90    17.42    18.24      15.95    17.40    19.13   yes
+turn_abs_p50_deg        38.36    56.59    69.63      41.22    51.69    65.28   yes
+turn_abs_p90_deg        90.17   168.20   186.21     122.05   159.23   173.59   yes
+total_abs_turn_deg_per_km  2029.78  2267.12  2706.72    1737.07  2058.66  2437.73   yes
+n_straights_ge10m        4.90     9.50    13.00       4.00     7.00    11.00   yes
+n_slaloms_gen            0.00     1.00     2.00       0.00     1.00     2.00   yes
+pooled corners  real: {"n_corners": 357, "hairpin_share_pooled": 0.129, "hp_R_p10": 5.641, "hp_R_p50": 9.507, "hp_R_p90": 17.59, "hp_turn_p50": 181.441, "all_R_p10": 8.055, "all_R_p50": 13.086, "all_R_p90": 24.457}
+pooled corners  gen : {"n_corners": 5069, "hairpin_share_pooled": 0.148, "hp_R_p10": 5.95, "hp_R_p50": 9.812, "hp_R_p90": 13.407, "hp_turn_p50": 173.47, "all_R_p10": 8.502, "all_R_p50": 13.469, "all_R_p90": 22.558}
