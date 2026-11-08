@@ -1,0 +1,391 @@
+{
+  "version": "FS2027_ctx_v2",
+  "name": "FS2027_ctx_v2_legacyFSG26",
+  "TminSource": "legacy-FSG26-scaled",
+  "scoringMode": "meanLap",
+  "eventNames": [
+    "Acceleration",
+    "Skidpad",
+    "Autocross",
+    "Endurance"
+  ],
+  "Tmin": [
+    3.369,
+    4.678,
+    61.309984689552358,
+    64.545814351142383
+  ],
+  "courseTmin": {
+    "autocross": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "endurance": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "Pmax": {
+    "dynamic": [
+      50,
+      50,
+      100,
+      250
+    ],
+    "efficiency": 75,
+    "static": {},
+    "source": "FS 2027 D 9.1.1 Table 1 (the frozen MR003..MR005-F chain)"
+  },
+  "timeBasis": [
+    "run (75 m, D 4)",
+    "run (one timed circle, D 5)",
+    "mean run over ctx.tracks.autocross",
+    "mean LAP over ctx.tracks.endurance"
+  ],
+  "stretch": {
+    "name": "FSG 2026 EV-class winners (legacy FSG26-scaled Tmin): stretch benchmark",
+    "TminSource": "legacy-FSG26-scaled",
+    "scoringMode": "meanLap",
+    "Tmin": [
+      3.369,
+      4.678,
+      61.309984689552358,
+      64.545814351142383
+    ],
+    "courseTmin": {
+      "autocross": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "endurance": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "Pmax": [
+      50,
+      50,
+      100,
+      250
+    ],
+    "PmaxSource": "FS 2027 Table 1"
+  },
+  "Vc": 15.756517831921098,
+  "courses": {
+    "autocross": {
+      "slug": [
+        "stage1i_gen1",
+        "stage1i_gen2",
+        "stage1i_gen3",
+        "stage1i_gen4",
+        "stage1i_gen5",
+        "stage1i_gen6"
+      ],
+      "name": [
+        "stage-1i generated course 1",
+        "stage-1i generated course 2",
+        "stage-1i generated course 3",
+        "stage-1i generated course 4",
+        "stage-1i generated course 5",
+        "stage-1i generated course 6"
+      ],
+      "kind": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ],
+      "tier": [
+        "gen",
+        "gen",
+        "gen",
+        "gen",
+        "gen",
+        "gen"
+      ],
+      "poolWeight": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": [
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666
+      ],
+      "length_m": [
+        815.83137749487628,
+        802.65801732749651,
+        819.18732255770476,
+        811.0034185382126,
+        822.30053011597261,
+        823.77189823127162
+      ],
+      "vRef_mps": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "vWin_mps": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "stretchVWin_mps": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "endurance": {
+      "slug": [
+        "stage1i_gen1",
+        "stage1i_gen2",
+        "stage1i_gen3",
+        "stage1i_gen4",
+        "stage1i_gen5",
+        "stage1i_gen6"
+      ],
+      "name": [
+        "stage-1i generated course 1",
+        "stage-1i generated course 2",
+        "stage-1i generated course 3",
+        "stage-1i generated course 4",
+        "stage-1i generated course 5",
+        "stage-1i generated course 6"
+      ],
+      "kind": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ],
+      "tier": [
+        "gen",
+        "gen",
+        "gen",
+        "gen",
+        "gen",
+        "gen"
+      ],
+      "poolWeight": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": [
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666
+      ],
+      "length_m": [
+        1003.4920724481551,
+        998.8512505032121,
+        1019.6569188246269,
+        1018.5448564076205,
+        1021.0908122952569,
+        1026.8544945322692
+      ],
+      "vRef_mps": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "vWin_mps": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "stretchVWin_mps": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  "realWeight": 0,
+  "transfer": {
+    "method": "none: frozen stage-1j Tmin on the mean lap of the stage-1i ensemble"
+  },
+  "rules": {
+    "ruleset": "Formula Student Rules 2027",
+    "clause": "D 9.1.1, Table 1, Table 9",
+    "TmaxFactor": [
+      1.7,
+      1.35,
+      1.4,
+      1.5
+    ],
+    "PminFraction": [
+      0.05,
+      0.05,
+      0.1,
+      0.1
+    ],
+    "Table1Pmax": [
+      50,
+      50,
+      100,
+      250
+    ],
+    "Table1EfficiencyPmax": 75,
+    "PmaxNote": "the scored maxima are ctx.Pmax (event handbook); Table 1 kept for reference / the legacy context",
+    "capClause": "A 1.2.8: official event score capped at Pmax (pointsCapped); pointsUncapped keeps the formula below Tmin"
+  },
+  "efficiency": {
+    "clause": "D 9.4",
+    "EFmaxFactor": 2,
+    "fuelType": "98RON gasoline",
+    "fuelCorrection": 1,
+    "raceDistance_m": 22000,
+    "EFmin": null,
+    "note": "EFmin not supplied (opts.efficiencyFile): Efficiency (D 9.4) is not scored."
+  },
+  "barSearch": {
+    "box_NmPerDeg": [
+      [
+        0,
+        700
+      ],
+      [
+        0,
+        500
+      ]
+    ],
+    "boxSource": "carRegistry setup.arbFront_NmPerDeg / setup.arbRear_NmPerDeg",
+    "legacyFineV_mps": 15,
+    "legacyFineNote": "bestArbMMM default speed: the 'fine' branch of mr005fScore (fidelity legacy only)"
+  },
+  "scoringCar": {
+    "aeroConfig": "full",
+    "complianceModel": "rigid",
+    "redline_rpm": 14400,
+    "removeDriverControl": true,
+    "note": "mr005Score conventions: full aero (neutral CoP), rigid links, 14400 rpm scoring redline, no launch / traction control"
+  },
+  "provenance": {
+    "builtBy": "buildScoringContext",
+    "builtAt": "2026-11-08 20:18:25",
+    "matlab": "26.1.0.3251617 (R2026a) Update 2",
+    "root": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite",
+    "sources": [
+      {
+        "path": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\reports\\MR003\\stage1i_surface.mat",
+        "role": "stage-1i surface: generated courses ctx.tracks, calibration speed Vc",
+        "bytes": 4.37918E+6,
+        "modified": "2026-11-03 14:51:14",
+        "md5": "5d8abd5a4f84d1436ee2351386481d2a"
+      },
+      {
+        "path": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\reports\\MR003\\stage1j.mat",
+        "role": "stage-1j: legacy Tmin",
+        "bytes": 19935,
+        "modified": "2026-11-03 23:07:27",
+        "md5": "ac90cbf0be1909fc8068d08acdbd678d"
+      }
+    ],
+    "Tmin": {
+      "source": "legacy-FSG26-scaled",
+      "legacy": {
+        "Twin_s": [
+          3.369,
+          4.678
+        ],
+        "TwinSource": "FSG 2026 Acceleration / Skidpad winning times (EV class: FSG is electric-only since 2024)",
+        "formula": "Tmin = [Twin, TE(3:4) / kq], kq = mean(TE(1:2) ./ Twin), TE = MR002E full-aero sim times (own bestArbMMM bars) on this ensemble",
+        "script": "tests/dev/dev_mr003_stage1j.m lines 14-18 (re-run identically by dev_mr003_stage1j2.m line 16; re-saved by dev_mr003_stage1l.m line 27)",
+        "TE_s": [],
+        "kq": null,
+        "checked": false
+      }
+    },
+    "Vc": "stage 1i: 90 % time-weighted cornering speed of the MR002E full-aero bench Endurance lap (|lat g| > half its max), dev_mr003_stage1i.m lines 20-27",
+    "generatedTracks": "stage 1i: pointsContext robust.n = 6 rule courses per event (trackEnsemble seed 1000 + k), calibrated to the MR002E full-aero bench car, dev_mr003_stage1i.m line 19",
+    "barBoxStage1i": [
+      [
+        0,
+        700
+      ],
+      [
+        0,
+        500
+      ]
+    ],
+    "barBoxMatchesStage1i": true
+  },
+  "hash": "920ebf34f80070f4",
+  "tracksSummary": {
+    "autocross": {
+      "nCourses": 6,
+      "length_m": [
+        815.83137749487628,
+        802.65801732749651,
+        819.18732255770476,
+        811.0034185382126,
+        822.30053011597261,
+        823.77189823127162
+      ]
+    },
+    "endurance": {
+      "nCourses": 6,
+      "length_m": [
+        1003.4920724481551,
+        998.8512505032121,
+        1019.6569188246269,
+        1018.5448564076205,
+        1021.0908122952569,
+        1026.8544945322692
+      ]
+    }
+  }
+}
