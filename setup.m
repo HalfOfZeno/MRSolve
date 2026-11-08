@@ -7,7 +7,8 @@ function root = setup(verbose)
 if nargin < 1, verbose = false; end
 root = fileparts(mfilename('fullpath'));
 p = strsplit(genpath(root), pathsep);
-keep = ~cellfun(@isempty, p) & ~contains(p, [filesep 'archive']) & ~contains(p, [filesep '.git']);
+keep = ~cellfun(@isempty, p) & ~contains(p, [filesep 'archive']) & ~contains(p, [filesep '.git']) ...
+    & ~startsWith(p, fullfile(root, 'runs')) & ~startsWith(p, fullfile(root, 'jobs'));
 addpath(p{keep});
 if verbose
     fprintf('FSAE_SimSuite on path: %s (%d folders)\n', root, nnz(keep));

@@ -37,3 +37,13 @@ tests/dev/out/
 *_done.txt
 *.tgz
 _handoff_snap/
+
+# --- MRSolve Step 4: run records are tracked, run outputs / stage cache / job queue are not ---
+/jobs/
+/runs/**
+!/runs/**/
+!/runs/*/run.json
+/runs/_cache/
+
+# --- regenerable saved scoring contexts (saveScoringContext) ---
+/data/scoring/*.mat
