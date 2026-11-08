@@ -1,0 +1,104 @@
+{
+ "name": "FSG 2006 Autocross (supplied ideal line)",
+ "event": "Formula Student Germany (Hockenheim)",
+ "year": 2006,
+ "discipline": "autocross",
+ "closed": true,
+ "length_m": 522.966,
+ "source": "/mnt/user-data/uploads/Track_Layout_AutoX_2006/ideal line.dat",
+ "licence": "user-supplied FSG 2006 autocross layout files (origin: FSG / team survey; no licence stated) - internal use",
+ "extraction_method": "supplied racing line x,y -> smoothing spline (noise 0.05 m) -> 1 m nodes; closure correction",
+ "validation": {
+  "fit_rms_m": 0.08394671118381455,
+  "recon_rms_m": 0.28735426661260505,
+  "closure": {
+   "raw_gap_m": 0.6348920786525164,
+   "raw_turn_deg": -360.00000000000006,
+   "raw_heading_error_deg": -5.088887490341627e-14,
+   "corr_rms_1pm": 4.518386089975126e-05,
+   "corr_max_1pm": 9.33808449180562e-05,
+   "corr_equiv_radius_m": 10708.834353314349,
+   "final_gap_m": 4.902590488856629e-07,
+   "final_heading_error_deg": 1.526666247102488e-13
+  }
+ },
+ "confidence": "H",
+ "units_conversion": "none",
+ "notes": "RACING LINE, not centreline: use to validate optimize_racing_line.m, not as an ensemble course",
+ "fs2027_rule_check": {
+  "straight_max_80m": {
+   "value_m": 40.99737238736199,
+   "pass": true
+  },
+  "min_turn_outside_dia_9m": {
+   "value_m": 8.998360827519864,
+   "assumed_width_m": 3.0,
+   "pass": false
+  },
+  "width_min_3m": {
+   "value_m": null,
+   "pass": null,
+   "note": "width unknown for this source"
+  },
+  "slalom_spacing": {
+   "band_m": [
+    7.5,
+    12.0
+   ],
+   "value_m": [
+    6.942741589309997,
+    8.895185272775695
+   ],
+   "pass": false,
+   "note": "apex-to-apex estimate, +-0.5 m tolerance",
+   "in_all_checked_pass": false
+  },
+  "length_lt_1500m": {
+   "value_m": 522.9664819168372,
+   "pass": true
+  },
+  "all_checked_pass": false
+ },
+ "rule_check_note": "built under 2006-era FSAE/FS rules (FSAE: AX straights <= 60 m, END <= 77 m, width 3.5/4.5 m) - may legitimately fail FS 2027 limits",
+ "stats": {
+  "length_m": 522.9665,
+  "closed": true,
+  "pct_straight": 21.0325,
+  "pct_corner": 78.9675,
+  "n_corners": 22,
+  "n_corner_runs_all": 26,
+  "n_hairpins": 6,
+  "corners_per_km": 42.0677,
+  "R_min_apex_m": 2.9992,
+  "R_p10_m": 3.0,
+  "R_p50_m": 4.9035,
+  "R_p90_m": 9.3264,
+  "turn_abs_p50_deg": 71.2082,
+  "turn_abs_p90_deg": 187.4633,
+  "n_corners_ex_slalom": 18,
+  "corners_ex_slalom_per_km": 34.419,
+  "n_tight_R_le_7p5": 16,
+  "tight_R_le_7p5_per_km": 30.5947,
+  "total_abs_turn_deg_per_km": 4419.3116,
+  "longest_straight_m": 40.9974,
+  "n_straights_ge10m": 3,
+  "straight_p50_m": 26.9983,
+  "straight_p90_m": 38.1976,
+  "n_slaloms": 1,
+  "slalom_cones_total": 4,
+  "slalom_spacing_mean_m": 7.9686,
+  "slalom_spacing_min_m": 6.9427,
+  "slalom_spacing_max_m": 8.8952,
+  "dkds_rms_1pm2": 0.0475,
+  "dkds_p90_1pm2": 0.0608,
+  "dkds_p99_1pm2": 0.1913,
+  "vavg_proxyA_mps": 15.5969,
+  "vavg_proxyB_mps": 12.3437,
+  "lap_proxyB_s": 42.367,
+  "vmax_proxyB_mps": 25.5561,
+  "vmin_proxyB_mps": 6.8611
+ },
+ "csv_columns": "s_m (node distance), kappa_1pm (signed curvature, + = left, segment-average i->i+1), x_m, y_m (reconstructed plan view), kappa_raw_1pm (before closure correction, closed tracks only)",
+ "variant": "racing_line",
+ "excluded": true
+}

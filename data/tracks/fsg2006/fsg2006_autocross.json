@@ -1,0 +1,136 @@
+{
+ "name": "FSG 2006 Autocross (centreline)",
+ "event": "Formula Student Germany (Hockenheim)",
+ "year": 2006,
+ "discipline": "autocross",
+ "closed": true,
+ "length_m": 526.983,
+ "source": "/mnt/user-data/uploads/Track_Layout_AutoX_2006/",
+ "licence": "user-supplied FSG 2006 autocross layout files (origin: FSG / team survey; no licence stated) - internal use",
+ "extraction_method": "midline of inner/outer pylon boundaries: normals of the (smoothed) ideal line intersected with both boundary polylines, iterated once with the centreline normals; quintic smoothing spline (noise 0.10 m); exact heading -> 1 m nodes; closure correction",
+ "validation": {
+  "centreline_fit_rms_m": 0.11135876586424302,
+  "centreline_fit_max_m": 0.4347456333018468,
+  "kappa_to_xy_recon_rms_m": 0.18908684189628014,
+  "kappa_to_xy_recon_max_m": 0.5455758098772391,
+  "closure": {
+   "raw_gap_m": 0.4513917717109261,
+   "raw_turn_deg": -359.9999999999998,
+   "raw_heading_error_deg": 2.0355549961366507e-13,
+   "corr_rms_1pm": 3.3518207058396816e-05,
+   "corr_max_1pm": 6.810091860284806e-05,
+   "corr_equiv_radius_m": 14684.08973793459,
+   "final_gap_m": 2.4592014916870067e-07,
+   "final_heading_error_deg": -4.579998741307465e-13
+  },
+  "width_m_p1_p50_p99": [
+   1.83,
+   3.21,
+   5.91
+  ],
+  "pylon_slalom_spacing_m": [
+   8.08,
+   8.07,
+   8.07
+  ],
+  "n_midpoints": 528
+ },
+ "confidence": "H",
+ "units_conversion": "none (files in metres)",
+ "notes": "layout drawn as a closed loop (start = finish at the origin); for a standing-start AX run open it at s = 0. The 4-pylon slalom (cones on the centreline) is represented by the generator slalom weave superposed on the centreline (A = 1.2 m); kappa_raw_1pm holds the centreline before the weave/closure. Slalom: 4 pylons at 8.07 m spacing (from the pylon list); width = boundary-to-boundary distance (median 3.2 m; 1.5-2 m at a few pinch points - the boundaries may be car-path limits, unverified)",
+ "fs2027_rule_check": {
+  "straight_max_80m": {
+   "value_m": 41.99863843867388,
+   "pass": true
+  },
+  "min_turn_outside_dia_9m": {
+   "value_m": 8.995463665926962,
+   "assumed_width_m": 3.0,
+   "pass": false
+  },
+  "width_min_3m": {
+   "value_m": 1.827916625757324,
+   "pass": null,
+   "note": "boundary separation median 3.21 m, p1 1.83 m, min 1.54 m; the .dat boundaries may be drivable-path limits rather than pylon lines, so not judged"
+  },
+  "slalom_spacing": {
+   "band_m": [
+    7.5,
+    12.0
+   ],
+   "value_m": [
+    5.94307405635266,
+    7.927210337651192
+   ],
+   "pass": false,
+   "note": "apex-to-apex estimate, +-0.5 m tolerance",
+   "in_all_checked_pass": false
+  },
+  "length_lt_1500m": {
+   "value_m": 526.98291564717,
+   "pass": true
+  },
+  "all_checked_pass": false
+ },
+ "rule_check_note": "built under 2006-era FSAE/FS rules (FSAE: AX straights <= 60 m, END <= 77 m, width 3.5/4.5 m) - may legitimately fail FS 2027 limits",
+ "stats": {
+  "length_m": 526.9829,
+  "closed": true,
+  "pct_straight": 20.6831,
+  "pct_corner": 79.3169,
+  "n_corners": 22,
+  "n_corner_runs_all": 25,
+  "n_hairpins": 7,
+  "corners_per_km": 41.7471,
+  "R_min_apex_m": 2.9977,
+  "R_p10_m": 3.0004,
+  "R_p50_m": 5.3314,
+  "R_p90_m": 8.0179,
+  "turn_abs_p50_deg": 67.669,
+  "turn_abs_p90_deg": 200.3944,
+  "n_corners_ex_slalom": 19,
+  "corners_ex_slalom_per_km": 36.0543,
+  "n_tight_R_le_7p5": 18,
+  "tight_R_le_7p5_per_km": 34.1567,
+  "total_abs_turn_deg_per_km": 4419.9264,
+  "longest_straight_m": 41.9986,
+  "n_straights_ge10m": 2,
+  "straight_p50_m": 38.4988,
+  "straight_p90_m": 41.2987,
+  "n_slaloms": 1,
+  "slalom_cones_total": 3,
+  "slalom_spacing_mean_m": 6.9351,
+  "slalom_spacing_min_m": 5.9431,
+  "slalom_spacing_max_m": 7.9272,
+  "dkds_rms_1pm2": 0.0419,
+  "dkds_p90_1pm2": 0.0653,
+  "dkds_p99_1pm2": 0.1699,
+  "vavg_proxyA_mps": 15.5224,
+  "vavg_proxyB_mps": 12.2574,
+  "lap_proxyB_s": 42.9929,
+  "vmax_proxyB_mps": 25.403,
+  "vmin_proxyB_mps": 6.8595
+ },
+ "csv_columns": "s_m (node distance), kappa_1pm (signed curvature, + = left, segment-average i->i+1), x_m, y_m (reconstructed plan view), kappa_raw_1pm (before closure correction, closed tracks only)",
+ "width_m_min_p1": 1.827916625757324,
+ "width_m_median": 3.2131303411647645,
+ "excluded": false,
+ "slalom_pylons_xy_m": [
+  [
+   2.11,
+   -31.49
+  ],
+  [
+   -4.57,
+   -36.03
+  ],
+  [
+   -11.25,
+   -40.56
+  ],
+  [
+   -17.92,
+   -45.1
+  ]
+ ]
+}

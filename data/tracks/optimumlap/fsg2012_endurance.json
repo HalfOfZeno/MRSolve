@@ -1,0 +1,165 @@
+{
+ "name": "FSG 2012 Endurance",
+ "event": "Formula Student Germany (Hockenheim)",
+ "year": 2012,
+ "discipline": "endurance",
+ "closed": true,
+ "length_m": 1423.503,
+ "source": "/mnt/user-data/uploads/OptimumLap_Tracks/FSAE Endurance Germany 2012.OLTra",
+ "licence": "user-supplied OptimumLap track file (OptimumLap by OptimumG; track author unknown, no licence stated) - internal use",
+ "extraction_method": "OLTra binary parse (parsers/oltra.py): N segment lengths, radii, directions -> exact heading integration -> 1 m nodes -> minimum-norm curvature closure correction (heading + position)",
+ "validation": {
+  "parser_vs_stored_metadata": null,
+  "all_metadata_checks_ok": true,
+  "vms_twin": {
+   "file": "/home/claude/work/tracks/ext/OptimumLap-VMS/Project/Track/FSAE Endurance Germany 2012.OLTra",
+   "arrays_identical_to_1e-9": true,
+   "twin_metadata_check": {
+    "totallength": {
+     "stored": 1423.5032623612885,
+     "parsed": 1423.5032623612883,
+     "ok": true
+    },
+    "mincornerradius": {
+     "stored": 4.0,
+     "parsed": 4.0,
+     "ok": true
+    },
+    "averagecornerradius": {
+     "stored": 97.78993710691825,
+     "parsed": 97.78993710691825,
+     "ok": true
+    },
+    "percentstraight": {
+     "stored": 0.1667716585392323,
+     "parsed": 0.1667716585392323,
+     "ok": true
+    },
+    "percentleft/right": {
+     "stored": [
+      0.47751991001778715,
+      0.3557084314429803
+     ],
+     "parsed(+1=left)": [
+      0.4775199100177872,
+      0.3557084314429803
+     ],
+     "ok": true
+    },
+    "longeststraight": {
+     "stored": 22.3,
+     "parsed": 22.3,
+     "ok": true
+    }
+   }
+  },
+  "dir_values": [
+   -1.0,
+   0.0,
+   1.0
+  ],
+  "dir_plus_is": "left (from twin/other files)",
+  "longeststraight_note": "OptimumLap longeststraight = longest SINGLE straight segment; our longest straight merges consecutive segments",
+  "closure": {
+   "raw_gap_m": 0.44753053584712515,
+   "raw_turn_deg": 370.9189999999986,
+   "raw_heading_error_deg": 10.918999999998624,
+   "corr_rms_1pm": 0.00026854826286394385,
+   "corr_max_1pm": 0.0006008277491708902,
+   "corr_equiv_radius_m": 1664.3705311213503,
+   "final_gap_m": 4.497271004629303e-05,
+   "final_heading_error_deg": -6.615553737444115e-13
+  }
+ },
+ "confidence": "M",
+ "units_conversion": "none: OptimumLap stores SI metres (stored totallength = sum(lengths); lap lengths 0.79-1.42 km fit FS/FSAE courses)",
+ "notes": "",
+ "fs2027_rule_check": {
+  "straight_max_80m": {
+   "value_m": 92.9675585671348,
+   "pass": false
+  },
+  "min_turn_outside_dia_9m": {
+   "value_m": 10.986722136256706,
+   "assumed_width_m": 3.0,
+   "pass": true
+  },
+  "width_min_3m": {
+   "value_m": null,
+   "pass": null,
+   "note": "width unknown for this source"
+  },
+  "slalom_spacing": {
+   "band_m": [
+    9.0,
+    15.0
+   ],
+   "value_m": null,
+   "pass": null,
+   "note": "no slalom detected",
+   "in_all_checked_pass": false
+  },
+  "lap_about_1km": {
+   "value_m": 1423.5032623612885,
+   "pass": false,
+   "note": "+-30 % of 1 km"
+  },
+  "all_checked_pass": false
+ },
+ "rule_check_note": "built under 2012-era FSAE/FS rules (FSAE: AX straights <= 60 m, END <= 77 m, width 3.5/4.5 m) - may legitimately fail FS 2027 limits",
+ "stats": {
+  "length_m": 1423.5033,
+  "closed": true,
+  "pct_straight": 46.4185,
+  "pct_corner": 53.5815,
+  "n_corners": 29,
+  "n_corner_runs_all": 30,
+  "n_hairpins": 7,
+  "corners_per_km": 20.3723,
+  "R_min_apex_m": 3.9934,
+  "R_p10_m": 4.2528,
+  "R_p50_m": 9.9522,
+  "R_p90_m": 21.5264,
+  "turn_abs_p50_deg": 86.9379,
+  "turn_abs_p90_deg": 182.6832,
+  "n_corners_ex_slalom": 29,
+  "corners_ex_slalom_per_km": 20.3723,
+  "n_tight_R_le_7p5": 8,
+  "tight_R_le_7p5_per_km": 5.6199,
+  "total_abs_turn_deg_per_km": 2027.3826,
+  "longest_straight_m": 92.9676,
+  "n_straights_ge10m": 13,
+  "straight_p50_m": 44.9843,
+  "straight_p90_m": 83.3709,
+  "n_slaloms": 0,
+  "slalom_cones_total": 0,
+  "slalom_spacing_mean_m": null,
+  "slalom_spacing_min_m": null,
+  "slalom_spacing_max_m": null,
+  "dkds_rms_1pm2": 0.0103,
+  "dkds_p90_1pm2": 0.0142,
+  "dkds_p99_1pm2": 0.0404,
+  "vavg_proxyA_mps": 21.0957,
+  "vavg_proxyB_mps": 17.3424,
+  "lap_proxyB_s": 82.0825,
+  "vmax_proxyB_mps": 30.0,
+  "vmin_proxyB_mps": 7.9171
+ },
+ "csv_columns": "s_m (node distance), kappa_1pm (signed curvature, + = left, segment-average i->i+1), x_m, y_m (reconstructed plan view), kappa_raw_1pm (before closure correction, closed tracks only)",
+ "header": {
+  "version": "1.0.4",
+  "created": "9/4/2012 6:07:30 PM",
+  "modified": "9/4/2012 6:07:30 PM",
+  "guid": "a2d07cc5-8118-467e-954e-26fd32af6b38",
+  "name": "FSAE Endurance Germany 2012",
+  "config": "Closed Circuit",
+  "direction": "Forward Direction",
+  "kind": "Temporary Circuit",
+  "header_extra_strings": [
+   "Germany",
+   "Hockenheim "
+  ]
+ },
+ "n_segments": 829,
+ "excluded": false
+}

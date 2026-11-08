@@ -1,0 +1,127 @@
+{
+ "name": "FS China 2011 (endurance lap)",
+ "event": "Formula Student China (Shanghai)",
+ "year": 2011,
+ "discipline": "endurance",
+ "closed": true,
+ "length_m": 1245.285,
+ "source": "/mnt/user-data/uploads/OptimumLap_Tracks/FS China 2011.OLTra",
+ "licence": "user-supplied OptimumLap track file (OptimumLap by OptimumG; track author unknown, no licence stated) - internal use",
+ "extraction_method": "OLTra binary parse (parsers/oltra.py): N segment lengths, radii, directions -> exact heading integration -> 1 m nodes -> minimum-norm curvature closure correction (heading + position)",
+ "validation": {
+  "parser_vs_stored_metadata": null,
+  "all_metadata_checks_ok": null,
+  "vms_twin": null,
+  "dir_values": [
+   -1.0,
+   0.0,
+   1.0
+  ],
+  "dir_plus_is": "left (from twin/other files)",
+  "longeststraight_note": "OptimumLap longeststraight = longest SINGLE straight segment; our longest straight merges consecutive segments",
+  "closure": {
+   "raw_gap_m": 63.00409624131279,
+   "raw_turn_deg": -344.1607714113715,
+   "raw_heading_error_deg": 15.839228588628494,
+   "corr_rms_1pm": 0.0004840878503699816,
+   "corr_max_1pm": 0.0009537495796139855,
+   "corr_equiv_radius_m": 1048.4932537582176,
+   "final_gap_m": 1.1991175554116123e-07,
+   "final_heading_error_deg": -5.088887490341627e-14
+  }
+ },
+ "confidence": "L",
+ "units_conversion": "none: OptimumLap stores SI metres (stored totallength = sum(lengths); lap lengths 0.79-1.42 km fit FS/FSAE courses)",
+ "notes": "discipline not stated in file (closed 1.25 km lap -> assumed endurance); 7202 logged segments; file header says country United States",
+ "fs2027_rule_check": {
+  "straight_max_80m": {
+   "value_m": 48.01098795180724,
+   "pass": true
+  },
+  "min_turn_outside_dia_9m": {
+   "value_m": 17.231293222768826,
+   "assumed_width_m": 3.0,
+   "pass": true
+  },
+  "width_min_3m": {
+   "value_m": null,
+   "pass": null,
+   "note": "width unknown for this source"
+  },
+  "slalom_spacing": {
+   "band_m": [
+    9.0,
+    15.0
+   ],
+   "value_m": [
+    7.9769025693314495,
+    11.891507339257334
+   ],
+   "pass": false,
+   "note": "apex-to-apex estimate, +-0.5 m tolerance",
+   "in_all_checked_pass": false
+  },
+  "lap_about_1km": {
+   "value_m": 1245.285,
+   "pass": true,
+   "note": "+-30 % of 1 km"
+  },
+  "all_checked_pass": true
+ },
+ "rule_check_note": "built under 2011-era FSAE/FS rules (FSAE: AX straights <= 60 m, END <= 77 m, width 3.5/4.5 m) - may legitimately fail FS 2027 limits",
+ "stats": {
+  "length_m": 1245.285,
+  "closed": true,
+  "pct_straight": 26.988,
+  "pct_corner": 73.012,
+  "n_corners": 35,
+  "n_corner_runs_all": 37,
+  "n_hairpins": 6,
+  "corners_per_km": 28.106,
+  "R_min_apex_m": 7.1156,
+  "R_p10_m": 9.6902,
+  "R_p50_m": 13.1221,
+  "R_p90_m": 30.2539,
+  "turn_abs_p50_deg": 46.8038,
+  "turn_abs_p90_deg": 165.087,
+  "n_corners_ex_slalom": 27,
+  "corners_ex_slalom_per_km": 21.6818,
+  "n_tight_R_le_7p5": 1,
+  "tight_R_le_7p5_per_km": 0.803,
+  "total_abs_turn_deg_per_km": 2229.7357,
+  "longest_straight_m": 48.011,
+  "n_straights_ge10m": 11,
+  "straight_p50_m": 25.0057,
+  "straight_p90_m": 48.011,
+  "n_slaloms": 2,
+  "slalom_cones_total": 8,
+  "slalom_spacing_mean_m": 9.9278,
+  "slalom_spacing_min_m": 7.9769,
+  "slalom_spacing_max_m": 11.8915,
+  "dkds_rms_1pm2": 0.012,
+  "dkds_p90_1pm2": 0.0146,
+  "dkds_p99_1pm2": 0.0491,
+  "vavg_proxyA_mps": 20.3837,
+  "vavg_proxyB_mps": 18.2112,
+  "lap_proxyB_s": 68.3803,
+  "vmax_proxyB_mps": 30.0,
+  "vmin_proxyB_mps": 10.5682
+ },
+ "csv_columns": "s_m (node distance), kappa_1pm (signed curvature, + = left, segment-average i->i+1), x_m, y_m (reconstructed plan view), kappa_raw_1pm (before closure correction, closed tracks only)",
+ "header": {
+  "version": "1.0.4",
+  "created": "#4/6/2012 9:24:22 AM#",
+  "modified": "#4/6/2012 9:24:22 AM#",
+  "guid": "5f754c79-9185-4471-b0a1-ae14924e123c",
+  "name": "FS China 2011",
+  "config": "Closed Circuit",
+  "direction": "Forward Direction",
+  "kind": "Permanent Circuit",
+  "header_extra_strings": [
+   "United States",
+   "Shanghai"
+  ]
+ },
+ "n_segments": 7202,
+ "excluded": false
+}

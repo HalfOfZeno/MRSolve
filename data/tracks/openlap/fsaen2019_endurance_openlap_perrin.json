@@ -1,0 +1,110 @@
+{
+ "name": "FSAE Lincoln 2019 Endurance (OpenLAP, Perrin)",
+ "event": "FSAE Lincoln (Lincoln NE)",
+ "year": 2019,
+ "discipline": "endurance",
+ "closed": true,
+ "length_m": 1406.765,
+ "source": "https://github.com/caltech-fsae/OpenLap/blob/master/2019_Endurance_Perrin.xlsx",
+ "licence": "GPL-3.0 (OpenLAP, M. Chalkiopoulos; caltech-fsae fork) - track sheets by the fork authors",
+ "extraction_method": "OpenLAP Shape sheet (Type, Section Length, Corner Radius) -> exact heading integration -> 1 m nodes -> closure correction",
+ "validation": {
+  "sheet_info": {
+   "Name": "2019 Lincoln Endurance - Perrin",
+   "Country": "US",
+   "City": "Lincoln",
+   "Type": "Shape",
+   "Configuration": "Open",
+   "Direction": "Forward",
+   "Mirror": "Off"
+  },
+  "sum_lengths_m": 1406.7653474100125,
+  "n_sections": 62,
+  "closure": {
+   "raw_gap_m": 0.06076944172627091,
+   "raw_turn_deg": -359.99372421999954,
+   "raw_heading_error_deg": 0.00627578000045446,
+   "corr_rms_1pm": 6.583195312102292e-07,
+   "corr_max_1pm": 1.449858584412489e-06,
+   "corr_equiv_radius_m": 689722.4396579474,
+   "final_gap_m": 1.1250568502102553e-05,
+   "final_heading_error_deg": 3.053332494204976e-13
+  }
+ },
+ "confidence": "M",
+ "units_conversion": "none (OpenLAP shape data is in metres)",
+ "notes": "independent hand digitisation of the 2019 Lincoln endurance course (Brown sheet with the turn total adjusted to -360 deg); compare fsaen2019_endurance_oltra",
+ "fs2027_rule_check": {
+  "straight_max_80m": {
+   "value_m": 71.98799219155717,
+   "pass": true
+  },
+  "min_turn_outside_dia_9m": {
+   "value_m": 13.525998437581142,
+   "assumed_width_m": 3.0,
+   "pass": true
+  },
+  "width_min_3m": {
+   "value_m": null,
+   "pass": null,
+   "note": "width unknown for this source"
+  },
+  "slalom_spacing": {
+   "band_m": [
+    9.0,
+    15.0
+   ],
+   "value_m": null,
+   "pass": null,
+   "note": "no slalom detected",
+   "in_all_checked_pass": false
+  },
+  "lap_about_1km": {
+   "value_m": 1406.7653474100123,
+   "pass": false,
+   "note": "+-30 % of 1 km"
+  },
+  "all_checked_pass": false
+ },
+ "rule_check_note": "built under 2019-era FSAE/FS rules (FSAE: AX straights <= 60 m, END <= 77 m, width 3.5/4.5 m) - may legitimately fail FS 2027 limits",
+ "stats": {
+  "length_m": 1406.7653,
+  "closed": true,
+  "pct_straight": 31.8408,
+  "pct_corner": 68.1592,
+  "n_corners": 44,
+  "n_corner_runs_all": 45,
+  "n_hairpins": 7,
+  "corners_per_km": 31.2774,
+  "R_min_apex_m": 5.263,
+  "R_p10_m": 8.374,
+  "R_p50_m": 13.2754,
+  "R_p90_m": 21.4672,
+  "turn_abs_p50_deg": 60.7334,
+  "turn_abs_p90_deg": 171.451,
+  "n_corners_ex_slalom": 44,
+  "corners_ex_slalom_per_km": 31.2774,
+  "n_tight_R_le_7p5": 3,
+  "tight_R_le_7p5_per_km": 2.1326,
+  "total_abs_turn_deg_per_km": 2536.5922,
+  "longest_straight_m": 71.988,
+  "n_straights_ge10m": 13,
+  "straight_p50_m": 30.9948,
+  "straight_p90_m": 65.789,
+  "n_slaloms": 0,
+  "slalom_cones_total": 0,
+  "slalom_spacing_mean_m": null,
+  "slalom_spacing_min_m": null,
+  "slalom_spacing_max_m": null,
+  "dkds_rms_1pm2": 0.0218,
+  "dkds_p90_1pm2": 0.0,
+  "dkds_p99_1pm2": 0.1092,
+  "vavg_proxyA_mps": 18.7725,
+  "vavg_proxyB_mps": 16.7848,
+  "lap_proxyB_s": 83.812,
+  "vmax_proxyB_mps": 30.0,
+  "vmin_proxyB_mps": 9.0889
+ },
+ "csv_columns": "s_m (node distance), kappa_1pm (signed curvature, + = left, segment-average i->i+1), x_m, y_m (reconstructed plan view), kappa_raw_1pm (before closure correction, closed tracks only)",
+ "excluded": false
+}

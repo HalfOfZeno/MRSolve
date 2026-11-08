@@ -1,0 +1,31 @@
+slug,csv,name,year,discipline,closed,length_m,confidence,variant,fs2027_pass_excl_slalom,ensemble_tier,weight_in_real_pool,use_as,vavg_proxyB_mps
+fsaej2019_endurance_ailine,fsaej/fsaej2019_endurance_ailine.csv,FSAE Japan 2019 Endurance (Ecopa) - sim AI line,2019,endurance,True,913.07,M,racing_line,True,B,0.5,endurance,14.275
+fsd_track1,fsd_conemaps/fsd_track1.csv,FSD test track 1 (2019-07-14),2019,other,True,213.972,M,centreline,True,X,0.0,none,12.162
+fsd_track2,fsd_conemaps/fsd_track2.csv,FSD test track 2 (2021-07-04),2021,other,True,256.795,M,centreline,True,X,0.0,none,13.289
+fsd_track3,fsd_conemaps/fsd_track3.csv,FSD test track 3 (2022-06-26),2022,other,True,164.343,M,centreline,True,X,0.0,none,13.311
+fsd_track4,fsd_conemaps/fsd_track4.csv,FSD test track 4 (2022-07-17),2022,other,True,264.717,M,centreline,True,X,0.0,none,13.287
+fsd_track5,fsd_conemaps/fsd_track5.csv,FSD test track 5 (2021-08-10),2021,other,True,234.678,M,centreline,True,X,0.0,none,13.748
+fsd_track6,fsd_conemaps/fsd_track6.csv,FSD test track 6 (2022-08-13),2022,other,True,238.86,M,centreline,False,X,0.0,none,12.685
+fsd_track7,fsd_conemaps/fsd_track7.csv,FSD test track 7 (2022-08-19),2022,other,True,223.923,M,centreline,True,X,0.0,none,15.205
+fsd_track8,fsd_conemaps/fsd_track8.csv,FSD test track 8 (2023-08-06),2023,other,True,239.35,M,centreline,True,X,0.0,none,13.833
+fsd_track9,fsd_conemaps/fsd_track9.csv,FSD test track 9 (n/a),,other,True,313.768,M,centreline,True,X,0.0,none,14.407
+fsg2006_autocross,fsg2006/fsg2006_autocross.csv,FSG 2006 Autocross (centreline),2006,autocross,True,526.983,H,centreline,False,B,0.5,autocross,12.257
+fsg2006_autocross_idealline,fsg2006/fsg2006_autocross_idealline.csv,FSG 2006 Autocross (supplied ideal line),2006,autocross,True,522.966,H,racing_line,False,X,0.0,none,12.344
+fsg2023_layout,fsg2023/fsg2023_layout.csv,FSG 2023 Track Layout,2023,endurance,True,1222.395,M,centreline,True,A,2.0,both,15.968
+fsae2019_endurance_openlap_unverified,openlap/fsae2019_endurance_openlap_unverified.csv,"2019 Endurance (OpenLAP, ""Detroit"")",2019,endurance,True,1823.31,L,centreline,False,X,0.0,none,16.67
+fsaen2019_endurance_openlap_perrin,openlap/fsaen2019_endurance_openlap_perrin.csv,"FSAE Lincoln 2019 Endurance (OpenLAP, Perrin)",2019,endurance,True,1406.765,M,centreline,False,B,0.25,endurance,16.785
+asfp_other,optimumlap/asfp_other.csv,"ASFP (full-size circuit, Dubai)",,other,True,4477.0,L,centreline,False,X,0.0,none,28.452
+fsa2012_endurance,optimumlap/fsa2012_endurance.csv,FS Austria 2012 Endurance,2012,endurance,True,963.81,M,centreline,False,B,0.5,endurance,18.547
+fsaea2011_endurance,optimumlap/fsaea2011_endurance.csv,FSAE-A 2011 Endurance,2011,endurance,True,788.384,M,centreline,True,A,1.0,endurance,15.324
+fsaem2012_endurance,optimumlap/fsaem2012_endurance.csv,FSAE Michigan 2012 Endurance,2012,endurance,True,1099.0,L,centreline,False,X,0.0,none,22.65
+fsaem2014_endurance,optimumlap/fsaem2014_endurance.csv,FSAE Michigan 2014 Endurance,2014,endurance,True,1069.969,M,centreline,True,A,1.0,endurance,17.913
+fsaem2019_autocross_BROKEN,optimumlap/fsaem2019_autocross_BROKEN.csv,FSAE Michigan 2019 Autocross (unusable),2019,autocross,False,102.638,L,centreline,False,X,0.0,none,6.181
+fsaen2012_endurance,optimumlap/fsaen2012_endurance.csv,FSAE Nebraska 2012 Endurance,2012,endurance,True,1169.8,H,centreline,True,A,1.0,endurance,17.843
+fsaen2013_autocross,optimumlap/fsaen2013_autocross.csv,FSAE Nebraska 2013 Autocross,2013,autocross,False,791.0,M,centreline,True,A,1.0,autocross,15.069
+fsaen2019_endurance_oltra,optimumlap/fsaen2019_endurance_oltra.csv,FSAE Lincoln 2019 Endurance (OptimumLap),2019,endurance,True,1312.838,M,centreline,False,B,0.25,endurance,17.489
+fsc2011_endurance,optimumlap/fsc2011_endurance.csv,FS China 2011 (endurance lap),2011,endurance,True,1245.285,L,centreline,True,B,0.5,endurance,18.211
+fsg2010_endurance,optimumlap/fsg2010_endurance.csv,FSG 2010 Endurance,2010,endurance,True,797.3,M,centreline,True,A,1.0,endurance,16.584
+fsg2012_autocross,optimumlap/fsg2012_autocross.csv,FSG 2012 Autocross,2012,autocross,False,1267.713,M,centreline,True,A,1.0,autocross,16.797
+fsg2012_endurance,optimumlap/fsg2012_endurance.csv,FSG 2012 Endurance,2012,endurance,True,1423.503,M,centreline,False,B,0.5,endurance,17.342
+scca2010_solo_west_other,optimumlap/scca2010_solo_west_other.csv,2010 SCCA Solo Nationals West course (non-FS),2010,other,False,1272.097,M,centreline,True,X,0.0,none,23.699
+zmax_autocross_other,optimumlap/zmax_autocross_other.csv,zMAX Autocross (non-FS),,other,False,1288.864,L,centreline,False,X,0.0,none,25.09

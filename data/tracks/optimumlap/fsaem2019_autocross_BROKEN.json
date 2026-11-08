@@ -1,0 +1,148 @@
+{
+ "name": "FSAE Michigan 2019 Autocross (unusable)",
+ "event": "FSAE Michigan",
+ "year": 2019,
+ "discipline": "autocross",
+ "closed": false,
+ "length_m": 102.638,
+ "source": "/mnt/user-data/attachments/149d635b-071d-5bbd-ba76-238b1d74d076/15919ab9-2019_Michigan_Autocross.OLTra",
+ "licence": "user-supplied OptimumLap track file (OptimumLap by OptimumG; track author unknown, no licence stated) - internal use",
+ "extraction_method": "OLTra binary parse (parsers/oltra.py): N segment lengths, radii, directions -> exact heading integration -> 1 m nodes",
+ "validation": {
+  "parser_vs_stored_metadata": {
+   "totallength": {
+    "stored": 102.63799999999999,
+    "parsed": 102.638,
+    "ok": true
+   },
+   "mincornerradius": {
+    "stored": 0.36,
+    "parsed": 0.305,
+    "ok": false
+   },
+   "averagecornerradius": {
+    "stored": 1.6875813953488372,
+    "parsed": 1.6875813953488372,
+    "ok": true
+   },
+   "percentstraight": {
+    "stored": 0.5348798690543466,
+    "parsed": 0.5348798690543464,
+    "ok": true
+   },
+   "percentleft/right": {
+    "stored": [
+     0.20935715816754027,
+     0.2557629727781134
+    ],
+    "parsed(+1=left)": [
+     0.20935715816754027,
+     0.25576297277811333
+    ],
+    "ok": true
+   },
+   "longeststraight": {
+    "stored": 3.647,
+    "parsed": 3.647,
+    "ok": true
+   }
+  },
+  "all_metadata_checks_ok": false,
+  "vms_twin": null,
+  "dir_values": [
+   -1.0,
+   0.0,
+   1.0
+  ],
+  "dir_plus_is": "left",
+  "longeststraight_note": "OptimumLap longeststraight = longest SINGLE straight segment; our longest straight merges consecutive segments",
+  "closure": null
+ },
+ "confidence": "L",
+ "units_conversion": "none: OptimumLap stores SI metres (stored totallength = sum(lengths); lap lengths 0.79-1.42 km fit FS/FSAE courses)",
+ "notes": "UNUSABLE: 102.6 m total, radii 0.3-7.2 m, net shape a straight line with wiggles; the angles are scale-invariant so no unit factor repairs it. Excluded from stats/ensemble",
+ "fs2027_rule_check": {
+  "straight_max_80m": {
+   "value_m": 3.985941747572815,
+   "pass": true
+  },
+  "min_turn_outside_dia_9m": {
+   "value_m": 5.644953631530944,
+   "assumed_width_m": 3.0,
+   "pass": false
+  },
+  "width_min_3m": {
+   "value_m": null,
+   "pass": null,
+   "note": "width unknown for this source"
+  },
+  "slalom_spacing": {
+   "band_m": [
+    7.5,
+    12.0
+   ],
+   "value_m": null,
+   "pass": null,
+   "note": "no slalom detected",
+   "in_all_checked_pass": false
+  },
+  "length_lt_1500m": {
+   "value_m": 102.63799999999999,
+   "pass": true
+  },
+  "all_checked_pass": false
+ },
+ "rule_check_note": "built under 2019-era FSAE/FS rules (FSAE: AX straights <= 60 m, END <= 77 m, width 3.5/4.5 m) - may legitimately fail FS 2027 limits",
+ "stats": {
+  "length_m": 102.638,
+  "closed": false,
+  "pct_straight": 3.8835,
+  "pct_corner": 96.1165,
+  "n_corners": 7,
+  "n_corner_runs_all": 9,
+  "n_hairpins": 1,
+  "corners_per_km": 68.2009,
+  "R_min_apex_m": 1.3225,
+  "R_p10_m": 1.4533,
+  "R_p50_m": 1.8938,
+  "R_p90_m": 6.4103,
+  "turn_abs_p50_deg": 32.2076,
+  "turn_abs_p90_deg": 114.1524,
+  "n_corners_ex_slalom": 7,
+  "corners_ex_slalom_per_km": 68.2009,
+  "n_tight_R_le_7p5": 6,
+  "tight_R_le_7p5_per_km": 58.4579,
+  "total_abs_turn_deg_per_km": 19125.1396,
+  "longest_straight_m": 3.9859,
+  "n_straights_ge10m": 0,
+  "straight_p50_m": 0.0,
+  "straight_p90_m": 0.0,
+  "n_slaloms": 0,
+  "slalom_cones_total": 0,
+  "slalom_spacing_mean_m": null,
+  "slalom_spacing_min_m": null,
+  "slalom_spacing_max_m": null,
+  "dkds_rms_1pm2": 0.6944,
+  "dkds_p90_1pm2": 1.1476,
+  "dkds_p99_1pm2": 2.5721,
+  "vavg_proxyA_mps": 7.2245,
+  "vavg_proxyB_mps": 6.1807,
+  "lap_proxyB_s": 16.6062,
+  "vmax_proxyB_mps": 13.6476,
+  "vmin_proxyB_mps": 3.5664
+ },
+ "csv_columns": "s_m (node distance), kappa_1pm (signed curvature, + = left, segment-average i->i+1), x_m, y_m (reconstructed plan view), kappa_raw_1pm (before closure correction, closed tracks only)",
+ "header": {
+  "version": "1.0.5",
+  "created": "6/25/2021 11:24:23 PM",
+  "modified": "6/25/2021 11:24:23 PM",
+  "guid": "25efd236-f1af-4ba9-b82f-e403a0a0392e",
+  "name": "2019 Michigan Autocross",
+  "config": "Open Circuit",
+  "direction": "Forward Direction",
+  "kind": "Autocross",
+  "header_extra_strings": []
+ },
+ "n_segments": 81,
+ "excluded": true
+}

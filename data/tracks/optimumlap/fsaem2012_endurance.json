@@ -1,0 +1,168 @@
+{
+ "name": "FSAE Michigan 2012 Endurance",
+ "event": "FSAE Michigan (MIS, Brooklyn MI)",
+ "year": 2012,
+ "discipline": "endurance",
+ "closed": true,
+ "length_m": 1099.0,
+ "source": "/mnt/user-data/uploads/OptimumLap_Tracks/FSAE Endurance Michigan 2012.OLTra",
+ "licence": "user-supplied OptimumLap track file (OptimumLap by OptimumG; track author unknown, no licence stated) - internal use",
+ "extraction_method": "OLTra binary parse (parsers/oltra.py): N segment lengths, radii, directions -> exact heading integration -> 1 m nodes -> minimum-norm curvature closure correction (heading + position)",
+ "validation": {
+  "parser_vs_stored_metadata": null,
+  "all_metadata_checks_ok": true,
+  "vms_twin": {
+   "file": "/home/claude/work/tracks/ext/OptimumLap-VMS/Project/Track/FSAE Endurance Michigan 2012.OLTra",
+   "arrays_identical_to_1e-9": true,
+   "twin_metadata_check": {
+    "totallength": {
+     "stored": 1099.0,
+     "parsed": 1099.0,
+     "ok": true
+    },
+    "mincornerradius": {
+     "stored": 7.515898211639981,
+     "parsed": 7.515898211639981,
+     "ok": true
+    },
+    "averagecornerradius": {
+     "stored": 184.669693961094,
+     "parsed": 184.66969396109417,
+     "ok": true
+    },
+    "percentstraight": {
+     "stored": 0.04367606915377616,
+     "parsed": 0.04367606915377616,
+     "ok": true
+    },
+    "percentleft/right": {
+     "stored": [
+      0.4422202001819836,
+      0.5141037306642402
+     ],
+     "parsed(+1=left)": [
+      0.4422202001819836,
+      0.5141037306642402
+     ],
+     "ok": true
+    },
+    "longeststraight": {
+     "stored": 3.0,
+     "parsed": 3.0,
+     "ok": true
+    }
+   }
+  },
+  "dir_values": [
+   -1.0,
+   0.0,
+   1.0
+  ],
+  "dir_plus_is": "left (from twin/other files)",
+  "longeststraight_note": "OptimumLap longeststraight = longest SINGLE straight segment; our longest straight merges consecutive segments",
+  "closure": {
+   "raw_gap_m": 399.8429071799672,
+   "raw_turn_deg": -446.0336593733618,
+   "raw_heading_error_deg": -86.03365937336179,
+   "corr_rms_1pm": 0.0027174781495947105,
+   "corr_max_1pm": 0.0068269644670412785,
+   "corr_equiv_radius_m": 146.47798517594856,
+   "final_gap_m": 3.264687499446693e-07,
+   "final_heading_error_deg": 5.088887490341627e-14
+  }
+ },
+ "confidence": "L",
+ "units_conversion": "none: OptimumLap stores SI metres (stored totallength = sum(lengths); lap lengths 0.79-1.42 km fit FS/FSAE courses)",
+ "notes": "logged-data curvature; total turning -446 deg and plan view does not close (400 m gap): curvature quality doubtful (fast-looking: median apex R 61 m) - x,y heavily corrected - x,y heavily corrected, s/kappa usable",
+ "fs2027_rule_check": {
+  "straight_max_80m": {
+   "value_m": 105.0,
+   "pass": false
+  },
+  "min_turn_outside_dia_9m": {
+   "value_m": 20.22501253506986,
+   "assumed_width_m": 3.0,
+   "pass": true
+  },
+  "width_min_3m": {
+   "value_m": null,
+   "pass": null,
+   "note": "width unknown for this source"
+  },
+  "slalom_spacing": {
+   "band_m": [
+    9.0,
+    15.0
+   ],
+   "value_m": [
+    12.973007638606758,
+    14.932508770987774
+   ],
+   "pass": true,
+   "note": "apex-to-apex estimate, +-0.5 m tolerance",
+   "in_all_checked_pass": false
+  },
+  "lap_about_1km": {
+   "value_m": 1099.0,
+   "pass": true,
+   "note": "+-30 % of 1 km"
+  },
+  "all_checked_pass": false
+ },
+ "rule_check_note": "built under 2012-era FSAE/FS rules (FSAE: AX straights <= 60 m, END <= 77 m, width 3.5/4.5 m) - may legitimately fail FS 2027 limits",
+ "stats": {
+  "length_m": 1099.0,
+  "closed": true,
+  "pct_straight": 58.6897,
+  "pct_corner": 41.3103,
+  "n_corners": 24,
+  "n_corner_runs_all": 32,
+  "n_hairpins": 1,
+  "corners_per_km": 21.838,
+  "R_min_apex_m": 8.6125,
+  "R_p10_m": 15.1578,
+  "R_p50_m": 23.4817,
+  "R_p90_m": 29.2854,
+  "turn_abs_p50_deg": 24.3214,
+  "turn_abs_p90_deg": 59.9724,
+  "n_corners_ex_slalom": 21,
+  "corners_ex_slalom_per_km": 19.1083,
+  "n_tight_R_le_7p5": 0,
+  "tight_R_le_7p5_per_km": 0.0,
+  "total_abs_turn_deg_per_km": 1072.1201,
+  "longest_straight_m": 105.0,
+  "n_straights_ge10m": 14,
+  "straight_p50_m": 27.0,
+  "straight_p90_m": 88.8,
+  "n_slaloms": 1,
+  "slalom_cones_total": 3,
+  "slalom_spacing_mean_m": 13.9528,
+  "slalom_spacing_min_m": 12.973,
+  "slalom_spacing_max_m": 14.9325,
+  "dkds_rms_1pm2": 0.0062,
+  "dkds_p90_1pm2": 0.0097,
+  "dkds_p99_1pm2": 0.0235,
+  "vavg_proxyA_mps": 25.6228,
+  "vavg_proxyB_mps": 22.6496,
+  "lap_proxyB_s": 48.5219,
+  "vmax_proxyB_mps": 30.0,
+  "vmin_proxyB_mps": 11.6268
+ },
+ "csv_columns": "s_m (node distance), kappa_1pm (signed curvature, + = left, segment-average i->i+1), x_m, y_m (reconstructed plan view), kappa_raw_1pm (before closure correction, closed tracks only)",
+ "header": {
+  "version": "1.0.4",
+  "created": "10/8/2012 1:26:13 PM",
+  "modified": "10/8/2012 1:26:13 PM",
+  "guid": "e001656c-c787-4a5f-8fec-17f04889d7f2",
+  "name": "FSAE Endurance Michigan 2012",
+  "config": "Closed Circuit",
+  "direction": "Forward Direction",
+  "kind": "Temporary Circuit",
+  "header_extra_strings": [
+   "USA",
+   "Brooklyn - MI"
+  ]
+ },
+ "n_segments": 602,
+ "excluded": false
+}

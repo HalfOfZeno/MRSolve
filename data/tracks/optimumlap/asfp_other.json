@@ -1,0 +1,123 @@
+{
+ "name": "ASFP (full-size circuit, Dubai)",
+ "event": "non-FS permanent circuit",
+ "year": null,
+ "discipline": "other",
+ "closed": true,
+ "length_m": 4477.0,
+ "source": "/mnt/user-data/uploads/OptimumLap_Tracks/ASFP.OLTra",
+ "licence": "user-supplied OptimumLap track file (OptimumLap by OptimumG; track author unknown, no licence stated) - internal use",
+ "extraction_method": "OLTra binary parse (parsers/oltra.py): N segment lengths, radii, directions -> exact heading integration -> 1 m nodes -> minimum-norm curvature closure correction (heading + position)",
+ "validation": {
+  "parser_vs_stored_metadata": null,
+  "all_metadata_checks_ok": null,
+  "vms_twin": null,
+  "dir_values": [
+   -1.0,
+   0.0,
+   1.0
+  ],
+  "dir_plus_is": "left (from twin/other files)",
+  "longeststraight_note": "OptimumLap longeststraight = longest SINGLE straight segment; our longest straight merges consecutive segments",
+  "closure": {
+   "raw_gap_m": 6.728217306562674,
+   "raw_turn_deg": 363.78960249306743,
+   "raw_heading_error_deg": 3.7896024930674206,
+   "corr_rms_1pm": 3.321952760552353e-05,
+   "corr_max_1pm": 6.908847399023435e-05,
+   "corr_equiv_radius_m": 14474.1943517431,
+   "final_gap_m": 9.296543233554294e-05,
+   "final_heading_error_deg": 2.0355549961366507e-13
+  }
+ },
+ "confidence": "L",
+ "units_conversion": "none: OptimumLap stores SI metres (stored totallength = sum(lengths); lap lengths 0.79-1.42 km fit FS/FSAE courses)",
+ "notes": "4.48 km full-size circuit, not an FS course; 7 segments have dir/radius inconsistencies (dir 0 treated as straight)",
+ "fs2027_rule_check": {
+  "straight_max_80m": {
+   "value_m": 1210.0,
+   "pass": false
+  },
+  "min_turn_outside_dia_9m": {
+   "value_m": 43.00120637606956,
+   "assumed_width_m": 3.0,
+   "pass": true
+  },
+  "width_min_3m": {
+   "value_m": null,
+   "pass": null,
+   "note": "width unknown for this source"
+  },
+  "slalom_spacing": {
+   "band_m": [
+    7.5,
+    12.0
+   ],
+   "value_m": null,
+   "pass": null,
+   "note": "no slalom detected",
+   "in_all_checked_pass": false
+  },
+  "length_lt_1500m": {
+   "value_m": 4477.0,
+   "pass": false
+  },
+  "all_checked_pass": false
+ },
+ "rule_check_note": "not an FS course: rule check informational only",
+ "stats": {
+  "length_m": 4477.0,
+  "closed": true,
+  "pct_straight": 83.9178,
+  "pct_corner": 16.0822,
+  "n_corners": 10,
+  "n_corner_runs_all": 10,
+  "n_hairpins": 5,
+  "corners_per_km": 2.2336,
+  "R_min_apex_m": 20.0006,
+  "R_p10_m": 22.7114,
+  "R_p50_m": 30.0364,
+  "R_p90_m": 47.6609,
+  "turn_abs_p50_deg": 130.8803,
+  "turn_abs_p90_deg": 172.5555,
+  "n_corners_ex_slalom": 10,
+  "corners_ex_slalom_per_km": 2.2336,
+  "n_tight_R_le_7p5": 0,
+  "tight_R_le_7p5_per_km": 0.0,
+  "total_abs_turn_deg_per_km": 392.425,
+  "longest_straight_m": 1210.0,
+  "n_straights_ge10m": 10,
+  "straight_p50_m": 325.0,
+  "straight_p90_m": 557.5,
+  "n_slaloms": 0,
+  "slalom_cones_total": 0,
+  "slalom_spacing_mean_m": null,
+  "slalom_spacing_min_m": null,
+  "slalom_spacing_max_m": null,
+  "dkds_rms_1pm2": 0.0021,
+  "dkds_p90_1pm2": 0.0,
+  "dkds_p99_1pm2": 0.0009,
+  "vavg_proxyA_mps": 28.8112,
+  "vavg_proxyB_mps": 28.4516,
+  "lap_proxyB_s": 157.3548,
+  "vmax_proxyB_mps": 30.0,
+  "vmin_proxyB_mps": 17.7181
+ },
+ "csv_columns": "s_m (node distance), kappa_1pm (signed curvature, + = left, segment-average i->i+1), x_m, y_m (reconstructed plan view), kappa_raw_1pm (before closure correction, closed tracks only)",
+ "header": {
+  "version": "1.0.4",
+  "created": "10/8/2012 10:48:39 AM",
+  "modified": "10/8/2012 10:48:39 AM",
+  "guid": "45a3ec91-2a10-449c-be27-baf532f09ffa",
+  "name": "ASFP",
+  "config": "Closed Circuit",
+  "direction": "Forward Direction",
+  "kind": "Permanent Circuit",
+  "header_extra_strings": [
+   "Emirates",
+   "Dubai"
+  ]
+ },
+ "n_segments": 52,
+ "excluded": true
+}

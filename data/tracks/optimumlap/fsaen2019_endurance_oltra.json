@@ -1,0 +1,161 @@
+{
+ "name": "FSAE Lincoln 2019 Endurance (OptimumLap)",
+ "event": "FSAE Lincoln (Lincoln NE)",
+ "year": 2019,
+ "discipline": "endurance",
+ "closed": true,
+ "length_m": 1312.838,
+ "source": "/mnt/user-data/attachments/149d635b-071d-5bbd-ba76-238b1d74d076/76f37993-2019_Lincoln_Endurance.OLTra",
+ "licence": "user-supplied OptimumLap track file (OptimumLap by OptimumG; track author unknown, no licence stated) - internal use",
+ "extraction_method": "OLTra binary parse (parsers/oltra.py): N segment lengths, radii, directions -> exact heading integration -> 1 m nodes -> minimum-norm curvature closure correction (heading + position)",
+ "validation": {
+  "parser_vs_stored_metadata": {
+   "totallength": {
+    "stored": 1312.838,
+    "parsed": 1312.838,
+    "ok": true
+   },
+   "mincornerradius": {
+    "stored": 7.715,
+    "parsed": 7.715,
+    "ok": true
+   },
+   "averagecornerradius": {
+    "stored": 18.990571428571428,
+    "parsed": 18.990571428571428,
+    "ok": true
+   },
+   "percentstraight": {
+    "stored": 0.33004909973660124,
+    "parsed": 0.3300490997366012,
+    "ok": true
+   },
+   "percentleft/right": {
+    "stored": [
+     0.3132557101485484,
+     0.35669519011485035
+    ],
+    "parsed(+1=left)": [
+     0.3132557101485484,
+     0.35669519011485035
+    ],
+    "ok": true
+   },
+   "longeststraight": {
+    "stored": 70.343,
+    "parsed": 70.343,
+    "ok": true
+   }
+  },
+  "all_metadata_checks_ok": true,
+  "vms_twin": null,
+  "dir_values": [
+   -1.0,
+   0.0,
+   1.0
+  ],
+  "dir_plus_is": "left",
+  "longeststraight_note": "OptimumLap longeststraight = longest SINGLE straight segment; our longest straight merges consecutive segments",
+  "closure": {
+   "raw_gap_m": 69.21838929501155,
+   "raw_turn_deg": -339.4463987331152,
+   "raw_heading_error_deg": 20.55360126688483,
+   "corr_rms_1pm": 0.000587516591717865,
+   "corr_max_1pm": 0.0012890901232167906,
+   "corr_equiv_radius_m": 775.7409524670035,
+   "final_gap_m": 1.2822476841438495e-05,
+   "final_heading_error_deg": 4.0711099922733015e-13
+  }
+ },
+ "confidence": "M",
+ "units_conversion": "none: OptimumLap stores SI metres (stored totallength = sum(lengths); lap lengths 0.79-1.42 km fit FS/FSAE courses)",
+ "notes": "hand-built 59-segment model; a second, independent digitisation exists (OpenLAP Brown/Perrin, 1398 m vs 1313 m)",
+ "fs2027_rule_check": {
+  "straight_max_80m": {
+   "value_m": 69.99136329017506,
+   "pass": true
+  },
+  "min_turn_outside_dia_9m": {
+   "value_m": 18.505574587253406,
+   "assumed_width_m": 3.0,
+   "pass": true
+  },
+  "width_min_3m": {
+   "value_m": null,
+   "pass": null,
+   "note": "width unknown for this source"
+  },
+  "slalom_spacing": {
+   "band_m": [
+    9.0,
+    15.0
+   ],
+   "value_m": [
+    10.77628146947484,
+    14.71731246398626
+   ],
+   "pass": true,
+   "note": "apex-to-apex estimate, +-0.5 m tolerance",
+   "in_all_checked_pass": false
+  },
+  "lap_about_1km": {
+   "value_m": 1312.838,
+   "pass": false,
+   "note": "+-30 % of 1 km"
+  },
+  "all_checked_pass": false
+ },
+ "rule_check_note": "built under 2019-era FSAE/FS rules (FSAE: AX straights <= 60 m, END <= 77 m, width 3.5/4.5 m) - may legitimately fail FS 2027 limits",
+ "stats": {
+  "length_m": 1312.838,
+  "closed": true,
+  "pct_straight": 32.5971,
+  "pct_corner": 67.4029,
+  "n_corners": 37,
+  "n_corner_runs_all": 39,
+  "n_hairpins": 6,
+  "corners_per_km": 28.1832,
+  "R_min_apex_m": 7.7528,
+  "R_p10_m": 8.5072,
+  "R_p50_m": 16.566,
+  "R_p90_m": 21.8326,
+  "turn_abs_p50_deg": 58.3747,
+  "turn_abs_p90_deg": 169.4367,
+  "n_corners_ex_slalom": 34,
+  "corners_ex_slalom_per_km": 25.8981,
+  "n_tight_R_le_7p5": 0,
+  "tight_R_le_7p5_per_km": 0.0,
+  "total_abs_turn_deg_per_km": 2304.5005,
+  "longest_straight_m": 69.9914,
+  "n_straights_ge10m": 12,
+  "straight_p50_m": 25.4969,
+  "straight_p90_m": 66.8917,
+  "n_slaloms": 1,
+  "slalom_cones_total": 3,
+  "slalom_spacing_mean_m": 12.7468,
+  "slalom_spacing_min_m": 10.7763,
+  "slalom_spacing_max_m": 14.7173,
+  "dkds_rms_1pm2": 0.0178,
+  "dkds_p90_1pm2": 0.0,
+  "dkds_p99_1pm2": 0.0922,
+  "vavg_proxyA_mps": 19.5575,
+  "vavg_proxyB_mps": 17.4888,
+  "lap_proxyB_s": 75.0674,
+  "vmax_proxyB_mps": 30.0,
+  "vmin_proxyB_mps": 11.0312
+ },
+ "csv_columns": "s_m (node distance), kappa_1pm (signed curvature, + = left, segment-average i->i+1), x_m, y_m (reconstructed plan view), kappa_raw_1pm (before closure correction, closed tracks only)",
+ "header": {
+  "version": "1.0.5",
+  "created": "6/25/2021 11:24:23 PM",
+  "modified": "6/25/2021 11:24:23 PM",
+  "guid": "cbdce9e1-5f61-4f4c-8be3-f680ef82dcf8",
+  "name": "2019 Lincoln Endurance",
+  "config": "Closed Circuit",
+  "direction": "Forward Direction",
+  "kind": "Temporary Circuit",
+  "header_extra_strings": []
+ },
+ "n_segments": 59,
+ "excluded": false
+}

@@ -1,0 +1,158 @@
+{
+ "name": "FSAE Nebraska 2013 Autocross",
+ "event": "FSAE Lincoln (Lincoln NE)",
+ "year": 2013,
+ "discipline": "autocross",
+ "closed": false,
+ "length_m": 791.0,
+ "source": "/mnt/user-data/uploads/OptimumLap_Tracks/FSAE Autocross Nebraska 2013.OLTra",
+ "licence": "user-supplied OptimumLap track file (OptimumLap by OptimumG; track author unknown, no licence stated) - internal use",
+ "extraction_method": "OLTra binary parse (parsers/oltra.py): N segment lengths, radii, directions -> exact heading integration -> 1 m nodes",
+ "validation": {
+  "parser_vs_stored_metadata": null,
+  "all_metadata_checks_ok": true,
+  "vms_twin": {
+   "file": "/home/claude/work/tracks/ext/OptimumLap-VMS/Project/Track/FSAE Autocross Nebraska 2013.OLTra",
+   "arrays_identical_to_1e-9": true,
+   "twin_metadata_check": {
+    "totallength": {
+     "stored": 791.0,
+     "parsed": 791.0,
+     "ok": true
+    },
+    "mincornerradius": {
+     "stored": 5.191899217229753,
+     "parsed": 5.191899217229753,
+     "ok": true
+    },
+    "averagecornerradius": {
+     "stored": 80.43985181595909,
+     "parsed": 80.43985181595905,
+     "ok": true
+    },
+    "percentstraight": {
+     "stored": 0.01643489254108723,
+     "parsed": 0.01643489254108723,
+     "ok": true
+    },
+    "percentleft/right": {
+     "stored": [
+      0.5587863463969659,
+      0.4247787610619469
+     ],
+     "parsed(+1=left)": [
+      0.5587863463969659,
+      0.4247787610619469
+     ],
+     "ok": true
+    },
+    "longeststraight": {
+     "stored": 2.0,
+     "parsed": 2.0,
+     "ok": true
+    }
+   }
+  },
+  "dir_values": [
+   -1.0,
+   0.0,
+   1.0
+  ],
+  "dir_plus_is": "left (from twin/other files)",
+  "longeststraight_note": "OptimumLap longeststraight = longest SINGLE straight segment; our longest straight merges consecutive segments",
+  "closure": null
+ },
+ "confidence": "M",
+ "units_conversion": "none: OptimumLap stores SI metres (stored totallength = sum(lengths); lap lengths 0.79-1.42 km fit FS/FSAE courses)",
+ "notes": "",
+ "fs2027_rule_check": {
+  "straight_max_80m": {
+   "value_m": 70.0,
+   "pass": true
+  },
+  "min_turn_outside_dia_9m": {
+   "value_m": 13.646837042621371,
+   "assumed_width_m": 3.0,
+   "pass": true
+  },
+  "width_min_3m": {
+   "value_m": null,
+   "pass": null,
+   "note": "width unknown for this source"
+  },
+  "slalom_spacing": {
+   "band_m": [
+    7.5,
+    12.0
+   ],
+   "value_m": [
+    9.92277133078183,
+    15.769113708612839
+   ],
+   "pass": false,
+   "note": "apex-to-apex estimate, +-0.5 m tolerance",
+   "in_all_checked_pass": false
+  },
+  "length_lt_1500m": {
+   "value_m": 791.0,
+   "pass": true
+  },
+  "all_checked_pass": true
+ },
+ "rule_check_note": "built under 2013-era FSAE/FS rules (FSAE: AX straights <= 60 m, END <= 77 m, width 3.5/4.5 m) - may legitimately fail FS 2027 limits",
+ "stats": {
+  "length_m": 791.0,
+  "closed": false,
+  "pct_straight": 23.641,
+  "pct_corner": 76.359,
+  "n_corners": 28,
+  "n_corner_runs_all": 30,
+  "n_hairpins": 5,
+  "corners_per_km": 35.3982,
+  "R_min_apex_m": 5.3234,
+  "R_p10_m": 6.9514,
+  "R_p50_m": 10.5734,
+  "R_p90_m": 15.2536,
+  "turn_abs_p50_deg": 47.6299,
+  "turn_abs_p90_deg": 157.1213,
+  "n_corners_ex_slalom": 20,
+  "corners_ex_slalom_per_km": 25.2845,
+  "n_tight_R_le_7p5": 7,
+  "tight_R_le_7p5_per_km": 8.8496,
+  "total_abs_turn_deg_per_km": 2910.5928,
+  "longest_straight_m": 70.0,
+  "n_straights_ge10m": 6,
+  "straight_p50_m": 13.5,
+  "straight_p90_m": 46.5,
+  "n_slaloms": 2,
+  "slalom_cones_total": 8,
+  "slalom_spacing_mean_m": 12.4318,
+  "slalom_spacing_min_m": 9.9228,
+  "slalom_spacing_max_m": 15.7691,
+  "dkds_rms_1pm2": 0.0156,
+  "dkds_p90_1pm2": 0.026,
+  "dkds_p99_1pm2": 0.0548,
+  "vavg_proxyA_mps": 18.1267,
+  "vavg_proxyB_mps": 15.0694,
+  "lap_proxyB_s": 52.4906,
+  "vmax_proxyB_mps": 30.0,
+  "vmin_proxyB_mps": 4.2021
+ },
+ "csv_columns": "s_m (node distance), kappa_1pm (signed curvature, + = left, segment-average i->i+1), x_m, y_m (reconstructed plan view), kappa_raw_1pm (before closure correction, closed tracks only)",
+ "header": {
+  "version": "1.0.4",
+  "created": "8/7/2013 9:36:23 AM",
+  "modified": "8/7/2013 9:36:23 AM",
+  "guid": "2f8c8a1c-1589-499e-b230-3ade4f99e13e",
+  "name": "FSAE Autocross Nebraska 2013",
+  "config": "Open Circuit",
+  "direction": "Forward Direction",
+  "kind": "Autocross",
+  "header_extra_strings": [
+   "USA",
+   "Lincoln - NE"
+  ]
+ },
+ "n_segments": 600,
+ "excluded": false
+}

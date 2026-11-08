@@ -1,0 +1,265 @@
+{
+ "name": "FSG 2023 Track Layout",
+ "event": "Formula Student Germany (Hockenheim)",
+ "year": 2023,
+ "discipline": "endurance",
+ "closed": true,
+ "length_m": 1222.395,
+ "source": "/mnt/user-data/attachments/149d635b-071d-5bbd-ba76-238b1d74d076/58d60626-image.png",
+ "licence": "user-supplied plot image (FSG 2023 track layout, origin unknown) - internal use",
+ "extraction_method": "image digitisation (parsers/digitise_plot.py): axis box + major grid lines -> per-axis linear pixel->metre fit; blue colour mask; skeletonise, spur prune, ordered loop walk; 0.5 m thinning; quintic smoothing spline (noise 0.20 m); 1 m nodes; closure correction",
+ "validation": {
+  "calibration": {
+   "cx": [
+    0.1301274119705471,
+    -84.39120424257693
+   ],
+   "cy": [
+    -0.11016865714848874,
+    132.6779715338201
+   ],
+   "resid_x_m": [
+    -0.028896498045341446,
+    0.1590001466019828,
+    0.1863489913354197,
+    -0.1010621436909318,
+    0.0722927453337121,
+    -0.2864794627130607,
+    -0.0012037788212353462
+   ],
+   "resid_y_m": [
+    0.15510797700270018,
+    -0.16264770731157796,
+    -0.23209501131591992,
+    -0.1280918922238783,
+    0.08384178715230917,
+    0.13901653768471078,
+    0.19174694155828576,
+    -0.19940223635373833,
+    -0.1380831050878797,
+    0.11835642345094044,
+    0.17225028544383036
+   ],
+   "grid_px_x": [
+    [
+     264.5107607950651,
+     -50.0
+    ],
+    [
+     2568.499588477366,
+     250.0
+    ],
+    [
+     647.0954426596937,
+     0.0
+    ],
+    [
+     1033.5429280397022,
+     50.0
+    ],
+    [
+     1416.4495297805643,
+     100.0
+    ],
+    [
+     1803.445409015025,
+     150.0
+    ],
+    [
+     2185.4919245283018,
+     200.0
+    ]
+   ],
+   "grid_px_y": [
+    [
+     116.485757773429,
+     120.0
+    ],
+    [
+     1928.9998564661978,
+     -80.0
+    ],
+    [
+     294.5109558590029,
+     100.0
+    ],
+    [
+     476.99482776455983,
+     80.0
+    ],
+    [
+     660.4583844831819,
+     60.0
+    ],
+    [
+     842.4990416866315,
+     40.0
+    ],
+    [
+     1024.5175115754482,
+     20.0
+    ],
+    [
+     1202.506890130354,
+     0.0
+    ],
+    [
+     1384.6033198274736,
+     -20.0
+    ],
+    [
+     1568.470855774985,
+     -40.0
+    ],
+    [
+     1750.4998863636363,
+     -60.0
+    ]
+   ],
+   "box_px": [
+    264.5107607950651,
+    2568.499588477366,
+    116.485757773429,
+    1928.9998564661978
+   ]
+  },
+  "error_budget": {
+   "metres_per_px_x": 0.1301274119705471,
+   "metres_per_px_y": 0.11016865714848874,
+   "aspect_px_per_m_x_over_y": 0.846621441863642,
+   "tick_fit_resid_max_m": 0.2864794627130607,
+   "line_thickness_px": 9.928727955754983,
+   "half_line_width_m": 0.6459998365210083,
+   "spline_fit_rms_m": 0.18175237802615635,
+   "spline_fit_max_m": 0.5854441538070843,
+   "skeleton_pixels_used": 9583,
+   "skeleton_pixels_total": 9583,
+   "position_error_1sigma_m_est": 0.3454528843577151,
+   "length_error_est": "scale error from tick fit < 0.10 %; skeleton jitter inflates raw polyline length, smoothing removes it"
+  },
+  "closure": {
+   "raw_gap_m": 0.07329450016700766,
+   "raw_turn_deg": -360.0,
+   "raw_heading_error_deg": 0.0,
+   "corr_rms_1pm": 1.1737360551379655e-06,
+   "corr_max_1pm": 2.2085255671419612e-06,
+   "corr_equiv_radius_m": 452790.77357211383,
+   "final_gap_m": 1.647198454847615e-06,
+   "final_heading_error_deg": -7.124442486478278e-13
+  },
+  "kappa_to_xy_recon_rms_m": 0.0989004132646728
+ },
+ "confidence": "M",
+ "units_conversion": "pixel -> metre per axis (X and Y scales differ: the plot is not axis-equal)",
+ "notes": "Single FSG layout plot; FSG commonly runs autocross and endurance on the same layout - discipline set to endurance, the autocross rule check is also given (fs2027_rule_check_autocross). Curvature of sub-5 m features is attenuated by the plot resolution/smoothing.",
+ "fs2027_rule_check": {
+  "straight_max_80m": {
+   "value_m": 40.01293170442682,
+   "pass": true
+  },
+  "min_turn_outside_dia_9m": {
+   "value_m": 12.955745728100585,
+   "assumed_width_m": 3.0,
+   "pass": true
+  },
+  "width_min_3m": {
+   "value_m": null,
+   "pass": null,
+   "note": "width unknown for this source"
+  },
+  "slalom_spacing": {
+   "band_m": [
+    9.0,
+    15.0
+   ],
+   "value_m": [
+    9.967635272181015,
+    13.747309190384499
+   ],
+   "pass": true,
+   "note": "apex-to-apex estimate, +-0.5 m tolerance",
+   "in_all_checked_pass": false
+  },
+  "lap_about_1km": {
+   "value_m": 1222.3950635702392,
+   "pass": true,
+   "note": "+-30 % of 1 km"
+  },
+  "all_checked_pass": true
+ },
+ "rule_check_note": "built under 2023-era FSAE/FS rules (FSAE: AX straights <= 60 m, END <= 77 m, width 3.5/4.5 m) - may legitimately fail FS 2027 limits",
+ "stats": {
+  "length_m": 1222.3951,
+  "closed": true,
+  "pct_straight": 23.0769,
+  "pct_corner": 76.9231,
+  "n_corners": 38,
+  "n_corner_runs_all": 44,
+  "n_hairpins": 6,
+  "corners_per_km": 31.0865,
+  "R_min_apex_m": 4.9779,
+  "R_p10_m": 7.4824,
+  "R_p50_m": 10.2418,
+  "R_p90_m": 24.9614,
+  "turn_abs_p50_deg": 58.314,
+  "turn_abs_p90_deg": 172.1866,
+  "n_corners_ex_slalom": 32,
+  "corners_ex_slalom_per_km": 26.1781,
+  "n_tight_R_le_7p5": 4,
+  "tight_R_le_7p5_per_km": 3.2723,
+  "total_abs_turn_deg_per_km": 2688.4123,
+  "longest_straight_m": 40.0129,
+  "n_straights_ge10m": 9,
+  "straight_p50_m": 20.0065,
+  "straight_p90_m": 33.6109,
+  "n_slaloms": 2,
+  "slalom_cones_total": 6,
+  "slalom_spacing_mean_m": 11.6489,
+  "slalom_spacing_min_m": 9.9676,
+  "slalom_spacing_max_m": 13.7473,
+  "dkds_rms_1pm2": 0.0092,
+  "dkds_p90_1pm2": 0.0154,
+  "dkds_p99_1pm2": 0.0277,
+  "vavg_proxyA_mps": 18.9133,
+  "vavg_proxyB_mps": 15.9679,
+  "lap_proxyB_s": 76.5534,
+  "vmax_proxyB_mps": 28.8566,
+  "vmin_proxyB_mps": 8.8393
+ },
+ "csv_columns": "s_m (node distance), kappa_1pm (signed curvature, + = left, segment-average i->i+1), x_m, y_m (reconstructed plan view), kappa_raw_1pm (before closure correction, closed tracks only)",
+ "fs2027_rule_check_autocross": {
+  "straight_max_80m": {
+   "value_m": 40.01293170442682,
+   "pass": true
+  },
+  "min_turn_outside_dia_9m": {
+   "value_m": 12.955745728100585,
+   "assumed_width_m": 3.0,
+   "pass": true
+  },
+  "width_min_3m": {
+   "value_m": null,
+   "pass": null,
+   "note": "width unknown for this source"
+  },
+  "slalom_spacing": {
+   "band_m": [
+    7.5,
+    12.0
+   ],
+   "value_m": [
+    9.967635272181015,
+    13.747309190384499
+   ],
+   "pass": false,
+   "note": "apex-to-apex estimate, +-0.5 m tolerance",
+   "in_all_checked_pass": false
+  },
+  "length_lt_1500m": {
+   "value_m": 1222.3950635702392,
+   "pass": true
+  },
+  "all_checked_pass": true
+ },
+ "excluded": false
+}

@@ -1,0 +1,127 @@
+{
+ "name": "FSAE-A 2011 Endurance",
+ "event": "FSAE Australasia (Werribee)",
+ "year": 2011,
+ "discipline": "endurance",
+ "closed": true,
+ "length_m": 788.384,
+ "source": "/mnt/user-data/uploads/OptimumLap_Tracks/FSAE Endurance Australia 2011.OLTra",
+ "licence": "user-supplied OptimumLap track file (OptimumLap by OptimumG; track author unknown, no licence stated) - internal use",
+ "extraction_method": "OLTra binary parse (parsers/oltra.py): N segment lengths, radii, directions -> exact heading integration -> 1 m nodes -> minimum-norm curvature closure correction (heading + position)",
+ "validation": {
+  "parser_vs_stored_metadata": null,
+  "all_metadata_checks_ok": null,
+  "vms_twin": null,
+  "dir_values": [
+   -1.0,
+   0.0,
+   1.0
+  ],
+  "dir_plus_is": "left (from twin/other files)",
+  "longeststraight_note": "OptimumLap longeststraight = longest SINGLE straight segment; our longest straight merges consecutive segments",
+  "closure": {
+   "raw_gap_m": 38.006047577092346,
+   "raw_turn_deg": -423.74747708528156,
+   "raw_heading_error_deg": -63.74747708528154,
+   "corr_rms_1pm": 0.00211438665392039,
+   "corr_max_1pm": 0.003970712339620652,
+   "corr_equiv_radius_m": 251.8439802404665,
+   "final_gap_m": 6.835414229543886e-08,
+   "final_heading_error_deg": -2.0355549961366507e-13
+  }
+ },
+ "confidence": "M",
+ "units_conversion": "none: OptimumLap stores SI metres (stored totallength = sum(lengths); lap lengths 0.79-1.42 km fit FS/FSAE courses)",
+ "notes": "logged-data curvature; total turning -424 deg -> heading-bias closure correction",
+ "fs2027_rule_check": {
+  "straight_max_80m": {
+   "value_m": 38.01850973925498,
+   "pass": true
+  },
+  "min_turn_outside_dia_9m": {
+   "value_m": 22.24628794956784,
+   "assumed_width_m": 3.0,
+   "pass": true
+  },
+  "width_min_3m": {
+   "value_m": null,
+   "pass": null,
+   "note": "width unknown for this source"
+  },
+  "slalom_spacing": {
+   "band_m": [
+    9.0,
+    15.0
+   ],
+   "value_m": [
+    5.991616203569776,
+    7.865858431037972
+   ],
+   "pass": false,
+   "note": "apex-to-apex estimate, +-0.5 m tolerance",
+   "in_all_checked_pass": false
+  },
+  "lap_about_1km": {
+   "value_m": 788.3838335403401,
+   "pass": true,
+   "note": "+-30 % of 1 km"
+  },
+  "all_checked_pass": true
+ },
+ "rule_check_note": "built under 2011-era FSAE/FS rules (FSAE: AX straights <= 60 m, END <= 77 m, width 3.5/4.5 m) - may legitimately fail FS 2027 limits",
+ "stats": {
+  "length_m": 788.3838,
+  "closed": true,
+  "pct_straight": 19.797,
+  "pct_corner": 80.203,
+  "n_corners": 52,
+  "n_corner_runs_all": 57,
+  "n_hairpins": 1,
+  "corners_per_km": 65.9577,
+  "R_min_apex_m": 9.6231,
+  "R_p10_m": 9.8093,
+  "R_p50_m": 10.5775,
+  "R_p90_m": 17.7291,
+  "turn_abs_p50_deg": 34.5948,
+  "turn_abs_p90_deg": 58.7078,
+  "n_corners_ex_slalom": 49,
+  "corners_ex_slalom_per_km": 62.1525,
+  "n_tight_R_le_7p5": 0,
+  "tight_R_le_7p5_per_km": 0.0,
+  "total_abs_turn_deg_per_km": 2871.4593,
+  "longest_straight_m": 38.0185,
+  "n_straights_ge10m": 4,
+  "straight_p50_m": 20.51,
+  "straight_p90_m": 34.4168,
+  "n_slaloms": 1,
+  "slalom_cones_total": 3,
+  "slalom_spacing_mean_m": 6.9287,
+  "slalom_spacing_min_m": 5.9916,
+  "slalom_spacing_max_m": 7.8659,
+  "dkds_rms_1pm2": 0.0223,
+  "dkds_p90_1pm2": 0.0386,
+  "dkds_p99_1pm2": 0.0878,
+  "vavg_proxyA_mps": 18.1048,
+  "vavg_proxyB_mps": 15.3241,
+  "lap_proxyB_s": 51.4474,
+  "vmax_proxyB_mps": 26.5077,
+  "vmin_proxyB_mps": 12.29
+ },
+ "csv_columns": "s_m (node distance), kappa_1pm (signed curvature, + = left, segment-average i->i+1), x_m, y_m (reconstructed plan view), kappa_raw_1pm (before closure correction, closed tracks only)",
+ "header": {
+  "version": "1.0.4",
+  "created": "8/30/2012 11:14:14 AM",
+  "modified": "8/30/2012 11:14:14 AM",
+  "guid": "7f59394a-dadf-40cd-87db-09d32adef71a",
+  "name": "FSAE Endurance Australia 2011",
+  "config": "Closed Circuit",
+  "direction": "Forward Direction",
+  "kind": "Temporary Circuit",
+  "header_extra_strings": [
+   "Australia",
+   "Werribee"
+  ]
+ },
+ "n_segments": 368,
+ "excluded": false
+}

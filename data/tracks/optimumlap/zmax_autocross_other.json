@@ -1,0 +1,114 @@
+{
+ "name": "zMAX Autocross (non-FS)",
+ "event": "unknown (zMAX Dragway, Concord NC?)",
+ "year": null,
+ "discipline": "other",
+ "closed": false,
+ "length_m": 1288.864,
+ "source": "/mnt/user-data/uploads/OptimumLap_Tracks/Zmax Autocross.OLTra",
+ "licence": "user-supplied OptimumLap track file (OptimumLap by OptimumG; track author unknown, no licence stated) - internal use",
+ "extraction_method": "OLTra binary parse (parsers/oltra.py): N segment lengths, radii, directions -> exact heading integration -> 1 m nodes",
+ "validation": {
+  "parser_vs_stored_metadata": null,
+  "all_metadata_checks_ok": null,
+  "vms_twin": null,
+  "dir_values": [
+   -1.0,
+   0.0,
+   1.0
+  ],
+  "dir_plus_is": "left (from twin/other files)",
+  "longeststraight_note": "OptimumLap longeststraight = longest SINGLE straight segment; our longest straight merges consecutive segments",
+  "closure": null
+ },
+ "confidence": "L",
+ "units_conversion": "none: OptimumLap stores SI metres (stored totallength = sum(lengths); lap lengths 0.79-1.42 km fit FS/FSAE courses)",
+ "notes": "not an FS/FSAE course; reference only",
+ "fs2027_rule_check": {
+  "straight_max_80m": {
+   "value_m": 115.98775467554378,
+   "pass": false
+  },
+  "min_turn_outside_dia_9m": {
+   "value_m": 40.21510776679677,
+   "assumed_width_m": 3.0,
+   "pass": true
+  },
+  "width_min_3m": {
+   "value_m": null,
+   "pass": null,
+   "note": "width unknown for this source"
+  },
+  "slalom_spacing": {
+   "band_m": [
+    7.5,
+    12.0
+   ],
+   "value_m": null,
+   "pass": null,
+   "note": "no slalom detected",
+   "in_all_checked_pass": false
+  },
+  "length_lt_1500m": {
+   "value_m": 1288.8639291101376,
+   "pass": true
+  },
+  "all_checked_pass": false
+ },
+ "rule_check_note": "not an FS course: rule check informational only",
+ "stats": {
+  "length_m": 1288.8639,
+  "closed": false,
+  "pct_straight": 42.3584,
+  "pct_corner": 57.6416,
+  "n_corners": 16,
+  "n_corner_runs_all": 20,
+  "n_hairpins": 2,
+  "corners_per_km": 12.414,
+  "R_min_apex_m": 18.6076,
+  "R_p10_m": 24.6761,
+  "R_p50_m": 36.1137,
+  "R_p90_m": 46.3056,
+  "turn_abs_p50_deg": 41.9382,
+  "turn_abs_p90_deg": 139.9573,
+  "n_corners_ex_slalom": 16,
+  "corners_ex_slalom_per_km": 12.414,
+  "n_tight_R_le_7p5": 0,
+  "tight_R_le_7p5_per_km": 0.0,
+  "total_abs_turn_deg_per_km": 1163.3836,
+  "longest_straight_m": 115.9878,
+  "n_straights_ge10m": 11,
+  "straight_p50_m": 28.9969,
+  "straight_p90_m": 86.9908,
+  "n_slaloms": 0,
+  "slalom_cones_total": 0,
+  "slalom_spacing_mean_m": null,
+  "slalom_spacing_min_m": null,
+  "slalom_spacing_max_m": null,
+  "dkds_rms_1pm2": 0.0326,
+  "dkds_p90_1pm2": 0.0027,
+  "dkds_p99_1pm2": 0.0078,
+  "vavg_proxyA_mps": 26.6857,
+  "vavg_proxyB_mps": 25.0905,
+  "lap_proxyB_s": 51.3686,
+  "vmax_proxyB_mps": 30.0,
+  "vmin_proxyB_mps": 4.2019
+ },
+ "csv_columns": "s_m (node distance), kappa_1pm (signed curvature, + = left, segment-average i->i+1), x_m, y_m (reconstructed plan view), kappa_raw_1pm (before closure correction, closed tracks only)",
+ "header": {
+  "version": "1.0.4",
+  "created": "9/26/2012 9:57:26 AM",
+  "modified": "9/26/2012 9:57:26 AM",
+  "guid": "87a4bd4b-2458-4bc3-9d06-4d783092a7c9",
+  "name": "Zmax Autocross",
+  "config": "Open Circuit",
+  "direction": "Forward Direction",
+  "kind": "Autocross",
+  "header_extra_strings": [
+   "United States",
+   "Charlotte - NC"
+  ]
+ },
+ "n_segments": 620,
+ "excluded": true
+}

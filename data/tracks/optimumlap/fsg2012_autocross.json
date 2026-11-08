@@ -1,0 +1,158 @@
+{
+ "name": "FSG 2012 Autocross",
+ "event": "Formula Student Germany (Hockenheim)",
+ "year": 2012,
+ "discipline": "autocross",
+ "closed": false,
+ "length_m": 1267.713,
+ "source": "/mnt/user-data/uploads/OptimumLap_Tracks/FSAE Autocross Germany 2012.OLTra",
+ "licence": "user-supplied OptimumLap track file (OptimumLap by OptimumG; track author unknown, no licence stated) - internal use",
+ "extraction_method": "OLTra binary parse (parsers/oltra.py): N segment lengths, radii, directions -> exact heading integration -> 1 m nodes",
+ "validation": {
+  "parser_vs_stored_metadata": null,
+  "all_metadata_checks_ok": true,
+  "vms_twin": {
+   "file": "/home/claude/work/tracks/ext/OptimumLap-VMS/Project/Track/FSAE Autocross Germany 2012.OLTra",
+   "arrays_identical_to_1e-9": true,
+   "twin_metadata_check": {
+    "totallength": {
+     "stored": 1267.7129629629615,
+     "parsed": 1267.712962962963,
+     "ok": true
+    },
+    "mincornerradius": {
+     "stored": 5.4434317205964,
+     "parsed": 5.4434317205964,
+     "ok": true
+    },
+    "averagecornerradius": {
+     "stored": 94.40393788547169,
+     "parsed": 94.40393788547165,
+     "ok": true
+    },
+    "percentstraight": {
+     "stored": 0.02290925624301566,
+     "parsed": 0.02290925624301563,
+     "ok": true
+    },
+    "percentleft/right": {
+     "stored": [
+      0.4398402635250129,
+      0.5372504802319731
+     ],
+     "parsed(+1=left)": [
+      0.4398402635250122,
+      0.5372504802319721
+     ],
+     "ok": true
+    },
+    "longeststraight": {
+     "stored": 4.25162037037037,
+     "parsed": 4.25162037037037,
+     "ok": true
+    }
+   }
+  },
+  "dir_values": [
+   -1.0,
+   0.0,
+   1.0
+  ],
+  "dir_plus_is": "left (from twin/other files)",
+  "longeststraight_note": "OptimumLap longeststraight = longest SINGLE straight segment; our longest straight merges consecutive segments",
+  "closure": null
+ },
+ "confidence": "M",
+ "units_conversion": "none: OptimumLap stores SI metres (stored totallength = sum(lengths); lap lengths 0.79-1.42 km fit FS/FSAE courses)",
+ "notes": "file says Closed Circuit but the curvature integrates to an open course (start/finish 97 m apart); treated as an OPEN autocross run",
+ "fs2027_rule_check": {
+  "straight_max_80m": {
+   "value_m": 56.987096915527445,
+   "pass": true
+  },
+  "min_turn_outside_dia_9m": {
+   "value_m": 14.902375390736685,
+   "assumed_width_m": 3.0,
+   "pass": true
+  },
+  "width_min_3m": {
+   "value_m": null,
+   "pass": null,
+   "note": "width unknown for this source"
+  },
+  "slalom_spacing": {
+   "band_m": [
+    7.5,
+    12.0
+   ],
+   "value_m": [
+    10.95623220149882,
+    14.940484805706378
+   ],
+   "pass": false,
+   "note": "apex-to-apex estimate, +-0.5 m tolerance",
+   "in_all_checked_pass": false
+  },
+  "length_lt_1500m": {
+   "value_m": 1267.7129629629615,
+   "pass": true
+  },
+  "all_checked_pass": true
+ },
+ "rule_check_note": "built under 2012-era FSAE/FS rules (FSAE: AX straights <= 60 m, END <= 77 m, width 3.5/4.5 m) - may legitimately fail FS 2027 limits",
+ "stats": {
+  "length_m": 1267.713,
+  "closed": false,
+  "pct_straight": 29.4164,
+  "pct_corner": 70.5836,
+  "n_corners": 37,
+  "n_corner_runs_all": 39,
+  "n_hairpins": 7,
+  "corners_per_km": 29.1864,
+  "R_min_apex_m": 5.9512,
+  "R_p10_m": 7.8132,
+  "R_p50_m": 14.1287,
+  "R_p90_m": 25.1967,
+  "turn_abs_p50_deg": 49.073,
+  "turn_abs_p90_deg": 184.9834,
+  "n_corners_ex_slalom": 34,
+  "corners_ex_slalom_per_km": 26.82,
+  "n_tight_R_le_7p5": 3,
+  "tight_R_le_7p5_per_km": 2.3665,
+  "total_abs_turn_deg_per_km": 2376.4532,
+  "longest_straight_m": 56.9871,
+  "n_straights_ge10m": 12,
+  "straight_p50_m": 23.9946,
+  "straight_p90_m": 47.5892,
+  "n_slaloms": 1,
+  "slalom_cones_total": 3,
+  "slalom_spacing_mean_m": 12.9484,
+  "slalom_spacing_min_m": 10.9562,
+  "slalom_spacing_max_m": 14.9405,
+  "dkds_rms_1pm2": 0.0098,
+  "dkds_p90_1pm2": 0.0152,
+  "dkds_p99_1pm2": 0.0365,
+  "vavg_proxyA_mps": 19.7579,
+  "vavg_proxyB_mps": 16.7966,
+  "lap_proxyB_s": 75.4744,
+  "vmax_proxyB_mps": 30.0,
+  "vmin_proxyB_mps": 4.2017
+ },
+ "csv_columns": "s_m (node distance), kappa_1pm (signed curvature, + = left, segment-average i->i+1), x_m, y_m (reconstructed plan view), kappa_raw_1pm (before closure correction, closed tracks only)",
+ "header": {
+  "version": "1.0.4",
+  "created": "9/14/2012 8:24:37 AM",
+  "modified": "9/14/2012 8:24:37 AM",
+  "guid": "aa7e914d-f361-4fd1-9818-5bb6fdaa8814",
+  "name": "FSAE Autocross Germany 2012",
+  "config": "Closed Circuit",
+  "direction": "Forward Direction",
+  "kind": "Autocross",
+  "header_extra_strings": [
+   "Germany",
+   "Hockenheim"
+  ]
+ },
+ "n_segments": 970,
+ "excluded": false
+}

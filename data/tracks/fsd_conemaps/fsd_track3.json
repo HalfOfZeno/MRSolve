@@ -1,0 +1,600 @@
+{
+ "name": "FSD test track 3 (2022-06-26)",
+ "event": "StarkStrom Augsburg driverless TEST layout (not a competition course)",
+ "year": "2022",
+ "discipline": "other",
+ "closed": true,
+ "length_m": 164.343,
+ "source": "https://github.com/iv461/fsd_racetrack_dataset/tree/main/dataset (cone_map_3.yaml, boundaries_3.yaml)",
+ "licence": "LGPL-3.0 (fsd_racetrack_dataset, I. Ivanov & C. Markgraf, StarkStrom Augsburg; cite arXiv:2405.16369)",
+ "extraction_method": "cone map + annotated left/right boundary IDs -> linear cone polylines -> normal-intersection midline (2 iterations) -> quintic smoothing spline (noise 0.25 m) -> 1 m nodes -> closure correction",
+ "validation": {
+  "n_cones_left_right": [
+   59,
+   62
+  ],
+  "cone_accuracy_m": "0.2-0.3 (dataset README)",
+  "centreline_fit_rms_m": 0.1964946265851314,
+  "recon_rms_m": 0.078607925508843,
+  "closure": {
+   "raw_gap_m": 0.0024412978412276082,
+   "raw_turn_deg": 359.9999999999998,
+   "raw_heading_error_deg": -2.0355549961366507e-13,
+   "corr_rms_1pm": 1.3826063536516457e-06,
+   "corr_max_1pm": 1.9874431101685186e-06,
+   "corr_equiv_radius_m": 503159.0564195864,
+   "final_gap_m": 1.9325150030031552e-06,
+   "final_heading_error_deg": 1.526666247102488e-13
+  },
+  "width_m_p2_p50_p98": [
+   3.22,
+   3.61,
+   4.44
+  ],
+  "reversed_to_keep_left_boundary_on_left": false
+ },
+ "confidence": "M",
+ "units_conversion": "none (metres)",
+ "notes": "Driverless test-day layout from SLAM maps: real FS-style cone course but NOT an event course; small loops (trackdrive-like). Rule check run against the AX limits for information only.",
+ "fs2027_rule_check": {
+  "straight_max_80m": {
+   "value_m": 8.016712225534405,
+   "pass": true
+  },
+  "min_turn_outside_dia_9m": {
+   "value_m": 13.121616499087594,
+   "assumed_width_m": null,
+   "pass": true
+  },
+  "width_min_3m": {
+   "value_m": 3.222698836047334,
+   "pass": true
+  },
+  "slalom_spacing": {
+   "band_m": [
+    7.5,
+    12.0
+   ],
+   "value_m": null,
+   "pass": null,
+   "note": "no slalom detected",
+   "in_all_checked_pass": false
+  },
+  "length_lt_1500m": {
+   "value_m": 164.3426006234553,
+   "pass": true
+  },
+  "all_checked_pass": true
+ },
+ "rule_check_note": "not an FS course: rule check informational only",
+ "stats": {
+  "length_m": 164.3426,
+  "closed": true,
+  "pct_straight": 4.878,
+  "pct_corner": 95.122,
+  "n_corners": 5,
+  "n_corner_runs_all": 5,
+  "n_hairpins": 2,
+  "corners_per_km": 30.4242,
+  "R_min_apex_m": 4.9495,
+  "R_p10_m": 5.0404,
+  "R_p50_m": 7.5037,
+  "R_p90_m": 12.5021,
+  "turn_abs_p50_deg": 80.8521,
+  "turn_abs_p90_deg": 240.5042,
+  "n_corners_ex_slalom": 5,
+  "corners_ex_slalom_per_km": 30.4242,
+  "n_tight_R_le_7p5": 2,
+  "tight_R_le_7p5_per_km": 12.1697,
+  "total_abs_turn_deg_per_km": 4023.9395,
+  "longest_straight_m": 8.0167,
+  "n_straights_ge10m": 0,
+  "straight_p50_m": 0.0,
+  "straight_p90_m": 0.0,
+  "n_slaloms": 0,
+  "slalom_cones_total": 0,
+  "slalom_spacing_mean_m": null,
+  "slalom_spacing_min_m": null,
+  "slalom_spacing_max_m": null,
+  "dkds_rms_1pm2": 0.0147,
+  "dkds_p90_1pm2": 0.0215,
+  "dkds_p99_1pm2": 0.0453,
+  "vavg_proxyA_mps": 15.6261,
+  "vavg_proxyB_mps": 13.3111,
+  "lap_proxyB_s": 12.3463,
+  "vmax_proxyB_mps": 20.1261,
+  "vmin_proxyB_mps": 8.814
+ },
+ "csv_columns": "s_m (node distance), kappa_1pm (signed curvature, + = left, segment-average i->i+1), x_m, y_m (reconstructed plan view), kappa_raw_1pm (before closure correction, closed tracks only)",
+ "width_m_p2": 3.222698836047334,
+ "width_m_median": 3.612597898942207,
+ "excluded": true,
+ "left_cones_xy": [
+  [
+   3.351,
+   1.777
+  ],
+  [
+   7.387,
+   1.636
+  ],
+  [
+   12.093,
+   1.615
+  ],
+  [
+   14.684,
+   1.815
+  ],
+  [
+   17.493,
+   2.635
+  ],
+  [
+   19.4,
+   3.706
+  ],
+  [
+   21.501,
+   5.078
+  ],
+  [
+   22.989,
+   6.831
+  ],
+  [
+   23.775,
+   9.238
+  ],
+  [
+   24.148,
+   12.097
+  ],
+  [
+   24.221,
+   14.479
+  ],
+  [
+   24.043,
+   16.917
+  ],
+  [
+   23.657,
+   19.514
+  ],
+  [
+   22.267,
+   22.03
+  ],
+  [
+   20.662,
+   23.379
+  ],
+  [
+   18.678,
+   24.435
+  ],
+  [
+   15.77,
+   24.09
+  ],
+  [
+   14.072,
+   23.815
+  ],
+  [
+   11.693,
+   22.711
+  ],
+  [
+   9.91,
+   21.615
+  ],
+  [
+   7.659,
+   19.893
+  ],
+  [
+   6.207,
+   18.566
+  ],
+  [
+   4.139,
+   17.875
+  ],
+  [
+   2.068,
+   17.885
+  ],
+  [
+   0.196,
+   18.606
+  ],
+  [
+   -2.411,
+   19.635
+  ],
+  [
+   -4.194,
+   21.029
+  ],
+  [
+   -5.877,
+   22.805
+  ],
+  [
+   -7.67,
+   24.825
+  ],
+  [
+   -9.722,
+   26.556
+  ],
+  [
+   -12.442,
+   27.145
+  ],
+  [
+   -15.391,
+   27.305
+  ],
+  [
+   -18.315,
+   26.458
+  ],
+  [
+   -21.456,
+   25.056
+  ],
+  [
+   -24.789,
+   23.267
+  ],
+  [
+   -27.289,
+   21.62
+  ],
+  [
+   -30.029,
+   19.687
+  ],
+  [
+   -32.125,
+   17.993
+  ],
+  [
+   -33.876,
+   16.151
+  ],
+  [
+   -35.036,
+   14.401
+  ],
+  [
+   -35.503,
+   10.937
+  ],
+  [
+   -35.194,
+   8.253
+  ],
+  [
+   -34.293,
+   6.652
+  ],
+  [
+   -32.703,
+   5.325
+  ],
+  [
+   -30.593,
+   4.898
+  ],
+  [
+   -28.629,
+   5.441
+  ],
+  [
+   -26.113,
+   6.693
+  ],
+  [
+   -23.639,
+   8.157
+  ],
+  [
+   -20.498,
+   9.368
+  ],
+  [
+   -18.181,
+   9.762
+  ],
+  [
+   -16.04,
+   9.486
+  ],
+  [
+   -13.617,
+   8.74
+  ],
+  [
+   -11.244,
+   7.403
+  ],
+  [
+   -9.211,
+   5.826
+  ],
+  [
+   -7.582,
+   4.497
+  ],
+  [
+   -5.588,
+   3.139
+  ],
+  [
+   -3.465,
+   2.325
+  ],
+  [
+   -0.698,
+   1.984
+  ],
+  [
+   0.858,
+   2.101
+  ]
+ ],
+ "right_cones_xy": [
+  [
+   3.256,
+   -1.499
+  ],
+  [
+   8.355,
+   -2.0
+  ],
+  [
+   11.764,
+   -1.749
+  ],
+  [
+   15.154,
+   -1.344
+  ],
+  [
+   19.053,
+   -0.398
+  ],
+  [
+   22.191,
+   1.002
+  ],
+  [
+   24.531,
+   2.948
+  ],
+  [
+   25.866,
+   5.086
+  ],
+  [
+   26.965,
+   8.451
+  ],
+  [
+   27.778,
+   11.666
+  ],
+  [
+   27.877,
+   15.097
+  ],
+  [
+   27.481,
+   18.076
+  ],
+  [
+   26.699,
+   21.584
+  ],
+  [
+   25.278,
+   24.012
+  ],
+  [
+   23.205,
+   26.203
+  ],
+  [
+   20.347,
+   27.63
+  ],
+  [
+   16.617,
+   28.003
+  ],
+  [
+   13.267,
+   27.431
+  ],
+  [
+   10.124,
+   25.93
+  ],
+  [
+   7.736,
+   24.065
+  ],
+  [
+   5.581,
+   22.875
+  ],
+  [
+   3.209,
+   21.766
+  ],
+  [
+   1.147,
+   21.851
+  ],
+  [
+   -1.323,
+   22.937
+  ],
+  [
+   -3.001,
+   24.688
+  ],
+  [
+   -4.373,
+   26.634
+  ],
+  [
+   -6.268,
+   28.628
+  ],
+  [
+   -8.433,
+   29.879
+  ],
+  [
+   -10.681,
+   30.706
+  ],
+  [
+   -13.127,
+   30.994
+  ],
+  [
+   -15.322,
+   30.811
+  ],
+  [
+   -17.912,
+   30.101
+  ],
+  [
+   -20.916,
+   29.049
+  ],
+  [
+   -23.869,
+   27.93
+  ],
+  [
+   -26.509,
+   26.523
+  ],
+  [
+   -29.488,
+   24.806
+  ],
+  [
+   -32.333,
+   22.976
+  ],
+  [
+   -34.778,
+   21.062
+  ],
+  [
+   -36.392,
+   19.339
+  ],
+  [
+   -37.621,
+   17.244
+  ],
+  [
+   -38.762,
+   15.017
+  ],
+  [
+   -39.185,
+   12.757
+  ],
+  [
+   -39.434,
+   9.461
+  ],
+  [
+   -38.991,
+   6.949
+  ],
+  [
+   -38.03,
+   4.524
+  ],
+  [
+   -36.529,
+   2.594
+  ],
+  [
+   -34.279,
+   0.865
+  ],
+  [
+   -31.862,
+   0.662
+  ],
+  [
+   -28.582,
+   1.566
+  ],
+  [
+   -25.674,
+   2.941
+  ],
+  [
+   -23.099,
+   4.277
+  ],
+  [
+   -20.673,
+   5.589
+  ],
+  [
+   -17.881,
+   6.061
+  ],
+  [
+   -15.365,
+   5.692
+  ],
+  [
+   -13.366,
+   4.887
+  ],
+  [
+   -11.658,
+   3.597
+  ],
+  [
+   -10.37,
+   2.262
+  ],
+  [
+   -8.924,
+   0.788
+  ],
+  [
+   -6.417,
+   -0.549
+  ],
+  [
+   -3.269,
+   -1.176
+  ],
+  [
+   -0.708,
+   -1.31
+  ],
+  [
+   0.854,
+   -0.989
+  ]
+ ]
+}

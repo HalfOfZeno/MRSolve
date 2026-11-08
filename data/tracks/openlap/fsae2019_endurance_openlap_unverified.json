@@ -1,0 +1,110 @@
+{
+ "name": "2019 Endurance (OpenLAP, \"Detroit\")",
+ "event": "unclear (sheet says USA/Detroit; probably FSAE Michigan 2019)",
+ "year": 2019,
+ "discipline": "endurance",
+ "closed": true,
+ "length_m": 1823.31,
+ "source": "https://github.com/caltech-fsae/OpenLap/blob/master/2019_Endurance.xlsx",
+ "licence": "GPL-3.0 (OpenLAP, M. Chalkiopoulos; caltech-fsae fork) - track sheets by the fork authors",
+ "extraction_method": "OpenLAP Shape sheet (Type, Section Length, Corner Radius) -> exact heading integration -> 1 m nodes -> closure correction",
+ "validation": {
+  "sheet_info": {
+   "Name": "2019 Endurance",
+   "Country": "USA",
+   "City": "Detroit",
+   "Type": "Permanent",
+   "Configuration": "Closed",
+   "Direction": "Forward",
+   "Mirror": "Off"
+  },
+  "sum_lengths_m": 1823.31,
+  "n_sections": 131,
+  "closure": {
+   "raw_gap_m": 520.4699669117776,
+   "raw_turn_deg": -86.09139426956132,
+   "raw_heading_error_deg": 273.9086057304387,
+   "corr_rms_1pm": 0.007152009698552307,
+   "corr_max_1pm": 0.025358506177557687,
+   "corr_equiv_radius_m": 39.434499532350266,
+   "final_gap_m": 6.453705825997108e-07,
+   "final_heading_error_deg": 5.088887490341627e-14
+  }
+ },
+ "confidence": "L",
+ "units_conversion": "none (OpenLAP shape data is in metres)",
+ "notes": "UNVERIFIED: 1823 m, radii down to 1.34 m, net turning -86 deg (does not close); the sheet ends with 127 blank rows. Excluded from stats/ensemble",
+ "fs2027_rule_check": {
+  "straight_max_80m": {
+   "value_m": 149.0253373560065,
+   "pass": false
+  },
+  "min_turn_outside_dia_9m": {
+   "value_m": 5.99969729758144,
+   "assumed_width_m": 3.0,
+   "pass": false
+  },
+  "width_min_3m": {
+   "value_m": null,
+   "pass": null,
+   "note": "width unknown for this source"
+  },
+  "slalom_spacing": {
+   "band_m": [
+    9.0,
+    15.0
+   ],
+   "value_m": null,
+   "pass": null,
+   "note": "no slalom detected",
+   "in_all_checked_pass": false
+  },
+  "lap_about_1km": {
+   "value_m": 1823.3100000000009,
+   "pass": false,
+   "note": "+-30 % of 1 km"
+  },
+  "all_checked_pass": false
+ },
+ "rule_check_note": "built under 2019-era FSAE/FS rules (FSAE: AX straights <= 60 m, END <= 77 m, width 3.5/4.5 m) - may legitimately fail FS 2027 limits",
+ "stats": {
+  "length_m": 1823.31,
+  "closed": true,
+  "pct_straight": 44.5968,
+  "pct_corner": 55.4032,
+  "n_corners": 64,
+  "n_corner_runs_all": 72,
+  "n_hairpins": 7,
+  "corners_per_km": 35.101,
+  "R_min_apex_m": 1.4998,
+  "R_p10_m": 4.2259,
+  "R_p50_m": 10.4728,
+  "R_p90_m": 24.3649,
+  "turn_abs_p50_deg": 53.1107,
+  "turn_abs_p90_deg": 140.634,
+  "n_corners_ex_slalom": 64,
+  "corners_ex_slalom_per_km": 35.101,
+  "n_tight_R_le_7p5": 21,
+  "tight_R_le_7p5_per_km": 11.5175,
+  "total_abs_turn_deg_per_km": 2596.3076,
+  "longest_straight_m": 149.0253,
+  "n_straights_ge10m": 22,
+  "straight_p50_m": 27.0046,
+  "straight_p90_m": 52.0088,
+  "n_slaloms": 0,
+  "slalom_cones_total": 0,
+  "slalom_spacing_mean_m": null,
+  "slalom_spacing_min_m": null,
+  "slalom_spacing_max_m": null,
+  "dkds_rms_1pm2": 0.048,
+  "dkds_p90_1pm2": 0.0158,
+  "dkds_p99_1pm2": 0.2251,
+  "vavg_proxyA_mps": 19.8059,
+  "vavg_proxyB_mps": 16.6699,
+  "lap_proxyB_s": 109.3771,
+  "vmax_proxyB_mps": 30.0,
+  "vmin_proxyB_mps": 4.852
+ },
+ "csv_columns": "s_m (node distance), kappa_1pm (signed curvature, + = left, segment-average i->i+1), x_m, y_m (reconstructed plan view), kappa_raw_1pm (before closure correction, closed tracks only)",
+ "excluded": true
+}

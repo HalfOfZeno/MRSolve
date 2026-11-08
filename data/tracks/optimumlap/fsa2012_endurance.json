@@ -1,0 +1,127 @@
+{
+ "name": "FS Austria 2012 Endurance",
+ "event": "Formula Student Austria (Spielberg)",
+ "year": 2012,
+ "discipline": "endurance",
+ "closed": true,
+ "length_m": 963.81,
+ "source": "/mnt/user-data/uploads/OptimumLap_Tracks/FSAE Endurance Austria 2012.OLTra",
+ "licence": "user-supplied OptimumLap track file (OptimumLap by OptimumG; track author unknown, no licence stated) - internal use",
+ "extraction_method": "OLTra binary parse (parsers/oltra.py): N segment lengths, radii, directions -> exact heading integration -> 1 m nodes -> minimum-norm curvature closure correction (heading + position)",
+ "validation": {
+  "parser_vs_stored_metadata": null,
+  "all_metadata_checks_ok": null,
+  "vms_twin": null,
+  "dir_values": [
+   -1.0,
+   0.0,
+   1.0
+  ],
+  "dir_plus_is": "left (from twin/other files)",
+  "longeststraight_note": "OptimumLap longeststraight = longest SINGLE straight segment; our longest straight merges consecutive segments",
+  "closure": {
+   "raw_gap_m": 134.9816545595996,
+   "raw_turn_deg": 276.23480275354837,
+   "raw_heading_error_deg": -83.7651972464516,
+   "corr_rms_1pm": 0.0018478498763989566,
+   "corr_max_1pm": 0.00548803880977293,
+   "corr_equiv_radius_m": 182.21445486486556,
+   "final_gap_m": 2.9076293455846883e-08,
+   "final_heading_error_deg": 3.053332494204976e-13
+  }
+ },
+ "confidence": "M",
+ "units_conversion": "none: OptimumLap stores SI metres (stored totallength = sum(lengths); lap lengths 0.79-1.42 km fit FS/FSAE courses)",
+ "notes": "",
+ "fs2027_rule_check": {
+  "straight_max_80m": {
+   "value_m": 80.98401192946062,
+   "pass": false
+  },
+  "min_turn_outside_dia_9m": {
+   "value_m": 14.26198584127983,
+   "assumed_width_m": 3.0,
+   "pass": true
+  },
+  "width_min_3m": {
+   "value_m": null,
+   "pass": null,
+   "note": "width unknown for this source"
+  },
+  "slalom_spacing": {
+   "band_m": [
+    9.0,
+    15.0
+   ],
+   "value_m": [
+    11.965106864601179,
+    14.903699895331144
+   ],
+   "pass": true,
+   "note": "apex-to-apex estimate, +-0.5 m tolerance",
+   "in_all_checked_pass": false
+  },
+  "lap_about_1km": {
+   "value_m": 963.8097222222218,
+   "pass": true,
+   "note": "+-30 % of 1 km"
+  },
+  "all_checked_pass": false
+ },
+ "rule_check_note": "built under 2012-era FSAE/FS rules (FSAE: AX straights <= 60 m, END <= 77 m, width 3.5/4.5 m) - may legitimately fail FS 2027 limits",
+ "stats": {
+  "length_m": 963.8097,
+  "closed": true,
+  "pct_straight": 29.5643,
+  "pct_corner": 70.4357,
+  "n_corners": 24,
+  "n_corner_runs_all": 25,
+  "n_hairpins": 4,
+  "corners_per_km": 24.9012,
+  "R_min_apex_m": 5.631,
+  "R_p10_m": 7.9577,
+  "R_p50_m": 18.2175,
+  "R_p90_m": 26.346,
+  "turn_abs_p50_deg": 54.8687,
+  "turn_abs_p90_deg": 166.954,
+  "n_corners_ex_slalom": 21,
+  "corners_ex_slalom_per_km": 21.7885,
+  "n_tight_R_le_7p5": 3,
+  "tight_R_le_7p5_per_km": 3.1126,
+  "total_abs_turn_deg_per_km": 2030.0418,
+  "longest_straight_m": 80.984,
+  "n_straights_ge10m": 5,
+  "straight_p50_m": 41.9917,
+  "straight_p90_m": 65.3871,
+  "n_slaloms": 1,
+  "slalom_cones_total": 3,
+  "slalom_spacing_mean_m": 13.4344,
+  "slalom_spacing_min_m": 11.9651,
+  "slalom_spacing_max_m": 14.9037,
+  "dkds_rms_1pm2": 0.0082,
+  "dkds_p90_1pm2": 0.012,
+  "dkds_p99_1pm2": 0.0346,
+  "vavg_proxyA_mps": 21.2454,
+  "vavg_proxyB_mps": 18.5472,
+  "lap_proxyB_s": 51.9651,
+  "vmax_proxyB_mps": 30.0,
+  "vmin_proxyB_mps": 9.4013
+ },
+ "csv_columns": "s_m (node distance), kappa_1pm (signed curvature, + = left, segment-average i->i+1), x_m, y_m (reconstructed plan view), kappa_raw_1pm (before closure correction, closed tracks only)",
+ "header": {
+  "version": "1.0.4",
+  "created": "9/14/2012 7:55:08 AM",
+  "modified": "9/14/2012 7:55:08 AM",
+  "guid": "dfe9ef4f-5533-483d-b783-805b65d24352",
+  "name": "FSAE Endurance Austria 2012",
+  "config": "Closed Circuit",
+  "direction": "Forward Direction",
+  "kind": "Autocross",
+  "header_extra_strings": [
+   "Austria",
+   "Spielberg"
+  ]
+ },
+ "n_segments": 339,
+ "excluded": false
+}
