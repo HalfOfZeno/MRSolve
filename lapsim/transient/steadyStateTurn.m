@@ -9,6 +9,8 @@ function [ay, N, o, x, q, converged] = steadyStateTurn(M, V, beta, delta, q0)
 % lateral acceleration is iterated to consistency. Speed is held by an
 % unmodelled force (ctrl holdSpeed flag): no engine torque, drag, rolling
 % resistance, or longitudinal load transfer in the balance (downforce stays).
+% 14 Nov 2026: the yaw moment N includes the DIFFERENTIAL's moment when the force that holds the speed is put
+% through the driven axle's diff (mmdDiffYawMoment.m, first-order superposition; zero for an open diff).
 %
 %   [ay, N, o, x, q, converged] = steadyStateTurn(M, V, beta, delta)
 %   [...] = steadyStateTurn(M, V, beta, delta, q0)   warm start from a
@@ -19,6 +21,7 @@ function [ay, N, o, x, q, converged] = steadyStateTurn(M, V, beta, delta, q0)
 %     x  : the state vector at the solution
 %     converged : false when the Newton iteration did not reach tolerance
 %                 (callers should treat the point as NaN)
+CDA0 = M.CDA; Crr0 = M.Crr;                                % the real values, for the diff's drive force (below)
 M.CDA = 0; M.Crr = 0;
 u = V * cos(beta); v = V * sin(beta);
 gear = max(1, round(lut1(M.vGrid0, M.vGridD, M.gearLUT, V)));
@@ -69,6 +72,8 @@ end
 if ~converged && norm(f .* scale) < 100 * tol, converged = true; end   % close enough for a diagram point
 ay = q(1);
 N = o.rd * M.Izz;
+% 14 Nov 2026: the speed-holding force goes through the driven axle's diff (mmdDiffYawMoment.m); 0 for an open diff
+if abs(ay) > 1e-6, N = N + mmdDiffYawMoment(M, o, V, beta, ay, CDA0, Crr0); end
 end
 
 function [f, o, x, lag] = resid(q, u, v, ctrl, M, lag0)
