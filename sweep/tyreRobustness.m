@@ -8,6 +8,10 @@ function R = tyreRobustness(cars, opts)
 %                          nominal times - a rival 3 % quicker; points are then a
 %                          RELATIVE score, meaningful for design comparison only)
 %   opts.events            default all four
+%   opts.mode              'factors' (default: MF scale factors, tp.unc) | 'physical' (8 Nov 2026: the physical box of
+%                          tires/tirePhysicalBox.m, MF refitted per sample - tireEnsemble.m); opts.box, opts.factors
+%   opts.pressure_kPa      physical mode: the setup tyre pressure (hot) all scenarios run at - sweep it to find the
+%                          pressure whose WORST case is best (the MF 6.1 sensitivities are part of the box)
 %
 %   R.table     one row per design x scenario: points, event times, understeer
 %               balance (mean GGV balance_indicator 10-20 m/s; >0 = understeer)
@@ -22,7 +26,9 @@ function R = tyreRobustness(cars, opts)
 if nargin < 2 || isempty(opts), opts = struct(); end
 if isstruct(cars), cars = {'design', cars}; end
 nD = size(cars, 1);
-E = tireEnsemble(cars{1, 2}.tires, struct('nLHS', getfield_or(opts, 'nLHS', 8), 'seed', getfield_or(opts, 'seed', 1)));
+eo = struct('nLHS', getfield_or(opts, 'nLHS', 8), 'seed', getfield_or(opts, 'seed', 1), 'mode', getfield_or(opts, 'mode', 'factors'));
+for f = {'box', 'pressure_kPa', 'factors'}, if isfield(opts, f{1}), eo.(f{1}) = opts.(f{1}); end, end
+E = tireEnsemble(cars{1, 2}.tires, eo);
 bench = getfield_or(opts, 'bench', []);
 if isempty(bench), bench = benchFromCar(cars{1, 2}); end
 rows = {};

@@ -13,6 +13,7 @@ function u = tractionUtil(veh, V)
 %     .utilLaunchDriver 0.85  clutch-and-throttle launch by the driver
 %     .utilLaunch   0.97  launch control (rpm hold + slip target)
 %     .launchEnd_mps  8   speed below which the launch values apply
+%     .model     'physics' (default since 8 Nov 2026, TC on: tcQssUtil.m) | 'constant' (the values above)
 %                          (end of the clutch-slip / first-gear phase)
 % The values are ENGINEERING ESTIMATES (PLACEHOLDER) until logged: a
 % slip-controlled tyre sits on its mu-slip peak; a driver oscillates around
@@ -29,6 +30,15 @@ pw = getfield_or(car, 'powertrain', struct());
 ctl = getfield_or(pw, 'control', []);
 if isempty(ctl), return; end
 tc = getfield_or(ctl, 'tc', true); lc = getfield_or(ctl, 'launch', true);
+% 8 Nov 2026: with TC on, the 'physics' model (default) derives the utilisation from the ECU's latency, cut
+% granularity and the tyre's slip curve (powertrain/control/tcQssUtil.m); .model = 'constant' keeps the constants
+if tc && strcmpi(getfield_or(ctl, 'model', 'physics'), 'physics')
+    u = tcQssUtil(veh, V);
+    if ~lc                                                % no launch control: the driver launches (clutch + throttle)
+        u(V < getfield_or(ctl, 'launchEnd_mps', 8)) = getfield_or(ctl, 'utilLaunchDriver', 0.85);
+    end
+    return
+end
 uRun = ternary(tc, getfield_or(ctl, 'utilTC', 0.97), getfield_or(ctl, 'utilDriver', 0.90));
 uL = ternary(lc, getfield_or(ctl, 'utilLaunch', 0.97), getfield_or(ctl, 'utilLaunchDriver', 0.85));
 vL = getfield_or(ctl, 'launchEnd_mps', 8);

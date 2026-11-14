@@ -15,7 +15,15 @@ cfg = coder.config('mex');
 cfg.GenerateReport = false;
 cfg.IntegrityChecks = false;
 cfg.ResponsivenessChecks = false;
-args = {zeros(M.nStates, 1), zeros(1, 7), coder.typeof(M), 0.002};
+% 8 Nov 2026: the random-road tables (vd/road/roadProfilePSD.m) are variable-length rows, so one MEX serves the
+% flat road (2-point tables) and any profile length; everything else keeps the example's fixed size
+T = coder.typeof(M);
+for f = {'roadZL', 'roadZR', 'roadSL', 'roadSR'}
+    T.Fields.(f{1}) = coder.typeof(0, [1 Inf], [0 1]);
+end
+% 14 Nov 2026: the state vector is variable-length too, so the same MEX serves the 28-state car and the 36-state car
+% (car.transient.unsprungDof = true, needed for road input); a fixed size made the 36-state car fall back to MATLAB
+args = {coder.typeof(0, [Inf 1], [1 0]), zeros(1, 7), T, 0.002};
 fprintf('Building transientStep_mex (MATLAB Coder)...\n');
 codegen('transientStep', '-config', cfg, '-args', args, '-d', fullfile(tempdir, 'transient_codegen'), '-o', fullfile(here, 'transientStep_mex'));
 clear transientStep_mex

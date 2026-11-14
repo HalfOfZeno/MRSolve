@@ -83,7 +83,21 @@ dl.shift_cut_s = 0.08;           % s of engine torque cut per gearshift (transie
 % ramp-angle-set's quoted TBR once the team picks one, and revisit (a)
 % above if accel/decel asymmetry turns out to matter for corner-exit
 % behavior.
-dl.diff_type              = 'lsd';  % 'open' | 'locked' | 'lsd' -- Drexler LSD (gear/ramp type), see note above
-dl.diff_torque_bias_ratio = 3.0;    % Drexler ramp-angle-dependent, typically ~2-4; placeholder pending ramp-angle spec
+dl.diff_type              = 'lsd';  % 'open' | 'locked' | 'lsd' | 'clutchpack' -- see the 8 Nov 2026 note below
+dl.diff_torque_bias_ratio = 3.0;    % 'lsd' only: Drexler ramp-angle-dependent, typically ~2-4; placeholder pending ramp-angle spec
+
+%% 8 Nov 2026 - clutch-pack (Salisbury / ramp) LSD model
+% CORRECTION to the 2026-09-22 note above: the Drexler M-Diff Formula Student is a PLATE (clutch-pack) differential
+% with ramp angles set separately for acceleration and deceleration and an adjustable spring preload (Drexler's own
+% product text: "locking values can be adjusted individually ... separately for acceleration and deceleration",
+% "adjustable spring preload"). diff_type = 'clutchpack' models exactly that (powertrain/driveline/lsdParams.m):
+%   dT_max = Tpre + S(ramp) |Tin|,  S(sigma) = rampGain cot(sigma) (Gadola et al. 2021 eq 28 / 39)
+% in BOTH solvers: the 7-DOF (stick / slip of the packs, transientDerivs.m) and the QSS (the diff STATE and its yaw
+% moment at every (V, ay, ax), lsdQssAxle.m). Defaults: drive 45 deg / coast 60 deg ramps, 35 N m preload, rampGain
+% 0.42 (Gadola's TB 2.45 at 45 deg) - PLACEHOLDERS until Drexler's ramp set / plate stack / measured breakaway torque
+% are known; the optimiser's range is lsdSearchSpace.m. 'lsd' (TBR) stays the default until the MATLAB verification
+% in VERIFY.md has run; then switch: dl.diff_type = 'clutchpack'.
+dl.lsd = struct('rampDrive_deg', 45, 'rampCoast_deg', 60, 'preload_Nm', 35);   % the rest: lsdParams defaults
+dl.cutKeepsFriction = false;        % true: an ignition-cut cylinder keeps its friction / pumping torque (transient model)
 
 end

@@ -31,6 +31,9 @@ function res = maneuverSim(car, man, opts)
 %   each tyre), res.utilFront / utilRear (load-weighted axle utilisation),
 %   res.M (the model), res.man, res.completed, res.spun (|beta| > 30 deg), res.FzLink (4 x n, the force the suspension
 %   puts on each wheel = on the chassis, N), res.zu (4 x n unsprung heave, m; zeros on the 28-state model)
+%   res.tcCut / res.tcSlip (1 x n): the ECU's realised ignition cut and its slip estimate (8 Nov 2026,
+%   powertrain/control/ecuTractionControl.m; car.powertrain.control - TC / LC off when absent: the driver's own slip
+%   limiter acts instead, as before)
 if nargin < 3 || isempty(opts), opts = struct(); end
 dt = getfield_or(opts, 'dt', 0.002);
 logDt = getfield_or(opts, 'log_dt', 0.005);
@@ -67,11 +70,16 @@ gear = max(1, round(lut1(M.vGrid0, M.vGridD, M.gearLUT, max(V0, 0.3))));
 delta = 0; dFilt = 0; thr = 0; brk = 0; intV = 0; intE = 0; cutTimer = 0;
 idx = 1; sC = 0; kPrev = zeros(1, 4); aPrev = zeros(1, 4); FzPrev = M.Ws + M.Wu; FxPrev = 0; aFf = 0; thrLim = 1; brkLim = 1; steerSat = 0; eLat = 0;
 if V0 < 2, thrLim = 0.6; end                              % standing start: feed the throttle in
+% ECU traction / launch control (8 Nov 2026): with TC on the driver trusts it - no driver slip limiter on the
+% driven wheels - and with launch control on a standing start is flat out from the first instant
+E = ecuParams(getfield_or(getfield_or(car, 'powertrain', struct()), 'control', []));
+ecu = ecuInit(E, M, dt);
+if E.launch && V0 < 2, thrLim = 1; end
 
 nLogMax = ceil(tEnd / logDt) + 2;
 L = struct();
 fld1 = {'t', 'X', 'Y', 'psi', 'u', 'v', 'r', 'beta_deg', 'phi_deg', 'theta_deg', 'z', 'delta_deg', 'e_lat', 's', ...
-        'gear', 'throttle', 'brake', 'rpm', 'ax', 'ay', 'V', 'Vt', 'thrLim', 'brkLim'};
+        'gear', 'throttle', 'brake', 'rpm', 'ax', 'ay', 'V', 'Vt', 'thrLim', 'brkLim', 'tcCut', 'tcSlip'};
 for k = 1:numel(fld1), L.(fld1{k}) = nan(1, nLogMax); end
 fld4 = {'alpha_deg', 'kappa', 'camber_deg', 'travel_mm', 'Fx', 'Fy', 'Fz', 'toe_deg', 'Fsusp', 'tyreT_C', 'FzLink', 'zu'};   % FzLink / zu: 4 Nov 2026 (36-state unsprung model, kerb strikes)
 for k = 1:numel(fld4), L.(fld4{k}) = nan(4, nLogMax); end
@@ -130,7 +138,11 @@ while t < tEnd - 1e-9
     end
     thr = min(max(thr, 0), 1); brk = min(max(brk, 0), 1);
     if M.driveRear, kd = kPrev(3:4); else, kd = kPrev(1:2); end
-    if max(kd) > 1.15 * kappaPk, thrLim = max(thrLim - 4 * dt, 0.05); elseif max(kd) < 0.9 * kappaPk, thrLim = min(thrLim + 2 * dt, 1); end
+    if ~E.tc
+        if max(kd) > 1.15 * kappaPk, thrLim = max(thrLim - 4 * dt, 0.05); elseif max(kd) < 0.9 * kappaPk, thrLim = min(thrLim + 2 * dt, 1); end
+    else
+        thrLim = min(thrLim + 2 * dt, 1);                 % TC on: the driver still feeds a standing start in, then trusts the ECU
+    end
     if min(kPrev) < -1.15 * kappaPk, brkLim = max(brkLim - 4 * dt, 0.1); elseif min(kPrev) > -0.9 * kappaPk, brkLim = min(brkLim + 2 * dt, 1); end
     thr = min(thr, thrLim); brk = min(brk, brkLim);
     % ---- gear ----
@@ -144,6 +156,8 @@ while t < tEnd - 1e-9
         end
     end
     cut = double(cutTimer > 0); cutTimer = cutTimer - dt;
+    [cutTC, ecu] = ecuTractionControl(ecu, x, gear, thr, M);
+    cut = max(cut, cutTC);                                % the engine takes the larger of the shift and TC cuts
     ctrl = [delta thr brk gear cut FxPrev 0];
     [x, o] = step(x, ctrl, M, dt);
     kPrev = o.kappaSS; aPrev = o.alpha_deg; FxPrev = o.FxTot; FzPrev = o.Fz;
@@ -157,7 +171,7 @@ while t < tEnd - 1e-9
         L.delta_deg(nLog) = rad2deg(delta); L.e_lat(nLog) = eLat; L.s(nLog) = sQ;
         L.gear(nLog) = gear; L.throttle(nLog) = thr; L.brake(nLog) = brk; L.rpm(nLog) = o.rpm;
         L.ax(nLog) = o.ax; L.ay(nLog) = o.ay; L.V(nLog) = o.V; L.Vt(nLog) = Vt;
-        L.thrLim(nLog) = thrLim; L.brkLim(nLog) = brkLim;
+        L.thrLim(nLog) = thrLim; L.brkLim(nLog) = brkLim; L.tcCut(nLog) = cutTC; L.tcSlip(nLog) = ecu.slip;
         L.alpha_deg(:, nLog) = o.alpha_deg(:); L.kappa(:, nLog) = o.kappa(:); L.camber_deg(:, nLog) = o.camber_deg(:);
         L.travel_mm(:, nLog) = o.travel_mm(:); L.Fx(:, nLog) = o.Fx(:); L.Fy(:, nLog) = o.Fy(:); L.Fz(:, nLog) = o.Fz(:);
         L.toe_deg(:, nLog) = o.toe_deg(:); L.Fsusp(:, nLog) = o.Fsusp(:); L.tyreT_C(:, nLog) = o.tyreT_C(:);

@@ -52,8 +52,16 @@ function [xdot, out] = transientDerivs(x, ctrl, M)
 %               inertia reflected through the differential as a coupled
 %               2 x 2 mass matrix on the driven axle (not while launching)
 %   driveline   engine torque table (WOT / closed) at the wheel-speed rpm, clutch
-%               slipping at the launch rpm in 1st gear, limited-slip torque bias
-%               toward the slower wheel, best-gear-at-speed with a shift torque cut
+%               slipping at the launch rpm in 1st gear, best-gear-at-speed with a
+%               shift torque cut; ctrl(5) is an ignition-cut FRACTION (shift cut
+%               and ECU traction / launch control, powertrain/control/)
+%   diff        (8 Nov 2026) clutch-pack law dT_max = Tpre + S(ramp) |Tin|
+%               (lsdParams.m, Gadola et al. 2021 eq 28-32): stuck while the
+%               torque that holds both shafts at one speed fits (static mu),
+%               else slipping with the capacity (dynamic mu) to the slower shaft
+%   road        cosine bumps (car.transient.road) plus an optional ISO 8608
+%               two-track random profile (car.transient.roadPSD, 36-state only)
+%   UNITS       SI throughout (m, s, N, N m, rad); angles in out.* in deg
 g = M.g;
 psi = x(3); u = x(4); v = x(5); r = x(6);
 z = x(7); phi = x(8); th = x(9); zd = x(10); phd = x(11); thd = x(12);
@@ -141,6 +149,18 @@ if uDof
         dzdd = -0.5 * M.roadH(kb) * pi / M.roadR(kb) * sin(pi * dd / M.roadR(kb));
         zrd = zrd + on .* dzdd .* (dxw .* Vgx + dyw .* Vgy) ./ max(dd, 1e-6);
     end
+    if M.roadPsdOn > 0.5
+        % random two-track road (vd/road/roadProfilePSD.m): along-road coordinate xi, lateral eta (left +); the
+        % wheel reads the left / right track profile, blended linearly across the track; periodic in roadLen
+        cpr = cos(M.roadPsi); spr = sin(M.roadPsi);
+        xiR = (Xw - M.roadX0) * cpr + (Yw - M.roadY0) * spr;
+        etaR = -(Xw - M.roadX0) * spr + (Yw - M.roadY0) * cpr;
+        xm = mod(xiR, M.roadLen);
+        wl = min(max(0.5 + etaR / M.roadTrack, 0), 1);
+        zr = zr + wl .* lut1(0, M.roadDx, M.roadZL, xm) + (1 - wl) .* lut1(0, M.roadDx, M.roadZR, xm);
+        slope = wl .* lut1(0, M.roadDx, M.roadSL, xm) + (1 - wl) .* lut1(0, M.roadDx, M.roadSR, xm);
+        zrd = zrd + slope .* (Vgx * cpr + Vgy * spr);
+    end
     FzRaw = M.Wu + M.Ws + M.kt .* (zr - zu) + M.ct .* (zrd - zud);
     Fz = max(FzRaw, 0);
     lift = [0 0 0 0];
@@ -150,6 +170,7 @@ else
     FzRaw = M.Wu + FzLink;
     Fz = max(FzRaw, 0);
     lift = min(FzRaw, 0);                                   % < 0 on a lifted wheel: the body loses that much support
+    zr = [0 0 0 0];                                         % (no road input on the rigid-unsprung model)
     Fbody = Fsusp + lift;                                   % force each corner applies to the sprung mass
     zudd = [0 0 0 0];
 end
@@ -228,13 +249,31 @@ if launching, rpm = M.launchRpm; else, rpm = max(min(rpmWheel, M.redline + 400),
 Twot = lut1(M.rpmGrid0, M.rpmGridD, M.Twot, rpm);
 Tcl  = lut1(M.rpmGrid0, M.rpmGridD, M.Tclosed, rpm);
 if launching, Tcl = 0; end
+% ignition cut fraction cut in [0, 1] (gear-shift cut and the ECU's traction / launch control, max of the requests)
 Te = (thr * Twot + (1 - thr) * Tcl) * (1 - cut);
+if M.cutFriction > 0.5, Te = Te + cut * Tcl; end                 % cut cylinders still pump and rub
 if hold, Te = 0; end
-Tax = Te * ratio * M.eta;
-dOm = om(i1) - om(i2);
-Tlock = 0.5 * M.lockFrac * abs(Tax) * tanh(dOm / 0.5);
-Tdrive(i1) = Tax/2 - Tlock; Tdrive(i2) = Tax/2 + Tlock;
+Tax = Te * ratio * M.eta;                                         % carrier input torque
 Tbr = brk * M.TbrakeMax .* tanh(om / 0.2);
+% ---- differential: clutch-pack locking law (lsdParams.m; Gadola et al. 2021 eq 28-32, Guiggiani eq 3.127) ----
+% The shafts get Tax/2 -/+ Tc; Tc is the torque the clutch packs move from wheel i1 to wheel i2. Locked (stuck)
+% while the torque that keeps the two shafts at one speed fits inside the capacity: Tc_stop removes any residual
+% speed difference over the horizon M.lsdHorizon (an algebraic stick force, not a stiff regularisation); slipping
+% otherwise, with |2 Tc| = the capacity and the torque going to the slower shaft.
+dOm = om(i1) - om(i2);
+rampD = M.lsdSd * max(Tax, 0) + M.lsdSc * max(-Tax, 0);
+rampS = M.lsdSdS * max(Tax, 0) + M.lsdScS * max(-Tax, 0);
+if M.lsdPreMax > 0.5
+    capD = max(M.lsdTpre, rampD); capS = max(M.lsdTpreS, rampS);
+else
+    capD = M.lsdTpre + rampD; capS = M.lsdTpreS + rampS;
+end
+cap = capD + (capS - capD) * max(1 - abs(dOm) / M.lsdOmStick, 0);   % static coefficient near zero slip
+Q = Tbr + Fx * M.R;                                               % torques the brakes and the road take off each wheel
+I1 = M.Iw(i1); I2 = M.Iw(i2);
+Tstop = ((0.5 * Tax - Q(i1)) / I1 - (0.5 * Tax - Q(i2)) / I2 + dOm / M.lsdHorizon) / (1 / I1 + 1 / I2);
+Tc = min(max(Tstop, -0.5 * cap), 0.5 * cap);                      % cap bounds the DIFFERENCE 2 Tc
+Tdrive(i1) = 0.5 * Tax - Tc; Tdrive(i2) = 0.5 * Tax + Tc;
 Ttot = Tdrive - Tbr - Fx * M.R;
 omd = Ttot ./ M.Iw;
 % engine inertia through the differential: the two driven wheels share the
@@ -265,7 +304,8 @@ if nargout > 1
         'kappaSS', kappaSS, 'camber_deg', gam, 'toe_deg', toe, 'delta_deg', dlt * 180/pi, 'travel_mm', trvMm, 'Fsusp', Fsusp, ...
         'lift', lift, 'ax', ax, 'ay', ay, 'rpm', rpm, 'Te', Te, 'Tdrive', Tdrive, 'Tbrake', Tbr, 'Fdown', Fdown, 'Fdrag', Fdrag, ...
         'hRC', [hRCF hRCR], 'muy', tdiag.muy, 'mux', tdiag.mux, 'beta_deg', atan2(v, uP) * 180/pi, 'V', hypot(u, v), 'FxTot', FxTot, ...
-        'ud', ud, 'vd', vd, 'rd', rd, 'zdd', zdd, 'phidd', phidd, 'thdd', thdd, 'tyreT_C', Tt, 'gripT', gripT, 'zu', zu, 'FzLink', FzLink);
+        'ud', ud, 'vd', vd, 'rd', rd, 'zdd', zdd, 'phidd', phidd, 'thdd', thdd, 'tyreT_C', Tt, 'gripT', gripT, 'zu', zu, 'FzLink', FzLink, ...
+        'zr', zr, 'TlsdTransfer', Tc, 'cut', cut);
 end
 end
 

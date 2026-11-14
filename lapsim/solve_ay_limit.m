@@ -12,6 +12,7 @@ function [ay_max, d] = solve_ay_limit(veh, V)
 %       d.front_limited : true where the FRONT axle saturates first
 %           (limit understeer); false = rear saturates first (oversteer)
 %       d.Fz_FL/FR/RL/RR : tire loads at ay_max [N]
+%       d.diffMz_Nm : the differential's yaw moment at ay_max [N m] (> 0 into the turn; 0 with the capacity model)
 %
 % PHYSICS (added 2026-09-24, solver code review finding L2). In steady
 % cornering the yaw moments about the CG must balance, which FIXES how the
@@ -45,6 +46,19 @@ layout = upper(veh.drive_layout);
 
 sz = size(V);
 V = V(:)';
+% differential (8 Nov 2026): the kinematic model (lsdQssAxle.m) splits the drag-holding force between the driven
+% wheels by the diff STATE at this speed and ay, each wheel's lateral capacity shrinks by its OWN longitudinal force,
+% and the diff yaw moment shifts the yaw-balanced lateral shares (preload / coast locking -> turn-in / mid-corner
+% understeer, Gadola et al. 2021; Heissing & Ersoy 2011 sec 3.2.2.2). Default for diff_type 'clutchpack'.
+dtp = veh.driveline.diff_type;
+if strcmpi(dtp, 'clutchpack'), mdl = 'kinematic'; else, mdl = 'capacity'; end
+useKin = strcmpi(getfield_or(veh.driveline, 'qssDiffModel', mdl), 'kinematic');
+if useKin
+    if strcmp(layout, 'AWD'), error('solve_ay_limit:kinAWD', 'The kinematic diff model covers one driven axle (RWD / FWD).'); end
+    Ldiff = lsdFromDriveline(veh.driveline, veh.wheel_radius); shp = lsdSlipShape(tp);
+    if strcmp(layout, 'RWD'), tDr = veh.track_rear; else, tDr = veh.track_front; end
+end
+diffMz = zeros(size(V));
 [Fdown, Fdrag, ~, cop] = aero_converged(veh, V, 0);   % at the ride heights the downforce gives (14 Oct 2026)
 veh.aero.CoP_front_frac = cop;                           % per speed, for four_corner_loads and camber_to_ground
 Fres = Fdrag + Crr .* (m*g + Fdown);
@@ -66,11 +80,12 @@ ay_max = lo;
 [~, Fyf, Fyr, FL, FR, RL, RR] = feasible(ay_max);
 d.Fy_front_cap = reshape(Fyf, sz);
 d.Fy_rear_cap  = reshape(Fyr, sz);
-slackF = Fyf ./ max(m * ay_max * w, eps);
-slackR = Fyr ./ max(m * ay_max * (1 - w), eps);
+slackF = Fyf ./ max(m * ay_max * w - diffMz / veh.wheelbase, eps);         % diffMz = 0 unless the kinematic diff model
+slackR = Fyr ./ max(m * ay_max * (1 - w) + diffMz / veh.wheelbase, eps);
 d.front_limited = reshape(slackF <= slackR, sz);
 d.Fz_FL = reshape(FL, sz); d.Fz_FR = reshape(FR, sz);
 d.Fz_RL = reshape(RL, sz); d.Fz_RR = reshape(RR, sz);
+d.diffMz_Nm = reshape(diffMz, sz);                        % kinematic diff model: yaw moment at ay_max (> 0 into the turn)
 ay_max = reshape(ay_max, sz);
 
     function [ok, Fyf, Fyr, FL, FR, RL, RR] = feasible(ay)
@@ -82,6 +97,19 @@ ay_max = reshape(ay_max, sz);
         [yRR, xRR] = tire_peak_forces(RR, tp, cRR);
         Fyf = yFL + yFR;
         Fyr = yRL + yRR;
+        if useKin
+            if strcmp(layout, 'RWD')
+                D = lsdQssAxle(xRL, xRR, RL, RR, Fres, V, ay, tDr, Ldiff, shp);
+                Fyr = yRL .* ellipseLeft(abs(D.FA) ./ max(xRL, eps), nE) + yRR .* ellipseLeft(abs(D.FB) ./ max(xRR, eps), nE);
+            else
+                D = lsdQssAxle(xFL, xFR, FL, FR, Fres, V, ay, tDr, Ldiff, shp);
+                Fyf = yFL .* ellipseLeft(abs(D.FA) ./ max(xFL, eps), nE) + yFR .* ellipseLeft(abs(D.FB) ./ max(xFR, eps), nE);
+            end
+            Mz = D.Mz; diffMz = Mz;
+            L_ = veh.wheelbase;
+            ok = (Fyf >= m .* ay .* w - Mz ./ L_) & (Fyr >= m .* ay .* (1 - w) + Mz ./ L_) & ~over & (D.Fcap >= Fres);
+            return
+        end
         dt  = veh.driveline.diff_type;
         tbr = veh.driveline.diff_torque_bias_ratio;
         switch layout

@@ -124,7 +124,7 @@ tMax = getfield_or(opts, 'maxTimeFactor', 2.5) * qss.lap_time + 5;
 nLogMax = ceil(tMax / logDt) + 2;
 L = struct();
 fld1 = {'t', 'X', 'Y', 'psi', 'u', 'v', 'r', 'beta_deg', 'phi_deg', 'theta_deg', 'z', 'delta_deg', 'e_lat', 's', ...
-        'gear', 'throttle', 'brake', 'rpm', 'ax', 'ay', 'V', 'thrLim', 'brkLim', 'steerSat', 'Vt'};
+        'gear', 'throttle', 'brake', 'rpm', 'ax', 'ay', 'V', 'thrLim', 'brkLim', 'steerSat', 'Vt', 'tcCut', 'tcSlip'};
 for k = 1:numel(fld1), L.(fld1{k}) = nan(1, nLogMax); end
 fld4 = {'alpha_deg', 'kappa', 'camber_deg', 'travel_mm', 'Fx', 'Fy', 'Fz', 'toe_deg', 'tyreT_C', 'FzLink', 'zu'};   % FzLink / zu: 4 Nov 2026 (36-state unsprung model, as maneuverSim.m)
 for k = 1:numel(fld4), L.(fld4{k}) = nan(4, nLogMax); end
@@ -134,6 +134,11 @@ idx = 1; sC = 0; lapDone = false; t = 0; tTimingStart = NaN; offTrack = false; e
 timingStart = 0; if ~closed && isfield(track, 'timing_start_s') && ~isempty(track.timing_start_s), timingStart = track.timing_start_s; end
 nSteps = 0; lastProg = 0; kPrev = zeros(1, 4); idxPrev = 1; FxPrev = 0; intE = 0; steerSat = 0; thrLim = 1; brkLim = 1; aPrev = zeros(1, 4); FzPrev = M.Ws + M.Wu; aFf = 0;
 if ~closed, thrLim = 0.6; end                            % standing start: the driver feeds the throttle in rather than dumping it
+% ECU traction / launch control (8 Nov 2026, powertrain/control/): with TC on the driver trusts it (no driver slip
+% limiter on the driven wheels); with launch control a standing start is flat out from the first instant
+E = ecuParams(getfield_or(getfield_or(car, 'powertrain', struct()), 'control', []));
+ecu = ecuInit(E, M, dt);
+if E.launch && ~closed, thrLim = 1; end
 % front peak slip angle of the tyre model at a typical corner load (deg)
 alphaPk = peakSlipAngle(M.tp, 0.5 * (M.Ws(1) + M.Wu(1)) * 1.6) + 0.5;
 kappaPk = peakSlipRatio(M.tp, (M.Ws(3) + M.Wu(3)) * 1.3);       % rear tyre's peak slip ratio under squat
@@ -183,7 +188,11 @@ while ~lapDone && t < tMax
     thr = min(max(thr, 0), 1); brk = min(max(brk, 0), 1);
     % traction / lock control: persistent limiters driven by the slip ratios
     if M.driveRear, kd = kPrev(3:4); else, kd = kPrev(1:2); end
-    if max(kd) > 1.15 * kappaPk, thrLim = max(thrLim - 4 * dt, 0.05); elseif max(kd) < 0.9 * kappaPk, thrLim = min(thrLim + 2 * dt, 1); end
+    if ~E.tc
+        if max(kd) > 1.15 * kappaPk, thrLim = max(thrLim - 4 * dt, 0.05); elseif max(kd) < 0.9 * kappaPk, thrLim = min(thrLim + 2 * dt, 1); end
+    else
+        thrLim = min(thrLim + 2 * dt, 1);                 % TC on: the driver still feeds a standing start in, then trusts the ECU
+    end
     if min(kPrev) < -1.15 * kappaPk, brkLim = max(brkLim - 4 * dt, 0.1); elseif min(kPrev) > -0.9 * kappaPk, brkLim = min(brkLim + 2 * dt, 1); end
     % oversteer reflex: lift when the sideslip grows
     betaNow = atan2(x(5), max(x(4), 1));
@@ -201,6 +210,8 @@ while ~lapDone && t < tMax
         end
     end
     cut = double(cutTimer > 0); cutTimer = cutTimer - dt;
+    [cutTC, ecu] = ecuTractionControl(ecu, x, gear, thr, M);
+    cut = max(cut, cutTC);                                % the engine takes the larger of the shift and TC cuts
     ctrl = [delta thr brk gear cut FxPrev 0];
     % ---- RK4 ----
     [x, o] = step(x, ctrl, M, dt);
@@ -216,6 +227,7 @@ while ~lapDone && t < tMax
         L.gear(nLog) = gear; L.throttle(nLog) = thr; L.brake(nLog) = brk; L.rpm(nLog) = o.rpm;
         L.ax(nLog) = o.ax; L.ay(nLog) = o.ay; L.V(nLog) = o.V;
         L.thrLim(nLog) = thrLim; L.brkLim(nLog) = brkLim; L.steerSat(nLog) = steerSat; L.Vt(nLog) = Vt;
+        L.tcCut(nLog) = cutTC; L.tcSlip(nLog) = ecu.slip;
         L.alpha_deg(:, nLog) = o.alpha_deg(:); L.kappa(:, nLog) = o.kappa(:); L.camber_deg(:, nLog) = o.camber_deg(:);
         L.travel_mm(:, nLog) = o.travel_mm(:); L.Fx(:, nLog) = o.Fx(:); L.Fy(:, nLog) = o.Fy(:); L.Fz(:, nLog) = o.Fz(:);
         L.toe_deg(:, nLog) = o.toe_deg(:); L.tyreT_C(:, nLog) = o.tyreT_C(:);
@@ -263,7 +275,7 @@ summ = struct('usedMex', M.useMex, 'maxYawRate_degps', rad2deg(max(abs(L.r))), '
     'speedMargin', margin, 'thermalOn', M.thermalOn > 0.5, 'tyreTopt_C', M.tyreTopt, ...
     'driverPreviewTime_s', prevT, 'driverReactionDelay_s', reactT, 'driverSteerRateMax_degps', hwRate, ...
     'driverRoadWheelRateLimit_degps', rad2deg(M.maxSteerRate), 'driverSkill', getfield_or(drv, 'skill', 1), ...
-    'tyreTmax_C', max(L.tyreT_C(:)), 'tyreTend_C', L.tyreT_C(:, end).');
+    'tyreTmax_C', max(L.tyreT_C(:)), 'tyreTend_C', L.tyreT_C(:, end).', 'tractionControl', E.tc, 'launchControl', E.launch);
 L.summary = summ;
 L.M = struct('thermalOn', M.thermalOn, 'tyreTopt', M.tyreTopt, 'unsprungDof', M.unsprungDof, 'roadN', M.roadN);   % the model fields the trace / wheel-hop viz need (not the whole M: keeps results small)
 res.transient = L;

@@ -366,6 +366,10 @@ E = [E; {
     'powertrain.driveline.shift_cut_s',              0.05, 'ledger candidate 2026-10-25: team (user, 25 Oct 2026)'
     'powertrain.driveline.diff_type',                'lsd', 'carDefault: driveline_params_default'
     'powertrain.driveline.diff_torque_bias_ratio',   2.5, 'ledger candidate 2026-10-25: Drexler M-Diff Formula Student'
+    'powertrain.driveline.lsd.rampDrive_deg',        45, 'carDefault: driveline_params_default (8 Nov 2026 clutch-pack LSD; PLACEHOLDER until Drexler ramp set known)'
+    'powertrain.driveline.lsd.rampCoast_deg',        60, 'carDefault: driveline_params_default (8 Nov 2026 clutch-pack LSD; PLACEHOLDER)'
+    'powertrain.driveline.lsd.preload_Nm',           35, 'carDefault: driveline_params_default (8 Nov 2026 clutch-pack LSD; PLACEHOLDER, measure breakaway torque)'
+    'powertrain.driveline.cutKeepsFriction',         false, 'carDefault: driveline_params_default (8 Nov 2026 ignition-cut model)'
     'powertrain.driveline.frontSprocketTeeth',       13, T.cd
     'powertrain.driveline.rearSprocketTeeth',        52, T.cd
     'powertrain.driveline.chainPitch_mm',            15.875, 'ledger confirmed 2026-10-25: team (user, 25 Oct 2026)'

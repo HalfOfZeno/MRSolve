@@ -18,6 +18,10 @@ function M = transientBuildModel(car, veh)
 %                 and longitudinal slip relaxation states per wheel, optional
 %                 bulk-temperature state per wheel (grip vs temperature),
 %                 linear elastokinematic compliance (toe / camber vs force)
+%   diff        : (8 Nov 2026) clutch-pack locking law for every diff_type, M.lsd* (lsdFromDriveline.m)
+%   road        : cosine bumps (car.transient.road) and an optional ISO 8608 random two-track profile
+%                 (car.transient.roadPSD from vd/road/roadProfilePSD.m; needs car.transient.unsprungDof)
+%   tyre p      : MF 6.1 pressure terms live in tireForces.m; the radial rate scales with pfz1 here
 %   suspension  : wheel rate from the motion-ratio curve, Ohlins damper
 %                 force curve at the wheel, ARB roll stiffness, static
 %                 preload; camber/toe from the corner sweeps; geometric
@@ -145,12 +149,21 @@ M.nGears = dl.n_gears;
 M.ratio = arrayfun(@(k) gear_total_ratio(k, dl), 1:dl.n_gears);
 M.eta = dl.driveline_efficiency;
 M.Ie = getfield_or(dl, 'crank_inertia_kgm2', 0);
-M.TBR = dl.diff_torque_bias_ratio;
-switch lower(dl.diff_type)
-    case 'open',   M.lockFrac = 0;
-    case 'locked', M.lockFrac = 0.98;
-    otherwise,     M.lockFrac = (M.TBR - 1) / (M.TBR + 1);   % fraction of axle torque that can be biased
-end
+M.TBR = getfield_or(dl, 'diff_torque_bias_ratio', NaN);
+% differential (8 Nov 2026): every diff_type in the clutch-pack form dT_max = Tpre + S |Tin|
+% (powertrain/driveline/lsdFromDriveline.m, lsdParams.m; DESIGN.md sec 1.3). 'open' = 0, 'locked' = a spool
+% (finite 1e7 N m cap), 'lsd' = the legacy TBR with S = (TBR-1)/(TBR+1) both ways (same magnitude as the old
+% tanh law's lockFrac), 'clutchpack' = ramp angles / preload / friction (car.powertrain.driveline.lsd).
+Ld = lsdFromDriveline(dl, M.R);
+M.lsdSd = Ld.Sd; M.lsdSc = Ld.Sc; M.lsdSdS = Ld.SdS; M.lsdScS = Ld.ScS;   % dynamic / static locking fractions [-]
+M.lsdTpre = Ld.Tpre; M.lsdTpreS = Ld.TpreS;                               % dynamic / static preload torque [N m]
+M.lsdPreMax = Ld.preloadMax;                                               % 1: dT = max(Tpre, S Tin), 0: additive
+M.lsdOmStick = Ld.omStick_radps;                                           % rad/s: static coefficient below this slip
+M.lsdHorizon = Ld.lockHorizon_s;                                           % s: a stuck diff removes residual slip over this time
+M.lockFrac = Ld.Sd;                                                        % kept for readers of the old field (info only)
+% ignition cut (8 Nov 2026): 1 = a cut cylinder keeps its friction / pumping torque (Te = (1-f) Te_fired + f Tclosed);
+% 0 (default, the QSS convention) = the cut fraction scales the fired torque only
+M.cutFriction = double(getfield_or(dl, 'cutKeepsFriction', false));
 M.driveFront = strcmpi(veh.drive_layout, 'FWD') || strcmpi(veh.drive_layout, 'AWD');
 M.driveRear  = strcmpi(veh.drive_layout, 'RWD') || strcmpi(veh.drive_layout, 'AWD');
 % best gear vs speed (same rule the QSS uses)
@@ -215,12 +228,32 @@ M.nStates = 28;
 tr = getfield_or(car, 'transient', struct());
 M.unsprungDof = double(getfield_or(tr, 'unsprungDof', false));
 M.kt = getfield_or(car.tires, 'verticalRate_Npmm', 140) * 1000 * ones(1, 4);          % N/m tyre radial rate
+M.kt = M.kt * (1 + getfield_or(car.tires, 'pfz1', 0) * tirePressureIncrement(car.tires));   % MF 6.1 pressure term (tires/tirePressureIncrement.m)
 M.ct = getfield_or(car.tires, 'verticalDamping_Nspm', 300) * ones(1, 4);              % N s/m tyre damping (PLACEHOLDER)
 % road: up to 8 cosine bumps / kerbs at ground positions (global X, Y, radius m, height m); n = how many are active
 rd = getfield_or(tr, 'road', struct());
 M.roadN = double(getfield_or(rd, 'n', 0)); M.roadX = zeros(1, 8); M.roadY = zeros(1, 8); M.roadR = ones(1, 8); M.roadH = zeros(1, 8);
 for k = 1:min(M.roadN, 8)
     M.roadX(k) = rd.X(k); M.roadY(k) = rd.Y(k); M.roadR(k) = rd.R(k); M.roadH(k) = rd.H(k);
+end
+% random road (8 Nov 2026): ISO 8608 / Heissing eq 2.144 two-track profile from vd/road/roadProfilePSD.m
+% (car.transient.roadPSD = that struct), on a straight road through (X0, Y0) at heading psi, periodic in its length.
+% Off: 2-point zero tables (the MEX is compiled with variable-length road tables, transientCompile.m).
+rp = getfield_or(tr, 'roadPSD', []);
+M.roadPsdOn = 0; M.roadX0 = 0; M.roadY0 = 0; M.roadPsi = 0; M.roadDx = 1; M.roadLen = 1; M.roadTrack = 1;
+M.roadZL = [0 0]; M.roadZR = [0 0]; M.roadSL = [0 0]; M.roadSR = [0 0];
+if ~isempty(rp)
+    if M.unsprungDof < 0.5
+        error('transientBuildModel:roadNeedsUnsprung', ['car.transient.roadPSD needs the unsprung heave DOFs ' ...
+            '(car.transient.unsprungDof = true): the 28-state model has no tyre spring to feel the road.']);
+    end
+    req = {'zL', 'zR', 'dzL', 'dzR', 'dx', 'length', 'track'};
+    for k = 1:numel(req)
+        if ~isfield(rp, req{k}), error('transientBuildModel:roadPSD', 'car.transient.roadPSD lacks field %s (build it with roadProfilePSD.m).', req{k}); end
+    end
+    M.roadPsdOn = 1; M.roadDx = rp.dx; M.roadLen = rp.length; M.roadTrack = rp.track;
+    M.roadZL = rp.zL(:).'; M.roadZR = rp.zR(:).'; M.roadSL = rp.dzL(:).'; M.roadSR = rp.dzR(:).';
+    M.roadX0 = getfield_or(rp, 'X0', 0); M.roadY0 = getfield_or(rp, 'Y0', 0); M.roadPsi = getfield_or(rp, 'psi', 0);
 end
 if M.unsprungDof > 0.5, M.nStates = 36; end
 % (state names: transientStateNames.m - kept out of M so M stays MEX-friendly)

@@ -23,6 +23,8 @@ function [ax_accel, ax_brake, d] = solve_ax_limits(veh, V, ay, eng)
 %       d.brake_hw_limited_front/_rear : brake HARDWARE (not tyre) caps it
 %       d.brake_hw_axle_force_N : [front rear] hardware caps [N]
 %       d.engine : engine table (fields V, F, mEq) for reuse via eng
+%       d.diffMz_Nm, d.diffState : kinematic diff model only - the diff yaw moment (> 0 into the turn) and state
+%           (0 locked, +1 / -1 slipping to the inner / outer wheel) at the ACCELERATION limit (lsdQssAxle.m)
 %
 % PHYSICS (rewritten 2026-09-24, solver code review findings L2/L4/L14).
 % For a trial ax the 4-corner loads come from four_corner_loads.m (squat /
@@ -79,11 +81,18 @@ Ie   = getfield_or(veh.driveline, 'crank_inertia_kgm2', 0);
 r    = veh.wheel_radius;
 bias = veh.brake_bias_front;
 dt   = veh.driveline.diff_type;
-tbr  = veh.driveline.diff_torque_bias_ratio;
+tbr  = getfield_or(veh.driveline, 'diff_torque_bias_ratio', NaN);
 layout = upper(veh.drive_layout);
 if ~any(strcmp(layout, {'RWD', 'FWD', 'AWD'}))
     error('solve_ax_limits:badDriveLayout', 'veh.drive_layout must be RWD, FWD or AWD (got ''%s'').', veh.drive_layout);
 end
+% differential model (8 Nov 2026): 'kinematic' = the driven axle's diff STATE is solved at each trial ax
+% (powertrain/driveline/lsdQssAxle.m: locked / slipping to the slower wheel, the turn's t/R wheel-speed difference,
+% ramp + preload locking law) and its yaw moment shifts the lateral load between the axles; 'capacity' = the legacy
+% axle-capacity formula (differential_axle_force.m). Default: kinematic for 'clutchpack', capacity otherwise
+% (veh.driveline.qssDiffModel overrides, e.g. to compare open / spool / clutch-pack on the same footing).
+[useKin, Ldiff, shp, tDr] = kinDiffSetup(veh, dt, layout, r, tp);
+Lwb = veh.wheelbase;
 
 % --- broadcast inputs ---
 if isscalar(V) && ~isscalar(ay), V = V * ones(size(ay)); end
@@ -132,15 +141,24 @@ end
 cant = ~accelOK(zeros(size(V)));
 if any(cant)
     [c0, Fres0] = axleCaps(zeros(size(V)));
-    switch layout
-        case 'RWD', drive = c0.dR .* c0.leftR;
-        case 'FWD', drive = c0.dF .* c0.leftF;
-        otherwise,  drive = c0.dF .* c0.leftF + c0.dR .* c0.leftR;
+    if useKin
+        drive = kinBudget(c0, Fres0);
+    else
+        switch layout
+            case 'RWD', drive = c0.dR .* c0.leftR;
+            case 'FWD', drive = c0.dF .* c0.leftF;
+            otherwise,  drive = c0.dF .* c0.leftF + c0.dR .* c0.leftR;
+        end
     end
     coast = min((Feng - Fres0) ./ mEff, (drive - Fres0) ./ (m + mSpin));
     lo(cant) = min(coast(cant), 0);
 end
 ax_accel = reshape(lo, sz);
+if useKin
+    [cA, FresA] = axleCaps(lo);
+    [~, ~, DA] = kinBudget(cA, m .* lo + FresA + mSpin .* lo);
+    d.diffMz_Nm = reshape(DA.Mz, sz); d.diffState = reshape(DA.state, sz);   % at the acceleration limit
+end
 
 % --- braking limit ---
 lo = zeros(size(V));
@@ -181,13 +199,43 @@ d.engine = struct('V', Vu, 'F', Fe_u, 'mEq', mEngEq_u);
         % its limit (locks) first -> axle capacity 2*min(left, right), the
         % brake-side twin of an open differential (review R1-L4).
         c.xF = 2 * min(xFL, xFR);  c.xR = 2 * min(xRL, xRR);
-        c.dF = differential_axle_force(xFL, xFR, dt, tbr); % driven through the diff
-        c.dR = differential_axle_force(xRL, xRR, dt, tbr);
+        if useKin
+            c.dF = xFL + xFR; c.dR = xRL + xRR;           % not used for drive in kinematic mode (kinBudget)
+        else
+            c.dF = differential_axle_force(xFL, xFR, dt, tbr); % driven through the diff
+            c.dR = differential_axle_force(xRL, xRR, dt, tbr);
+        end
+        c.yF = yFL + yFR; c.yR = yRL + yRR; c.over = over;
+        c.xFL = xFL; c.xFR = xFR; c.xRL = xRL; c.xRR = xRR; c.FL = FL; c.FR = FR; c.RL = RL; c.RR = RR;
+    end
+
+    function [budget, latOK, D] = kinBudget(c, Fdem)
+        % the driven axle through the diff STATE at the demanded force; the diff yaw moment D.Mz (> 0 into the
+        % turn) moves lateral force between the axles: Fy_f = (m ay b - Mz)/L, Fy_r = (m ay a + Mz)/L
+        Mz = zeros(size(V));
+        for pass = 1:2
+            uF = (m .* ay .* w - Mz ./ Lwb) ./ max(c.yF, eps);
+            uR = (m .* ay .* (1 - w) + Mz ./ Lwb) ./ max(c.yR, eps);
+            lF = ellipseLeft(uF, nE); lR = ellipseLeft(uR, nE);
+            if strcmp(layout, 'RWD')
+                D = lsdQssAxle(c.xRL .* lR, c.xRR .* lR, c.RL, c.RR, Fdem, V, ay, tDr, Ldiff, shp);
+            else
+                D = lsdQssAxle(c.xFL .* lF, c.xFR .* lF, c.FL, c.FR, Fdem, V, ay, tDr, Ldiff, shp);
+            end
+            Mz = D.Mz;
+        end
+        latOK = (uF <= 1) & (uR <= 1) & ~c.over;
+        budget = D.Fcap;
     end
 
     function ok = accelOK(ax)
         [c, Fres] = axleCaps(ax);
         needTyre = m .* ax + Fres + mSpin .* ax;
+        if useKin
+            [budget, latOK] = kinBudget(c, needTyre);
+            ok = latOK & (needTyre <= tUtil .* budget) & (Feng >= mEff .* ax + Fres);
+            return
+        end
         switch layout
             case 'RWD', budget = c.dR .* c.leftR;
             case 'FWD', budget = c.dF .* c.leftF;
@@ -211,6 +259,24 @@ d.engine = struct('V', Vu, 'F', Fe_u, 'mEq', mEngEq_u);
             dd.hwR = hwR < budR;
         end
     end
+end
+
+function [useKin, Ldiff, shp, tDr] = kinDiffSetup(veh, dt, layout, r, tp)
+% which QSS differential model, and its ingredients (shared with solve_ay_limit.m's logic)
+if strcmpi(dt, 'clutchpack'), def = 'kinematic'; else, def = 'capacity'; end
+mdl = lower(getfield_or(veh.driveline, 'qssDiffModel', def));
+if ~any(strcmp(mdl, {'kinematic', 'capacity'})), error('solve_ax_limits:qssDiffModel', 'qssDiffModel must be ''kinematic'' or ''capacity''.'); end
+useKin = strcmp(mdl, 'kinematic');
+Ldiff = []; shp = []; tDr = [];
+if strcmpi(dt, 'clutchpack') && ~useKin
+    error('solve_ax_limits:clutchpack', 'diff_type ''clutchpack'' needs qssDiffModel = ''kinematic'' (it has no single TBR).');
+end
+if useKin
+    if strcmp(layout, 'AWD'), error('solve_ax_limits:kinAWD', 'The kinematic diff model covers one driven axle (RWD / FWD).'); end
+    Ldiff = lsdFromDriveline(veh.driveline, r);
+    shp = lsdSlipShape(tp);
+    if strcmp(layout, 'RWD'), tDr = veh.track_rear; else, tDr = veh.track_front; end
+end
 end
 
 function hi = widenBracket(isOK, hi)
