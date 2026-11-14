@@ -26,6 +26,9 @@ function L = lsdParams(lsd, rWheel)
 %                   | 'max' (Gadola's description: the ramp only takes over once it exceeds the preload)
 %   omStick_radps   7-DOF: relative output-shaft speed below which the static coefficient applies [rad/s], default 1
 %   lockHorizon_s   7-DOF: a stuck diff removes any residual speed difference over this time [s], default 0.01
+%   qssGrid         QSS (lsdQssAxle): outer-slip grid points of the locked-state search, default 161 (14 Nov 2026).
+%                   81 builds the GGV ~1.6x faster with lap times unchanged to 1e-4 s but up to 1.5 % axle-capacity error
+%                   (MR002F, 2000 random states) - use it for optimiser inner loops, 161 for scoring.
 %                   (>= 5 RK4 steps of 2 ms: |lambda dt| = 0.2, far inside RK4's 2.78 stability limit)
 %
 % DERIVED (added to L)
@@ -47,7 +50,7 @@ if nargin < 1 || isempty(lsd), lsd = struct(); end
 if nargin < 2, rWheel = []; end
 def = struct('rampDrive_deg', 45, 'rampCoast_deg', 60, 'preload_Nm', 35, 'nFaces', 6, ...
     'muStatic', 0.12, 'muDynamic', 0.08, 'rFrictionOuter_m', [], 'rFrictionInner_m', [], 'rRamp_m', [], ...
-    'muRamp', 0, 'kSecondary', 0, 'rampGain', 0.42, 'preloadMode', 'additive', 'omStick_radps', 1.0, 'lockHorizon_s', 0.01);
+    'muRamp', 0, 'kSecondary', 0, 'rampGain', 0.42, 'preloadMode', 'additive', 'omStick_radps', 1.0, 'lockHorizon_s', 0.01, 'qssGrid', 161);
 derivedNames = {'Sd', 'Sc', 'SdS', 'ScS', 'Tpre', 'TpreS', 'TBRdrive', 'TBRcoast', 'Fpre', 'FpreS', 'preloadMax', 'rEff_m', 'rampGainUsed'};
 fn = fieldnames(lsd);
 for k = 1:numel(fn)
@@ -74,6 +77,7 @@ if L.muDynamic <= 0 || L.muStatic < L.muDynamic
     error('lsdParams:friction', 'Need muStatic >= muDynamic > 0 (got %g / %g).', L.muStatic, L.muDynamic);
 end
 if L.lockHorizon_s <= 0, error('lsdParams:horizon', 'lockHorizon_s must be > 0.'); end
+if ~(isscalar(L.qssGrid) && L.qssGrid == round(L.qssGrid) && L.qssGrid >= 21), error('lsdParams:qssGrid', 'qssGrid must be an integer >= 21 (got %s).', mat2str(L.qssGrid)); end
 switch lower(L.preloadMode)
     case 'additive', L.preloadMax = 0;
     case 'max',      L.preloadMax = 1;

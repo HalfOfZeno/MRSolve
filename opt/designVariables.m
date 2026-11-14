@@ -97,6 +97,15 @@ end
 addReg('Static toe, front', 'setup', 'setup.staticToeFront_deg', 'info', 'optimizeSetup', 'optional: add to opts.setup.vars (acts on the transient model)');
 addReg('Static toe, rear', 'setup', 'setup.staticToeRear_deg', 'info', 'optimizeSetup', 'optional: add to opts.setup.vars');
 addReg('Differential torque bias ratio', 'setup', 'powertrain.driveline.diff_torque_bias_ratio', 'info', 'optimizeSetup', 'optional: add to opts.setup.vars');
+addReg('LSD drive ramp', 'setup', 'powertrain.driveline.lsd.rampDrive_deg', 'info', 'optimizeSetup', 'clutch-pack diff: add to opts.setup.vars; snap to Drexler ramp sets', 30, 80);
+addReg('LSD coast ramp', 'setup', 'powertrain.driveline.lsd.rampCoast_deg', 'info', 'optimizeSetup', 'clutch-pack diff: add to opts.setup.vars; snap to Drexler ramp sets', 30, 80);
+addReg('LSD preload', 'setup', 'powertrain.driveline.lsd.preload_Nm', 'info', 'optimizeSetup', 'clutch-pack diff: add to opts.setup.vars; set by spring stack (measure breakaway)', 0, 170);
+if isfield(car, 'powertrain') && isfield(car.powertrain, 'control') && isfield(car.powertrain.control, 'slipTarget')   % TC configured
+    addReg('TC slip target', 'setup', 'powertrain.control.slipTarget', 'info', 'optimizeSetup', 'with traction control on (car.powertrain.control); scored on the QSS tractionUtil ''physics'' model', 0.08, 0.13);
+end
+if isfield(car, 'tires') && isfield(car.tires, 'pressure_kPa')   % a set hot pressure (MF 6.1 terms active)
+    addReg('Tyre hot pressure', 'setup', 'tires.pressure_kPa', 'info', 'tyreRobustness', 'choose by worst-case points over the physical tyre box (sweep 69:7:97 kPa)', 69, 97);
+end
 % ---- dampers ---------------------------------------------------------------
 addReg('Damper low-speed clicks', 'dampers', 'setup.damper.LSClicksFromClosed', 'stage', 'tuneDampers', 'real detents; scored on the transient slalom / step steer / trail-brake (the QSS cannot see damping)');
 addReg('Damper high-speed turns', 'dampers', 'setup.damper.HSTurnsFromOpen', 'stage', 'tuneDampers', 'real detents');

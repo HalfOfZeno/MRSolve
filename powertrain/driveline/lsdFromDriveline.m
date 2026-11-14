@@ -18,7 +18,7 @@ function L = lsdFromDriveline(dl, rWheel)
 if nargin < 2 || isempty(rWheel), error('lsdFromDriveline:radius', 'Pass the wheel radius [m].'); end
 type = lower(char(getfield_or(dl, 'diff_type', 'lsd')));
 L = struct('type', type, 'Sd', 0, 'Sc', 0, 'SdS', 0, 'ScS', 0, 'Tpre', 0, 'TpreS', 0, 'Fpre', 0, 'FpreS', 0, ...
-    'preloadMax', 0, 'spool', 0, 'omStick_radps', 1.0, 'lockHorizon_s', 0.01);
+    'preloadMax', 0, 'spool', 0, 'omStick_radps', 1.0, 'lockHorizon_s', 0.01, 'qssGrid', 161);
 switch type
     case 'open'
     case 'locked'
@@ -30,7 +30,7 @@ switch type
         L.Sd = S; L.Sc = S; L.SdS = S; L.ScS = S;
     case 'clutchpack'
         P = lsdParams(getfield_or(dl, 'lsd', struct()), rWheel);
-        for f = {'Sd', 'Sc', 'SdS', 'ScS', 'Tpre', 'TpreS', 'Fpre', 'FpreS', 'preloadMax', 'omStick_radps', 'lockHorizon_s'}
+        for f = {'Sd', 'Sc', 'SdS', 'ScS', 'Tpre', 'TpreS', 'Fpre', 'FpreS', 'preloadMax', 'omStick_radps', 'lockHorizon_s', 'qssGrid'}
             L.(f{1}) = P.(f{1});
         end
         L.params = P;

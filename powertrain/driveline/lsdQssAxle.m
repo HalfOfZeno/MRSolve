@@ -33,7 +33,7 @@ function D = lsdQssAxle(xA, xB, FzA, FzB, Fd, V, ay, track, L, sh)
 % Win ch 13 p 150); legacy TBR -> min(lo + hi, lo (1 + TBR)) when t/R -> 0 (differential_axle_force.m 'lsd').
 % Approximations (DESIGN.md sec 1.4): one slip-curve shape for both wheels (at Fz0), no camber / combined-slip
 % coupling inside the split (the caller's ellipse already shrank x), steady state (no wheel / engine inertia).
-nG = 161;
+nG = getfield_or(L, 'qssGrid', 161);                   % lsdParams.qssGrid (14 Nov 2026); was a fixed 161
 args = {xA, xB, FzA, FzB, Fd, V, ay};
 nel = cellfun(@numel, args);
 n = max(nel);
@@ -53,7 +53,9 @@ kpk = sh.kappaPeak;
 R = V.^2 ./ max(abs(ay), 1e-9);
 du = (track ./ R) / kpk;                                 % kinematic slip offset, normalised by the peak slip
 du(abs(ay) < 1e-9) = 0;
-g = @(u) sign(u) .* interp1(sh.u, sh.g, min(abs(u), sh.u(end)), 'linear');
+% 14 Nov 2026 speed-up: sh.u is a uniform grid (lsdSlipShape: linspace / kappaPeak), so the linear lookup is a direct
+% index - the same interpolation as interp1 'linear' to rounding, without its ~30 k input-parsing calls per GGV
+g = @(u) slipShapeLookup(u, sh.g(:), sh.u(2) - sh.u(1), numel(sh.u), sh.u(end));
 uo = linspace(-1, 1, nG);
 u0 = uo + du;                                            % n x nG: inner slip at a common wheel speed
 Fo = xo .* g(uo);
@@ -72,7 +74,7 @@ else
     % inner faster (spinning up): Fo - Fi = dT; the boundary is found by bisection on the outer slip
     a = -ones(n, 1); b = ones(n, 1);
     hb = hFast(b); ha = hFast(a);
-    for it = 1:40
+    for it = 1:30                                        % 2^-30 x 2 = 1.9e-9 in normalised slip (was 40)
         mdl = 0.5 * (a + b); hm = hFast(mdl);
         a(hm <= 0) = mdl(hm <= 0); b(hm > 0) = mdl(hm > 0);
     end
@@ -146,7 +148,16 @@ D.capLocked = reshape(capL, sz); D.capInnerSlower = reshape(capS, sz); D.capInne
 end
 
 function y = where(c, a, b)
-% elementwise c ? a : b with implicit expansion
-y = b + zeros(size(c)); a = a + zeros(size(c));
-y(c) = a(c);
+% elementwise c ? a : b with implicit expansion (14 Nov 2026: scalar branches without full temporary arrays)
+if isscalar(b), y = repmat(b, size(c)); elseif isequal(size(b), size(c)), y = b; else, y = b + zeros(size(c)); end
+if isscalar(a), y(c) = a;
+elseif isequal(size(a), size(c)), y(c) = a(c);
+else, a = a + zeros(size(c)); y(c) = a(c); end
+end
+
+function y = slipShapeLookup(u, gv, h, n, uMax)
+% sign(u) .* interp1(u_grid, gv, min(|u|, uMax), 'linear') on the uniform grid u_grid = (0:n-1) h
+a = min(abs(u), uMax);
+s = a / h; i = min(floor(s), n - 2); f = s - i;
+y = sign(u) .* (reshape(gv(i + 1), size(u)) .* (1 - f) + reshape(gv(i + 2), size(u)) .* f);
 end
