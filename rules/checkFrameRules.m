@@ -200,6 +200,41 @@ if ~isempty(EG)
     T = frameTorsionFE(S); [ce, me] = cloudClear(EG, T); [cd, md] = cloudClear(DG, T);
     rows = add(rows, sprintf('Engine (CAD) to nearest frame tube: %s', me), 'packaging', ce, clr, '>=', 0, 'pack', 'CBR600RR_2006.STEP surface vs tube surfaces');
     if ~isempty(DG), rows = add(rows, sprintf('Diff (CAD) to nearest frame tube: %s', md), 'packaging', cd, clr, '>=', 0, 'pack', 'DVT-DIFF-A-1.STEP vs tube surfaces'); end
+    % 16 Nov 2026: STOPGAP intake / exhaust envelopes riding with the engine pose (chassis/engineEnvelopes: assumptions
+    % in its header; the intent chat's envelopes replace them) - capsules vs every frame tube, the exhaust vs the half
+    % shafts, the muffler outlet inside CV 3.1.2, the intake under the CV 1.3.1 surface (MH top -> tyres)
+    if getfield_or(opts, 'engineEnvelopes', true)
+        EV = engineEnvelopes(S);
+        for kind = {'intake', 'exhaust'}
+            ek = EV(strcmp({EV.kind}, kind{1})); best = inf; who = ''; req = 0;
+            for j = 1:numel(ek)
+                [cj, mj] = cloudClear(ek(j).P, T); cj = cj - ek(j).r;
+                if cj - ek(j).clr < best - req, best = cj; who = sprintf('%s / %s', ek(j).name, mj); req = ek(j).clr; end
+            end
+            if ~isempty(ek)
+                rows = add(rows, sprintf('%s envelope (STOPGAP) to nearest frame tube: %s', [upper(kind{1}(1)) kind{1}(2:end)], who), ...
+                    'packaging', best, req, '>=', 0, 'pack', 'chassis/engineEnvelopes assumptions until the intent chat delivers');
+            end
+        end
+        ex = EV(strcmp({EV.kind}, 'exhaust'));
+        Pall = vertcat(ex.P); rAll = cell2mat(arrayfun(@(e) e.r * ones(size(e.P, 1), 1), ex', 'UniformOutput', false));
+        hsY = B_rearWheelY(S); hsMin = inf;
+        for sd = [-1 1]
+            a0 = [S.diff.x, sd * S.diff.half, S.diff.z]; b0 = [S.L, sd * hsY, S.diff.z];
+            ab = b0 - a0; t = min(max(((Pall - a0) * ab') / (ab * ab'), 0), 1);
+            dd = sqrt(sum((Pall - (a0 + t .* ab)) .^ 2, 2)) - rAll - 15;                    % half shaft + boot ~ r 15
+            hsMin = min(hsMin, min(dd));
+        end
+        rows = add(rows, 'Exhaust envelope (STOPGAP) to the half shafts', 'packaging', hsMin, 25, '>=', 0, 'pack', 'heat on the CV boots');
+        mu = ex(strcmp({ex.name}, 'muffler')); out = mu.P(end, :);
+        rows = add(rows, 'Exhaust outlet behind the rear axle (STOPGAP muffler)', 'FS CV 3.1.2', out(1) + mu.r - S.L, 450, '<=', 0, 'gate', '<= 450 mm behind the rear-axle centreline');
+        rows = add(rows, 'Exhaust outlet height (STOPGAP muffler)', 'FS CV 3.1.2', out(3), 600, '<=', 0, 'gate', '<= 600 mm above the ground');
+        in_ = EV(strcmp({EV.kind}, 'intake')); PI = vertcat(in_.P);
+        rI = cell2mat(arrayfun(@(e) e.r * ones(size(e.P, 1), 1), in_', 'UniformOutput', false));
+        xT = S.mh.topSurf(1); zT = S.mh.topSurf(2); zSheet = zT - 2.48 * (PI(:, 1) - xT);  % MR002F plan sheet: 1131 / 1000 / 869 at X 1500 / 1550 / 1600
+        rows = add(rows, 'Intake envelope (STOPGAP) under the CV 1.3.1 surface (MH top -> tyres)', 'FS CV 1.3.1', ...
+            min(zSheet(PI(:, 1) > xT) - (PI(PI(:, 1) > xT, 3) + rI(PI(:, 1) > xT))), 0, '>=', 0, 'gate', 'centreline section of the surface, MR002F plan values');
+    end
     under = EG(:, 1) >= S.mhX(S.sisLoZ) - r & EG(:, 1) <= S.mhX(S.sisLoZ) + r;
     if any(under)
         rows = add(rows, 'MH base lateral under the engine (drop-out path)', 'packaging', min(EG(under, 3)) - (S.sisLoZ + r), NaN, 'info', 0, 'info', cite('make it bolted (FS T 3.16) or remove it if the engine must drop out', 'make it bolted (F.5.12) or remove it if the engine must drop out'));
@@ -269,4 +304,9 @@ for e = 1:size(T.E, 1)
     [m, ~] = min(dd); rr = T.D(e) / 2;
     if m - rr < c, c = m - rr; who = T.members.member{strcmp(T.members.member, T.lab{e})}; end
 end
+end
+
+function y = B_rearWheelY(S)
+% rear wheel-centre half-track the half-shaft rows use (frameStations: B.rearWheelY, 605 on MR002E)
+y = 605; if isfield(S, 'rearWheelY'), y = S.rearWheelY; end
 end
