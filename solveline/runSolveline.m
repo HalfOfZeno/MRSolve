@@ -3,7 +3,7 @@ function [run, out] = runSolveline(specOrName, solvelineName, opts)
 %
 %   run = runSolveline('MR002F', 'derive')                      every derive stage (errors at the first stub stage)
 %   run = runSolveline('MR002F', 'derive', struct('stages', {{'score'}}, 'stageOpts', ...
-%             struct('score', struct('fidelity', 'legacy', 'ctx', 'FS2027_ctx_v1_legacyFSG26'))))
+%             struct('score', struct('fidelity', 'legacy', 'ctx', 'FS2027_ctx_v2_legacyFSG26'))))
 %   [run, out] = runSolveline(specOrName, solvelineName, opts)
 %
 % Long runs do not belong in an interactive (MCP) call, which dies at ~60 s: submit them with submitJob and let the
@@ -157,6 +157,19 @@ for i = 1:numel(rows)
             status = 'done';
         end
         rec.stages(i).outputsPath = relTo(file, o.root);
+        % 15 Nov 2026 (dashboard M0): the stage's view payload beside its output (<key>.view.mat, same key, so a cache
+        % hit already has it). A failed view is a warning, never a stage failure: RunStore rebuilds it from the output.
+        vfn = stageViews(row.name);
+        if ~isempty(vfn)
+            vf = viewFileFor(file);
+            if ~isfile(vf)
+                try
+                    writeView(vf, vfn(so));
+                catch vErr
+                    rec.stages(i).warnings{end + 1} = sprintf('view not written (%s): %s', vErr.identifier, vErr.message);
+                end
+            end
+        end
         g = normalizeGate(def.gate(so), row.name);
         rec.stages(i).gate = rmfield(g, 'warnings');
         rec.stages(i).warnings = [rec.stages(i).warnings, g.warnings];
@@ -557,4 +570,20 @@ try
 catch err
     warning('MRSolve:onExit', 'Could not mark run %s interrupted: %s', runDir, err.message);
 end
+end
+
+function f = viewFileFor(outFile)
+% <cacheRoot>/<stage>/<key>.mat -> <key>.view.mat (RunStore reads the same convention)
+[d, n] = fileparts(outFile);
+f = fullfile(d, [n '.view.mat']);
+end
+
+function writeView(f, V)
+% atomic: a temp file renamed into place, so a reader never sees half a view
+if ~isstruct(V) || ~isscalar(V) || ~isfield(V, 'schema')
+    error('MRSolve:view', 'A view must be a scalar struct with a .schema field.');
+end
+tmp = [f '.tmp.mat'];
+save(tmp, 'V', '-v7');
+movefile(tmp, f, 'f');
 end
