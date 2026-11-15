@@ -36,7 +36,8 @@ end
 function testCvContextBuilds(tc)
 ctx = tc.TestData.ctx;
 tc.verifyEqual(ctx.version, 'FS2027_ctx_v2');
-tc.verifyEqual(ctx.name, 'FS2027_ctx_v2');
+tc.verifyEqual(ctx.name, 'FS2027_ctx_v2b', 'default: the car''s own CoP (L-S5-aeroCop)');
+tc.verifyEqual(ctx.scoringCar.aeroCop, 'car');
 tc.verifyEqual(ctx.TminSource, 'FSAA26-CV');
 tc.verifyEqual(ctx.scoringMode, 'perCourse');
 tc.verifyEqual(numel(ctx.hash), 16);

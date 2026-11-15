@@ -14,7 +14,8 @@ function R = solvelineStages(which)
 %   .fn         stage function name ('' = not implemented yet: runSolveline errors MRSolve:notImplemented)
 %   .step       refactor step that implements it. Step 4 implements 'score' only. The numbers of the later steps are
 %               PROVISIONAL (set here, in one place) until the coordinator fixes the step plan. Step 5 adds
-%               'monteCarlo' (stageMonteCarlo: CFD factor, CdA, driver skill; the tyre box joins it later).
+%               'monteCarlo' (stageMonteCarlo: CFD factor, CdA, driver skill; the tyre box joins it later) and
+%               'sensitivities' (stageSensitivities); Step 6 adds 'layoutMass' (stageLayoutMass, evaluate mode first).
 %
 % Shared stages (spec, car, context) appear in several solvelines with the same name, so they share one cache.
 % A custom registry (tests, experiments) is any function with this same two-call protocol, passed to runSolveline /
@@ -38,7 +39,7 @@ core = {'spec',          'Spec (validate, hash)',            '0',    '',        
 switch which
     case 'derive'
         T = [core
-            {'layoutMass',    'Layout + mass',                    '3',    '',           6
+            {'layoutMass',    'Layout + mass',                    '3',    'stageLayoutMass', 6
              'corners',       'Corners (ranked F/R solve)',       '4',    '',           7
              'revisions',     'Revisions (child runs)',           '5',    '',           8
              'setup',         'Setup (springs, bars)',            '6',    '',           9
@@ -52,7 +53,7 @@ switch which
              'clearance',     'Clearance report',                 'E',    '',           13
              'structure',     'Structure (designBasis checks)',   'E',    '',           13
              'monteCarlo',    'Monte Carlo (uncertainty -> P10/P50/P90)', 'E', 'stageMonteCarlo', 5
-             'sensitivities', 'Sensitivities dP/dm',              'E',    '',           13}];
+             'sensitivities', 'Sensitivities dP/dx',              'E',    'stageSensitivities', 5}];
     case 'export'
         T = [core(1:2, :)
             {'export',        'Export (CSV, SW equations)',       'X',    '',           14}];

@@ -1,0 +1,787 @@
+{
+  "version": "FS2027_ctx_v2",
+  "name": "FS2027_ctx_v2b",
+  "TminSource": "FSAA26-CV",
+  "scoringMode": "perCourse",
+  "eventNames": [
+    "Acceleration",
+    "Skidpad",
+    "Autocross",
+    "Endurance"
+  ],
+  "Tmin": [
+    3.831,
+    5.044,
+    null,
+    null
+  ],
+  "courseTmin": {
+    "autocross": [
+      79.208308755577534,
+      53.957908149820661,
+      76.894661513044369,
+      63.6750867347264,
+      65.347906659946588,
+      69.961168952612354,
+      67.573871976635687,
+      69.418815455453682,
+      68.0885506607325
+    ],
+    "endurance": [
+      77.8099479479886,
+      52.667498107117979,
+      60.5982618122568,
+      66.1403253420009,
+      48.919513531040359,
+      69.495345396204613,
+      68.710514513064453,
+      70.548446738124753,
+      72.5935177082275,
+      71.438603588910439,
+      67.816129667663674
+    ]
+  },
+  "Pmax": {
+    "dynamic": [
+      75,
+      75,
+      100,
+      325
+    ],
+    "efficiency": 100,
+    "static": {
+      "BusinessPlan": 75,
+      "CostManufacturing": 100,
+      "EngineeringDesign": 150
+    },
+    "source": "FS Alpe Adria 2026 event handbook maxima (data/scoring/FSAA26_CV_Pmax.csv)"
+  },
+  "timeBasis": [
+    "run (75 m, D 4)",
+    "run (one timed circle, D 5)",
+    "one run per course (ctx.tracks.autocross), weighted points",
+    "one LAP per course (ctx.tracks.endurance), weighted points"
+  ],
+  "stretch": {
+    "name": "FSG 2026 EV-class winners (FSG26_EV_Tmin.csv, reference-car transfer): stretch benchmark",
+    "TminSource": "FSG26-EV",
+    "scoringMode": "perCourse",
+    "Tmin": [
+      3.369,
+      4.678,
+      null,
+      null
+    ],
+    "courseTmin": {
+      "autocross": [
+        77.981992554127771,
+        53.122522847444756,
+        75.704165582757227,
+        62.689258458396552,
+        64.336179507493327,
+        68.878018506568893,
+        66.527682059169436,
+        68.34406181639838,
+        67.034392402333751
+      ],
+      "endurance": [
+        76.605281400984964,
+        51.852091147503593,
+        59.66006945077892,
+        65.116329831803355,
+        48.162133491589238,
+        68.419406907886483,
+        67.646726906926659,
+        69.456203959793925,
+        71.469612801224159,
+        70.332579254261859,
+        66.766189076359012
+      ]
+    },
+    "Pmax": [
+      50,
+      50,
+      100,
+      250
+    ],
+    "PmaxSource": "FS 2027 Table 1 (FSG applies the FS rules it publishes; the FSG 2026 handbook maxima were not checked)"
+  },
+  "Vc": 15.756517831921098,
+  "courses": {
+    "autocross": {
+      "slug": [
+        "fsg2023_layout",
+        "fsaen2013_autocross",
+        "fsg2012_autocross",
+        "stage1i_gen1",
+        "stage1i_gen2",
+        "stage1i_gen3",
+        "stage1i_gen4",
+        "stage1i_gen5",
+        "stage1i_gen6"
+      ],
+      "name": [
+        "FSG 2023 Track Layout",
+        "FSAE Nebraska 2013 Autocross",
+        "FSG 2012 Autocross",
+        "stage-1i generated course 1",
+        "stage-1i generated course 2",
+        "stage-1i generated course 3",
+        "stage-1i generated course 4",
+        "stage-1i generated course 5",
+        "stage-1i generated course 6"
+      ],
+      "kind": [
+        "real",
+        "real",
+        "real",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ],
+      "tier": [
+        "A",
+        "A",
+        "A",
+        "gen",
+        "gen",
+        "gen",
+        "gen",
+        "gen",
+        "gen"
+      ],
+      "poolWeight": [
+        0.5,
+        0.25,
+        0.25,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": [
+        0.25,
+        0.125,
+        0.125,
+        0.083333333333333329,
+        0.083333333333333329,
+        0.083333333333333329,
+        0.083333333333333329,
+        0.083333333333333329,
+        0.083333333333333329
+      ],
+      "length_m": [
+        1222.395,
+        791,
+        1267.713,
+        815.53137749487632,
+        802.35801732749655,
+        818.88732255770481,
+        810.70341853821265,
+        822.00053011597265,
+        823.47189823127167
+      ],
+      "vRef_mps": [
+        15.793316382766223,
+        15.002163355581631,
+        16.871638658088273,
+        13.10701031005814,
+        12.565189062501421,
+        11.978421787734359,
+        12.277663061750523,
+        12.117901276866355,
+        12.376766690813859
+      ],
+      "vWin_mps": [
+        15.432661285220584,
+        14.659574974694957,
+        16.486359066486635,
+        12.807699515077552,
+        12.278251260637282,
+        11.704883363403658,
+        11.997291184061808,
+        11.84117770841903,
+        12.094131689399847
+      ],
+      "stretchVWin_mps": [
+        15.675349653979772,
+        14.890106071798657,
+        16.745617499927121,
+        13.009108698200667,
+        12.471334534778286,
+        11.888950064375146,
+        12.185956183129552,
+        12.02738772425058,
+        12.284319566721441
+      ]
+    },
+    "endurance": {
+      "slug": [
+        "fsg2023_layout",
+        "fsaea2011_endurance",
+        "fsaem2014_endurance",
+        "fsaen2012_endurance",
+        "fsg2010_endurance",
+        "stage1i_gen1",
+        "stage1i_gen2",
+        "stage1i_gen3",
+        "stage1i_gen4",
+        "stage1i_gen5",
+        "stage1i_gen6"
+      ],
+      "name": [
+        "FSG 2023 Track Layout",
+        "FSAE-A 2011 Endurance",
+        "FSAE Michigan 2014 Endurance",
+        "FSAE Nebraska 2012 Endurance",
+        "FSG 2010 Endurance",
+        "stage-1i generated course 1",
+        "stage-1i generated course 2",
+        "stage-1i generated course 3",
+        "stage-1i generated course 4",
+        "stage-1i generated course 5",
+        "stage-1i generated course 6"
+      ],
+      "kind": [
+        "real",
+        "real",
+        "real",
+        "real",
+        "real",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ],
+      "tier": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "gen",
+        "gen",
+        "gen",
+        "gen",
+        "gen",
+        "gen"
+      ],
+      "poolWeight": [
+        0.33333333333333331,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": [
+        0.16666666666666666,
+        0.083333333333333329,
+        0.083333333333333329,
+        0.083333333333333329,
+        0.083333333333333329,
+        0.083333333333333329,
+        0.083333333333333329,
+        0.083333333333333329,
+        0.083333333333333329,
+        0.083333333333333329,
+        0.083333333333333329
+      ],
+      "length_m": [
+        1222.395,
+        788.384,
+        1069.969,
+        1169.8,
+        797.3,
+        1003.4920724481551,
+        998.8512505032121,
+        1019.6569188246269,
+        1018.5448564076205,
+        1021.0908122952569,
+        1026.8544945322692
+      ],
+      "vRef_mps": [
+        15.916374373432223,
+        15.165712518179019,
+        17.888698058763634,
+        17.918968081847026,
+        16.512291246279315,
+        14.629380437776224,
+        14.728052471996325,
+        14.643143548043852,
+        14.215103426520677,
+        14.481018800231814,
+        15.34064477192082
+      ],
+      "vWin_mps": [
+        15.71000922423312,
+        14.969080141163007,
+        17.656760573676795,
+        17.686638128118567,
+        16.298199684551196,
+        14.439701921431983,
+        14.537094614730222,
+        14.453286584885205,
+        14.030796255134254,
+        14.293263879723467,
+        15.141744295412034
+      ],
+      "stretchVWin_mps": [
+        15.957059064915633,
+        15.204478402949745,
+        17.934424311771071,
+        17.964771709671204,
+        16.554499192591539,
+        14.666775375576748,
+        14.765699630634089,
+        14.6805736664629,
+        14.251439408808082,
+        14.518034502955942,
+        15.379857810333888
+      ]
+    }
+  },
+  "realWeight": 0.5,
+  "transfer": {
+    "method": "reference-car speed transfer (scoring/fsTminTransfer.m)",
+    "formulaEND": "Tmin(X) = L(X) / vWin(X), vWin(X) = vAnchor * vRef(X) / vRefPool, vRefPool = sum_i poolWeight_i vRef(X_i) (real END pool)",
+    "formulaAX": "vWin,AX(X) = vAnchor * axSpeedRatio * vRef(X) / vRefPool (vRefPool of the real END pool)",
+    "formulaFixed": "Acceleration / Skidpad: Tmin = winner time (fixed D 4 / D 5 layouts)",
+    "refCar": {
+      "name": "carMR002Eref()",
+      "hash": "2516ffe3f8f55662",
+      "chain": "fsApplyScoringConventions(ctx.scoringCar) -> fsQssVehicle -> lap_sim n_loops 1; no bar solve, no ayCalibration"
+    },
+    "enduranceDistance_m": 22000,
+    "vRefPoolEND_mps": 16.553069775322239,
+    "main": {
+      "name": "FSAA26-CV",
+      "T_END_total_s": 1346.517,
+      "vAnchorEND_mps": 16.338449495995967,
+      "axSpeedRatio": 0.99,
+      "axSpeedRatioSource": "default 0.99: FSG 2026 AX / END winner speed ratio on the same layout (median)",
+      "vWinPoolEND_mps": 16.338449495995967
+    },
+    "stretch": {
+      "name": "FSG26-EV",
+      "T_END_total_s": 1325.67,
+      "vAnchorEND_mps": 16.59538195780247,
+      "axSpeedRatio": 0.99,
+      "axSpeedRatioSource": "opts.stretchAxSpeedRatio (FSG 2026 same-layout median)",
+      "vWinPoolEND_mps": 16.59538195780247
+    },
+    "axSpeedRatioEvidence": {
+      "sameLayoutFSG26_median": 0.99,
+      "separateLayoutsLibrary_median": 0.86,
+      "source": "data/tracks/README.md \"Tmin transfer\" + speed_transfer.csv",
+      "note": "0.99 = winner AX / END speed on ONE layout (FSG 2026): a driver / event effect. 0.86 = library AX layouts vs END layouts (older, tighter AX courses): a LAYOUT effect, which vRef(X) already models - using it would count the layout twice."
+    },
+    "diagnostics": {
+      "impliedFsaaAxCourseLength_m": 800.90834352629793,
+      "impliedFsaaAxCourseLength_note": "AX course length at which the FSAA AX winner (T_AX) runs at axSpeedRatio x its END pace",
+      "sameLayoutSlugs": [
+        "fsg2023_layout"
+      ],
+      "refSameLayoutAxOverEnd": 0.99226846593459062,
+      "refSameLayoutNote": "reference car vRef(AX run) / vRef(END lap) on the same layout; axSpeedRatio / this = the driver-only ratio"
+    }
+  },
+  "rules": {
+    "ruleset": "Formula Student Rules 2027",
+    "clause": "D 9.1.1, Table 1, Table 9",
+    "TmaxFactor": [
+      1.7,
+      1.35,
+      1.4,
+      1.5
+    ],
+    "PminFraction": [
+      0.05,
+      0.05,
+      0.1,
+      0.1
+    ],
+    "Table1Pmax": [
+      50,
+      50,
+      100,
+      250
+    ],
+    "Table1EfficiencyPmax": 75,
+    "PmaxNote": "the scored maxima are ctx.Pmax (event handbook); Table 1 kept for reference / the legacy context",
+    "capClause": "A 1.2.8: official event score capped at Pmax (pointsCapped); pointsUncapped keeps the formula below Tmin"
+  },
+  "efficiency": {
+    "clause": "D 9.4",
+    "EFmaxFactor": 2,
+    "fuelType": "98RON gasoline",
+    "fuelCorrection": 1,
+    "raceDistance_m": 22000,
+    "EFmin": null,
+    "note": "EFmin not supplied (opts.efficiencyFile): Efficiency (D 9.4) is not scored."
+  },
+  "barSearch": {
+    "box_NmPerDeg": [
+      [
+        0,
+        700
+      ],
+      [
+        0,
+        500
+      ]
+    ],
+    "boxSource": "carRegistry setup.arbFront_NmPerDeg / setup.arbRear_NmPerDeg",
+    "legacyFineV_mps": 15,
+    "legacyFineNote": "bestArbMMM default speed: the 'fine' branch of mr005fScore (fidelity legacy only)"
+  },
+  "scoringCar": {
+    "aeroConfig": "full",
+    "complianceModel": "rigid",
+    "redline_rpm": 14400,
+    "removeDriverControl": true,
+    "note": "mr005Score conventions except the aero balance: full aero at the car's own CoP (L-S5-aeroCop), rigid links, 14400 rpm scoring redline, no launch / traction control",
+    "aeroCop": "car"
+  },
+  "provenance": {
+    "builtBy": "buildScoringContext",
+    "builtAt": "2026-11-15 20:15:43",
+    "matlab": "26.1.0.3251617 (R2026a) Update 2",
+    "root": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite",
+    "sources": [
+      {
+        "path": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\reports\\MR003\\stage1i_surface.mat",
+        "role": "stage-1i surface: generated courses ctx.tracks, calibration speed Vc",
+        "bytes": 4.37918E+6,
+        "modified": "2026-11-03 14:51:14",
+        "md5": "5d8abd5a4f84d1436ee2351386481d2a"
+      },
+      {
+        "path": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\data\\scoring\\FSAA26_CV_Tmin.csv",
+        "role": "FS Alpe Adria 2026 CV-class winning times (Tmin)",
+        "bytes": 844,
+        "modified": "2026-11-08 18:20:38",
+        "md5": "855bf8f14ab7a2ef184f614263eac350"
+      },
+      {
+        "path": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\data\\scoring\\FSAA26_CV_Pmax.csv",
+        "role": "FS Alpe Adria 2026 event maxima (Pmax)",
+        "bytes": 836,
+        "modified": "2026-11-08 18:20:38",
+        "md5": "d00b1b2d54c39864b04f2d7b9b741df8"
+      },
+      {
+        "path": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\data\\scoring\\FSG26_EV_Tmin.csv",
+        "role": "FSG 2026 EV-class winning times (stretch benchmark)",
+        "bytes": 625,
+        "modified": "2026-11-08 18:00:58",
+        "md5": "3330a6fee0ba8ff03cbe1672ee4a30f9"
+      },
+      {
+        "path": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\data\\tracks\\fsg2023\\fsg2023_layout.csv",
+        "role": "track library",
+        "bytes": 62321,
+        "modified": "2026-11-08 18:28:48",
+        "md5": "1be97a1b02eeaa81c9f6460d37128f38"
+      },
+      {
+        "path": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\data\\tracks\\fsg2023\\fsg2023_layout.json",
+        "role": "track library",
+        "bytes": 6530,
+        "modified": "2026-11-08 18:28:48",
+        "md5": "a25dc7f467e628386db45d0d1e3a0eed"
+      },
+      {
+        "path": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\data\\tracks\\optimumlap\\fsaen2013_autocross.csv",
+        "role": "track library",
+        "bytes": 32946,
+        "modified": "2026-11-08 18:28:47",
+        "md5": "a57febf2f354d2704ee7bcb66a5f686c"
+      },
+      {
+        "path": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\data\\tracks\\optimumlap\\fsaen2013_autocross.json",
+        "role": "track library",
+        "bytes": 4382,
+        "modified": "2026-11-08 18:28:47",
+        "md5": "d97f237fc9c11a4081877af957135ffc"
+      },
+      {
+        "path": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\data\\tracks\\optimumlap\\fsg2012_autocross.csv",
+        "role": "track library",
+        "bytes": 53931,
+        "modified": "2026-11-08 18:28:47",
+        "md5": "334624ffa14fc8694df51066d73aba3f"
+      },
+      {
+        "path": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\data\\tracks\\optimumlap\\fsg2012_autocross.json",
+        "role": "track library",
+        "bytes": 4609,
+        "modified": "2026-11-08 18:28:47",
+        "md5": "1e57ad148e1cbf5ea0f4b46cc0439f0d"
+      },
+      {
+        "path": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\data\\tracks\\optimumlap\\fsaea2011_endurance.csv",
+        "role": "track library",
+        "bytes": 40928,
+        "modified": "2026-11-08 18:28:47",
+        "md5": "84e01998c2bc796779efad892a2f9921"
+      },
+      {
+        "path": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\data\\tracks\\optimumlap\\fsaea2011_endurance.json",
+        "role": "track library",
+        "bytes": 4025,
+        "modified": "2026-11-08 18:28:47",
+        "md5": "6c473ae07b068f623a6bec6440a2fad2"
+      },
+      {
+        "path": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\data\\tracks\\optimumlap\\fsaem2014_endurance.csv",
+        "role": "track library",
+        "bytes": 54334,
+        "modified": "2026-11-08 18:28:47",
+        "md5": "4cd4c830c82ec042df80c018e7ec01e7"
+      },
+      {
+        "path": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\data\\tracks\\optimumlap\\fsaem2014_endurance.json",
+        "role": "track library",
+        "bytes": 4753,
+        "modified": "2026-11-08 18:28:47",
+        "md5": "3d063866efd35dcd0413cd8701511949"
+      },
+      {
+        "path": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\data\\tracks\\optimumlap\\fsaen2012_endurance.csv",
+        "role": "track library",
+        "bytes": 59830,
+        "modified": "2026-11-08 18:28:47",
+        "md5": "e115656e2c23d962dad2a5b738919050"
+      },
+      {
+        "path": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\data\\tracks\\optimumlap\\fsaen2012_endurance.json",
+        "role": "track library",
+        "bytes": 4673,
+        "modified": "2026-11-08 18:28:47",
+        "md5": "c94a168b0e91012664a2d6910203ba45"
+      },
+      {
+        "path": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\data\\tracks\\optimumlap\\fsg2010_endurance.csv",
+        "role": "track library",
+        "bytes": 40746,
+        "modified": "2026-11-08 18:28:46",
+        "md5": "ba6cc85b09db07ccbd5e8ac7e2245b26"
+      },
+      {
+        "path": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\data\\tracks\\optimumlap\\fsg2010_endurance.json",
+        "role": "track library",
+        "bytes": 4923,
+        "modified": "2026-11-08 18:28:47",
+        "md5": "25cc3271c4862306637759cad2a5ab1d"
+      },
+      {
+        "path": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\data\\tracks\\index.csv",
+        "role": "track library",
+        "bytes": 5155,
+        "modified": "2026-11-15 02:45:40",
+        "md5": "4588c4deb59151db6135a98962492b36"
+      }
+    ],
+    "Tmin": {
+      "source": "FSAA26-CV",
+      "cvRows": [
+        {
+          "event": "Acceleration",
+          "tmin_s": 3.831,
+          "team": "BME Motorsport",
+          "classified": "18",
+          "time_basis": "best run (corrected)",
+          "source": "data/scoring/FSAA26/FSAA26-CV-Preliminary-Results-v2.pdf (from fs-alpeadria.com)",
+          "status": "preliminary v2 (verified from PDF)",
+          "retrieved": "2026-11-08"
+        },
+        {
+          "event": "Skidpad",
+          "tmin_s": 5.044,
+          "team": "Race UP Hybrid",
+          "classified": "18",
+          "time_basis": "best run (corrected)",
+          "source": "data/scoring/FSAA26/FSAA26-CV-Preliminary-Results-v2.pdf (from fs-alpeadria.com)",
+          "status": "preliminary v2 (verified from PDF)",
+          "retrieved": "2026-11-08"
+        },
+        {
+          "event": "Autocross",
+          "tmin_s": 49.515,
+          "team": "Race UP Hybrid",
+          "classified": "17",
+          "time_basis": "best run (corrected)",
+          "source": "data/scoring/FSAA26/FSAA26-CV-Preliminary-Results-v2.pdf (from fs-alpeadria.com)",
+          "status": "preliminary v2 (verified from PDF)",
+          "retrieved": "2026-11-08"
+        },
+        {
+          "event": "Endurance",
+          "tmin_s": 1346.517,
+          "team": "Race UP Hybrid",
+          "classified": "7",
+          "time_basis": "total (corrected; 22:26.517; >23 laps (DNFs at 23); FS D 7.1 ~22 km)",
+          "source": "data/scoring/FSAA26/FSAA26-CV-Preliminary-Results-v2.pdf (from fs-alpeadria.com)",
+          "status": "preliminary v2 (verified from PDF)",
+          "retrieved": "2026-11-08"
+        }
+      ],
+      "stretchRows": [
+        {
+          "event": "Acceleration",
+          "tmin_s": 3.369,
+          "team": "DE Aachen RWTH",
+          "classified": "NaN",
+          "time_basis": "best run (corrected)",
+          "source": "data/scoring/FSG26/FSG26_Acceleration_Results_v2_rp00026.pdf",
+          "status": "final v2",
+          "retrieved": "2026-11-08"
+        },
+        {
+          "event": "Skidpad",
+          "tmin_s": 4.678,
+          "team": "DE Muenchen TU",
+          "classified": "NaN",
+          "time_basis": "best run (corrected)",
+          "source": "data/scoring/FSG26/FSG26_Skidpad_Results_v2_rp00029.pdf",
+          "status": "final v2",
+          "retrieved": "2026-11-08"
+        },
+        {
+          "event": "Autocross",
+          "tmin_s": 72.925,
+          "team": "CZ Prague CTU",
+          "classified": "NaN",
+          "time_basis": "best run (corrected)",
+          "source": "data/scoring/FSG26/FSG26_Autocross_Results_v4_rp00032.pdf",
+          "status": "final v4",
+          "retrieved": "2026-11-08"
+        },
+        {
+          "event": "Endurance",
+          "tmin_s": 1325.67,
+          "team": "CH Zuerich ETH",
+          "classified": "NaN",
+          "time_basis": "total (corrected; 1319.67 s raw + penalties; 18 laps)",
+          "source": "data/scoring/FSG26/FSG26_Endurance_Results_v2_rp00036.pdf",
+          "status": "final v2",
+          "retrieved": "2026-11-08"
+        }
+      ],
+      "pmaxRows": [
+        {
+          "event": "Acceleration",
+          "pmax": 75,
+          "basis": "winner score (FS 2027 Table 1: 50)",
+          "source": "data/scoring/FSAA26/FSAA26-CV-Preliminary-Results-v2.pdf"
+        },
+        {
+          "event": "Skidpad",
+          "pmax": 75,
+          "basis": "winner score (FS 2027 Table 1: 50; FSAA CV redistributes DV points)",
+          "source": "data/scoring/FSAA26/FSAA26-CV-Preliminary-Results-v2.pdf"
+        },
+        {
+          "event": "Autocross",
+          "pmax": 100,
+          "basis": "winner score",
+          "source": "data/scoring/FSAA26/FSAA26-CV-Preliminary-Results-v2.pdf"
+        },
+        {
+          "event": "Endurance",
+          "pmax": 325,
+          "basis": "winner score (FS 2027 Table 1: 250)",
+          "source": "data/scoring/FSAA26/FSAA26-CV-Preliminary-Results-v2.pdf"
+        },
+        {
+          "event": "Efficiency",
+          "pmax": 100,
+          "basis": "winner score (FS 2027 Table 1: 75)",
+          "source": "data/scoring/FSAA26/FSAA26-CV-Preliminary-Results-v2.pdf"
+        },
+        {
+          "event": "BusinessPlan",
+          "pmax": 75,
+          "basis": "winner score",
+          "source": "data/scoring/FSAA26/FSAA26-CV-Preliminary-Results-v2.pdf"
+        },
+        {
+          "event": "CostManufacturing",
+          "pmax": 100,
+          "basis": "winner score",
+          "source": "data/scoring/FSAA26/FSAA26-CV-Preliminary-Results-v2.pdf"
+        },
+        {
+          "event": "EngineeringDesign",
+          "pmax": 150,
+          "basis": "winner score",
+          "source": "data/scoring/FSAA26/FSAA26-CV-Preliminary-Results-v2.pdf"
+        }
+      ],
+      "referenceLaps_s": 4.0302984,
+      "realTiers": [
+        "A"
+      ],
+      "note": "Acceleration / Skidpad: FSAA26 CV winners as is (rule geometry). Autocross / Endurance: per-course Tmin from the FSAA26 CV Endurance winner's average speed, carried to each course by the reference car's speed ratio. The FSAA26 AX time (49.515 s) is not used unless opts.fsaaAxCourseLength_m is given (course length unpublished)."
+    },
+    "Vc": "stage 1i: 90 % time-weighted cornering speed of the MR002E full-aero bench Endurance lap (|lat g| > half its max), dev_mr003_stage1i.m lines 20-27",
+    "generatedTracks": "stage 1i: pointsContext robust.n = 6 rule courses per event (trackEnsemble seed 1000 + k), calibrated to the MR002E full-aero bench car, dev_mr003_stage1i.m line 19",
+    "barBoxStage1i": [
+      [
+        0,
+        700
+      ],
+      [
+        0,
+        500
+      ]
+    ],
+    "barBoxMatchesStage1i": true
+  },
+  "hash": "e640e8ad3be7f677",
+  "tracksSummary": {
+    "autocross": {
+      "nCourses": 9,
+      "length_m": [
+        1222.695,
+        791.3,
+        1268.013,
+        815.83137749487628,
+        802.65801732749651,
+        819.18732255770476,
+        811.0034185382126,
+        822.30053011597261,
+        823.77189823127162
+      ]
+    },
+    "endurance": {
+      "nCourses": 11,
+      "length_m": [
+        1222.395,
+        788.384,
+        1069.969,
+        1169.8,
+        797.3,
+        1003.4920724481551,
+        998.8512505032121,
+        1019.6569188246269,
+        1018.5448564076205,
+        1021.0908122952569,
+        1026.8544945322692
+      ]
+    }
+  }
+}

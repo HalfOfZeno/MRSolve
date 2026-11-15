@@ -16,7 +16,8 @@ function out = stageScore(spec, in, rc)
 %   stage options (opts.stageOpts.score), all optional:
 %     .fidelity  'qss' (default) | 'legacy' | 'qss-fine' | '7dof' - passed to fsScoreCar (it errors on the last two
 %                until they exist). 'legacy' + the legacy context reproduces tests/baseline/MR002F_score.mat.
-%     .ctx       context NAME (default 'FS2027_ctx_v2'), loaded from <codeRoot>/data/scoring/<name>.mat (variable
+%     .ctx       context NAME (default 'FS2027_ctx_v2b': the car's own CoP, L-S5-aeroCop; 'FS2027_ctx_v2' scores at
+%                the static weight fraction), loaded from <codeRoot>/data/scoring/<name>.mat (variable
 %                ctx, written by saveScoringContext), or a context STRUCT (in-session runs only: a job file holds
 %                text). The seal is checked here (scoringContextHash(ctx) == ctx.hash), so the cache key can trust
 %                ctx.hash. 'FS2027_ctx_v2_legacyFSG26' is the legacy-Tmin context of the baseline.
@@ -93,7 +94,7 @@ if isfield(sopts, 'fsOpts'), fsOpts = sopts.fsOpts; end
 if ~isstruct(fsOpts) || ~isscalar(fsOpts)
     error('MRSolve:score:fsOpts', 'stageOpts.score.fsOpts must be a scalar struct (fsScoreCar opts).');
 end
-ctxIn = 'FS2027_ctx_v2';
+ctxIn = 'FS2027_ctx_v2b';                        % L-S5-aeroCop: the car's own CoP is scored
 if isfield(sopts, 'ctx'), ctxIn = sopts.ctx; end
 ctx = resolveCtx(ctxIn, rc.codeRoot);             % Step 5: ctx = up.context
 in = struct('ctx', ctx, 'fidelity', fidelity, 'fsOpts', fsOpts);

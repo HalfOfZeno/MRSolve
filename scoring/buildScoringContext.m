@@ -11,7 +11,12 @@ function ctx = buildScoringContext(opts)
 % OPTS (all optional; unknown fields are an error; an option of the other TminSource is an error)
 %   .root          repository root (default: the folder above scoring/)
 %   .TminSource    'FSAA26-CV' (default) | 'legacy-FSG26-scaled'
-%   .name          file stem / label (default 'FS2027_ctx_v2' or 'FS2027_ctx_v2_legacyFSG26')
+%   .name          file stem / label (default 'FS2027_ctx_v2b' (aeroCop 'car'), 'FS2027_ctx_v2' (FSAA26-CV with aeroCop
+%                  'staticWeight') or 'FS2027_ctx_v2_legacyFSG26')
+%   .aeroCop       aero balance of every scored car (scoring/scoringCop): 'car' (default for FSAA26-CV: the car's own
+%                  CoP_front_frac, ledger L-S5-aeroCop) | 'staticWeight' (the static front weight fraction; the only
+%                  value of the legacy source). 'staticWeight' leaves ctx.scoringCar exactly as before 15 Nov 2026,
+%                  so FS2027_ctx_v2 rebuilds to its old hash.
 %   .surfaceFile   default 'reports/MR003/stage1i_surface.mat': its ctx.tracks = the GENERATED courses (stage-1i
 %                  ensemble, 6 per event), its Vc = the grip-calibration speed. Both sources use it.
 %   --- 'legacy-FSG26-scaled' only
@@ -71,7 +76,7 @@ function ctx = buildScoringContext(opts)
 %   .hash           scoringContextHash(ctx) - the seal fsScoreCar checks
 if nargin < 1 || isempty(opts), opts = struct(); end
 if ~isstruct(opts) || ~isscalar(opts), error('buildScoringContext:opts', 'opts must be a scalar struct.'); end
-common = {'root', 'TminSource', 'name', 'surfaceFile', 'efficiencyFile'};
+common = {'root', 'TminSource', 'name', 'surfaceFile', 'efficiencyFile', 'aeroCop'};
 legacyOnly = {'tminFile'};
 cvOnly = {'cvTminFile', 'pmaxFile', 'stretchTminFile', 'trackLibrary', 'realTiers', 'realWeight', 'refCar', ...
     'axSpeedRatio', 'fsaaAxCourseLength_m', 'stretchAxSpeedRatio', 'enduranceDistance_m'};
@@ -94,6 +99,18 @@ fSurf = absPath(root, getfield_or(opts, 'surfaceFile', fullfile('reports', 'MR00
 fEff = getfield_or(opts, 'efficiencyFile', '');
 sc = struct('aeroConfig', 'full', 'complianceModel', 'rigid', 'redline_rpm', 14400, 'removeDriverControl', true, ...
     'note', 'mr005Score conventions: full aero (neutral CoP), rigid links, 14400 rpm scoring redline, no launch / traction control');
+if cv, aeroCop = char(getfield_or(opts, 'aeroCop', 'car')); else, aeroCop = char(getfield_or(opts, 'aeroCop', 'staticWeight')); end
+if ~ismember(aeroCop, {'car', 'staticWeight'})
+    error('buildScoringContext:aeroCop', 'opts.aeroCop must be ''car'' or ''staticWeight''.');
+end
+if ~cv && strcmp(aeroCop, 'car')
+    error('buildScoringContext:aeroCop', 'The legacy source reproduces the frozen chain bit-for-bit: aeroCop must be ''staticWeight''.');
+end
+if strcmp(aeroCop, 'car')                       % L-S5-aeroCop (15 Nov 2026): the car's own aero balance is scored
+    sc.aeroCop = 'car';
+    sc.note = ['mr005Score conventions except the aero balance: full aero at the car''s own CoP (L-S5-aeroCop), ' ...
+        'rigid links, 14400 rpm scoring redline, no launch / traction control'];
+end
 Table1 = struct('dynamic', [50 50 100 250], 'efficiency', 75);   % FS 2027 D 9.1.1 Table 1 (scoring/fsScore2027.m default)
 
 % ---------------------------------------------------------------- generated courses + calibration speed (stage 1i)
@@ -133,7 +150,7 @@ if ~cv
     tminProv = struct('source', src, 'legacy', der);
 else
     % ============================================================ FSAA26-CV: per-course Tmin by reference-car transfer
-    name = getfield_or(opts, 'name', 'FS2027_ctx_v2');
+    if strcmp(aeroCop, 'car'), name = getfield_or(opts, 'name', 'FS2027_ctx_v2b'); else, name = getfield_or(opts, 'name', 'FS2027_ctx_v2'); end
     scoringMode = 'perCourse';
     fCsv = absPath(root, o.cvTminFile); fPm = absPath(root, o.pmaxFile); fSt = absPath(root, o.stretchTminFile);
     lib = absPath(root, o.trackLibrary);
@@ -164,7 +181,9 @@ else
 
     % ---- reference car: conventions, then one QSS lap per course (the same chain as the scored car)
     if isempty(o.refCar), refCar = carMR002Eref(); refName = 'carMR002Eref()'; else, refCar = o.refCar; refName = 'opts.refCar'; end
-    rc = fsApplyScoringConventions(refCar, sc);
+    scRef = sc;                                 % L-S5-aeroCop: the reference car keeps the neutral balance (its CoP is the
+    if isfield(scRef, 'aeroCop'), scRef = rmfield(scRef, 'aeroCop'); end   % 0.45 placeholder), so Tmin is unchanged
+    rc = fsApplyScoringConventions(refCar, scRef);
     refHash = contentHash(rc);
     tRef = tic;
     [veh, ggv] = fsQssVehicle(rc);

@@ -3,6 +3,33 @@
 Read this whole file before touching the repo. It is written for an agent that starts with only the FSAE project
 context (FS 2027 rules in `Rules/FS_Rules_2027_v1.0.txt`, the textbooks under `Textbooks/`, the MR002F docs).
 
+## UPDATE 15 Nov 2026 (late night, 2) -- CoP scoring correction, Step 6 evaluate stage, sensitivities stage
+- L-S5-aeroCop (ledgered): the qss scorer forced CoP = static front weight fraction (aeroConfig default), so it could
+  not see aero balance and weight shifts dragged the balance along (s5_sens.txt: CoP row 0, weight-forward +39 pts per
+  20 mm). New context FS2027_ctx_v2b (hash e640e8ad3be7f677, scoringCar.aeroCop 'car', scoring/scoringCop.m) is the
+  default of stages score / monteCarlo / sensitivities; the Tmin reference car keeps the neutral balance (Tmin identical);
+  FS2027_ctx_v2 rebuilds to its old hash with aeroCop 'staticWeight'; legacy refuses 'car'. MR002F 665.384 -> 652.298 /
+  575; MR002G 579.698 -> 577.719 / 559.215 -> 558.120. CoP scan in tests/results/s5_cop.txt.
+- Migrating CoP (user asked): physics already in the QSS (aero_converged: downforce + ax -> ride heights -> aeroMap ->
+  CoP per point); missing: a real map (aero workflow guide), scorer map switch (aeroConfig turns the map off), zero the
+  pitch_sensitivity scalar when a real map is on (double count), transient / MMM per-step lookup, balance-envelope check.
+  aero/aeroBalanceEnvelope.m (report, tested on aeroMapExample) done; the scorer only switches with a REAL map.
+- stageLayoutMass (Step 6 part 1, evaluate mode; registered): stations (CAD base or car.chassis.stations), FS 2027 rules
+  with/without build tolerance, frame FE, mass per aero config, unsprung, half shafts; gate = rules + packaging pass with
+  tolerance (+ CV limits when given). MR002G FAILS: helmet line 48.2 < 50 (T 4.3.1.a, CAD says 55.0 - check), shoulder
+  belt -20.007 (T 5.5.5), heel -6.9 mm below the bulkhead support, rim behind FH 2.9 mm (fails with tolerance only);
+  half-shaft static PLAN angle 19.6 deg (diff 162 mm behind the axle) - CV joint spec needed. 'optimize' mode = part 2.
+- stageSensitivities (registered, evaluate): the dP/dx table as a stage (bars frozen | free). First table (v2, bars
+  frozen): frame mass -1.63 / -1.18 pts/kg; mass at CG -1.44; CG height -0.47 pts/mm; unsprung -1.40 pts/kg (floor: the
+  QSS has no road input); torsion ~0; downforce +0.93 pts per 1 % ClA; drag -0.14 per 1 %; grip +7.1 per 1 % muY;
+  driver +10.2 per 1 %; final drive +0.52 per +0.2. Re-run on v2b pending.
+- Tyre study run 3 (runs/20261115T142247_aadc05): gateFailed, LOO 24.5 pts; the worst points all have the bars on the
+  box bounds (rear 500 / front 0 or 700) at low grip -> a setup-box input (Step 9), not tyre physics. Indicative capped
+  P10/P50/P90 494.7 / 553.8 / 573.2, grip 80 % of the variance. s5_rerun.txt identical to the pre-trim copy (robust
+  tracker leaves the nominal MMM / lap table unchanged).
+- Reports delivered + in the project Research/: heave/roll decoupling, compliance steer, inerter, multi-element wing,
+  aero design workflow (XFOIL / MSES / AVL / VSPAERO), content plan (Content/).
+
 ## UPDATE 15 Nov 2026 (late night) -- AUDIT: what MRSolve covers vs the plan; renamed MRSolve; roadmap
 User questions answered (chat): kinematics and CV joints are DERIVED/OPTIMISED (not CAD inputs); adjustability belongs
 in MRSolve; the refactor is NOT complete; the dashboard must carry every discussed feature. Rename: SimSuite -> MRSolve

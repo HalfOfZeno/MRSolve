@@ -18,6 +18,7 @@ Context for `qss` numbers below: `FS2027_ctx_v2` (FSAA 2026 CV Tmin and Pmax), h
 | L-S5-driver | 15 Nov | Driver skill 0.95 (MR002G) | n/a | 630.212 -> 579.698 / 572.877 -> 559.215 | logged |
 | L-S5-tyreGrip | 15 Nov | Tyre grip distribution as MR002G data: muY x prior truncnormal 1.00 sd 0.06 on [0.85 1.08], HELD at nominal (active false) until the TTC data | unchanged (nominal) | unchanged (559.215 capped) | logged |
 | L-S5-trimRobust | 15 Nov | Trim-limit search survives an isolated unconverged trim (code; yawMomentDiagram) | unchanged (legacy keeps the old search) | unchanged at nominal (MR002F 665.384, MR002G 579.698); off-nominal moves (MR002G at muY x 0.85: 434.71 -> 408.31) | logged |
+| L-S5-aeroCop | 15 Nov | Scorer scores the car's OWN aero balance (new context FS2027_ctx_v2b, scoringCar.aeroCop 'car'; code: scoring/scoringCop) | unchanged (legacy source refuses 'car') | MR002F 665.384 -> 652.298 / 575 -> 575; MR002G 579.698 -> 577.719 / 559.215 -> 558.120 | logged |
 
 ## L-2026-11-14-mmmDiff: the differential acts on the yaw-moment diagram
 - **Change.** `steadyStateTurn` held speed with an unmodelled force on free-rolling wheels, so every diff produced the
@@ -99,6 +100,25 @@ failure the result is identical (MR002F / MR002G nominal scores bit-equal, s5_tr
 What remains below muY x 0.90 is physics: MR002G sweep with bars re-optimised 0.80: 352.1, 0.85: 408.3, 0.90: 487.7,
 0.95: 535.5, 1.00: 579.7, 1.04: 610.7 uncapped; ayScale falls 1.04 -> 1.01 below 0.90 - the car becomes balance-limited
 (it cannot use all four tyres at their peaks) and the bar box recovers only part. A chassis input: keep a wide ARB range.
+
+### L-S5-aeroCop (code: scoring/scoringCop.m, scoring/private/fsApplyScoringConventions.m, buildScoringContext)
+Found by the 15 Nov sensitivity run (tests/results/s5_sens.txt): the aero-balance row was exactly 0 and the
+weight-forward row +39 pts per 20 mm. Cause: `fsApplyScoringConventions` called `aeroConfig(car, 'full')`, whose
+default CoP is the car's static front weight fraction (the mr005Score 'neutral balance' convention, Milliken ch. 15).
+Every scored car was therefore given a perfectly weight-matched aero balance: the scorer could not see
+`aero.CoP_front_frac` (a design variable in the plan) and every weight-distribution change dragged the aero balance
+with it. Correction: `ctx.scoringCar.aeroCop = 'car'` scores the car's own CoP (scoringCop; a car without a finite
+value falls back to the weight fraction). New context **FS2027_ctx_v2b** (hash e640e8ad3be7f677), now the default of
+stages score / monteCarlo / sensitivities; the Tmin reference car keeps the neutral balance (its CoP is the 0.45
+placeholder), so every Tmin and course Tmin is identical to v2. FS2027_ctx_v2 is kept: `buildScoringContext(struct(
+'aeroCop', 'staticWeight'))` rebuilds it to its old hash d27a56708b74ac21 (no aeroCop field is written), so every
+earlier run record still verifies. Legacy: the legacy source refuses 'car'; STEP3 368.266106 unchanged.
+Effect (s5_cop.txt, bars re-optimised): MR002F (CoP 0.35 vs weight 0.386) 665.384 -> 652.298 uncapped (skidpad -3.6,
+AX -2.7, END -6.9), capped 575 unchanged (at the caps); MR002G 579.698 -> 577.719 uncapped, 559.215 -> 558.120 capped.
+Both cars' bars land on a box corner (MR002F [0 0], MR002G [700 500]; decision D4: the optimum sits outside the box
+or the objective is flat across it) - an input to the setup box (Step 9); the CoP is now a lever (scan in s5_cop.txt).
+Remaining: the CoP still does not MIGRATE in scoring (the ride-height map is off in aeroConfig and flat by default):
+step 2 of the migrating-CoP plan (aeroBalanceEnvelope report exists; the map switch comes with a real map).
 
 ### L-S5-tyreGrip (decision: user, 15 Nov 2026)
 `tires.gripUncertainty` states the tyre grip uncertainty as car data (no TTC data for the R35B): muY x prior,
