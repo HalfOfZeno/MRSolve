@@ -1,5 +1,5 @@
 function [car, log] = applyFundamentals(car)
-%APPLYFUNDAMENTALS SimSuite "fundamentals" mode (5 Nov 2026, team decision after MR005-F): strip the corner-solve
+%APPLYFUNDAMENTALS pre-MRSolve "fundamentals" mode (5 Nov 2026, team decision after MR005-F): strip the corner-solve
 % constraints that were layered on from MR002 to MR005 and return the solve to the MR001 formulation - the suspension is
 % optimised for points inside the generic packaging envelope, and clearances, tabs and frame fit become POST-CHECKS
 % (as the MR003 handoff 6.2 already recommended), with the frame drawn to the pickups afterwards.

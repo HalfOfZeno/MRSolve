@@ -3,7 +3,7 @@ function [P, per] = fsScore2027(T, Tmin, Pmax)
 %   [P, per] = fsScore2027(T, Tmin)          Pmax = FS 2027 Table 1 [50 50 100 250]
 %   [P, per] = fsScore2027(T, Tmin, Pmax)    Pmax = the event handbook's maxima (e.g. FS Alpe Adria 2026: [75 75 100 325])
 %   SCORE = (Pmax - Pmin) * ((Tmax - Tteam) / (Tmax - Tmin))^2 + Pmin,  Tteam capped at Tmax
-%   T, Tmin : [accel skidpad autocross endurance] s (SimSuite order, robustPoints info.times), T may be n x 4.
+%   T, Tmin : [accel skidpad autocross endurance] s (MRSolve order, robustPoints info.times), T may be n x 4.
 %             Endurance: lap or run time (the score uses only the ratio to Tmin).
 %   Pmax    : optional 1 x 4 points, per-event maxima. Competitions set their own maxima in the event handbook; Tmax and
 %             Pmin keep the D 9.1.1 factors either way (Pmin = PminFraction x the event's Pmax; FSAA 2026 Endurance:

@@ -8,10 +8,10 @@
 > from the original FSAE_Suspension_Sim (`runSuspensionSweep`, `runDesignAnalysis`,
 > `runCarDynamicsAnalysis`, `SuspensionExplorerApp`, `CarDynamicsExplorerApp`,
 > `plotSweepMetrics`, `computeHardpointSensitivity` + `perturbHardpointField`,
-> `writeHpConfig`) are no longer called by anything in FSAE_SimSuite and were moved
+> `writeHpConfig`) are no longer called by anything in MRSolve and were moved
 > to `archive/superseded_2026-10-16/` (off the path, restorable). Their jobs are
 > done by `examples/run_kinematics_report.m`, `report/designReport.m` and the
-> app's Suspension page (`app/FSAE_SimSuite.m`, built on the same `core/` and
+> app's Suspension page (`app/MRSolveLegacyApp.m`, built on the same `core/` and
 > `metrics/` functions this guide derives). `compareChassisCandidates` and
 > `runLateralGSweep` stay (tests and the app use them).
 

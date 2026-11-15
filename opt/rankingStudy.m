@@ -4,7 +4,7 @@ function ranking = rankingStudy(car, opts)
 % own lap simulation (QSS: build_ggv + lap_sim on the rule skidpad and the
 % illustrative autocross / endurance tracks, scored with scoring/points_*
 % against a winner 5 % faster than the baseline). The port of the rebuilt
-% FSAE_Suspension_Sim's runRanking.m (29 Sep 2026) onto the SimSuite.
+% FSAE_Suspension_Sim's runRanking.m (29 Sep 2026) onto the suite (now MRSolve).
 %
 %   ranking = rankingStudy(car)
 %   ranking = rankingStudy(car, opts)

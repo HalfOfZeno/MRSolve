@@ -4,7 +4,7 @@ function p = vehicle_params_default(car)
 %   p = vehicle_params_default()      the suite's default car (carDefault.m)
 %   p = vehicle_params_default(car)   a given car struct
 %
-% Since the FSAE_SimSuite merge (28 Sep 2026) this file holds NO numbers:
+% Since the FSAE_Suspension_Sim + FSAE_LTS merge (28 Sep 2026) this file holds NO numbers:
 % everything comes from car/carDefault.m through car/carVehicleParams.m,
 % and the suspension-derived fields (LLTD_front, roll-centre heights, roll
 % gradient, roll-camber coefficients) are solved from the car's own

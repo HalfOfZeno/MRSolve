@@ -225,7 +225,7 @@ The plan's "a test asserts every library function has a library or flow caller" 
 | **M4 Revisions** | Page 10 | Needs `stageRevise`, `diffCars`, lineage | Optimizer "Apply to car" removed | `test_decision_impact` (pair) |
 | **M5 Structure + Mass & layout** | Pages 8 and 5 | Needs 7b and the 3 ↔ 7 loop | **Design page + `test_app_design_page` deleted**; Mass page hidden | `test_viz_mr004` on fixture |
 | **M6 Setup + Aero map** | Pages 4 and 6 | Needs stage 6 per aero config and the aero block | Stability, Aero, Tires, Powertrain pages hidden | – |
-| **M7 Cut-over** | `FSAE_SimSuite.m` → `archive/`; `designReport` becomes a stage-X export of page views | – | – | `test_viz_readonly` becomes a hard fail; `test_viz_coverage` |
+| **M7 Cut-over** | `MRSolveLegacyApp.m` (was `FSAE_SimSuite.m`) → `archive/`; `designReport` becomes a stage-X export of page views | – | – | `test_viz_readonly` becomes a hard fail; `test_viz_coverage` |
 
 While M1–M6 are in progress, the old app stays launchable but is labelled "legacy: solves live, FSAE-era". No new feature goes into it.
 

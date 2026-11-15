@@ -1,5 +1,5 @@
 function K = kerbStrikeLoads(car, opts)
-%KERBSTRIKELOADS The frame's rare vertical design case from the SimSuite's own 36-state transient (4 Nov 2026, MR004
+%KERBSTRIKELOADS The frame's rare vertical design case from MRSolve's own 36-state transient (4 Nov 2026, MR004
 % review), replacing the 3 g bump / 3 g + 2 g curb PLACEHOLDERS of structure/structureDefaults.m.
 %
 % VERTICAL. The car runs straight at speed V over a cosine kerb under its left wheels (front-left, then rear-left) on the

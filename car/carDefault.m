@@ -17,7 +17,7 @@ function car = carDefault()
 %   PLACEHOLDER a representative guess that must be replaced before a
 %               number is trusted for a design decision
 % The reconciliation of the two projects' previously-different values is
-% recorded in docs/CHANGELOG.md (28 Sep 2026) and claude/FSAE_SimSuite_plan.md.
+% recorded in docs/CHANGELOG.md (28 Sep 2026) and claude/FSAE_SimSuite_plan.md (historical file name).
 %
 % Units: SI in this struct (m, kg, N, deg, Hz) EXCEPT where the suffix says
 % otherwise (_mm, _Npmm = N/mm, _NmPerDeg). Hardpoints stay in mm (the

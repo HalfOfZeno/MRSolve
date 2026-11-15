@@ -3,7 +3,7 @@ function B = frameBaseMR003REF()
 % SolidWorks 2025, 2 Nov 2026) as the base layout of the MR003 frame-station
 % model. Same driver as MR002E (Percy v2: hip 864/220, shoulders 1101.6/648.6,
 % head 1150.2/924.3 R150, 55 mm clearance circle R205, 915 mm pedal arc drawn
-% at R925), same tracks 1250 / 1210 and wheelbase 1550 (SimSuite outputs);
+% at R925), same tracks 1250 / 1210 and wheelbase 1550 (suite outputs);
 % what changed against MR002E (read from the STEP lines / circles):
 %   Main Hoop base X 1223 (was 1238.9), lean 8.0 deg (was 8.5), top tube
 %   centre (1395.9, 1312.6); brace from the hoop at Z 1174 to the rear post at

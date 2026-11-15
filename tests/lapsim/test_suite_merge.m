@@ -1,5 +1,5 @@
 function tests = test_suite_merge
-%TEST_SUITE_MERGE Regression tests for the FSAE_SimSuite merge (28 Sep 2026):
+%TEST_SUITE_MERGE Regression tests for the FSAE_Suspension_Sim + FSAE_LTS merge (28 Sep 2026):
 % one car definition feeding both solvers, one load-transfer function, the
 % kinematics cache, and the headless event runner.
 tests = functiontests(localfunctions);

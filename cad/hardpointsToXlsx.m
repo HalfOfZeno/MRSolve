@@ -84,7 +84,7 @@ veh = {
     'Frame', 'X rearward +, Y to the LEFT +, Z up from ground at static ride; LEFT corners exported (mirror Y for the right side)'
     'Team Variables sheet', sprintf('%d of %d sketch dimensions need a CHECK (see that sheet)', numel(checks), numel(VM))
     'Exported', char(datetime('now'))
-    'Exported by', 'FSAE_SimSuite hardpointsToXlsx'
+    'Exported by', 'MRSolve hardpointsToXlsx'
     };
 Vh = cell2table(veh, 'VariableNames', {'Item', 'Value'});
 BS = bothSidesTable(T, hpF, hpR);

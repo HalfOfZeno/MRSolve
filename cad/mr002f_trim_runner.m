@@ -4,7 +4,7 @@ function nxt = mr002f_trim_runner(i0, tmax)
 % structural-member features SM_<name>). InsertWeldmentTrimFeature2 never keeps its feature in SOLIDWORKS 2025, so the
 % selection form is used: bodies to trim with mark 1, boundary bodies with mark 2, InsertWeldmentTrimFeature(4 = end trim).
 % Runs from line i0 until tmax seconds have passed; returns the next line to do (0 = finished). Log: MR002F_trim_log.txt.
-root = 'C:\Users\yoges\Documents\FSAE_SimSuite\reports\MR002F\CAD\';
+root = [fullfile(suiteRoot(), 'reports', 'MR002F', 'CAD') filesep];   % 15 Nov 2026: no absolute path (repo folder rename)
 L = strtrim(splitlines(fileread([root 'MR002F_trimplan.txt']))); L = L(~cellfun(@isempty, L));
 sw = actxserver('SldWorks.Application'); d = invoke(sw, 'ActiveDoc'); fm = get(d, 'FeatureManager'); smg = get(d, 'SelectionManager');
 fid = fopen([root 'MR002F_trim_log.txt'], 'a'); t0 = tic; nxt = 0;

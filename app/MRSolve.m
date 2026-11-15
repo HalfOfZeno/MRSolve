@@ -1,6 +1,6 @@
 classdef MRSolve < handle
 %MRSOLVE The MRSolve dashboard: a thin, read-only viewer over run records (Visualize solveline; DESIGN.md sections 3-4).
-% Milestones M0 (shell, RunStore) and M1 (Runs, Lap & events), 15 Nov 2026. The legacy app (app/FSAE_SimSuite.m) stays
+% Milestones M0 (shell, RunStore) and M1 (Runs, Lap & events), 15 Nov 2026. The legacy app (app/MRSolveLegacyApp.m) stays
 % launchable until M7.
 %
 %   app = MRSolve                       newest run in <suite>/runs

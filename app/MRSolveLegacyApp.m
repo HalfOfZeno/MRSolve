@@ -1,10 +1,10 @@
-classdef FSAE_SimSuite < handle
+classdef MRSolveLegacyApp < handle
 %FSAE_SIMSUITE The FSAE simulator suite app: suspension kinematics ->
 % vehicle dynamics -> lap simulation -> scoring -> sweeps -> optimizer, on
 % ONE car definition (car/carDefault.m).
 %
-%   app = FSAE_SimSuite          launch with the default car
-%   app = FSAE_SimSuite(car)     launch with a car struct
+%   app = MRSolveLegacyApp          launch with the default car
+%   app = MRSolveLegacyApp(car)     launch with a car struct
 %
 % Pages (left navigation, in pipeline order):
 %   Vehicle      every parameter with its source tag, hardpoint presets, save/load
@@ -50,7 +50,7 @@ properties (Access = private)
 end
 
 methods
-    function app = FSAE_SimSuite(car)
+    function app = MRSolveLegacyApp(car)
         setup();
         if nargin < 1 || isempty(car), car = carDefault(); end
         app.car = car;
@@ -71,7 +71,7 @@ methods
 
     %% ------------------------------------------------------------- window
     function buildWindow(app)
-        app.fig = uifigure('Name', 'FSAE SimSuite', 'Position', [60 40 1500 900]);
+        app.fig = uifigure('Name', 'MRSolve (legacy app)', 'Position', [60 40 1500 900]);
         try app.fig.Theme = 'dark'; catch, end
         app.fig.CloseRequestFcn = @(~, ~) delete(app);
         app.mainGrid = uigridlayout(app.fig, [3 2]);
@@ -1624,7 +1624,7 @@ methods
 
     function resetDesign(app, k)
         % select design folder k of app.ui.dsList (0 = none) and clear every sub-tab; each recomputes when next opened
-        keys = FSAE_SimSuite.dsTabList();
+        keys = MRSolveLegacyApp.dsTabList();
         D = struct('folder', '', 'name', '', 'L', [], 'car', [], 'carSrc', '', 'points', [], 'rules', [], 'weld', [], ...
             'fe', [], 'members', [], 'members2', [], 'membersSrc', '', 'kerb', [], 'pkg', [], 'U', [], 'vizErrors', {{}}, 'drawn', struct(), 'status', struct());
         for j = 1:numel(keys), D.drawn.(keys{j}) = false; D.status.(keys{j}) = ''; app.ui.dsLbl.(keys{j}).Text = ''; end
@@ -1682,7 +1682,7 @@ methods
     end
 
     function k = dsKey(app)
-        [keys, titles] = FSAE_SimSuite.dsTabList(); k = keys{strcmp(titles, app.ui.dsTabs.SelectedTab.Title)};
+        [keys, titles] = MRSolveLegacyApp.dsTabList(); k = keys{strcmp(titles, app.ui.dsTabs.SelectedTab.Title)};
     end
 
     function f = dsFile(app, suffix)
@@ -2007,7 +2007,7 @@ methods
         if height(D) == 0 && width(D) == 0
             if isempty(R), D = noteTable('After Optimise members, or from a saved <NAME>_frame.mat.'); else, D = noteTable(sprintf('Nothing to list (%s) in this result.', vw)); end
         end
-        t.Data = FSAE_SimSuite.uiTable(D);
+        t.Data = MRSolveLegacyApp.uiTable(D);
         if ~isempty(warnRows), addStyle(t, uistyle('BackgroundColor', [0.55 0.45 0.10]), 'row', warnRows(:)'); end
         if ~isempty(hi), addStyle(t, uistyle('BackgroundColor', [0.55 0.15 0.15]), 'row', hi(:)'); end
     end
@@ -2100,7 +2100,7 @@ methods
             end
             msg = sprintf('%s_envelopes.csv (pipeline record): %d envelopes, %d without free space.', app.design.name, height(P), nnz(any(isnan(P.lo), 2)));
         end
-        app.design.pkg = P; app.ui.dsPkgTable.Data = FSAE_SimSuite.uiTable(P);
+        app.design.pkg = P; app.ui.dsPkgTable.Data = MRSolveLegacyApp.uiTable(P);
         app.dsMsg('pkg', msg, st);
         app.designViz('vizPackaging', app.ui.dsPkgAx, L.S, P);
     end
@@ -2262,7 +2262,7 @@ methods
     function exportSummary(app)
         [f, pth] = uiputfile('*.txt', 'Export summary', 'car_summary.txt'); if isequal(f, 0), return, end
         fid = fopen(fullfile(pth, f), 'w'); c = onCleanup(@() fclose(fid));
-        fprintf(fid, 'FSAE SimSuite summary  %s\n\n', char(datetime('now')));
+        fprintf(fid, 'MRSolve legacy-app summary  %s\n\n', char(datetime('now')));
         R = carRegistry();
         for k = 1:height(R), fprintf(fid, '%-40s %12s %-8s [%s]\n', R.label(k), app.fmt(getNested(app.car, char(R.path(k)), NaN)), R.units(k), R.tag(k)); end
         if isfield(app.car, 'derived')
@@ -2341,7 +2341,7 @@ methods (Static)
         k = regexprep(k, '^lapsim$', 'lapSim');
     end
     function s = fmt(v)
-        if iscell(v), if isempty(v), s = '-'; else, s = FSAE_SimSuite.fmt(v{1}); end, return, end
+        if iscell(v), if isempty(v), s = '-'; else, s = MRSolveLegacyApp.fmt(v{1}); end, return, end
         if isempty(v), s = '-';
         elseif ischar(v) || isstring(v), s = char(v);
         elseif islogical(v), s = char(string(v));
@@ -2488,7 +2488,7 @@ function T = settingsTable(R)
 if ~isstruct(R), T = noteTable('After Optimise members, or from a saved <NAME>_frame.mat.'); return, end
 rows = cell(0, 2);
 for f = {'family', 'mass_kg', 'K_NmPerDeg', 'Kcar_NmPerDeg', 'Kscale', 'pointsDelta'}
-    if isfield(R, f{1}), rows(end + 1, :) = {['R.' f{1}], FSAE_SimSuite.fmt(R.(f{1}))}; end %#ok<AGROW>
+    if isfield(R, f{1}), rows(end + 1, :) = {['R.' f{1}], MRSolveLegacyApp.fmt(R.(f{1}))}; end %#ok<AGROW>
 end
 for s = {'settings', 'fatigue'}
     if ~isfield(R, s{1}) || ~isstruct(R.(s{1})), continue, end
@@ -2496,7 +2496,7 @@ for s = {'settings', 'fatigue'}
     for f = fieldnames(S)'
         x = S.(f{1});
         if (isnumeric(x) || islogical(x)) && numel(x) <= 6 || ischar(x) || (isstring(x) && isscalar(x))
-            rows(end + 1, :) = {sprintf('R.%s.%s', s{1}, f{1}), FSAE_SimSuite.fmt(x)}; %#ok<AGROW>
+            rows(end + 1, :) = {sprintf('R.%s.%s', s{1}, f{1}), MRSolveLegacyApp.fmt(x)}; %#ok<AGROW>
         end
     end
 end
@@ -2509,7 +2509,7 @@ function T = kerbTable(K)
 if ~isstruct(K) || ~isfield(K, 'factor')
     T = noteTable('Press Kerb loads (structure/kerbStrikeLoads: the 36-state transient over a kerb, 30-60 s).'); return
 end
-f = @(nm, d) getfield_or(K, nm, d); fm = @(x) FSAE_SimSuite.fmt(x);
+f = @(nm, d) getfield_or(K, nm, d); fm = @(x) MRSolveLegacyApp.fmt(x);
 cap = f('curbLateralCap_g', [NaN NaN]); lc = min([2.0, cap(isfinite(cap))]);
 rows = {'Strike speed (95th-percentile endurance speed)', fm(f('V_mps', NaN)), 'm/s'
     'Kerb height / cosine length', sprintf('%.0f mm / %.2f m', 1000 * f('height_m', NaN), f('length_m', NaN)), ''
@@ -2602,7 +2602,7 @@ rows = cell(0, 3);
 if ~isstruct(U) || isempty(U), return, end
 for f = fieldnames(U)'
     x = U(1).(f{1});
-    if (isnumeric(x) || islogical(x)) && ~isempty(x) && numel(x) <= 6, s = FSAE_SimSuite.fmt(x);
+    if (isnumeric(x) || islogical(x)) && ~isempty(x) && numel(x) <= 6, s = MRSolveLegacyApp.fmt(x);
     elseif ischar(x) || (isstring(x) && isscalar(x)), s = char(x);
     else, continue
     end

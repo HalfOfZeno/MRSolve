@@ -1,5 +1,7 @@
 # CHANGELOG
 
+> 15 Nov 2026: the suite is renamed **MRSolve** (refactor branch `refactor/mrsolve`). Entries below keep the names of their time.
+
 ## 2026-11-04 — MR005: the final pre-CAD sprint (FS 2027 rules only, spec-sheet inputs, wheelbase-free stations, frame in the loop)
 
 ### Inputs from the team's spec sheets (MR005 audit)

@@ -7,7 +7,7 @@ function L = computeLinkageGeometry(hp, vp, sweep)
 % and the chassis pickups' standoff from the frame side.
 %
 %   L = computeLinkageGeometry(hp, vp, sweep)
-%     hp    : SimSuite hardpoint struct (left corner)
+%     hp    : MRSolve hardpoint struct (left corner)
 %     vp    : carToVp(car) (needs rimRadiusMm, tyreWidthMm, tyreRadiusMm,
 %             chassisSideHalfWidth, pickupStandoffMm, kingpinLengthMinMm,
 %             apexAngleRangeDeg, maxPivotInclinationDeg, maxHeaveCamberDeg,

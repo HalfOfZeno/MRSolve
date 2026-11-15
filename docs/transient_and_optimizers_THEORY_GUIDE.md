@@ -1,6 +1,6 @@
 # Transient model, stability suite and optimizers — theory and code guide
 
-*FSAE_SimSuite, Phase 2–3 (Sep–Oct 2026). Companion to `lapsim_THEORY_AND_DESIGN_GUIDE.md` (the quasi-steady-state solver) and `kinematics_THEORY_AND_CODE_GUIDE.md` (the corner solver). Read those first for the tyre model, load transfer and the corner kinematics; this guide starts where they stop.*
+*MRSolve (then FSAE_SimSuite), Phase 2–3 (Sep–Oct 2026). Companion to `lapsim_THEORY_AND_DESIGN_GUIDE.md` (the quasi-steady-state solver) and `kinematics_THEORY_AND_CODE_GUIDE.md` (the corner solver). Read those first for the tyre model, load transfer and the corner kinematics; this guide starts where they stop.*
 
 ## Table of contents
 

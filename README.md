@@ -14,7 +14,7 @@ It merges the former `FSAE_Suspension_Sim` (double-wishbone kinematics, whole-ca
 ```matlab
 cd C:\Users\yoges\Documents\FSAE_SimSuite
 setup                    % adds the suite to the path (everything except archive/)
-FSAE_SimSuite            % the app - Vehicle > Suspension > Lap Sim > Sweeps > Optimizer > Rules
+MRSolve                  % the dashboard (reads run records); MRSolveLegacyApp = the old app until M7
 ```
 
 Everything the app does is also a plain function:
@@ -117,7 +117,7 @@ Everything between "the optimizer says these hardpoints" and "someone draws, siz
 
 | Folder | What lives there |
 |---|---|
-| `app/` | `FSAE_SimSuite.m` - the app (programmatic uifigure, dark theme): Vehicle, Suspension, Tires, Powertrain, Aero, Track, Lap Sim (qss / transient), Stability, Sweeps, Optimizer, Rules |
+| `app/` | `MRSolve.m` - the dashboard; `MRSolveLegacyApp.m` (was FSAE_SimSuite.m) - the old app (programmatic uifigure, dark theme): Vehicle, Suspension, Tires, Powertrain, Aero, Track, Lap Sim (qss / transient), Stability, Sweeps, Optimizer, Rules |
 | `car/` | `carDefault`, `carDerive` (kinematics → derived state, cached), `carRegistry`, `carToVp` / `carVehicleParams` / `build_vehicle` (views for the two solvers), `presets/` |
 | `kinematics/` | `core/` (closed-loop corner solver, sweeps, roll, lateral-g), `metrics/` (camber/toe/RC/MR/anti/packaging/damper/hand-off), `config/` (v6 hardpoints), `reports/` (the old report scripts) |
 | `vd/` | `four_corner_loads.m` - the ONE lateral/longitudinal load-transfer function (3-term Milliken) |

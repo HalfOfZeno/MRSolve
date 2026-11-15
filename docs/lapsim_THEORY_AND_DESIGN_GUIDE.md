@@ -16,7 +16,7 @@ it matters.
 ---
 
 > **Retired code (16 Oct 2026).** The names below from the original FSAE_LTS tree
-> that no part of FSAE_SimSuite calls any more were moved to
+> that no part of MRSolve calls any more were moved to
 > `archive/superseded_2026-10-16/` (off the path, restorable): `main_FSAE_LTS` /
 > `setup_paths` (now `examples/run_all_events.m` on `lapsim/runAllEvents.m`, and
 > `setup.m`), `generate_procedural_track` + `track_gen_params_default` /

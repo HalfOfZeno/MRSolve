@@ -14,7 +14,7 @@ assumeTrue(testCase, feature('ShowFigureWindows') ~= 0, 'needs figure windows (u
 vis = get(groot, 'DefaultFigureVisible');
 restoreVis = onCleanup(@() set(groot, 'DefaultFigureVisible', vis)); %#ok<NASGU>
 set(groot, 'DefaultFigureVisible', 'off');          % the app has no hidden option: its uifigure takes the default
-app = FSAE_SimSuite(carDefault());
+app = MRSolveLegacyApp(carDefault());
 set(groot, 'DefaultFigureVisible', vis);            % only the app window is hidden
 cleaner = onCleanup(@() delete(app)); %#ok<NASGU>
 verifyTrue(testCase, isvalid(app.fig));
@@ -22,7 +22,7 @@ verifyEqual(testCase, char(app.fig.Visible), 'off');
 verifyEmpty(testCase, app.design, 'the Design page must stay lazy until it is shown');
 app.showPage('Design');
 assumeNotEmpty(testCase, app.design.folder, 'no reports/<NAME>/<NAME>_layout.mat design folder');
-[keys, titles] = FSAE_SimSuite.dsTabList();
+[keys, titles] = MRSolveLegacyApp.dsTabList();
 for k = 1:numel(titles)
     app.showDesignTab(titles{k});
     verifyEqual(testCase, app.ui.dsTabs.SelectedTab.Title, titles{k});

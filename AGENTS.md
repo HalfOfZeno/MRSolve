@@ -79,7 +79,7 @@ function (`vd/four_corner_loads.m`), ONE rules checker (`rules/checkRules.m`), O
 ```matlab
 cd C:\Users\yoges\Documents\FSAE_SimSuite
 setup                 % adds everything except archive/ to the path (safe to re-run)
-FSAE_SimSuite         % launch the app (dark-theme uifigure)
+MRSolve               % the MRSolve dashboard (run records); MRSolveLegacyApp = the old dark-theme app until M7
 ```
 
 - **MATLAB** with a desktop for the app; the Optimization/Global-Optimization toolboxes for the optimizers
@@ -239,7 +239,7 @@ the summary below is what each folder *is*.
   manoeuvre traces, steer sweep, ranking, stages, shaded design render, sweep map, Monte Carlo …).
 - **`viz/cad/` (5)** — the posed-CAD event viewer: `cadModel` (STL + hardpoint placeholders), `poseCar`, `cadViewer` (+ `update`), `animateEvent` (transient manoeuvre → animation + grip insight), `cadKinematicSweep`. STL files go in `cad/models/`.
 - **`util/` (4)** — `getNested`/`setNested`/`getfield_or` (dotted-path access), `structHash` (the cache key).
-- **`app/` (1)** — `FSAE_SimSuite.m`: the whole app (pages: Vehicle, Mass, Suspension, Tires, Powertrain, Aero, Track,
+- **`app/` (1)** — `MRSolve.m` (dashboard) + `MRSolveLegacyApp.m` (was FSAE_SimSuite.m): the old app (pages: Vehicle, Mass, Suspension, Tires, Powertrain, Aero, Track,
   Lap Sim, Stability, Sweeps, Optimizer, Rules).
 - **`tests/` (~90 across subfolders)** — `run_all_tests`, `runTestsInBackground`, `runInBackground`; suites under
   `kinematics/`, `lapsim/`, `opt/`, `tires/`, `sweep/`, `cad/`, `app/`, plus `dev/` long-running scripts.

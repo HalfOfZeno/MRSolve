@@ -1,7 +1,7 @@
 # MRSolve dashboard and visualization audit
 
 Snapshot: `/home/claude/src2` (no `.mat` files in the snapshot; the 2026-11-07 test log is `tests/baseline/baseline_tests.txt`).
-Scope: `app/FSAE_SimSuite.m` (2628 lines), `viz/` (13), `viz/app/` (37), `viz/cad/` (5), `tests/app/*`, `tests/viz/*`.
+Scope: `app/FSAE_SimSuite.m` (renamed `app/MRSolveLegacyApp.m` on 15 Nov 2026) (2628 lines), `viz/` (13), `viz/app/` (37), `viz/cad/` (5), `tests/app/*`, `tests/viz/*`.
 MATLAB was not run. Every finding comes from reading the code and the stored test log. Line numbers are `file:line`.
 
 Plan rule under test: **"V Visualize: reads run records only; never scores or solves"** (plan v2, stage V).

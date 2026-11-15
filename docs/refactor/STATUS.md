@@ -3,6 +3,29 @@
 Read this whole file before touching the repo. It is written for an agent that starts with only the FSAE project
 context (FS 2027 rules in `Rules/FS_Rules_2027_v1.0.txt`, the textbooks under `Textbooks/`, the MR002F docs).
 
+## UPDATE 15 Nov 2026 (late night) -- AUDIT: what MRSolve covers vs the plan; renamed MRSolve; roadmap
+User questions answered (chat): kinematics and CV joints are DERIVED/OPTIMISED (not CAD inputs); adjustability belongs
+in MRSolve; the refactor is NOT complete; the dashboard must carry every discussed feature. Rename: SimSuite -> MRSolve
+everywhere (code, docs, plan doc title, this doc's path); the old app is app/MRSolveLegacyApp.m (git mv, history kept);
+dated history keeps its names; frozen records (baselines, reports, context manifests) untouched; the REPO FOLDER rename
+FSAE_SimSuite -> MRSolve is the user's step (it is the linked folder), then absolute paths in cad/*.bas + README.
+Coverage (plan stage: state): 0-2 spec/car/context DONE (not yet wrapped as stages) | 3 layout+mass NOT IN MRSOLVE
+(library: optimizeFrameLayout, optimizeMassLayout, frameStations, layoutEnvelope, packagingEnvelopes) | 4 corners NOT
+IN MRSOLVE (library ranked solve; MR002F hardpoints frozen from r77/r78; evaluateCornerR never calls
+computeHalfShaftAngle; checkFrameRules reports the half-shaft plan angle only, "until the CV spec is known"; diff Z
+fixed) | 5 revisions PARTIAL (writeChildSpec) | 6 setup PARTIAL (only the ARBs are optimised, inside the scorer; no
+setup box) | 7 package, 7b loads+sizing, 9 pick NOT IN MRSOLVE | 8 score DONE (qss; seeds sigma / 7-DOF fidelity open)
+| E monteCarlo DONE, rules/clearance/structure/sensitivities NOT | X export NOT | V dashboard M0-M2 (Runs, Lap,
+Robustness) DONE and verified on real runs; M3-M7 + Statics app follow their stages | outer whole-car optimiser NOT.
+Roadmap (chassis deadline first): Step 6 layout+mass (engine/diff placement incl. height -> inboard CV point derived)
+-> Step 7 corners (reproduce r77/r78 first, then points-weighted simultaneous solve; CV plan+elevation angle and plunge
+over every pose + halfshaft clearance as constraints) -> Steps 8-9 revisions + setup WITH THE SETUP BOX (adjuster ranges
+as spec data, constraints at box corners, ranges sized to cover the optimum spread over the uncertainty) -> 10-12
+package, loads+sizing, pick -> 13-15 evaluate, export, visualize; each stage ships with its dashboard page.
+Data needed from the user: CV joint model / rated articulation + plunge.
+Tooling: the interactive MATLAB restarts after a bridge timeout (path lost) -> run `setup` inside the same call; long
+desktop-only tests: write results to a file inside the call (diary is bypassed, timers fail silently).
+
 ## UPDATE 15 Nov 2026 (night) -- after the checkpoint: user confirmed "on track, continue"
 Decisions (user): tyre grip distribution becomes MR002G data (L-S5-tyreGrip) but is HELD at nominal (active = false)
 until the TTC data arrive "within the week" -- so it cannot blur the rest of MRSolve; the no-TTC tyre modelling
@@ -129,12 +152,12 @@ M0+M1 (RunStore, stage views, MRSolve app, Runs + Lap pages) | 8a78101 score vie
   Legacy STEP3 still 368.266106. Ledger: docs/refactor/DEVIATION_LEDGER.md.
 
 ## 0. What this work is
-SimSuite (the team's MATLAB vehicle-simulation suite) is being refactored into **MRSolve**: one declarative car spec per
+SimSuite (the team's MATLAB vehicle-simulation suite) has been refactored into, and renamed, **MRSolve**: one declarative car spec per
 car, one scoring function on FS 2027 rules, "solvelines" (staged, cached, recorded runs), a job-queue worker, a new
 dashboard and a separate static-events app. The user's standing rule: **never refactor out anything that can improve the
 car** -- MRSolve must end more complete, robust, accurate and efficient than SimSuite. Features worth adding get added.
 
-- **Plan of record:** Claude Doc "SimSuite Refactor: Codebase Map and Audit" -- https://claude.ai/artifact/BdH2jt6MUPFigj9KifoCyG
+- **Plan of record:** Claude Doc "MRSolve Refactor: Codebase Map and Audit" (renamed 15 Nov) -- https://claude.ai/artifact/BdH2jt6MUPFigj9KifoCyG
   (docs container `560c0a88-e2fb-47b6-815c-3c99b2e50ffb`). Sections that matter: "Refactor plan v2", "Decisions in chat
   (8 Nov)", "Directions from 8 Nov (afternoon)", "Textbook review (8 Nov)" (23 adopted items). Read its comments too.
 - **Repo:** `C:\Users\yoges\Documents\FSAE_SimSuite` on the user's laptop, branch **`refactor/mrsolve`**. `main` is

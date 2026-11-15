@@ -1,5 +1,5 @@
 '==============================================================================
-' MR005 - builds the whole MR005 skeleton from MR005_variables.txt (rev F, 4 Nov 2026, SimSuite MR005 export).
+' MR005 - builds the whole MR005 skeleton from MR005_variables.txt (rev F, 4 Nov 2026, MRSolve MR005 export).
 ' Rev F = rev E (MR004_build_car_E.bas) for MR005, FORMULA STUDENT 2027 RULES ONLY: the head-restraint pad defaults to
 '   40 mm (FS T 5.7.2; was 38, FSAE T.2.8.7.b), the packaging sketch is MR005_Packaging, the default file is
 '   reports\MR005\MR005_variables.txt, and the tube sizes / classes come from the FS T 3.2.1 Table 2 member optimiser

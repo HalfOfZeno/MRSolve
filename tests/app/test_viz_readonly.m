@@ -2,7 +2,7 @@ function tests = test_viz_readonly
 %TEST_VIZ_READONLY Rule V of the Visualize solveline: app/, viz/ and statics/ never solve, score or read files
 % except through app/RunStore.m (DESIGN.md section 8; milestone M0, 15 Nov 2026). solveline/views/ (the stage view
 % payloads) is held to the same rule: a view reshapes a stage output, it never solves or reads files.
-% Static scan (comments stripped). Until milestone M7 the legacy app/FSAE_SimSuite.m is reported, not failed.
+% Static scan (comments stripped). Until milestone M7 the legacy app/MRSolveLegacyApp.m is reported, not failed.
 tests = functiontests(localfunctions);
 end
 
@@ -29,7 +29,7 @@ legacyViz = {'viz/animateCarSweep.m', 'viz/app/vizAeroBalance.m', 'viz/app/vizCa
     'viz/cad/poseCar.m'};
 files = [listM(fullfile(root, 'app')); listM(fullfile(root, 'viz')); listM(fullfile(root, 'statics')); ...
     listM(fullfile(root, 'solveline', 'views'))];
-legacy = fullfile(root, 'app', 'FSAE_SimSuite.m');
+legacy = fullfile(root, 'app', 'MRSolveLegacyApp.m');
 bad = {}; legacyHits = {}; done = true(size(legacyViz));
 for k = 1:numel(files)
     src = stripComments(fileread(files{k}));
