@@ -19,6 +19,7 @@ Context for `qss` numbers below: `FS2027_ctx_v2` (FSAA 2026 CV Tmin and Pmax), h
 | L-S5-tyreGrip | 15 Nov | Tyre grip distribution as MR002G data: muY x prior truncnormal 1.00 sd 0.06 on [0.85 1.08], HELD at nominal (active false) until the TTC data | unchanged (nominal) | unchanged (559.215 capped) | logged |
 | L-S5-trimRobust | 15 Nov | Trim-limit search survives an isolated unconverged trim (code; yawMomentDiagram) | unchanged (legacy keeps the old search) | unchanged at nominal (MR002F 665.384, MR002G 579.698); off-nominal moves (MR002G at muY x 0.85: 434.71 -> 408.31) | logged |
 | L-S5-aeroCop | 15 Nov | Scorer scores the car's OWN aero balance (new context FS2027_ctx_v2b, scoringCar.aeroCop 'car'; code: scoring/scoringCop) | unchanged (legacy source refuses 'car') | MR002F 665.384 -> 652.298 / 575 -> 575; MR002G 579.698 -> 577.719 / 559.215 -> 558.120 | logged |
+| L-S5-trimBand | 15 Nov | MMM trimmed limit with a trim BAND (|CN| <= 0.01, beta <= 8 deg) instead of exact N = 0 roots (code: yawMomentDiagram trimLimitBand; decision: user, option A) | unchanged (legacy keeps the scan: trimMethod 'scan') | v2b: MR002F 652.298 -> 668.949 / 575; MR002G 577.719 -> 579.456 / 558.120 -> 559.726 | logged |
 
 ## L-2026-11-14-mmmDiff: the differential acts on the yaw-moment diagram
 - **Change.** `steadyStateTurn` held speed with an unmodelled force on free-rolling wheels, so every diff produced the
@@ -119,6 +120,27 @@ Both cars' bars land on a box corner (MR002F [0 0], MR002G [700 500]; decision D
 or the objective is flat across it) - an input to the setup box (Step 9); the CoP is now a lever (scan in s5_cop.txt).
 Remaining: the CoP still does not MIGRATE in scoring (the ride-height map is off in aeroConfig and flat by default):
 step 2 of the migrating-CoP plan (aeroBalanceEnvelope report exists; the map switch comes with a real map).
+
+### L-S5-trimBand (code: lapsim/transient/yawMomentDiagram.m trimLimitBand; decision: user, 15 Nov 2026, option A)
+Found by the CoP scan on v2b (s5_cop.txt: 580 -> 559 -> 584 pts between CoP 0.42 / 0.45 / 0.48, the bars on different
+box corners) and the bar-grid map (s6_bargrid.txt): the bar-search objective (MMM trimmed limit, min over the
+calibration speed) was RUGGED - neighbouring bar pairs read 1.43 .. 1.65 g. Probe (s6_trimprobe.txt, MR002G CoP 0.42,
+front bar 233): the origin trim branch folds at ~delta 5 deg / 1.41 g; beyond it N(beta) GRAZES zero over a plateau
+(beta ~ 1.5 .. 5 deg, all four tyres near peak together), so whether exact trim roots exist there (1.62 g) is decided by
+a few N m - rear bar 0 / 100 / 200 read 1.62 / 1.44 / 1.57 g, and the L-S5-trimRobust fallback could take a drift state
+at beta ~ -11.7 / +10.5 deg. The bar choice AND the grip calibration (ayScale) inherited the knife edge: the ~20-pt
+jumps of the CoP scan and most of the tyre Monte Carlo's LOO failure. Definition now (car.transient.trimMethod 'band',
+default): the trimmed limit is the largest |ay| over states with |CN| = |N| / (m g L) <= trimTolCN (0.01, ~48 N m on
+MR002G: the residual yaw moment a driver trims out at the limit), -1 <= beta <= trimBetaMax_deg (8: no drift states),
+|delta| <= dmax; global within that window (a branch-following variant still read 1.45 / 1.64 g on neighbouring bars).
+Result: the same bar sweep reads 1.644 / 1.626 / 1.617 / 1.609 / 1.597 g for rear 0 / 100 / 200 / 300 / 500 (monotone),
+the grid is smooth and the bar search lands on the grid optimum (s6_bandgrid.txt: 1.6524 g at [700 125] vs grid best
+1.6524 at [700 100]). The limit state sits at beta ~ 4.8 deg with a negative stability index: MR002G's best grip comes
+with the rear slightly loose and the driver holding it - a property of the setup, now visible. The front bar sits on
+the box bound (700): the setup box (Step 9) must widen it. Cost per limit ~4-6 s (as the scan). Legacy: fsScoreCar
+'legacy' and tests/baseline/legacy_chain set trimMethod 'scan' (STEP3 368.266106 unchanged); test_fsScoreCar's
+qss == legacy-coarse check runs with 'scan'. Effect (s6_band.txt, v2b, bars re-optimised): MR002F 652.298 -> 668.949
+uncapped (skidpad +5.7, AX +2.2, END +8.7), capped 575; MR002G 577.719 -> 579.456 / 558.120 -> 559.726.
 
 ### L-S5-tyreGrip (decision: user, 15 Nov 2026)
 `tires.gripUncertainty` states the tyre grip uncertainty as car data (no TTC data for the R35B): muY x prior,

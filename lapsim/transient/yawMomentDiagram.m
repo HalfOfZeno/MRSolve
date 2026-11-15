@@ -52,8 +52,24 @@ dmax = min(40, max(12, ceil(1.25 * rad2deg(M.L * 2 * M.g / V^2))));
 % 25 x 30 grid - corner comparisons were ranked on grid noise (-37 FS pts for r21). For each steer delta the N = 0 sideslip
 % on the branch through the origin is found by root-finding (continuation from delta = 0), and the trimmed |ay| is
 % maximised over delta (1 deg scan + golden-section refine). Returns ayMaxTrim_g, limitPoint, stabilityIndexAtLimit.
+% 15 Nov 2026 (decision: user, option A; ledger L-S5-trimBand): car.transient.trimMethod 'band' (default) | 'scan'.
+% 'scan' = trimLimitDirect (exact N = 0 roots, continuation in delta). Near the limit MR002G's N(beta) GRAZES zero over a
+% plateau (all four tyres near peak together): a few N m decide whether trim roots exist there, so neighbouring bar
+% pairs read 1.62 / 1.44 / 1.57 g, and the trimRobust fallback could land on a drift state at beta ~ +-11 deg
+% (tests/results/s6_trimprobe.txt) - the source of the ~20-pt score jumps. 'band' = trimLimitBand: a state counts as
+% trimmed when |CN| = |N| / (m g L) <= car.transient.trimTolCN (default 0.01: 1 % of the yaw-moment scale Milliken's
+% diagrams are drawn in; ~48 N m on MR002G, about the residual moment a driver trims out with a small steer / throttle
+% correction at the limit), within |beta| <= 8 deg (car.transient.trimBetaMax_deg: no drift states). A knife edge
+% becomes a slope: the limit moves continuously with the setup.
+tr = getfield_or(car, 'transient', struct());
+method = lower(char(getfield_or(tr, 'trimMethod', 'band')));
 if getfield_or(opts, 'trimSolve', false)
-    mmd = trimLimitDirect(M, V, getfield_or(opts, 'dmax', max(dmax, 20)), getfield_or(opts, 'side', -1), robust);
+    dS = getfield_or(opts, 'dmax', max(dmax, 20)); sd = getfield_or(opts, 'side', -1);
+    if strcmp(method, 'band')
+        mmd = trimLimitBand(M, V, dS, sd, getfield_or(tr, 'trimTolCN', 0.01), getfield_or(tr, 'trimBetaMax_deg', 8));
+    else
+        mmd = trimLimitDirect(M, V, dS, sd, robust);
+    end
     return
 end
 betaG = getfield_or(opts, 'beta_deg', -10:1:10);
@@ -221,4 +237,73 @@ end
 function N = Nonly(M, V, b, d)
 [~, N, ~, ~, ~, ok] = steadyStateTurn(M, V, b, d);
 if ~ok, N = NaN; end
+end
+
+function mmd = trimLimitBand(M, V, dmax, side, tolCN, betaMax)
+% the trimmed limit with a trim BAND (see the header note at the trimMethod switch): the largest |ay| over the states
+% with |N| <= Ntol, -1 <= beta <= betaMax (sideslip into the turn) and 0 <= |delta| <= dmax. Each steer column samples
+% N(beta), ay(beta) on a 0.5 deg grid (warm-started along beta); the band points are the samples inside the band plus
+% the band edges |N| = Ntol and the N = 0 crossings located by linear interpolation between samples, so the column
+% maximum moves continuously with the car. Columns run in 1 deg steps from 1 deg and stop once the column maximum has
+% fallen 3 % below the best (or after three empty columns past it); a golden-section search on the steer with a 0.25 deg
+% sideslip grid around the best state refines it. Why GLOBAL in the window and not a branch followed from the origin:
+% MR002G's limit sits on a near-neutral plateau whose branch structure (folds, a gap, the next segment at larger
+% sideslip) changes with a few N m of yaw moment, so any branch-following rule inherits the knife edge
+% (s6_trimprobe.txt; the 'nearest-state' variant still read 1.45 / 1.64 g on neighbouring bars). Ntol = tolCN x m g L.
+Ntol = tolCN * M.m * M.g * M.L;
+sg = -side;                                     % sideslip sign into the turn (right turns, side -1: beta > 0)
+ds = 1:1:ceil(dmax); A = nan(size(ds)); Bt = A; best = 0; empty = 0;
+for i = 1:numel(ds)
+    [A(i), Bt(i)] = column(ds(i), -1, betaMax, 0.5);
+    if ~isfinite(A(i)), if best > 0, empty = empty + 1; if empty >= 3, break, end, end, continue, end
+    empty = 0;
+    if A(i) > best, best = A(i); elseif A(i) < 0.97 * best, break, end
+end
+[aBest, iB] = max(A);
+if isempty(aBest) || ~isfinite(aBest)
+    mmd = struct('V', V, 'ayMaxTrim_g', NaN, 'limitPoint', struct('delta_deg', NaN, 'beta_deg', NaN), ...
+        'stabilityIndexAtLimit', NaN, 'Ntol_Nm', Ntol, 'method', 'trimBand'); return
+end
+dBest = ds(iB); bBest = Bt(iB);
+loB = max(-1, bBest - 1.5); hiB = min(betaMax, bBest + 1.5);
+lo = ds(max(iB - 1, 1)); hi = ds(min(iB + 1, numel(ds)));
+[a0, b0] = column(dBest, loB, hiB, 0.25); if isfinite(a0) && a0 > aBest, aBest = a0; bBest = b0; end
+if hi > lo
+    [dOpt, fOpt] = fminbnd(@(dd) -orZero(column(dd, loB, hiB, 0.25)), lo, hi, optimset('TolX', 0.05));
+    if -fOpt > aBest, [aBest, bBest] = column(dOpt, loB, hiB, 0.25); dBest = dOpt; end
+end
+hb = deg2rad(0.1); dl = deg2rad(side * dBest);
+[~, N1] = steadyStateTurn(M, V, sg * deg2rad(bBest) + hb, dl); [~, N2] = steadyStateTurn(M, V, sg * deg2rad(bBest) - hb, dl);
+mmd = struct('V', V, 'ayMaxTrim_g', aBest, 'limitPoint', struct('delta_deg', side * dBest, 'beta_deg', sg * bBest), ...
+    'stabilityIndexAtLimit', (N1 - N2) / 0.2, 'scan', struct('delta_deg', side * ds, 'ay_g', A, 'beta_deg', sg * Bt), ...
+    'Ntol_Nm', Ntol, 'method', 'trimBand');
+
+    function [a, b] = column(dDeg, bLo, bHi, step)
+        % largest |ay| among the band points of one steer column; beta here is measured INTO the turn (x sg)
+        a = NaN; b = NaN; dl0 = deg2rad(side * dDeg);
+        bb = bLo:step:bHi; if bb(end) < bHi, bb(end + 1) = bHi; end
+        n = numel(bb); Nv = nan(1, n); Av = Nv; q = [];
+        for k = 1:n
+            [ay, Nk, ~, ~, q, okk] = steadyStateTurn(M, V, sg * deg2rad(bb(k)), dl0, q);
+            if okk, Nv(k) = Nk; Av(k) = abs(ay) / M.g; else, q = []; end
+        end
+        in = abs(Nv) <= Ntol;
+        cand = [bb(in); Av(in)];
+        for k = 1:n - 1
+            if ~(isfinite(Nv(k)) && isfinite(Nv(k + 1))), continue, end
+            for lev = [-Ntol 0 Ntol]
+                f1 = Nv(k) - lev; f2 = Nv(k + 1) - lev;
+                if f1 ~= f2 && (f1 == 0 || sign(f1) ~= sign(f2))
+                    t = f1 / (f1 - f2);
+                    cand(:, end + 1) = [bb(k) + t * (bb(k + 1) - bb(k)); Av(k) + t * (Av(k + 1) - Av(k))]; %#ok<AGROW>
+                end
+            end
+        end
+        if isempty(cand), return, end
+        [a, j] = max(cand(2, :)); b = cand(1, j);
+    end
+end
+
+function v = orZero(v)
+if ~isfinite(v), v = 0; end
 end

@@ -17,7 +17,7 @@ if isfield(c.powertrain, 'control'), c.powertrain = rmfield(c.powertrain, 'contr
 if isfield(c, 'derived'), c = rmfield(c, 'derived'); end
 cf = aeroConfig(c, 'full'); if isfield(cf, 'derived'), cf = rmfield(cf, 'derived'); end
 if isfield(cf.sim, 'ayScale'), cf.sim = rmfield(cf.sim, 'ayScale'); end
-cf.transient.mmmDiff = false; cf.transient.trimRobust = false;   % 15 Nov 2026: frozen chain = free-rolling MMM (predates mmdDiffYawMoment)
+cf.transient.mmmDiff = false; cf.transient.trimRobust = false; cf.transient.trimMethod = 'scan';   % 15 Nov 2026: frozen chain = free-rolling MMM (predates mmdDiffYawMoment)
 cf = bestArbMMM(cf); Af = [cf.setup.arbFront_NmPerDeg cf.setup.arbRear_NmPerDeg];
 cf.sim.ayScale = ayCalibration(cf, L.Vc, @mmdOneSided); [~, in2] = eventPoints('points', cf, L.ctx); Tf = in2.times;
 [Pf, perf] = fsScore2027(Tf, J.Tmin);
