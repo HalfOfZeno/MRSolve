@@ -107,6 +107,7 @@ switch fidelity
         % 15 Nov 2026: the frozen chain predates the diff in the MMM (mmdDiffYawMoment, 14 Nov): free-rolling MMM here so
         % 'legacy' stays bit-for-bit; 'qss' (MRSolve) includes it - deviation ledger L-2026-11-14-mmmDiff
         c0.transient.mmmDiff = false;
+        c0.transient.trimRobust = false;   % and the trim-limit search of that time (L-S5-trimRobust)
         % mr005fScore: coarse = mr005Score -> mr003FsDirect (bestArbMMM(c, [], [], unique(Vc([1 end])), coarse)),
         % fine = bestArbMMM(cf) defaults; same calibration and events; keep the higher total (Pf > Pc -> fine)
         Bc = solveBranch(c0, box, Vsearch, true, ctx);

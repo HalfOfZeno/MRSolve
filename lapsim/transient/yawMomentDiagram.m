@@ -37,6 +37,11 @@ M = getfield_or(opts, 'M', []); if isempty(M), M = transientBuildModel(car, veh)
 % 15 Nov 2026: car.transient.mmmDiff (default true) - the speed-holding force goes through the diff (mmdDiffYawMoment);
 % false = the free-rolling MMM of the frozen legacy scorer. Carried on M for steadyStateTurn, which strips it.
 M.mmmDiff = logical(getfield_or(getfield_or(car, 'transient', struct()), 'mmmDiff', true));
+% 15 Nov 2026: car.transient.trimRobust (default true) - the trim-limit search survives an isolated unconverged trim
+% (it used to stop at the first one: MR002G 20 m/s 1.538 instead of ~1.7 g at muY x 1.00, and 1.352 on the grid at
+% 0.95 - the jagged objective behind the bar-search jumps and the apparent low-grip 'cliff'). false = the frozen legacy
+% behaviour (fsScoreCar 'legacy' and tests/baseline/legacy_chain set it). Ledger L-S5-trimRobust. Not carried on M.
+robust = logical(getfield_or(getfield_or(car, 'transient', struct()), 'trimRobust', true));
 % (constrained MMM: steadyStateTurn.m holds the speed with an unmodelled
 % force - no engine torque, drag or rolling resistance in the balance)
 % default grids: the steer range follows the speed so the trimmed limit is
@@ -48,7 +53,7 @@ dmax = min(40, max(12, ceil(1.25 * rad2deg(M.L * 2 * M.g / V^2))));
 % on the branch through the origin is found by root-finding (continuation from delta = 0), and the trimmed |ay| is
 % maximised over delta (1 deg scan + golden-section refine). Returns ayMaxTrim_g, limitPoint, stabilityIndexAtLimit.
 if getfield_or(opts, 'trimSolve', false)
-    mmd = trimLimitDirect(M, V, getfield_or(opts, 'dmax', max(dmax, 20)), getfield_or(opts, 'side', -1));
+    mmd = trimLimitDirect(M, V, getfield_or(opts, 'dmax', max(dmax, 20)), getfield_or(opts, 'side', -1), robust);
     return
 end
 betaG = getfield_or(opts, 'beta_deg', -10:1:10);
@@ -74,17 +79,24 @@ mmd = struct('V', V, 'beta_deg', betaG, 'delta_deg', deltaG, 'ay_g', ay / M.g, '
 trimAy = nan(1, nD); trimBeta = nan(1, nD); dNdb = nan(1, nD);
 j0 = find(deltaG == 0, 1); if isempty(j0), [~, j0] = min(abs(deltaG)); end
 for dir = [1 -1]
-    bPrev = 0;
+    bPrev = 0; miss = 0;
     if dir == 1, order = j0:nD; else, order = j0:-1:1; end
     for iD = order
-        n = N(:, iD); a = ay(:, iD);
+        n = N(:, iD); a = ay(:, iD); bG = betaG(:);
+        if robust                                        % sign changes between FINITE neighbours (bridge NaN gaps)
+            fin = find(isfinite(n) & isfinite(a)); n = n(fin); a = a(fin); bG = bG(fin);
+        end
         ks = find(n(1:end-1) .* n(2:end) <= 0 & isfinite(n(1:end-1)) & isfinite(n(2:end)));
-        if isempty(ks), break, end
+        if isempty(ks)
+            if robust && miss < 2, miss = miss + 1; continue, end    % step over a line without a trim
+            break
+        end
+        miss = 0;
         bc = zeros(size(ks)); ac = bc; sl = bc;
         for m = 1:numel(ks)
             k = ks(m); f = n(k) / (n(k) - n(k+1));
-            bc(m) = betaG(k) + f * (betaG(k+1) - betaG(k)); ac(m) = a(k) + f * (a(k+1) - a(k));
-            sl(m) = (n(k+1) - n(k)) / (betaG(k+1) - betaG(k));
+            bc(m) = bG(k) + f * (bG(k+1) - bG(k)); ac(m) = a(k) + f * (a(k+1) - a(k));
+            sl(m) = (n(k+1) - n(k)) / (bG(k+1) - bG(k));
         end
         [~, m] = min(abs(bc - bPrev));                   % stay on the branch that passes through the origin
         trimAy(iD) = ac(m); trimBeta(iD) = bc(m); dNdb(iD) = sl(m); bPrev = bc(m);
@@ -128,11 +140,12 @@ end
 mmd.usFit = struct('ay_g', ayT / M.g, 'delta_deg', rad2deg(dT), 'ackermann_deg', rad2deg(M.L * ayT / V^2));
 end
 
-function mmd = trimLimitDirect(M, V, dmax, side)
+function mmd = trimLimitDirect(M, V, dmax, side, robust)
+if nargin < 5, robust = false; end
 % side = -1: right turns (delta < 0, the one-sided convention), +1 left. Continuation in |delta| from 0 in 1 deg steps;
 % stop when no trim exists on the origin branch or |ay| has fallen 3 % below the best; then refine the best bracket.
 state = struct('bPrev', 0);
-function [a, b] = trimAt(dDeg, bGuess)
+function [a, b] = trimAt(dDeg, bGuess, bPred)
     a = NaN; b = NaN; dl = deg2rad(side * dDeg);
     Nf = @(bd) Nonly(M, V, deg2rad(bd), dl);
     % bracket outward from the guess in 0.25 deg steps on both sides (to +-8 deg), comparing each side with its own last
@@ -150,15 +163,35 @@ function [a, b] = trimAt(dDeg, bGuess)
             bD = bGuess - h; fD = fm;
         end
     end
+    if ~isfinite(lo) && robust && nargin > 2 && isfinite(bPred)
+        % fallback (trimRobust): sweep sideslip +-15 deg around the guess, take the crossing nearest the extrapolated branch
+        bb = bGuess + (-15:0.5:15); ff = arrayfun(Nf, bb); fin = find(isfinite(ff));
+        kk = find(sign(ff(fin(1:end - 1))) ~= sign(ff(fin(2:end))));
+        if ~isempty(kk)
+            mid = (bb(fin(kk)) + bb(fin(kk + 1))) / 2; [~, j] = min(abs(mid - bPred));
+            lo = bb(fin(kk(j))); hi = bb(fin(kk(j) + 1));
+        end
+    end
     if ~isfinite(lo), return, end
     try, b = fzero(Nf, [lo hi], optimset('TolX', 1e-3)); catch, return, end
     [ay, ~, ~, ~, ~, ok] = steadyStateTurn(M, V, deg2rad(b), dl);
     if ok, a = abs(ay) / M.g; else, b = NaN; end
 end
-ds = 1:1:ceil(dmax); A = nan(size(ds)); B = nan(size(ds)); bg = 0; best = 0;
+ds = 1:1:ceil(dmax); A = nan(size(ds)); B = nan(size(ds)); bg = 0; best = 0; miss = 0;
 for i = 1:numel(ds)
-    [A(i), B(i)] = trimAt(ds(i), bg);
-    if ~isfinite(A(i)), break, end
+    if robust
+        ok = find(isfinite(B(1:i - 1)), 2, 'last');      % extrapolate the branch for the fallback's choice of crossing
+        if numel(ok) == 2, bp = B(ok(2)) + (B(ok(2)) - B(ok(1))) * (i - ok(2)) / (ok(2) - ok(1)); else, bp = bg; end
+        [A(i), B(i)] = trimAt(ds(i), bg, bp);
+        if ~isfinite(A(i))
+            miss = miss + 1; if miss > 2, break, end      % an isolated failed trim no longer ends the scan
+            continue
+        end
+        miss = 0;
+    else
+        [A(i), B(i)] = trimAt(ds(i), bg);
+        if ~isfinite(A(i)), break, end
+    end
     bg = B(i);
     if A(i) > best, best = A(i); elseif A(i) < 0.97 * best, break, end
 end
