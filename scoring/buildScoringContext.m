@@ -13,6 +13,9 @@ function ctx = buildScoringContext(opts)
 %   .TminSource    'FSAA26-CV' (default) | 'legacy-FSG26-scaled'
 %   .name          file stem / label (default 'FS2027_ctx_v2b' (aeroCop 'car'), 'FS2027_ctx_v2' (FSAA26-CV with aeroCop
 %                  'staticWeight') or 'FS2027_ctx_v2_legacyFSG26')
+%   .Vc            grip-calibration speed(s), m/s, replacing the stage-1i Vc (16 Nov 2026, L-S6-vcCurve: a CURVE of
+%                  the time-weighted cornering-speed percentiles, tests/results/s6_vc_job.m); requires .VcSource (text)
+%   .barSearchV_mps  bar-search speed(s) written to ctx.barSearch.V_mps (fsScoreCar uses them instead of the ends of Vc)
 %   .aeroCop       aero balance of every scored car (scoring/scoringCop): 'car' (default for FSAA26-CV: the car's own
 %                  CoP_front_frac, ledger L-S5-aeroCop) | 'staticWeight' (the static front weight fraction; the only
 %                  value of the legacy source). 'staticWeight' leaves ctx.scoringCar exactly as before 15 Nov 2026,
@@ -76,7 +79,7 @@ function ctx = buildScoringContext(opts)
 %   .hash           scoringContextHash(ctx) - the seal fsScoreCar checks
 if nargin < 1 || isempty(opts), opts = struct(); end
 if ~isstruct(opts) || ~isscalar(opts), error('buildScoringContext:opts', 'opts must be a scalar struct.'); end
-common = {'root', 'TminSource', 'name', 'surfaceFile', 'efficiencyFile', 'aeroCop'};
+common = {'root', 'TminSource', 'name', 'surfaceFile', 'efficiencyFile', 'aeroCop', 'Vc', 'barSearchV_mps', 'VcSource'};
 legacyOnly = {'tminFile'};
 cvOnly = {'cvTminFile', 'pmaxFile', 'stretchTminFile', 'trackLibrary', 'realTiers', 'realWeight', 'refCar', ...
     'axSpeedRatio', 'fsaaAxCourseLength_m', 'stretchAxSpeedRatio', 'enduranceDistance_m'};
@@ -123,6 +126,11 @@ if ~isstruct(L.ctx) || ~isfield(L.ctx, 'tracks') || ~isstruct(L.ctx.tracks) ...
 end
 genA = reshape(L.ctx.tracks.autocross, 1, []); genE = reshape(L.ctx.tracks.endurance, 1, []);
 Vc = L.Vc;
+VcNote = '';
+if isfield(opts, 'Vc')
+    if ~isfield(opts, 'VcSource'), error('buildScoringContext:Vc', 'opts.Vc needs opts.VcSource (where the speeds come from).'); end
+    Vc = reshape(opts.Vc, 1, []); VcNote = char(opts.VcSource);
+end
 if ~isnumeric(Vc) || isempty(Vc) || any(~isfinite(Vc(:))) || any(Vc(:) <= 0)
     error('buildScoringContext:Vc', '%s: Vc must be positive finite speed(s), m/s.', fSurf);
 end
@@ -299,6 +307,7 @@ ctx.efficiency = struct('clause', 'D 9.4', 'EFmaxFactor', 2, 'fuelType', '98RON 
     'raceDistance_m', raceDistance, 'EFmin', EFmin, 'note', effNote);
 ctx.barSearch = struct('box_NmPerDeg', box, 'boxSource', 'carRegistry setup.arbFront_NmPerDeg / setup.arbRear_NmPerDeg', ...
     'legacyFineV_mps', 15, 'legacyFineNote', 'bestArbMMM default speed: the ''fine'' branch of mr005fScore (fidelity legacy only)');
+if isfield(opts, 'barSearchV_mps'), ctx.barSearch.V_mps = reshape(opts.barSearchV_mps, 1, []); end   % L-S6-vcCurve
 ctx.scoringCar = sc;
 
 % ---------------------------------------------------------------- provenance (not hashed)
@@ -308,6 +317,7 @@ box0 = [];
 if isfield(L, 'aF') && isfield(L, 'aR'), box0 = [reshape(L.aF, 1, []); reshape(L.aR, 1, [])]; end
 ctx.provenance = struct('builtBy', 'buildScoringContext', 'builtAt', char(datetime('now', 'Format', 'yyyy-MM-dd HH:mm:ss')), ...
     'matlab', version, 'root', root, 'sources', files, 'Tmin', tminProv, ...
+    'VcOverride', VcNote, ...
     'Vc', 'stage 1i: 90 % time-weighted cornering speed of the MR002E full-aero bench Endurance lap (|lat g| > half its max), dev_mr003_stage1i.m lines 20-27', ...
     'generatedTracks', 'stage 1i: pointsContext robust.n = 6 rule courses per event (trackEnsemble seed 1000 + k), calibrated to the MR002E full-aero bench car, dev_mr003_stage1i.m line 19', ...
     'barBoxStage1i', box0, 'barBoxMatchesStage1i', isequal(box0, box));

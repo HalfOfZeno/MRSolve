@@ -13,6 +13,7 @@ tabs = uitabgroup(g);
 ui.axDist = uiaxes(uigridlayout(uitab(tabs, 'Title', 'Score distribution'), [1 1]));
 ui.axShare = uiaxes(uigridlayout(uitab(tabs, 'Title', 'Where the spread comes from'), [1 1]));
 ui.axLoo = uiaxes(uigridlayout(uitab(tabs, 'Title', 'Surrogate check'), [1 1]));
+ui.axSens = uiaxes(uigridlayout(uitab(tabs, 'Title', 'Sensitivities'), [1 1]));   % 15 Nov 2026: stage sensitivities
 ui.table = uitable(g);
 state = struct('VA', [], 'VB', [], 'idA', '', 'idB', '');
 ui.metric.ValueChangedFcn = @(~, ~) drawDist();
@@ -21,6 +22,8 @@ P = struct('title', 'Robustness', 'render', @render, 'ui', ui);
     function render(store, runA, runB)
         state = struct('VA', [], 'VB', [], 'idA', runA, 'idB', runB);
         if isempty(runA), ui.note.Text = 'No run selected.'; clearAll(); return, end
+        [VS, stS] = store.view(runA, 'sensitivities');
+        if strcmp(stS, 'ok'), drawSens(VS); else, cla(ui.axSens, 'reset'); title(ui.axSens, sprintf('stage sensitivities: %s', stS)); end
         [state.VA, st] = store.view(runA, 'monteCarlo');
         if ~strcmp(st, 'ok')
             ui.note.Text = sprintf('Stage monteCarlo: %s in run %s (evaluate solveline).', st, runA); clearAll(); return
@@ -62,6 +65,17 @@ P = struct('title', 'Robustness', 'render', @render, 'ui', ui);
         F = state.VA.factors;
         ui.table.Data = table({F.name}', {F.path}', {F.mode}', {F.dist}', [F.mean]', [F.sd]', [F.lo]', [F.hi]', ...
             [F.varianceShare]', {F.source}', 'VariableNames', {'factor', 'path', 'mode', 'dist', 'mean', 'sd', 'lo', 'hi', 'share', 'source'});
+    end
+
+    function drawSens(VS)
+        % tornado: points per one step of each lever (uncapped), largest first, with the step in the label
+        o = VS.order(end:-1:1); R = VS.rows(o); ax = ui.axSens; cla(ax, 'reset');
+        v = [R.perStepU]; v(~isfinite(v)) = 0;
+        b = barh(ax, v, 'FaceColor', 'flat'); b.CData = repmat([0.20 0.45 0.75], numel(v), 1); b.CData(v < 0, :) = repmat([0.85 0.45 0.15], nnz(v < 0), 1);
+        ax.YTick = 1:numel(R); ax.YTickLabel = arrayfun(@(r) sprintf('%s (+%g %s)', r.name, r.step, r.unit), R, 'UniformOutput', false);
+        ax.TickLabelInterpreter = 'none'; grid(ax, 'on'); xline(ax, 0, 'k-');
+        xlabel(ax, 'FS points (uncapped) per one step'); 
+        title(ax, sprintf('%s, bars %s at %s N m/deg, %s', VS.specId, VS.bars, mat2str(VS.barsAt, 4), VS.ctx.name), 'Interpreter', 'none');
     end
 
     function clearAll()

@@ -197,6 +197,15 @@ if numel(tl) == 5 && all(isfinite(tl))
         M.ackGrid0 = g(1) * pi/180; M.ackGridD = (g(2) - g(1)) * pi/180; M.ackTab = [DL(:) DR(:)] * pi/180;
     end
 end
+% 16 Nov 2026 (Ackermann study, Step 7 input): car.steering.ackermannPct overrides the kinematic grid with a percent
+% Ackermann about the same mean road-wheel angle: inner = outer + p/100 x (ideal inner - outer), the ideal from
+% cot(outer) - cot(inner) = track / wheelbase (both wheels steering about one turn centre on the rear axle line).
+% 0 = parallel, 100 = full geometric Ackermann, < 0 = anti-Ackermann. Absent / NaN = the corner geometry (MR002F: ~0 %).
+pAck = getfield_or(getfield_or(car, 'steering', struct()), 'ackermannPct', NaN);
+if isscalar(pAck) && isfinite(pAck)
+    [M.ackGrid0, M.ackGridD, M.ackTab] = ackermannTable(pAck, car.geometry.wheelbase_m, car.geometry.trackFront_m, ...
+        rad2deg(M.maxSteer));
+end
 M.vMin = 0.5;                                          % m/s floor for slip definitions
 % ---- elastokinematic compliance (hp.compliance, PLACEHOLDER zeros until measured) ----
 % per-wheel: toe (toe-out positive) / camber (SAE) change per N of OUTBOARD
@@ -271,4 +280,21 @@ function tp = forceModelTire(tp)
 desc = {'identity', 'mass_kg', 'rimWidth_in', 'treadWidth_mm', 'unloadedDiameter_mm'};
 f = fieldnames(tp);
 tp = rmfield(tp, [intersect(f, desc); f(endsWith(f, 'Uncertainty'))]);
+end
+
+function [g0, gD, tab] = ackermannTable(p, L, T, dmax)
+% per-wheel departures from the mean road-wheel angle for p % Ackermann (see the note at the call); left turn = +
+g = linspace(-dmax, dmax, 41); DL = zeros(size(g)); DR = DL;
+for k = 1:numel(g)
+    dm = abs(g(k)); if dm < 1e-6, continue, end
+    f = @(o) (o + innerOf(o)) / 2 - dm;
+    o = fzero(f, [0, dm]); i = innerOf(o);
+    if g(k) > 0, DL(k) = i - dm; DR(k) = o - dm; else, DL(k) = -(o - dm); DR(k) = -(i - dm); end
+end
+g0 = deg2rad(g(1)); gD = deg2rad(g(2) - g(1)); tab = deg2rad([DL(:) DR(:)]);
+    function i = innerOf(o)
+        if o < 1e-9, i = 0; return, end
+        ideal = acotd(cotd(o) - T / L);
+        i = o + p / 100 * (ideal - o);
+    end
 end

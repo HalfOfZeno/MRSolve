@@ -20,7 +20,7 @@ properties (Constant)
     TITLES = {'Runs / jobs', 'Car / spec', 'Corners & kinematics', 'Setup', 'Mass & layout', 'Aero map', ...
         'Lap & events', 'Structure', 'Robustness', 'Revisions', 'Export / CAD'}
     MILESTONE = {'M1', 'M2', 'M3', 'M6', 'M5', 'M6', 'M1', 'M5', 'M2', 'M4', 'M3'}   % DESIGN.md section 9
-    IMPLEMENTED = {'Runs', 'Lap', 'Robustness'}
+    IMPLEMENTED = {'Runs', 'Mass', 'Lap', 'Robustness'}
 end
 properties (Access = private)
     grid; nav; host; banner; runDD; cmpDD; statusLbl

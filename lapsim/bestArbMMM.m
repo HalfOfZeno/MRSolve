@@ -19,8 +19,17 @@ co = getfield_or(opts, 'coarse', false); n = 0;
 f = @(u) minAy(c, aF(1) + u(1) * diff(aF), aR(1) + u(2) * diff(aR), V, co);
 % Start: best of a 3 x 3 scan of the box. A centre start stalls when the centre lies on the limit-oversteer plateau (trimmed
 % limit ~flat there, so no compass move improves) - stage 1h found bimodal points (e.g. 222 vs ~400 at the same layout).
-[g1, g2] = meshgrid([0 0.5 1]); G = [g1(:) g2(:)]; fg = arrayfun(@(i) f(G(i, :)), 1:9); n = n + 9;
-[fu, ib] = max(fg); u = G(ib, :); h = 0.25; D = [1 0; -1 0; 0 1; 0 -1];
+% opts.start [front rear] N m/deg (16 Nov 2026, the surface warm start): begin the compass search there with a 1/8-box
+% step instead of the 3 x 3 scan - a neighbouring car's optimum is a better start than any fixed scan once the
+% objective is smooth (trim band, L-S5-trimBand); the scan still runs when no start is given.
+st = getfield_or(opts, 'start', []);
+D = [1 0; -1 0; 0 1; 0 -1];
+if numel(st) == 2 && all(isfinite(st))
+    u = min(max([(st(1) - aF(1)) / diff(aF), (st(2) - aR(1)) / diff(aR)], 0), 1); fu = f(u); n = n + 1; h = 0.125;
+else
+    [g1, g2] = meshgrid([0 0.5 1]); G = [g1(:) g2(:)]; fg = arrayfun(@(i) f(G(i, :)), 1:9); n = n + 9;
+    [fu, ib] = max(fg); u = G(ib, :); h = 0.25;
+end
 while h >= 0.0625
     moved = false;
     for d = 1:4

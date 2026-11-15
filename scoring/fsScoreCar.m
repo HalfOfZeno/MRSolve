@@ -33,6 +33,8 @@ function S = fsScoreCar(car, ctx, fidelity, opts)
 %                          S.warnings; legacy mode then no longer reproduces the baseline)
 %             .efficiency  'auto' (default: score D 9.4 when ctx.efficiency.EFmin is finite) | true (error if it is
 %                          not) | false
+%             .barStart    1 x 2 N m/deg: warm start of the qss bar search (bestArbMMM opts.start; 16 Nov 2026, the
+%                          surface builder passes a neighbouring sample's bars); ignored by 'legacy'
 %
 % POINTS: fsScoreTimes(times, ctx) - see its header for the meanLap (legacy) and perCourse (CV) rules. Per-event maxima
 % are the context's (ctx.Pmax.dynamic / .efficiency: the event handbook's, FSAA 2026 [75 75 100 325] / 100; legacy
@@ -102,6 +104,9 @@ end
 
 c0 = fsApplyScoringConventions(car, ctx.scoringCar);
 Vc = ctx.Vc; Vsearch = unique(Vc([1 end]));
+% 16 Nov 2026 (L-S6-vcCurve): a context with a calibration CURVE (vector ctx.Vc) names the bar-search speed(s) itself in
+% ctx.barSearch.V_mps, so the curve does not multiply the bar-search cost; contexts without the field are unchanged
+if isfield(ctx.barSearch, 'V_mps') && ~isempty(ctx.barSearch.V_mps), Vsearch = ctx.barSearch.V_mps; end
 switch fidelity
     case 'legacy'
         % 15 Nov 2026: the frozen chain predates the diff in the MMM (mmdDiffYawMoment, 14 Nov): free-rolling MMM here so
@@ -111,14 +116,14 @@ switch fidelity
         c0.transient.trimMethod = 'scan';  % exact N = 0 roots, not the trim band (L-S5-trimBand)
         % mr005fScore: coarse = mr005Score -> mr003FsDirect (bestArbMMM(c, [], [], unique(Vc([1 end])), coarse)),
         % fine = bestArbMMM(cf) defaults; same calibration and events; keep the higher total (Pf > Pc -> fine)
-        Bc = solveBranch(c0, box, Vsearch, true, ctx);
-        Bf = solveBranch(c0, box, ctx.barSearch.legacyFineV_mps, false, ctx);
+        Bc = solveBranch(c0, box, Vsearch, true, ctx, []);
+        Bf = solveBranch(c0, box, ctx.barSearch.legacyFineV_mps, false, ctx, []);
         if Bf.P > Bc.P, B = Bf; used = 'fine'; else, B = Bc; used = 'coarse'; end
         leg = struct('rule', 'max of the coarse and fine bar searches (tests/baseline/legacy_chain/mr005fScore.m line 24)', 'used', used, ...
             'coarse', stripBranch(Bc), 'fine', stripBranch(Bf));
         timing = struct('coarse', Bc.timing, 'fine', Bf.timing);
     case 'qss'
-        B = solveBranch(c0, box, Vsearch, false, ctx);
+        B = solveBranch(c0, box, Vsearch, false, ctx, o.barStart);
         timing = struct('branch', B.timing);
 end
 if ~isfinite(B.P)
@@ -177,10 +182,10 @@ end
 % =====================================================================================================================
 function o = parseOpts(opts)
 if ~isstruct(opts) || ~isscalar(opts), error('fsScoreCar:opts', 'opts must be a scalar struct.'); end
-known = {'verifyCtx', 'barBox', 'efficiency'};
+known = {'verifyCtx', 'barBox', 'efficiency', 'barStart'};
 bad = setdiff(fieldnames(opts), known);
 if ~isempty(bad), error('fsScoreCar:opts', 'Unknown option(s): %s. Known: %s.', strjoin(bad, ', '), strjoin(known, ', ')); end
-o = struct('verifyCtx', true, 'barBox', [], 'efficiency', 'auto');
+o = struct('verifyCtx', true, 'barBox', [], 'efficiency', 'auto', 'barStart', []);
 for k = 1:numel(known), if isfield(opts, known{k}), o.(known{k}) = opts.(known{k}); end, end
 if ~(islogical(o.verifyCtx) || isnumeric(o.verifyCtx)) || ~isscalar(o.verifyCtx)
     error('fsScoreCar:opts', 'opts.verifyCtx must be true or false.');
@@ -206,9 +211,9 @@ if ~strcmp(ctx.version, 'FS2027_ctx_v2')
 end
 end
 
-function B = solveBranch(c0, box, V, coarse, ctx)
+function B = solveBranch(c0, box, V, coarse, ctx, barStart)
 % one bar search -> grip calibration -> event times -> points (mr003FsDirect lines 9-12)
-t = tic; [c, ai] = bestArbMMM(c0, box(1, :), box(2, :), V, struct('coarse', coarse)); tb = toc(t);
+t = tic; [c, ai] = bestArbMMM(c0, box(1, :), box(2, :), V, struct('coarse', coarse, 'start', barStart)); tb = toc(t);
 bars = [c.setup.arbFront_NmPerDeg, c.setup.arbRear_NmPerDeg];
 t = tic; k = ayCalibration(c, ctx.Vc, @mmdOneSided); c.sim.ayScale = k; tc = toc(t);
 t = tic; [T, ev] = fsEventTimesQSS(c, ctx.tracks); te = toc(t);

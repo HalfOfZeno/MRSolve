@@ -142,6 +142,11 @@ the box bound (700): the setup box (Step 9) must widen it. Cost per limit ~4-6 s
 qss == legacy-coarse check runs with 'scan'. Effect (s6_band.txt, v2b, bars re-optimised): MR002F 652.298 -> 668.949
 uncapped (skidpad +5.7, AX +2.2, END +8.7), capped 575; MR002G 577.719 -> 579.456 / 558.120 -> 559.726.
 
+CoP scan after the change (s6_band.txt, MR002G, v2b, bars re-optimised): 0.33 578.077 | 0.36 579.873 | 0.39 582.101 |
+0.42 583.783 | 0.45 584.854 | 0.48 585.288 | 0.51 579.859 uncapped - smooth, one peak at ~0.46-0.48 front (weight 0.3875):
+MR002G is rear-limited at the limit (limit state beta ~ 4.8 deg, negative stability index; the bar search maxes the front
+bar), so a forward aero balance pays. Design input to the aero target (no car change here).
+
 ### L-S5-tyreGrip (decision: user, 15 Nov 2026)
 `tires.gripUncertainty` states the tyre grip uncertainty as car data (no TTC data for the R35B): muY x prior,
 truncated normal mean 1.00, sd 0.06, on [0.85, 1.08] (tirePhysicalBox's judgement box; the prior is the most likely
