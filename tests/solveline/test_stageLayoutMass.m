@@ -5,7 +5,7 @@ tests = functiontests(localfunctions);
 end
 
 function setupOnce(tc)
-tc.TestData.rc = struct('checkCancel', @() [], 'progress', @(~, ~) []);
+tc.TestData.rc = struct('checkCancel', @() [], 'progress', @(~, ~) [], 'codeRoot', suiteRoot());
 tc.TestData.def = stageLayoutMass();
 end
 
@@ -18,7 +18,7 @@ end
 function testDefinition(tc)
 def = tc.TestData.def;
 tc.verifyEqual(def.name, 'layoutMass');
-tc.verifyTrue(all(ismember({'mode', 'configs', 'rules', 'cv'}, def.options)));
+tc.verifyTrue(all(ismember({'mode', 'configs', 'rules', 'cv', 'surfaceFile', 'search', 'ctx'}, def.options)));
 end
 
 function testLegacyStationsAreTheCadBase(tc)
@@ -70,7 +70,8 @@ out = runOn(tc, 'MR002G', struct('cv', struct('articulationMax_deg', 90, 'plunge
 tc.verifyTrue(tc.TestData.def.gate(out).metrics.cvOk);
 end
 
-function testOptimizeIsRefusedUntilWired(tc)
-tc.verifyError(@() runOn(tc, 'MR002G', struct('mode', 'optimize')), 'MRSolve:layoutMass:notImplemented');
+function testOptimizeNeedsTheSurface(tc)
+tc.verifyError(@() runOn(tc, 'MR002G', struct('mode', 'optimize', 'surfaceFile', 'no_such_surface.mat')), ...
+    'MRSolve:layoutMass:surface');
 tc.verifyError(@() runOn(tc, 'MR002G', struct('mode', 'search')), 'MRSolve:layoutMass:mode');
 end

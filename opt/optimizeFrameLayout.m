@@ -19,6 +19,10 @@ function [carOut, R] = optimizeFrameLayout(carRef, RS, opts)
 %   opts.nStarts      multistart count (default 8)
 %   opts.x0           seed stations (struct of names; start 1 starts there), opts.maxEvals per start (default 6000)
 %   opts.rules        options for checkFrameRules (margins, half-shaft limit)
+%   opts.cv           CV joint limits (chassis/halfShaftSweep: .articulationMax_deg .plungeMax_mm .travel_mm): the rear
+%                     half shafts over the wheel travel become HARD constraints (15 Nov 2026, user); [] = none
+%   opts.cvCar        car whose rear wheel centre the sweep uses (default carRef)
+%   opts.refSetupX    the reference car's values of the surface's extra dimensions (default its ARB pair, MR005-F)
 %   R.v (stations), R.S, R.rules (table), R.pred (per config, points),
 %   R.ref (same for carRef), R.moves, R.lines
 %
@@ -41,6 +45,7 @@ for k = 1:numel(names)
 end
 free = getfield_or(opts, 'free', {'Fuel + tank', 'Radiator + cooling', 'Electrics + battery', 'Exhaust', 'Misc'});
 rOpts = getfield_or(opts, 'rules', struct());
+cvOpt = getfield_or(opts, 'cv', []); cvCar = getfield_or(opts, 'cvCar', carRef);
 nStarts = getfield_or(opts, 'nStarts', 8);
 % free-component coordinates: normalised 0..1 inside each (moving) envelope
 L0 = layoutEnvelope(carRef); fvars = struct('name', {}, 'coord', {});
@@ -68,6 +73,7 @@ toX = @(u) LB + u .* span; toU = @(x) (x - LB) ./ max(span, eps);
         J = -w * p(:) + wIzz * P.Izz_kgm2;
         gr = Rr.g(isfinite(Rr.g));
         g = [gr; ins(:)];
+        if ~isempty(cvOpt), hsx = halfShaftSweep(cvCar, B, S, cvOpt); g = [g; hsx.g]; end
         info = struct('S', S, 'rules', Rr, 'car', car, 'points', p, 'P', P);
     end
     function [p, ins, Pfull] = predictAll(car, setupX)
@@ -135,9 +141,10 @@ end
 if nA >= 2, carOut.setup.arbFront_NmPerDeg = xb(nS+nF+1); carOut.setup.arbRear_NmPerDeg = xb(nS+nF+2); R.setup = xb(nS+nF+1:end); end
 carOut = carRederiveTotals(carOut);
 R.v = cell2struct(num2cell(xb(1:nS)), names, 2); R.S = info.S; R.rules = info.rules.table; R.feasible = all(gb <= 1e-3);
+if ~isempty(cvOpt), R.halfShaft = halfShaftSweep(cvCar, B, info.S, cvOpt); end
 R.pred = array2table(info.points, 'VariableNames', cfg); R.J = Jb; R.P = info.P;
 % reference (MR002E stations) through the same surrogate
-[pRef, ~, Pref] = predictAll(carRef, [carRef.setup.arbFront_NmPerDeg carRef.setup.arbRear_NmPerDeg]);
+[pRef, ~, Pref] = predictAll(carRef, getfield_or(opts, 'refSetupX', [carRef.setup.arbFront_NmPerDeg carRef.setup.arbRear_NmPerDeg]));
 R.ref = struct('pred', array2table(pRef, 'VariableNames', cfg), 'P', Pref);
 C0 = carRef.mass.components; C1 = carOut.mass.components; mv = {};
 for k = 1:numel(C1)

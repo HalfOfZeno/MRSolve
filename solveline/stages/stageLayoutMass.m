@@ -13,14 +13,23 @@ function out = stageLayoutMass(spec, in, rc)
 %                         packaging, frame FE, mass properties per aero configuration, unsprung model, half shafts.
 %                         This is the legacy mode: it reproduces MR002F's stations exactly (stations.dd from the CAD
 %                         diff row) and changes nothing in the car.
-%   'optimize'            the station search (opt/optimizeFrameLayout extended with the engine / diff pose and the CV
-%                         constraints) over a response surface rebuilt with fsScoreCar - Step 6 part 2, not yet wired:
-%                         MRSolve:layoutMass:notImplemented.
+%   'optimize'            Step 6 part 2: the station search (opt/optimizeFrameLayout: patternsearch multistart on the
+%                         stations + the free component positions + the aero balance, FS 2027 frame rules and the CV
+%                         limits as HARD constraints, beam-FE frame mass / torsion) over a Gaussian-process response
+%                         surface of fsScoreCar points in [frontFraction cgHeight_m totalMass_kg wheelbase_m K_NmPerDeg
+%                         CoP] (built by tests/results/s6_surface_job.m on FS2027_ctx_v2b; .surfaceFile), then the
+%                         proposal is re-scored DIRECTLY with fsScoreCar (the surface is only trusted inside its box).
+%                         The engine / diff HEIGHT and PITCH variables and the intake / exhaust envelopes are part 3.
 %
 % STAGE OPTIONS (all optional)
 %   .mode      'evaluate' | 'optimize'
 %   .configs   aero configurations to report (default {'none','front','full'}, aero/aeroConfig)
 %   .rules     checkFrameRules options (default struct(): FS 2027 rules, design margins, ISO 13920 build tolerance)
+%   .surfaceFile   optimize: the surface samples (.mat with R, X, lo, hi, names; default
+%                  tests/results/s6_surface.mat under the code root)
+%   .search    optimize: optimizeFrameLayout options merged over the defaults (nStarts 8, maxEvals 4000, wIzz 0.15)
+%   .ctx       optimize: the context of the direct re-score (default 'FS2027_ctx_v2b')
+%   .direct    optimize: re-score the proposal directly (default true; false for dry runs)
 %   .cv        CV joint limits (fields override the defaults): .articulationMax_deg (gate, default 12),
 %              .articulationReport_deg (reported margin, default car.chassis.cvMaxAngle_deg = 22), .plungeMax_mm (gate,
 %              +/- about static, default 12), .travel_mm [rebound jounce] wheel travel swept (default
@@ -56,11 +65,11 @@ end
 rc.checkCancel();
 rc.progress(0, sprintf('buildCar(''%s'')', spec.id));
 car = buildCar(spec.id);
-if strcmp(in.mode, 'optimize')
-    error('MRSolve:layoutMass:notImplemented', ['layoutMass mode ''optimize'' is Step 6 part 2 (station search over an ' ...
-        'fsScoreCar response surface, engine / diff pose, CV constraints) - not wired yet. Use mode ''evaluate''.']);
-end
 B = frameBaseMR002E();
+opt = [];
+if strcmp(in.mode, 'optimize')
+    [car, opt] = optimizeLayout(car, B, in, rc);
+end
 [v, vSource] = stationsOf(car, B);
 S = frameStations(B, v);
 rc.progress(0.2, 'frame rules (FS 2027, with build tolerance and as drawn)');
@@ -82,7 +91,7 @@ C = car.mass.components; iF = find(strncmpi({C.name}, 'Chassis frame', 13), 1);
 frame = struct('row', '', 'mass_kg', NaN, 'K_NmPerDeg', car.chassis.torsionalStiffness_NmPerDeg);
 if ~isempty(iF), frame.row = C(iF).name; frame.mass_kg = C(iF).mass_kg; end
 cv = cvLimits(car, in.cv);
-hs = halfShafts(car, B, S, cv);
+hs = halfShaftSweep(car, B, S, cv);
 needs = {['CV joint rating: the limits are TYPICAL published values (articulation <= ' sprintf('%g', cv.articulationMax_deg) ...
     ' deg, plunge +/- ' sprintf('%g', cv.plungeMax_mm) ' mm), not the chosen joint''s - ask the joint supplier for its rated angle and plunge']};
 needs{end + 1} = 'intake and exhaust layout intent (restrictor / plenum / runners; header / collector / muffler route)';
@@ -101,6 +110,7 @@ out.mass = M;
 out.unsprung = struct('total_kg', U.total_kg, 'front_kg', U.front_kg, 'rear_kg', U.rear_kg);
 out.halfShaft = hs;
 out.needs = needs;
+out.optimize = opt;
 rc.progress(1, sprintf('%d rule / packaging rows fail with tolerance (%d as drawn); half shaft up to %.1f deg (limit %g)', ...
     nFail(Rt.table), nFail(Ra.table), hs.maxArticulation_deg, cv.articulationMax_deg));
 end
@@ -125,6 +135,52 @@ C = car.mass.components; iD = find(strncmpi({C.name}, 'Differential', 12), 1);
 if ~isempty(iD), v.dd = C(iD).x_mm - B.L0; src = [src, '; diff X from the car''s differential row']; end
 end
 
+function [carOut, opt] = optimizeLayout(car, B, in, rc)
+% the station search over the fsScoreCar surface, then the direct re-score of the proposal (see the header, MODES)
+f = in.surfaceFile;
+if ~isfile(f), error('MRSolve:layoutMass:surface', 'Surface samples %s not found (run tests/results/s6_surface_job.m).', f); end
+L = load(f); ok = [L.R.ok]';
+X = L.X(ok, :); Y = [L.R(ok).uncapped]'; lo = L.lo; hi = L.hi;
+rc.progress(0.05, sprintf('GP surface on %d samples (%s)', nnz(ok), strjoin(L.names, ', ')));
+code = @(x) 2 * (x - lo) ./ (hi - lo) - 1;
+G = gpSurrogate(code(X), Y);
+hold = [];
+if isfield(L, 'isHold') && any(L.isHold(ok))
+    h = L.isHold(ok); Gf = gpSurrogate(code(X(~h, :)), Y(~h));
+    e = Y(h) - gpSurrogate(Gf, code(X(h, :))); hold = struct('n', nnz(h), 'rms_pts', sqrt(mean(e .^ 2)), 'max_pts', max(abs(e)));
+end
+RS = struct('lo', lo, 'hi', hi, 'names', {L.names}, 'predict', @(x) gpSurrogate(G, code(x)));
+cv = cvLimits(car, in.cv);
+so = struct('configs', {{'full'}}, 'nStarts', 8, 'maxEvals', 4000, 'wIzz', 0.15, 'rules', struct('fast', true), ...
+    'cv', cv, 'cvCar', car, 'base', B, 'refSetupX', car.aero.CoP_front_frac);
+fs = fieldnames(in.search); for k = 1:numel(fs), so.(fs{k}) = in.search.(fs{k}); end
+rc.progress(0.15, sprintf('station search (%d starts)', so.nStarts));
+rc.checkCancel();
+[carOut, R] = optimizeFrameLayout(car, RS, so);
+cop = R.setupX(1);
+carOut.aero.CoP_front_frac = cop;
+carOut.chassis.stations = R.v;
+rc.progress(0.8, 'direct fsScoreCar of the proposal');
+rc.checkCancel();
+if in.direct
+    S0 = fsScoreCar(car, in.ctx, 'qss'); S1 = fsScoreCar(carOut, in.ctx, 'qss');
+else                                            % dry runs / tests: no direct re-score
+    nanS = struct('pointsUncapped', struct('total', NaN), 'pointsCapped', struct('total', NaN), 'bars', [NaN NaN]);
+    S0 = nanS; S1 = nanS;
+end
+P = massProperties(aeroConfig(carOut, 'full', struct('cop', cop)));
+opt = struct('surface', struct('file', f, 'nSamples', nnz(ok), 'rmsLoo_pts', G.rmsLoo, 'holdOut', hold, ...
+        'lo', lo, 'hi', hi, 'names', {L.names}), ...
+    'search', rmfield(so, intersect(fieldnames(so), {'cvCar', 'base'})), 'predictedRef_pts', R.ref.pred.full, 'v', R.v, 'feasible', R.feasible, ...
+    'cop', cop, 'predicted_pts', R.pred.full, 'lines', {R.lines}, 'moves', R.moves, ...
+    'direct', struct('ctx', in.ctx.name, 'before', struct('uncapped', S0.pointsUncapped.total, 'capped', S0.pointsCapped.total, ...
+        'bars', S0.bars), 'after', struct('uncapped', S1.pointsUncapped.total, 'capped', S1.pointsCapped.total, 'bars', S1.bars)), ...
+    'mass', struct('total_kg', P.total_kg, 'frontFraction', P.frontFraction, 'cgHeight_m', P.cgHeight_m, 'Izz_kgm2', P.Izz_kgm2), ...
+    'K_NmPerDeg', carOut.chassis.torsionalStiffness_NmPerDeg, 'wheelbase_m', carOut.geometry.wheelbase_m, ...
+    'note', ['proposal only: a child spec (Revisions stage) carries it; the rear corner is TRANSLATED with the wheelbase, ' ...
+        'its hardpoints are re-solved by the corner stage (Step 7)']);
+end
+
 function cv = cvLimits(car, given)
 tr = [-25 25];
 if isfield(car, 'design') && isfield(car.design, 'travelDesign_mm') && numel(car.design.travelDesign_mm) == 2
@@ -142,33 +198,6 @@ if isstruct(given)
 end
 end
 
-function hs = halfShafts(car, B, S, cv)
-% inboard joint at the diff output flange (CAD diff row: X, Z; flanges at +/- B.diff.half), outboard at the rear wheel
-% centre (X = rear axle = wheelbase, Y = half the rear track, Z = the rear static radius); the wheel centre is swept in
-% pure heave over cv.travel_mm
-yW = 500 * car.geometry.trackRear_m; zW = 1000 * car.geometry.wheelRadius_m;
-if isfield(car.geometry, 'hpRear') && isfield(car.geometry.hpRear, 'wheel')
-    w = car.geometry.hpRear.wheel.center0; yW = abs(w(2)); zW = w(3);
-end
-pIn = [S.diff.x, B.diff.half, S.diff.z];
-t = linspace(cv.travel_mm(1), cv.travel_mm(2), 21);
-v = [S.L - pIn(1) + 0 * t; (yW - pIn(2)) + 0 * t; zW + t - pIn(3)];
-len = sqrt(sum(v .^ 2, 1)); [~, i0] = min(abs(t));
-art = acosd(abs(v(2, :)) ./ len);
-hs = struct('inboard_mm', pIn, 'outboardStatic_mm', [S.L, yW, zW], 'travel_mm', t, ...
-    'planAngle_deg', atand(abs(v(1, i0)) / abs(v(2, i0))), 'elevationStatic_deg', atand(v(3, i0) / abs(v(2, i0))), ...
-    'articulation_deg', art, 'plunge_mm', len - len(i0), 'maxArticulation_deg', max(art), ...
-    'plungeRange_mm', [min(len - len(i0)), max(len - len(i0))], 'length_mm', len(i0), ...
-    'engineClear_mm', S.halfShaft.engineClear, 'diffBehindAxle_mm', S.diff.x - S.L, 'cvLimits', cv, ...
-    'staleHardpoint', '');
-if isfield(car.geometry, 'hpRear') && isfield(car.geometry.hpRear, 'driveshaft') && ...
-        norm(car.geometry.hpRear.driveshaft.inboardPoint([1 3]) - pIn([1 3])) > 1
-    hs.staleHardpoint = sprintf(['hpRear.driveshaft.inboardPoint %s is a stale placeholder (user, 15 Nov 2026: the CAD ' ...
-        'diff row is the diff position); the corner stage (Step 7) derives it from the diff placement'], ...
-        mat2str(car.geometry.hpRear.driveshaft.inboardPoint, 5));
-end
-end
-
 function n = nFail(T)
 n = nnz(~T.pass & ismember(T.kind, {'gate', 'pack'}));
 end
@@ -177,10 +206,10 @@ end
 function def = definition()
 def = struct();
 def.name = 'layoutMass';
-def.deps = {'fn:buildCar', 'fn:frameStations', 'fn:frameBaseMR002E', 'fn:checkFrameRules', 'fn:frameTorsionFE', ...
-    'fn:massProperties', 'fn:unsprungModel', 'fn:aeroConfig', 'car', 'chassis', 'mass', 'rules', 'structure', 'util'};
+def.deps = {'fn:buildCar', 'fn:frameStations', 'fn:optimizeFrameLayout', 'fn:gpSurrogate', 'fn:fsScoreCar', 'fn:frameLayoutApply', 'fn:frameBaseMR002E', 'fn:checkFrameRules', 'fn:frameTorsionFE', ...
+    'fn:massProperties', 'fn:unsprungModel', 'fn:aeroConfig', 'fn:halfShaftSweep', 'car', 'chassis', 'mass', 'rules', 'structure', 'util'};
 def.needs = {};                                % Step 5 'car' stage: {'car'}
-def.options = {'mode', 'configs', 'rules', 'cv'};
+def.options = {'mode', 'configs', 'rules', 'cv', 'surfaceFile', 'search', 'ctx', 'direct'};
 def.inputs = @inputs;
 def.gate = @gate;
 def.summary = @summary;
@@ -199,10 +228,26 @@ in.configs = getfield_or(sopts, 'configs', {'none', 'front', 'full'});
 if ischar(in.configs), in.configs = {in.configs}; end
 in.rules = getfield_or(sopts, 'rules', struct());
 in.cv = getfield_or(sopts, 'cv', []);
+in.surfaceFile = char(getfield_or(sopts, 'surfaceFile', fullfile(rc.codeRoot, 'tests', 'results', 's6_surface.mat')));
+in.search = getfield_or(sopts, 'search', struct());
+in.direct = logical(getfield_or(sopts, 'direct', true));
+in.ctx = [];
+if strcmp(in.mode, 'optimize')
+    cx = getfield_or(sopts, 'ctx', 'FS2027_ctx_v2b');
+    if isstruct(cx), in.ctx = cx;
+    else
+        fc = fullfile(rc.codeRoot, 'data', 'scoring', [char(cx) '.mat']);
+        if ~isfile(fc), error('MRSolve:layoutMass:ctxMissing', 'Scoring context %s not found (%s).', char(cx), fc); end
+        Lc = load(fc, 'ctx'); in.ctx = Lc.ctx;
+    end
+end
 if ~isempty(in.cv) && ~(isstruct(in.cv) && isscalar(in.cv))
     error('MRSolve:layoutMass:cv', 'stageOpts.layoutMass.cv must be a struct (articulationMax_deg, plungeMax_mm, travel_mm).');
 end
-key = struct('mode', in.mode, 'configs', {in.configs}, 'rules', in.rules, 'cv', in.cv);
+key = struct('mode', in.mode, 'configs', {in.configs}, 'rules', in.rules, 'cv', in.cv, 'search', in.search, 'direct', in.direct);
+if strcmp(in.mode, 'optimize')
+    key.surface = struct('file', in.surfaceFile, 'md5', fileMd5(in.surfaceFile)); key.ctxHash = in.ctx.hash;
+end
 end
 
 function g = gate(out)
@@ -247,6 +292,14 @@ function s = summary(out)
 s = struct('specId', out.specId, 'mode', out.mode, 'stations', out.stations, 'mass', out.mass, ...
     'frame', out.frame, 'frameFE', out.frameFE, 'unsprung', out.unsprung, 'halfShaft', out.halfShaft, ...
     'nFail', nFail(out.rules), 'nFailAsDrawn', nFail(out.rulesAsDrawn), 'needs', {out.needs});
+end
+
+function h = fileMd5(f)
+h = '';
+if isfile(f)
+    fid = fopen(f, 'r'); c = onCleanup(@() fclose(fid)); b = fread(fid, Inf, '*uint8');
+    h = contentHash(b);
+end
 end
 
 function t = ternaryText(c, a, b)
