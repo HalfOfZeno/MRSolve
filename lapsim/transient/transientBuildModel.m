@@ -267,6 +267,8 @@ function tp = forceModelTire(tp)
 % (MR002F / MR002G: 58 fields vs the compiled 53) failed transientMexOk and ran every 7-DOF / yaw-moment diagram at
 % MATLAB speed, silently (15 Nov 2026; measured x1.7 on one MR002G diagram, identical ay to 1e-9). rmfield keeps the
 % remaining fields in their original order, which the MEX also requires.
+% Uncertainty statements (tires.gripUncertainty, L-S5-tyreGrip) are spec data for stageMonteCarlo, not force model.
 desc = {'identity', 'mass_kg', 'rimWidth_in', 'treadWidth_mm', 'unloadedDiameter_mm'};
-tp = rmfield(tp, intersect(fieldnames(tp), desc));
+f = fieldnames(tp);
+tp = rmfield(tp, [intersect(f, desc); f(endsWith(f, 'Uncertainty'))]);
 end

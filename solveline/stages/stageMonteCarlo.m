@@ -24,6 +24,8 @@ function out = stageMonteCarlo(spec, in, rc)
 % FACTORS (default: read from the car, so the spec states its own uncertainty, ledger L-S5-cfdFactor / L-S5-driver)
 %   aero.cfdFactor  'set'    car.aero.cfdFactorUncertainty (MR002G: truncnormal 0.80 +- 0.10 on [0.60 1.00])
 %   driver.skill    'set'    car.driver.skillUncertainty   (MR002G: truncnormal 0.95 +- 0.025 on [0.90 1.00])
+%   muY             'tirePhysical'  car.tires.gripUncertainty (MR002G: truncnormal 1.00 +- 0.06 on [0.85 1.08] x prior;
+%                   HELD: active = false until the TTC data arrive - an inactive statement is skipped, with a warning)
 %   aero.CD         'scale'  1 +- CdA_band from car.aero.cfdFactorUncertainty (truncnormal 1 +- band/2 on
 %                            [1 - band, 1 + band]): the CFD drag has no published correlation error, so it is a
 %                            numerical band
@@ -62,16 +64,18 @@ car = buildCar(spec.id);
 [F, fw] = resolveFactors(car, in.factors, in.extraFactors);
 k = numel(F);
 if k == 0, error('MRSolve:monteCarlo:noFactors', 'Car %s states no uncertainty (no factors): nothing to sample.', spec.id); end
-Z = ccfDesign(k);
 c = arrayfun(@(f) (f.lo + f.hi) / 2, F); h = arrayfun(@(f) (f.hi - f.lo) / 2, F);
+mean0 = arrayfun(@(f) f.mean, F); zMean = (mean0 - c) ./ h;
+[Z, designText] = makeDesign(in.design, k, zMean);
 X = c + Z .* h;
 n = size(Z, 1);
 
 % ---------------------------------------------------------------- 1. score the design
 P = struct('uncapped', NaN(n, 1), 'capped', NaN(n, 1), 'cappedWithEff', NaN(n, 1), 'bars', NaN(n, 2), 'boundActive', false(n, 1));
 Y = []; names = {}; Lap = []; tEach = NaN(n, 1);
-iC = find(all(Z == 0, 2), 1);
-order = [iC, setdiff(1:n, iC)];                        % centre first: the nominal car, and the lap lengths
+iC = find(all(abs(Z - zMean) <= 1e-12, 2), 1);
+if isempty(iC), iC = find(all(Z == 0, 2), 1); end
+order = [iC, setdiff(1:n, iC)];                        % the nominal (or centre) car first: and the lap lengths
 for q = 1:n
     i = order(q);
     rc.checkCancel();
@@ -89,10 +93,28 @@ for q = 1:n
     P.bars(i, :) = S.bars; P.boundActive(i) = S.boundActive;
 end
 times0 = rowTimes(Y(iC, :), names, Lap, in.ctx);
+src = repmat({'new'}, n, 1);
+
+% ---------------------------------------------------------------- 1b. reuse scored points of earlier runs (checked)
+if ~isempty(in.reuse)
+    rc.progress(0.9, 'reusing earlier design points (spot check)');
+    [Xr, Yr, Pr, srcR, rw] = reusePoints(in, F, names, car, spec, rc);
+    fw = [fw, rw];
+    Zr = (Xr - c) ./ h;
+    if any(abs(Zr(:)) > 1 + 1e-9), error('MRSolve:monteCarlo:reuse', 'A reused point lies outside the current factor ranges.'); end
+    Z = [Z; Zr]; X = [X; Xr]; Y = [Y; Yr]; src = [src; srcR];
+    for f = fieldnames(P)', P.(f{1}) = [P.(f{1}); Pr.(f{1})]; end
+    tEach = [tEach; NaN(size(Xr, 1), 1)];
+    n = size(Z, 1);
+end
 
 % ---------------------------------------------------------------- 2. fit, and check the fit where we know the answer
-rc.progress(0.93, 'fitting the event-time surfaces');
-M = quadSurrogate(Z, Y);
+rc.progress(0.93, sprintf('fitting the event-time surfaces (%s)', in.surrogate));
+switch in.surrogate
+    case 'quadratic', M = quadSurrogate(Z, Y);
+    case 'gp',        M = gpSurrogate(Z, Y);
+    otherwise, error('MRSolve:monteCarlo:surrogate', 'surrogate must be quadratic or gp.');
+end
 looErr = NaN(n, 1); looErrC = NaN(n, 1);
 if all(isfinite(M.loo(:)))
     for i = 1:n
@@ -108,29 +130,31 @@ U = rand(s, in.nSamples, k);
 Xs = zeros(size(U));
 for j = 1:k, Xs(:, j) = truncnormSample(F(j), U(:, j)); end
 mcAll = scoreSamples(M, (Xs - c) ./ h, names, Lap, in.ctx, in.fsOpts);
-mean0 = arrayfun(@(f) f.mean, F);
-nom = scoreSamples(M, (mean0 - c) ./ h, names, Lap, in.ctx, in.fsOpts);
+nom = scoreSamples(M, zMean, names, Lap, in.ctx, in.fsOpts);
 vs = zeros(1, k); Nv = min(in.nSamples, 4000);
 for j = 1:k
-    Zj = repmat((mean0 - c) ./ h, Nv, 1); Zj(:, j) = (Xs(1:Nv, j) - c(j)) / h(j);
+    Zj = repmat(zMean, Nv, 1); Zj(:, j) = (Xs(1:Nv, j) - c(j)) / h(j);
     m = scoreSamples(M, Zj, names, Lap, in.ctx, in.fsOpts); vs(j) = var(m.capped);
 end
 
 out = struct();
 out.specId = spec.id; out.specHash = spec.hash;
-out.ctx = struct('name', in.ctx.name, 'hash', in.ctx.hash); out.fidelity = in.fidelity;
+out.ctx = struct('name', in.ctx.name, 'hash', in.ctx.hash); out.fidelity = in.fidelity; out.fsOpts = in.fsOpts;
 out.factors = F; out.factorWarnings = fw; out.looTol_pts = in.looTol_pts;
 out.independence = 'factors sampled independently (no published evidence on correlated CFD lift / drag errors)';
-out.design = sprintf('face-centred central composite, %d factors, %d points', k, n);
-out.Z = Z; out.X = X; out.points = P;
+nReused = nnz(~strcmp(src, 'new'));
+out.design = sprintf('%s, %d factors, %d points%s, %s surrogate', designText, k, n, ...
+    repmat(sprintf(' (%d reused)', nReused), 1, nReused > 0), in.surrogate);
+out.Z = Z; out.X = X; out.points = P; out.pointSource = src;
 out.responses = struct('names', {names}, 'Y', Y, 'lapLength_m', Lap, 'centreTimes', times0);
 out.surrogate = M;
 out.loo = struct('uncappedErr_pts', looErr, 'cappedErr_pts', looErrC);
 out.mc = struct('N', in.nSamples, 'seed', in.seed, 'Xs', Xs, 'uncapped', mcAll.uncapped, 'capped', mcAll.capped, ...
     'cappedWithEff', mcAll.cappedWithEff, 'perEventCapped', mcAll.perEventCapped);
-% the centre design point IS the nominal car only when every factor's mean sits at the centre of its range
-atC = all(abs(mean0 - c) <= 1e-12 * max(1, abs(c)));
-if atC, pc = @(v) v(iC); else, pc = @(v) NaN; end
+% the nominal car is a design point when some point sits at the factor means (always for 'lhs'; for 'ccf' when the
+% means are the range centres)
+iN = find(all(abs(Z - zMean) <= 1e-9, 2), 1);
+if ~isempty(iN), pc = @(v) v(iN); else, pc = @(v) NaN; end
 out.stats = struct('uncapped', stat(mcAll.uncapped, nom.uncapped, pc(P.uncapped)), ...
     'capped', stat(mcAll.capped, nom.capped, pc(P.capped)), ...
     'cappedWithEff', stat(mcAll.cappedWithEff, nom.cappedWithEff, pc(P.cappedWithEff)));
@@ -138,18 +162,18 @@ out.stats.perEventCapped = struct('names', {in.ctx.eventNames}, 'P10', qtl(mcAll
     'P50', qtl(mcAll.perEventCapped, 0.5), 'P90', qtl(mcAll.perEventCapped, 0.9), 'mean', mean(mcAll.perEventCapped, 1));
 out.varianceShare = vs / max(sum(vs), eps);
 out.timing = struct('fsScoreCar_s', tEach, 'total_s', toc(t0));
-rc.progress(1, sprintf('capped P10/P50/P90 %.1f / %.1f / %.1f pts', out.stats.capped.P10, out.stats.capped.P50, out.stats.capped.P90));
+
 end
 
 % ================================================================================================= definition
 function def = definition()
 def = struct();
 def.name = 'monteCarlo';
-def.deps = {'fn:fsScoreCar', 'fn:fsScoreTimes', 'fn:buildCar', 'fn:contentHash', 'fn:quadSurrogate', 'fn:ccfDesign', ...
+def.deps = {'fn:fsScoreCar', 'fn:fsScoreTimes', 'fn:buildCar', 'fn:contentHash', 'fn:quadSurrogate', 'fn:gpSurrogate', 'fn:ccfDesign', ...
     'fn:truncnormSample', 'aero', 'brakes', 'car', 'chassis', 'kinematics', 'lapsim', 'mass', 'opt', 'powertrain', ...
     'rules', 'scoring', 'steering', 'structure', 'sweep', 'tires', 'track', 'util', 'vd'};
 def.needs = {};
-def.options = {'fidelity', 'ctx', 'fsOpts', 'factors', 'extraFactors', 'nSamples', 'seed', 'looTol_pts'};
+def.options = {'fidelity', 'ctx', 'fsOpts', 'factors', 'extraFactors', 'nSamples', 'seed', 'looTol_pts', 'design', 'surrogate', 'reuse'};
 def.inputs = @inputs;
 def.gate = @gate;
 def.summary = @summary;
@@ -164,6 +188,10 @@ in.fidelity = lower(char(getfield_or(sopts, 'fidelity', 'qss')));
 in.fsOpts = getfield_or(sopts, 'fsOpts', struct());
 in.factors = getfield_or(sopts, 'factors', []);
 in.extraFactors = getfield_or(sopts, 'extraFactors', []);
+in.design = getfield_or(sopts, 'design', 'ccf');
+in.surrogate = lower(char(getfield_or(sopts, 'surrogate', 'quadratic')));
+in.reuse = getfield_or(sopts, 'reuse', {});
+if ischar(in.reuse) || isstring(in.reuse), in.reuse = cellstr(in.reuse); end
 in.nSamples = getfield_or(sopts, 'nSamples', 20000);
 in.seed = getfield_or(sopts, 'seed', 1);
 in.looTol_pts = getfield_or(sopts, 'looTol_pts', 3);
@@ -172,7 +200,8 @@ if ~(isscalar(in.nSamples) && in.nSamples >= 100 && in.nSamples == round(in.nSam
 end
 in.ctx = loadCtx(getfield_or(sopts, 'ctx', 'FS2027_ctx_v2'), rc.codeRoot);
 key = struct('ctxName', in.ctx.name, 'ctxHash', in.ctx.hash, 'fidelity', in.fidelity, 'fsOpts', in.fsOpts, ...
-    'factors', in.factors, 'extraFactors', in.extraFactors, 'nSamples', in.nSamples, 'seed', in.seed, 'looTol_pts', in.looTol_pts);
+    'factors', in.factors, 'extraFactors', in.extraFactors, 'design', in.design, 'surrogate', in.surrogate, ...
+    'reuse', {in.reuse}, 'nSamples', in.nSamples, 'seed', in.seed, 'looTol_pts', in.looTol_pts);
 end
 
 function ctx = loadCtx(c, codeRoot)
@@ -219,8 +248,8 @@ proto = struct('name', '', 'path', '', 'mode', 'set', 'dist', 'truncnormal', 'me
 if ~isempty(given)
     F = fromStructs(proto, given);
 else
-    F = carFactors(car, proto);
-    if isempty(F), w{end + 1} = 'the car states no uncertainty (no aero.cfdFactorUncertainty, no driver.skillUncertainty)'; end
+    [F, held] = carFactors(car, proto); w = [w, held];
+    if isempty(F), w{end + 1} = 'the car states no active uncertainty'; end
 end
 if ~isempty(extra)
     E = fromStructs(proto, extra);
@@ -239,10 +268,10 @@ for j = 1:numel(given)
 end
 end
 
-function F = carFactors(car, proto)
-F = proto([]);
+function [F, held] = carFactors(car, proto)
+F = proto([]); held = {};
 au = getNested(car, 'aero.cfdFactorUncertainty', []);
-if isstruct(au)
+if isstruct(au) && isActive(au)
     F(end + 1) = fill(proto, 'CFD downforce factor', 'aero.cfdFactor', 'set', au);
     if isfield(au, 'CdA_band') && au.CdA_band > 0
         b = au.CdA_band;
@@ -251,7 +280,14 @@ if isstruct(au)
     end
 end
 du = getNested(car, 'driver.skillUncertainty', []);
-if isstruct(du), F(end + 1) = fill(proto, 'driver skill', 'driver.skill', 'set', du); end
+if isstruct(du) && isActive(du), F(end + 1) = fill(proto, 'driver skill', 'driver.skill', 'set', du); end
+tu = getNested(car, 'tires.gripUncertainty', []);                 % 15 Nov 2026 (L-S5-tyreGrip)
+if isstruct(tu) && ~isActive(tu)
+    held{end + 1} = sprintf('tyre grip held at nominal (tires.gripUncertainty.active = false): %s', getfield_or(tu, 'heldReason', ''));
+elseif isstruct(tu)
+    q = 'muY'; if isfield(tu, 'quantity'), q = char(tu.quantity); end
+    F(end + 1) = fill(proto, sprintf('tyre grip (%s scale)', q), q, 'tirePhysical', tu);
+end
 end
 
 function f = fill(f, name, path, mode, u)
@@ -306,7 +342,7 @@ end
 end
 
 function m = scoreSamples(M, Zs, names, Lap, ctx, fsOpts)
-Ys = quadSurrogate(M, Zs);
+if isfield(M, 'kind') && strcmp(M.kind, 'gp'), Ys = gpSurrogate(M, Zs); else, Ys = quadSurrogate(M, Zs); end
 N = size(Ys, 1);
 m = struct('uncapped', NaN(N, 1), 'capped', NaN(N, 1), 'cappedWithEff', NaN(N, 1), 'perEventCapped', NaN(N, 4));
 e = effMode(fsOpts);
@@ -336,4 +372,59 @@ end
 
 function t = pointText(F, x)
 t = strjoin(arrayfun(@(j) sprintf('%s %.3g', F(j).path, x(j)), 1:numel(F), 'UniformOutput', false), ', ');
+end
+
+function [Z, txt] = makeDesign(d, k, zMean)
+% 'ccf' (face-centred central composite) | struct('type', 'lhs', 'n', N, 'seed', s): the factor-mean point followed by
+% N - 1 maximin Latin-hypercube points in the coded box (space-filling: the right partner of a GP surrogate)
+if ischar(d) || isstring(d)
+    if ~strcmpi(d, 'ccf'), error('MRSolve:monteCarlo:design', 'design must be ''ccf'' or struct(''type'', ''lhs'', ''n'', N).'); end
+    Z = ccfDesign(k); txt = 'face-centred central composite'; return
+end
+if ~isfield(d, 'type') || ~strcmpi(d.type, 'lhs') || ~isfield(d, 'n') || d.n < k + 2
+    error('MRSolve:monteCarlo:design', 'design struct needs type ''lhs'' and n >= k + 2.');
+end
+sd = 1; if isfield(d, 'seed'), sd = d.seed; end
+prev = RandStream.setGlobalStream(RandStream('mt19937ar', 'Seed', sd)); back = onCleanup(@() RandStream.setGlobalStream(prev));
+L = lhsdesign(d.n - 1, k, 'criterion', 'maximin', 'iterations', 500);
+Z = [zMean; 2 * L - 1];
+txt = sprintf('maximin Latin hypercube (seed %d) + the factor-mean point', sd);
+end
+
+function [Xr, Yr, Pr, src, w] = reusePoints(in, F, names, car, spec, rc)
+% design points of earlier monteCarlo runs, accepted only when the scorer set-up matches and one of them, re-scored
+% now, reproduces its stored total to 1e-6 pts (the spot check that the car physics did not change)
+Xr = []; Yr = []; src = {}; w = {};
+Pr = struct('uncapped', [], 'capped', [], 'cappedWithEff', [], 'bars', zeros(0, 2), 'boundActive', false(0, 1));
+for r = 1:numel(in.reuse)
+    id = char(in.reuse{r});
+    R = runRecordRead(id, rc.root);
+    k = find(strcmp({R.stages.name}, 'monteCarlo'), 1);
+    if isempty(k) || isempty(R.stages(k).outputsPath), error('MRSolve:monteCarlo:reuse', 'Run %s has no monteCarlo output.', id); end
+    L = load(fullfile(rc.root, R.stages(k).outputsPath), 'out'); O = L.out;
+    if ~strcmp(O.ctx.hash, in.ctx.hash) || ~strcmp(O.fidelity, in.fidelity) || ~isequal(O.specId, spec.id)
+        error('MRSolve:monteCarlo:reuse', 'Run %s: different car, context or fidelity.', id);
+    end
+    oOpts = struct(); if isfield(O, 'fsOpts'), oOpts = O.fsOpts; end
+    if ~isequal(oOpts, in.fsOpts), error('MRSolve:monteCarlo:reuse', 'Run %s: different fsOpts (e.g. frozen bars).', id); end
+    if ~isequal(O.responses.names, names), error('MRSolve:monteCarlo:reuse', 'Run %s: different responses.', id); end
+    [ok, col] = ismember(strcat({F.mode}, ':', {F.path}), strcat({O.factors.mode}, ':', {O.factors.path}));
+    if ~all(ok) || numel(O.factors) ~= numel(F), error('MRSolve:monteCarlo:reuse', 'Run %s: different factor set.', id); end
+    Xo = O.X(:, col);
+    % spot check: re-score the stored point closest to the factor means
+    zm = arrayfun(@(f) f.mean, F); [~, i0] = min(sum((Xo - zm) .^ 2, 2));
+    S = fsScoreCar(applyFactors(car, F, Xo(i0, :)), in.ctx, in.fidelity, in.fsOpts);
+    d = S.pointsUncapped.total - O.points.uncapped(i0);
+    if abs(d) > 1e-6
+        error('MRSolve:monteCarlo:reuse', 'Run %s: the spot check moved by %.4g pts (the car or the scorer changed since): not reusable.', id, d);
+    end
+    w{end + 1} = sprintf('reused %d design points of run %s (spec hash %s; spot check at point %d: %.2g pts)', size(Xo, 1), id, O.specHash, i0, d); %#ok<AGROW>
+    Xr = [Xr; Xo]; Yr = [Yr; O.responses.Y]; src = [src; repmat({['reused:' id]}, size(Xo, 1), 1)]; %#ok<AGROW>
+    for f = fieldnames(Pr)', Pr.(f{1}) = [Pr.(f{1}); O.points.(f{1})]; end
+end
+end
+
+function a = isActive(u)
+% an uncertainty statement is sampled unless it says active = false (held at nominal, with a reason)
+a = ~isfield(u, 'active') || isempty(u.active) || logical(u.active);
 end

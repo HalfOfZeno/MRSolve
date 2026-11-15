@@ -3,6 +3,23 @@
 Read this whole file before touching the repo. It is written for an agent that starts with only the FSAE project
 context (FS 2027 rules in `Rules/FS_Rules_2027_v1.0.txt`, the textbooks under `Textbooks/`, the MR002F docs).
 
+## UPDATE 15 Nov 2026 (night) -- after the checkpoint: user confirmed "on track, continue"
+Decisions (user): tyre grip distribution becomes MR002G data (L-S5-tyreGrip) but is HELD at nominal (active = false)
+until the TTC data arrive "within the week" -- so it cannot blur the rest of MRSolve; the no-TTC tyre modelling
+continues IN PARALLEL (GP + space-filling design); investigate the cliff; deep research on modelling without TTC data
+(done: Research/Tyre_modelling_without_TTC_data.md in the project; key actions: check the sidewall compound - Hoosier
+lists 43167 as R20 (FSAE table) / R35B (circuit table); request TTC Round 4 20.0x7.5-13 R25B + Round 9 20.5x7.0-13 R20;
+scale peak mu, not the whole curve; sample cornering stiffness separately; freeze kinematics, keep camber/toe/Ackermann/
+ARB/springs adjustable). Open question for the user: the team's notes say R25B in places, the sim says R35B.
+- FOUND + FIXED (L-S5-trimRobust): the trim-limit searches stopped at the first unconverged trim - jagged ayScale and
+  bar-search objective; most of the "cliff" above 0.90 x grip was this. Nominal scores unchanged; below 0.90 a real
+  balance limit remains (ayScale 1.04 -> 1.01). Legacy unchanged.
+- stageMonteCarlo: design 'lhs' (maximin + factor-mean point), surrogate 'gp' (util/stats/gpSurrogate, ARD Matern 5/2,
+  fixed-hyperparameter LOO), reuse of earlier runs' points (refused unless a re-scored spot check matches to 1e-6),
+  inactive uncertainty statements skipped with a warning.
+- Next: tyre study run 3 (45-point LHS + GP, tyre passed as extraFactors) after the regression; re-run the 15 Nov MMM
+  table under the robust tracker; then commit and the 3-factor robustness result stands as the headline.
+
 ## UPDATE 15 Nov 2026 (evening) -- MILESTONE CHECKPOINT (user asked to confirm direction here)
 Commits since the afternoon update: 5a09cf1 queue triage + PC37 default | 11db451 monteCarlo v2 (tirePhysical factor
 mode, extraFactors, view) | 11dba22 7-DOF MEX reaches spec cars + dashboard M2 Robustness page.

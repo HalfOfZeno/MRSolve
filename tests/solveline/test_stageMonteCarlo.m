@@ -64,6 +64,19 @@ for i = 1:size(Z, 1)
 end
 end
 
+function testGpBeatsTheQuadraticOnAKnee(tc)
+% a response with a knee (the low-grip balance cliff of 15 Nov in miniature): the GP's leave-one-out error must be
+% clearly below the quadratic's, and it must reproduce the data closely
+s = RandStream('mt19937ar', 'Seed', 11); Z = 2 * rand(s, 40, 2) - 1;
+f = @(z) 500 + 60 * z(:, 1) + 20 * z(:, 2) - 120 * max(0, -0.4 - z(:, 1)) .^ 2 * 4;
+Y = f(Z);
+Mq = quadSurrogate(Z, Y); Mg = gpSurrogate(Z, Y);
+tc.verifyEqual(Mg.kind, 'gp');
+tc.verifyLessThan(Mg.rmsLoo, 0.5 * Mq.rmsLoo, sprintf('GP LOO %.3g vs quadratic %.3g', Mg.rmsLoo, Mq.rmsLoo));
+Zn = [-0.9 0.1; 0.5 -0.5];
+tc.verifyEqual(gpSurrogate(Mg, Zn), f(Zn), 'AbsTol', 3);
+end
+
 function testSurrogateRefusesTooFewPoints(tc)
 tc.verifyError(@() quadSurrogate([0 0; 1 1], [1; 2]), 'quadSurrogate:design');
 M = quadSurrogate(ccfDesign(1), [1; 2; 4]);                 % 3 points, 3 terms: fits, no LOO estimate
@@ -101,6 +114,8 @@ c = buildCar('MR002G');
 tc.verifyEqual(c.aero.cfdFactorUncertainty.mean, c.aero.cfdFactor);
 tc.verifyEqual(c.driver.skillUncertainty.mean, c.driver.skill);
 tc.verifyEqual([c.driver.skillUncertainty.lo, c.driver.skillUncertainty.hi], [0.90 1.00]);
+tc.verifyEqual([c.tires.gripUncertainty.mean, c.tires.gripUncertainty.lo, c.tires.gripUncertainty.hi], [1 0.85 1.08]);
+tc.verifyFalse(c.tires.gripUncertainty.active, 'tyre grip is held at nominal until the TTC data arrive');
 end
 
 function testRobustnessVizDraws(tc)

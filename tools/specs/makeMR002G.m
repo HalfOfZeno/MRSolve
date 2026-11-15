@@ -5,7 +5,7 @@ function [file, R] = makeMR002G(write)
 % The flat-aero-map fix (L-S5-flatMap) is a CODE fix (aero/aeroMap.m), not a spec change, so it is not listed here.
 if nargin < 1, write = true; end
 child = struct('id', 'MR002G', 'status', 'main', ...
-    'reason', 'Step 5 corrections: CFD-to-track downforce factor, frame torsion from the MR002F wireframe FE, built-up unsprung mass, driver skill', ...
+    'reason', 'Step 5 corrections: CFD-to-track downforce factor, frame torsion from the MR002F wireframe FE, built-up unsprung mass, driver skill, tyre grip distribution', ...
     'note', ['Decisions: user, 15 Nov 2026 (chat). Parent MR002F stays frozen as the legacy reference (368.2661 FS pts).' newline ...
              'Not yet corrected (queued in the ledger): rear upper leg below the half-shaft, gearbox, POSTX.']);
 C = {
@@ -13,6 +13,7 @@ C = {
     'L-S5-torsion',   @torsion,    'chassis torsion 2302 (MR002E beam model) -> 749 N m/deg (team beam FE on the MR002F wireframe, frame between pickup sets)'
     'L-S5-unsprung',  @unsprung,   'built-up unsprung model (mass/unsprungModel) per corner; rear CV + half-shaft outboard halves moved out of the sprung half-shaft row'
     'L-S5-driver',    @driver,     'driver skill 1.00 -> 0.95 of the G-G-V envelope (first-year team; truncnormal sd 0.025 on the band 0.90-1.00)'
+    'L-S5-tyreGrip',  @tyreGrip,   'tyre grip distribution as car data: muY x prior truncnormal 1.00 sd 0.06 on [0.85 1.08] (no TTC data); HELD at nominal (active false) until TTC'
     };
 [file, R] = writeChildSpec('MR002F', child, C, struct('write', write));
 end
@@ -46,6 +47,21 @@ C(i).name = 'Half shafts (inboard halves; outboard halves in the wheel assemblie
 c.mass.components = C;
 if isfield(c.mass, 'fromComponents'), c.mass = rmfield(c.mass, 'fromComponents'); end
 c = carRederiveTotals(c);
+end
+
+function c = tyreGrip(c)
+% No TTC data for the Hoosier 20.0x7.5-13 R35B: the grip level is the largest single uncertainty (Monte Carlo 15 Nov:
+% ~75-80 % of the score variance, ~9 pts per 1 % of grip). Box = tires/tirePhysicalBox.m muY [0.85 1.08] x prior
+% (JUDGEMENT: asphalt vs belt, temperature, pressure, batch); the prior is the most likely value; sd 0.06 puts the
+% lower edge at -2.5 sd and the upper at +1.3 sd - the heavier tail is the downside. Decision: user, 15 Nov 2026.
+% Read by stageMonteCarlo as a 'tirePhysical' factor (scale muY, refit the MF set); the force model never sees it
+% (transientBuildModel>forceModelTire strips *Uncertainty fields). Replace with TTC / on-car data when available.
+% HELD AT NOMINAL (active = false; user, 15 Nov 2026): TTC data arrive within the week, so the grip spread is not
+% sampled meanwhile - it would dominate every robustness result (~75-80 % of the variance) and hide the rest of MRSolve.
+% Set active = true (and re-centre / shrink from the TTC fit) to sample it; stageMonteCarlo has the GP surrogate ready.
+c.tires.gripUncertainty = struct('dist', 'truncnormal', 'quantity', 'muY', 'mean', 1, 'sd', 0.06, 'lo', 0.85, 'hi', 1.08, ...
+    'active', false, 'heldReason', 'held at nominal until the TTC data arrive (user, 15 Nov 2026)', ...
+    'source', 'tires/tirePhysicalBox.m muY box x prior (JUDGEMENT, no TTC data); decision 15 Nov 2026: prior = most likely, sd 0.06');
 end
 
 function c = driver(c)

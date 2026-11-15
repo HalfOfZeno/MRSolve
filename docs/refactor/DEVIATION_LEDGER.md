@@ -16,6 +16,8 @@ Context for `qss` numbers below: `FS2027_ctx_v2` (FSAA 2026 CV Tmin and Pmax), h
 | L-S5-torsion | 15 Nov | Frame torsion 2302 -> 749 N m/deg (MR002G) | n/a | 641.939 -> 639.798 / 575 | logged |
 | L-S5-unsprung | 15 Nov | Built-up unsprung mass, +4.2 kg net (MR002G) | n/a | 639.798 -> 630.212 / 575 -> 572.877 | logged |
 | L-S5-driver | 15 Nov | Driver skill 0.95 (MR002G) | n/a | 630.212 -> 579.698 / 572.877 -> 559.215 | logged |
+| L-S5-tyreGrip | 15 Nov | Tyre grip distribution as MR002G data: muY x prior truncnormal 1.00 sd 0.06 on [0.85 1.08], HELD at nominal (active false) until the TTC data | unchanged (nominal) | unchanged (559.215 capped) | logged |
+| L-S5-trimRobust | 15 Nov | Trim-limit search survives an isolated unconverged trim (code; yawMomentDiagram) | unchanged (legacy keeps the old search) | unchanged at nominal (MR002F 665.384, MR002G 579.698); off-nominal moves (MR002G at muY x 0.85: 434.71 -> 408.31) | logged |
 
 ## L-2026-11-14-mmmDiff: the differential acts on the yaw-moment diagram
 - **Change.** `steadyStateTurn` held speed with an unmodelled force on free-rolling wheels, so every diff produced the
@@ -80,6 +82,31 @@ the 10 m/s one, as downforce should make it. Laps: ASE endurance 76.08 s (78.47)
 its 20 m/s TBR trim 1.750 g (skill acts in the G-G-V, not in the yaw-moment diagram). stabilityIndexAtLimit still
 jumps sign between neighbouring cases (e.g. clutch-pack 10 m/s -2632 vs +488): the known FD-step lock-state flip -
 read it as unreliable until that metric is reworked.
+
+### L-S5-trimRobust (code: lapsim/transient/yawMomentDiagram.m, found by the low-grip "cliff" investigation)
+Both trimmed-limit extractors stopped at the FIRST steer step without a trim: the grid tracker (`if isempty(ks), break`)
+and the direct solver used by scoring (`trimLimitDirect`: `if ~isfinite(A(i)), break`). Near the limit the trim
+sideslip can jump (MR002G 20 m/s: 1.7 -> 3.5 deg between 4 and 5 deg of steer), the local bracket misses it, and the
+"limit" was the last point before the jump. Measured (bars [612.5 250], s5_ksplit.txt): muY x 1.00, 20 m/s direct
+1.538 g -> 1.666 g robust; muY x 1.05, 10 m/s 1.222 -> 1.395 g (the full grid found 1.392); default grid at 0.95,
+20 m/s 1.352 g while the branch continues to 1.654 g. The objective of the bar search (min over speeds of the trimmed
+limit) and the grip calibration ayScale (MMM / QSS) were therefore jagged: the source of the bar-search jumps and of the
+apparent collapse of k above nominal grip. Robust mode (car.transient.trimRobust, default true): the local bracket is
+unchanged; only when it fails, a +-15 deg sideslip sweep takes the crossing nearest the extrapolated branch; the scan
+tolerates two consecutive misses; the grid tracker bridges NaN gaps and steps over a line without a crossing. With no
+failure the result is identical (MR002F / MR002G nominal scores bit-equal, s5_trim.txt). Legacy keeps the old search
+(fsScoreCar 'legacy', tests/baseline/legacy_chain set trimRobust = false): STEP3 368.266106.
+What remains below muY x 0.90 is physics: MR002G sweep with bars re-optimised 0.80: 352.1, 0.85: 408.3, 0.90: 487.7,
+0.95: 535.5, 1.00: 579.7, 1.04: 610.7 uncapped; ayScale falls 1.04 -> 1.01 below 0.90 - the car becomes balance-limited
+(it cannot use all four tyres at their peaks) and the bar box recovers only part. A chassis input: keep a wide ARB range.
+
+### L-S5-tyreGrip (decision: user, 15 Nov 2026)
+`tires.gripUncertainty` states the tyre grip uncertainty as car data (no TTC data for the R35B): muY x prior,
+truncated normal mean 1.00, sd 0.06, on [0.85, 1.08] (tirePhysicalBox's judgement box; the prior is the most likely
+value; the heavier tail is the downside). The nominal car is unchanged; stageMonteCarlo samples it as a
+'tirePhysical' factor (muY scaled, MF set refitted; the round trip at 1.00 moves coefficients by <= 8e-6 relative and
+the score by 0). The force model never sees the field (transientBuildModel>forceModelTire strips *Uncertainty).
+Replace with TTC or on-car identification when it exists.
 
 ### L-S5-cfdFactor
 `aero.cfdFactor` multiplies downforce (not drag) in `aeroMap` / `aero_forces`. Distribution for robustness runs
