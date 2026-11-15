@@ -3,6 +3,20 @@
 Read this whole file before touching the repo. It is written for an agent that starts with only the FSAE project
 context (FS 2027 rules in `Rules/FS_Rules_2027_v1.0.txt`, the textbooks under `Textbooks/`, the MR002F docs).
 
+## UPDATE 15 Nov 2026 (evening) -- MILESTONE CHECKPOINT (user asked to confirm direction here)
+Commits since the afternoon update: 5a09cf1 queue triage + PC37 default | 11db451 monteCarlo v2 (tirePhysical factor
+mode, extraFactors, view) | 11dba22 7-DOF MEX reaches spec cars + dashboard M2 Robustness page.
+- FOUND + FIXED: spec tyres (MR002F/G, 58 fields) never reached the compiled 7-DOF step (53 fields): every MMM of a spec
+  car ran at MATLAB speed, silently. transientBuildModel now passes force-model fields only. Legacy still bit-for-bit.
+- Tyre box as a 4th Monte Carlo factor (muY scale, truncnormal 1.00 sd 0.06, a JUDGEMENT passed as extraFactors, not
+  spec data): both runs FAILED the surrogate gate (LOO 14.3 / 18.3 pts) -- correctly. Diagnosis (s5_muy.txt): points vs
+  grip are smooth above muY x 0.90 (~9 pts per 1 % grip) with a balance cliff below (0.85: 434.7 re-optimised, 397.2
+  frozen bars; ayScale 1.040 -> 0.974); combined grip (skill x muY) has a knee the 3-level design cannot resolve; bar
+  re-optimisation also jumps between local optima. Tyre grip carries ~75-80 % of the score variance; P(muY < 0.90)
+  = 4.6 % under the assumed box. Run records 20261115T110026_ca4a53, 20261115T122640_8aa8f6 (gateFailed, kept).
+- Open decisions for the user: the tyre grip distribution (and whether it becomes spec data); the fix for the knee
+  (more levels on skill x muY + a GP surrogate, ~80 min per run, vs a tyre test first); inboard CV height from CAD.
+
 ## UPDATE 15 Nov 2026 (afternoon, unattended) -- Step 5 batch 1 + Monte Carlo stage COMMITTED
 Commits: 862faca Step 5 batch 1 (flat-aero-map fix, writeChildSpec, MR002G) | 8b25022 evaluate stage monteCarlo.
 - Regression for the aero fix: 420/424 (tests/results/s5_full.txt, s5_scoring.txt); the 2 failures were self-inflicted
