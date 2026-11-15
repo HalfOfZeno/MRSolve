@@ -1,5 +1,6 @@
 function car = carDefault()
-%CARDEFAULT The ONE vehicle definition of the FSAE_SimSuite.
+%CARDEFAULT The ONE vehicle definition of MRSolve (formerly FSAE_SimSuite); cars are specs on top of it
+% (car/specs/*.m via car/buildCar.m).
 %
 %   car = carDefault()
 %

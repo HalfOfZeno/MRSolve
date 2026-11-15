@@ -5,7 +5,7 @@ function [P, T, A, per] = mr005Score(car)
 % control (= dev_mr004_stage3's rigLim). P = mean of the per-config points (one config: full).
 persistent ctx Vc Tmin
 if isempty(ctx)
-    root = fileparts(fileparts(fileparts(mfilename('fullpath')))); o3 = fullfile(root, 'reports', 'MR003');
+    root = suiteRoot(); o3 = fullfile(root, 'reports', 'MR003');
     L = load(fullfile(o3, 'stage1i_surface.mat'), 'ctx', 'Vc'); ctx = L.ctx; Vc = L.Vc; J = load(fullfile(o3, 'stage1j.mat'), 'Tmin'); Tmin = J.Tmin;
 end
 car.structure.compliance.model = 'rigid'; car.powertrain.engine.redline_rpm = 14400;

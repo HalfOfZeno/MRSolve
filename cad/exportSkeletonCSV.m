@@ -1,5 +1,5 @@
 function out = exportSkeletonCSV(varFile, csvFile, opts)
-%EXPORTSKELETONCSV SimSuite -> SolidWorks skeleton export for the MR005 macro chain (4 Nov 2026).
+%EXPORTSKELETONCSV MRSolve -> SolidWorks skeleton export for the MR005 macro chain (4 Nov 2026).
 %
 %   out = exportSkeletonCSV(varFile)                 writes <car>_skeleton.csv beside varFile
 %   out = exportSkeletonCSV(varFile, csvFile, opts)  opts.gussetLeg (mm) / opts.maxGussets
@@ -209,7 +209,7 @@ if isempty(H)
     for q = 1:numel(tf)
         if startsWith(tf{q}, {'ENG_', 'DIFF'}), continue, end
         p0 = FM.loadFoot.(tf{q}); dN = vecnorm(FM.X - p0, 2, 2); [~, ord] = sort(dN);
-        [~, hostEl] = min(arrayfun(@(e) segDist(FM, e, p0), 1:size(FM.E, 1)));
+        [~, hostEl] = min(arrayfun(@(e) pointSegmentDistance(p0, FM.X(FM.E(e, 1), :), FM.X(FM.E(e, 2), :)), 1:size(FM.E, 1)));
         host = string(FM.members.name{FM.elMember(hostEl)});
         for n0 = ord'
             if dN(n0) > 40, break, end
@@ -253,10 +253,10 @@ used(grp == "WHEEL" | grp == "PICKUP" | grp == "OUTBOARD" | grp == "ACTUATION" |
 
 % ------------------------------------------------------------------ write
 prm = { ...
- 'WHEELBASE', G('RWC_X') - G('FWC_X'), 'SimSuite (RWC_X - FWC_X)'; ...
- 'TRACK_F', 2 * G('FWC_Y'), 'SimSuite (2 FWC_Y)'; 'TRACK_R', 2 * G('RWC_Y'), 'SimSuite (2 RWC_Y)'; ...
+ 'WHEELBASE', G('RWC_X') - G('FWC_X'), 'MRSolve (RWC_X - FWC_X)'; ...
+ 'TRACK_F', 2 * G('FWC_Y'), 'MRSolve (2 FWC_Y)'; 'TRACK_R', 2 * G('RWC_Y'), 'MRSolve (2 RWC_Y)'; ...
  'TYRE_RL', G('FWC_Z'), 'loaded radius = wheel-centre height'; ...
- 'PERCY_HIP_X', hip(1), 'SimSuite driver block (DRV_HIP)'; 'PERCY_HIP_Z', hip(2), 'SimSuite driver block (DRV_HIP)'; ...
+ 'PERCY_HIP_X', hip(1), 'MRSolve driver block (DRV_HIP)'; 'PERCY_HIP_Z', hip(2), 'MRSolve driver block (DRV_HIP)'; ...
  'PERCY_SEATBACK_DEG', seat, 'hip->shoulder line from vertical (Percy v2; MR003_REF.STEP)'; ...
  'PERCY_NECK_DEG', neck, 'shoulder->head line from vertical (Percy v2; MR003_REF.STEP)'; ...
  'PERCY_SH_X', sh(1), 'cross-check only'; 'PERCY_SH_Z', sh(2), 'cross-check only'; ...
@@ -273,16 +273,16 @@ for rk = {'F', 'FRP1', 'FRP2', 'FROCKER'; 'R', 'RRP1', 'RRP2', 'RROCKER'}'
         prm(end + 1, :) = {[rk{1} 'ROCKER_GAP'], gp, sprintf('%s-%s rocker pivot bearing ends = clevis inner faces', rk{2}, rk{3})}; %#ok<AGROW>
     end
 end
-% package envelopes for MR002F_4_Components (only what the SimSuite exports; nothing invented)
+% package envelopes for MR002F_4_Components (only what the MRSolve exports; nothing invented)
 for nm = {'ENGBOX_X0','ENGBOX_X1','ENGBOX_Y','ENGBOX_Z0','ENGBOX_Z1','DIFF_X','DIFF_Y','DIFF_Z','DIFF_HALF', ...
           'PEDAL_X0','PEDAL_X1','PEDAL_Y','PEDAL_Z0','PEDAL_Z1','RACK_LAT_X','RACK_LAT_Z','TRI_Y','SPR_X','SPR_Y','SPR_Z'}
-    if isfield(V, nm{1}), prm(end + 1, :) = {nm{1}, V.(nm{1}), 'SimSuite package variable'}; end %#ok<AGROW>
+    if isfield(V, nm{1}), prm(end + 1, :) = {nm{1}, V.(nm{1}), 'MRSolve package variable'}; end %#ok<AGROW>
 end
 prm(end + 1, :) = {'TYRE_OD', 20.0 * 25.4, 'Hoosier 20.0x7.5-13 R35B (team tyre)'};
 prm(end + 1, :) = {'TYRE_W', 7.5 * 25.4, 'Hoosier 20.0x7.5-13 section width'};
 prm(end + 1, :) = {'RIM_D', 13 * 25.4, '13 in rim (team)'};
 fid = fopen(csvFile, 'w'); c = onCleanup(@() fclose(fid));
-fprintf(fid, '# %s skeleton export (SimSuite -> SolidWorks), cad/exportSkeletonCSV.m, %s\n', car, datestr(now, 'yyyy-mm-dd HH:MM'));
+fprintf(fid, '# %s skeleton export (MRSolve -> SolidWorks), cad/exportSkeletonCSV.m, %s\n', car, datestr(now, 'yyyy-mm-dd HH:MM'));
 fprintf(fid, '# frame: origin front-axle centre on the ground, X rearward, Y left, Z up, mm; both sides explicit (_L/_R)\n');
 fprintf(fid, 'META,car,%s\nMETA,source,%s\nMETA,ruleset,FS2027\nMETA,units,mm\n', car, strrep(varFile, ',', ' '));
 for k = 1:size(prm, 1), fprintf(fid, 'PARAM,%s,%.6g,%s\n', prm{k, :}); end
@@ -338,10 +338,6 @@ for a = 1:size(Q, 1), for b = a + 1:size(Q, 1)
 end, end
 end
 
-function d = segDist(FM, e, p)
-a = FM.X(FM.E(e, 1), :); b = FM.X(FM.E(e, 2), :); ab = b - a;
-t = max(0, min(1, ((p - a) * ab') / (ab * ab'))); d = norm(p - (a + t * ab));
-end
 
 function d = elDir(FM, e, n0)
 o = FM.E(e, :); o = o(o ~= n0); d = FM.X(o(1), :) - FM.X(n0, :); d = d / norm(d);

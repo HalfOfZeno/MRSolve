@@ -29,14 +29,14 @@ if nargin < 2 || isempty(opts), opts = struct(); end
 prog = getfield_or(opts, 'progress', @(f, m) []);
 folder = getfield_or(opts, 'folder', fullfile(suiteRoot(), 'reports', char(datetime('now', 'Format', 'yyyyMMdd_HHmm'))));
 if ~isfolder(folder), mkdir(folder); end
-ttl = getfield_or(opts, 'title', sprintf('FSAE SimSuite design report - %s', getfield_or(car.meta, 'name', 'car')));
+ttl = getfield_or(opts, 'title', sprintf('MRSolve design report - %s', getfield_or(car.meta, 'name', 'car')));
 figs = {};
 car = carRederiveTotals(car); car.model = 'qss';
 prog(0.02, 'Kinematics');
 car = carDerive(car, 'standard'); d = car.derived;
 L = {};
 L{end+1} = ['# ' ttl];
-L{end+1} = sprintf('Generated %s by FSAE_SimSuite (Formula SAE Rules 2027 V1.0). Every number below is computed from `car/carDefault.m` + edits; source tags: REAL / DERIVED / TARGET / PLACEHOLDER / FIXED.', char(datetime('now')));
+L{end+1} = sprintf('Generated %s by MRSolve (Formula SAE Rules 2027 V1.0). Every number below is computed from `car/carDefault.m` + edits; source tags: REAL / DERIVED / TARGET / PLACEHOLDER / FIXED.', char(datetime('now')));
 L{end+1} = '';
 % ---- 1. parameters ----
 L{end+1} = '## 1. Vehicle parameters';
@@ -387,9 +387,6 @@ lightenText(fig);
 f = fullfile(folder, name); exportgraphics(fig, f, 'Resolution', 110, 'BackgroundColor', [0.1 0.1 0.12]);
 end
 
-function r = suiteRoot()
-r = fileparts(fileparts(mfilename('fullpath')));
-end
 
 function v = lkf(d, axle, field)
 L = getfield_or(d, ['linkage' axle], struct());

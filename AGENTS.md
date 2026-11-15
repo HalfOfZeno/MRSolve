@@ -1,4 +1,6 @@
-# FSAE_SimSuite — Agent Orientation & Project Status
+# MRSolve (formerly FSAE_SimSuite) — Agent Orientation & Project Status
+
+> **Refactor in progress (Nov 2026):** read `docs/refactor/STATUS.md` first; it supersedes the status sections below.
 
 > **Audience:** AI agents (and humans) picking up development of this codebase.
 > **Purpose:** one document that lets you understand the whole suite — what it is,

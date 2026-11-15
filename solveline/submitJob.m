@@ -3,7 +3,7 @@ function jobId = submitJob(specOrName, which, opts)
 %
 %   jobId = submitJob('MR002F', 'derive')
 %   jobId = submitJob('MR002F', 'derive', struct('stages', {{'score'}}, 'stageOpts', ...
-%               struct('score', struct('fidelity', 'legacy', 'ctx', 'FS2027_ctx_v1_legacyFSG26'))))
+%               struct('score', struct('fidelity', 'legacy', 'ctx', 'FS2027_ctx_v2_legacyFSG26'))))
 %   jobId = submitJob(..., struct(..., 'root', R))      queue under run root R (default slRoot())
 %
 % This is the call an MCP / interactive session makes: it writes <root>/jobs/queue/<jobId>.job.json (atomically, so a

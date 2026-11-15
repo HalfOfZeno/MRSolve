@@ -20,7 +20,7 @@ m.travel = pose.WC(:,3) - c.wheel.center(3);
 m.camber = -asind(s(:,3));
 m.toe = -atan2d(s(:,1), s(:,2));
 m.cp = pose.WC - [0 0 c.wheel.radius];
-k = unit(pose.UBJ - pose.LBJ);
+k = unitRows(pose.UBJ - pose.LBJ);
 m.kingpin = k;
 m.caster = atan2d(k(:,1), k(:,3));
 m.kpi = atan2d(-k(:,2), k(:,3));
@@ -51,6 +51,3 @@ n = cross(repmat(arm.mr - arm.mf, size(bj, 1), 1), bj - arm.mf, 2);
 d = sum(n .* arm.mf, 2);
 end
 
-function v = unit(v)
-v = v ./ vecnorm(v, 2, 2);
-end

@@ -75,7 +75,7 @@ for f = {fullfile(root, 'scoring', 'fsScoreCar.m'), fullfile(root, 'scoring', 'p
         fullfile(root, 'scoring', 'private', 'fsDynamicPoints.m'), fullfile(root, 'scoring', 'scoringContextHash.m'), ...
         fullfile(root, 'scoring', 'fsScoreTimes.m'), fullfile(root, 'scoring', 'fsTminTransfer.m'), ...
         fullfile(root, 'scoring', 'private', 'fsQssVehicle.m'), fullfile(root, 'scoring', 'private', 'fsApplyScoringConventions.m'), ...
-        fullfile(root, 'rules', 'fsScore2027.m'), fullfile(root, 'rules', 'fsEfficiency2027.m'), ...
+        fullfile(root, 'scoring', 'fsScore2027.m'), fullfile(root, 'scoring', 'fsEfficiency2027.m'), ...
         fullfile(root, 'util', 'contentHash.m')}
     code = regexprep(fileread(f{1}), '%[^\n]*', '');
     hit = regexp(code, '\<(load|save|fopen|fileread|readtable|readmatrix|getenv|persistent|global|cd|dir|exist|isfile|evalin|assignin)\>', 'match');
@@ -111,7 +111,7 @@ end
 function testScoresUseFsScore2027Rules(tc)
 S = tc.TestData.S; ctx = tc.TestData.ctx;
 [P, per] = fsScore2027(S.times, ctx.Tmin);
-tc.verifyEqual(S.pointsUncapped.total, P, 'ctx.rules reproduce rules/fsScore2027 exactly');
+tc.verifyEqual(S.pointsUncapped.total, P, 'ctx.rules reproduce scoring/fsScore2027 exactly');
 tc.verifyEqual(S.pointsUncapped.perEvent, per);
 [P3, per3] = fsScore2027(S.times, ctx.Tmin, ctx.Pmax.dynamic);
 tc.verifyEqual(S.pointsUncapped.total, P3, 'explicit Table 1 Pmax = the 2-input fsScore2027 (bit for bit)');
@@ -138,10 +138,17 @@ tc.verifyTrue(all(isfinite([Q.times, Q.pointsUncapped.perEvent, Q.bars])));
 tc.verifyFalse(Q.barSearch.coarse);
 tc.verifyEqual(Q.barSearch.V_mps, unique(ctx.Vc([1 end])));
 if ~getfield_or(car.sim, 'mmdGrid', false)
-    % trim-solve MMM: the coarse flag is inert, so qss == the legacy coarse branch bit for bit
-    tc.verifyEqual(Q.pointsUncapped.total, L.coarse.P);
-    tc.verifyEqual(Q.bars, L.coarse.bars);
-    tc.verifyEqual(Q.times, L.coarse.T);
+    % trim-solve MMM: the coarse flag is inert, so qss on the legacy (free-rolling) MMM == the legacy coarse branch bit
+    % for bit. 15 Nov 2026: qss includes the differential in the MMM by default (mmdDiffYawMoment, deviation ledger
+    % L-2026-11-14-mmmDiff) and legacy does not, so the equality is checked with car.transient.mmmDiff = false
+    c0 = car; c0.transient.mmmDiff = false;
+    Q0 = fsScoreCar(c0, ctx, 'qss');
+    tc.verifyEqual(Q0.pointsUncapped.total, L.coarse.P);
+    tc.verifyEqual(Q0.bars, L.coarse.bars);
+    tc.verifyEqual(Q0.times, L.coarse.T);
+    fprintf('STEP2 qss diff in MMM %.6f pts vs free-rolling %.6f (bars %s vs %s)\n', Q.pointsUncapped.total, Q0.pointsUncapped.total, ...
+        mat2str(Q.bars), mat2str(Q0.bars));
+    tc.verifyNotEqual(Q.pointsUncapped.total, Q0.pointsUncapped.total, 'the diff acts on the qss MMM (TBR 2.5 default)');
 end
 end
 

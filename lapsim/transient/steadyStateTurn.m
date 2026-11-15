@@ -22,6 +22,9 @@ function [ay, N, o, x, q, converged] = steadyStateTurn(M, V, beta, delta, q0)
 %     converged : false when the Newton iteration did not reach tolerance
 %                 (callers should treat the point as NaN)
 CDA0 = M.CDA; Crr0 = M.Crr;                                % the real values, for the diff's drive force (below)
+% M.mmmDiff (set by yawMomentDiagram from car.transient.mmmDiff, default true): false = the pre-14-Nov free-rolling MMM
+% (the frozen legacy scoring path). Stripped here so the compiled step never sees the field (MEX struct type).
+useDiff = true; if isfield(M, 'mmmDiff'), useDiff = M.mmmDiff; M = rmfield(M, 'mmmDiff'); end
 M.CDA = 0; M.Crr = 0;
 u = V * cos(beta); v = V * sin(beta);
 gear = max(1, round(lut1(M.vGrid0, M.vGridD, M.gearLUT, V)));
@@ -73,7 +76,7 @@ if ~converged && norm(f .* scale) < 100 * tol, converged = true; end   % close e
 ay = q(1);
 N = o.rd * M.Izz;
 % 14 Nov 2026: the speed-holding force goes through the driven axle's diff (mmdDiffYawMoment.m); 0 for an open diff
-if abs(ay) > 1e-6, N = N + mmdDiffYawMoment(M, o, V, beta, ay, CDA0, Crr0); end
+if useDiff && abs(ay) > 1e-6, N = N + mmdDiffYawMoment(M, o, V, beta, ay, CDA0, Crr0); end
 end
 
 function [f, o, x, lag] = resid(q, u, v, ctrl, M, lag0)

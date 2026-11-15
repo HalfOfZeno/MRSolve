@@ -19,15 +19,15 @@ rU = norm(c.upper.bj - cU);
 e1 = (c.upper.bj - cU) / rU;
 e2 = cross(uU, e1);
 kp2 = sum((c.upper.bj - c.lower.bj).^2);
-[A, B, C] = circleCoeffs(cU - LBJ, rU, e1, e2, kp2);
-[A0, B0, C0] = circleCoeffs(cU - c.lower.bj, rU, e1, e2, kp2);
+[A, B, C] = circleCoeffs(cU - LBJ, rU, e1, e2, kp2, 'rows');
+[A0, B0, C0] = circleCoeffs(cU - c.lower.bj, rU, e1, e2, kp2, 'rows');
 phi = circleAngle(A, B, C, circleBranch(A0, B0, C0));
 UBJ = cU + rU * (cos(phi) .* e1 + sin(phi) .* e2);
-k0 = unit(c.upper.bj - c.lower.bj);
-k = unit(UBJ - LBJ);
+k0 = unitRows(c.upper.bj - c.lower.bj);
+k = unitRows(UBJ - LBJ);
 ax = cross(repmat(k0, n, 1), k, 2);
 alignAngle = atan2(vecnorm(ax, 2, 2), k * k0.');
-ax = unit(ax);
+ax = unitRows(ax);
 ax(~isfinite(ax)) = 0;
 align = @(v) rotVec(repmat(v, n, 1), ax, alignAngle);
 qT = align(c.tie.outer - c.lower.bj);
@@ -60,14 +60,14 @@ end
 
 function pose = solveActuation(c, pose, cL, uL)
 PO = rotAbout(c.pushrod.outer, cL, uL, pose.thetaL);
-u = unit(c.rocker.p2 - c.rocker.p1);
+u = unitRows(c.rocker.p2 - c.rocker.p1);
 cc = c.rocker.p1 + ((c.rocker.pushrod - c.rocker.p1) * u.') * u;
 r = norm(c.rocker.pushrod - cc);
 e1 = (c.rocker.pushrod - cc) / r;
 e2 = cross(u, e1);
 len2 = sum((c.rocker.pushrod - c.pushrod.outer).^2);
-[A, B, C] = circleCoeffs(cc - PO, r, e1, e2, len2);
-[A0, B0, C0] = circleCoeffs(cc - c.pushrod.outer, r, e1, e2, len2);
+[A, B, C] = circleCoeffs(cc - PO, r, e1, e2, len2, 'rows');
+[A0, B0, C0] = circleCoeffs(cc - c.pushrod.outer, r, e1, e2, len2, 'rows');
 beta = circleAngle(A, B, C, circleBranch(A0, B0, C0));
 pose.PO = PO;
 pose.RP = cc + r * (cos(beta) .* e1 + sin(beta) .* e2);
@@ -78,14 +78,9 @@ end
 
 function [cc, u] = armAxis(arm)
 cc = arm.mf;
-u = unit(arm.mr - arm.mf);
+u = unitRows(arm.mr - arm.mf);
 end
 
-function [A, B, C] = circleCoeffs(d, r, e1, e2, len2)
-A = 2 * r * (d * e1.');
-B = 2 * r * (d * e2.');
-C = len2 - sum(d.^2, 2) - r^2;
-end
 
 function P = rotAbout(P, cc, u, theta)
 v = P - cc;
@@ -98,6 +93,3 @@ function v = rotVec(v, ax, ang)
 v = v .* cos(ang) + cross(ax, v, 2) .* sin(ang) + ax .* sum(ax .* v, 2) .* (1 - cos(ang));
 end
 
-function v = unit(v)
-v = v ./ vecnorm(v, 2, 2);
-end

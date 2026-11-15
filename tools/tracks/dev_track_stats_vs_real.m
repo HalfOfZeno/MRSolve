@@ -5,8 +5,8 @@
 % (track/trackFeatureStats.m + trackSpeedProxy.m, the ports of
 % tools/tracks/trackstats.py), so the comparison is self-consistent.
 %
-%   run('tests/dev/dev_track_stats_vs_real.m')                (after setup)
-%   runInBackground('tests/dev/dev_track_stats_vs_real.m')    (second MATLAB)
+%   run('tools/tracks/dev_track_stats_vs_real.m')                (after setup)
+%   runInBackground('tools/tracks/dev_track_stats_vs_real.m')    (second MATLAB)
 % Optional, set before running:
 %   libRoot  = the track library's data/tracks folder (default <repo>/data/tracks)
 %   nPerSeed = courses per seed base (default 60); seedBases (default [1000 5000 9000])

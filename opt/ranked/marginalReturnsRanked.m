@@ -127,6 +127,3 @@ switch metric
 end
 end
 
-function r = suiteRoot()
-r = fileparts(fileparts(fileparts(mfilename('fullpath'))));
-end

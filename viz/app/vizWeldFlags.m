@@ -14,7 +14,7 @@ function H = vizWeldFlags(ax, S, W)
 %   H.unmapped (node names not found), H.note
 %
 % Severity = relative breach |value - guideline| / |guideline| clipped to 0.1..1 (an 8 deg joint against the 30 deg
-% guideline is 0.73; 9 tubes against 5 is 0.8). Coincident-member rows are SimSuite topology artefacts (one tube in
+% guideline is 0.73; 9 tubes against 5 is 0.8). Coincident-member rows are MRSolve topology artefacts (one tube in
 % the CAD): small hollow grey markers.
 %
 % Teaching note: below ~30 deg included angle the cope feathers and the root of the weld cannot be reached (AWS D1.1,

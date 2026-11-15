@@ -16,10 +16,10 @@ function out = stageScore(spec, in, rc)
 %   stage options (opts.stageOpts.score), all optional:
 %     .fidelity  'qss' (default) | 'legacy' | 'qss-fine' | '7dof' - passed to fsScoreCar (it errors on the last two
 %                until they exist). 'legacy' + the legacy context reproduces tests/baseline/MR002F_score.mat.
-%     .ctx       context NAME (default 'FS2027_ctx_v1'), loaded from <codeRoot>/data/scoring/<name>.mat (variable
+%     .ctx       context NAME (default 'FS2027_ctx_v2'), loaded from <codeRoot>/data/scoring/<name>.mat (variable
 %                ctx, written by saveScoringContext), or a context STRUCT (in-session runs only: a job file holds
 %                text). The seal is checked here (scoringContextHash(ctx) == ctx.hash), so the cache key can trust
-%                ctx.hash. 'FS2027_ctx_v1_legacyFSG26' is the legacy-Tmin context of the baseline.
+%                ctx.hash. 'FS2027_ctx_v2_legacyFSG26' is the legacy-Tmin context of the baseline.
 %     .fsOpts    struct passed to fsScoreCar as its opts (.verifyCtx, .barBox, .efficiency); default struct()
 %
 % CACHE KEY inputs: spec hash (added by runSolveline), ctx.name, ctx.hash, fidelity, fsOpts.
@@ -93,7 +93,7 @@ if isfield(sopts, 'fsOpts'), fsOpts = sopts.fsOpts; end
 if ~isstruct(fsOpts) || ~isscalar(fsOpts)
     error('MRSolve:score:fsOpts', 'stageOpts.score.fsOpts must be a scalar struct (fsScoreCar opts).');
 end
-ctxIn = 'FS2027_ctx_v1';
+ctxIn = 'FS2027_ctx_v2';
 if isfield(sopts, 'ctx'), ctxIn = sopts.ctx; end
 ctx = resolveCtx(ctxIn, rc.codeRoot);             % Step 5: ctx = up.context
 in = struct('ctx', ctx, 'fidelity', fidelity, 'fsOpts', fsOpts);
@@ -109,7 +109,7 @@ elseif ischar(c) || (isstring(c) && isscalar(c))
     if ~isfile(file)
         error('MRSolve:score:ctxMissing', ['Scoring context ''%s'' not found (%s). Build and save it once, e.g. ' ...
             'saveScoringContext(buildScoringContext(struct(''TminSource'', ''legacy-FSG26-scaled''))) for ' ...
-            'FS2027_ctx_v1_legacyFSG26.'], name, file);
+            'FS2027_ctx_v2_legacyFSG26.'], name, file);
     end
     L = load(file, 'ctx');
     if ~isfield(L, 'ctx')

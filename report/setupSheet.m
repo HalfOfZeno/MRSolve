@@ -96,9 +96,6 @@ ok = sw.converged & isfinite(sw.wheelTravel);
 v = interp1(sw.wheelTravel(ok), sw.(f)(ok), 0, 'linear', 'extrap');
 end
 
-function r = suiteRoot()
-r = fileparts(fileparts(mfilename('fullpath')));
-end
 
 function v = ternary(c, a, b)
 if c, v = a; else, v = b; end

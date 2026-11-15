@@ -116,9 +116,3 @@ pose.kingpinDir = curAxisN; pose.Rbase = Rbase;
 pose.residuals = struct('kingpin', residU, 'tieRod', residSpin);
 end
 
-function [A, B, C] = circleCoeffs(dv, r, e1, e2, len2)
-% |dv + r (cos a e1 + sin a e2)|^2 = len2  ->  A cos a + B sin a = C
-A = 2 * r * dot(dv, e1);
-B = 2 * r * dot(dv, e2);
-C = len2 - dot(dv, dv) - r^2;
-end

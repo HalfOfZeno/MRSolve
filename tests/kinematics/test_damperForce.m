@@ -39,20 +39,23 @@ function testAnchorPointMatchesStiffestSettingCalibration(testCase)
 % is calibrated from: at the stiffest adjuster setting (LS=0 clicks from
 % closed, HS=4.3 turns from open - i.e. scale=1, no softening), the model
 % must reproduce the C12/R12 dyno sheet's own auto-scaled axis extremes
-% (~780N compression / ~684N rebound) at the sweep's top speed (255mm/s)
+% (715N compression / 614N rebound, the digitised curve) at the sweep's top speed (255mm/s)
+% 15 Nov 2026 (MRSolve Step 2, stale expectation): the 4 Nov MR005 spec audit re-digitised the C12/R12 sheet
+% (_TTX25 MkII Dyno N vs mmps.pdf p.2): 780 / 684 N were the chart's AXIS limits; the LS0/HS4.3 curve itself reads
+% 715 N compression / 614 N rebound at 254.8 mm/s (computeDamperForce.m FCompressionStiffAnchor / FReboundStiffAnchor).
 % EXACTLY, since that is how the low/high-speed slopes were solved for.
 vp = vehicleParams();
 vp.damperLSClicksFromClosed = 0;
 vp.damperHSTurnsFromOpen = 4.3;
 Fcomp = computeDamperForce(255, vp);
 Freb  = computeDamperForce(-255, vp);
-verifyEqual(testCase, Fcomp, 780, 'AbsTol', 1e-6);
-verifyEqual(testCase, Freb, -684, 'AbsTol', 1e-6);
+verifyEqual(testCase, Fcomp, 715, 'AbsTol', 1e-6);
+verifyEqual(testCase, Freb, -614, 'AbsTol', 1e-6);
 end
 
 function testCompressionStifferThanReboundAtSameSpeed(testCase)
-% The datasheet's own anchor values are asymmetric (780N compression vs
-% 684N rebound magnitude at the same speed/setting) - the model must
+% The datasheet's own anchor values are asymmetric (715N compression vs
+% 614N rebound magnitude at the same speed/setting) - the model must
 % preserve that asymmetry, not silently symmetrize it.
 vp = vehicleParams();
 Fcomp = computeDamperForce(100, vp);

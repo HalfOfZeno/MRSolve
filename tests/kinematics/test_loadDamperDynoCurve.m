@@ -64,7 +64,9 @@ vp.damperDynoDataPath = '';
 vp.damperLSClicksFromClosed = 0;
 vp.damperHSTurnsFromOpen = 4.3;
 F = computeDamperForce(255, vp);
-verifyEqual(testCase, F, 780, 'AbsTol', 1e-6);
+% 15 Nov 2026 (Step 2, stale expectation): the bilinear fallback's anchor is the digitised 715 N (4 Nov spec audit),
+% not the chart's 780 N axis limit (computeDamperForce.m)
+verifyEqual(testCase, F, 715, 'AbsTol', 1e-6);
 end
 
 function testComputeDamperForceUsesRealDataWhenPathSet(testCase)
@@ -85,7 +87,9 @@ vp.damperHSTurnsFromOpen = 4.3;
 warnState = warning('off', 'computeDamperForce:dynoLoadFailed');
 testCase.addTeardown(@() warning(warnState));
 F = computeDamperForce(255, vp);
-verifyEqual(testCase, F, 780, 'AbsTol', 1e-6);
+% 15 Nov 2026 (Step 2, stale expectation): the bilinear fallback's anchor is the digitised 715 N (4 Nov spec audit),
+% not the chart's 780 N axis limit (computeDamperForce.m)
+verifyEqual(testCase, F, 715, 'AbsTol', 1e-6);
 end
 
 function csvPath = writeSyntheticDynoCsv(testCase)

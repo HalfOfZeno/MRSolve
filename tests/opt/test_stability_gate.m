@@ -39,8 +39,11 @@ verifyFalse(testCase, gate(S(1.0, 600, NaN, 20), S(1.0, 600, NaN, 20)));  % neve
 end
 
 function testTrailBrakingTerms(testCase)
-verifyTrue(testCase, gate(S(1, 600, 3, 25), S(1, 600, 2.0, 25)));          % late limit < 70 %
-verifyFalse(testCase, gate(S(1, 600, 3, 25), S(1, 600, 2.2, 25)));
+% 15 Nov 2026 (Step 2, stale expectation): the 25 Oct fix allows one 0.25 m bisection step below 70 % (maneuverTrailBrake
+% reports the late limit to 0.25 m), so from 3.0 m the gate trips below 0.7 x 3 - 0.25 = 1.85 m (was 2.1 m)
+verifyTrue(testCase, gate(S(1, 600, 3, 25), S(1, 600, 1.8, 25)));          % late limit < 70 % - one step
+verifyFalse(testCase, gate(S(1, 600, 3, 25), S(1, 600, 1.9, 25)));
+verifyFalse(testCase, gate(S(1, 600, 3, 25), S(1, 600, 2.0, 25)));          % 2.0 m: inside the step allowance
 verifyTrue(testCase, gate(S(1, 600, NaN, 25), S(1, 600, NaN, 40)));        % overshoot +15 past 30 %
 verifyFalse(testCase, gate(S(1, 600, NaN, 25), S(1, 600, NaN, 29)));
 verifyFalse(testCase, gate(S(1, 600, NaN, 35), S(1, 600, NaN, 42)));       % +7 only

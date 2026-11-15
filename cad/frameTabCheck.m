@@ -51,7 +51,7 @@ for k = 1:n
         case 'two-force'
             f = FM.loadFoot.([nm '_L']); tab(k) = norm(p - f) - r; foot(k, :) = f;
     end
-    [~, e] = min(arrayfun(@(i) segDist(EA(i, :), EB(i, :), foot(k, :)) + 1e9 * ~isT(i), 1:size(EA, 1)));
+    [~, e] = min(arrayfun(@(i) pointSegmentDistance(foot(k, :), EA(i, :), EB(i, :)) + 1e9 * ~isT(i), 1:size(EA, 1)));
     host(k) = string(FM.members.name{FM.elMember(e)});
     if isfield(V, [nm '_TFX']), shift(k) = norm([V.([nm '_TFX']) V.([nm '_TFY']) V.([nm '_TFZ'])] - foot(k, :)); end
     if tab(k) < 0, note(k) = strtrim(note(k) + " PICKUP INSIDE THE HOST TUBE"); end
@@ -62,6 +62,3 @@ T = table(string(L(:, 1)), string(L(:, 2)), host, round(tab, 2), pass, round(shi
     'VariableNames', {'pickup', 'mount', 'host', 'tab_mm', 'in_window', 'footShift_mm', 'note'});
 end
 
-function d = segDist(a, b, p)
-ab = b - a; t = max(0, min(1, ((p - a) * ab') / max(ab * ab', eps))); d = norm(p - (a + t * ab));
-end

@@ -68,7 +68,7 @@ ax.Color = pal.axesBg; ax.XColor = pal.axisLine; ax.YColor = pal.axisLine; ax.ZC
 ax.GridColor = pal.gridLine; ax.GridAlpha = 0.35; grid(ax, 'on');
 if isprop(ax, 'Clipping'), ax.Clipping = 'off'; end
 xlabel(ax, 'x (mm, forward)', 'Color', pal.axisLine); ylabel(ax, 'y (mm, left)', 'Color', pal.axisLine); zlabel(ax, 'z (mm, up)', 'Color', pal.axisLine);
-title(ax, getfield_or(opts, 'title', 'FSAE_SimSuite - posed CAD'), 'Color', pal.text, 'FontWeight', 'bold', 'Interpreter', 'none');
+title(ax, getfield_or(opts, 'title', 'MRSolve - posed CAD'), 'Color', pal.text, 'FontWeight', 'bold', 'Interpreter', 'none');
 
 % ---- ground plane ----
 allV = cat(1, M.parts.vertices);

@@ -10,13 +10,14 @@ function [P, T, A, per, info] = mr005fScore(car)
 % A design decision must not hinge on which search stalled where, so every MR005-F decision from here uses the best of both.
 %   info.coarse / info.fine: [P T A] of each
 [Pc, Tc, Ac, perc] = mr005Score(car);
-L = load(fullfile(fileparts(fileparts(fileparts(mfilename('fullpath')))), 'reports', 'MR003', 'stage1i_surface.mat'));
-J = load(fullfile(fileparts(fileparts(fileparts(mfilename('fullpath')))), 'reports', 'MR003', 'stage1j.mat'), 'Tmin');
+L = load(fullfile(suiteRoot(), 'reports', 'MR003', 'stage1i_surface.mat'));
+J = load(fullfile(suiteRoot(), 'reports', 'MR003', 'stage1j.mat'), 'Tmin');
 c = car; c.structure.compliance.model = 'rigid'; c.powertrain.engine.redline_rpm = 14400;
 if isfield(c.powertrain, 'control'), c.powertrain = rmfield(c.powertrain, 'control'); end
 if isfield(c, 'derived'), c = rmfield(c, 'derived'); end
 cf = aeroConfig(c, 'full'); if isfield(cf, 'derived'), cf = rmfield(cf, 'derived'); end
 if isfield(cf.sim, 'ayScale'), cf.sim = rmfield(cf.sim, 'ayScale'); end
+cf.transient.mmmDiff = false;   % 15 Nov 2026: frozen chain = free-rolling MMM (predates mmdDiffYawMoment)
 cf = bestArbMMM(cf); Af = [cf.setup.arbFront_NmPerDeg cf.setup.arbRear_NmPerDeg];
 cf.sim.ayScale = ayCalibration(cf, L.Vc, @mmdOneSided); [~, in2] = eventPoints('points', cf, L.ctx); Tf = in2.times;
 [Pf, perf] = fsScore2027(Tf, J.Tmin);

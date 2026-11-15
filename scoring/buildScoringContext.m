@@ -94,7 +94,7 @@ fSurf = absPath(root, getfield_or(opts, 'surfaceFile', fullfile('reports', 'MR00
 fEff = getfield_or(opts, 'efficiencyFile', '');
 sc = struct('aeroConfig', 'full', 'complianceModel', 'rigid', 'redline_rpm', 14400, 'removeDriverControl', true, ...
     'note', 'mr005Score conventions: full aero (neutral CoP), rigid links, 14400 rpm scoring redline, no launch / traction control');
-Table1 = struct('dynamic', [50 50 100 250], 'efficiency', 75);   % FS 2027 D 9.1.1 Table 1 (rules/fsScore2027.m default)
+Table1 = struct('dynamic', [50 50 100 250], 'efficiency', 75);   % FS 2027 D 9.1.1 Table 1 (scoring/fsScore2027.m default)
 
 % ---------------------------------------------------------------- generated courses + calibration speed (stage 1i)
 L = loadVars(fSurf, {'ctx', 'Vc'}, {'aF', 'aR'});

@@ -36,7 +36,7 @@ if ~isempty(kb) || isfield(rp, 'rackR')
     P = [seg(c.rocker.p1, c.rocker.pushrod); seg(c.rocker.p1, c.rocker.damper); seg(c.rocker.pushrod, c.rocker.damper); ...
          seg(c.rocker.damper, c.damper.chassis); seg(c.pushrod.outer, c.rocker.pushrod)];
     for b = 1:numel(kb), ko = max(ko, max(cl - boxDistance(P, kb{b}))); end
-    if isfield(rp, 'rackR'), ko = max(ko, max(cl + rp.rackR - segDist(P, c.tie.inner, c.tie.inner .* [1 -1 1]))); end
+    if isfield(rp, 'rackR'), ko = max(ko, max(cl + rp.rackR - pointSegmentDistance(P, c.tie.inner, c.tie.inner .* [1 -1 1]))); end
 end
 levC = [lever(c.rocker.pushrod); lever(c.rocker.damper)] - leverMax; levC(~isfinite(levC)) = -1;   % no cap: inactive (finite g)
 % frame-tube clearance and node windows (4 Nov 2026, MR004 pass 2; tests/dev/dev_mr004_stage2b_nodes.m fills them):
@@ -162,10 +162,6 @@ t = min(max(sum((P - A) .* AB, 2) ./ max(sum(AB.^2, 2), eps), 0), 1);           
 D = permute(sqrt(sum((P - (A + t .* AB)).^2, 2)), [1 3 2]);
 end
 
-function d = segDist(P, a, b)
-ab = b - a; t = min(max(((P - a) * ab.') / (ab * ab.'), 0), 1);
-d = sqrt(sum((P - (a + t .* ab)).^2, 2));
-end
 
 function z = travelAt(L, zs, level)
 n = find(~isfinite(L), 1) - 1;

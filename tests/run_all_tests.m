@@ -35,7 +35,7 @@ dt = toc(t0);
 tbl = table(results);
 outFile = fullfile(here, 'results', [outName '.txt']);
 fid = fopen(outFile, 'w');
-fprintf(fid, 'FSAE_SimSuite tests  %s  (%.1f s)\n', char(datetime('now', 'Format', 'yyyy-MM-dd HH:mm:ss')), dt);
+fprintf(fid, 'MRSolve tests  %s  (%.1f s)\n', char(datetime('now', 'Format', 'yyyy-MM-dd HH:mm:ss')), dt);
 fprintf(fid, 'PASSED %d  FAILED %d  INCOMPLETE %d  of %d\n', nnz([results.Passed]), nnz([results.Failed]), nnz([results.Incomplete]), numel(results));
 bad = results(~[results.Passed]);
 for k = 1:numel(bad)

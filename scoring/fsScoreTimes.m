@@ -124,7 +124,7 @@ C = struct('slug', {info.slug}, 'kind', {info.kind}, 'weight', info.weight, 't_s
 end
 
 function E = efficiencyPoints(times, t, ctx, want, wE)
-% FS 2027 D 9.4 (tests/dev/mr003FsDirectEff.m lines 21-27 with ctx constants; Pmax from ctx.Pmax.efficiency)
+% FS 2027 D 9.4 (tests/baseline/legacy_chain/mr003FsDirectEff.m lines 21-27 with ctx constants; Pmax from ctx.Pmax.efficiency)
 X = ctx.efficiency; Pe = ctx.Pmax.efficiency;
 E = struct('uncapped', NaN, 'capped', NaN, 'Pmax', Pe, 'note', '', 'info', []);
 if isequal(want, false), E.note = 'not requested (efficiency = false)'; return, end

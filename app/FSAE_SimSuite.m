@@ -286,7 +286,7 @@ methods
         uilabel(tb, 'Text', 'Edit any Value cell; tags: REAL / DERIVED / TARGET / PLACEHOLDER / FIXED', 'FontColor', [0.6 0.65 0.72]);
         % parameter table
         R = carRegistry();
-        vals = arrayfun(@(k) app.fmt(getNested(app.car, char(R.path(k)))), 1:height(R), 'UniformOutput', false)';
+        vals = arrayfun(@(k) app.fmt(getNested(app.car, char(R.path(k)), NaN)), 1:height(R), 'UniformOutput', false)';   % 15 Nov 2026: NaN default - optional registry rows (TC slip target, tyre pressure) exist only when set
         T = table(R.group, R.label, vals, R.units, R.tag, R.tip, 'VariableNames', {'Group', 'Parameter', 'Value', 'Units', 'Source', 'Notes'});
         app.ui.paramTable = uitable(g, 'Data', T, 'ColumnEditable', [false false true false false false], ...
             'ColumnWidth', {80, 210, 80, 60, 95, 'auto'}, 'CellEditCallback', @(s, e) app.onParamEdit(s, e), 'RowName', {});
@@ -305,7 +305,7 @@ methods
     function refreshParamTable(app)
         R = carRegistry();
         for k = 1:height(R)
-            app.ui.paramTable.Data.Value{k} = app.fmt(getNested(app.car, char(R.path(k))));
+            app.ui.paramTable.Data.Value{k} = app.fmt(getNested(app.car, char(R.path(k)), NaN));
         end
     end
 
@@ -1497,7 +1497,7 @@ methods
         uibutton(tb, 'Text', 'Reload', 'Tooltip', 'Rescan reports/ and re-read the folder (each sub-tab recomputes when opened)', 'ButtonPushedFcn', @(~, ~) app.onDesignReload());
         app.ui.dsInfo = uilabel(tb, 'Text', 'MR003 / MR004 design pipeline: each sub-tab loads and computes when it is first opened.', 'FontColor', grey);
         tabs = uitabgroup(g, 'SelectionChangedFcn', @(~, ~) app.onDesignTab()); app.ui.dsTabs = tabs;
-        % --- Points: FS 2027 dynamic points (D 9.1.1, rules/fsScore2027.m), Efficiency (D 9.4, fsEfficiency2027), benchmark
+        % --- Points: FS 2027 dynamic points (D 9.1.1, scoring/fsScore2027.m), Efficiency (D 9.4, fsEfficiency2027), benchmark
         [c, b] = app.dsTab(tabs, 'Points', {'1x'});
         app.ui.dsLbl.points = uilabel(c, 'Text', '', 'FontColor', grey, 'WordWrap', 'on');
         gb = uigridlayout(b, [3 2]); gb.Layout.Row = 2; gb.RowHeight = {'1.2x', '1x', '1x'}; gb.ColumnWidth = {'1x', '1.1x'}; gb.Padding = [0 0 0 0];
@@ -2264,7 +2264,7 @@ methods
         fid = fopen(fullfile(pth, f), 'w'); c = onCleanup(@() fclose(fid));
         fprintf(fid, 'FSAE SimSuite summary  %s\n\n', char(datetime('now')));
         R = carRegistry();
-        for k = 1:height(R), fprintf(fid, '%-40s %12s %-8s [%s]\n', R.label(k), app.fmt(getNested(app.car, char(R.path(k)))), R.units(k), R.tag(k)); end
+        for k = 1:height(R), fprintf(fid, '%-40s %12s %-8s [%s]\n', R.label(k), app.fmt(getNested(app.car, char(R.path(k)), NaN)), R.units(k), R.tag(k)); end
         if isfield(app.car, 'derived')
             fprintf(fid, '\nDerived:\n'); D = app.ui.derivedTable.Data;
             for k = 1:size(D, 1), fprintf(fid, '%-40s %10s %10s %s\n', D{k, :}); end
@@ -2314,7 +2314,7 @@ methods
     %% ------------------------------------------------------------ helpers
     function t = groupTable(app, parent, group)
         R = carRegistry(); R = R(R.group == group, :);
-        vals = arrayfun(@(k) app.fmt(getNested(app.car, char(R.path(k)))), 1:height(R), 'UniformOutput', false)';
+        vals = arrayfun(@(k) app.fmt(getNested(app.car, char(R.path(k)), NaN)), 1:height(R), 'UniformOutput', false)';
         T = table(R.label, vals, R.units, R.tag, R.tip, 'VariableNames', {'Parameter', 'Value', 'Units', 'Source', 'Notes'});
         t = uitable(parent, 'Data', T, 'ColumnEditable', [false true false false false], 'ColumnWidth', {220, 80, 60, 95, 'auto'}, 'RowName', {});
         t.UserData = R.path;

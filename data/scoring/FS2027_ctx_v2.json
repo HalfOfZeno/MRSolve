@@ -361,7 +361,7 @@
     "formulaFixed": "Acceleration / Skidpad: Tmin = winner time (fixed D 4 / D 5 layouts)",
     "refCar": {
       "name": "carMR002Eref()",
-      "hash": "e78c1a9dee682ba2",
+      "hash": "2516ffe3f8f55662",
       "chain": "fsApplyScoringConventions(ctx.scoringCar) -> fsQssVehicle -> lap_sim n_loops 1; no bar solve, no ayCalibration"
     },
     "enduranceDistance_m": 22000,
@@ -456,7 +456,7 @@
   },
   "provenance": {
     "builtBy": "buildScoringContext",
-    "builtAt": "2026-11-08 20:18:59",
+    "builtAt": "2026-11-15 02:56:07",
     "matlab": "26.1.0.3251617 (R2026a) Update 2",
     "root": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite",
     "sources": [
@@ -589,9 +589,9 @@
       {
         "path": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\data\\tracks\\index.csv",
         "role": "track library",
-        "bytes": 4615,
-        "modified": "2026-11-08 18:28:48",
-        "md5": "57398046b6b53e3e4b785f426c007ebb"
+        "bytes": 5155,
+        "modified": "2026-11-15 02:45:40",
+        "md5": "4588c4deb59151db6135a98962492b36"
       }
     ],
     "Tmin": {
@@ -730,7 +730,7 @@
           "source": "data/scoring/FSAA26/FSAA26-CV-Preliminary-Results-v2.pdf"
         }
       ],
-      "referenceLaps_s": 7.8485561,
+      "referenceLaps_s": 5.617399,
       "realTiers": [
         "A"
       ],
@@ -750,7 +750,7 @@
     ],
     "barBoxMatchesStage1i": true
   },
-  "hash": "62f7d36ada87f803",
+  "hash": "d27a56708b74ac21",
   "tracksSummary": {
     "autocross": {
       "nCourses": 9,

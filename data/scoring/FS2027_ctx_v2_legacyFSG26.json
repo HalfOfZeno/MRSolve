@@ -315,7 +315,7 @@
   },
   "provenance": {
     "builtBy": "buildScoringContext",
-    "builtAt": "2026-11-08 20:18:25",
+    "builtAt": "2026-11-15 02:55:47",
     "matlab": "26.1.0.3251617 (R2026a) Update 2",
     "root": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite",
     "sources": [

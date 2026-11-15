@@ -8,9 +8,9 @@ function H = vizFsPoints(ax, per, eff)
 %   H = vizFsPoints(ax, per, eff)
 %   ax    axes ([] = a new figure)
 %   per   1 x 4 or n x 4 event points [accel skidpad autocross endurance], the 2nd output of
-%         [P, per] = rules/fsScore2027(T, Tmin). n > 1 rows (e.g. robustness samples): the bars show the mean and
+%         [P, per] = scoring/fsScore2027(T, Tmin). n > 1 rows (e.g. robustness samples): the bars show the mean and
 %         whiskers the min..max.
-%   eff   struct .points (75 max), .EF and .EFmin (rules/fsEfficiency2027.m), or [] (Efficiency not scored)
+%   eff   struct .points (75 max), .EF and .EFmin (scoring/fsEfficiency2027.m), or [] (Efficiency not scored)
 %   H.ax, H.ghost, H.bars (1 x 3 stacked bar: floor | performance | above Pmax), H.whisker, H.labels,
 %   H.points (1 x 5 capped points, NaN = not scored), H.total, H.max
 %

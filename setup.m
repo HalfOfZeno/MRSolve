@@ -1,5 +1,6 @@
 function root = setup(verbose)
-%SETUP Put the FSAE_SimSuite on the MATLAB path (everything except archive/).
+%SETUP Put MRSolve on the MATLAB path (everything except archive/, .git/, runs/, jobs/). The repo folder keeps its
+% historical name FSAE_SimSuite (it is the linked folder on the team laptop).
 %   setup            adds the suite to the path
 %   root = setup     also returns the suite root folder
 %   setup(true)      prints what was added
@@ -11,6 +12,6 @@ keep = ~cellfun(@isempty, p) & ~contains(p, [filesep 'archive']) & ~contains(p, 
     & ~startsWith(p, fullfile(root, 'runs')) & ~startsWith(p, fullfile(root, 'jobs'));
 addpath(p{keep});
 if verbose
-    fprintf('FSAE_SimSuite on path: %s (%d folders)\n', root, nnz(keep));
+    fprintf('MRSolve on path: %s (%d folders)\n', root, nnz(keep));
 end
 end

@@ -34,6 +34,9 @@ if nargin < 3, opts = struct(); end
 veh = getfield_or(opts, 'veh', []); if isempty(veh), veh = build_vehicle(car); end
 if isempty(car), car = veh.car; end                 % the car argument wins (2026-10-05 review: a thermal / compliance / damper edit on car was dropped when opts.veh was passed)
 M = getfield_or(opts, 'M', []); if isempty(M), M = transientBuildModel(car, veh); M.useMex = transientMexOk(M); end
+% 15 Nov 2026: car.transient.mmmDiff (default true) - the speed-holding force goes through the diff (mmdDiffYawMoment);
+% false = the free-rolling MMM of the frozen legacy scorer. Carried on M for steadyStateTurn, which strips it.
+M.mmmDiff = logical(getfield_or(getfield_or(car, 'transient', struct()), 'mmmDiff', true));
 % (constrained MMM: steadyStateTurn.m holds the speed with an unmodelled
 % force - no engine torque, drag or rolling resistance in the balance)
 % default grids: the steer range follows the speed so the trimmed limit is

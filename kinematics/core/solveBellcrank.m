@@ -30,8 +30,3 @@ damperArmCur = rotatePointAboutAxis(hp.bellcrank.damperArmPoint0, piv, u, thetaB
 damperLength = norm(damperArmCur - hp.damper.chassisPoint(:)');
 end
 
-function [A, B, C] = circleCoeffs(dv, r, e1, e2, len2)
-A = 2 * r * dot(dv, e1);
-B = 2 * r * dot(dv, e2);
-C = len2 - dot(dv, dv) - r^2;
-end

@@ -150,9 +150,6 @@ function lltd = bestLLTD(veh, points)
 lltd = fminbnd(@(x) -sum(points(setfield(veh, 'LLTD_front', x))), 0.35, 0.75, optimset('TolX', 0.005));
 end
 
-function r = suiteRoot()
-r = fileparts(fileparts(mfilename('fullpath')));
-end
 
 function v = ternary(c, a, b)
 if c, v = a; else, v = b; end

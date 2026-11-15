@@ -1,6 +1,6 @@
 function [P, per] = fsDynamicPoints(T, Tmin, Pmax, rules)
 %FSDYNAMICPOINTS FS 2027 D 9.1.1 dynamic-event points with the maxima and factors taken from the scoring context
-% (ctx.Pmax.dynamic, ctx.rules), not from code. Same expression, same operation order as rules/fsScore2027.m, so with the
+% (ctx.Pmax.dynamic, ctx.rules), not from code. Same expression, same operation order as scoring/fsScore2027.m, so with the
 % same Pmax the result is bit-identical to fsScore2027(T, Tmin, Pmax) (test_fsScoreCar checks this).
 %   SCORE = (Pmax - Pmin) * ((Tmax - Tteam) / (Tmax - Tmin))^2 + Pmin,  Tteam capped at Tmax (floor at Pmin),
 %   Tmax = TmaxFactor .* Tmin, Pmin = PminFraction .* Pmax. NOT capped at Pmax below Tmin (see fsScoreCar).

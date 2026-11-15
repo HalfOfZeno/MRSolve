@@ -1,6 +1,6 @@
 function W = weldabilityCheck(S, opts)
 %WELDABILITYCHECK Fabrication flags for the tube-frame nodes (3 Nov 2026). REPORT ONLY - never a constraint (user).
-% Runs on the SimSuite frame topology (structure/frameTorsionFE.m = the MR002E macro topology on the MR003 stations);
+% Runs on the MRSolve frame topology (structure/frameTorsionFE.m = the MR002E macro topology on the MR003 stations);
 % the CAD wireframe must be re-checked the same way once it exists.
 %   W = weldabilityCheck(S)                   S = chassis/frameStations output
 %   W = weldabilityCheck(S, struct('tabs', P)) P: N x 3 tab feet (car frame, +Y side) -> tab-near-node flags
@@ -33,7 +33,7 @@ for n = 1:nN
         end
     end
     nWeld = numel(inc) - nThrough;
-    if ~isempty(coin), rows(end+1, :) = {nodeName{n}, 'coincident (collinear) members in the SimSuite topology', 0, 1, sprintf('%s: one tube in the CAD, not two', strjoin(unique(coin), ', '))}; end %#ok<AGROW>
+    if ~isempty(coin), rows(end+1, :) = {nodeName{n}, 'coincident (collinear) members in the MRSolve topology', 0, 1, sprintf('%s: one tube in the CAD, not two', strjoin(unique(coin), ', '))}; end %#ok<AGROW>
     if minAng < 30, rows(end+1, :) = {nodeName{n}, 'included angle < 30 deg', minAng, 30, sprintf('tubes to %s: lengthen / re-route one tube or add a gusset', worst)}; end %#ok<AGROW>
     if nWeld > 5, rows(end+1, :) = {nodeName{n}, 'more than 5 tubes welded at the node', nWeld, 5, 'split the node (stagger by ~1 OD) or merge members'}; end %#ok<AGROW>
 end

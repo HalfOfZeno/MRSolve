@@ -1,7 +1,7 @@
 function c = fsApplyScoringConventions(car, sc)
 %FSAPPLYSCORINGCONVENTIONS The scoring-car conventions of a context (ctx.scoringCar) applied to a copy of a car:
 % compliance model, scoring redline, launch / traction control removed, aero configuration, car.derived and
-% car.sim.ayScale removed. tests/dev/mr005Score.m lines 11-13 + mr003FsDirect.m lines 6-8, same order. Applied to every
+% car.sim.ayScale removed. tests/baseline/legacy_chain/mr005Score.m lines 11-13 + mr003FsDirect.m lines 6-8, same order. Applied to every
 % scored car (fsScoreCar) and to the Tmin reference car (buildScoringContext).
 %   car : car struct;  sc : ctx.scoringCar (.complianceModel, .redline_rpm rpm, .removeDriverControl, .aeroConfig)
 car.structure.compliance.model = sc.complianceModel; car.powertrain.engine.redline_rpm = sc.redline_rpm;

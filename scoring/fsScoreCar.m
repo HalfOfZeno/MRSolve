@@ -16,7 +16,7 @@ function S = fsScoreCar(car, ctx, fidelity, opts)
 %   ctx       sealed scoring context (FS2027_ctx_v2) from buildScoringContext, or loaded from data/scoring/<name>.mat.
 %             Its hash is recomputed and must equal ctx.hash (opts.verifyCtx). Default context buildScoringContext():
 %             FS Alpe Adria 2026 CV-class winners, per-course Tmin on real tier-A + generated courses, FSAA Pmax.
-%   fidelity  'legacy'   the frozen MR005-F chain (tests/dev/mr005fScore.m): two bar searches on the same calibrated
+%   fidelity  'legacy'   the frozen MR005-F chain (tests/baseline/legacy_chain/mr005fScore.m): two bar searches on the same calibrated
 %                        QSS - 'coarse' (bestArbMMM at the calibration speed(s) ctx.Vc, coarse MMM grid flag) and
 %                        'fine' (bestArbMMM at ctx.barSearch.legacyFineV_mps = 15 m/s) - each followed by ayCalibration
 %                        at ctx.Vc and the event times; the branch with the HIGHER uncapped dynamic total is returned
@@ -102,12 +102,15 @@ c0 = fsApplyScoringConventions(car, ctx.scoringCar);
 Vc = ctx.Vc; Vsearch = unique(Vc([1 end]));
 switch fidelity
     case 'legacy'
+        % 15 Nov 2026: the frozen chain predates the diff in the MMM (mmdDiffYawMoment, 14 Nov): free-rolling MMM here so
+        % 'legacy' stays bit-for-bit; 'qss' (MRSolve) includes it - deviation ledger L-2026-11-14-mmmDiff
+        c0.transient.mmmDiff = false;
         % mr005fScore: coarse = mr005Score -> mr003FsDirect (bestArbMMM(c, [], [], unique(Vc([1 end])), coarse)),
         % fine = bestArbMMM(cf) defaults; same calibration and events; keep the higher total (Pf > Pc -> fine)
         Bc = solveBranch(c0, box, Vsearch, true, ctx);
         Bf = solveBranch(c0, box, ctx.barSearch.legacyFineV_mps, false, ctx);
         if Bf.P > Bc.P, B = Bf; used = 'fine'; else, B = Bc; used = 'coarse'; end
-        leg = struct('rule', 'max of the coarse and fine bar searches (tests/dev/mr005fScore.m line 24)', 'used', used, ...
+        leg = struct('rule', 'max of the coarse and fine bar searches (tests/baseline/legacy_chain/mr005fScore.m line 24)', 'used', used, ...
             'coarse', stripBranch(Bc), 'fine', stripBranch(Bf));
         timing = struct('coarse', Bc.timing, 'fine', Bf.timing);
     case 'qss'
