@@ -36,7 +36,7 @@ function out = stageMonteCarlo(spec, in, rc)
 %   A factor whose source field is missing is left out with a warning.
 %
 % STAGE OPTIONS (opts.stageOpts.monteCarlo, all optional)
-%   .fidelity .ctx .fsOpts   as stage score (default 'qss', 'FS2027_ctx_v2b', struct())
+%   .fidelity .ctx .fsOpts   as stage score (default 'qss', 'FS2027_ctx_v2c', struct())
 %   .factors    struct array overriding the defaults: .name .path .mode ('set' | 'scale' | 'tirePhysical') .dist .mean
 %               .sd .lo .hi .source
 %   .extraFactors  struct array APPENDED to the car's own factors (a judgement the spec does not state yet, e.g. the
@@ -198,7 +198,7 @@ in.looTol_pts = getfield_or(sopts, 'looTol_pts', 3);
 if ~(isscalar(in.nSamples) && in.nSamples >= 100 && in.nSamples == round(in.nSamples))
     error('MRSolve:monteCarlo:nSamples', 'stageOpts.monteCarlo.nSamples must be an integer >= 100.');
 end
-in.ctx = loadCtx(getfield_or(sopts, 'ctx', 'FS2027_ctx_v2b'), rc.codeRoot);
+in.ctx = loadCtx(getfield_or(sopts, 'ctx', 'FS2027_ctx_v2c'), rc.codeRoot);
 key = struct('ctxName', in.ctx.name, 'ctxHash', in.ctx.hash, 'fidelity', in.fidelity, 'fsOpts', in.fsOpts, ...
     'factors', in.factors, 'extraFactors', in.extraFactors, 'design', in.design, 'surrogate', in.surrogate, ...
     'reuse', {in.reuse}, 'nSamples', in.nSamples, 'seed', in.seed, 'looTol_pts', in.looTol_pts);

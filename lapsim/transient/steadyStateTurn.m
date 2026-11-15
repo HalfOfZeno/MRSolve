@@ -25,10 +25,26 @@ CDA0 = M.CDA; Crr0 = M.Crr;                                % the real values, fo
 % M.mmmDiff (set by yawMomentDiagram from car.transient.mmmDiff, default true): false = the pre-14-Nov free-rolling MMM
 % (the frozen legacy scoring path). Stripped here so the compiled step never sees the field (MEX struct type).
 useDiff = true; if isfield(M, 'mmmDiff'), useDiff = M.mmmDiff; M = rmfield(M, 'mmmDiff'); end
+% 16 Nov 2026 (speed-up B): M.ssCore (set by yawMomentDiagram from car.transient.ssMex, default true) runs the whole
+% solve in C (steadyStateCore_mex: same algorithm, one derivative evaluation per force evaluation; 4.6x faster, equal
+% to 1e-14 on 126 MR002G points, tests/results/s6_ssc.txt). false = the MATLAB loop below (the frozen legacy path keeps
+% it, so legacy stays bit-for-bit). Stripped here like mmmDiff (MEX struct type).
+useCore = false; if isfield(M, 'ssCore'), useCore = M.ssCore; M = rmfield(M, 'ssCore'); end
 M.CDA = 0; M.Crr = 0;
 u = V * cos(beta); v = V * sin(beta);
 gear = max(1, round(lut1(M.vGrid0, M.vGridD, M.gearLUT, V)));
 ctrl = [delta 0 0 gear 0 0 1];                            % holdSpeed = 1
+if useCore && M.useMex && coreMexOk()                       % x is returned empty on this path (MMM callers do not use it)
+    if nargin < 5 || isempty(q0) || any(~isfinite(q0)), qs = nan(4, 1); else, qs = q0(:); end
+    try
+        [ay, rd, q, converged, o] = steadyStateCore_mex(M, u, v, ctrl, qs); x = [];
+        N = rd * M.Izz;
+        if useDiff && abs(ay) > 1e-6, N = N + mmdDiffYawMoment(M, o, V, beta, ay, CDA0, Crr0); end
+        return
+    catch
+        coreMexOk(false);                                 % struct type mismatch (another model build): MATLAB loop
+    end
+end
 if nargin < 5 || isempty(q0) || any(~isfinite(q0))
     % starting guess: no lateral acceleration, heave from the downforce
     Fdown = 0.5 * M.rho * V^2 * M.CLA;
@@ -121,4 +137,12 @@ if M.useMex
 else
     xn = x; [~, o] = transientDerivs(x, ctrl, M);
 end
+end
+
+function ok = coreMexOk(set)
+% session flag: is steadyStateCore_mex present and accepting the model struct (false after its first rejection)
+persistent flag
+if nargin > 0, flag = set; ok = set; return, end
+if isempty(flag), flag = exist('steadyStateCore_mex', 'file') == 3; end
+ok = flag;
 end

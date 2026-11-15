@@ -14,7 +14,7 @@ function out = stageSensitivities(spec, in, rc)
 % (Milliken RCVD ch. 1 / Smith, Engineer to Win ch. 18: an exchange rate is only useful with its setup assumption.)
 %
 % STAGE OPTIONS (all optional)
-%   .ctx .fidelity        as stage score (default 'FS2027_ctx_v2b', 'qss')
+%   .ctx .fidelity        as stage score (default 'FS2027_ctx_v2c', 'qss')
 %   .bars                 'frozen' (default) | 'free'
 %   .variables            cellstr subset of the lever names below (default: all)
 %   .steps                struct of name-safe overrides, e.g. struct('frameMass', 5)
@@ -199,7 +199,7 @@ end
 in.variables = getfield_or(sopts, 'variables', {});
 if ischar(in.variables) || isstring(in.variables), in.variables = cellstr(in.variables); end
 in.steps = getfield_or(sopts, 'steps', struct());
-c = getfield_or(sopts, 'ctx', 'FS2027_ctx_v2b');
+c = getfield_or(sopts, 'ctx', 'FS2027_ctx_v2c');
 if isstruct(c), in.ctx = c;
 else
     file = fullfile(rc.codeRoot, 'data', 'scoring', [char(c) '.mat']);

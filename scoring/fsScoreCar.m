@@ -114,6 +114,7 @@ switch fidelity
         c0.transient.mmmDiff = false;
         c0.transient.trimRobust = false;   % and the trim-limit search of that time (L-S5-trimRobust)
         c0.transient.trimMethod = 'scan';  % exact N = 0 roots, not the trim band (L-S5-trimBand)
+        c0.transient.ssMex = false;        % the MATLAB steady-state loop of that time (bit-for-bit)
         % mr005fScore: coarse = mr005Score -> mr003FsDirect (bestArbMMM(c, [], [], unique(Vc([1 end])), coarse)),
         % fine = bestArbMMM(cf) defaults; same calibration and events; keep the higher total (Pf > Pc -> fine)
         Bc = solveBranch(c0, box, Vsearch, true, ctx, []);

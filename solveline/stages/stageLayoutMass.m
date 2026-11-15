@@ -28,7 +28,7 @@ function out = stageLayoutMass(spec, in, rc)
 %   .surfaceFile   optimize: the surface samples (.mat with R, X, lo, hi, names; default
 %                  tests/results/s6_surface.mat under the code root)
 %   .search    optimize: optimizeFrameLayout options merged over the defaults (nStarts 8, maxEvals 4000, wIzz 0.15)
-%   .ctx       optimize: the context of the direct re-score (default 'FS2027_ctx_v2b')
+%   .ctx       optimize: the context of the direct re-score (default 'FS2027_ctx_v2c')
 %   .direct    optimize: re-score the proposal directly (default true; false for dry runs)
 %   .cv        CV joint limits (fields override the defaults): .articulationMax_deg (gate, default 12),
 %              .articulationReport_deg (reported margin, default car.chassis.cvMaxAngle_deg = 22), .plungeMax_mm (gate,
@@ -233,7 +233,7 @@ in.search = getfield_or(sopts, 'search', struct());
 in.direct = logical(getfield_or(sopts, 'direct', true));
 in.ctx = [];
 if strcmp(in.mode, 'optimize')
-    cx = getfield_or(sopts, 'ctx', 'FS2027_ctx_v2b');
+    cx = getfield_or(sopts, 'ctx', 'FS2027_ctx_v2c');
     if isstruct(cx), in.ctx = cx;
     else
         fc = fullfile(rc.codeRoot, 'data', 'scoring', [char(cx) '.mat']);

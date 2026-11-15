@@ -288,7 +288,7 @@ g = linspace(-dmax, dmax, 41); DL = zeros(size(g)); DR = DL;
 for k = 1:numel(g)
     dm = abs(g(k)); if dm < 1e-6, continue, end
     f = @(o) (o + innerOf(o)) / 2 - dm;
-    o = fzero(f, [0, dm]); i = innerOf(o);
+    o = fzero(f, [0, min(2 * dm, 80)]); i = innerOf(o);    % anti-Ackermann (p < 0): the outer wheel is above the mean
     if g(k) > 0, DL(k) = i - dm; DR(k) = o - dm; else, DL(k) = -(o - dm); DR(k) = -(i - dm); end
 end
 g0 = deg2rad(g(1)); gD = deg2rad(g(2) - g(1)); tab = deg2rad([DL(:) DR(:)]);

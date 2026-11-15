@@ -37,6 +37,7 @@ M = getfield_or(opts, 'M', []); if isempty(M), M = transientBuildModel(car, veh)
 % 15 Nov 2026: car.transient.mmmDiff (default true) - the speed-holding force goes through the diff (mmdDiffYawMoment);
 % false = the free-rolling MMM of the frozen legacy scorer. Carried on M for steadyStateTurn, which strips it.
 M.mmmDiff = logical(getfield_or(getfield_or(car, 'transient', struct()), 'mmmDiff', true));
+M.ssCore = logical(getfield_or(getfield_or(car, 'transient', struct()), 'ssMex', true));   % 16 Nov 2026: compiled solve
 % 15 Nov 2026: car.transient.trimRobust (default true) - the trim-limit search survives an isolated unconverged trim
 % (it used to stop at the first one: MR002G 20 m/s 1.538 instead of ~1.7 g at muY x 1.00, and 1.352 on the grid at
 % 0.95 - the jagged objective behind the bar-search jumps and the apparent low-grip 'cliff'). false = the frozen legacy

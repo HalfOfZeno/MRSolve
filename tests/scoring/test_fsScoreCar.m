@@ -150,7 +150,7 @@ if ~getfield_or(car.sim, 'mmdGrid', false)
     % trim-solve MMM: the coarse flag is inert, so qss on the legacy (free-rolling) MMM == the legacy coarse branch bit
     % for bit. 15 Nov 2026: qss includes the differential in the MMM by default (mmdDiffYawMoment, deviation ledger
     % L-2026-11-14-mmmDiff) and legacy does not, so the equality is checked with car.transient.mmmDiff = false
-    c0 = car; c0.transient.mmmDiff = false; c0.transient.trimRobust = false; c0.transient.trimMethod = 'scan';   % + the legacy trim-limit search (L-S5-trimRobust)
+    c0 = car; c0.transient.mmmDiff = false; c0.transient.trimRobust = false; c0.transient.trimMethod = 'scan'; c0.transient.ssMex = false;   % + the legacy trim-limit search (L-S5-trimRobust)
     Q0 = fsScoreCar(c0, ctx, 'qss');
     tc.verifyEqual(Q0.pointsUncapped.total, L.coarse.P);
     tc.verifyEqual(Q0.bars, L.coarse.bars);
