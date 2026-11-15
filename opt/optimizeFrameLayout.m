@@ -145,11 +145,16 @@ if getfield_or(rOpts, 'fast', false) && getfield_or(opts, 'repairFull', true)
     end
     rOpts = rSave;
 end
-xb = toX(best.u); [Jb, gb, info] = evalX(xb);
-R.setupX = xb(nS+nF+1:end);   % the surface's extra free variables (MR005-F: track front / rear) at the optimum
+xb = toX(best.u);
 if getfield_or(rOpts, 'fast', false)                    % MR005: the search ran the fast rule layer - the pick gets the full one
-    rF = rOpts; rF.fast = false; info.rules = checkFrameRules(info.S, rF); gb = [gb; info.rules.g(isfinite(info.rules.g))];
+    % 16 Nov 2026: the pick is judged by the FULL layer ALONE (plus the surface box and the CV rows). The fast layer's
+    % stand-in rows are conservative proxies of full-layer rows (engine box top vs the harness bar, 11.9 mm slack), so
+    % adding them to the final check flagged legal picks infeasible (run 20261115T231502_dd83d9: R.feasible 0, gate pass)
+    rSave = rOpts; rOpts.fast = false; [Jb, gb, info] = evalX(xb); rOpts = rSave;
+else
+    [Jb, gb, info] = evalX(xb);
 end
+R.setupX = xb(nS+nF+1:end);   % the surface's extra free variables (MR005-F: track front / rear) at the optimum
 carOut = frameLayoutApply(carRef, B, info.S); carOut = placeFree(carOut, fvars, xb(nS+1:nS+nF));
 if ~isempty(Kfit)
     kFE = frameTorsionFE(info.S); carOut.chassis.torsionalStiffness_NmPerDeg = Kfit.K0 * kFE.K_NmPerDeg / Kfit.kRefFE;

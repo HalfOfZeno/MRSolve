@@ -11,7 +11,8 @@ function R = checkFrameRules(S, opts)
 %   R = checkFrameRules(S)          R = checkFrameRules(S, opts)
 %   opts.margin       design margins added to rule limits (struct, mm / deg):
 %                     helmet 5 (the team's R205 = 55 mm clearance circle in the
-%                     MR002E and MR003_REF Percy sketches), lean 0, braceAngle 0
+%                     MR002E and MR003_REF Percy sketches), lean 0, braceAngle 0; 16 Nov 2026: skid (mm above the
+%                     T 7.3.1 line, default 0), intakeSheet (mm under the CV 1.3.1 surface, default 0)
 %   opts.tolerance    true (default): add the ISO 13920 class-B build tolerance (chassis/buildTolerance.m) to every gate /
 %                     packaging row; pass then means 'passes with design margin + build tolerance'
 %   opts.halfShaftMax_deg   static plan-view half-shaft angle limit: REPORT ONLY
@@ -195,8 +196,8 @@ if isfield(S, 'enginePose')
     zl = @(x) za + (zb - za) * (x - xa) / max(xb - xa, 1);
     if getfield_or(opts, 'fast', false), EP = [S.engine.box(1, [1 2 1 2])', zeros(4, 1), S.engine.box(3, [1 1 2 2])']; else, EP = partGeometry(S, 'engine'); end
     if ~isempty(EP)
-        sel = EP(:, 1) >= xa & EP(:, 1) <= xb; m = Inf; if any(sel), m = min(EP(sel, 3) - zl(EP(sel, 1))); end
-        rows = add(rows, 'Engine above the T 7.3.1 skid line (MH base -> rear post bottom)', 'FS T 7.3.1', m, 0, '>=', 0, 'pack', ...
+        sel = EP(:, 1) >= xa & EP(:, 1) <= xb; mSk = Inf; if any(sel), mSk = min(EP(sel, 3) - zl(EP(sel, 1))); end
+        rows = add(rows, 'Engine above the T 7.3.1 skid line (MH base -> rear post bottom)', 'FS T 7.3.1', mSk, 0, '>=', getfield_or(getfield_or(opts, 'margin', struct()), 'skid', 0), 'pack', ...
             'below it the car needs a skid structure (team choice: none)');
     end
 end
@@ -242,7 +243,7 @@ if ~isempty(EG)
         rI = cell2mat(arrayfun(@(e) e.r * ones(size(e.P, 1), 1), in_', 'UniformOutput', false));
         xT = S.mh.topSurf(1); zT = S.mh.topSurf(2); zSheet = zT - 2.48 * (PI(:, 1) - xT);  % MR002F plan sheet: 1131 / 1000 / 869 at X 1500 / 1550 / 1600
         rows = add(rows, 'Intake envelope (STOPGAP) under the CV 1.3.1 surface (MH top -> tyres)', 'FS CV 1.3.1', ...
-            min(zSheet(PI(:, 1) > xT) - (PI(PI(:, 1) > xT, 3) + rI(PI(:, 1) > xT))), 0, '>=', 0, 'gate', 'centreline section of the surface, MR002F plan values');
+            min(zSheet(PI(:, 1) > xT) - (PI(PI(:, 1) > xT, 3) + rI(PI(:, 1) > xT))), 0, '>=', getfield_or(getfield_or(opts, 'margin', struct()), 'intakeSheet', 0), 'gate', 'centreline section of the surface, MR002F plan values');
     end
     under = EG(:, 1) >= S.mhX(S.sisLoZ) - r & EG(:, 1) <= S.mhX(S.sisLoZ) + r;
     if any(under)
