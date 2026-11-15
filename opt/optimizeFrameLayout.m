@@ -126,6 +126,25 @@ for s = 1:size(starts, 1)
         warning('optimizeFrameLayout:start', 'start %d failed: %s', s, ME.message);
     end
 end
+% 16 Nov 2026: the search runs the FAST rule layer (no CAD-surface rows: engine / component clearances to the tubes);
+% when the full layer rejects its pick, polish from there with the full layer (a short patternsearch), so the result
+% is feasible under the same rules the stage gate checks (surface 3 picked an engine-to-harness-bar clearance of
+% 9.3 mm < 15 that only the full layer sees)
+if getfield_or(rOpts, 'fast', false) && getfield_or(opts, 'repairFull', true)
+    rFull = rOpts; rFull.fast = false; rSave = rOpts; rOpts = rFull;
+    [~, gF] = evalX(toX(best.u));
+    if any(gF > 1e-3)
+        poR = optimoptions(po, 'MaxFunctionEvaluations', getfield_or(opts, 'repairEvals', 800), 'InitialMeshSize', 0.05);
+        try
+            [uR, JR] = patternsearch(@objP, best.u, [], [], [], [], zeros(1, nS + nF + nA), ones(1, nS + nF + nA), [], poR);
+            [~, gR] = evalX(toX(uR));
+            if all(gR <= 1e-3) || JR < best.J, best = struct('J', JR, 'u', uR, 'feas', all(gR <= 1e-3)); end
+        catch ME
+            warning('optimizeFrameLayout:repair', 'full-rules repair failed: %s', ME.message);
+        end
+    end
+    rOpts = rSave;
+end
 xb = toX(best.u); [Jb, gb, info] = evalX(xb);
 R.setupX = xb(nS+nF+1:end);   % the surface's extra free variables (MR005-F: track front / rear) at the optimum
 if getfield_or(rOpts, 'fast', false)                    % MR005: the search ran the fast rule layer - the pick gets the full one
