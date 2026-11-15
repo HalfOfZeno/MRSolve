@@ -35,11 +35,11 @@ elseif isfield(ap, 'rearWing')
     [ClA, CdA] = aeroMap(setfield(ap, 'map', struct('enabled', false)), 0, 0);   % constants + the wing angle %#ok<SFLD>
     CL_eff = ClA / ap.A; CD_eff = CdA / ap.A;
 else
-    CL_eff = ap.CL;
+    CL_eff = ap.CL * getfield_or(ap, 'cfdFactor', 1);   % 15 Nov 2026: CFD-to-track factor (aeroMap applies it on the other paths)
     CD_eff = ap.CD;
 end
 if isfield(ap, 'pitch_sensitivity_CL_per_g') && ap.pitch_sensitivity_CL_per_g ~= 0
-    CL_eff = ap.CL .* (1 + ap.pitch_sensitivity_CL_per_g .* ax ./ g);
+    CL_eff = ap.CL .* getfield_or(ap, 'cfdFactor', 1) .* (1 + ap.pitch_sensitivity_CL_per_g .* ax ./ g);
 end
 if isfield(ap, 'pitch_sensitivity_CD_per_g') && ap.pitch_sensitivity_CD_per_g ~= 0
     CD_eff = ap.CD .* (1 + ap.pitch_sensitivity_CD_per_g .* ax ./ g);

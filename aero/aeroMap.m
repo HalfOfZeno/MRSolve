@@ -13,8 +13,13 @@ function [ClA, CdA, cop] = aeroMap(ap, hF_mm, hR_mm)
 %   and size depend on the undertray); aeroMapExample(ap) builds a typical
 %   one to see what the machinery does. Replace with CFD / wind-tunnel data.
 ClA0 = ap.CL * ap.A; CdA0 = ap.CD * ap.A; cop0 = ap.CoP_front_frac;
+% 15 Nov 2026 (deviation ledger L-S5-flatMap): a map labelled flat (map.source 'flat ...') IS the constants, as this
+% header says - the default flat map was frozen at the 2.2 / 1.0 / 0.45 placeholders while the car's CL / CD / CoP
+% moved on (MR002F: ClA 5.447), so every non-scoring analysis ran on the placeholders. A flat map now returns the
+% constants. (Scoring always ran on the constants: aeroConfig switches the map off.)
+isFlat = isfield(ap, 'map') && isstruct(ap.map) && isfield(ap.map, 'source') && startsWith(lower(char(ap.map.source)), 'flat');
 sz = size(hF_mm + hR_mm);   %#ok<ELARLOG> common (broadcast) size of the two ride-height inputs
-if isfield(ap, 'map') && isstruct(ap.map) && getfield_or(ap.map, 'enabled', true) && numel(ap.map.hF_mm) > 1 && numel(ap.map.hR_mm) > 1
+if ~isFlat && isfield(ap, 'map') && isstruct(ap.map) && getfield_or(ap.map, 'enabled', true) && numel(ap.map.hF_mm) > 1 && numel(ap.map.hR_mm) > 1
     mp = ap.map;
     hF = min(max(hF_mm, min(mp.hF_mm)), max(mp.hF_mm)); hR = min(max(hR_mm, min(mp.hR_mm)), max(mp.hR_mm));
     hF = hF .* ones(sz); hR = hR .* ones(sz);
@@ -31,5 +36,10 @@ if isfield(ap, 'rearWing') && isstruct(ap.rearWing)
     CdA = CdA + getfield_or(rw, 'dCdA_per_deg', 0) * da;
     cop = cop + getfield_or(rw, 'dCoP_per_deg', 0) * da;
 end
+% 15 Nov 2026 (L-S5-cfdFactor): CFD-to-track correlation factor on the DOWNFORCE (ap.cfdFactor, default 1 = the raw
+% CFD / map value). Published FS correlation is 9-35 % optimistic on downforce; no CdA correlation error is published,
+% so drag is not scaled (Research/FS_aero_ranges_and_novel_concepts.md). The factor's distribution for robustness runs
+% is ap.cfdFactorUncertainty.
+ClA = ClA * getfield_or(ap, 'cfdFactor', 1);
 ClA = max(ClA, 0); CdA = max(CdA, 0); cop = min(max(cop, 0.05), 0.95);
 end
