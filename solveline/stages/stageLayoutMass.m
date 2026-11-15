@@ -30,6 +30,9 @@ function out = stageLayoutMass(spec, in, rc)
 %   .search    optimize: optimizeFrameLayout options merged over the defaults (nStarts 8, maxEvals 4000, wIzz 0.15)
 %   .ctx       optimize: the context of the direct re-score (default 'FS2027_ctx_v2c')
 %   .direct    optimize: re-score the proposal directly (default true; false for dry runs)
+%   .surfaceFit optimize: 'times' (default: one GP per event / course time, scored by fsScoreTimes) | 'points'
+%   .refineCop optimize: choose the aero balance of the reference AND the proposal by a direct golden-section search
+%              (default true; ~8-10 scores each)
 %   .cv        CV joint limits (fields override the defaults): .articulationMax_deg (gate, default 12),
 %              .articulationReport_deg (reported margin, default car.chassis.cvMaxAngle_deg = 22), .plungeMax_mm (gate,
 %              +/- about static, default 12), .travel_mm [rebound jounce] wheel travel swept (default
@@ -143,13 +146,33 @@ L = load(f); ok = [L.R.ok]';
 X = L.X(ok, :); Y = [L.R(ok).uncapped]'; lo = L.lo; hi = L.hi;
 rc.progress(0.05, sprintf('GP surface on %d samples (%s)', nnz(ok), strjoin(L.names, ', ')));
 code = @(x) 2 * (x - lo) ./ (hi - lo) - 1;
-G = gpSurrogate(code(X), Y);
 hold = [];
-if isfield(L, 'isHold') && any(L.isHold(ok))
-    h = L.isHold(ok); Gf = gpSurrogate(code(X(~h, :)), Y(~h));
-    e = Y(h) - gpSurrogate(Gf, code(X(h, :))); hold = struct('n', nnz(h), 'rms_pts', sqrt(mean(e .^ 2)), 'max_pts', max(abs(e)));
+Rk = L.R(ok);
+useTimes = strcmp(in.surfaceFit, 'times') && isfield(Rk, 'times') && all(arrayfun(@(r) isstruct(r.times), Rk));
+if useTimes
+    % 16 Nov 2026: fit the EVENT TIMES (one GP per accel / skidpad / course time) and score the predicted times with
+    % fsScoreTimes - the times are smooth in the layout inputs, the points carry the scoring formula's kinks and caps
+    % (the points GP on s6_surface2 had LOO 12 pts and put the CoP axis at 0.33; stageMonteCarlo fits times for the
+    % same reason)
+    t1 = Rk(1).times; nA = numel(t1.autocross_s); nE = numel(t1.endurance_s);
+    Tm = cell2mat(arrayfun(@(r) [r.times.accel_s, r.times.skidpad_s, r.times.autocross_s(:)', r.times.endurance_s(:)'], Rk, 'UniformOutput', false));
+    G = gpSurrogate(code(X), Tm);
+    toTimes = @(t) struct('accel_s', t(1), 'skidpad_s', t(2), 'autocross_s', t(3:2 + nA), 'endurance_s', t(3 + nA:2 + nA + nE));
+    ptsOf = @(t) scoreTotal(toTimes(t), in.ctx);
+    looPts = arrayfun(@(i) ptsOf(Tm(i, :) - G.loo(i, :)), (1:size(Tm, 1))');
+    G.rmsLoo = sqrt(mean((looPts - Y) .^ 2));                % in POINTS, comparable with the points fit
+    RS = struct('lo', lo, 'hi', hi, 'names', {L.names}, 'predict', @(x) predictPts(G, code(x), ptsOf));
+    fitText = sprintf('times GP (%d responses), points LOO rms %.2f', size(Tm, 2), G.rmsLoo);
+else
+    G = gpSurrogate(code(X), Y);
+    if isfield(L, 'isHold') && any(L.isHold(ok))
+        h = L.isHold(ok); Gf = gpSurrogate(code(X(~h, :)), Y(~h));
+        e = Y(h) - gpSurrogate(Gf, code(X(h, :))); hold = struct('n', nnz(h), 'rms_pts', sqrt(mean(e .^ 2)), 'max_pts', max(abs(e)));
+    end
+    RS = struct('lo', lo, 'hi', hi, 'names', {L.names}, 'predict', @(x) gpSurrogate(G, code(x)));
+    fitText = sprintf('points GP, LOO rms %.2f', G.rmsLoo);
 end
-RS = struct('lo', lo, 'hi', hi, 'names', {L.names}, 'predict', @(x) gpSurrogate(G, code(x)));
+rc.progress(0.1, fitText);
 cv = cvLimits(car, in.cv);
 so = struct('configs', {{'full'}}, 'nStarts', 8, 'maxEvals', 4000, 'wIzz', 0.15, 'rules', struct('fast', true), ...
     'cv', cv, 'cvCar', car, 'base', B, 'refSetupX', car.aero.CoP_front_frac);
@@ -162,16 +185,28 @@ carOut.aero.CoP_front_frac = cop;
 carOut.chassis.stations = R.v;
 rc.progress(0.8, 'direct fsScoreCar of the proposal');
 rc.checkCancel();
+copRef = car.aero.CoP_front_frac; copScan = struct('ref', [], 'out', []);
+if in.direct && in.refineCop
+    % 16 Nov 2026: the aero balance is chosen DIRECTLY (golden section on fsScoreCar, CoP in [0.33 0.51]) for both
+    % the reference and the proposal - the surface's CoP axis is the least trustworthy (a 46-point adaptive surface
+    % put it at 0.33 where the direct scan finds ~0.47), and a fair layout comparison gives both cars their best CoP
+    rc.progress(0.82, 'direct aero-balance refinement (reference)');
+    [copRef, copScan.ref] = bestCop(car, in.ctx);
+    rc.progress(0.9, 'direct aero-balance refinement (proposal)');
+    [cop, copScan.out] = bestCop(carOut, in.ctx); carOut.aero.CoP_front_frac = cop;
+end
 if in.direct
-    S0 = fsScoreCar(car, in.ctx, 'qss'); S1 = fsScoreCar(carOut, in.ctx, 'qss');
+    cr = car; cr.aero.CoP_front_frac = copRef;
+    S0 = fsScoreCar(cr, in.ctx, 'qss'); S1 = fsScoreCar(carOut, in.ctx, 'qss');
 else                                            % dry runs / tests: no direct re-score
     nanS = struct('pointsUncapped', struct('total', NaN), 'pointsCapped', struct('total', NaN), 'bars', [NaN NaN]);
     S0 = nanS; S1 = nanS;
 end
 P = massProperties(aeroConfig(carOut, 'full', struct('cop', cop)));
-opt = struct('surface', struct('file', f, 'nSamples', nnz(ok), 'rmsLoo_pts', G.rmsLoo, 'holdOut', hold, ...
+opt = struct('surface', struct('file', f, 'nSamples', nnz(ok), 'rmsLoo_pts', G.rmsLoo, 'holdOut', hold, 'fit', fitText, ...
         'lo', lo, 'hi', hi, 'names', {L.names}), ...
-    'search', rmfield(so, intersect(fieldnames(so), {'cvCar', 'base'})), 'predictedRef_pts', R.ref.pred.full, 'v', R.v, 'feasible', R.feasible, ...
+    'search', rmfield(so, intersect(fieldnames(so), {'cvCar', 'base'})), 'predictedRef_pts', R.ref.pred.full, ...
+    'copRef', copRef, 'copScan', copScan, 'surfaceCop', R.setupX(1), 'car', carOut, 'v', R.v, 'feasible', R.feasible, ...
     'cop', cop, 'predicted_pts', R.pred.full, 'lines', {R.lines}, 'moves', R.moves, ...
     'direct', struct('ctx', in.ctx.name, 'before', struct('uncapped', S0.pointsUncapped.total, 'capped', S0.pointsCapped.total, ...
         'bars', S0.bars), 'after', struct('uncapped', S1.pointsUncapped.total, 'capped', S1.pointsCapped.total, 'bars', S1.bars)), ...
@@ -179,6 +214,26 @@ opt = struct('surface', struct('file', f, 'nSamples', nnz(ok), 'rmsLoo_pts', G.r
     'K_NmPerDeg', carOut.chassis.torsionalStiffness_NmPerDeg, 'wheelbase_m', carOut.geometry.wheelbase_m, ...
     'note', ['proposal only: a child spec (Revisions stage) carries it; the rear corner is TRANSLATED with the wheelbase, ' ...
         'its hardpoints are re-solved by the corner stage (Step 7)']);
+end
+
+function v = scoreTotal(t, ctx)
+R = fsScoreTimes(t, ctx, false); v = R.totalUncapped;
+end
+
+function p = predictPts(G, Z, ptsOf)
+T = gpSurrogate(G, Z); p = zeros(size(T, 1), 1);
+for i = 1:size(T, 1), p(i) = ptsOf(T(i, :)); end
+end
+
+function [cop, scan] = bestCop(c, ctx)
+% golden-section search of the uncapped points over the front aero share (fsScoreCar, bars re-optimised each time)
+scan = zeros(0, 2);
+    function J = f(x)
+        cc = c; cc.aero.CoP_front_frac = x; S = fsScoreCar(cc, ctx, 'qss'); J = -S.pointsUncapped.total;
+        scan(end + 1, :) = [x, -J];
+    end
+[cop, ~] = fminbnd(@f, 0.33, 0.51, optimset('TolX', 0.01));
+[~, i] = max(scan(:, 2)); cop = scan(i, 1);
 end
 
 function cv = cvLimits(car, given)
@@ -209,7 +264,7 @@ def.name = 'layoutMass';
 def.deps = {'fn:buildCar', 'fn:frameStations', 'fn:optimizeFrameLayout', 'fn:gpSurrogate', 'fn:fsScoreCar', 'fn:frameLayoutApply', 'fn:frameBaseMR002E', 'fn:checkFrameRules', 'fn:frameTorsionFE', ...
     'fn:massProperties', 'fn:unsprungModel', 'fn:aeroConfig', 'fn:halfShaftSweep', 'car', 'chassis', 'mass', 'rules', 'structure', 'util'};
 def.needs = {};                                % Step 5 'car' stage: {'car'}
-def.options = {'mode', 'configs', 'rules', 'cv', 'surfaceFile', 'search', 'ctx', 'direct'};
+def.options = {'mode', 'configs', 'rules', 'cv', 'surfaceFile', 'search', 'ctx', 'direct', 'refineCop', 'surfaceFit'};
 def.inputs = @inputs;
 def.gate = @gate;
 def.summary = @summary;
@@ -231,6 +286,8 @@ in.cv = getfield_or(sopts, 'cv', []);
 in.surfaceFile = char(getfield_or(sopts, 'surfaceFile', fullfile(rc.codeRoot, 'tests', 'results', 's6_surface.mat')));
 in.search = getfield_or(sopts, 'search', struct());
 in.direct = logical(getfield_or(sopts, 'direct', true));
+in.refineCop = logical(getfield_or(sopts, 'refineCop', true));
+in.surfaceFit = lower(char(getfield_or(sopts, 'surfaceFit', 'times')));
 in.ctx = [];
 if strcmp(in.mode, 'optimize')
     cx = getfield_or(sopts, 'ctx', 'FS2027_ctx_v2c');
@@ -244,7 +301,8 @@ end
 if ~isempty(in.cv) && ~(isstruct(in.cv) && isscalar(in.cv))
     error('MRSolve:layoutMass:cv', 'stageOpts.layoutMass.cv must be a struct (articulationMax_deg, plungeMax_mm, travel_mm).');
 end
-key = struct('mode', in.mode, 'configs', {in.configs}, 'rules', in.rules, 'cv', in.cv, 'search', in.search, 'direct', in.direct);
+key = struct('mode', in.mode, 'configs', {in.configs}, 'rules', in.rules, 'cv', in.cv, 'search', in.search, 'direct', in.direct, ...
+    'refineCop', in.refineCop, 'surfaceFit', in.surfaceFit);
 if strcmp(in.mode, 'optimize')
     key.surface = struct('file', in.surfaceFile, 'md5', fileMd5(in.surfaceFile)); key.ctxHash = in.ctx.hash;
 end
