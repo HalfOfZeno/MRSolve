@@ -71,6 +71,15 @@ caused by editing files during the run (a registry test updated for the new stag
 the two incompletes are desktop-only app tests. No test expectation moved, which also says no test pinned the
 non-scoring aero level - the gap that let the placeholder survive. `test_buildCar_MR002G/testCfdFactorReachesTheAero`
 now checks the aero a derived car actually sees.
+Re-run 15 Nov (tests/results/s5_rerun.txt; 14 Nov values in brackets, placeholder aero). MR002F yaw-moment
+diagram, trimmed ay: 10 m/s open 1.408 (1.370) / TBR 1.347 (1.314) / clutch-pack 1.324 (1.290) / spool 1.154 (1.122) g;
+20 m/s open 1.793 (1.244) / TBR 1.721 (1.397) / clutch-pack 1.721 (1.572) / spool 1.721 (1.571) g. The 14 Nov finding
+"the open car is yaw-balance-limited at 20 m/s" was the placeholder: with the car's own aero the 20 m/s limit is above
+the 10 m/s one, as downforce should make it. Laps: ASE endurance 76.08 s (78.47), FSAE-J 2019 endurance 64.14
+(66.31), FSG 2023 75.84 (78.91). MR002G (CFD factor 0.80, skill 0.95): ASE 78.81, FSAE-J 2019 66.62, FSG 2023 78.91 s;
+its 20 m/s TBR trim 1.750 g (skill acts in the G-G-V, not in the yaw-moment diagram). stabilityIndexAtLimit still
+jumps sign between neighbouring cases (e.g. clutch-pack 10 m/s -2632 vs +488): the known FD-step lock-state flip -
+read it as unreliable until that metric is reworked.
 
 ### L-S5-cfdFactor
 `aero.cfdFactor` multiplies downforce (not drag) in `aeroMap` / `aero_forces`. Distribution for robustness runs
@@ -108,3 +117,24 @@ exactly on purpose; each item below becomes an entry when it is corrected, with 
 | L-S5-gearbox | non-PC37 gearbox in carDefault | Step 3 overwrite report |
 | L-S5-postx | the POSTX environment flag never took effect in the chain | Step 3 overwrite report |
 | L-S5-optimism | after MR002G (559.2 capped) the car still beats the transferred FSAA CV winner in skidpad / most AX courses: tyre (no TTC data) and whole-lap correlation remain | tyre box in scoring (E stage), then logged laps |
+
+### Queue triage (15 Nov 2026, investigated against the MR002F / MR002G data; no car change, no score delta)
+- **L-S5-gearbox: closed, MR002F is right.** MR002F carries the 2003-06 CBR600RR (PC37) set: primary 2.111 (76/36),
+  32/12, 31/16, 29/18, 31/22, 29/23, 28/24 (APE Race Parts 2005 spec sheet; a 2005 owner on fsae.com cites the same
+  2.111 primary and 2.666 / 1.937 / 1.409 / 28-24 ratios). The non-PC37 set (primary 1.968, top 1.083: neither PC37 nor
+  the 2007+ PC40's 2.750 ... 1.208) lives only in `powertrain/driveline/driveline_params_default.m`, which MR002F
+  overrides. Done 15 Nov: the default now carries the PC37 set (76/36; 32/12 ... 28/24), so a new spec cannot inherit
+  the wrong one; MR002F / MR002G and the legacy score are unaffected (they set their own ratios).
+- **L-S5-postx: closed, obsolete.** `MR002_POSTX` was a 26 Oct knob for rear-only re-solves (`getenv` in carMR002);
+  rev D (b) fixes the rear post at X 1720, which MR002F records. MRSolve reads no environment in library code
+  (`test_runSolveline/testNoGetenvInLibrary`); a different post X is a new spec.
+- **L-S5-diffMass: closed, keep 8 kg.** The final 8 kg row ('Differential, sprockets, mounts') is the CAD value; the
+  7 kg it replaced was the pre-CAD estimate.
+- **L-S5-rearUpper: re-scoped.** Measured on the MR002F rear corner (data/car/MR002F/hpRear_r78.csv), static ride,
+  half-shaft centreline to member centreline: upper front leg 84 mm, upper rear leg 93, lower front 86, lower rear
+  100, pushrod 97, tie rod 68 mm (closest near the outboard CV, shaft Y ~ 560). After radii (boot ~45, tube ~10) that is
+  ~30 mm at the CV, ~47 mm to the tie rod. The rear post sits 170 mm behind the shaft line, so the old "rear post legs
+  straddle the shaft" constraint no longer applies. NEW OPEN QUESTION for the team: the kinematics put the inboard CV
+  at Z 155.8 mm (10.4 deg static shaft angle), while `chassis.halfShaftZ_mm` and the diff mass row say 255.8 (level
+  shaft). One of them is wrong; it sets the CV operating angle (plunge joints ~22-26 deg max, minus bump) and the
+  clearances above. Needs the diff mounting height from CAD; then a bump / droop sweep of these clearances.

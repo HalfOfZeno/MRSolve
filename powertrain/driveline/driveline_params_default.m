@@ -7,9 +7,12 @@ function dl = driveline_params_default()
 
 dl = struct();
 
-dl.primary_reduction = 1.968;   % 81/41 (stock gear-driven primary)
+dl.primary_reduction = 76/36;   % 2.111, PC37 gear primary (APE Race Parts 2005 CBR600RR sheet; MR002F uses the same).
+                                % 15 Nov 2026: was 1.968 (81/41), not a PC37 value - ledger queue triage, L-S5-gearbox
 
-dl.gear_ratios = [2.750, 2.000, 1.632, 1.381, 1.208, 1.083]; % 1st..6th, stock CBR600RR
+dl.gear_ratios = [32/12, 31/16, 29/18, 31/22, 29/23, 28/24]; % 1st..6th, PC37 (2.667 1.938 1.611 1.409 1.261 1.167)
+% was [2.750 2.000 1.632 1.381 1.208 1.083] until 15 Nov 2026: neither PC37 nor the 2007+ PC40 set (2.750 2.000
+% 1.666 1.444 1.304 1.208); specs that set their own ratios (MR002F, MR002G) are unaffected
 
 dl.final_drive = 4.00;   % chain final drive (stock ~2.687; teams typically go
                           % LONGER than stock because FSAE wheels (~9-10" loaded

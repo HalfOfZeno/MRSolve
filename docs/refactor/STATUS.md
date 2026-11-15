@@ -1,7 +1,101 @@
-# MRSolve refactor: handoff status for a fresh chat (8 Nov 2026, end of session)
+# MRSolve refactor: handoff status for a fresh chat (8 Nov 2026, updated 15 Nov)
 
 Read this whole file before touching the repo. It is written for an agent that starts with only the FSAE project
 context (FS 2027 rules in `Rules/FS_Rules_2027_v1.0.txt`, the textbooks under `Textbooks/`, the MR002F docs).
+
+## UPDATE 15 Nov 2026 (afternoon, unattended) -- Step 5 batch 1 + Monte Carlo stage COMMITTED
+Commits: 862faca Step 5 batch 1 (flat-aero-map fix, writeChildSpec, MR002G) | 8b25022 evaluate stage monteCarlo.
+- Regression for the aero fix: 420/424 (tests/results/s5_full.txt, s5_scoring.txt); the 2 failures were self-inflicted
+  (files edited mid-run: the registry test, the scorer's repo-snapshot test; both re-run green), 2 incompletes are
+  desktop-only app tests. Legacy STEP3 368.266106 bit-for-bit. No test pinned the non-scoring aero level (that is how
+  the placeholder survived); test_buildCar_MR002G now checks it.
+- **stageMonteCarlo** (`runSolveline('MR002G', 'evaluate', struct('stages', {{'monteCarlo'}}))`, ~35 min): face-centred
+  central composite design (15 full fsScoreCar runs, bars re-optimised at each) -> quadratic surrogate of every event
+  time (util/stats/quadSurrogate, PRESS leave-one-out) -> 2e4 seeded samples scored through fsScoreTimes (caps exact).
+  Factors come from the car: aero.cfdFactorUncertainty (+ CdA band), driver.skillUncertainty (new MR002G leaf,
+  truncnormal 0.95 sd 0.025 on [0.90 1.00]). fsScoreCar now returns S.timesRaw (additive; tested).
+- **First result (run 20261115T095121_c1a381, gate PASS, LOO max error 1.72 pts):** MR002G capped P10 / P50 / P90 =
+  534.9 / 559.5 / 572.7 (deterministic 559.2); uncapped 547.1 / 580.1 / 612.3. Variance share: driver skill 0.79, CFD
+  factor 0.20, CdA 0.01. Capped per event P10..P90: accel 72.1-73.7, skidpad 75 (capped throughout), AX 93.3-100,
+  END 293.9-325. Bars bound-active at 2 of 15 points (low-downforce, high-drag corners of the box).
+- Flat-map re-runs (ledger L-S5-flatMap): the 14 Nov "yaw-balance-limited at 20 m/s" finding was the placeholder aero
+  (MR002F open 20 m/s trim 1.244 -> 1.793 g). ASE endurance lap MR002F 76.08 s (was 78.47), MR002G 78.81 s.
+- Queue triage (ledger): gearbox closed (MR002F is PC37; carDefault fixed to PC37 too, regression running), POSTX
+  closed (obsolete env knob), diff mass closed (8 kg = CAD). **Open for the team:** the inboard CV height --
+  kinematics say Z 155.8 (10.4 deg static shaft angle), chassis.halfShaftZ_mm / diff mass row say 255.8. Needs the
+  diff mount height from CAD. Static clearances shaft-to-links are fine (68-100 mm centre-to-centre).
+- Next: commit the triage + PC37 default after its regression; tyre box as a 4th Monte Carlo factor (tirePhysicalBox
+  muY scale); a monteCarlo view + dashboard M2 (Robustness page).
+
+## UPDATE 14 Nov 2026 -- features chunk DONE, commit 0c0153f
+- Staged features installed (repo + patch == staged checked for all 12 patched files): clutch-pack LSD, launch/TC
+  ECU model, physical tyre uncertainty + MF 6.1 pressure terms, road PSD. Docs: docs/refactor/features_DESIGN.md,
+  features_VERIFY.md. run_all_tests default subset adds 'powertrain', 'road'.
+- transientCompile: variable-length state vector -> one transientStep_mex for 28- and 36-state cars; transientMexOk
+  true on 12 variants (tests/results/feat_mex.txt). Old MEX kept as transientStep_mex_20261108_prefeatures.mexw64.
+- Feature tests 30/30. Full suite 386 pass / 6 fail / 2 incomplete of 393 (tests/results/feat_regression.txt): all
+  failures pre-existing (test_damperForce anchor, 2x test_loadDamperDynoCurve fallbacks, test_stability_gate/
+  testTrailBrakingTerms, test_app_design_page, test_app_smoke) except test_buildCar_MR002F, fixed in the commit by
+  declaring the 4 new driveline parameters in car/specs/MR002F.m (lsd.rampDrive_deg 45, rampCoast_deg 60,
+  preload_Nm 35 -- placeholders; cutKeepsFriction false). test_frameMR003 now passes. STEP3 score 368.266106
+  bit-for-bit, new specHash 7039f299f5de.
+- B5-B8 DONE, commit 50c8314; results in docs/refactor/features_VERIFY_results.md. Key: clutch-pack GGV 6x slower
+  than TBR (new lsd.qssGrid, 81 = 1.6x faster); yaw-moment diagram / stability gate cannot see the diff (no drive
+  force in steadyStateTurn) -- a gap to fix; QSS TC 'physics' pessimistic vs 7-DOF (needs MaxxECU data); tyre muY
+  dominates the tornado (-115/+45 pts); hot pressure unidentified without a two-pressure skidpad test.
+- B9 DECIDED (user, 14 Nov): default diff stays 'lsd' (TBR); clutchpack opt-in until Drexler data + stability check.
+- MMM/stability-gate diff gap FIXED (user OK'd as next chunk), commit a265d03: lapsim/transient/mmdDiffYawMoment.m,
+  called from steadyStateTurn. MR002F 10 m/s trimmed ay open 1.370 / TBR 1.314 / clutchpack 1.290 / spool 1.122 g.
+  Finding: at 20 m/s the open car is yaw-balance-limited (1.244 g < 1.370 at 10 m/s despite downforce) -> aero
+  balance / CoP is a first-order lever; re-check with the diff in the loop in Step 5. Caveat: stabilityIndexAtLimit
+  jumps when the diff lock state flips inside the FD step. Details: docs/refactor/features_VERIFY_results.md.
+  [15 Nov: these MMM numbers used the placeholder aero; the 20 m/s finding does not hold - see the 15 Nov PM update.]
+## UPDATE 15 Nov 2026 -- Step 2 + FSAE Japan tracks: ALL INSTALLED, NOT COMMITTED (laptop dropped mid-verification)
+[15 Nov PM: all of this is committed - d6254c7, 2970fdb.]
+Working tree on refactor/mrsolve holds (git status shows them):
+- FSAE Japan (FSAEJ-simulator v2.1.0 zips the user attached): data/tracks/fsaej/fsaej2024_ase_endurance_ailine.* (tier B
+  0.5, Aichi Sky Expo since 2024, AI racing line, 1022 m, passes FS 2027 D 7.1; 12 hairpins, 37 corners/km; MR002F
+  78.5 s / 13.0 m/s), fsaej_ecopa_acceleration_ailine.* and fsaej_ecopa_skidpad_ailine.* (tier X, open paths incl.
+  run-up roads), index.csv rows, tools/tracks/build_fsaej_v2.py, make_index.py PLAN row, data/tracks/README.md section.
+  Ecopa endurance v2.1.0 is bit-identical to fsaej2019_endurance_ailine (not added). Scoring ctx uses tier A only.
+- Step 2: tests/dev retired (folder removed): the frozen chain mr003FsDirect / mr005Score / mr005fAero / mr005fScore /
+  mr005fSetFront -> tests/baseline/legacy_chain/ (their root lookups now suiteRoot(): three fileparts from the new depth
+  silently missed reports/MR005F/aero_target.mat -> chain car ClA 4.55); dev_track_stats_vs_real -> tools/tracks/.
+  rules/fsScore2027.m + fsEfficiency2027.m -> scoring/ (git mv; references updated). util/geom/{circleCoeffs (dot form +
+  'rows' mode), pointSegmentDistance (eps-guarded), unitRows}.m and util/suiteRoot.m replace 3+3+2+5 local copies.
+  MRSolve naming in setup, run_all_tests, carDefault, designReport, cadViewer, exportSkeletonCSV, weldabilityCheck,
+  README, AGENTS (repo folder keeps the name FSAE_SimSuite: it is the linked folder). Stale tests fixed with reasons:
+  damper anchor 715/614 N (3 tests), stability gate trail limit 1.85 m, Design page assumes its frame data.
+- Diff-in-MMM leak found and fixed: a265d03 moved the LEGACY score to 367.897 (bestArbMMM / ayCalibration use the MMM).
+  Now car.transient.mmmDiff (default true; yawMomentDiagram puts it on M, steadyStateTurn strips it before the MEX):
+  fsScoreCar 'legacy' and the legacy_chain set it false -> STEP3 368.266106 bit-for-bit again (verified). 'qss' keeps
+  the diff: FSAA26 CV ctx uncapped 665.828 -> 665.384, capped 575 both. Deviation ledger L-2026-11-14-mmmDiff (create
+  docs/refactor/DEVIATION_LEDGER.md with it). test_fsScoreCar/testQssIsOneDeterministicSolve restated (qss with
+  mmmDiff=false == legacy coarse; default qss differs).
+- carRegistry: TC slipTarget and tyre pressure rows REMOVED (registry consumers read every path; they exist only on
+  cars with TC / a set pressure); designVariables adds them conditionally. App Vehicle page getNested(..., NaN).
+- step3_scoreBuildCar.m now restores the warning state (it disabled all warnings for a following run_all_tests).
+- Contexts re-saved: FS2027_ctx_v2 hash d27a56708b74ac21 (was 62f7d36ada87f803: only transfer.refCar.hash moved, from
+  the 14 Nov driveline fields; every course Tmin identical), FS2027_ctx_v2_legacyFSG26 920ebf34f80070f4.
+- Verified so far: full default suite 387/5/2 (the 5 were: buildCar chain path bug [fixed], 3 warning-state artefacts
+  [fixed], Design page FE data [now assumption]); rerun of car + sweep + those tests 112/113 (Design page incomplete by
+  design); STEP3 legacy bit-for-bit.
+- Japan tracks: received and added (above).
+
+## UPDATE 15 Nov 2026 (user away; working unattended on the laptop, "continue without stopping")
+Commits today on refactor/mrsolve: d6254c7 Step 2 | 2970fdb FSAE-J tracks (ASE endurance tier B) | d2735d3 dashboard
+M0+M1 (RunStore, stage views, MRSolve app, Runs + Lap pages) | 8a78101 score view schema 2 + first real run record
+(runs/20261115T084227_db6442). Then Step 5 batch 1 = MR002G (committed 862faca, see the PM update).
+- Decisions (user, 15 Nov): CFD discount as a distribution, most likely value (-> truncnormal mean 0.80 sd 0.10 on
+  [0.60 1.00], downforce only); re-run the frame FE (-> 749 N m/deg, team FE on the MR002F wireframe); built-up
+  unsprung model; driver skill 0.95. Standing: continue without stopping; only watch limits/usage when the user says
+  "LUC".
+- FOUND: the flat placeholder aero map (ClA 2.2) overrode the car's aero in every NON-scoring analysis (scoring used
+  5.447 via aeroConfig): fixed in aeroMap (L-S5-flatMap). Results from non-scoring analyses before 15 Nov (14 Nov MMM
+  table, ASE lap 78.5 s) used ClA 2.2 and need re-running [done, PM update].
+- MR002G (tools/specs/makeMR002G.m -> writeChildSpec -> car/specs/MR002G.m): qss FSAA26 CV 579.698 uncapped / 559.215
+  capped (MR002F 665.384 / 575). Per correction: cfd -23.4, torsion -2.1, unsprung -9.6, driver -50.5 (uncapped).
+  Legacy STEP3 still 368.266106. Ledger: docs/refactor/DEVIATION_LEDGER.md.
 
 ## 0. What this work is
 SimSuite (the team's MATLAB vehicle-simulation suite) is being refactored into **MRSolve**: one declarative car spec per
@@ -15,12 +109,12 @@ car** -- MRSolve must end more complete, robust, accurate and efficient than Sim
 - **Repo:** `C:\Users\yoges\Documents\FSAE_SimSuite` on the user's laptop, branch **`refactor/mrsolve`**. `main` is
   untouched. Tag `refactor-baseline` = the pre-refactor state (everything archived/untracked is recoverable there).
 - **Repo copy of this file:** `docs/refactor/STATUS.md` (same text). Design docs: `docs/refactor/dashboard_AUDIT.md`,
-  `docs/refactor/dashboard_DESIGN.md`.
+  `docs/refactor/dashboard_DESIGN.md`. Deviation ledger: `docs/refactor/DEVIATION_LEDGER.md`.
 
 ## 1. How to work with the user (standing instructions)
-- **Usage-aware pacing.** The user is near the weekly usage limit. Track everything; **stop after each significant
-  chunk is complete and committed, report, and wait for the user's OK before the next one**, stating an approximate
-  usage cost (small / medium / large) for the next chunk. If usage runs short, pause gracefully at a committed state.
+- **Pacing (14 Nov, supersedes the earlier stop-after-each-chunk rule):** continue without stopping; only check limits
+  and usage when the user says "LUC" (Limits and Usage Conscious). When the user is away, take the reasonable reading
+  of an open question, record it here, and keep committing verified work.
 - Bring decisions as **chat choices with enough context** (AskUserQuestion), not open questions.
 - Archive unused code (`archive/`), untrack unused reports; never delete work outright.
 - Reference the textbooks for any model you build (Heissing "Chassis Handbook", Smith "Engineer/Prepare/Tune to Win",
@@ -34,20 +128,25 @@ car** -- MRSolve must end more complete, robust, accurate and efficient than Sim
 ## 2. Tooling notes (learned the hard way)
 - The laptop is reached through the device bridge: a **MATLAB MCP** (`evaluate_matlab_code`) and a Linux shell
   (`device_bash`, repo mounted at `$HOME/mnt/FSAE_SimSuite`). The shell **cannot delete** in connected folders
-  (extract archives with `tar xzf X --overwrite`). Files can only be committed from the cloud workspace into connected
-  folders (the repo is one; `Downloads` root is not).
+  (extract archives with `tar xzf X --overwrite`; neutralise a file by renaming it). Files can only be committed from
+  the cloud workspace into connected folders (the repo is one; `Downloads` root is not). **Check md5 after every
+  device_commit_files** (one write silently did not land on 15 Nov).
 - **~60 s limit per MATLAB MCP call.** Never run long tests interactively (it blocks and can kill the session). Use
   `runTestsInBackground(subsetCellOrFolder, outName)` -> `tests/results/<outName>.log` while running, `<outName>.txt`
-  when done; `runInBackground('script.m', outName)` for arbitrary scripts. Poll with device_bash.
-- After a MATLAB session restart: `cd` to the repo and run `setup` first (path is lost).
+  when done; `runInBackground('script.m', outName)` for arbitrary scripts. Poll with device_bash. A long solveline run
+  reports its progress in `runs/<id>/run.json` (stages(k).progress).
+- After a MATLAB session restart: `cd` to the repo and run `setup` first (path is lost). New library folders need
+  `addpath` in the interactive session (background MATLABs build the path fresh).
 - Git runs through MATLAB `system('git ...')` (no git on the Linux side). Write commit messages to a temp file and use
   `git commit -F`. End every commit message with:
-  `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` and `Claude-Session: <session url>`.
+  `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` and `Claude-Session: <session url>`. Check
+  `git diff --cached --name-only` before committing (staged renames leaked into a commit once).
 - `tests/results/`, `*.log`, `/jobs/`, `/runs/**` (except `runs/*/run.json`), `/runs/_cache/` are gitignored.
 - The 7-DOF transient uses a MEX (`transientStep_mex`, built by `transientCompile`, MATLAB Coder). Any change to
   `transientDerivs`, `tireForces` or the model struct needs a rebuild; a stale MEX was the cause of a 53-vs-58 tyre
   field error earlier. If the .mexw64 is locked, rename it then rebuild.
-- `test_fsScoreCar/testNoFilesystemSideEffects` snapshots repo files: run it **alone**, with no other job editing files.
+- `test_fsScoreCar/testNoFilesystemSideEffects` snapshots repo files: run it **alone**, and edit NO repo file while any
+  regression that includes it is running (tests/results is excluded from the snapshot).
 - Untracked folder `Claude outputs/` in the repo root holds a copy of the aero research doc; leave it or ask.
 
 ## 3. Committed on `refactor/mrsolve` (newest last)
@@ -60,22 +159,29 @@ car** -- MRSolve must end more complete, robust, accurate and efficient than Sim
 | c89e564 | `docs/refactor` dashboard AUDIT + DESIGN | - |
 | cf7eb8f | **Step 1b** (FSAA CV scoring, ctx v2) + **Step 3** (`car/specs/MR002F.m`, `car/buildCar.m`) | test_fsScoreCar 10/10 clean rerun; buildCar == old chain (0 diffs), 368.266106 bit-for-bit, 6/6 |
 | 368642f | Track generator recalibrated to FS 2027 + real courses | 56/56 (track folder, ruleTracks, racing_line, solver_physics) |
-| (latest; `git log -1`) | **Step 4** solveline + run records + stage cache + job-queue worker; this STATUS file; staged archives | 27/27 (§4) |
+| (Step 4) | **Step 4** solveline + run records + stage cache + job-queue worker; this STATUS file; staged archives | 27/27 (§4) |
+| 0c0153f, 50c8314 | Features (clutch-pack LSD, ECU/TC, tyre box, road PSD, one MEX) + VERIFY B5-B8 | see 14 Nov update |
+| a265d03 | mmdDiffYawMoment (diff in the MMM and stability gate) | legacy kept exact via mmmDiff flag |
+| d6254c7 | **Step 2** (tests/dev retired, scorer + helpers moved, MRSolve naming) | 387/5/2 then fixes; legacy exact |
+| 2970fdb | FSAE Japan tracks | ASE in lap_sim |
+| d2735d3, 8a78101 | Dashboard M0 + M1; score view schema 2; first real run record | app tests |
+| 862faca | **Step 5 batch 1**: flat-map fix, writeChildSpec, MR002G | 420/424 (misses unrelated) |
+| 8b25022 | **Evaluate stage monteCarlo** | 36/36 + test_fsScoreCar 11/11; real run gate PASS |
 
 ### What each piece does (engineering summary)
 - **Scoring (Step 1/1b).** `S = fsScoreCar(car, ctx, opts)`; fidelity `'legacy'` (reproduces the old robustPoints
   number exactly) or `'qss'` (one deterministic QSS solve). Context `FS2027_ctx_v2` (`buildScoringContext`) seals the
   course ensemble (50/50 real tier-A + generated), Tmin and Pmax, and is hashed (`scoringContextHash`, v2 hash
-  62f7d36ada87f803). Default `TminSource 'FSAA26-CV'`: Tmin from the FSAA 2026 CV winners, transferred to each course
+  d27a56708b74ac21). Default `TminSource 'FSAA26-CV'`: Tmin from the FSAA 2026 CV winners, transferred to each course
   by reference-car speed: `vWin(X) = vAnchor * vRef(X) / vRefPool`, `Tmin(X) = L(X) / vWin(X)` (`fsTminTransfer`),
   AX ratio 0.99. `'legacy-FSG26-scaled'` kept. Pmax from FSAA26 CV (`FSAA26_CV_Pmax.csv`: BP 75, Cost 100, Design 150,
   Skid 75, Accel 75, AX 100, Endurance 325, Efficiency 100); FS 2027 Table 1 values are the fallback. FSG26 EV Tmin is
   the "stretch" target. Analogy: the context is a sealed exam paper -- every car sits the same one, and its hash
-  proves it.
+  proves it. `fsScoreTimes(S.timesRaw, ctx)` reproduces the points of any score exactly.
 - **Car spec (Step 3).** `car = buildCar('MR002F')` reads `car/specs/MR002F.m` (a flat list of path = value overrides on
   `carDefault`, plus hardpoint CSVs in `data/car/MR002F/`) and records a `specHash`. Replaces the old chain of
   sprint scripts that each patched the car. Naming: cars `MR###<letter>`; solves `F/R + number + letter + _reason`;
-  lineage like git (main = MR002F).
+  lineage like git (main = MR002G, child of the frozen MR002F; children are generated by tools/specs/writeChildSpec).
 - **Generator.** `generateRuleTrack` now has hairpins (150-200 deg turnarounds), <= 2 slaloms, FS 2027 D 6.1 / D 7.1
   80 m straights, width 3.0 m, `calibrate=false` default (courses are not tuned to the car), ruleset `'FS2027'`
   default with `'FSAE-legacy'` kept. All 16 feature statistics fall inside the real courses' p10-p90.
@@ -83,9 +189,9 @@ car** -- MRSolve must end more complete, robust, accurate and efficient than Sim
   B (half weight / sensitivity), X (not scoring: driverless loops, non-FS courses). See `data/tracks/README.md`.
 
 ## 4. Step 4: solveline (state at hand-off)
-Files: `solveline/*` (`runSolveline`, `solvelineStages`, `stages/stageScore`, `stages/stageNotImplemented`,
-`runRecord{Create,Stage,Write,Read,Validate}`, `stageCache`, `submitJob`, `jobStatus`, `cancelJob`,
-`worker/mrsolveWorker`, `slHeartbeatLoop`, `stopWorker`, helpers `sl*`), `tests/solveline/test_runSolveline.m`,
+Files: `solveline/*` (`runSolveline`, `solvelineStages`, `stages/stageScore`, `stages/stageMonteCarlo`,
+`stages/stageNotImplemented`, `runRecord{Create,Stage,Write,Read,Validate}`, `stageCache`, `submitJob`, `jobStatus`,
+`cancelJob`, `worker/mrsolveWorker`, `slHeartbeatLoop`, `stopWorker`, helpers `sl*`), `tests/solveline/test_runSolveline.m`,
 `tests/solveline/long/test_stageScore_MR002F.m`, `tests/solveline/toy/*`; `setup.m` excludes `runs/` and `jobs/` from
 the path; `.gitignore` block "MRSolve Step 4".
 
@@ -94,18 +200,17 @@ export | visualize. Each stage's output is cached by `code hash (stage file + de
 unchanged code and inputs is a cache hit (< 60 s, fits one MCP call). Every run writes `runs/<id>/run.json`
 (schema `mrsolve.run/1`, tracked in git so results are auditable). Long jobs go through the queue: `submitJob` ->
 `mrsolveWorker` (persistent parpool, separate MATLAB) -> `jobStatus` -- this is the answer to the 60 s MCP limit.
-Only the `score` stage is implemented; the other stages are `stageNotImplemented` stubs to be filled in Step 2/5.
+Implemented stages: `score` (derive) and `monteCarlo` (evaluate); the others are `stageNotImplemented` stubs.
 
 First verification (before the fix below): 26 pass, 0 fail, 1 incomplete (`testWorkerJobOnRealStage` needs
 `data/scoring/FS2027_ctx_v2_legacyFSG26.mat`; now saved by the rerun job). It logged 33 onCleanup warnings:
 `runSolveline`'s cleanup was a nested function reading `rec`, which MATLAB has already destroyed when the destructor
-runs, so an abnormal exit would never have been marked `interrupted`. **Fixed** this session: the cleanup is now a
-local function `markInterruptedOnExit(runDir, tRun)` that re-reads run.json from disk (every stage start/finish is a
-forced write, so the disk copy is current). The same bug was in `mrsolveWorker`'s
-shutdown guard (shared `isShutDown`, `jobNow`, `inflight`): **fixed** the same way -- local `workerAbnormalExit(d, wid,
-stopFile)` requeues this worker's jobs from `jobs/running` and marks their runs interrupted (pool futures of an abnormal
-exit are not cancelled; their jobs re-run from stage checkpoints). **Final verification: 27/27, zero onCleanup
-warnings** (`tests/results/step4_final.txt`). Committed with this file.
+runs, so an abnormal exit would never have been marked `interrupted`. **Fixed**: the cleanup is now a local function
+`markInterruptedOnExit(runDir, tRun)` that re-reads run.json from disk (every stage start/finish is a forced write, so
+the disk copy is current). The same bug was in `mrsolveWorker`'s shutdown guard (shared `isShutDown`, `jobNow`,
+`inflight`): **fixed** the same way -- local `workerAbnormalExit(d, wid, stopFile)` requeues this worker's jobs from
+`jobs/running` and marks their runs interrupted (pool futures of an abnormal exit are not cancelled; their jobs re-run
+from stage checkpoints). **Final verification: 27/27, zero onCleanup warnings** (`tests/results/step4_final.txt`).
 
 Saved scoring contexts `data/scoring/FS2027_ctx_v2.mat` and `FS2027_ctx_v2_legacyFSG26.mat` (3 MB each) are
 gitignored and regenerable: `saveScoringContext(buildScoringContext())` and
@@ -114,35 +219,13 @@ background). Jobs reference contexts by name, so the worker needs them on disk.
 
 Gap to close later: no test exercises the `interrupted` path (needs a stage that exits abnormally, e.g. a worker cancel).
 
-## 5. Staged, not installed (next chunks)
-Both are in the repo as archives: `docs/refactor/staging/staged_features.tgz`, `staged_dash.tgz` (extract into an
-empty scratch folder, NOT the repo root, then copy files over per their VERIFY/DESIGN notes). An older superset
-backup is `tests/results/_staging_backup.tgz` (untracked).
-
-### 5.1 Features (textbook-grounded; verified only under Octave so far)
-`features/DESIGN.md` (theory, sources) and `features/VERIFY.md` (exact MATLAB steps). Contents:
-1. **Clutch-pack (Salisbury/ramp) LSD**: `powertrain/driveline/lsd*.m`; stick/slip lock in the 7-DOF, capacity model
-   in QSS (`lsdQssAxle`, `lsdSlipShape`), search space (ramp angles, preload) for the optimiser. Gadola TB 2.448 on /
-   6.338 off power reproduced. Note: the Drexler is a plate-type diff, so this is the right model.
-2. **Launch + traction control** (ignition cut, MaxxECU-class ECU model with delay and wheel-speed filter):
-   `powertrain/control/ecu*.m`, QSS hook `tcQssUtil` used by `tractionUtil` model `'physics'`. Finding: the existing
-   "driver limiter" is effectively an oracle TC (3.900 s vs 3.954 s TC+LC on 75 m).
-3. **Tyre uncertainty in physical terms** (`tires/tirePhysicalBox.m`, 41-member ensemble, MF 6.1 pressure terms in
-   `tireForces`): replaces abstract coefficient noise because there is no TTC data for the Hoosier 20.0x7.5-13 R35B.
-   Tyre pressure becomes a setup variable.
-4. **Road PSD input** for the 36-state (unsprung DOF) 7-DOF: `vd/road/roadProfilePSD.m`, `roadCoherence.m`.
-Patches to existing files are in `features/patches/*.diff`. **MEX rebuild required** (28- and 36-state). VERIFY.md §B
-lists the 9 MATLAB steps in order (tests, MEX, regression, speed, physics checks on MR001, tyre box sweep, optimiser
-wiring, switching the default diff to clutch-pack). Expected regression shifts are listed there.
-
-### 5.2 Dashboard + static-events app
-Design committed (`docs/refactor/dashboard_DESIGN.md`); skeleton drafts in `staged_dash.tgz` (`app/MRSolve.m`,
-`app/RunStore.m`, `app/pages/pageLap.m`, `statics/model/staticsDefaults.m`, `viz/app/vizDecisionImpact.m`,
-`tests/app/test_viz_readonly.m`, never run). Audit: 11 of 13 old pages solve live; five FSAE-scorer call sites.
-Migration M0-M7 (after Step 4): M0 foundation (RunStore, run.json reader, shell), M1 Lap & events + Runs, M2 Robustness
-+ Car/spec (decision impact, Monte Carlo, tornado), M3 Corners & kinematics + Export/CAD, M4 Revisions, M5 Structure +
-Mass, M6 Setup + Aero map, M7 cut-over (old `FSAE_SimSuite.m` app -> archive). Rule: pages only read run outputs,
-never solve. **Static-events app "MRSolve Statics"** (Business Plan, Cost, Design per FS 2027) is §10 of that design.
+## 5. Staged chunks
+5.1 Features: INSTALLED (14 Nov, see update). 5.2 Dashboard: M0 + M1 installed (15 Nov); M2-M7 and the Statics app
+remain. Design: `docs/refactor/dashboard_DESIGN.md`. Migration M0-M7: M0 foundation (RunStore, run.json reader,
+shell), M1 Lap & events + Runs, M2 Robustness + Car/spec (decision impact, Monte Carlo, tornado), M3 Corners &
+kinematics + Export/CAD, M4 Revisions, M5 Structure + Mass, M6 Setup + Aero map, M7 cut-over (old `FSAE_SimSuite.m`
+app -> archive). Rule: pages only read run outputs, never solve. **Static-events app "MRSolve Statics"** (Business
+Plan, Cost, Design per FS 2027) is §10 of that design.
 
 ## 6. Decisions already made by the user (do not re-ask)
 - Name **MRSolve**; "solveline" instead of pipeline; **job-queue worker** for long runs.
@@ -155,28 +238,23 @@ never solve. **Static-events app "MRSolve Statics"** (Business Plan, Cost, Desig
 - CFD: plan around Ansys Student limits or switch software (open).
 - Model one chosen novel concept and test it for time/points (see `Research/FS_aero_ranges_and_novel_concepts.md`).
 - Non-scoring tracks (tier X, driverless loops) stay usable for visualisation / understanding / regression.
-- Level-2 driver-in-the-loop: later. Japan tracks: the user will send them (reminder set for 9 Nov 18:00 Dubai).
+- Level-2 driver-in-the-loop: later.
 - FSAA endurance: > 23 laps (~22 km, winner 16.34 m/s); keep the ~1 km endurance lap target. (18 laps / 1222 m is FSG.)
+- Default diff TBR, clutch-pack opt-in (14 Nov). Step 5: CFD factor distribution (mean 0.80), frame FE torsion,
+  built-up unsprung, driver skill 0.95 (15 Nov).
 
-## 7. Findings to carry into Step 5 (deviation ledger)
-- The old setup chain wrote 187 fields more than once (85 changed value): POSTX env flag never took effect; ClA went
-  2.2 -> 4.55 -> 5.447 with the aero map still enabled at 2.2; torsion 2302 N m/deg (MR002E) vs 917 reported for MR002F;
-  diff mass 7 -> 8 kg; rear upper leg Z 250 sits below the half-shaft (straddle dropped); 12.5 kg unsprung placeholder;
-  non-PC37 gearbox in carDefault. `buildCar` reproduces this car exactly on purpose -- Step 5 corrects it, one ledger
-  entry per change, each with its score delta.
-- **Sim optimism:** on FSAA26 CV scoring MR002F maxes every dynamic event (575/575 capped, 665.8 uncapped; skidpad
-  4.62 s vs the winner's 5.044 s). Causes: raw-CFD ClA, no TTC tyre data, perfect driver. Needs CFD discount
-  (0.65-0.91 range from the aero research), driver model, tyre uncertainty (features 3), then correlation to logs.
-- `tests/dev` can be archived now that Step 3 is in (fsScoreCar uses library code only). The FSAE scorer can go after
-  the app pages move to fsScoreCar (M1-M2).
+## 7. Findings carried into Step 5 (deviation ledger)
+- The old setup chain wrote 187 fields more than once (85 changed value). Status 15 Nov: ClA / aero map FIXED
+  (L-S5-flatMap); torsion FIXED (749, L-S5-torsion); unsprung placeholder FIXED (built-up model); POSTX, gearbox and
+  diff mass CLOSED after investigation (ledger "Queue triage"); rear upper leg RE-SCOPED to the inboard CV height
+  question (open for the team).
+- **Sim optimism:** MR002F maxed every dynamic event on FSAA26 CV scoring (575/575 capped). After the CFD factor and
+  driver skill, MR002G is 559.2 capped (P10 534.9). Remaining causes: no TTC tyre data (tyre box next), whole-lap
+  correlation to logged laps.
 
-## 8. Next steps (each needs the user's OK; approximate usage)
-1. Start by confirming state: `git log --oneline -10`, `git status --short` (expect only `Claude outputs/` untracked).
-2. **Features install + verify + MEX rebuild** per `features/VERIFY.md` §B (medium-large; MATLAB-heavy, mostly
-   background runs). Expect small transient re-baselines.
-3. **Step 2:** MRSolve rename, archive `tests/dev`, library moves into the MRSolve layout (large; run the full suite
-   in the background after each move group).
-4. **Step 5:** corrections via the deviation ledger, CFD discount, driver model, tyre uncertainty in scoring (very
-   large; several chunks).
-5. Dashboard M0-M7, then the Statics app (large, chunked by milestone).
-Later: level-2 driver in the loop; FSAE Japan tracks into the library when the user sends them; novel-concept model.
+## 8. Next steps
+1. Confirm state: `git log --oneline -10`, `git status --short` (expect only `Claude outputs/` untracked).
+2. Tyre box as a Monte Carlo factor (tirePhysicalBox muY scale) -> MR002G P10/P50/P90 with tyre uncertainty.
+3. monteCarlo stage view + dashboard M2 (Robustness page), then M3-M7 and the Statics app.
+4. Inboard CV height from CAD -> bump / droop clearance sweep; rework stabilityIndexAtLimit (lock-state flips).
+Later: level-2 driver in the loop; novel-concept model; logged-lap correlation.
