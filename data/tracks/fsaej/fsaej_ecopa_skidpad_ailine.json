@@ -1,0 +1,124 @@
+{
+ "name": "ECOPA FSAEJ Skidpad - sim AI line",
+ "event": "FSAE-J (Ecopa) skidpad area",
+ "year": 2019,
+ "discipline": "other",
+ "closed": false,
+ "length_m": 907.743,
+ "source": "https://github.com/JSAE-ARCHIVES/FSAEJ-simulator/releases/tag/v2.1.0 (FSAEJ_Skidpad/ai/fast_lane.ai)",
+ "licence": "no LICENSE file in the repo (JSAE-ARCHIVES, Assetto Corsa mods) - attribution only, internal use",
+ "extraction_method": "Assetto Corsa fast_lane.ai binary parse -> (x,-z) plan view -> smoothing spline (noise 0.05 m) -> 1 m nodes (open path)",
+ "validation": {
+  "ai_version": 7,
+  "n_points": 476,
+  "ai_cumulative_length_m": 822.4700927734375,
+  "ui_track_json": {
+   "name": "ECOPA FSAEJ Skidpad",
+   "description": "Official FSAEJ Skidpad/Acceleration",
+   "tags": [
+    "parking",
+    "FSAE",
+    "circuit",
+    "original",
+    "Japan"
+   ],
+   "geotags": [
+    "lat",
+    "lon"
+   ],
+   "country": "Japan",
+   "city": "Fukuroi",
+   "length": "",
+   "width": "4",
+   "pitboxes": "1",
+   "run": ""
+  },
+  "signed_area_m2_(x,-z)": 4481.35267796923,
+  "elevation_range_m": 0.005578204989433289,
+  "ai_speed_range_mps": [
+   0.00020607652550097555,
+   15.438603401184082
+  ],
+  "direction_consistent": null,
+  "fit_rms_m": 0.07481443182433457,
+  "recon_rms_m": 2.9692808187376416,
+  "closure": null
+ },
+ "confidence": "M",
+ "units_conversion": "none (AC units are metres)",
+ "notes": "AI RACING LINE recorded in the simulator (not the cone centreline): racing-line curvature is lower than centreline curvature, so the speed proxy is biased high. ui_track.json: length , width 4 m. Includes the run-up / return roads: visualisation only (tier X).",
+ "fs2027_rule_check": {
+  "straight_max_80m": {
+   "value_m": 80.97706190191187,
+   "pass": false
+  },
+  "min_turn_outside_dia_9m": {
+   "value_m": 8.999999999982654,
+   "assumed_width_m": 3.0,
+   "pass": true
+  },
+  "width_min_3m": {
+   "value_m": null,
+   "pass": null,
+   "note": "width unknown for this source"
+  },
+  "slalom_spacing": {
+   "band_m": [
+    9.0,
+    15.0
+   ],
+   "value_m": null,
+   "pass": null,
+   "note": "no slalom detected",
+   "in_all_checked_pass": false
+  },
+  "lap_about_1km": {
+   "value_m": 907.742866752296,
+   "pass": true,
+   "note": "+-30 % of 1 km"
+  },
+  "all_checked_pass": false
+ },
+ "rule_check_note": "not an FS course: rule check informational only",
+ "stats": {
+  "length_m": 907.7429,
+  "closed": false,
+  "pct_straight": 55.837,
+  "pct_corner": 44.163,
+  "n_corners": 17,
+  "n_corner_runs_all": 17,
+  "n_hairpins": 9,
+  "corners_per_km": 18.7278,
+  "R_min_apex_m": 3.0,
+  "R_p10_m": 3.0,
+  "R_p50_m": 4.0476,
+  "R_p90_m": 16.8498,
+  "turn_abs_p50_deg": 146.2943,
+  "turn_abs_p90_deg": 261.0689,
+  "n_corners_ex_slalom": 17,
+  "corners_ex_slalom_per_km": 18.7278,
+  "n_tight_R_le_7p5": 12,
+  "tight_R_le_7p5_per_km": 13.2196,
+  "total_abs_turn_deg_per_km": 3014.1787,
+  "longest_straight_m": 80.9771,
+  "n_straights_ge10m": 13,
+  "straight_p50_m": 25.9926,
+  "straight_p90_m": 78.5777,
+  "n_slaloms": 0,
+  "slalom_cones_total": 0,
+  "slalom_spacing_mean_m": null,
+  "slalom_spacing_min_m": null,
+  "slalom_spacing_max_m": null,
+  "dkds_rms_1pm2": 0.0385,
+  "dkds_p90_1pm2": 0.0292,
+  "dkds_p99_1pm2": 0.1875,
+  "vavg_proxyA_mps": 18.8136,
+  "vavg_proxyB_mps": 14.3542,
+  "lap_proxyB_s": 63.239,
+  "vmax_proxyB_mps": 30.0,
+  "vmin_proxyB_mps": 4.2015
+ },
+ "csv_columns": "s_m (node distance), kappa_1pm (signed curvature, + = left, segment-average i->i+1), x_m, y_m (reconstructed plan view), kappa_raw_1pm (before closure correction, closed tracks only)",
+ "variant": "racing_line_open",
+ "excluded": false
+}

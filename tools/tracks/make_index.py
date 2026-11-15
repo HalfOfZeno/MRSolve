@@ -19,6 +19,7 @@ PLAN = {
     'fsc2011_endurance': ('B', 0.5, 'endurance'),                   # confidence L (discipline assumed)
     'fsg2006_autocross': ('B', 0.5, 'autocross'),                   # sub-3 m pinch points in the source, 0.53 km
     'fsaej2019_endurance_ailine': ('B', 0.5, 'endurance'),          # racing line, not centreline
+    'fsaej2024_ase_endurance_ailine': ('B', 0.5, 'endurance'),      # 15 Nov 2026: Aichi Sky Expo (FSAE-J since 2024), racing line
 }
 
 

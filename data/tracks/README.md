@@ -16,6 +16,15 @@ Parsers and the Python port of generateRuleTrack used for the comparison: tools/
   fsg2006_autocross, fsaej2019 (racing line).
 - X (not for scoring): FSD driverless test loops, non-FS courses, the unusable 2019 Michigan AX file.
 
+## FSAE Japan (added 15 Nov 2026, tools/tracks/build_fsaej_v2.py, FSAEJ-simulator v2.1.0)
+- fsaej2024_ase_endurance_ailine (tier B, 0.5): Aichi Sky Expo, the FSAE-J venue since 2024. AI racing line, 1022 m,
+  passes every checked FS 2027 D 7.1 limit (57 m longest straight, 10.7 m outside turning diameter at 3 m width,
+  2 slaloms 8.8-10.8 m); very tight: 12 hairpins, 37 corners/km, 82 % of the lap in corners; proxy 13.6 m/s.
+- Ecopa endurance in v2.1.0 is bit-identical to fsaej2019_endurance_ailine (not added twice).
+- fsaej_ecopa_acceleration_ailine / fsaej_ecopa_skidpad_ailine (tier X): the AI lines include the run-up and return
+  roads (open paths, 1.46 / 0.91 km) - visualisation only; scored acceleration / skidpad use the rule geometry.
+- The AI side distances (0-100 m) run to the car-park walls, not cones: no width information.
+
 ## Validation
 - OLTra format reverse-engineered (.NET header; three int32 N + float64 blocks: length, radius (0 = straight),
   direction (+1 = left)); matches stored statistics to 1e-6 where present; metres.

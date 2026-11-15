@@ -1,0 +1,138 @@
+{
+ "name": "Aichi Sky Expo - FSAE Endurance - sim AI line",
+ "event": "Formula SAE Japan (Aichi Sky Expo, Tokoname)",
+ "year": 2024,
+ "discipline": "endurance",
+ "closed": true,
+ "length_m": 1022.404,
+ "source": "https://github.com/JSAE-ARCHIVES/FSAEJ-simulator/releases/tag/v2.1.0 (ASE_Endurance/ai/fast_lane.ai)",
+ "licence": "no LICENSE file in the repo (JSAE-ARCHIVES, Assetto Corsa mods) - attribution only, internal use",
+ "extraction_method": "Assetto Corsa fast_lane.ai binary parse -> (x,-z) plan view -> smoothing spline (noise 0.05 m) -> 1 m nodes -> closure correction",
+ "validation": {
+  "ai_version": 7,
+  "n_points": 676,
+  "ai_cumulative_length_m": 1021.8554077148438,
+  "ui_track_json": {
+   "name": "Aichi Sky Expo - FSAE Endurance",
+   "description": "The course for the Formula SAE Japan, which was moved from the Ecopa Stadium in Fukuroi City, Shizuoka Prefecture, in 2024.",
+   "tags": [
+    "parking",
+    "original",
+    "test"
+   ],
+   "geotags": [
+    "35\u00b0 29' 15.4176\" N",
+    "139\u00b0 20' 29.1912\" E"
+   ],
+   "country": "Japan",
+   "city": "Tokoname, Aichi",
+   "length": "1050m",
+   "width": "5m",
+   "pitboxes": "1",
+   "run": "",
+   "year": 2024,
+   "author": "null",
+   "url": null,
+   "version": "1.0.0(Beta)"
+  },
+  "signed_area_m2_(x,-z)": 13914.503546885619,
+  "elevation_range_m": 0.9864692687988281,
+  "ai_speed_range_mps": [
+   7.534835338592529,
+   24.716245651245117
+  ],
+  "direction_consistent": null,
+  "fit_rms_m": 0.08147826496208906,
+  "recon_rms_m": 0.13023272713736717,
+  "closure": {
+   "raw_gap_m": 0.04055146553701928,
+   "raw_turn_deg": 359.9999999999999,
+   "raw_heading_error_deg": -1.0177774980683254e-13,
+   "corr_rms_1pm": 1.2706303685145636e-06,
+   "corr_max_1pm": 2.28167797838158e-06,
+   "corr_equiv_radius_m": 438273.94114103314,
+   "final_gap_m": 9.49534295680507e-06,
+   "final_heading_error_deg": 9.15999748261493e-13
+  }
+ },
+ "confidence": "M",
+ "units_conversion": "none (AC units are metres)",
+ "notes": "AI RACING LINE recorded in the simulator (not the cone centreline): racing-line curvature is lower than centreline curvature, so the speed proxy is biased high. ui_track.json: length 1050m, width 5m m. FSAE-J moved from Ecopa to the Aichi Sky Expo in 2024; mod v1.0.0(Beta), year 2024.",
+ "fs2027_rule_check": {
+  "straight_max_80m": {
+   "value_m": 57.02254242062855,
+   "pass": true
+  },
+  "min_turn_outside_dia_9m": {
+   "value_m": 10.656825252943172,
+   "assumed_width_m": 3.0,
+   "pass": true
+  },
+  "width_min_3m": {
+   "value_m": null,
+   "pass": null,
+   "note": "width unknown for this source"
+  },
+  "slalom_spacing": {
+   "band_m": [
+    9.0,
+    15.0
+   ],
+   "value_m": [
+    8.786977761183689,
+    10.788508428098293
+   ],
+   "pass": true,
+   "note": "apex-to-apex estimate, +-0.5 m tolerance",
+   "in_all_checked_pass": false
+  },
+  "lap_about_1km": {
+   "value_m": 1022.4041816470592,
+   "pass": true,
+   "note": "+-30 % of 1 km"
+  },
+  "all_checked_pass": true
+ },
+ "rule_check_note": "built under 2024-era FSAE/FS rules (FSAE: AX straights <= 60 m, END <= 77 m, width 3.5/4.5 m) - may legitimately fail FS 2027 limits",
+ "stats": {
+  "length_m": 1022.4042,
+  "closed": true,
+  "pct_straight": 18.0039,
+  "pct_corner": 81.9961,
+  "n_corners": 38,
+  "n_corner_runs_all": 39,
+  "n_hairpins": 12,
+  "corners_per_km": 37.1673,
+  "R_min_apex_m": 3.8284,
+  "R_p10_m": 4.7954,
+  "R_p50_m": 6.2484,
+  "R_p90_m": 13.0754,
+  "turn_abs_p50_deg": 75.5057,
+  "turn_abs_p90_deg": 178.0022,
+  "n_corners_ex_slalom": 25,
+  "corners_ex_slalom_per_km": 24.4522,
+  "n_tight_R_le_7p5": 26,
+  "tight_R_le_7p5_per_km": 25.4303,
+  "total_abs_turn_deg_per_km": 3837.3181,
+  "longest_straight_m": 57.0225,
+  "n_straights_ge10m": 5,
+  "straight_p50_m": 18.0071,
+  "straight_p90_m": 41.4164,
+  "n_slaloms": 2,
+  "slalom_cones_total": 13,
+  "slalom_spacing_mean_m": 9.1392,
+  "slalom_spacing_min_m": 8.787,
+  "slalom_spacing_max_m": 10.7885,
+  "dkds_rms_1pm2": 0.0194,
+  "dkds_p90_1pm2": 0.0343,
+  "dkds_p99_1pm2": 0.0647,
+  "vavg_proxyA_mps": 16.1324,
+  "vavg_proxyB_mps": 13.5662,
+  "lap_proxyB_s": 75.3638,
+  "vmax_proxyB_mps": 29.4386,
+  "vmin_proxyB_mps": 7.7518
+ },
+ "csv_columns": "s_m (node distance), kappa_1pm (signed curvature, + = left, segment-average i->i+1), x_m, y_m (reconstructed plan view), kappa_raw_1pm (before closure correction, closed tracks only)",
+ "variant": "racing_line",
+ "excluded": false
+}

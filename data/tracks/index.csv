@@ -29,3 +29,6 @@ fsg2012_autocross,optimumlap/fsg2012_autocross.csv,FSG 2012 Autocross,2012,autoc
 fsg2012_endurance,optimumlap/fsg2012_endurance.csv,FSG 2012 Endurance,2012,endurance,True,1423.503,M,centreline,False,B,0.5,endurance,17.342
 scca2010_solo_west_other,optimumlap/scca2010_solo_west_other.csv,2010 SCCA Solo Nationals West course (non-FS),2010,other,False,1272.097,M,centreline,True,X,0.0,none,23.699
 zmax_autocross_other,optimumlap/zmax_autocross_other.csv,zMAX Autocross (non-FS),,other,False,1288.864,L,centreline,False,X,0.0,none,25.09
+fsaej2024_ase_endurance_ailine,fsaej/fsaej2024_ase_endurance_ailine.csv,Aichi Sky Expo - FSAE Endurance - sim AI line,2024,endurance,True,1022.404,M,racing_line,True,B,0.5,endurance,13.566
+fsaej_ecopa_acceleration_ailine,fsaej/fsaej_ecopa_acceleration_ailine.csv,ECOPA FSAEJ Acceleration - sim AI line,2019,other,False,1458.927,M,racing_line_open,False,X,0.0,none,23.061
+fsaej_ecopa_skidpad_ailine,fsaej/fsaej_ecopa_skidpad_ailine.csv,ECOPA FSAEJ Skidpad - sim AI line,2019,other,False,907.743,M,racing_line_open,False,X,0.0,none,14.354
