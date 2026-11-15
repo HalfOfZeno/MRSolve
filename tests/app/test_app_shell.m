@@ -66,7 +66,7 @@ function testLapPageShowsTheScoreView(tc)
 addpath(tc.TestData.trip, '-begin');
 S = RunStore(tc.TestData.root);
 [V, st] = S.view(tc.TestData.runA.runId, 'score');
-tc.verifyEqual(st, 'ok'); tc.verifyEqual(V.schema, 1);
+tc.verifyEqual(st, 'ok'); tc.verifyEqual(V.schema, 2);
 R = S.run(tc.TestData.runA.runId);
 [d, n] = fileparts(fullfile(tc.TestData.root, R.stages(1).outputsPath));
 tc.verifyTrue(isfile(fullfile(d, [n '.view.mat'])), 'runSolveline wrote the view beside the output');

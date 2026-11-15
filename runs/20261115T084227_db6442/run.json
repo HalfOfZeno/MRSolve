@@ -1,0 +1,534 @@
+{
+  "schema": "MRSolve.run/1",
+  "runId": "20261115T084227_db6442",
+  "solveline": "derive",
+  "status": "done",
+  "created": "2026-11-15T08:42:27.619Z",
+  "started": "2026-11-15T08:42:27.619Z",
+  "finished": "2026-11-15T08:44:48.798Z",
+  "wall_s": 142.1927182,
+  "attempt": 1,
+  "attempts": [],
+  "spec": {
+    "kind": "name",
+    "id": "MR002F",
+    "hash": "5dbed0991f360f5c",
+    "file": "car/specs/MR002F.m",
+    "header": {
+      "id": "MR002F",
+      "parent": "",
+      "reason": "",
+      "status": ""
+    }
+  },
+  "ctx": {
+    "name": "FS2027_ctx_v2",
+    "hash": "d27a56708b74ac21"
+  },
+  "codeVersion": {
+    "gitRev": "d2735d390ca2fbe9066b0d42c2816e3fc48fbd48",
+    "dirty": true,
+    "dirtyFiles": [
+      "?? \"Claude outputs/\""
+    ],
+    "gitError": "",
+    "codeRoot": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite"
+  },
+  "machine": {
+    "host": "yogiwindows",
+    "computer": "PCWIN64",
+    "matlab": "26.1.0.3251617 (R2026a) Update 2",
+    "release": "2026a",
+    "numCores": 6,
+    "maxCompThreads": 6,
+    "pid": 1188,
+    "physicalMemory_GB": 15.882068634033203,
+    "pool": {
+      "type": "none",
+      "numWorkers": 0
+    }
+  },
+  "job": {
+    "jobId": "",
+    "workerId": "",
+    "attempt": 0
+  },
+  "opts": {
+    "stages": [
+      "score"
+    ],
+    "stageOpts": {},
+    "root": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite",
+    "codeRoot": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite",
+    "registry": "solvelineStages",
+    "cache": "use",
+    "stopOnGateFail": true,
+    "requireGit": false,
+    "specDir": "car\\specs",
+    "cancelFile": "",
+    "pool": false
+  },
+  "stages": [
+    {
+      "name": "spec",
+      "label": "Spec (validate, hash)",
+      "planNo": "0",
+      "step": 5,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "car",
+      "label": "Car (buildCar)",
+      "planNo": "1",
+      "step": 5,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "context",
+      "label": "Context (FS 2027 ctx)",
+      "planNo": "2",
+      "step": 5,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "layoutMass",
+      "label": "Layout + mass",
+      "planNo": "3",
+      "step": 6,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "corners",
+      "label": "Corners (ranked F/R solve)",
+      "planNo": "4",
+      "step": 7,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "revisions",
+      "label": "Revisions (child runs)",
+      "planNo": "5",
+      "step": 8,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "setup",
+      "label": "Setup (springs, bars)",
+      "planNo": "6",
+      "step": 9,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "package",
+      "label": "Package (stations, frame rules)",
+      "planNo": "7",
+      "step": 10,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "loadsSizing",
+      "label": "Loads + sizing (static, fatigue)",
+      "planNo": "7b",
+      "step": 11,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "score",
+      "label": "Score (fsScoreCar)",
+      "planNo": "8",
+      "step": 4,
+      "implemented": true,
+      "selected": true,
+      "status": "done",
+      "started": "2026-11-15T08:42:28.449Z",
+      "finished": "2026-11-15T08:44:48.775Z",
+      "wall_s": 140.2781017,
+      "inputsHash": "18957d3ea70c30b7",
+      "codeHash": "f316a8ac59c6b902",
+      "codeFiles": 370,
+      "cacheKey": "fd96fb1248a84369",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "runs/_cache/score/fd96fb1248a84369.mat",
+      "gate": {
+        "pass": true,
+        "message": "scored: 665.3845 pts uncapped, 575.0000 capped (qss, FS2027_ctx_v2); sigma not available (1 seed)",
+        "metrics": {
+          "pointsUncapped": 665.38446647758917,
+          "pointsCapped": 575,
+          "sigma": null,
+          "nSeeds": 1
+        }
+      },
+      "summary": {
+        "ctx": {
+          "name": "FS2027_ctx_v2",
+          "hash": "d27a56708b74ac21"
+        },
+        "fidelity": "qss",
+        "specId": "MR002F",
+        "carHash": "6fce3ba663b8bab5",
+        "eventNames": [
+          "Acceleration",
+          "Skidpad",
+          "Autocross",
+          "Endurance"
+        ],
+        "pointsUncapped": {
+          "total": 665.38446647758917,
+          "perEvent": [
+            75.330007298677771,
+            112.70688361310982,
+            117.87772417483691,
+            359.46985139096466
+          ]
+        },
+        "pointsCapped": {
+          "total": 575,
+          "perEvent": [
+            75,
+            75,
+            99.999999999999972,
+            325
+          ],
+          "totalWithEfficiency": null
+        },
+        "times_s": [
+          3.8247967845464355,
+          4.6262779082565189,
+          67.1891253036116,
+          65.124211261422971
+        ],
+        "Tmin_s": [
+          3.831,
+          5.044,
+          null,
+          null
+        ],
+        "bars_NmPerDeg": [
+          700,
+          500
+        ],
+        "boundActive": true,
+        "scorerWarnings": [
+          "Efficiency not scored: EFmin not supplied (opts.efficiencyFile): Efficiency (D 9.4) is not scored.",
+          "bound-active score (D4): front bar 700 N m/deg sits on its box bound [0 700]",
+          "bound-active score (D4): rear bar 500 N m/deg sits on its box bound [0 500]"
+        ],
+        "timing": {
+          "buildCar_s": 1.1681867,
+          "fsScoreCar_s": 129.860907
+        }
+      },
+      "warnings": [
+        "sigma not recorded: one deterministic score (N seeds = 1); mean +/- sigma arrives with the corner solve's N seeds",
+        "anti-roll bars [700 500] N m/deg sit on a bound of the bar box [0 700;0 500] (decision D4: the optimum may lie outside it)"
+      ],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 1,
+        "message": "665.3845 pts uncapped (qss)",
+        "time": "2026-11-15T08:44:48.547Z"
+      }
+    },
+    {
+      "name": "pick",
+      "label": "Pick (best pair beyond 2 sigma)",
+      "planNo": "9",
+      "step": 12,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    }
+  ],
+  "warnings": [
+    "spec header not read: specHeader(name) is not on the path yet (Step 3); parent / reason / status left empty"
+  ],
+  "error": {
+    "identifier": "",
+    "message": "",
+    "stage": "",
+    "report": ""
+  }
+}

@@ -1,10 +1,10 @@
 function V = viewScore(out)
-%VIEWSCORE View payload of the derive stage 'score' (stageScore -> fsScoreCar), schema 1 (15 Nov 2026).
+%VIEWSCORE View payload of the derive stage 'score' (stageScore -> fsScoreCar), schema 2 (15 Nov 2026).
 %
 %   V = viewScore(out)          out = stageScore output (.specId .specHash .carHash .ctx .fidelity .S .timing)
 %
 % V (units: points, s, N m/deg)
-%   .schema 1  .stage 'score'  .specId .specHash .carHash .fidelity .ctx {name hash}  .TminSource .scoringMode
+%   .schema 2  .stage 'score'  .specId .specHash .carHash .fidelity .ctx {name hash}  .TminSource .scoringMode
 %   .events    table-ready struct, one entry per event (Acceleration Skidpad Autocross Endurance):
 %              .name .time_s .Tmin_s (NaN for per-course events: see .courses) .pointsUncapped .pointsCapped .Pmax
 %              .stretchPointsUncapped .stretchPointsCapped
@@ -19,7 +19,7 @@ function V = viewScore(out)
 %   .timing    .buildCar_s .fsScoreCar_s
 % Pure reshaping of out: no solver or scorer call (tests/app/test_viz_readonly.m checks views/ too).
 S = out.S;
-V = struct('schema', 1, 'stage', 'score', 'specId', char(out.specId), 'specHash', char(out.specHash), ...
+V = struct('schema', 2, 'stage', 'score', 'specId', char(out.specId), 'specHash', char(out.specHash), ...
     'carHash', char(out.carHash), 'fidelity', char(out.fidelity), 'ctx', out.ctx, ...
     'TminSource', char(fieldOr(S, 'TminSource', '')), 'scoringMode', char(fieldOr(S, 'scoringMode', '')));
 names = cellstr(S.eventNames);
@@ -51,14 +51,16 @@ function C = courseRows(S, ev)
 C = struct('slug', {}, 'kind', {}, 'weight', {}, 't_s', {}, 'Tmin_s', {}, 'pointsUncapped', {}, 'pointsCapped', {}, ...
     'stretchTmin_s', {}, 'stretchPointsUncapped', {});
 if ~isfield(S, 'courses') || ~isfield(S.courses, ev), return, end
-c = S.courses.(ev); n = numel(c);
-% fsScoreTimes>courseOut gives every element the event's full per-course vectors (struct() with non-cell values):
-% element k of each vector belongs to course k (a scalar per element is taken as it is)
+c = S.courses.(ev);
+% fsScoreTimes>courseOut returns ONE struct of parallel per-course fields (slug / kind: 1 x n cellstr; numbers: 1 x n),
+% verified on the real MR002F run of 15 Nov 2026; an n-element struct array (one course per element) is accepted too
+if isscalar(c) && iscell(c.slug), n = numel(c.slug); one = true; else, n = numel(c); one = false; end
 for k = 1:n
-    C(k) = struct('slug', char(fieldOr(c(k), 'slug', '')), 'kind', char(fieldOr(c(k), 'kind', '')), ...
-        'weight', pick(c(k), 'weight', k, n), 't_s', pick(c(k), 't_s', k, n), 'Tmin_s', pick(c(k), 'Tmin_s', k, n), ...
-        'pointsUncapped', pick(c(k), 'pointsUncapped', k, n), 'pointsCapped', pick(c(k), 'pointsCapped', k, n), ...
-        'stretchTmin_s', pick(c(k), 'stretchTmin_s', k, n), 'stretchPointsUncapped', pick(c(k), 'stretchPointsUncapped', k, n));
+    if one, e = c; sl = c.slug{k}; kd = c.kind{k}; else, e = c(k); sl = char(fieldOr(e, 'slug', '')); kd = char(fieldOr(e, 'kind', '')); end
+    C(k) = struct('slug', char(sl), 'kind', char(kd), ...
+        'weight', pick(e, 'weight', k, n), 't_s', pick(e, 't_s', k, n), 'Tmin_s', pick(e, 'Tmin_s', k, n), ...
+        'pointsUncapped', pick(e, 'pointsUncapped', k, n), 'pointsCapped', pick(e, 'pointsCapped', k, n), ...
+        'stretchTmin_s', pick(e, 'stretchTmin_s', k, n), 'stretchPointsUncapped', pick(e, 'stretchPointsUncapped', k, n));
 end
 end
 

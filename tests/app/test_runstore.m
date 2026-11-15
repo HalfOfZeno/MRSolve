@@ -65,10 +65,10 @@ R = S.run(r.runId);
 k = find(strcmp({R.stages.name}, 'C'));
 [d, n] = fileparts(fullfile(tc.TestData.root, R.stages(k).outputsPath));
 vf = fullfile(d, [n '.view.mat']);
-V = struct('schema', 1, 'value', 1); save(vf, 'V');
+V = struct('schema', 99, 'value', 1); save(vf, 'V');
 [V1, st] = S.view(r.runId, 'C');
 tc.verifyEqual(st, 'ok'); tc.verifyEqual(V1.value, 1);
-pause(1.1); V = struct('schema', 1, 'value', 22); save(vf, 'V');   % a changed file is re-read
+pause(1.1); V = struct('schema', 99, 'value', 22); save(vf, 'V');   % a changed file is re-read
 V2 = S.view(r.runId, 'C');
 tc.verifyEqual(V2.value, 22);
 s0 = S.stamp(r.runId); tc.verifyNotEmpty(s0);
@@ -106,7 +106,7 @@ end
 function testViewScoreReshapesWithoutSolving(tc)
 out = appShellFixture();
 V = viewScore(out);
-tc.verifyEqual(V.schema, 1);
+tc.verifyEqual(V.schema, 2);
 tc.verifyEqual({V.events.name}, {'Acceleration', 'Skidpad', 'Autocross', 'Endurance'});
 tc.verifyEqual([V.events.pointsCapped], [70 75 90 300]);
 tc.verifyEqual(V.totals.capped, 535);

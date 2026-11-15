@@ -20,7 +20,8 @@ classdef RunStore < handle
 %   [out, st] = S.output(id, stage)   the stage's cached output; st 'ok' | 'not-run' | 'missing' | 'unreadable' |
 %                                     <the stage's own status when it did not finish>
 %   [V, st] = S.view(id, stage)       the stage's view payload. Preferred: the .view.mat beside the output; a run made
-%                                     before views existed gets V built in memory from the output by stageViews (the
+%                                     before views existed, or whose view file has an older V.schema than stageViews'
+%                                     current one, gets V built in memory from the output by stageViews (the
 %                                     same function the solveline uses: a pure reshaping, never a solve). [] + st when
 %                                     there is no output or no view function for the stage ('no-view')
 %   Q = S.jobs()                      .queue .running .done .failed .cancelled (structs: jobId runId specId solveline
@@ -87,19 +88,21 @@ methods
         V = []; [st, status] = S.stageEntry(id, stageName);
         if isempty(st), return, end
         fv = viewPath(fullfile(S.root, st.outputsPath));
+        [fn, schema] = stageViews(stageName);
         if isfile(fv)
             try
                 L = S.cached(fv, @(p) load(p, 'V'));
-                V = L.V; status = 'ok'; return
+                if isfield(L.V, 'schema') && L.V.schema >= schema, V = L.V; status = 'ok'; return, end
+                % an older view schema: the view code changed since the file was written - rebuild it below
             catch
                 % a damaged view file: rebuild it in memory from the output below
             end
         end
-        fn = stageViews(stageName);
         if isempty(fn), status = 'no-view'; return, end
         [out, status] = S.output(id, stageName);
         if ~strcmp(status, 'ok'), return, end
         key = [fv '#memory'];
+        key = sprintf('%s#v%d', key, schema);
         if isKey(S.memo, key), V = S.memo(key); else, V = fn(out); S.memo(key) = V; end
         status = 'ok';
     end

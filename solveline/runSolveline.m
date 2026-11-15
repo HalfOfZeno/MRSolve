@@ -159,10 +159,10 @@ for i = 1:numel(rows)
         rec.stages(i).outputsPath = relTo(file, o.root);
         % 15 Nov 2026 (dashboard M0): the stage's view payload beside its output (<key>.view.mat, same key, so a cache
         % hit already has it). A failed view is a warning, never a stage failure: RunStore rebuilds it from the output.
-        vfn = stageViews(row.name);
+        [vfn, vSchema] = stageViews(row.name);
         if ~isempty(vfn)
             vf = viewFileFor(file);
-            if ~isfile(vf)
+            if ~isfile(vf) || viewIsStale(vf, vSchema)        % stale = written by an older view schema
                 try
                     writeView(vf, vfn(so));
                 catch vErr
@@ -586,4 +586,13 @@ end
 tmp = [f '.tmp.mat'];
 save(tmp, 'V', '-v7');
 movefile(tmp, f, 'f');
+end
+
+function tf = viewIsStale(f, schema)
+% true when the stored view has an older V.schema than the view code's current one (or cannot be read)
+try
+    L = load(f, 'V'); tf = ~isfield(L.V, 'schema') || L.V.schema < schema;
+catch
+    tf = true;
+end
 end
