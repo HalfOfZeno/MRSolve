@@ -36,9 +36,9 @@ B = getfield_or(opts, 'base', frameBaseMR002E());
 cfg = getfield_or(opts, 'configs', {'none', 'front', 'full'});
 w = getfield_or(opts, 'weights', ones(1, numel(cfg)) / numel(cfg));
 wIzz = getfield_or(opts, 'wIzz', 0.15);
-names = {'dxD', 'dzH', 'dFH', 'dMH', 'lean', 'gE', 'L', 'dd'};
-lb = getfield_or(opts, 'lb', [-300 -150 -250 -60 0 0 1525 -100]);   % search box only: the rules layer and the surface box decide (2 Nov 2026: no hand bound on the cockpit)
-ub = getfield_or(opts, 'ub', [ 100   50   60 200 9.99 250 1700 200]);
+names = {'dxD', 'dzH', 'dFH', 'dMH', 'lean', 'gE', 'L', 'dd', 'dzE', 'thE', 'dzd'};   % 16 Nov 2026: + engine height / pitch, diff height
+lb = getfield_or(opts, 'lb', [-300 -150 -250 -60 0 0 1525 -100 -60 -10 -60]);   % search box only: the rules layer and the surface box decide (2 Nov 2026: no hand bound on the cockpit)
+ub = getfield_or(opts, 'ub', [ 100   50   60 200 9.99 250 1700 200 60 10 60]);
 fx = getfield_or(opts, 'fixedVars', struct());
 for k = 1:numel(names)
     if isfield(fx, names{k}), lb(k) = fx.(names{k}); ub(k) = fx.(names{k}); end
@@ -108,7 +108,7 @@ if strcmpi(getfield_or(opts, 'Kmodel', 'fe'), 'fe')
     Kfit.r2 = 1 - sum((kk / kRef - A * Kfit.b).^2) / sum((kk / kRef - mean(kk / kRef)).^2);
 end
 x0 = [zeros(1, nS) 0.5 * ones(1, nF) (RS.lo(6:5+nA) + RS.hi(6:5+nA)) / 2];
-x0(1:nS) = min(max([0 0 0 0 B.mh.lean 0 B.L0 B.diff.x - B.L0], lb), ub);
+x0(1:nS) = min(max([0 0 0 0 B.mh.lean 0 B.L0 B.diff.x - B.L0 0 0 0], lb), ub);
 sx = getfield_or(opts, 'x0', []);                     % seed stations (struct, e.g. a previous solution) - 3 Nov 2026
 if isstruct(sx), for k = 1:nS, if isfield(sx, names{k}), x0(k) = min(max(sx.(names{k}), lb(k)), ub(k)); end, end, end
 u0 = toU(x0); u0(nS+1:nS+nF) = initFree(carRef, fvars);
@@ -173,7 +173,7 @@ for k = 1:numel(C1)
     end
 end
 R.moves = cell2table(mv, 'VariableNames', {'component', 'kg', 'x_from', 'x_to', 'y_to', 'z_from', 'z_to'});
-R.lines = {sprintf('stations: dxD %+.1f  dzH %+.1f  dFH %+.1f  dMH %+.1f  lean %.2f deg  gE %.1f  L %.1f  dd %+.1f (mm) -> FH X %.1f, MH base X %.1f, post X %.1f', xb(1:nS), info.S.fh.x, info.S.mh.x, info.S.post.x), ...
+R.lines = {sprintf('stations: dxD %+.1f  dzH %+.1f  dFH %+.1f  dMH %+.1f  lean %.2f deg  gE %.1f  L %.1f  dd %+.1f (mm); engine dz %+.1f pitch %+.2f deg, diff dz %+.1f -> FH X %.1f, MH base X %.1f, post X %.1f', xb(1:nS), info.S.fh.x, info.S.mh.x, info.S.post.x), ...
     sprintf('front %.1f %% -> %.1f %%, CG %.0f -> %.0f mm, mass %.1f -> %.1f kg, Izz %.1f -> %.1f, K %.0f -> %.0f N m/deg', ...
         100 * Pref.frontFraction, 100 * info.P.frontFraction, 1000 * Pref.cgHeight_m, 1000 * info.P.cgHeight_m, Pref.total_kg, info.P.total_kg, ...
         Pref.Izz_kgm2, info.P.Izz_kgm2, carRef.chassis.torsionalStiffness_NmPerDeg, carOut.chassis.torsionalStiffness_NmPerDeg), ...

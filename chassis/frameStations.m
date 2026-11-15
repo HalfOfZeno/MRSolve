@@ -19,6 +19,10 @@ function S = frameStations(B, v)
 %           output sprocket move together; the MR002E gap is the minimum)
 %   v.L     wheelbase, mm (V.1.2 >= 1525)
 %   v.dd    differential X behind the rear axle line, mm (- = ahead)
+%   v.dzE   engine height shift, mm (+ up)          } 16 Nov 2026 (Step 6 part 3): the engine pose. Pitch is a rotation
+%   v.thE   engine pitch, deg (+ nose up) about the } about the countershaft (output sprocket centre), so the chain
+%           countershaft                            } centre distance is kept; yaw / roll stay zero (chain plane)
+%   v.dzd   differential height shift, mm (+ up)
 %
 % Teaching note - why stations are VARIABLES here: in MR001/MR002 the hoops
 % were placed by hand, then the masses were read off the result (38.6 % front,
@@ -27,7 +31,20 @@ function S = frameStations(B, v)
 % real mass-layout levers; the rule layer says how far each may move.
 d = getfield_or(v, 'dxD', 0); dFH = getfield_or(v, 'dFH', 0); dMH = getfield_or(v, 'dMH', 0); lean = getfield_or(v, 'lean', B.mh.lean);
 gE = getfield_or(v, 'gE', 0); dz = getfield_or(v, 'dzH', 0); L = getfield_or(v, 'L', B.L0); dd = getfield_or(v, 'dd', B.diff.x - B.L0);
-S.v = struct('dxD', d, 'dzH', dz, 'dFH', dFH, 'dMH', dMH, 'lean', lean, 'gE', gE, 'L', L, 'dd', dd);
+dzE = getfield_or(v, 'dzE', 0); thE = getfield_or(v, 'thE', 0); dzd = getfield_or(v, 'dzd', 0);
+S.v = struct('dxD', d, 'dzH', dz, 'dFH', dFH, 'dMH', dMH, 'lean', lean, 'gE', gE, 'L', L, 'dd', dd, 'dzE', dzE, 'thE', thE, 'dzd', dzd);
+% engine pose FIRST (16 Nov 2026): the engine-bay derivation below (Main Hoop legs, rear rails, harness-bar height) reads
+% the posed engine; before, partGeometry was called before the X shift was set, so the bay followed the UNshifted engine
+S.engineShift = d + gE;
+pv = [B.engine.spr(1) + d + gE, B.engine.spr(3)];               % countershaft (pitch pivot), after the X shift
+S.enginePose = struct('pivot_xz', pv, 'th_deg', thE, 'dz', dzE);
+poseXZ = @(xz) [pv(1) + (xz(:, 1) - pv(1)) * cosd(thE) + (xz(:, 2) - pv(2)) * sind(thE), ...
+                pv(2) - (xz(:, 1) - pv(1)) * sind(thE) + (xz(:, 2) - pv(2)) * cosd(thE) + dzE];
+S.engine = B.engine;
+c0 = poseXZ([B.engine.com(1) + d + gE, B.engine.com(3)]); S.engine.com([1 3]) = c0;
+[bx_, bz_] = meshgrid(B.engine.box(1, :) + d + gE, B.engine.box(3, :)); bxz = poseXZ([bx_(:), bz_(:)]);
+S.engine.box(1, :) = [min(bxz(:, 1)), max(bxz(:, 1))]; S.engine.box(3, :) = [min(bxz(:, 2)), max(bxz(:, 2))];
+S.engine.spr(1) = pv(1); S.engine.spr(3) = pv(2) + dzE;
 S.L = L; S.tubeR = B.tubeR; S.sisLoZ = B.sisLoZ;
 S.ruleset = upper(getfield_or(B, 'ruleset', 'FS2027'));   % MR005: FS 2027 by default (rules/checkFrameRules, cockpitTemplates)
 % cockpit block
@@ -60,7 +77,7 @@ S.mhX = @(z) S.mh.x + (z - B.mh.baseZ) * tand(lean);
 % box, ENGBOX in MR002E_variables) + the 15 mm clearance + the tube radius, so the
 % engine drops out between the Main Hoop legs / rear rails and the harness bar
 % clears its top (2 Nov 2026, user: account for engine clearance and access)
-eHalf = max(abs(B.engine.box(2, :))); eTop = B.engine.box(3, 2); cl = getfield_or(B, 'clear_mm', 15);
+eHalf = max(abs(S.engine.box(2, :))); eTop = S.engine.box(3, 2); cl = getfield_or(B, 'clear_mm', 15);
 if ~getfield_or(B, 'deriveEngineBay', true), eHalf = -inf; eTop = -inf; end   % reproduce an as-built CAD (tests)
 S.mh.y = max(B.mh.y, eHalf + cl + B.tubeR);
 S.post = B.post; S.post.y = max(B.post.y, eHalf + cl + B.tubeR);
@@ -91,11 +108,9 @@ if getfield_or(B, 'deriveCockpit', true)
     [S.mh.topSurf, S.mh.braceAt, S.mh.topWs] = mhGeometry(S.mh, B.tubeR);
 end
 % engine block
-S.engine = B.engine; S.engine.com(1) = B.engine.com(1) + d + gE;
-S.engine.box(1, :) = B.engine.box(1, :) + d + gE; S.engine.spr(1) = B.engine.spr(1) + d + gE;
-S.engineShift = d + gE;                                 % engine block X shift vs MR002E (partGeometry placement)
+% (posed above: X shift d + gE, pitch thE about the countershaft, height dzE)
 % rear: axle, differential, post
-S.diff = B.diff; S.diff.x = L + dd;
+S.diff = B.diff; S.diff.x = L + dd; S.diff.z = B.diff.z + dzd;
 S.post.x = L + B.post.dx;
 S.rearWheelY = B.rearWheelY;
 S.frameX = [S.bh.x, S.post.x];

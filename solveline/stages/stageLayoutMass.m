@@ -122,7 +122,8 @@ end
 function [v, src] = stationsOf(car, B)
 % the spec's stations: car.chassis.stations (a later spec revision written by the optimize mode) or the CAD base, with
 % the diff X read from the car's differential row (MR002E..G: 1712 mm, 162 mm behind the rear axle)
-v = struct('dxD', 0, 'dzH', 0, 'dFH', 0, 'dMH', 0, 'lean', B.mh.lean, 'gE', 0, 'L', B.L0, 'dd', B.diff.x - B.L0);
+v = struct('dxD', 0, 'dzH', 0, 'dFH', 0, 'dMH', 0, 'lean', B.mh.lean, 'gE', 0, 'L', B.L0, 'dd', B.diff.x - B.L0, ...
+    'dzE', 0, 'thE', 0, 'dzd', 0);
 src = 'MR002E CAD base layout (chassis/frameBaseMR002E)';
 if isfield(car, 'chassis') && isfield(car.chassis, 'stations') && isstruct(car.chassis.stations)
     f = fieldnames(car.chassis.stations);

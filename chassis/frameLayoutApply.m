@@ -34,6 +34,13 @@ dz = getfield_or(v, 'dzH', 0);
 for pre = {'Driver', 'Seat, pedals'}, i = idx(pre{1}); C(i).z_mm = C(i).z_mm + dz; end
 C = mv(C, 'Engine + gearbox', v.dxD + v.gE);
 C = mv(C, 'Fuel + tank', v.dxD + v.gE / 2); C = mv(C, 'Exhaust', v.dxD + v.gE);
+% 16 Nov 2026 (Step 6 part 3): the engine pose - the engine row takes the posed CoM (pitch about the countershaft +
+% height), the exhaust rides with the engine height
+if isfield(S, 'enginePose')
+    i = idx('Engine + gearbox'); e0 = B.engine.com; e1 = S.engine.com;
+    C(i).x_mm = C(i).x_mm + (e1(1) - (e0(1) + v.dxD + v.gE)); C(i).z_mm = C(i).z_mm + (e1(3) - e0(3));
+    i = idx('Exhaust'); if ~isempty(i), C(i).z_mm = C(i).z_mm + S.enginePose.dz; end
+end
 C = mv(C, 'Rear wing', dL); C = mv(C, 'Undertray', (v.dxD + dL) / 2); C = mv(C, 'Suspension links', dL / 2);
 i = idx('Differential'); C(i).x_mm = S.diff.x; C(i).z_mm = S.diff.z;
 i = idx('Half shafts'); C(i).x_mm = v.L + v.dd / 2;

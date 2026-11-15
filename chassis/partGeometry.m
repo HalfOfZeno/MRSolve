@@ -22,6 +22,11 @@ switch which
     case 'engine'
         dX = getfield_or(S, 'engineShift', 0);
         G = [P(:, 2) + 730.0 + dX, 715.16 - P(:, 1), P(:, 3) + 425.0];
+        if isfield(S, 'enginePose')                    % 16 Nov 2026: pitch about the countershaft, then height
+            ep = S.enginePose; pv = ep.pivot_xz; c = cosd(ep.th_deg); s = sind(ep.th_deg);
+            dx = G(:, 1) - pv(1); dz = G(:, 3) - pv(2);
+            G(:, 1) = pv(1) + dx * c + dz * s; G(:, 3) = pv(2) - dx * s + dz * c + ep.dz;
+        end
     case 'diff'
         G = [S.diff.x + P(:, 2), 25.6 + P(:, 1), S.diff.z + P(:, 3)];
     otherwise

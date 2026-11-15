@@ -175,6 +175,22 @@ if sprX(2) + clr >= S.post.x - r
 end
 rows = add(rows, 'Diff output joints inside the rear rails', 'packaging', (S.post.y - r) - (abs(S.diff.y) + S.diff.half), clr, '>=', 0, 'pack', 'Drexler output flanges (DIFF_HALF)');
 rows = add(rows, 'Diff sprocket above the ground', 'packaging', S.diff.z - odR / 2, NaN, 'info', 0, 'info', 'static');
+% --- engine pose (16 Nov 2026, Step 6 part 3) ---------------------------------------------------------------------------
+if isfield(S, 'enginePose')
+    thMax = getfield_or(opts, 'enginePitchMax_deg', 10);
+    rows = add(rows, 'Engine pitch inside the oil-pickup range', 'packaging', abs(S.enginePose.th_deg), thMax, '<=', 0, 'pack', ...
+        sprintf('|pitch| <= %g deg: PLACEHOLDER until the CBR600RR wet-sump pickup limit is known', thMax));
+    % FS T 7.3.1: an engine / sump below the line from the lowest point of the main hoop to the lowest triangulated
+    % member behind it needs a skid structure - team choice: no skid, so the engine stays above the line
+    xa = S.mhX(S.sisLoZ); za = S.sisLoZ - r; xb = S.post.x; zb = S.sisLoZ - r;
+    zl = @(x) za + (zb - za) * (x - xa) / max(xb - xa, 1);
+    if getfield_or(opts, 'fast', false), EP = [S.engine.box(1, [1 2 1 2])', zeros(4, 1), S.engine.box(3, [1 1 2 2])']; else, EP = partGeometry(S, 'engine'); end
+    if ~isempty(EP)
+        sel = EP(:, 1) >= xa & EP(:, 1) <= xb; m = Inf; if any(sel), m = min(EP(sel, 3) - zl(EP(sel, 1))); end
+        rows = add(rows, 'Engine above the T 7.3.1 skid line (MH base -> rear post bottom)', 'FS T 7.3.1', m, 0, '>=', 0, 'pack', ...
+            'below it the car needs a skid structure (team choice: none)');
+    end
+end
 % --- engine / diff CAD surfaces vs every frame member of the beam model (team STEP, chassis/partGeometry.m) -----------
 % opts.fast (MR005, 4 Nov 2026): inside a search skip the CAD-surface rows (a beam model + point-cloud distances, ~1 s of
 % the ~1.1 s per call) and the table - the station search re-checks its pick with the full layer
