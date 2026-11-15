@@ -27,12 +27,18 @@ function out = stageMonteCarlo(spec, in, rc)
 %   aero.CD         'scale'  1 +- CdA_band from car.aero.cfdFactorUncertainty (truncnormal 1 +- band/2 on
 %                            [1 - band, 1 + band]): the CFD drag has no published correlation error, so it is a
 %                            numerical band
+%   'tirePhysical' mode: .path is a tirePhysicalParams field (e.g. 'muY'); x scales the car tyre's value and the MF
+%   coefficients are refitted (tireFromPhysical; muX keeps its ratio to muY, so 'muY' scales the whole grip level).
+%   Every design point is refitted, the centre included, so the surface is consistent.
 %   Factors are sampled INDEPENDENTLY (no evidence for a CFD lift / drag error correlation; stated in the output).
 %   A factor whose source field is missing is left out with a warning.
 %
 % STAGE OPTIONS (opts.stageOpts.monteCarlo, all optional)
 %   .fidelity .ctx .fsOpts   as stage score (default 'qss', 'FS2027_ctx_v2', struct())
-%   .factors    struct array overriding the defaults: .name .path .mode ('set' | 'scale') .dist .mean .sd .lo .hi .source
+%   .factors    struct array overriding the defaults: .name .path .mode ('set' | 'scale' | 'tirePhysical') .dist .mean
+%               .sd .lo .hi .source
+%   .extraFactors  struct array APPENDED to the car's own factors (a judgement the spec does not state yet, e.g. the
+%               tyre grip box: the run then says so in its factor list)
 %   .nSamples   default 20000      .seed  default 1      .looTol_pts  default 3
 %
 % OUTPUT out (points, s)
@@ -53,7 +59,7 @@ t0 = tic;
 rc.checkCancel();
 rc.progress(0, sprintf('buildCar(''%s'')', spec.id));
 car = buildCar(spec.id);
-[F, fw] = resolveFactors(car, in.factors);
+[F, fw] = resolveFactors(car, in.factors, in.extraFactors);
 k = numel(F);
 if k == 0, error('MRSolve:monteCarlo:noFactors', 'Car %s states no uncertainty (no factors): nothing to sample.', spec.id); end
 Z = ccfDesign(k);
@@ -143,7 +149,7 @@ def.deps = {'fn:fsScoreCar', 'fn:fsScoreTimes', 'fn:buildCar', 'fn:contentHash',
     'fn:truncnormSample', 'aero', 'brakes', 'car', 'chassis', 'kinematics', 'lapsim', 'mass', 'opt', 'powertrain', ...
     'rules', 'scoring', 'steering', 'structure', 'sweep', 'tires', 'track', 'util', 'vd'};
 def.needs = {};
-def.options = {'fidelity', 'ctx', 'fsOpts', 'factors', 'nSamples', 'seed', 'looTol_pts'};
+def.options = {'fidelity', 'ctx', 'fsOpts', 'factors', 'extraFactors', 'nSamples', 'seed', 'looTol_pts'};
 def.inputs = @inputs;
 def.gate = @gate;
 def.summary = @summary;
@@ -157,6 +163,7 @@ in = struct();
 in.fidelity = lower(char(getfield_or(sopts, 'fidelity', 'qss')));
 in.fsOpts = getfield_or(sopts, 'fsOpts', struct());
 in.factors = getfield_or(sopts, 'factors', []);
+in.extraFactors = getfield_or(sopts, 'extraFactors', []);
 in.nSamples = getfield_or(sopts, 'nSamples', 20000);
 in.seed = getfield_or(sopts, 'seed', 1);
 in.looTol_pts = getfield_or(sopts, 'looTol_pts', 3);
@@ -165,7 +172,7 @@ if ~(isscalar(in.nSamples) && in.nSamples >= 100 && in.nSamples == round(in.nSam
 end
 in.ctx = loadCtx(getfield_or(sopts, 'ctx', 'FS2027_ctx_v2'), rc.codeRoot);
 key = struct('ctxName', in.ctx.name, 'ctxHash', in.ctx.hash, 'fidelity', in.fidelity, 'fsOpts', in.fsOpts, ...
-    'factors', in.factors, 'nSamples', in.nSamples, 'seed', in.seed, 'looTol_pts', in.looTol_pts);
+    'factors', in.factors, 'extraFactors', in.extraFactors, 'nSamples', in.nSamples, 'seed', in.seed, 'looTol_pts', in.looTol_pts);
 end
 
 function ctx = loadCtx(c, codeRoot)
@@ -206,16 +213,33 @@ s = struct('specId', out.specId, 'ctx', out.ctx, 'fidelity', out.fidelity, 'desi
 end
 
 % ================================================================================================= helpers
-function [F, w] = resolveFactors(car, given)
+function [F, w] = resolveFactors(car, given, extra)
 w = {};
 proto = struct('name', '', 'path', '', 'mode', 'set', 'dist', 'truncnormal', 'mean', NaN, 'sd', NaN, 'lo', NaN, 'hi', NaN, 'source', '');
 if ~isempty(given)
-    F = repmat(proto, 1, numel(given));
-    for j = 1:numel(given)
-        for f = fieldnames(given(j))', F(j).(f{1}) = given(j).(f{1}); end
-    end
-    return
+    F = fromStructs(proto, given);
+else
+    F = carFactors(car, proto);
+    if isempty(F), w{end + 1} = 'the car states no uncertainty (no aero.cfdFactorUncertainty, no driver.skillUncertainty)'; end
 end
+if ~isempty(extra)
+    E = fromStructs(proto, extra);
+    for j = 1:numel(E), w{end + 1} = sprintf('extra factor (not car data): %s %s', E(j).name, E(j).source); end %#ok<AGROW>
+    F = [F, E];
+end
+[~, iu] = unique(strcat({F.mode}, ':', {F.path}), 'stable');
+if numel(iu) < numel(F), error('MRSolve:monteCarlo:factors', 'A factor path appears twice.'); end
+end
+
+function F = fromStructs(proto, given)
+F = repmat(proto, 1, numel(given));
+for j = 1:numel(given)
+    for f = fieldnames(given(j))', F(j).(f{1}) = given(j).(f{1}); end
+    if strcmp(F(j).dist, 'uniform') && isnan(F(j).mean), F(j).mean = (F(j).lo + F(j).hi) / 2; end
+end
+end
+
+function F = carFactors(car, proto)
 F = proto([]);
 au = getNested(car, 'aero.cfdFactorUncertainty', []);
 if isstruct(au)
@@ -225,12 +249,9 @@ if isstruct(au)
         F(end + 1) = fill(proto, 'CdA factor', 'aero.CD', 'scale', struct('dist', 'truncnormal', 'mean', 1, 'sd', b / 2, ...
             'lo', 1 - b, 'hi', 1 + b, 'source', sprintf('+-%g numerical band on the CFD drag (aero.cfdFactorUncertainty.CdA_band)', b)));
     end
-else
-    w{end + 1} = 'no aero.cfdFactorUncertainty on the car: the CFD factor and CdA are not sampled';
 end
 du = getNested(car, 'driver.skillUncertainty', []);
-if isstruct(du), F(end + 1) = fill(proto, 'driver skill', 'driver.skill', 'set', du);
-else, w{end + 1} = 'no driver.skillUncertainty on the car: driver skill is not sampled'; end
+if isstruct(du), F(end + 1) = fill(proto, 'driver skill', 'driver.skill', 'set', du); end
 end
 
 function f = fill(f, name, path, mode, u)
@@ -243,12 +264,20 @@ end
 
 function c = applyFactors(c, F, x)
 for j = 1:numel(F)
+    if strcmp(F(j).mode, 'tirePhysical')
+        p0 = tirePhysicalParams(c.tires);
+        if ~isfield(p0, F(j).path), error('MRSolve:monteCarlo:tire', 'Factor %s: ''%s'' is not a tirePhysicalParams field.', F(j).name, F(j).path); end
+        [tp, ok, info] = tireFromPhysical(c.tires, struct(F(j).path, x(j) * p0.(F(j).path)));
+        if ~ok, error('MRSolve:monteCarlo:tire', 'Factor %s = %g: not an admissible tyre (%s).', F(j).name, x(j), info.reason); end
+        c.tires = tp;
+        continue
+    end
     p = strsplit(F(j).path, '.');
     S = struct('type', repmat({'.'}, 1, numel(p)), 'subs', p);
     switch F(j).mode
         case 'set',   c = subsasgn(c, S, x(j));
         case 'scale', c = subsasgn(c, S, subsref(c, S) * x(j));
-        otherwise, error('MRSolve:monteCarlo:mode', 'Factor %s: mode must be set or scale.', F(j).name);
+        otherwise, error('MRSolve:monteCarlo:mode', 'Factor %s: mode must be set, scale or tirePhysical.', F(j).name);
     end
 end
 end
