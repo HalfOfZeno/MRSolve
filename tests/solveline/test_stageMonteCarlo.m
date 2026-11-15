@@ -1,0 +1,89 @@
+function tests = test_stageMonteCarlo
+%TEST_STAGEMONTECARLO The pieces of the Monte Carlo evaluate stage (15 Nov 2026): the factor sampler, the design, the
+% response surface and its leave-one-out errors, the stage definition and registry row. The full stage (15 x
+% fsScoreCar, ~30 min) is run as a solveline job, not here; its gate re-checks the surrogate against real scores.
+tests = functiontests(localfunctions);
+end
+
+function testTruncnormStaysInsideAndHasTheRightMean(tc)
+u = ((1:200000)' - 0.5) / 200000;                      % a stratified uniform: the sample mean converges fast
+for d = [struct('dist', 'truncnormal', 'mean', 0.80, 'sd', 0.10, 'lo', 0.60, 'hi', 1.00), ...
+         struct('dist', 'truncnormal', 'mean', 0.95, 'sd', 0.05, 'lo', 0.85, 'hi', 1.00)]
+    x = truncnormSample(d, u);
+    tc.verifyGreaterThanOrEqual(min(x), d.lo); tc.verifyLessThanOrEqual(max(x), d.hi);
+    a = (d.lo - d.mean) / d.sd; b = (d.hi - d.mean) / d.sd;
+    phi = @(z) exp(-z .^ 2 / 2) / sqrt(2 * pi); Phi = @(z) 0.5 * erfc(-z / sqrt(2));
+    mu = d.mean + d.sd * (phi(a) - phi(b)) / (Phi(b) - Phi(a));          % truncated-normal mean, closed form
+    tc.verifyEqual(mean(x), mu, 'AbsTol', 1e-5, sprintf('mean of truncnormal(%g, %g) on [%g %g]', d.mean, d.sd, d.lo, d.hi));
+end
+end
+
+function testTruncnormMedianIsTheMeanWhenSymmetric(tc)
+d = struct('dist', 'truncnormal', 'mean', 0.80, 'sd', 0.10, 'lo', 0.60, 'hi', 1.00);
+tc.verifyEqual(truncnormSample(d, 0.5), 0.80, 'AbsTol', 1e-12);
+end
+
+function testUniform(tc)
+d = struct('dist', 'uniform', 'lo', 2, 'hi', 4);
+tc.verifyEqual(truncnormSample(d, [0 0.25 1]), [2 2.5 4]);
+tc.verifyError(@() truncnormSample(struct('dist', 'lognormal'), 0.5), 'truncnormSample:dist');
+end
+
+function testCcfDesign(tc)
+n = [3 9 15];
+for k = 1:3
+    Z = ccfDesign(k);
+    tc.verifySize(Z, [n(k) k]);
+    tc.verifyTrue(all(ismember(Z(:), [-1 0 1])));
+    tc.verifyTrue(any(all(Z == 0, 2)), 'the centre point is in the design');
+    tc.verifyEqual(size(unique(Z, 'rows'), 1), n(k), 'no duplicate points');
+end
+end
+
+function testSurrogateIsExactOnAQuadratic(tc)
+Z = ccfDesign(3);
+f = @(z) 2 + 0.5 * z(:, 1) - 0.3 * z(:, 2) + 0.1 * z(:, 3) + 0.2 * z(:, 1) .^ 2 - 0.15 * z(:, 1) .* z(:, 3) + 0.05 * z(:, 2) .^ 2;
+Y = [f(Z), 3 * f(Z)];
+M = quadSurrogate(Z, Y);
+tc.verifyEqual(M.p, 10);
+tc.verifyLessThan(max(abs(M.loo(:))), 1e-10, 'a quadratic is reproduced even with any point left out');
+Zn = [0.3 -0.7 0.2; -1 1 0.5];
+tc.verifyEqual(quadSurrogate(M, Zn), [f(Zn), 3 * f(Zn)], 'AbsTol', 1e-12);
+end
+
+function testLeaveOneOutEqualsARefit(tc)
+% the PRESS shortcut e_i / (1 - h_ii) against literally refitting without row i
+Z = ccfDesign(3);
+s = RandStream('mt19937ar', 'Seed', 7);
+Y = sin(Z(:, 1) * 1.3) + Z(:, 2) .^ 3 + 0.05 * randn(s, size(Z, 1), 1);
+M = quadSurrogate(Z, Y);
+for i = 1:size(Z, 1)
+    keep = setdiff(1:size(Z, 1), i);
+    Mi = quadSurrogate(Z(keep, :), Y(keep));
+    tc.verifyEqual(M.loo(i), Y(i) - quadSurrogate(Mi, Z(i, :)), 'AbsTol', 1e-10, sprintf('row %d', i));
+end
+end
+
+function testSurrogateRefusesTooFewPoints(tc)
+tc.verifyError(@() quadSurrogate([0 0; 1 1], [1; 2]), 'quadSurrogate:design');
+M = quadSurrogate(ccfDesign(1), [1; 2; 4]);                 % 3 points, 3 terms: fits, no LOO estimate
+tc.verifyTrue(all(isnan(M.loo)));
+end
+
+function testDefinitionAndRegistry(tc)
+def = stageMonteCarlo();
+tc.verifyEqual(def.name, 'monteCarlo');
+tc.verifyEmpty(def.needs);
+tc.verifyTrue(all(ismember({'nSamples', 'seed', 'factors', 'ctx', 'fidelity'}, def.options)));
+R = solvelineStages('evaluate');
+r = R(strcmp({R.name}, 'monteCarlo'));
+tc.verifyEqual(r.fn, 'stageMonteCarlo');
+end
+
+function testMR002GStatesItsUncertainty(tc)
+% the stage samples what the spec says: both distributions are car data, with their sources
+c = buildCar('MR002G');
+tc.verifyEqual(c.aero.cfdFactorUncertainty.mean, c.aero.cfdFactor);
+tc.verifyEqual(c.driver.skillUncertainty.mean, c.driver.skill);
+tc.verifyEqual([c.driver.skillUncertainty.lo, c.driver.skillUncertainty.hi], [0.90 1.00]);
+end

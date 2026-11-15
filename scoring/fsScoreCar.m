@@ -44,6 +44,8 @@ function S = fsScoreCar(car, ctx, fidelity, opts)
 %   .times           1 x 4 s: accel run, skidpad run, AX and END lap summaries (meanLap: plain means over ctx.tracks, the
 %                    scored times; perCourse: course-weighted means, informational - points come from S.courses)
 %   .Tmin            1 x 4 s, ctx.Tmin (perCourse: [accel skid NaN NaN]; the course Tmin are in S.courses)
+%   .timesRaw        the times struct passed to fsScoreTimes (.accel_s .skidpad_s .autocross_s .endurance_s [+ fuel]):
+%                    fsScoreTimes(S.timesRaw, ctx) reproduces these points exactly (15 Nov 2026)
 %   .courses         .autocross / .endurance per course: .slug, .kind, .weight, .t_s, .Tmin_s, .pointsUncapped,
 %                    .pointsCapped, .stretchTmin_s, .stretchPointsUncapped (ctx.tracks order)
 %   .pointsUncapped  .total, .perEvent (1 x 4): FS 2027 D 9.1.1 formula, NOT capped at Pmax below Tmin (an optimiser
@@ -148,6 +150,7 @@ S.scoringMode = ctx.scoringMode;
 S.carHash = carHash;
 S.eventNames = ctx.eventNames;
 S.times = R.timesSummary;
+S.timesRaw = tm;          % the exact struct scored by fsScoreTimes: per-course times (+ fuel); stageMonteCarlo fits these
 S.Tmin = ctx.Tmin;
 S.courses = R.courses;
 S.pointsUncapped = struct('total', R.totalUncapped, 'perEvent', R.perEventUncapped, 'efficiency', eff.uncapped);

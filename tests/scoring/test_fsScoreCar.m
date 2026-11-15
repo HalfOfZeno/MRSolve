@@ -66,6 +66,15 @@ tc.verifyNotEmpty(S.pointsCapped.efficiencyNote);
 tc.verifyTrue(isnan(S.pointsCapped.totalWithEfficiency));
 end
 
+function testTimesRawReproducesThePoints(tc)
+% S.timesRaw is the exact input of the points half: re-scoring it must give the same points to the last bit
+% (stageMonteCarlo fits these times and scores its samples through fsScoreTimes)
+S = tc.TestData.S;
+R = fsScoreTimes(S.timesRaw, tc.TestData.ctx);
+tc.verifyEqual(R.totalUncapped, S.pointsUncapped.total);
+tc.verifyEqual(R.perEventCapped, S.pointsCapped.perEvent);
+end
+
 function testNoFilesystemSideEffects(tc)
 tc.verifyEmpty(tc.TestData.workListing, 'fsScoreCar wrote into the current folder');
 tc.verifyEmpty(tc.TestData.repoChanges, 'fsScoreCar changed repository files (car/cache and tests/results excluded)');

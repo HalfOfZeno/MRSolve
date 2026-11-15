@@ -40,9 +40,9 @@ tc.verifyEqual({e.name}, {'spec', 'car', 'context', 'rules', 'clearance', 'struc
 x = solvelineStages('export'); v = solvelineStages('visualize');
 tc.verifyEqual({x.name}, {'spec', 'car', 'export'});
 tc.verifyEqual({v.name}, {'visualize'});
-% Step 4 implements exactly one stage
+% implemented so far: score (Step 4), monteCarlo (Step 5); every other row is a stub
 all4 = [d, e, x, v];
-tc.verifyEqual(unique({all4(~cellfun(@isempty, {all4.fn})).name}), {'score'});
+tc.verifyEqual(unique({all4(~cellfun(@isempty, {all4.fn})).name}), {'monteCarlo', 'score'});
 tc.verifyError(@() solvelineStages('flow'), 'MRSolve:solveline');
 end
 

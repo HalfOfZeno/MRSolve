@@ -13,7 +13,8 @@ function R = solvelineStages(which)
 %   .planNo     plan v2 stage number: '0' '1' '2' '3' '4' '5' '6' '7' '7b' '8' '9' 'E' 'X' 'V'
 %   .fn         stage function name ('' = not implemented yet: runSolveline errors MRSolve:notImplemented)
 %   .step       refactor step that implements it. Step 4 implements 'score' only. The numbers of the later steps are
-%               PROVISIONAL (set here, in one place) until the coordinator fixes the step plan.
+%               PROVISIONAL (set here, in one place) until the coordinator fixes the step plan. Step 5 adds
+%               'monteCarlo' (stageMonteCarlo: CFD factor, CdA, driver skill; the tyre box joins it later).
 %
 % Shared stages (spec, car, context) appear in several solvelines with the same name, so they share one cache.
 % A custom registry (tests, experiments) is any function with this same two-call protocol, passed to runSolveline /
@@ -50,7 +51,7 @@ switch which
             {'rules',         'FS 2027 rules',                    'E',    '',           13
              'clearance',     'Clearance report',                 'E',    '',           13
              'structure',     'Structure (designBasis checks)',   'E',    '',           13
-             'monteCarlo',    'Monte Carlo (tyre/setup box)',     'E',    '',           13
+             'monteCarlo',    'Monte Carlo (uncertainty -> P10/P50/P90)', 'E', 'stageMonteCarlo', 5
              'sensitivities', 'Sensitivities dP/dm',              'E',    '',           13}];
     case 'export'
         T = [core(1:2, :)
