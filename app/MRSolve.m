@@ -20,7 +20,7 @@ properties (Constant)
     TITLES = {'Runs / jobs', 'Car / spec', 'Corners & kinematics', 'Setup', 'Mass & layout', 'Aero map', ...
         'Lap & events', 'Structure', 'Robustness', 'Revisions', 'Export / CAD'}
     MILESTONE = {'M1', 'M2', 'M3', 'M6', 'M5', 'M6', 'M1', 'M5', 'M2', 'M4', 'M3'}   % DESIGN.md section 9
-    IMPLEMENTED = {'Runs', 'Lap'}
+    IMPLEMENTED = {'Runs', 'Lap', 'Robustness'}
 end
 properties (Access = private)
     grid; nav; host; banner; runDD; cmpDD; statusLbl
@@ -76,6 +76,9 @@ methods
 
     function selectRuns(app, runA, runB)
         app.runA = char(runA); if nargin > 2, app.runB = char(runB); end
+        % keep the dropdowns on the selected runs (15 Nov 2026: a programmatic selection left Run A showing the old run)
+        if any(strcmp(app.runDD.Items, app.runA)), app.runDD.Value = app.runA; end
+        if any(strcmp(app.cmpDD.Items, app.runB)), app.cmpDD.Value = app.runB; end
         app.refreshBanner();
         app.show(MRSolve.PAGES{strcmp(MRSolve.TITLES, app.nav.Value)});
     end

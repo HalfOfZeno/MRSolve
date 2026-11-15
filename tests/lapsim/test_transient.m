@@ -13,6 +13,16 @@ end
 car = C; veh = V; ggv = G; tr = T; M = MM;
 end
 
+function testSpecTyreRunsCompiled(testCase)
+% a spec car's tyre (descriptive fields included) must reach the compiled step, not fall back to MATLAB silently
+assumeTrue(testCase, exist('transientStep_mex', 'file') == 3, 'run transientCompile first');
+for id = {'MR002F', 'MR002G'}
+    c = carDerive(buildCar(id{1})); v = build_vehicle(c); M = transientBuildModel(c, v);
+    verifyTrue(testCase, transientMexOk(M), sprintf('%s: transientStep_mex rejects the model struct', id{1}));
+    verifyFalse(testCase, isfield(M.tp, 'identity'), 'descriptive tyre fields stay out of the force model');
+end
+end
+
 function testStaticEquilibrium(testCase)
 % at rest (no aero) every corner carries its static load and nothing accelerates
 [~, ~, ~, ~, M] = fixture();

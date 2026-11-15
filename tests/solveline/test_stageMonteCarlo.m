@@ -82,17 +82,7 @@ end
 
 function testViewFromASyntheticOutput(tc)
 % the view is a pure reshaping: build it from a hand-made output and check the binned shapes
-s = RandStream('mt19937ar', 'Seed', 3); N = 2000;
-F = struct('name', {'a', 'b'}, 'path', {'x.a', 'x.b'}, 'mode', {'set', 'scale'}, 'dist', {'truncnormal', 'uniform'}, ...
-    'mean', {1, 2}, 'sd', {0.1, NaN}, 'lo', {0.8, 1}, 'hi', {1.2, 3}, 'source', {'s1', 's2'});
-st = struct('mean', 1, 'sd', 1, 'P10', 0, 'P50', 1, 'P90', 2, 'nominal', 1, 'nominalSurrogate', 1);
-out = struct('specId', 'T', 'specHash', 'h', 'fidelity', 'qss', 'ctx', struct('name', 'c', 'hash', 'k'), 'design', 'd', ...
-    'factors', F, 'varianceShare', [0.7 0.3], 'stats', struct('uncapped', st, 'capped', st), ...
-    'mc', struct('N', N, 'seed', 3, 'uncapped', 500 + 20 * randn(s, N, 1), 'capped', min(575, 500 + 20 * randn(s, N, 1))), ...
-    'points', struct('uncapped', [1; 2; 3], 'capped', [1; 2; 3], 'bars', ones(3, 2), 'boundActive', false(3, 1)), ...
-    'X', [0.8 1; 1 2; 1.2 3], 'loo', struct('uncappedErr_pts', [0.1; -0.2; 0.3], 'cappedErr_pts', [0; 0; 0]), ...
-    'surrogate', struct('rmsLoo', [0.01 0.02]), 'responses', struct('names', {{'accel_s', 'skidpad_s'}}), ...
-    'factorWarnings', {{'w1'}}, 'independence', 'indep');
+out = syntheticOut(); N = out.mc.N;
 [fn, schema] = stageViews('monteCarlo');
 V = fn(out);
 tc.verifyEqual(V.schema, schema);
@@ -111,4 +101,27 @@ c = buildCar('MR002G');
 tc.verifyEqual(c.aero.cfdFactorUncertainty.mean, c.aero.cfdFactor);
 tc.verifyEqual(c.driver.skillUncertainty.mean, c.driver.skill);
 tc.verifyEqual([c.driver.skillUncertainty.lo, c.driver.skillUncertainty.hi], [0.90 1.00]);
+end
+
+function testRobustnessVizDraws(tc)
+% the Robustness page's plot draws a view headless (the page itself is checked by the desktop app test)
+[fn, ~] = stageViews('monteCarlo'); V = fn(syntheticOut());
+f = figure('Visible', 'off'); c = onCleanup(@() close(f));
+h = vizScoreDistribution(axes(f), V, struct('compare', V));
+tc.verifyNumElements(h.q, 3);
+tc.verifyTrue(isgraphics(h.nom) && isgraphics(h.B));
+end
+
+function out = syntheticOut()
+s = RandStream('mt19937ar', 'Seed', 3); N = 2000;
+F = struct('name', {'a', 'b'}, 'path', {'x.a', 'x.b'}, 'mode', {'set', 'scale'}, 'dist', {'truncnormal', 'uniform'}, ...
+    'mean', {1, 2}, 'sd', {0.1, NaN}, 'lo', {0.8, 1}, 'hi', {1.2, 3}, 'source', {'s1', 's2'});
+st = struct('mean', 1, 'sd', 1, 'P10', 0, 'P50', 1, 'P90', 2, 'nominal', 1, 'nominalSurrogate', 1);
+out = struct('specId', 'T', 'specHash', 'h', 'fidelity', 'qss', 'ctx', struct('name', 'c', 'hash', 'k'), 'design', 'd', ...
+    'factors', F, 'varianceShare', [0.7 0.3], 'stats', struct('uncapped', st, 'capped', st), ...
+    'mc', struct('N', N, 'seed', 3, 'uncapped', 500 + 20 * randn(s, N, 1), 'capped', min(575, 500 + 20 * randn(s, N, 1))), ...
+    'points', struct('uncapped', [1; 2; 3], 'capped', [1; 2; 3], 'bars', ones(3, 2), 'boundActive', false(3, 1)), ...
+    'X', [0.8 1; 1 2; 1.2 3], 'loo', struct('uncappedErr_pts', [0.1; -0.2; 0.3], 'cappedErr_pts', [0; 0; 0]), ...
+    'surrogate', struct('rmsLoo', [0.01 0.02]), 'responses', struct('names', {{'accel_s', 'skidpad_s'}}), ...
+    'factorWarnings', {{'w1'}}, 'independence', 'indep');
 end

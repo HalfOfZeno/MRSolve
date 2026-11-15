@@ -117,7 +117,7 @@ M.hRCTab = [M.hRCF(:) M.hRCR(:)];
 M.travelMax = [d.strokeFront.usableBumpMm, d.strokeFront.usableDroopMm, d.strokeRear.usableBumpMm, d.strokeRear.usableDroopMm] / 1000;
 M.bumpStopRate = 2e6;                                  % N/m beyond the usable travel (soft stop)
 % ---- tyres ----
-M.tp = veh.tire;
+M.tp = forceModelTire(veh.tire);       % 15 Nov 2026: force-model fields only (see forceModelTire)
 if ~(isfield(M.tp, 'model') && strcmp(M.tp.model, 'mf52'))
     error('transientBuildModel:tyre', 'The transient model needs the MF 5.2 tyre model (car.tires = tire_params_mf52()).');
 end
@@ -258,4 +258,15 @@ end
 if M.unsprungDof > 0.5, M.nStates = 36; end
 % (state names: transientStateNames.m - kept out of M so M stays MEX-friendly)
 M.useMex = false;                                      % set by transientLapSim when transientDerivs_mex exists
+end
+
+function tp = forceModelTire(tp)
+% The compiled step (transientStep_mex, transientCompile) fixes the struct TYPE of M.tp: its field names in order.
+% Descriptive tyre data - identity, catalogue dimensions, mass - is read when the car is built (carMR001: loaded
+% radius, unsprung mass) and by the ledger, never by the force model (tireForces). A spec tyre that carried it
+% (MR002F / MR002G: 58 fields vs the compiled 53) failed transientMexOk and ran every 7-DOF / yaw-moment diagram at
+% MATLAB speed, silently (15 Nov 2026; measured x1.7 on one MR002G diagram, identical ay to 1e-9). rmfield keeps the
+% remaining fields in their original order, which the MEX also requires.
+desc = {'identity', 'mass_kg', 'rimWidth_in', 'treadWidth_mm', 'unloadedDiameter_mm'};
+tp = rmfield(tp, intersect(fieldnames(tp), desc));
 end

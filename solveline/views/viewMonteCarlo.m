@@ -1,11 +1,12 @@
 function V = viewMonteCarlo(out)
-%VIEWMONTECARLO View payload of the evaluate stage 'monteCarlo' (stageMonteCarlo), schema 1 (15 Nov 2026).
+%VIEWMONTECARLO View payload of the evaluate stage 'monteCarlo' (stageMonteCarlo), schema 2 (15 Nov 2026).
+% Schema 2: the design description moved to .designText (schema 1 overwrote it with the design points).
 %
 %   V = viewMonteCarlo(out)     out = stageMonteCarlo output
 %
 % What the Robustness page (dashboard M2) draws, already binned, so the page never touches 2e4 samples:
 % V (units: points)
-%   .schema 1  .stage 'monteCarlo'  .specId .specHash .fidelity .ctx .design .nSamples .seed
+%   .schema 2  .stage 'monteCarlo'  .specId .specHash .fidelity .ctx .designText .nSamples .seed
 %   .factors     1 x k: .name .path .mode .dist .mean .sd .lo .hi .source .varianceShare
 %   .stats       .uncapped / .capped (mean sd P10 P50 P90 nominal nominalSurrogate), .perEventCapped (names P10 P50 P90 mean)
 %   .hist        .uncapped / .capped: .edges (1 x 41) .counts (1 x 40) over the sample range - the score distribution
@@ -15,8 +16,8 @@ function V = viewMonteCarlo(out)
 %   .surrogate   .looMaxErr_pts .rmsLoo_s (per response) .responseNames
 %   .warnings    the run's factor warnings + the independence note
 % Pure reshaping of out: no solver, scorer or file call (tests/app/test_viz_readonly.m checks views/).
-V = struct('schema', 1, 'stage', 'monteCarlo', 'specId', char(out.specId), 'specHash', char(out.specHash), ...
-    'fidelity', char(out.fidelity), 'ctx', out.ctx, 'design', char(out.design), 'nSamples', out.mc.N, 'seed', out.mc.seed);
+V = struct('schema', 2, 'stage', 'monteCarlo', 'specId', char(out.specId), 'specHash', char(out.specHash), ...
+    'fidelity', char(out.fidelity), 'ctx', out.ctx, 'designText', char(out.design), 'nSamples', out.mc.N, 'seed', out.mc.seed);
 F = out.factors;
 fac = struct('name', {}, 'path', {}, 'mode', {}, 'dist', {}, 'mean', {}, 'sd', {}, 'lo', {}, 'hi', {}, 'source', {}, 'varianceShare', {});
 for j = 1:numel(F)
