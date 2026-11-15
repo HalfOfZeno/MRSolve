@@ -20,6 +20,7 @@ Context for `qss` numbers below: `FS2027_ctx_v2` (FSAA 2026 CV Tmin and Pmax), h
 | L-S5-trimRobust | 15 Nov | Trim-limit search survives an isolated unconverged trim (code; yawMomentDiagram) | unchanged (legacy keeps the old search) | unchanged at nominal (MR002F 665.384, MR002G 579.698); off-nominal moves (MR002G at muY x 0.85: 434.71 -> 408.31) | logged |
 | L-S5-aeroCop | 15 Nov | Scorer scores the car's OWN aero balance (new context FS2027_ctx_v2b, scoringCar.aeroCop 'car'; code: scoring/scoringCop) | unchanged (legacy source refuses 'car') | MR002F 665.384 -> 652.298 / 575 -> 575; MR002G 579.698 -> 577.719 / 559.215 -> 558.120 | logged |
 | L-S5-trimBand | 15 Nov | MMM trimmed limit with a trim BAND (|CN| <= 0.01, beta <= 8 deg) instead of exact N = 0 roots (code: yawMomentDiagram trimLimitBand; decision: user, option A) | unchanged (legacy keeps the scan: trimMethod 'scan') | v2b: MR002F 652.298 -> 668.949 / 575; MR002G 577.719 -> 579.456 / 558.120 -> 559.726 | logged |
+| L-S6-vcCurve | 16 Nov | Grip calibrated on a 7-speed CURVE (time-weighted cornering-speed percentiles) instead of one speed; bar search at the median 12.9 m/s (context FS2027_ctx_v2c) | unchanged | v2b -> v2c: MR002F 668.949 -> 666.916 / 575; MR002G 579.456 -> 572.406 / 559.726 -> 555.595 | logged |
 
 ## L-2026-11-14-mmmDiff: the differential acts on the yaw-moment diagram
 - **Change.** `steadyStateTurn` held speed with an unmodelled force on free-rolling wheels, so every diff produced the
@@ -146,6 +147,19 @@ CoP scan after the change (s6_band.txt, MR002G, v2b, bars re-optimised): 0.33 57
 0.42 583.783 | 0.45 584.854 | 0.48 585.288 | 0.51 579.859 uncapped - smooth, one peak at ~0.46-0.48 front (weight 0.3875):
 MR002G is rear-limited at the limit (limit state beta ~ 4.8 deg, negative stability index; the bar search maxes the front
 bar), so a forward aero balance pays. Design input to the aero target (no car change here).
+
+### L-S6-vcCurve (context FS2027_ctx_v2c, hash 34b7499049819456; user: "calibrate at smaller increments")
+The QSS lateral limit is scaled to the MMM trimmed limit (ayCalibration). v2 / v2b did it at ONE speed, Vc = 15.76 m/s
+(stage 1i: the MR002E bench car's 90 % cornering speed). Measured on MR002G's own laps over every scoring course
+(tests/results/s6_vc_job.m; cornering = |lat g| above half its lap maximum, time-weighted, AX 100 : END 250):
+percentiles 5/20/35/50/65/80/95 = 8.7 / 10.8 / 11.9 / 12.9 / 14.4 / 16.4 / 20.4 m/s - the single Vc sat at the ~73rd
+percentile. k(V) = MMM / QSS limit = 0.997 / 1.015 / 1.020 / 1.024 / 1.027 / 1.030 / 1.035: the single k (~1.029)
+over-stated low-speed grip by ~3 %. v2c calibrates on the 7-point curve (build_ggv interpolates k(V), flat outside)
+and runs the bar search at the median 12.9 m/s (ctx.barSearch.V_mps, read by fsScoreCar only when present, so v2 /
+v2b and legacy are unchanged; v2b rebuilds to its hash). Tmin identical (the reference car is lapped without a
+calibration). Effect: MR002F 668.949 -> 666.916 uncapped (575 capped); MR002G 579.456 -> 572.406 / 559.726 -> 555.595
+(skidpad -2.3, AX -1.8, END -3.0): low-speed grip honestly lower. +~30 s per score for the curve; the bar warm start
+(fsScoreCar opts.barStart) more than pays it back in surface builds (MR002G 144 -> 78 s).
 
 ### L-S5-tyreGrip (decision: user, 15 Nov 2026)
 `tires.gripUncertainty` states the tyre grip uncertainty as car data (no TTC data for the R35B): muY x prior,

@@ -1,0 +1,614 @@
+{
+  "schema": "MRSolve.run/1",
+  "runId": "20261115T180617_0a9c3f",
+  "solveline": "evaluate",
+  "status": "done",
+  "created": "2026-11-15T18:06:18.184Z",
+  "started": "2026-11-15T18:06:18.184Z",
+  "finished": "2026-11-15T19:00:48.522Z",
+  "wall_s": 3271.5951951,
+  "attempt": 1,
+  "attempts": [],
+  "spec": {
+    "kind": "name",
+    "id": "MR002G",
+    "hash": "f738815c981db01c",
+    "file": "car/specs/MR002G.m",
+    "header": {
+      "id": "MR002G",
+      "parent": "",
+      "reason": "",
+      "status": ""
+    }
+  },
+  "ctx": {
+    "name": "FS2027_ctx_v2b",
+    "hash": "e640e8ad3be7f677"
+  },
+  "codeVersion": {
+    "gitRev": "f118f888cea1f97bcdcffc322a3f35f1d0f60b90",
+    "dirty": true,
+    "dirtyFiles": [
+      "?? \"Claude outputs/\""
+    ],
+    "gitError": "",
+    "codeRoot": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite"
+  },
+  "machine": {
+    "host": "yogiwindows",
+    "computer": "PCWIN64",
+    "matlab": "26.1.0.3251617 (R2026a) Update 2",
+    "release": "2026a",
+    "numCores": 6,
+    "maxCompThreads": 6,
+    "pid": 10544,
+    "physicalMemory_GB": 15.882068634033203,
+    "pool": {
+      "type": "none",
+      "numWorkers": 0
+    }
+  },
+  "job": {
+    "jobId": "",
+    "workerId": "",
+    "attempt": 0
+  },
+  "opts": {
+    "stages": [
+      "sensitivities"
+    ],
+    "stageOpts": {},
+    "root": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite",
+    "codeRoot": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite",
+    "registry": "solvelineStages",
+    "cache": "use",
+    "stopOnGateFail": true,
+    "requireGit": false,
+    "specDir": "car\\specs",
+    "cancelFile": "",
+    "pool": false
+  },
+  "stages": [
+    {
+      "name": "spec",
+      "label": "Spec (validate, hash)",
+      "planNo": "0",
+      "step": 5,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "car",
+      "label": "Car (buildCar)",
+      "planNo": "1",
+      "step": 5,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "context",
+      "label": "Context (FS 2027 ctx)",
+      "planNo": "2",
+      "step": 5,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "rules",
+      "label": "FS 2027 rules",
+      "planNo": "E",
+      "step": 13,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "clearance",
+      "label": "Clearance report",
+      "planNo": "E",
+      "step": 13,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "structure",
+      "label": "Structure (designBasis checks)",
+      "planNo": "E",
+      "step": 13,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "monteCarlo",
+      "label": "Monte Carlo (uncertainty -> P10/P50/P90)",
+      "planNo": "E",
+      "step": 5,
+      "implemented": true,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "sensitivities",
+      "label": "Sensitivities dP/dx",
+      "planNo": "E",
+      "step": 5,
+      "implemented": true,
+      "selected": true,
+      "status": "done",
+      "started": "2026-11-15T18:06:20.454Z",
+      "finished": "2026-11-15T19:00:48.509Z",
+      "wall_s": 3268.0035639,
+      "inputsHash": "02e247624c43b9aa",
+      "codeHash": "08ab3be6779217dd",
+      "codeFiles": 378,
+      "cacheKey": "2e89f5bdf70985c9",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "runs/_cache/sensitivities/2e89f5bdf70985c9.mat",
+      "gate": {
+        "pass": true,
+        "message": "12 of 12 levers scored (bars frozen at [700 187.5] N m/deg, FS2027_ctx_v2b)",
+        "metrics": {
+          "nLevers": 12,
+          "nFailed": 0,
+          "baselineUncapped": 579.45594543152379
+        }
+      },
+      "summary": {
+        "specId": "MR002G",
+        "ctx": {
+          "name": "FS2027_ctx_v2b",
+          "hash": "e640e8ad3be7f677"
+        },
+        "fidelity": "qss",
+        "bars": "frozen",
+        "barsAt": [
+          700,
+          187.5
+        ],
+        "baseline": {
+          "uncapped": 579.45594543152379,
+          "capped": 559.725968592865,
+          "uncappedBarSearch": 579.45594220298767,
+          "mass_kg": 318.0113961374567,
+          "frontFraction": 0.38749294180769434,
+          "cgHeight_m": 0.31707041924074431
+        },
+        "rows": [
+          {
+            "name": "frame mass",
+            "id": "frameMass",
+            "step": 2,
+            "unit": "kg",
+            "dU": -1.6191256438336552,
+            "dC": -1.1714238696245616,
+            "dEv": [
+              -0.16041365590984569,
+              -0.29083789081073519,
+              -0.31415623559570705,
+              -0.85371786151735307
+            ],
+            "Pm": 582.73100540807911,
+            "Pp": 576.25450283274449,
+            "direction": "less is better (-3.24 pts per +2 kg)",
+            "error": ""
+          },
+          {
+            "name": "mass at the CG",
+            "id": "massAtCG",
+            "step": 2,
+            "unit": "kg",
+            "dU": -1.5057398488696663,
+            "dC": -1.095278553008427,
+            "dEv": [
+              -0.15939864417235228,
+              -0.26891516365951773,
+              -0.28734752381467032,
+              -0.79007851722312239
+            ],
+            "Pm": 582.499463384222,
+            "Pp": 576.47650398874339,
+            "direction": "less is better (-3.01 pts per +2 kg)",
+            "error": ""
+          },
+          {
+            "name": "CG height",
+            "id": "cgHeight",
+            "step": 10,
+            "unit": "mm",
+            "dU": -0.43930490913768949,
+            "dC": -0.30500661314025024,
+            "dEv": [
+              0.013692815086809418,
+              -0.0820382373153052,
+              -0.10610075123165359,
+              -0.2648587356775437
+            ],
+            "Pm": 583.8684062668907,
+            "Pp": 575.08230808413691,
+            "direction": "less is better (-4.39 pts per +10 mm)",
+            "error": ""
+          },
+          {
+            "name": "sprung mass rearward",
+            "id": "sprungX",
+            "step": 20,
+            "unit": "mm rearward",
+            "dU": 0.021632196787652446,
+            "dC": 0.00918100489436995,
+            "dEv": [
+              0.010795073571988566,
+              0.0076813855230682291,
+              0.0024988168406075316,
+              0.00065692085198634234
+            ],
+            "Pm": 578.36869751272843,
+            "Pp": 579.23398538423453,
+            "direction": "more is better (+0.43 pts per +20 mm rearward)",
+            "error": ""
+          },
+          {
+            "name": "unsprung mass",
+            "id": "unsprung",
+            "step": 0.5,
+            "unit": "kg per corner",
+            "dU": -5.5437496610418293,
+            "dC": -4.042234699230562,
+            "dEv": [
+              -0.67948141466375489,
+              -0.98919726546213838,
+              -1.0281507703738981,
+              -2.8469202105420663
+            ],
+            "Pm": 582.26259887292349,
+            "Pp": 576.71884921188166,
+            "direction": "less is better (-2.77 pts per +0.5 kg per corner)",
+            "error": ""
+          },
+          {
+            "name": "torsional stiffness",
+            "id": "torsion",
+            "step": 150,
+            "unit": "N m/deg",
+            "dU": 0.0014581313163053741,
+            "dC": 0.0010871225234359372,
+            "dEv": [
+              0,
+              0.00049272412646620485,
+              1.1034579205594734E-5,
+              0.000954372610633527
+            ],
+            "Pm": 579.05847034739259,
+            "Pp": 579.4959097422842,
+            "direction": "more is better (+0.22 pts per +150 N m/deg)",
+            "error": ""
+          },
+          {
+            "name": "downforce",
+            "id": "cfdFactor",
+            "step": 0.05,
+            "unit": "x CFD ClA",
+            "dU": 105.51190227534903,
+            "dC": 77.483594340776563,
+            "dEv": [
+              -0.097483567537324234,
+              18.056584608739286,
+              22.3253298337292,
+              65.227471400418153
+            ],
+            "Pm": 574.18944439129837,
+            "Pp": 584.74063461883327,
+            "direction": "more is better (+5.28 pts per +0.05 x CFD ClA)",
+            "error": ""
+          },
+          {
+            "name": "drag",
+            "id": "CdA",
+            "step": 0.05,
+            "unit": "x CdA",
+            "dU": -16.989332294160704,
+            "dC": -16.877368009061229,
+            "dEv": [
+              -9.1623774472725472,
+              -0.024815339586155005,
+              -1.0930860448151236,
+              -6.7090534624861675
+            ],
+            "Pm": 580.32422667689343,
+            "Pp": 578.62529344747736,
+            "direction": "less is better (-0.85 pts per +0.05 x CdA)",
+            "error": ""
+          },
+          {
+            "name": "aero balance",
+            "id": "cop",
+            "step": 0.02,
+            "unit": "front share",
+            "dU": 87.359008667590388,
+            "dC": 46.614127708150477,
+            "dEv": [
+              -0.31667841832678789,
+              29.362896869506727,
+              18.861338151526397,
+              39.451452064884052
+            ],
+            "Pm": 577.44033317151,
+            "Pp": 580.93469351821363,
+            "direction": "more is better (+1.75 pts per +0.02 front share)",
+            "error": ""
+          },
+          {
+            "name": "final drive",
+            "id": "finalDrive",
+            "step": 0.2,
+            "unit": "ratio",
+            "dU": 2.9030941418002953,
+            "dC": 2.38107241186583,
+            "dEv": [
+              3.1236010223366506,
+              0,
+              0.22780614891118489,
+              -0.44831302944757567
+            ],
+            "Pm": 578.01352931031215,
+            "Pp": 579.17476696703227,
+            "direction": "more is better (+0.58 pts per +0.2 ratio)",
+            "error": ""
+          },
+          {
+            "name": "tyre grip",
+            "id": "muY",
+            "step": 0.02,
+            "unit": "x muY",
+            "dU": 826.59346883395983,
+            "dC": 544.30061930886779,
+            "dEv": [
+              22.663726963368802,
+              195.67385251785473,
+              171.69875140617313,
+              436.55713794656208
+            ],
+            "Pm": 562.60272230197006,
+            "Pp": 595.66646105532845,
+            "direction": "more is better (+16.53 pts per +0.02 x muY)",
+            "error": ""
+          },
+          {
+            "name": "driver skill",
+            "id": "driverSkill",
+            "step": 0.01,
+            "unit": "of envelope",
+            "dU": 1027.3567906550966,
+            "dC": 669.37859843581009,
+            "dEv": [
+              0,
+              244.68267049879557,
+              219.31060104242519,
+              563.36351911388078
+            ],
+            "Pm": 569.17111480670474,
+            "Pp": 589.71825061980667,
+            "direction": "more is better (+10.27 pts per +0.01 of envelope)",
+            "error": ""
+          }
+        ],
+        "notes": [
+          "unsprung mass: the QSS has no road input, so only its mass is seen (a floor on the real cost)",
+          "yaw inertia: not seen by the QSS (transient slalom prices it)",
+          "wheelbase / track: need the corners re-solved (Step 7) - not perturbed here"
+        ],
+        "timing_s": 3256.4947019
+      },
+      "warnings": [
+        "unsprung mass: the QSS has no road input, so only its mass is seen (a floor on the real cost)",
+        "yaw inertia: not seen by the QSS (transient slalom prices it)",
+        "wheelbase / track: need the corners re-solved (Step 7) - not perturbed here"
+      ],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 1,
+        "message": "12 levers in 3256 s",
+        "time": "2026-11-15T19:00:48.196Z"
+      }
+    }
+  ],
+  "warnings": [
+    "spec header not read: specHeader(name) is not on the path yet (Step 3); parent / reason / status left empty"
+  ],
+  "error": {
+    "identifier": "",
+    "message": "",
+    "stage": "",
+    "report": ""
+  }
+}
