@@ -176,6 +176,15 @@ end
 rows = add(rows, 'Diff output joints inside the rear rails', 'packaging', (S.post.y - r) - (abs(S.diff.y) + S.diff.half), clr, '>=', 0, 'pack', 'Drexler output flanges (DIFF_HALF)');
 rows = add(rows, 'Diff sprocket above the ground', 'packaging', S.diff.z - odR / 2, NaN, 'info', 0, 'info', 'static');
 % --- engine pose (16 Nov 2026, Step 6 part 3) ---------------------------------------------------------------------------
+if isfield(S, 'enginePose') && getfield_or(opts, 'fast', false)
+    % cheap stand-ins in the FAST layer (the full layer has the CAD-surface rows): the posed engine box top under the
+    % harness bar where the bar crosses the box, and the head / intake flange rise (the stopgap runners leave from Z 600)
+    hx = S.harness(1);
+    if hx >= S.engine.box(1, 1) - r && hx <= S.engine.box(1, 2) + r
+        rows = add(rows, 'Engine box top under the harness bar (fast stand-in)', 'packaging', (S.harness(2) - r) - S.engine.box(3, 2) + ...
+            (B_harnessBoxSlack()), clr, '>=', 0, 'pack', 'box check + 11.9 mm (box vs CAD surface at the bar, MR002E)');
+    end
+end
 if isfield(S, 'enginePose')
     thMax = getfield_or(opts, 'enginePitchMax_deg', 10);
     rows = add(rows, 'Engine pitch inside the oil-pickup range', 'packaging', abs(S.enginePose.th_deg), thMax, '<=', 0, 'pack', ...
@@ -309,4 +318,10 @@ end
 function y = B_rearWheelY(S)
 % rear wheel-centre half-track the half-shaft rows use (frameStations: B.rearWheelY, 605 on MR002E)
 y = 605; if isfield(S, 'rearWheelY'), y = S.rearWheelY; end
+end
+
+function d = B_harnessBoxSlack()
+% MR002E: under the harness bar the engine BOX top (640) gives 7.3 mm where the CAD surface gives 19.2 mm, so the fast
+% box check is relaxed by the 11.9 mm difference (measured 16 Nov 2026)
+d = 11.9;
 end

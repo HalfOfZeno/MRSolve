@@ -46,9 +46,13 @@ for k = 1:4
 end
 E(end + 1) = cap('exhaust collector run', 'exhaust', [1110 s * 150 230; 1450 s * 200 200; 1690 s * 160 620], 30, 25);
 E(end + 1) = cap('muffler', 'exhaust', [1720 s * 150 625; 1930 s * 150 590], 55, 25);
-% ride with the engine (as partGeometry moves the CAD cloud)
+% ride with the engine (as partGeometry moves the CAD cloud) - except the MUFFLER, which hangs on the rear frame on a
+% slip / flex joint (16 Nov 2026: a muffler riding with the engine pitch went over the CV 3.1.2 height limit): it moves
+% with the rear-post station (wheelbase) only
 dX = getfield_or(S, 'engineShift', 0);
-for k = 1:numel(E)
+iM = strcmp({E.name}, 'muffler');
+E(iM).P(:, 1) = E(iM).P(:, 1) + (S.post.x - 1720);          % 1720 = the MR002E rear-post X the muffler was drawn on
+for k = find(~iM)
     P = E(k).P; P(:, 1) = P(:, 1) + dX;
     if isfield(S, 'enginePose')
         ep = S.enginePose; pv = ep.pivot_xz; c = cosd(ep.th_deg); sn = sind(ep.th_deg);
