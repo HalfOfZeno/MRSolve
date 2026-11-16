@@ -26,6 +26,10 @@ for k = 1:height(M.members)
         cls{end+1} = M.members.cls{k}; tube{end+1} = M.members.tube{k}; %#ok<AGROW>
     end
 end
+% drop nodes no member uses (e.g. a centre node whose X-brace was deleted): a free node would make K singular
+used = unique(E(:)); keep = false(numel(names), 1); keep(used) = true; newId = cumsum(keep);
+names = names(keep); X = X(keep, :); E = newId(E); if size(E, 2) == 1, E = E'; end
+id = struct(); for k = 1:numel(names), id.(names{k}) = k; end
 m = size(E, 1);
 D = zeros(m, 1); t = D; for e = 1:m, p = M.tubes.(tube{e}); D(e) = p(1); t(e) = p(2); end
 d = D - 2 * t; A = pi / 4 * (D.^2 - d.^2); I = pi / 64 * (D.^4 - d.^4); J = 2 * I;

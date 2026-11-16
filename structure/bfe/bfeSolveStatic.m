@@ -18,6 +18,8 @@ function R = bfeSolveStatic(F, cases, opts)
 %       .reactionMax (N: ~0 = the restraints add no stiffness) .members table: member, cls, tube, D, t, N (N, + tension),
 %       Mmax (N mm, larger end), T (N mm), sigmaAx, sigmaB, tau, sigmaVM (MPa), util (= sigmaVM / allow), sorted by util
 %       .maxUtil .worst
+%       .elForce (nE x 12): each element's LOCAL end forces in F.E order [N1 V1y V1z T1 M1y M1z N2 V2y V2z T2 M2y M2z]
+%       (element 2-end axial = N, + tension), for signed superposition (the fatigue fibres of bfeStrengthScreen)
 % Stress at the outer fibre of a round tube, both actions at the same point (conservative): sigma = |N|/A + M (D/2)/I,
 % tau = T (D/2)/J + 2 V / A (thin-wall transverse shear peak), sigmaVM = sqrt(sigma^2 + 3 tau^2).
 if nargin < 3 || isempty(opts), opts = struct(); end
@@ -63,9 +65,9 @@ for k = 1:numel(cases)
     end
     u = zeros(6 * nN, 1); u(free) = K(free, free) \ f(free);
     react = K * u - f;
-    Nf = zeros(nE, 1); Mm = Nf; Tq = Nf; Vm = Nf;
+    Nf = zeros(nE, 1); Mm = Nf; Tq = Nf; Vm = Nf; EF = zeros(nE, 12);
     for e = 1:nE
-        fl = kl{e} * (Tr{e} * u([dofN(F.E(e,1)), dofN(F.E(e,2))]));
+        fl = kl{e} * (Tr{e} * u([dofN(F.E(e,1)), dofN(F.E(e,2))])); EF(e, :) = fl';
         Nf(e) = fl(7); Tq(e) = abs(fl(10));
         Mm(e) = max(hypot(fl(5), fl(6)), hypot(fl(11), fl(12))); Vm(e) = hypot(fl(8), fl(9));
     end
@@ -76,7 +78,7 @@ for k = 1:numel(cases)
         'VariableNames', {'member', 'cls', 'tube', 'D', 't', 'N', 'Mmax', 'T', 'sigmaAx', 'sigmaB', 'tau', 'sigmaVM', 'util'});
     T = sortrows(T, 'util', 'descend');
     R(k) = struct('name', cases(k).name, 'u', u, 'accel', acc, 'reactionMax', max(abs(react(fix))), ...
-        'members', T, 'maxUtil', T.util(1), 'worst', T.member{1}); %#ok<AGROW>
+        'members', T, 'maxUtil', T.util(1), 'worst', T.member{1}, 'elForce', EF); %#ok<AGROW>
 end
 end
 

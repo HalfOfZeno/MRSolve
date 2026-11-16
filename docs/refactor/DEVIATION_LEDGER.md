@@ -22,6 +22,10 @@ Context for `qss` numbers below: `FS2027_ctx_v2` (FSAA 2026 CV Tmin and Pmax), h
 | L-S5-trimBand | 15 Nov | MMM trimmed limit with a trim BAND (|CN| <= 0.01, beta <= 8 deg) instead of exact N = 0 roots (code: yawMomentDiagram trimLimitBand; decision: user, option A) | unchanged (legacy keeps the scan: trimMethod 'scan') | v2b: MR002F 652.298 -> 668.949 / 575; MR002G 577.719 -> 579.456 / 558.120 -> 559.726 | logged |
 | L-S6-vcCurve | 16 Nov | Grip calibrated on a 7-speed CURVE (time-weighted cornering-speed percentiles) instead of one speed; bar search at the median 12.9 m/s (context FS2027_ctx_v2c) | unchanged | v2b -> v2c: MR002F 668.949 -> 666.916 / 575; MR002G 579.456 -> 572.406 / 559.726 -> 555.595 | logged |
 
+| L-S6-launchClamp | 16 Nov | KNOWN MODEL LIMIT, not changed before the 19 Nov CAD freeze: the QSS launch branch (clutch slip at the launch rpm) runs at every full-throttle point below 1st gear's launch speed, not only the standing start | n/a | unchanged (documented, not fixed) | open |
+| L-S7-rcEndStep | 16 Nov | SUSPECTED ARTEFACT: ranking v2c's RC sweeps step up at the end points (bar bounds); the Step 7 RC targets are clamped into the kinematicTargets bands | n/a | unchanged | open |
+| L-S7-aeroMapP1 | 16 Nov | Aero map interface P1 / P2.1-2.2 (aero chat): a supplied map stays on in aeroConfig ('wings' config, Undertray mass row), pitch sensitivity off with a real map, the CoP clamp only on the scalar placeholder, itemised maps as the exact equivalent CoP (cfd on lift only); ride height drops by suspension + tyre deflection (code) | unchanged | unchanged for every car without a map (scoring switches maps off unless car.aero.maps is set) | staged |
+
 ## L-2026-11-14-mmmDiff: the differential acts on the yaw-moment diagram
 - **Change.** `steadyStateTurn` held speed with an unmodelled force on free-rolling wheels, so every diff produced the
   open-diff diagram. Now the speed-holding force (aero drag + rolling resistance + induced drag of the slip angles,
@@ -226,3 +230,37 @@ exactly on purpose; each item below becomes an entry when it is corrected, with 
   at Z 155.8 mm (10.4 deg static shaft angle), while `chassis.halfShaftZ_mm` and the diff mass row say 255.8 (level
   shaft). One of them is wrong; it sets the CV operating angle (plunge joints ~22-26 deg max, minus bump) and the
   clearances above. Needs the diff mounting height from CAD; then a bump / droop sweep of these clearances.
+
+## Model limits and staged code, 16 Nov 2026 (Step 6 / Step 7, before the MR003 CAD freeze)
+
+### L-S6-launchClamp (code: powertrain/driveline/wheel_force_at_speed.m launch branch; found by the intake chat's D3)
+- **What.** The branch holds the engine at the launch rpm (auto: peak restricted torque, 11 101 rpm on MR002G) by clutch
+  slip below the speed where 1st gear's natural rpm reaches it (overall ratio 22.519, r 0.2558 m: 13.2 m/s). Written for
+  the standing start, but the QSS lap applies it at every full-throttle point below 13.2 m/s, so every hairpin exit is
+  logged at 11 101 rpm in 1st: 60 % of Autocross and 34 % of Endurance full-throttle time sit in the 11 000-11 250 bin.
+- **Effect.** Torque sensitivity below 10 000 rpm is under-priced (D4's zeros are a lower bound) and slow exits use the
+  11.1k torque instead of the natural-rpm torque (optimistic). Every lap time moves when it is fixed.
+- **Fix (after the freeze).** Clutch slip only from a standing start (V = 0 at the start of the event); natural rpm
+  (with the slip clutch only below the stall speed) elsewhere. Re-run D3 / D4 and the scorer baselines.
+
+### L-S7-rcEndStep (opt/rankingStudyV2, reports/ranking/ranking_v2c.mat)
+- **What.** Rear RC height 0.01 m prices at 577.23 against 572.44 at the next point; front 0.10 m at 574.04 against
+  572.72. Every interior step is 0.1-0.3 pts. The jumps sit where the re-optimised bars hit their bounds.
+- **Handling.** `rankedTargets` clamps the RC bands into the `kinematicTargets` bands (front 25-50, rear 50-75 mm), so
+  Step 7 aims at 50 / 50 and never chases an end point. Investigate (bar bounds widened, finer sweep) after the freeze.
+
+### L-S7-aeroMapP1 (aero/aeroConfig, aeroMap, aero_forces, aero_converged, aeroHasRealMap, aeroMapFamily, aeroMapSelect;
+car/carVehicleParams; tests/aero/test_aeroMapFamily.m, 9 tests)
+- **Why.** Handoffs/MR003_aero_MRSolve_map_interface_r0.md (aero chat, 16 Nov): P1 (needed before rev A maps can be
+  used at all), P2.1 (itemised loads), P2.2 (CoP clamp), and its F4 question (ride-height reference).
+- **Changes.** aeroConfig installs a supplied map (opts.map.<config> or car.aero.maps.<config>) and keeps it enabled,
+  ignores opts.cop (the map owns the balance), zeroes the pitch sensitivities and sets CL / CD / CoP to the RAW map at
+  the static heights; adds the 'wings' configuration and zeroes an exact 'Undertray' mass row for none / front / wings.
+  aero_forces / aero_converged skip the scalar pitch sensitivity whenever a real map is evaluated (it used to REPLACE
+  the map value with the constant CL). aeroMap keeps the 0.05-0.95 CoP clamp for the scalar placeholder only, and turns
+  an itemised map into the exact equivalent CoP: front / q = cfd ClA_F - CdA z_drag / WB, total / q = cfd ClA (exact
+  wherever ClA > 0; a pure pitch couple at ClA = 0 cannot be a CoP). aero_converged lowers the ride height by the
+  suspension travel x (1 + wheelRate / tyreRate): the tyre deflects under the same axle load (veh.kin.tyreRate_Npmm,
+  from car.tires.verticalRate_Npmm).
+- **Score effect.** None for MR002F / MR002G: scoring switches the map off (aeroConfig) unless car.aero.maps is set.
+- **Status.** Staged in runs/_dev/aeroP1 while the Step 6 run (lmopt15) uses the aero files; copied in after it ends.
