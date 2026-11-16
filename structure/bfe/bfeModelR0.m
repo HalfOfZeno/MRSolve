@@ -22,6 +22,9 @@ P.usisZ  = 375;   % USIS centreline Z at both hoops: frameTorsionFE default (mid
 P.fupZ   = 412;   % upper FBHS node on the FH: MR002E CAD FUP_Z (T 3.14.1: <= 50 mm below the USIS -> here 37 above)
 P.fbZ    = 670;   % FH bracing node: T 3.12.2 <= 50 mm below the FH top surface
 P.m3Z    = 660;   % shoulder-harness bar on the MH: T 5.5.5 shoulder-belt angle on the MR002E Percy
+if isfield(S, 'harness') && numel(S.harness) == 2       % 16 Nov 2026: frameStations' engine-clearing height, plus the A*
+    P.m3Z = S.harness(2) + max(31.75 / 2 - S.tubeR, 0);  % tube's extra radius over the stations' tube (clearance holds as built)
+end
 P.pmZ    = 513;   % rear-post mid node: MR002E rear lateral height (r0 rule: should follow the rear upper pickup Z)
 P.lowDz  = 25;    % F7 / M7 above the hoop base: MR002E lower-pickup nodes
 P.postX  = -50;   % front pickup posts (PL, PU) X: MR002E FLFAI X

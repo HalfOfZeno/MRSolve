@@ -84,9 +84,13 @@ S.post = B.post; S.post.y = max(B.post.y, eHalf + cl + B.tubeR);
 hz = max(B.harnessZ, eTop + cl + B.tubeR);
 EG = []; if getfield_or(B, 'useEngineCAD', true) && getfield_or(B, 'deriveEngineBay', true), EG = partGeometry(S, 'engine'); end
 if ~isempty(EG)                                  % real engine surface (team STEP) instead of its bounding box
-    for it = 1:2
-        xh = S.mhX(hz); near = abs(EG(:, 1) - xh) <= B.tubeR + cl & abs(EG(:, 2)) <= S.mh.y;
-        hz = B.harnessZ; if any(near), hz = max(hz, max(EG(near, 3)) + cl + B.tubeR); end
+    rB = getfield_or(B, 'harnessR', B.tubeR); tolB = getfield_or(B, 'harnessTol', 2);   % 16 Nov 2026: exact clearance
+    for it = 1:6
+        xh = S.mhX(hz); dx = EG(:, 1) - xh; need = cl + tolB + rB;
+        near = abs(dx) < need & abs(EG(:, 2)) <= S.mh.y;
+        hzNew = B.harnessZ; if any(near), hzNew = max(hzNew, max(EG(near, 3) + sqrt(need ^ 2 - dx(near) .^ 2))); end
+        if abs(hzNew - hz) < 0.05, hz = hzNew; break, end
+        hz = hzNew;
     end
     S.mh.y = B.mh.y; S.post.y = B.post.y;
     zz = EG(:, 3); xl = S.mhX(zz); nearL = abs(EG(:, 1) - xl) <= B.tubeR + cl;      % points beside the Main Hoop legs

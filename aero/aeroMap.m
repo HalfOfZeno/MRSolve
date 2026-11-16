@@ -27,7 +27,22 @@ if ~isFlat && isfield(ap, 'map') && isstruct(ap.map) && getfield_or(ap.map, 'ena
     ClA = interp2(HR, HF, mp.ClA, hR, hF, 'linear');
     CdA = interp2(HR, HF, mp.CdA, hR, hF, 'linear');
     cop = interp2(HR, HF, mp.CoP, hR, hF, 'linear');
+    usedMap = true;
+    % 16 Nov 2026 (aero interface P2.1): an ITEMISED map carries the axle split (ClA_F) and the drag line height
+    % (zDrag_m) instead of folding the drag pitching moment into CoP. It is turned into the exact equivalent CoP here,
+    % with the CFD-to-track factor on the LIFT only (drag raw):
+    %   front axle aero load / q = cfd * ClA_F - CdA * z_drag / WB,   total / q = cfd * ClA
+    % so four_corner_loads / heave_travel / camber_to_ground need no change. Exact wherever the map has downforce; at
+    % ClA ~ 0 a pure pitch couple cannot be a CoP, and there the parts' share alone is kept (cop = ClA_F / ClA).
+    itemised = strcmpi(char(getfield_or(mp, 'convention', 'cop')), 'itemised') && ~isempty(getfield_or(mp, 'ClA_F', [])) ...
+        && ~isempty(getfield_or(mp, 'zDrag_m', []));
+    if itemised
+        WB = getfield_or(mp, 'wheelbase_m', getfield_or(ap, 'wheelbase_m', NaN));
+        if ~isfinite(WB), error('aeroMap:wheelbase', 'An itemised map needs map.wheelbase_m (aeroConfig sets it).'); end
+        ClAF = interp2(HR, HF, mp.ClA_F, hR, hF, 'linear'); zD = interp2(HR, HF, mp.zDrag_m, hR, hF, 'linear');
+    end
 else
+    usedMap = false; itemised = false;
     ClA = ClA0 * ones(sz); CdA = CdA0 * ones(sz); cop = cop0 * ones(sz);
 end
 if isfield(ap, 'rearWing') && isstruct(ap.rearWing)
@@ -40,6 +55,20 @@ end
 % CFD / map value). Published FS correlation is 9-35 % optimistic on downforce; no CdA correlation error is published,
 % so drag is not scaled (Research/FS_aero_ranges_and_novel_concepts.md). The factor's distribution for robustness runs
 % is ap.cfdFactorUncertainty.
-ClA = ClA * getfield_or(ap, 'cfdFactor', 1);
-ClA = max(ClA, 0); CdA = max(CdA, 0); cop = min(max(cop, 0.05), 0.95);
+cfd = getfield_or(ap, 'cfdFactor', 1);
+if itemised
+    ClAt = ClA * cfd; frontLoad = cfd * ClAF - CdA .* zD / WB;
+    ok = abs(ClAt) > 1e-3;
+    cop(ok) = frontLoad(ok) ./ ClAt(ok); cop(~ok) = ClAF(~ok) ./ max(ClA(~ok), 1e-9);
+    if isfield(ap, 'rearWing') && isstruct(ap.rearWing)    % the wing-angle CoP delta on top, as on the CoP path
+        cop = cop + getfield_or(ap.rearWing, 'dCoP_per_deg', 0) * (getfield_or(ap.rearWing, 'angle_deg', 0) - getfield_or(ap.rearWing, 'ref_deg', 0));
+    end
+    ClA = ClAt;
+else
+    ClA = ClA * cfd;
+end
+ClA = max(ClA, 0); CdA = max(CdA, 0);
+% 16 Nov 2026 (aero interface P2.2): the 0.05-0.95 CoP clamp stays on the scalar placeholder only. A real map's front
+% share may leave [0, 1] (a front wing ahead of the front axle unloads the rear: 'front' config share > 1).
+if ~usedMap, cop = min(max(cop, 0.05), 0.95); end
 end

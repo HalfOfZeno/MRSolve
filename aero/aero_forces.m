@@ -38,11 +38,15 @@ else
     CL_eff = ap.CL * getfield_or(ap, 'cfdFactor', 1);   % 15 Nov 2026: CFD-to-track factor (aeroMap applies it on the other paths)
     CD_eff = ap.CD;
 end
-if isfield(ap, 'pitch_sensitivity_CL_per_g') && ap.pitch_sensitivity_CL_per_g ~= 0
-    CL_eff = ap.CL .* getfield_or(ap, 'cfdFactor', 1) .* (1 + ap.pitch_sensitivity_CL_per_g .* ax ./ g);
+% 16 Nov 2026 (aero interface P1.3): the scalar pitch sensitivities scale the coefficient the branch above chose
+% (they used to REPLACE it with the constant CL / CD, dropping the map and the wing-angle deltas), and they are not
+% applied at all when a real ride-height map was evaluated: the map already carries pitch through hF / hR.
+mapUsed = nargin > 3 && ~isempty(h) && aeroHasRealMap(ap);
+if ~mapUsed && isfield(ap, 'pitch_sensitivity_CL_per_g') && ap.pitch_sensitivity_CL_per_g ~= 0
+    CL_eff = CL_eff .* (1 + ap.pitch_sensitivity_CL_per_g .* ax ./ g);
 end
-if isfield(ap, 'pitch_sensitivity_CD_per_g') && ap.pitch_sensitivity_CD_per_g ~= 0
-    CD_eff = ap.CD .* (1 + ap.pitch_sensitivity_CD_per_g .* ax ./ g);
+if ~mapUsed && isfield(ap, 'pitch_sensitivity_CD_per_g') && ap.pitch_sensitivity_CD_per_g ~= 0
+    CD_eff = CD_eff .* (1 + ap.pitch_sensitivity_CD_per_g .* ax ./ g);
 end
 CL_eff = max(CL_eff, 0); % physically, downforce shouldn't go negative from this linear proxy
 CD_eff = max(CD_eff, 0);

@@ -189,7 +189,7 @@ if isfield(S, 'enginePose') && getfield_or(opts, 'fast', false)
     if strcmp(ieF, 'revb') && getfield_or(opts, 'engineEnvelopes', true)
         % 16 Nov 2026: rev B - the measured runners (max 270 mm) and the plenum hull against the shoulder-harness bar
         softF = getfield_or(getfield_or(opts, 'ie', struct()), 'soft', {});
-        EVf = ieEnvelopesRevB(S); EVf = EVf(strcmp({EVf.kind}, 'intake') & ~ismember({EVf.name}, softF) & ...
+        EVf = ieEnvelopesRevB(S, getfield_or(opts, 'ie', struct())); EVf = EVf(strcmp({EVf.kind}, 'intake') & ~ismember({EVf.name}, softF) & ...
             (contains({EVf.name}, 'runner') | contains({EVf.name}, 'plenum')));
         a0 = [S.harness(1), -S.mh.y, S.harness(2)]; ab = [0, 2 * S.mh.y, 0]; dmin = inf;
         for j = 1:numel(EVf)
@@ -274,7 +274,7 @@ if ~isempty(EG)
         % on the engine solid: capsule chains + the plenum hull (chassis/ieEnvelopesRevB, data/car/MR003/
         % MR003_ie_capsules_revB.csv), 'deliver' rows enforced (opts.ie.soft lists names reported instead), riding with the
         % engine pose (engine-fixed) or the rear post (the frame-hung R2 tail and muffler)
-        EV = ieEnvelopesRevB(S); mgn = getfield_or(opts, 'margin', struct());
+        EV = ieEnvelopesRevB(S, getfield_or(opts, 'ie', struct())); mgn = getfield_or(opts, 'margin', struct());   % opts.ie.file / .include reach the loader (rev C default)
         soft = getfield_or(getfield_or(opts, 'ie', struct()), 'soft', {});
         isSoft = ismember({EV.name}, soft);
         grp = {'intake', 'engine', 'Intake envelope (rev B)'; 'exhaust', 'engine', 'Exhaust envelope (rev B, engine-fixed)'; ...

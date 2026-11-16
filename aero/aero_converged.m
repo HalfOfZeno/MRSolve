@@ -30,9 +30,14 @@ if ~hasMap
     Fdown = q .* ClA .* pitchFactor(ap, ax, 'CL'); Fdrag = q .* CdA .* pitchFactor(ap, ax, 'CD'); cop = cop1 .* ones(size(V));
     return
 end
+% 16 Nov 2026 (aero interface F4): the ride height at an axle drops by the suspension travel AND the tyre's radial
+% deflection under the same axle load (springs in series): drop = travel * (1 + wheelRate / tyreRate). The camber model
+% keeps the suspension travel alone (info.travel*). veh.kin.tyreRate_Npmm absent = rigid tyre (the old behaviour).
+kt = getfield_or(veh.kin, 'tyreRate_Npmm', Inf);
+sF = 1 + veh.kin.wheelRateF_Npmm / kt; sR = 1 + veh.kin.wheelRateR_Npmm / kt;
 for it = 1:4
     [tF, tR] = heave_travel(veh, ax, Fdown, cop);
-    hF = hF0 - tF; hR = hR0 - tR;
+    hF = hF0 - sF * tF; hR = hR0 - sR * tR;
     [ClA, CdA, copN] = aeroMap(ap, hF, hR);
     q = 0.5 * ap.rho_air .* V.^2;
     FdownN = q .* ClA .* pitchFactor(ap, ax, 'CL');
@@ -46,11 +51,12 @@ end
 % must see exactly the same travel for the same force)
 [tF, tR] = heave_travel(veh, ax, Fdown, cop);
 info.travelF_mm = tF; info.travelR_mm = tR;
-h = [hF0 - tF(:), hR0 - tR(:)];
+h = [hF0 - sF * tF(:), hR0 - sR * tR(:)];
 end
 
 function f = pitchFactor(ap, ax, which)
 g = 9.81; f = ones(size(ax));
+if aeroHasRealMap(ap), return, end      % 16 Nov 2026 (P1.3): a real map carries pitch through hF / hR
 fld = ['pitch_sensitivity_' which '_per_g'];
 if isfield(ap, fld) && ap.(fld) ~= 0, f = max(1 + ap.(fld) .* ax ./ g, 0); end
 end

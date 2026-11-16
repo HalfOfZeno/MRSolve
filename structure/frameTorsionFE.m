@@ -40,7 +40,8 @@ N.FB = [fx fy 670]; N.FT = [fx fy - fR ftop];                         % brace no
 t = (-50 - bx) / (fx - bx);                                           % FBHS posts under the front-leg pickups
 N.PL = N.BB + t * (N.F1 - N.BB); N.PU = N.BT + t * (N.FUp - N.BT);
 N.M1 = [mhx(base) my base]; N.M7 = [mhx(lowR) my lowR]; N.M8 = [mhx(usisR) my usisR];
-N.M3 = [mhx(660) my 660]; N.MB = [S.mh.braceAt(1) 180 S.mh.braceAt(2)]; N.MT = [S.mh.topSurf(1) 150 S.mh.topSurf(2) - r];
+hzM3 = 660; if isfield(S, 'harness') && numel(S.harness) == 2, hzM3 = S.harness(2); end   % 16 Nov 2026: the stations' harness bar
+N.M3 = [mhx(hzM3) my hzM3]; N.MB = [S.mh.braceAt(1) 180 S.mh.braceAt(2)]; N.MT = [S.mh.topSurf(1) 150 S.mh.topSurf(2) - r];
 N.PB = [px py base]; N.PM = [px py 513]; N.PT = [px py S.post.zTop];
 fl = [800 960];
 N.FL1 = [fl(1), fy + (my - fy) * (fl(1) - fx) / (N.M1(1) - fx), base];

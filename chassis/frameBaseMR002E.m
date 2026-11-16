@@ -24,6 +24,7 @@ B.mh   = struct('x', 1238.9, 'y', 255, 'baseZ', 82.7, 'zTaper', 660, 'yBend', 17
 B.post = struct('dx', 170, 'y', 255, 'zTop', 722.9);                         % rear post X = L + dx
 B.sisLoZ = 82.7;                     % lower SIS centreline Z
 B.harnessZ = 660;                    % shoulder-harness bar Z (Size A, at the MH taper)
+B.harnessR = 31.75 / 2;              % 16 Nov 2026: the bar is an A* tube (1.250 x 0.083, member logic r1) - its own radius in the engine clearance
 % Percy v2 (F.5.6.5 95th-percentile template) in the side plane, [X Z]
 B.driver = struct('hip', [864 220], 'sh', [1101.6 648.5], 'head', [1150.2 924.3], 'headR', 150, ...
                   'knee', [437.4 392], 'foot', [52.8 139.5], 'toe', [-56.9 306.7]);

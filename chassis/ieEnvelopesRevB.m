@@ -19,7 +19,9 @@ function E = ieEnvelopesRevB(S, opts)
 %   rides 'frame' : X + (S.post.x - 1720)   (tailpipe + muffler hang on the rear frame via a slip joint)
 if nargin < 2, opts = struct(); end
 inc = getfield_or(opts, 'include', {'deliver'});
-f = getfield_or(opts, 'file', fullfile(suiteRoot(), 'data', 'car', 'MR003', 'MR003_ie_capsules_revB.csv'));   % adopted 16 Nov 2026
+% 16 Nov 2026 (19:30 UTC): default = REV C (proposals/ie_revC: runner reserve 230, secondaries +6 mm, filter F1 a
+% vertical Ø110 cone at (1460, -120, 900)); rev B stays loadable with opts.file = ..._revB.csv
+f = getfield_or(opts, 'file', fullfile(suiteRoot(), 'data', 'car', 'MR003', 'MR003_ie_capsules_revC.csv'));
 T = readtable(f, 'TextType', 'string', 'Delimiter', ',');
 T = T(ismember(T.status, string(inc)), :);
 names = unique(T.name, 'stable');
