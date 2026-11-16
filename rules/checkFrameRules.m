@@ -185,7 +185,21 @@ if isfield(S, 'enginePose') && getfield_or(opts, 'fast', false)
         rows = add(rows, 'Engine box top under the harness bar (fast stand-in)', 'packaging', (S.harness(2) - r) - S.engine.box(3, 2) + ...
             (B_harnessBoxSlack()), clr, '>=', 0, 'pack', 'box check + 11.9 mm (box vs CAD surface at the bar, MR002E)');
     end
-    if strcmpi(getfield_or(opts, 'ieEnvelopes', 'revA'), 'revA') && getfield_or(opts, 'engineEnvelopes', true)
+    ieF = lower(getfield_or(opts, 'ieEnvelopes', 'revB'));
+    if strcmp(ieF, 'revb') && getfield_or(opts, 'engineEnvelopes', true)
+        % 16 Nov 2026: rev B - the measured runners (max 270 mm) and the plenum hull against the shoulder-harness bar
+        softF = getfield_or(getfield_or(opts, 'ie', struct()), 'soft', {});
+        EVf = ieEnvelopesRevB(S); EVf = EVf(strcmp({EVf.kind}, 'intake') & ~ismember({EVf.name}, softF) & ...
+            (contains({EVf.name}, 'runner') | contains({EVf.name}, 'plenum')));
+        a0 = [S.harness(1), -S.mh.y, S.harness(2)]; ab = [0, 2 * S.mh.y, 0]; dmin = inf;
+        for j = 1:numel(EVf)
+            Pf = EVf(j).P; t = min(max(((Pf - a0) * ab') / (ab * ab'), 0), 1);
+            dmin = min(dmin, min(sqrt(sum((Pf - (a0 + t .* ab)) .^ 2, 2))) - r - EVf(j).r);
+        end
+        rows = add(rows, 'Intake envelope (rev B) to the shoulder-harness bar (fast stand-in)', 'packaging', dmin, 15, '>=', 0, 'pack', ...
+            'the full layer checks every tube');
+    end
+    if strcmp(ieF, 'reva') && getfield_or(opts, 'engineEnvelopes', true)
         % 16 Nov 2026: the rev A runners / plenum against the shoulder-harness bar - rev A's 'main fight' - so the search sees
         % it (the full layer checks every tube): the bar as a straight lateral at the harness height between the MH legs
         ieo = getfield_or(opts, 'ie', struct()); ieo.step = 25; EVf = ieEnvelopes(S, ieo);
@@ -223,7 +237,7 @@ if ~isempty(EG)
     % 16 Nov 2026: STOPGAP intake / exhaust envelopes riding with the engine pose (chassis/engineEnvelopes: assumptions
     % in its header; the intent chat's envelopes replace them) - capsules vs every frame tube, the exhaust vs the half
     % shafts, the muffler outlet inside CV 3.1.2, the intake under the CV 1.3.1 surface (MH top -> tyres)
-    ieMode = lower(getfield_or(opts, 'ieEnvelopes', 'revA')); if ~getfield_or(opts, 'engineEnvelopes', true), ieMode = 'none'; end
+    ieMode = lower(getfield_or(opts, 'ieEnvelopes', 'revB')); if ~getfield_or(opts, 'engineEnvelopes', true), ieMode = 'none'; end
     if strcmp(ieMode, 'stopgap')                     % reproduces the 16 Nov stopgap runs (opts.ieEnvelopes = 'stopgap')
         EV = engineEnvelopes(S);
         for kind = {'intake', 'exhaust'}
@@ -255,6 +269,67 @@ if ~isempty(EG)
         xT = S.mh.topSurf(1); zT = S.mh.topSurf(2); zSheet = zT - 2.48 * (PI(:, 1) - xT);  % MR002F plan sheet: 1131 / 1000 / 869 at X 1500 / 1550 / 1600
         rows = add(rows, 'Intake envelope (STOPGAP) under the CV 1.3.1 surface (MH top -> tyres)', 'FS CV 1.3.1', ...
             min(zSheet(PI(:, 1) > xT) - (PI(PI(:, 1) > xT, 3) + rI(PI(:, 1) > xT))), 0, '>=', getfield_or(getfield_or(opts, 'margin', struct()), 'intakeSheet', 0), 'gate', 'centreline section of the surface, MR002F plan values');
+    elseif strcmp(ieMode, 'revb')
+        % 16 Nov 2026 (default): the intake / exhaust chat's REV B (MR003/MR003_intake_exhaust_envelopes_revB.md), measured
+        % on the engine solid: capsule chains + the plenum hull (chassis/ieEnvelopesRevB, data/car/MR003/
+        % MR003_ie_capsules_revB.csv), 'deliver' rows enforced (opts.ie.soft lists names reported instead), riding with the
+        % engine pose (engine-fixed) or the rear post (the frame-hung R2 tail and muffler)
+        EV = ieEnvelopesRevB(S); mgn = getfield_or(opts, 'margin', struct());
+        soft = getfield_or(getfield_or(opts, 'ie', struct()), 'soft', {});
+        isSoft = ismember({EV.name}, soft);
+        grp = {'intake', 'engine', 'Intake envelope (rev B)'; 'exhaust', 'engine', 'Exhaust envelope (rev B, engine-fixed)'; ...
+               'exhaust', 'frame', 'Exhaust envelope (rev B, frame-hung R2)'};
+        for g = 1:size(grp, 1)
+            for hardRow = [true false]
+                ek = EV(strcmp({EV.kind}, grp{g, 1}) & strcmp({EV.rides}, grp{g, 2}) & (isSoft ~= hardRow));
+                best = inf; who = ''; req = 15;
+                for j = 1:numel(ek)
+                    [cj, mj] = cloudClear(ek(j).P, T); cj = cj - ek(j).r;
+                    if cj - ek(j).clr < best - req, best = cj; who = sprintf('%s / %s', ek(j).name, mj); req = ek(j).clr; end
+                end
+                if isempty(ek), continue, end
+                if hardRow
+                    rows = add(rows, sprintf('%s to nearest frame tube: %s', grp{g, 3}, who), 'packaging', best, req, '>=', 0, 'pack', ...
+                        'rev B capsules vs the beam-model tubes (the head-restraint support is not in the model: CAD check)');
+                else
+                    rows = add(rows, sprintf('%s (soft) to nearest frame tube: %s', grp{g, 3}, who), 'packaging', best, NaN, 'info', 0, 'info', ...
+                        sprintf('needs >= %g + tolerance; reported, not gated', req));
+                end
+            end
+        end
+        ex = EV(strcmp({EV.kind}, 'exhaust'));
+        if ~isempty(ex)
+            Pall = vertcat(ex.P); rAll = cell2mat(arrayfun(@(e) e.r * ones(size(e.P, 1), 1), ex', 'UniformOutput', false));
+            yW = B_rearWheelY(S); zW = getfield_or(S, 'rearWheelZ', 255); trv = getfield_or(opts, 'travel_mm', [-30 30]); hsMin = inf;
+            for sd = [-1 1]
+                for dzT = linspace(trv(1), trv(2), 5)
+                    a0 = [S.diff.x, sd * S.diff.half, S.diff.z]; b0 = [S.L, sd * yW, zW + dzT];
+                    ab = b0 - a0; L2 = ab * ab'; t = min(max(((Pall - a0) * ab') / L2, 0), 1);
+                    dd = sqrt(sum((Pall - (a0 + t .* ab)) .^ 2, 2)) - rAll; sL = t * sqrt(L2);
+                    rad = 15 + 30 * (sL < 90 | sL > sqrt(L2) - 90);
+                    hsMin = min(hsMin, min(dd - rad));
+                end
+            end
+            rows = add(rows, 'Exhaust envelope (rev B) to the half shafts and CV boots (heat, shielded)', 'packaging', hsMin, 25, '>=', 0, 'pack', ...
+                sprintf('swept over %s mm of wheel travel; boot r 45 / shaft r 15 ASSUMED until the CV joint is chosen', mat2str(trv)));
+        end
+        ou = EV(contains({EV.name}, 'outlet'));
+        if ~isempty(ou)
+            po = ou(1).P(end, :);
+            rows = add(rows, 'Exhaust outlet behind the rear axle (rev B R2)', 'FS CV 3.1.2', po(1) - S.L, 450, '<=', 0, 'gate', '<= 450 mm behind the rear-axle centreline');
+            rows = add(rows, 'Exhaust outlet height (rev B R2)', 'FS CV 3.1.2', po(3) + ou(1).r, 600, '<=', 0, 'gate', '<= 600 mm above the ground (pipe top)');
+        end
+        inE = EV(strcmp({EV.kind}, 'intake') & ~isSoft);
+        if ~isempty(inE)
+            SE = surfaceEnvelope(S, getfield_or(opts, 'surfaceEnvelope', struct()));
+            dm = arrayfun(@(e) min(SE.dist(e.P)) - e.r, inE); [dmin, iw] = min(dm);
+            rows = add(rows, sprintf('Intake envelope (rev B) inside the T 1.1.18 surface envelope: %s', inE(iw).name), 'FS CV 1.3.1', dmin, 0, '>=', ...
+                getfield_or(mgn, 'intakeSheet', 0), 'gate', 'convex hull of the MH top, FH top, bulkhead top, rear-post top and the tyre outer edges (rules/surfaceEnvelope)');
+            zmin = min(arrayfun(@(e) min(e.P(:, 3)) - e.r, inE));
+            rows = add(rows, 'Intake envelope (rev B) >= 350 mm above the ground', 'FS CV 1.3.2', zmin, 350, '>=', 0, 'pack', 'below 350 mm the intake needs T 3.15 impact protection');
+        end
+        rows = add(rows, 'Exhaust to fuel system (CV 2.2.3) and throttle cable (CV 1.5.5): 50 mm', 'FS CV 2.2.3', NaN, 50, 'info', 0, 'info', ...
+            'rev B: the fuel tank must sit at X <= 1138 (engine frame X <= -389) wherever it is below Z 503 - tank geometry is a CAD check');
     elseif strcmp(ieMode, 'reva')
         % 16 Nov 2026 (default): the intake / exhaust intent chat's rev A boxes (chassis/ieEnvelopes; PLACEHOLDER engine
         % anchors +-50 mm until rev B), with the clearance classes of its CSV: structure 15, heat behind a shield 25 (bare

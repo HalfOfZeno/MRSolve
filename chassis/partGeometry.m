@@ -18,6 +18,14 @@ if ~isfield(cache, which)
     cache.(which) = readmatrix(f);
 end
 P = cache.(which);
+if strcmp(which, 'engine') && ~getfield_or(S, 'keepStockThrottles', false)
+    % 16 Nov 2026 (intake / exhaust rev B, section 0 and 5.1): the CBR600RR model carries the STOCK throttle bodies (car
+    % X 1316-1425, Z 550-629, Y -158..+182 at the base pose); they come off for the FS intake (CV 1.7.1: one throttle,
+    % upstream of the restrictor), so their points are phantom metal for every clearance check. Engine-frame box:
+    % engY = X - 730, engZ = Z - 425, engX = Y + 715.16
+    tb = P(:, 2) >= 586 & P(:, 2) <= 695 & P(:, 3) >= 125 & P(:, 3) <= 204 & P(:, 1) >= 557.2 & P(:, 1) <= 897.2;
+    P = P(~tb, :);
+end
 switch which
     case 'engine'
         dX = getfield_or(S, 'engineShift', 0);

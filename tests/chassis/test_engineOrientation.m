@@ -14,7 +14,7 @@ end
 
 function setupOnce(tc)
 P = readmatrix(fullfile(suiteRoot(), 'chassis', 'data', 'CBR600RR_engine_frame.csv'));
-G = partGeometry(struct('engineShift', 0), 'engine');
+G = partGeometry(struct('engineShift', 0, 'keepStockThrottles', true), 'engine');   % same points, same order
 A = [P, ones(size(P, 1), 1)] \ G;                   % the affine map partGeometry applies (exact: 4 x 3)
 tc.TestData.P = P; tc.TestData.M = round(A(1:3, :)', 6); tc.TestData.t = A(4, :);
 yC = 1527 - 730; zC = 360 - 425;                    % countershaft line in the STEP frame (frame base: X 1527, Z 360)

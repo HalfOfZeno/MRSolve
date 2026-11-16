@@ -44,7 +44,7 @@ switch in.mode
         vSource = 'MR002E stations, the r77 / r78 solve settings (dev_mr002f_corner.m, archived)';
     case 'optimize'
         Lo = in.layout;                                  % the Step 6 run's stage output (inputs): pick, S, window, car
-        car = Lo.optimize.car; S = Lo.S; W = Lo.optimize.window; cco = in.cc;
+        car = Lo.optimize.car; S = Lo.S; W = getfield_or(Lo.optimize, 'window', []); cco = in.cc;   % no window: the pick only
         for k = 1:size(in.carSet, 1), car = setNested(car, in.carSet{k, 1}, in.carSet{k, 2}); end
         B.pedalBox = pedalBoxDefault(car);               % the Step 6 frame base (FS T 3.20.1 pedal box)
         vSource = sprintf('Step 6 run %s: pick + station window', in.layoutRun);
@@ -75,8 +75,10 @@ if strcmp(in.mode, 'optimize')
     for a = 1:2
         rc.checkCancel(); p0 = 0.15 + 0.2 * (a - 1);
         rc.progress(p0, sprintf('%s corner: ranked solve (%d starts, targets %s)', ax{a}, in.nStarts, tSrc));
-        [hp, RR] = optimizeCornerRanked(car, ax{a}, struct('seed', in.seed, 'nStarts', in.nStarts, 'targets', T, ...
-            'rng', in.rng, 'progress', @(m) rc.progress(p0, sprintf('%s corner: %s', ax{a}, m))));
+        oo = struct('seed', in.seed, 'nStarts', in.nStarts, 'targets', T, 'rng', in.rng, ...
+            'progress', @(m) rc.progress(p0, sprintf('%s corner: %s', ax{a}, m)));
+        if ~isempty(fieldnames(in.budget)), oo.budget = in.budget; end
+        [hp, RR] = optimizeCornerRanked(car, ax{a}, oo);
         car.geometry.(hpf{a}) = hp;
         out.solve.(ax{a}) = struct('feasible', RR.feasible, 'gMax', RR.gMax, 'time_s', RR.time_s, ...
             'cornerStages', RR.cornerStages, 'actuationStages', RR.actuationStages);
@@ -153,7 +155,7 @@ def.deps = {'fn:buildCar', 'fn:frameStations', 'fn:cornerConstraints', 'fn:corne
     'fn:optimizeCornerRanked', 'fn:rankedTargets', 'fn:stationsFromPickups', 'fn:checkFrameRules', 'fn:fsScoreCar', ...
     'car', 'chassis', 'opt', 'rules'};
 def.needs = {};
-def.options = {'mode', 'cc', 'travel_mm', 'cv', 'layoutRun', 'rankingFile', 'nStarts', 'rng', 'seed', 'rules', 'direct', 'ctx', 'carSet'};
+def.options = {'mode', 'cc', 'travel_mm', 'cv', 'layoutRun', 'rankingFile', 'nStarts', 'rng', 'seed', 'rules', 'direct', 'ctx', 'carSet', 'budget'};
 def.inputs = @inputs;
 def.gate = @gate;
 def.summary = @summary;
@@ -188,6 +190,7 @@ if strcmp(in.mode, 'optimize')
     in.rules = getfield_or(sopts, 'rules', lr);
     in.rankingFile = char(getfield_or(sopts, 'rankingFile', fullfile(rc.codeRoot, 'reports', 'ranking', 'ranking_v2c.mat')));
     in.nStarts = getfield_or(sopts, 'nStarts', 12); in.rng = getfield_or(sopts, 'rng', 0);
+    in.budget = getfield_or(sopts, 'budget', struct());      % lexOptimize budget overrides (smoke tests)
     in.seed = char(getfield_or(sopts, 'seed', 'car'));
     in.direct = logical(getfield_or(sopts, 'direct', true));
     in.carSet = getfield_or(sopts, 'carSet', cell(0, 2));   % {'geometry.rimInnerRadius_m', 0.159; ...} on the Step 6 car
@@ -198,7 +201,7 @@ if strcmp(in.mode, 'optimize')
     if isstruct(cx), in.ctx = cx; else, Lc = load(fullfile(rc.codeRoot, 'data', 'scoring', [char(cx) '.mat']), 'ctx'); in.ctx = Lc.ctx; end
     rk = ''; if isfile(in.rankingFile), rk = contentHash(fileread(in.rankingFile)); end
     key.layout = struct('run', in.layoutRun, 'cacheKey', st.cacheKey); key.ranking = struct('file', in.rankingFile, 'hash', rk);
-    key.solve = struct('nStarts', in.nStarts, 'rng', in.rng, 'seed', in.seed, 'direct', in.direct, 'ctx', in.ctx.hash);
+    key.solve = struct('nStarts', in.nStarts, 'rng', in.rng, 'seed', in.seed, 'direct', in.direct, 'ctx', in.ctx.hash, 'budget', in.budget);
     key.rules = in.rules;
 end
 end

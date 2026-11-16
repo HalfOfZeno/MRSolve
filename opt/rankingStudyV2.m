@@ -30,7 +30,7 @@ def = {
 q = getfield_or(opts, 'quantities', def(:, 1)');
 rg = getfield_or(opts, 'ranges', struct());
 rows = def(ismember(def(:, 1), q), :);
-d0 = carDerive(rmfieldIf(car, 'derived'));
+d0 = carDerive(rmfieldIf(car, 'derived')); d0 = d0.derived;   % carDerive returns the CAR
 base = baseValues(car, d0);
 names = {}; fields = {}; optimum = []; atStake = []; perEvent = zeros(0, 4); sweeps = {};
 nTot = size(rows, 1) * nS; done = 0;
