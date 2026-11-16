@@ -48,6 +48,7 @@ T.rows = {
                                      '1000-2000 (+-4) + engine-mount height 120-400 (+-2) + the intake part itself ISO 2768-c 120-400 (+-1.2)']
     'FS CV 1\.3\.2',             T.lin(300) + T.c2768(300), 'intake >= 350 above ground: engine-mount height (+-2) + intake part (+-1.2)'
     'FS CV 3\.1\.2',             T.lin(300) + T.lin(300), 'exhaust outlet: hanger tabs to the rear-pickup post 120-400 (+-2) + exhaust weldment 120-400 (+-2)'
+    'FS T 2\.2\.1',              T.lin(300), 'ground clearance of a frame-hung part: hanger tab height 120-400 (+-2)'
     'Exhaust envelope.*half shaft', T.lin(300) + T.lin(300), 'exhaust to the half shafts: exhaust weldment (+-2) + diff carriers (+-2)'
     'Exhaust envelope',          T.lin(300) + T.part, 'exhaust to the frame: exhaust weldment (+-2) + local tube position (+-2)'
     'Intake envelope',           T.c2768(300) + T.part, 'intake to the frame: intake part ISO 2768-c (+-1.2) + local tube position (+-2)'

@@ -169,6 +169,27 @@ end
 if nA >= 2, carOut.setup.arbFront_NmPerDeg = xb(nS+nF+1); carOut.setup.arbRear_NmPerDeg = xb(nS+nF+2); R.setup = xb(nS+nF+1:end); end
 carOut = carRederiveTotals(carOut);
 R.v = cell2struct(num2cell(xb(1:nS)), names, 2); R.S = info.S; R.rules = info.rules.table; R.feasible = all(gb <= 1e-3);
+% 16 Nov 2026 (user: the chassis is defined by the pickups): the station WINDOW for the corner stage - each station
+% variable swept alone across its box with the others at the pick, FULL rules; the window is the contiguous run around
+% the pick that stays feasible and within opts.windowPts of its predicted points (surface points; the curves are kept so
+% Step 7 can apply any threshold). One-variable slices: the true feasible set is larger where variables trade.
+if getfield_or(opts, 'window', false)
+    rSaveW = rOpts; rOpts.fast = false; dPts = getfield_or(opts, 'windowPts', 1); nW = getfield_or(opts, 'windowN', 13);
+    p0 = info.points(end); W = struct('variable', {}, 'best', {}, 'lo', {}, 'hi', {}, 'grid', {}, 'pts', {}, 'feasible', {});
+    for k = 1:nS
+        if span(k) == 0, continue, end
+        gk = unique([linspace(LB(k), UB(k), nW), xb(k)]); pk = nan(size(gk)); fk = false(size(gk));
+        for q = 1:numel(gk)
+            xq = xb; xq(k) = gk(q);
+            try, [~, gq, iq] = evalX(xq); pk(q) = iq.points(end); fk(q) = all(gq <= 1e-3); catch, end
+        end
+        ok = fk & pk >= p0 - dPts; i0 = find(gk == xb(k), 1); okR = ok; okR(i0) = true;
+        a = i0; while a > 1 && okR(a - 1), a = a - 1; end
+        b = i0; while b < numel(gk) && okR(b + 1), b = b + 1; end
+        W(end + 1) = struct('variable', names{k}, 'best', xb(k), 'lo', gk(a), 'hi', gk(b), 'grid', gk, 'pts', pk, 'feasible', fk); %#ok<AGROW>
+    end
+    R.window = W; R.windowPts = dPts; rOpts = rSaveW;
+end
 if ~isempty(cvOpt), R.halfShaft = halfShaftSweep(cvCar, B, info.S, cvOpt); end
 R.pred = array2table(info.points, 'VariableNames', cfg); R.J = Jb; R.P = info.P;
 % reference (MR002E stations) through the same surrogate

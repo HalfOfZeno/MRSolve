@@ -30,8 +30,11 @@ B.driver = struct('hip', [864 220], 'sh', [1101.6 648.5], 'head', [1150.2 924.3]
 B.sw = struct('top', [444.3 698.1], 'bot', [487.7 451.9], 'rimR', 12.7);    % steering wheel rim (side view)
 B.hrPadT = 38;                       % head-restraint pad, T.2.8.7.b minimum
 % CBR600RR envelope and output sprocket, and the Drexler diff
-B.engine = struct('com', [1385 0 270], 'box', [1141 1629; -230 230; 81 640], 'spr', [1527 -115.8 360]);
-B.diff = struct('x', 1712, 'y', 25.6, 'z', 255.8, 'half', 150);
+% 16 Nov 2026: the MR002E SolidWorks skeleton is +Y RIGHT (MR002F plan; intake / exhaust and member-logic chats); MRSolve is
+% Y LEFT, so the CAD's asymmetric values are mirrored: the output sprocket / chain is on the car's LEFT (+115.8, the CBR's
+% left-side chain) and the diff body centre on the right (-25.6). Everything symmetric is unchanged.
+B.engine = struct('com', [1385 0 270], 'box', [1141 1629; -230 230; 81 640], 'spr', [1527 115.8 360]);
+B.diff = struct('x', 1712, 'y', -25.6, 'z', 255.8, 'half', 150);
 B.rearWheelY = 605;                  % rear wheel centre |Y| (track 1210)
 B.clear_mm = 15;                     % part-to-tube clearance the MR002 CAD iteration set (tests/dev/dev_mr002_design.m)
 % chain: 520 pitch, 13 / 52 (final drive 4.00, ledger)
