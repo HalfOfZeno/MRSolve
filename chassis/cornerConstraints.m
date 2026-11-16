@@ -1,0 +1,142 @@
+function [CC, info] = cornerConstraints(S, car, opts)
+%CORNERCONSTRAINTS The corner-solve constraint set (Step 7) derived from the frame stations (16 Nov 2026).
+% The port of archive/sprints_2026-11/tests/dev/dev_mr002f_corner.m (5-6 Nov 2026, the solves behind the MR002F
+% corners r77 / r78), with every value traced to a station of chassis/frameStations instead of the MR002E CAD
+% numbers, so the corners follow whatever frame Step 6 releases. Until now these values lived only in that archived
+% script (MR002F.solveConstraints lists them as 'unknown'). Returns the car.chassis fields that
+% opt/ranked/rankedParams, evaluateCornerR and evaluateActuationR read:
+%   front: cornerBoxFront_mm, hoopCouplingFront, actuationBoxFront_mm, actuationKeepOutFront
+%   rear:  cornerBoxRear_mm,  hoopCouplingRear,  toeLinkPostRear,      actuationKeepOutRear
+%
+%   CC = cornerConstraints(S, car)      then  for f = fieldnames(CC)', car.chassis.(f{1}) = CC.(f{1}); end
+%   [CC, info] = cornerConstraints(S, car, opts)        (car is read for nothing yet: kept for the rear actuation box)
+%     opts.tab         [lo hi] pickup bolt centre from the host tube SURFACE, mm (default [17.1 23]: MM-5 head R 11.1
+%                      + 6 mm weld toe .. 23, ISO 13920 class B; carMR004)
+%     opts.tol         hoop-plane / node build tolerance, mm (default 2, ISO 13920 class B)
+%     opts.usisTol     USIS band build tolerance, mm (default 3)
+%     opts.lowBase     [front rear]: the LOWER inboard pickups on the hoops sit AT the hoop base node (+-tol) instead
+%                      of anywhere in opts.baseBand (default [true true]: team, 5 Nov 2026 - a pickup mid-leg bends the
+%                      hoop, FLRAI at Z 200 put ~160-340 N m into the FH leg; the r77 front used false)
+%     opts.baseBand    [lo hi] hoop-base band when lowBase is false (default [baseZ 200], team MR002)
+%     opts.frontLegX   X range of the front-leg pickups (upper / lower mf), default [S.bh.x + 2r, S.fh.x - 2r]: inside
+%                      the front bay, one tube diameter clear of the bulkhead and the Front Hoop (r77: [-400 400])
+%     opts.legZ        Z range of the front-leg and rear-post pickups (default [75 420], team MR002)
+%     opts.rack        'mc' (default, r77) | 'pedal': the steering rack above the master cylinders or above the pedals
+%     opts.rackClear   [team clearance, Narrco collar R] (default [15 11.25])
+%     opts.rackY       rack-end Y band (default [125 230])
+%     opts.frontRailY  front-bay rail line at the FLFAI / FUFAI posts (default 190.5: MR002E CAD; Step 6 keeps the
+%                      front-bay widths)
+%     opts.fupZ        upper FBHS node Z at the Front Hoop (default 412, MR002E FUP_Z): the rack stays 15 mm + collar
+%                      under the upper FBHS line from the bulkhead top (S.bh.x, S.bh.z1) to (S.fh.x, fupZ)
+%     opts.actY / actZ front rocker / damper box Y and Z (default [30 180] / [75 420])
+%     opts.pedalBox    team floor-mount 3-pedal box (default 240 w x 330 d x 230 h, MCs 110 deep x 112 high, +20 mm
+%                      envelope; supplier top view, 5 Nov 2026)
+%     opts.mhXShift    mm added to the Main Hoop base X (default 0; the r78 reproduction uses 3.5, the dev script's
+%                      FS T 5.7.2/3 head-restraint room at 8.0 deg lean - Step 6 checks those rows itself)
+%     opts.toeLinkSide +1 outboard (default) | -1 inboard of the rear toe-link post
+%     opts.planar      rocker attachments inside the pivot-bearing span (default false)
+%     opts.hostTubes   struct .front / .rear: N x 7 [ax ay az bx by bz r] frame tubes the rockers / dampers mount to
+%                      and clear (default empty: until the frame member logic is encoded; reports/MR002F/hosts_*_v3.csv
+%                      reproduce the MR002E solves)
+%   info  .source (one line per field), .needs (data still missing)
+if nargin < 2, car = struct(); end %#ok<NASGU>
+if nargin < 3 || isempty(opts), opts = struct(); end
+r = S.tubeR; tab = getfield_or(opts, 'tab', [17.1 23]); tol = getfield_or(opts, 'tol', 2);
+ut = getfield_or(opts, 'usisTol', 3); lowBase = getfield_or(opts, 'lowBase', [true true]);
+if isscalar(lowBase), lowBase = [lowBase lowBase]; end
+legZ = getfield_or(opts, 'legZ', [75 420]);
+usis = [S.sisLoZ + 2 * r + 240, S.sisLoZ + 320] + [ut -ut];      % FS T 3.15.1 USIS centreline band, +- build tolerance
+ty = @(yTube) yTube + r + tab;                                     % pickup Y band for a tube centreline at yTube
+CC = struct(); src = {}; needs = {};
+
+% ---------------------------------------------------------------------------------------------------------- front
+fhX = S.fh.x; fhY = S.fh.y;
+baseF = baseBand(S.fh.baseZ, lowBase(1));
+yh = ty(fhY); yr = ty(getfield_or(opts, 'frontRailY', 190.5));
+fx = getfield_or(opts, 'frontLegX', [S.bh.x + 2 * r, fhX - 2 * r]);
+cb = struct();
+cb.upper_mr = [fhX - tol, yh(1), usis(1); fhX + tol, yh(2), usis(2)];          % FURAI on the Front Hoop, USIS band
+cb.lower_mr = [fhX - tol, yh(1), baseF(1); fhX + tol, yh(2), baseF(2)];        % FLRAI at the hoop base
+cb.upper_mf = [fx(1), yr(1), legZ(1); fx(2), yr(2), legZ(2)];                  % FUFAI / FLFAI on the front-bay posts
+cb.lower_mf = cb.upper_mf;
+% steering rack: above the master cylinders ('mc') or above the pedals ('pedal'), against the team pedal box as its
+% L-shape, 15 mm + collar clear, under the upper FBHS line
+pb = getfield_or(opts, 'pedalBox', struct('width', 240, 'depth', 330, 'height', 230, 'mcDepth', 110, 'mcHeight', 112, 'oversize', 20));
+t0 = S.driver.toe(1); o = pb.oversize; fz = S.driver.foot(2); rk = sum(getfield_or(opts, 'rackClear', [15 11.25]));
+pedal = [t0 - pb.depth - o, t0 + o; -(pb.width / 2 + o), pb.width / 2 + o; fz, fz + pb.height + o];
+xMC = [t0 - pb.depth - o, t0 - pb.depth + pb.mcDepth + o]; zMC = fz + pb.mcHeight + o; zPed = fz + pb.height + o;
+% the bulkhead: frameStations already pushed it ahead of the pedal box when S carries the pedal envelope (FS T 3.20.1);
+% otherwise (the MR002E base) the dev script's push, 25 mm + tube radius ahead of the box
+if isfield(S, 'pedalEnv'), bhx = S.bh.x; else, bhx = min(S.bh.x, pedal(1, 1) - 25 - r); end
+fupZ = getfield_or(opts, 'fupZ', 412);
+zFB = @(x) S.bh.z1 + (fupZ - S.bh.z1) * (x - bhx) / (fhX - bhx) - r - rk;    % under the upper FBHS line
+rkY = getfield_or(opts, 'rackY', [125 230]);
+switch lower(getfield_or(opts, 'rack', 'mc'))
+    case 'mc'
+        cb.tie_inner = [bhx + r + rk, rkY(1), zMC + rk; xMC(2) - rk, rkY(2), zFB(xMC(2))];
+    case 'pedal'      % X limited to where the rack has >= 10 mm of height room under the upper FBHS
+        xr = fzero(@(x) zFB(x) - (zPed + rk + 10), [bhx fhX]);
+        cb.tie_inner = [xMC(2) - rk, rkY(1), zPed + rk; min(xr, t0 + o), rkY(2), zFB(xMC(2) - rk)];
+    otherwise
+        error('cornerConstraints:rack', 'opts.rack must be ''mc'' or ''pedal''.');
+end
+CC.cornerBoxFront_mm = cb;
+CC.hoopCouplingFront = struct('tol', tol, 'lean', 0);
+% front rocker / damper: inside the bulkhead bay AND ahead of the FS T 4.2.1 internal-cross-section sweep (starts
+% 100 mm behind the Percy toe; minus the TTX25 body R 24.6 and 15 mm), clear of the pedal box and the rack
+xT12 = t0 + 100 - 24.6 - 15;
+CC.actuationBoxFront_mm = [bhx + r + 15, min(fhX - r - 15, xT12); getfield_or(opts, 'actY', [30 180]); getfield_or(opts, 'actZ', [75 420])];
+CC.actuationKeepOutFront = struct('rockerLeverMax', 100, 'keepOutClearance', 15, 'rackR', 11.25, 'keepOutBoxes', {{pedal}}, ...
+    'rockerPlanar', getfield_or(opts, 'planar', false));
+src(end + 1, :) = {'front', sprintf('FH X %.1f Y %.1f, bulkhead X %.1f (%s), USIS band %s, base %s, rack %s, pedal box %s', ...
+    fhX, fhY, bhx, ternary(isfield(S, 'pedalEnv'), 'frameStations', 'pushed 25 + r ahead of the pedal box'), ...
+    mat2str(usis, 4), mat2str(baseF, 4), getfield_or(opts, 'rack', 'mc'), mat2str(round(pedal, 1)))};
+
+% ----------------------------------------------------------------------------------------------------------- rear
+lean = S.mh.lean; xs = getfield_or(opts, 'mhXShift', 0);
+mhX0 = S.mh.x + xs; mhX = @(z) mhX0 + (z - S.mh.baseZ) * tand(lean);
+mhY = S.mh.y; poY = S.post.y; postX = S.post.x;
+baseR = baseBand(S.mh.baseZ, lowBase(2));
+ym = ty(mhY); yp = ty(poY); cb = struct();
+cb.upper_mf = [mhX(usis(1)) - tol, ym(1), usis(1); mhX(usis(2)) + tol, ym(2), usis(2)];       % RUFAI on the Main Hoop
+cb.lower_mf = [mhX(baseR(1)) - tol, ym(1), baseR(1); mhX(baseR(2)) + tol, ym(2), baseR(2)];   % RLFAI at its base
+cb.upper_mr = [postX - tol, yp(1), legZ(1); postX + tol, yp(2), legZ(2)];                     % RURAI / RLRAI on the post
+cb.lower_mr = cb.upper_mr;
+% rear toe-link inner: anywhere along the lower rail (MH base -> post base) one tube diameter clear of its end nodes,
+% Z from the lower rail to the USIS band floor, Y loose; evaluateCornerR's toe-link post coupling sets the real Y band
+sgn = getfield_or(opts, 'toeLinkSide', 1);
+cb.tie_inner = [mhX0 + 2 * r, min(mhY, poY) - r - tab(2) - 5, baseR(1) - tol; postX - 2 * r, max(mhY, poY) + r + tab(2) + 5, usis(1)];
+CC.cornerBoxRear_mm = cb;
+CC.hoopCouplingRear = struct('tol', tol, 'lean', lean);
+CC.toeLinkPostRear = struct('x0', mhX0, 'y0', mhY, 'x1', postX, 'y1', poY, 'r', r, 'tab', tab, 'side', sgn);
+% keep-outs: the (posed) engine envelope and the diff + rear sprocket (sprocket OD about the diff axis, diff width)
+eng = S.engine.box;
+odR = getfield_or(S.chain, 'odR', 272);
+diffBox = [S.diff.x + [-1 1] * odR / 2; S.diff.y + [-1 1] * S.diff.half; S.diff.z + [-1 1] * odR / 2];
+CC.actuationKeepOutRear = struct('rockerLeverMax', 100, 'keepOutClearance', 15, 'keepOutBoxes', {{eng, diffBox}}, ...
+    'rockerPlanar', getfield_or(opts, 'planar', false));
+src(end + 1, :) = {'rear', sprintf('MH base X %.1f lean %.2f Y %.1f, post X %.1f Y %.1f, base %s, engine box %s, diff box %s', ...
+    mhX0, lean, mhY, postX, poY, mat2str(baseR, 4), mat2str(round(eng, 1)), mat2str(round(diffBox, 1)))};
+
+% host tubes (rocker pivots / damper eyes on a frame tube, 17.1-23 mm off its surface)
+ht = getfield_or(opts, 'hostTubes', struct());
+for ax = {'front', 'rear'}
+    f = ternary(strcmp(ax{1}, 'front'), 'actuationKeepOutFront', 'actuationKeepOutRear');
+    if isfield(ht, ax{1}) && ~isempty(ht.(ax{1}))
+        CC.(f).frameTubes = ht.(ax{1}); CC.(f).hostTab = tab;
+    end
+end
+if ~isfield(ht, 'front') || isempty(ht.front)
+    needs{end + 1} = 'frame member logic (host tubes for the rocker pivots / damper eyes): the actuation stage runs without host-tab rows';
+end
+needs{end + 1} = 'rear rocker / damper box (chassis.actuationBoxRear_mm): the car''s own value is used (not derived from the stations yet)';
+info = struct('source', {src}, 'needs', {needs}, 'usis', usis, 'baseFront', baseF, 'baseRear', baseR, 'bulkheadX', bhx, 'pedal', pedal);
+
+    function b = baseBand(z0, low)
+        if low, b = z0 + [-tol tol]; else, b = getfield_or(opts, 'baseBand', [z0 200]); end
+    end
+end
+
+function out = ternary(c, a, b)
+if c, out = a; else, out = b; end
+end
