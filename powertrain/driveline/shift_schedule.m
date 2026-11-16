@@ -53,6 +53,10 @@ for g = 1:nG-1
     [~, j] = min(J);
     if j > nGrid, V_up(g) = Vhi; else, V_up(g) = Vg(j); end
 end
+% 16 Nov 2026 (rev B D11): a fixed-upshift driver (ep.upshift_rpm) shifts no later than the speed where gear g reaches it
+if isfield(ep, 'upshift_rpm') && ~isempty(ep.upshift_rpm) && isfinite(ep.upshift_rpm) && nG > 1
+    V_up = min(V_up, ep.upshift_rpm * k ./ G(1:nG-1));
+end
 V_up = cummax(V_up);                          % guard: schedule must be monotone
 S.V_up = V_up;
 S.hyst = hyst;

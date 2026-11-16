@@ -32,6 +32,11 @@ eta = dl.driveline_efficiency;
 
 rpm_all = rpm_from_speed(V, 1:nG, dl, r_wheel);   % n x nG natural engine rpm per gear (V is a column)
 legal   = rpm_all >= ep.min_usable_rpm & rpm_all <= ep.redline_rpm;
+% 16 Nov 2026 (intake / exhaust rev B, D11): a FIXED-UPSHIFT driver. ep.upshift_rpm caps the rpm of every gear but the
+% top one (the top gear still runs to the limiter). Absent / inf = the optimal-shift driver (unchanged).
+if isfield(ep, 'upshift_rpm') && ~isempty(ep.upshift_rpm) && isfinite(ep.upshift_rpm) && nG > 1
+    legal(:, 1:nG-1) = legal(:, 1:nG-1) & rpm_all(:, 1:nG-1) <= ep.upshift_rpm;
+end
 
 % ---- one torque evaluation for every candidate operating point ----
 has_launch = isfield(ep, 'launch_rpm') && ~isempty(ep.launch_rpm);

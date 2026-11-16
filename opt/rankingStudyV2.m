@@ -11,7 +11,7 @@ function ranking = rankingStudyV2(car, ctx, opts)
 %   opts.ranges      struct of [lo hi] per quantity (defaults below: the realistic FS ranges of rankingStudy)
 %   opts.outFile     '' (default: none) or a .mat path (rankedTargets(car, outFile) reads it)
 %   opts.progress    @(fraction, message)
-% Overrides travel through car.kinOverride (lapsim/transient/transientBuildModel): rollCamberCoeff [F R] (camber to
+% Overrides travel through car.kinOverride (car/applyKinOverride.m, applied by carDerive after its cache): rollCamberCoeff [F R] (camber to
 % ground per degree of body roll, 1 = rigid; set by scaling the travel camber gain about static), rcHeight_m [F R]
 % (static roll-centre height; the roll migration shape is kept), antiDive / antiSquat (fractions). One quantity moves
 % at a time; the rest stay at the car's own values.
@@ -40,7 +40,7 @@ for i = 1:size(rows, 1)
     P = nan(nS, 1); Pc = P; PE = nan(nS, 4);
     for k = 1:nS
         c = car; ko = getfield_or(c, 'kinOverride', struct());
-        v = getfield_or(ko, rows{i, 5}, base.(rows{i, 5})); v(rows{i, 6}) = vals(k); ko.(rows{i, 5}) = v; c.kinOverride = ko;
+        v = getfield_or(ko, rows{i, 5}, [NaN NaN]); v(rows{i, 6}) = vals(k); ko.(rows{i, 5}) = v; c.kinOverride = ko;   % NaN = keep
         try
             S = fsScoreCar(c, ctx, 'qss');
             P(k) = S.pointsUncapped.total; Pc(k) = S.pointsCapped.total;
@@ -65,20 +65,12 @@ of = getfield_or(opts, 'outFile', '');
 if ~isempty(of), save(of, 'ranking'); end
 end
 
-function b = baseValues(car, d)
-% the car's own values of every override quantity (so a sweep moves only its own)
-t = 1000 * [car.geometry.trackFront_m, car.geometry.trackRear_m] / 2;                % half tracks, mm
-gF = slopeAt0(d.travelCurves.front.travel_mm, d.travelCurves.front.camber_deg);     % deg / mm of bump
-gR = slopeAt0(d.travelCurves.rear.travel_mm, d.travelCurves.rear.camber_deg);
-b.rollCamberCoeff = 1 + [gF gR] .* t * pi / 180;
-b.rcHeight_m = [interp1(d.rollCurves.rollF, d.rollCurves.rcHeightF_mm, 0, 'linear', 'extrap'), ...
-                interp1(d.rollCurves.rollR, d.rollCurves.rcHeightR_mm, 0, 'linear', 'extrap')] / 1000;
+function b = baseValues(car, d) %#ok<INUSL>
+% the car's own values of every override quantity (recorded in UserData; the sweep leaves the others at NaN = keep, so
+% car/applyKinOverride.m moves only the swept one)
+b.rollCamberCoeff = [d.rollCamberCoeffFront, d.rollCamberCoeffRear];
+b.rcHeight_m = [d.rcHeightFront_m, d.rcHeightRear_m];
 b.antiDive = d.antiDiveFront_pct / 100; b.antiSquat = d.antiSquatRear_pct / 100;
-end
-
-function g = slopeAt0(z, y)
-z = z(:); y = y(:); ok = isfinite(z) & isfinite(y);
-g = interp1(z(ok), gradient(y(ok), z(ok)), 0, 'linear', 'extrap');
 end
 
 function s = rmfieldIf(s, f)

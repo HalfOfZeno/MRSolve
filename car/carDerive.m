@@ -30,6 +30,21 @@ function car = carDerive(car, level, force)
 % car/cache/derived_<key>.mat across sessions. A sweep that only changes
 % setup values NOT in the key (e.g. brake bias, aero, tyre mu) never
 % re-solves the linkage.
+%
+% KINEMATIC OVERRIDE (16 Nov 2026): a car carrying car.kinOverride (rollCamberCoeff [F R], rcHeight_m [F R], antiDive,
+% antiSquat; NaN = keep) gets those quantities set on car.derived AFTER the cache (car/applyKinOverride.m), so the cache
+% never holds an override and a repeated call is idempotent (target-based). opt/rankingStudyV2.m prices the corner
+% quantities with it (ranking v2, user 16 Nov 2026: "Re-price").
+if nargin < 2, level = []; end
+if nargin < 3, force = []; end
+car = carDeriveCore(car, level, force);
+if isfield(car, 'kinOverride') && isstruct(car.kinOverride) && ~isempty(fieldnames(car.kinOverride))
+    car.derived = applyKinOverride(car.derived, car.kinOverride, car);
+end
+end
+
+function car = carDeriveCore(car, level, force)
+% the kinematics derivation with its cache (the body of carDerive before 16 Nov 2026, unchanged)
 if nargin < 2 || isempty(level), level = 'standard'; end
 if nargin < 3 || isempty(force), force = false; end
 levels = {'quick', 'standard', 'full'};

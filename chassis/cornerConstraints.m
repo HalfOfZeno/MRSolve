@@ -37,6 +37,13 @@ function [CC, info] = cornerConstraints(S, car, opts)
 %     opts.mhXShift    mm added to the Main Hoop base X (default 0; the r78 reproduction uses 3.5, the dev script's
 %                      FS T 5.7.2/3 head-restraint room at 8.0 deg lean - Step 6 checks those rows itself)
 %     opts.toeLinkSide +1 outboard (default) | -1 inboard of the rear toe-link post
+%     opts.rearCage    true (default, user 16 Nov 2026: "Do not constrain RU/RL FAI on the main hoop, this will not be
+%                      able to fit the engine or have good kinematic performance. It can form its own rear cage with the
+%                      diff inside"): RUFAI / RLFAI sit on the FRONT plane of a rear cage - a vertical plane (coupled
+%                      +-tol, lean 0) anywhere in opts.cageFrontX, on the cage side rails at the rear-post Y (outside the
+%                      posed engine envelope + clearance by frameStations), Z in opts.legZ; the frame follows the
+%                      pickups (pickups first). false = the MR002F rule (RLFAI at the MH base node, RUFAI on the MH)
+%     opts.cageFrontX  [lo hi] X window of the cage front plane (default [MH base X + 2 r, rear post X - 120])
 %     opts.planar      rocker attachments inside the pivot-bearing span (default false)
 %     opts.hostTubes   struct .front / .rear: N x 7 [ax ay az bx by bz r] frame tubes the rockers / dampers mount to
 %                      and clear (default empty: until the frame member logic is encoded; reports/MR002F/hosts_*_v3.csv
@@ -103,25 +110,41 @@ mhX0 = S.mh.x + xs; mhX = @(z) mhX0 + (z - S.mh.baseZ) * tand(lean);
 mhY = S.mh.y; poY = S.post.y; postX = S.post.x;
 baseR = baseBand(S.mh.baseZ, lowBase(2));
 ym = ty(mhY); yp = ty(poY); cb = struct();
-cb.upper_mf = [mhX(usis(1)) - tol, ym(1), usis(1); mhX(usis(2)) + tol, ym(2), usis(2)];       % RUFAI on the Main Hoop
-cb.lower_mf = [mhX(baseR(1)) - tol, ym(1), baseR(1); mhX(baseR(2)) + tol, ym(2), baseR(2)];   % RLFAI at its base
+sgn = getfield_or(opts, 'toeLinkSide', 1);
+cage = getfield_or(opts, 'rearCage', true);
 cb.upper_mr = [postX - tol, yp(1), legZ(1); postX + tol, yp(2), legZ(2)];                     % RURAI / RLRAI on the post
 cb.lower_mr = cb.upper_mr;
-% rear toe-link inner: anywhere along the lower rail (MH base -> post base) one tube diameter clear of its end nodes,
-% Z from the lower rail to the USIS band floor, Y loose; evaluateCornerR's toe-link post coupling sets the real Y band
-sgn = getfield_or(opts, 'toeLinkSide', 1);
-cb.tie_inner = [mhX0 + 2 * r, min(mhY, poY) - r - tab(2) - 5, baseR(1) - tol; postX - 2 * r, max(mhY, poY) + r + tab(2) + 5, usis(1)];
-CC.cornerBoxRear_mm = cb;
-CC.hoopCouplingRear = struct('tol', tol, 'lean', lean);
-CC.toeLinkPostRear = struct('x0', mhX0, 'y0', mhY, 'x1', postX, 'y1', poY, 'r', r, 'tab', tab, 'side', sgn);
+if cage
+    % 16 Nov 2026 (user): the rear pickups form their OWN rear cage around the diff; RUFAI / RLFAI on its front plane,
+    % anywhere between the Main Hoop and the post, on the cage side rails (rear-post Y, already outside the engine
+    % envelope + clearance), Z free in legZ - the cage nodes follow the pickups
+    cfx = getfield_or(opts, 'cageFrontX', [mhX0 + 2 * r, postX - 120]);
+    cb.upper_mf = [cfx(1), yp(1), legZ(1); cfx(2), yp(2), legZ(2)];
+    cb.lower_mf = cb.upper_mf;
+    % toe-link inner: along the cage lower rail (cage front -> post), one tube diameter clear of the post node
+    cb.tie_inner = [cfx(1), poY - r - tab(2) - 5, baseR(1) - tol; postX - 2 * r, poY + r + tab(2) + 5, usis(1)];
+    CC.cornerBoxRear_mm = cb;
+    CC.hoopCouplingRear = struct('tol', tol, 'lean', 0);                 % cage front plane: vertical, both pickups on it
+    CC.toeLinkPostRear = struct('x0', cfx(1), 'y0', poY, 'x1', postX, 'y1', poY, 'r', r, 'tab', tab, 'side', sgn);
+else
+    cb.upper_mf = [mhX(usis(1)) - tol, ym(1), usis(1); mhX(usis(2)) + tol, ym(2), usis(2)];       % RUFAI on the Main Hoop
+    cb.lower_mf = [mhX(baseR(1)) - tol, ym(1), baseR(1); mhX(baseR(2)) + tol, ym(2), baseR(2)];   % RLFAI at its base
+    % rear toe-link inner: anywhere along the lower rail (MH base -> post base) one tube diameter clear of its end nodes,
+    % Z from the lower rail to the USIS band floor, Y loose; evaluateCornerR's toe-link post coupling sets the real Y band
+    cb.tie_inner = [mhX0 + 2 * r, min(mhY, poY) - r - tab(2) - 5, baseR(1) - tol; postX - 2 * r, max(mhY, poY) + r + tab(2) + 5, usis(1)];
+    CC.cornerBoxRear_mm = cb;
+    CC.hoopCouplingRear = struct('tol', tol, 'lean', lean);
+    CC.toeLinkPostRear = struct('x0', mhX0, 'y0', mhY, 'x1', postX, 'y1', poY, 'r', r, 'tab', tab, 'side', sgn);
+end
 % keep-outs: the (posed) engine envelope and the diff + rear sprocket (sprocket OD about the diff axis, diff width)
 eng = S.engine.box;
 odR = getfield_or(S.chain, 'odR', 272);
 diffBox = [S.diff.x + [-1 1] * odR / 2; S.diff.y + [-1 1] * S.diff.half; S.diff.z + [-1 1] * odR / 2];
 CC.actuationKeepOutRear = struct('rockerLeverMax', 100, 'keepOutClearance', koc, 'keepOutBoxes', {{eng, diffBox}}, ...
     'rockerPlanar', getfield_or(opts, 'planar', false));
-src(end + 1, :) = {'rear', sprintf('MH base X %.1f lean %.2f Y %.1f, post X %.1f Y %.1f, base %s, engine box %s, diff box %s', ...
-    mhX0, lean, mhY, postX, poY, mat2str(baseR, 4), mat2str(round(eng, 1)), mat2str(round(diffBox, 1)))};
+src(end + 1, :) = {'rear', sprintf('%s; post X %.1f Y %.1f, base %s, engine box %s, diff box %s', ...
+    ternary(cage, sprintf('REAR CAGE (RUFAI / RLFAI off the Main Hoop): front plane X %s on rails Y %.1f', mat2str(round(getfield_or(opts, 'cageFrontX', [mhX0 + 2 * r, postX - 120]), 1)), poY), ...
+    sprintf('MH base X %.1f lean %.2f Y %.1f', mhX0, lean, mhY)), postX, poY, mat2str(baseR, 4), mat2str(round(eng, 1)), mat2str(round(diffBox, 1)))};
 
 % host tubes (rocker pivots / damper eyes on a frame tube, 17.1-23 mm off its surface)
 ht = getfield_or(opts, 'hostTubes', struct());
@@ -135,7 +158,11 @@ if ~isfield(ht, 'front') || isempty(ht.front)
     needs{end + 1} = 'frame member logic (host tubes for the rocker pivots / damper eyes): the actuation stage runs without host-tab rows';
 end
 needs{end + 1} = 'rear rocker / damper box (chassis.actuationBoxRear_mm): the car''s own value is used (not derived from the stations yet)';
-info = struct('source', {src}, 'needs', {needs}, 'usis', usis, 'baseFront', baseF, 'baseRear', baseR, 'bulkheadX', bhx, 'pedal', pedal);
+if cage
+    needs{end + 1} = 'rear cage member logic (user, other chat, 16 Nov 2026): the cage front-plane laterals must clear the engine; the corner boxes use the rails at the post Y';
+end
+info = struct('source', {src}, 'needs', {needs}, 'usis', usis, 'baseFront', baseF, 'baseRear', baseR, 'bulkheadX', bhx, 'pedal', pedal, ...
+    'rearCage', cage);
 
     function b = baseBand(z0, low)
         if low, b = z0 + [-tol tol]; else, b = getfield_or(opts, 'baseBand', [z0 200]); end

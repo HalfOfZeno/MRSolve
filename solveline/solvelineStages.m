@@ -40,7 +40,7 @@ switch which
     case 'derive'
         T = [core
             {'layoutMass',    'Layout + mass',                    '3',    'stageLayoutMass', 6
-             'corners',       'Corners (ranked F/R solve)',       '4',    '',           7
+             'corners',       'Corners (ranked F/R solve)',       '4',    'stageCorners', 7
              'revisions',     'Revisions (child runs)',           '5',    '',           8
              'setup',         'Setup (springs, bars)',            '6',    '',           9
              'package',       'Package (stations, frame rules)',  '7',    '',           10

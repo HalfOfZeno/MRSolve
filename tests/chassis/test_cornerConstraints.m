@@ -15,7 +15,8 @@ ht = struct('front', readmatrix(fullfile(rd, 'hosts_front_v3.csv')), 'rear', rea
 % the r77 / r78 settings: front lower pickup anywhere in the base band, rear at the base node; front legs X -400..400;
 % MH base +3.5 (the dev script's head-restraint room); the team wireframe host tubes (env MR002F_HOSTS)
 [CC, info] = cornerConstraints(S, [], struct('lowBase', [false true], 'frontLegX', [-400 400], 'mhXShift', 3.5, 'hostTubes', ht, ...
-    'usisTol', 3, 'keepOutClearance', 15));   % the r77 / r78 solves' tolerance settings (before the 16 Nov ISO 13920 rework)
+    'usisTol', 3, 'keepOutClearance', 15, 'rearCage', false));   % the r77 / r78 solves' settings (before the 16 Nov ISO 13920
+                                                                   % rework and the rear cage: RLFAI / RUFAI on the Main Hoop)
 car = buildCar('MR002F'); f = fieldnames(CC);
 for k = 1:numel(f), car.chassis.(f{k}) = CC.(f{k}); end
 car.design.wheelRateTarget_Npmm = [35.62 42.07];                    % env MR002F_KW = ref (MR002E wheel rates)
@@ -42,13 +43,33 @@ reproduce(tc, 'rear', 'solve_rear_car_r78_act65v3.mat');
 end
 
 function testStationsMoveTheBoxes(tc)
-% the boxes follow the stations: the Front Hoop plane, the Main Hoop plane and the rear post
+% the boxes follow the stations: the Front Hoop plane, the Main Hoop plane (MR002F rule) and the rear post
 B = frameBaseMR002E(); v = struct('dxD', -100, 'dFH', -50, 'dMH', 30, 'lean', 9, 'L', 1550);
-S = frameStations(B, v); CC = cornerConstraints(S, []);
+S = frameStations(B, v); CC = cornerConstraints(S, [], struct('rearCage', false));
 verifyEqual(tc, mean(CC.cornerBoxFront_mm.upper_mr(:, 1)), S.fh.x, 'AbsTol', 1e-9);
 verifyEqual(tc, mean(CC.cornerBoxRear_mm.lower_mf(:, 3)), S.mh.baseZ, 'AbsTol', 1e-9);   % lowBase default: at the node
 verifyEqual(tc, mean(CC.cornerBoxRear_mm.upper_mr(:, 1)), S.post.x, 'AbsTol', 1e-9);
 verifyEqual(tc, CC.hoopCouplingRear.lean, 9);
+end
+
+function testRearCageFreesTheFrontPickupsOfTheMainHoop(tc)
+% user, 16 Nov 2026: "Do not constrain RU/RL FAI on the main hoop ... It can form its own rear cage with the diff inside"
+B = frameBaseMR002E(); v = struct('dxD', -100, 'dFH', -50, 'dMH', 30, 'lean', 9, 'L', 1550);
+S = frameStations(B, v); [CC, info] = cornerConstraints(S, []); r = S.tubeR;
+tc.verifyTrue(info.rearCage, 'the rear cage is the default');
+for f = {'upper_mf', 'lower_mf'}
+    bx = CC.cornerBoxRear_mm.(f{1});
+    tc.verifyEqual(bx(:, 1)', [S.mh.x + 2 * r, S.post.x - 120], 'AbsTol', 1e-9, 'X: anywhere between the MH and the post');
+    tc.verifyGreaterThanOrEqual(bx(1, 2), S.post.y + r + 17.1 - 1e-9, 'on the cage rails at the post Y (tab window)');
+end
+tc.verifyEqual(CC.hoopCouplingRear.lean, 0, 'the cage front plane is vertical');
+tc.verifyEqual(CC.toeLinkPostRear.y0, S.post.y); tc.verifyEqual(CC.toeLinkPostRear.y1, S.post.y);
+% the stations: the solved RUFAI / RLFAI set the cage front plane, never the Main Hoop
+cR = struct('upper', struct('mf', [1600 280 330], 'mr', [S.post.x 280 330]), 'lower', struct('mf', [1601 280 120], 'mr', [S.post.x 280 120]));
+cF = struct('upper', struct('mr', [S.fh.x 250 380]), 'lower', struct('mr', [S.fh.x 250 90]));
+[v2, si] = stationsFromPickups(cF, cR, S, B);
+tc.verifyEqual(v2.dMH, S.v.dMH, 'the Main Hoop stays at the Step 6 pick');
+tc.verifyEqual(si.cageFrontX, 1600.5, 'AbsTol', 1e-9); tc.verifyEqual(si.cageLength_mm, S.post.x - 1600.5, 'AbsTol', 1e-9);
 end
 
 % ------------------------------------------------------------------------------------------------- helpers

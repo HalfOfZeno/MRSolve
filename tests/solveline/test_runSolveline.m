@@ -40,9 +40,10 @@ tc.verifyEqual({e.name}, {'spec', 'car', 'context', 'rules', 'clearance', 'struc
 x = solvelineStages('export'); v = solvelineStages('visualize');
 tc.verifyEqual({x.name}, {'spec', 'car', 'export'});
 tc.verifyEqual({v.name}, {'visualize'});
-% implemented so far: score (Step 4), monteCarlo + sensitivities (Step 5), layoutMass (Step 6); every other row is a stub
+% implemented so far: score (Step 4), monteCarlo + sensitivities (Step 5), layoutMass (Step 6), corners (Step 7, 16 Nov 2026);
+% every other row is a stub
 all4 = [d, e, x, v];
-tc.verifyEqual(unique({all4(~cellfun(@isempty, {all4.fn})).name}), {'layoutMass', 'monteCarlo', 'score', 'sensitivities'});
+tc.verifyEqual(unique({all4(~cellfun(@isempty, {all4.fn})).name}), {'corners', 'layoutMass', 'monteCarlo', 'score', 'sensitivities'});
 tc.verifyError(@() solvelineStages('flow'), 'MRSolve:solveline');
 end
 
@@ -159,10 +160,10 @@ end
 % ---------------------------------------------------------------------------------------------------- outcomes
 function testStubStageErrorsClearly(tc)
 id = slNewId();
-o = struct('root', tc.TestData.root, 'quiet', true, 'stages', {{'corners'}}, 'runId', id);
+o = struct('root', tc.TestData.root, 'quiet', true, 'stages', {{'revisions'}}, 'runId', id);
 tc.verifyError(@() runSolveline(tc.TestData.spec, 'derive', o), 'MRSolve:notImplemented');
 rec = runRecordRead(id, tc.TestData.root);
-k = find(strcmp({rec.stages.name}, 'corners'));
+k = find(strcmp({rec.stages.name}, 'revisions'));
 tc.verifyEqual(rec.status, 'failed');
 tc.verifyEqual(rec.stages(k).status, 'failed');
 tc.verifyMatches(rec.stages(k).error.message, 'not implemented \(Step \d+\)');

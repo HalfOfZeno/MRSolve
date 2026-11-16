@@ -26,9 +26,11 @@ cf = CC.cornerBoxFront_mm; cr = CC.cornerBoxRear_mm;
 for f = {'upper_mr', 'lower_mr'}                       % Front Hoop plane
     cf.(f{1})(:, 1) = S.fh.x + [dF(1) - tol; dF(2) + tol];
 end
-for f = {'upper_mf', 'lower_mf'}                       % Main Hoop plane: each box keeps its Z band, X shifts with the plane
-    cr.(f{1})(1, 1) = cr.(f{1})(1, 1) + dM(1); cr.(f{1})(2, 1) = cr.(f{1})(2, 1) + dM(2);
-end
+if ~getfield_or(opts, 'rearCage', true)                % Main Hoop plane (rear cage off): X shifts with the plane
+    for f = {'upper_mf', 'lower_mf'}
+        cr.(f{1})(1, 1) = cr.(f{1})(1, 1) + dM(1); cr.(f{1})(2, 1) = cr.(f{1})(2, 1) + dM(2);
+    end
+end                                                    % rear cage (default, user 16 Nov 2026): RUFAI / RLFAI are free of the MH
 for f = {'upper_mr', 'lower_mr'}                       % rear post plane
     cr.(f{1})(:, 1) = S.post.x + [dP(1) - tol; dP(2) + tol];
 end

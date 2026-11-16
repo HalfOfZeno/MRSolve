@@ -21,7 +21,10 @@ rp.unsprungMassCorner  = vp.unsprungMassPerCorner;
 rp.frontBrakeBias      = vp.frontBrakeBias;
 rp.tyreRadius = vp.tyreRadiusMm;
 rp.tyreWidth  = vp.tyreWidthMm;
-rp.rimRadius  = vp.rimRadiusMm;
+% 16 Nov 2026: the upright-in-rim rows (evaluateCornerR: ball joints / tie-rod outer <= rimRadius - 20 radially) use the
+% wheel's INNER clearance radius when the car carries it, car.geometry.rimInnerRadius_m (Keizer 13" FSAE Slepen inner
+% half: 'BRAKE CLEARANCE' diameter 12.520 in = 318.0 mm on its dimension sheets), else the bead-seat radius
+rp.rimRadius  = 1000 * getfield_or(car.geometry, 'rimInnerRadius_m', vp.rimRadiusMm / 1000);
 rp.staticCamber = vp.staticCamberDeg;
 rp.damperLengthExtended = vp.damperLengthExtendedMm;
 rp.damperStroke         = vp.shockStrokeMax;

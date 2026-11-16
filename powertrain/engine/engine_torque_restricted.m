@@ -99,4 +99,16 @@ else
     diag.mdot_choked_kgps = mdot_choked;
 end
 
+% 16 Nov 2026 (intake / exhaust rev B, D4): a SENSITIVITY hook. ep.torqueScale scales the restricted curve: a scalar,
+% or struct('rpm', [...], 'scale', [...]) interpolated linearly (1 outside the table). Absent = unchanged (bit-for-bit).
+% engine_torque_cached keys its table on the whole ep, so a scaled engine gets its own table.
+if isfield(ep, 'torqueScale') && ~isempty(ep.torqueScale)
+    T_rest = T_rest .* torqueScaleAt(rpm, ep.torqueScale);
+end
+
+end
+
+function s = torqueScaleAt(rpm, ts)
+if isnumeric(ts), s = ts; return, end
+s = interp1(ts.rpm(:), ts.scale(:), rpm, 'linear', 1);
 end
