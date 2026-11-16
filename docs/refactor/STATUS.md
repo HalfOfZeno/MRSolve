@@ -3,6 +3,146 @@
 Read this whole file before touching the repo. It is written for an agent that starts with only the FSAE project
 context (FS 2027 rules in `Rules/FS_Rules_2027_v1.0.txt`, the textbooks under `Textbooks/`, the MR002F docs).
 
+## UPDATE 16 Nov 2026 (early morning) -- margins, pedal box, ISO tolerances, rev A envelopes, pickups-first
+Decisions (user, 16 Nov):
+- Corner pricing: re-price on the MRSolve scorer + front/rear polish.
+- Next spec name: MR002H.
+- Stations vs pickups: "Corners choose in window" and "the chassis was always meant to be defined by the pickups".
+- Benchmark research on FS cars: yes (running in the background).
+- "You should be adding in tolerances as per relevant standards".
+- "You can trust supplier spec, let's maintain minimum tube sizes".
+
+Runs and commits:
+- **lmopt10** (production margins: skid >= 5, half shaft <= 11 deg, intake sheet >= 15): 576.26 / 558.57 at CoP 0.399,
+  vs MR002G 573.41 / 556.12. Engine level (pitch -0.15 deg). Commits 9ff1857 (margins + feasibility from the full layer),
+  cef1a70 (run records).
+- **FS T 3.20.1 gap.** frameBaseMR002E had no pedal box, so the bulkhead sat ~120 mm too far back. Fixed in
+  stageLayoutMass>pedalBoxOf, with the frame-mass reference kept as-built (d8b1e76). **lmopt11** (20261116T001737):
+  575.73 / 558.06 at CoP 0.408; bulkhead -565.4; frame row 35.4 kg.
+- **Tolerances per the standards** (a4310ef):
+  - ISO 13920 class B table corrected; the 3 Nov values were one size band too high.
+  - Stack-ups on the new rows; half-shaft angle + atan(4/L), plunge + 4.
+  - Corner constraints: ±2, USIS ±2, keep-out 15 + 2.
+  - Tubes stay nominal (supplier spec).
+- **Rev A intake / exhaust envelopes** replace the stopgap (61e977d): ieEnvelopes, the T 1.1.18 surface envelope (convex
+  hull), Y-left sprocket mirror (CAD +Y right), and the station window (optimizeFrameLayout opts.window).
+  - At the lmopt11 stations: runners 6.5 mm INTO the shoulder-harness bar; exhaust secondaries 6.3 mm from the right lower
+    SIS (needs 19); skid 5.1 (needs 7).
+  - Soft (info): filter B 89 mm outside the surface envelope and 11.6 mm into the MH brace (variant A fails too);
+    tailpipe 3.4 mm into the rear lower lateral PB x.
+- **Step 7 groundwork** (b2a4482): chassis/cornerConstraints.m derives the corner constraints from the stations;
+  r77 / r78 reproduce to 1e-6. Design doc docs/refactor/step7_corners_DESIGN.md (pickups-first plan added).
+- **Running: lmopt12** (20261116T043541): window run with everything above.
+
+Rev B data request (intake / exhaust chat):
+- D1: the scorer uses the unrestricted dyno + the quasi-steady restrictor model (mode 3, Cd 0.97, 20 mm); the
+  digitised restricted CSV is NOT used. 25 C: 53.5 N m @ 11000, 66.1 kW @ 13000; 40 C: 53.3 N m, 64.9 kW @ 12500.
+- D2: PC37 gears confirmed, primary 2.111, final 4.00 (13/52), redline 15300, 0.05 s shift cut.
+- D3 / D4 need a laps output + a torque-scale hook (after lmopt12).
+
+Member-logic r0 to action (Step 7b):
+- frameTorsionFE double-counts the lower SIS and has the M7-PB twin: 29.33 -> 27.39 kg.
+- The clamped BC overstates K (free-free 742 vs clamped 1072).
+- **Scorer gap:** the steady-state core treats the chassis as rigid, so K is worth 0 pts in MRSolve. The legacy QSS with
+  fixed bars says ~8.8e-3 pts per N m/deg (749-1000). Compliance needs to go into transientBuildModel (ledger + context).
+
+## UPDATE 16 Nov 2026 (later) -- engine-pose solve: best legal layout so far
+- Run 20261115T231502_dd83d9 (seeded from the previous candidate, L 1550, surface 3, stopgap envelopes, muffler on the
+  rear frame): cockpit -143, FH X 75, MH base X 1094 (-2.6 vs driver), lean 9.5, engine gap +80, engine -5.8 mm and
+  -3.8 deg (nose down), diff 85.5 behind the axle and -3.4 mm; CG 305; 577.25 / 559.24 vs MR002G 573.41 / 556.12
+  (each at its best CoP: 0.412 / 0.418). Gate passes. ACTIVE constraints: skid line +0.1 mm, half shaft 11.4 deg
+  (12), intake under the CV 1.3.1 surface 5 mm, muffler to PT lateral 30 (25), outlet 435 / 590 (450 / 600).
+- Proposed to the user: production margins (skid >= 5 mm, half shaft <= 11 deg until the CV is rated, intake sheet
+  >= 15 mm) -> checkFrameRules opts.margin.skid / .intakeSheet (added) + stage cv.articulationMax_deg; then the
+  MR003 frame-station release. Nose-down pitch vs the wet-sump pickup: user data needed.
+
+## UPDATE 16 Nov 2026 (late night) -- Step 6 candidate, engine pose, stopgap intake / exhaust
+- Step 6 candidate (L fixed 1550, run 20261115T221044_a2aa20): cockpit -143, FH X 77, MH base X 1172 (+75 vs driver),
+  lean 8.5, hip -8.6, engine gap +72, diff 76.2 mm behind the axle; half shaft 10.2 deg (12 limit); CG 307, front
+  38.6 %, K 711, Izz 126; 575.80 / 558.19 vs MR002G 573.41 / 556.12 (each at its best CoP, 0.399 / 0.418). All frame
+  rules + packaging pass with tolerance. Free-wheelbase run gave the same gain (1550 costs nothing).
+- optimizeFrameLayout: full-rules repair of the fast-rules pick (an engine-to-harness-bar 9.3 < 15 slipped through the
+  fast layer once).
+- Step 6 part 3 (commit c52a052): engine height dzE, pitch thE about the countershaft, diff height dzd; T 7.3.1 skid line
+  (user: NO skid, NO jackshaft) + pitch +-10 deg placeholder (oil pickup limit unknown); engine-bay derivation now
+  uses the posed engine (bug: it used the unshifted engine). Base engine sits 10.9 mm above the skid line.
+- Engine flipped 180 deg about Z: chain path from the front-mounted sprocket runs through the crankcase (1107 cloud
+  points in the path) -> only with a jackshaft -> user: no.
+- STOPGAP intake / exhaust envelopes (chassis/engineEnvelopes, commit 824d494): capsules riding with the engine pose
+  (assumptions in the file header); rules: tube clearances (intake 15, exhaust 25), exhaust to half shafts, CV 3.1.2
+  outlet, CV 1.3.1 surface. Base and candidate pass. Replace with the intent chat's envelopes.
+- OPEN: the Y sign. frameBaseMR002E says "Y left" but the sprocket Y -115.8 matches the CAD's +Y right (chain left);
+  asked the user. Stopgap is side-agnostic (exhaust opposite the sprocket).
+- Pre-existing failures outside the default suite: tests/chassis/test_frameMR003 testRulesReproduceMR002ECAD (belt
+  convention) and testTractionUtil (veh.wheel_radius) - not caused tonight.
+- Running: Step 6 re-solve with engine pose + stopgap (lmopt8).
+
+## UPDATE 16 Nov 2026 (night) -- compiled MMM solve, fast surfaces, Step 6 converging; parallel chats opened
+- Speed: steadyStateCore (+ steadyStateCore_mex via steadyStateCompile; MEX is gitignored - rebuild per machine): the
+  whole steady-state solve in C; MMM limits identical (<= 2e-16), 6-30x faster (8.7 m/s 20.9 -> 0.70 s). Legacy keeps
+  the MATLAB loop (car.transient.ssMex = false). One fsScoreCar ~38 s warm under 4-worker load (bar 13, calib 13,
+  laps 4). Commit 39e3a14.
+- Surfaces: #1 fixed 80 cars 55 min; #2 adaptive wide box 46 cars 54 min LOO 12 (cliff cars); #3 adaptive, compiled,
+  REACHABLE box (front 0.37-0.45, CG 290-330, 310-330 kg, L 1525-1650, K 600-1300, CoP 0.36-0.50) 50 cars 14 min LOO
+  2.5 (tests/results/s6_surface3.mat). layoutMass optimize: event-times GP fit (default), direct golden-section CoP
+  for reference AND proposal (fair), full-rules repair of the fast-rules pick (optimizeFrameLayout opts.repairFull).
+- Results (v2c, each car at its best CoP): MR002G 573.41 / 556.12 at CoP 0.418. Surface-2 proposal (cockpit -130, FH
+  X 87, MH +78, lean 9.0, diff 38.7) 574.44 / 556.21 at 0.438, all rules pass, half shaft 6.1. Surface-3 proposal
+  (cockpit -143, FH X 77, MH -15.6, lean 9.5, engine gap +56, diff 76.2, K 837, CG 307) 576.00 / 558.16 but gate FAILED:
+  engine to harness bar 9.3 < 15 mm (fast rule layer blind to CAD clearances) -> repair re-run in progress.
+- Ackermann sweep (s7_ack.txt): 0 -> 100 % moves the MMM limit +0.1 % at 8 m/s, nothing above 12 m/s; points +0.24.
+  Decision guidance given: Ackermann is a LOW-WEIGHT soft band (~0-50 %) in Step 7; bump steer / toe curves / packaging
+  stay hard (user: careful with pro-Ackermann).
+- Sensitivities (v2b, band): weight distribution ~0, aero balance +1.75 per +0.02 front, grip +8.3 per 1 %, mass -1.5/kg.
+- Parallel chats (kickoffs in the project Handoffs/): MR003 aero design (aero map CSV for aeroMapFromTable, CoP band
+  0.40-0.50 centre ~0.44, sourced CdA), intake & exhaust intent (envelopes in the ENGINE frame), frame member logic
+  (node legend, classification, tube catalogue -> member table back here). Y-convention trap flagged (MR002F
+  powertrain plan +Y right; MRSolve Y left).
+- GPU: not for MRSolve's solver (small sequential Newton solves, FP64 on a GTX 1650); yes for CFD.
+- User asked for the CAD surrogate loop only as an optional mode (CAD is iterated in MRSolve itself).
+
+## UPDATE 16 Nov 2026 (early) -- first Step 6 solve; calibration curve v2c; faster surfaces; Ackermann
+- First real layoutMass optimize (runs/20261115T184508_d76775, surface s6_surface.mat on v2b): cockpit -130 mm, FH X 87,
+  MH +78 / lean 9.0, hip -8.6, L 1540, diff 38.7 mm behind the axle -> ALL frame rules + packaging pass with tolerance,
+  half shaft 6.1 deg (12 limit), front 40.8 %, CG 308 mm, CoP 0.455; direct 579.46 -> 585.82 / 559.73 -> 561.73 (most
+  of it the CoP). Surface over-predicted (592.9): re-score always. Proposal only (corner translated, Step 7 re-solves).
+- Sensitivities run (runs/20261115T180617_0a9c3f, v2b, band, bars frozen [700 187.5]): frame mass -1.62, mass -1.51
+  pts/kg; CG -0.44 pts/mm; weight distribution ~0 (+0.43 per 20 mm rearward: the old +39 was the CoP artefact);
+  torsion ~0; downforce +5.28 per 0.05 CFD factor; drag -0.85 per 5 %; aero balance +1.75 per +0.02 front; final drive
+  +0.58 per +0.2; grip +16.5 per 2 %; driver +10.3 per 1 %.
+- L-S6-vcCurve: FS2027_ctx_v2c (hash 34b7499049819456): 7-speed calibration curve 8.7..20.4 m/s (MR002G cornering-speed
+  percentiles; single Vc 15.76 sat at the 73rd percentile, k(V) 0.997..1.035), bar search at the median 12.9 m/s.
+  MR002F 666.916 / 575; MR002G 572.406 / 555.595. NOW THE DEFAULT of stages score / monteCarlo / sensitivities /
+  layoutMass.
+- Speed: bar warm start (fsScoreCar opts.barStart; MR002G 144 -> 78 s); util/stats/adaptiveSurface (EI batches); the
+  adaptive layout surface on v2c is running (tests/results/s6_surface2_job.m -> s6_surface2.mat; then re-run optimize
+  with surfaceFile = s6_surface2.mat).
+- Ackermann: MR002F measures ~0 % (parallel steer: 21.7 / 21.8 deg at full lock; 100 % = 30.4 inner). Override
+  car.steering.ackermannPct in transientBuildModel; sweep running (tests/results/s7_ack_job.m -> s7_ack.txt). First
+  check: at 12 m/s the MMM limit barely moves (1.5569 -> 1.5571 g at 100 %): Ackermann lives in hairpins.
+- Dashboard: Mass & layout page (M5), Robustness > Sensitivities tab; views registered.
+- Git: commit from Windows (MATLAB system git); the VM shell's git leaves .lock files (no delete permission).
+
+## UPDATE 15 Nov 2026 (late night, 3) -- trim band, Step 6 optimize mode, Mass page
+- L-S5-trimBand (user: option A, commit 4361010): the MMM trimmed limit was a knife edge (N(beta) grazes zero on
+  MR002G's near-neutral limit plateau; neighbouring bars 1.43..1.65 g; trimRobust fallback took drift states at +-11 deg)
+  -> ~20-pt jumps in every score, the CoP scan and the tyre MC LOO. Now: largest |ay| with |CN| <= 0.01 (~48 N m),
+  -1 <= beta <= 8 deg, global in the window. Bar map smooth; search = grid optimum. Legacy 'scan' (368.266106).
+  v2b: MR002F 668.949 / 575; MR002G 579.456 / 559.726. Limit state beta ~4.8 deg, negative stability: MR002G is
+  REAR-LIMITED; the front bar sits on the box bound (700) -> widen in the setup box (Step 9).
+- CoP scan (smooth): peak ~0.46-0.48 front (585.3 vs 579.5 at 0.35): aero target input.
+- CV: user chose 12 deg design / 22 deg reported (chassis.cvMaxAngle_deg), +-12 mm plunge; hpRear.driveshaft.inboardPoint
+  [1520 60 155.8] is a stale placeholder (user: the CAD diff row 1712 is the diff). chassis/halfShaftSweep shared by the
+  stage and optimizeFrameLayout (opts.cv: hard constraint).
+- stageLayoutMass 'optimize' (commit f118f88): GP over the s6 surface samples, optimizeFrameLayout (rules + CV hard,
+  CoP free), direct fsScoreCar re-score; dry run on a synthetic surface feasible (rules pass, half shaft 4.1 deg).
+- Running: tests/results/s6_surface_job.m (80 fsScoreCar samples over [ff cgH mass L K CoP], wide bar box
+  [0 1400; 0 1000], 4 workers, ~3 h; many samples put the bars on the wide-box bounds); the sensitivities stage as a run
+  (runs/20261115T180617_0a9c3f) on v2b + band.
+- Dashboard: pageMass (M5) + viewLayoutMass; Robustness page gains a Sensitivities tab (viewSensitivities); register the
+  two views in stageViews after the sensitivities run ends (runSolveline writes views at stage end).
+- User asked "is MR002G worse than F": no - same hardware, five optimistic assumptions corrected (ledger attribution).
+
 ## UPDATE 15 Nov 2026 (late night, 2) -- CoP scoring correction, Step 6 evaluate stage, sensitivities stage
 - L-S5-aeroCop (ledgered): the qss scorer forced CoP = static front weight fraction (aeroConfig default), so it could
   not see aero balance and weight shifts dragged the balance along (s5_sens.txt: CoP row 0, weight-forward +39 pts per

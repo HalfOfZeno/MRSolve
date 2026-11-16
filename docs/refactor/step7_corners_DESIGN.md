@@ -178,3 +178,64 @@ The existing ranking (`reports/ranking/ranking.mat`, read by `rankedTargets`) wa
   - rack and steering column room under the FS T 2.8.8 rule (wheel top ≤ FH top);
   - dash / steering-wheel position. The FS T 2.8 rows in `checkFrameRules` cover the rule side; the column geometry is
     a CAD check.
+
+## Pickups define the chassis (user, 16 Nov 2026)
+
+Decisions:
+- "Corners choose in window".
+- "the chassis was always meant to be defined by the pickups".
+- Pricing: re-price on the MRSolve scorer, plus the F/R polish (DECIDE A answered: option 1).
+- The next lineage spec is **MR002H**.
+
+**What Step 6 hands over.** Step 6 (`layoutMass` optimize, `opts.window`) returns its pick plus a **station window**.
+The window comes from one-variable slices around the pick, each checked with the full rules. A slice keeps the
+contiguous range that stays legal and within 1 pt of the pick on the points surface (`opt.window`; the curves are kept
+so any threshold can be applied). Step 7 places the hoop and post planes inside that window from the pickups.
+
+**Why the window is real freedom.** A wishbone's kinematics depend only on its inboard pivot *axis*. Sliding a pickup
+along that axis changes none of these:
+- roll camber;
+- roll-centre height and migration;
+- anti-dive / anti-squat;
+- bump steer.
+
+It changes only the leg loads, the leg-to-tyre clearance at lock and the tube the pickup lands on. So, inside the
+window:
+- the hoop moves in X to meet the axis;
+- the pickup slides along the axis to meet the hoop;
+- the tab window (bolt centre 17.1-23 mm from the tube surface, ISO 13920 class B inside it) gives the radial freedom.
+
+**Implementation.**
+1. `cornerConstraintsWindow(S, W, car)`. Start from `cornerConstraints(S)`, then widen the X range of the station-plane
+   boxes to the window:
+   - front hoop: FURAI / FLRAI, within ±tol of the window's FH X range;
+   - main hoop plane: RUFAI / RLFAI, along the leaned plane over the MH base X range (lean held at the pick);
+   - rear post: RURAI / RLRAI.
+
+   The existing hoop couplings keep each pair on one plane (±2 mm). The solver therefore chooses the plane position, and
+   the frame follows the pickups.
+2. **Node rule by construction.**
+   - FLRAI at the FH base node; RLFAI at the MH base node (`lowBase`, ±2).
+   - FURAI / RUFAI in the USIS band, i.e. at the USIS node of each hoop.
+   - Front-leg pickups on the front-bay posts PL-PU, whose X follows the pickups.
+   - Rear-post node heights PB / PM / PT follow the pickup Z (member logic r0 §4).
+   - Rockers and damper eyes on their own triangulated nodes (`hostTab` rows).
+   - Anything that cannot sit on a node adds members.
+3. **Tube length in the objective.** Added members (front-bay post length, rocker / damper nodes, any strut that makes
+   a load point a node) are priced at the mass exchange rate (−1.6 pts/kg; a 300 mm C tube is ~0.22 kg, ~0.35 pts).
+   The F/R polish objective is: points from the kinematics (scorer surrogate) − points of the added tubing and of the
+   moved station mass (Step 6 surface) − the yaw-inertia price.
+4. `stationsFromPickups(cF, cR, S, B, v)` derives the station variables from the solved pickups:
+   - FH X = the mean X of FURAI / FLRAI;
+   - MH base X from RLFAI;
+   - the post X from RURAI / RLRAI. This needs a new Step 6 variable `dPost`; the post is fixed at L + 170 today.
+
+   One Step 6 re-check at those stations (rules, packaging, mass, CV over every pose), then the MR002H child spec.
+5. **Tolerances (ISO 13920 class B, `buildTolerance`).** Hoop planes ±2; USIS band ±2; keep-outs 15 + 2; tyre clearance
+   at lock 5 + 2 (pickup position); CV articulation + atan(4/L); plunge + 4.
+
+**Rev A coupling to watch** (from the rev A envelope check at the lmopt11 stations):
+- The tailpipe (route R1) passes through the rear lower lateral PB x at the post base.
+- The inboard CV must stay ≥ 150 mm high.
+
+The member-logic chat owns the first item.
