@@ -48,7 +48,7 @@ end
 C.t11margin = best; C.t11plane = zT;
 % Main Hoop half-width (at the USIS) that the template needs, template rear at the MH front face
 x = xRearMax - 600 + s; f = (x - XF) / (XM - XF);
-tw = getfield_or(opts, 't11half', 2);                 % build tolerance per side (buildTolerance.t11half, ISO 13920 class B)
+tw = getfield_or(opts, 't11half', buildTolerance().t11half);   % build tolerance per side (ISO 13920 class B: +-3 on ~600 -> 1.5)
 C.yMreq = max((w(s) / 2 + tw + r - yF .* (1 - f)) ./ f);
 % ---- FS T 4.2.1 / T.1.2 --------------------------------------------------------------------------------------------------------
 xs = mean([S.sw.top(1), S.sw.bot(1)]);                           % rear of the steering column = the wheel hub

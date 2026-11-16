@@ -8,12 +8,14 @@ tests = functiontests(localfunctions);
 end
 
 function setupOnce(tc)
-B = frameBaseMR002E(); S = frameStations(B, struct('lean', 8));     % r78 ran at 8.0 deg lean (the front does not use it)
+B = frameBaseMR002E(); B.usisTol = 3; B.t11half = 2;              % the 5 Nov tolerance settings the r77 / r78 solves ran with
+S = frameStations(B, struct('lean', 8));     % r78 ran at 8.0 deg lean (the front does not use it)
 root = suiteRoot(); rd = fullfile(root, 'reports', 'MR002F');
 ht = struct('front', readmatrix(fullfile(rd, 'hosts_front_v3.csv')), 'rear', readmatrix(fullfile(rd, 'hosts_rear_v3.csv')));
 % the r77 / r78 settings: front lower pickup anywhere in the base band, rear at the base node; front legs X -400..400;
 % MH base +3.5 (the dev script's head-restraint room); the team wireframe host tubes (env MR002F_HOSTS)
-[CC, info] = cornerConstraints(S, [], struct('lowBase', [false true], 'frontLegX', [-400 400], 'mhXShift', 3.5, 'hostTubes', ht));
+[CC, info] = cornerConstraints(S, [], struct('lowBase', [false true], 'frontLegX', [-400 400], 'mhXShift', 3.5, 'hostTubes', ht, ...
+    'usisTol', 3, 'keepOutClearance', 15));   % the r77 / r78 solves' tolerance settings (before the 16 Nov ISO 13920 rework)
 car = buildCar('MR002F'); f = fieldnames(CC);
 for k = 1:numel(f), car.chassis.(f{k}) = CC.(f{k}); end
 car.design.wheelRateTarget_Npmm = [35.62 42.07];                    % env MR002F_KW = ref (MR002E wheel rates)

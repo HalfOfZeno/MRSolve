@@ -248,7 +248,12 @@ if isfield(car, 'design') && isfield(car.design, 'travelDesign_mm') && numel(car
 end
 rep = 22;
 if isfield(car, 'chassis') && isfield(car.chassis, 'cvMaxAngle_deg'), rep = car.chassis.cvMaxAngle_deg; end
+BT = buildTolerance();
+% 16 Nov 2026 (user: tolerances per the relevant standards): the as-built shaft angle and length carry the ISO 13920
+% class B position tolerances of both joint mounts (diff carriers +-2, wheel centre from the pickups +-2): the angle
+% check adds atan(4 / L) (~0.55 deg on a 420 mm shaft), the plunge check adds the 4 mm length tolerance
 cv = struct('articulationMax_deg', 12, 'articulationReport_deg', rep, 'plungeMax_mm', 12, 'travel_mm', tr, ...
+    'toleranceMount_mm', BT.lin(300) + BT.lin(300), ...
     'source', ['typical published values (user decision 15 Nov 2026: 12 deg design, 22 deg reported): RCV Performance ' ...
     'FSAE axle kit ~12 deg; Design Judges FSAE axle guide ~12 deg for tripods; Taylor Race small tripod 22 deg at full ' ...
     'power (car.chassis.cvMaxAngle_deg); GKN motorsport plunging joints +/-8..20 mm']);
@@ -264,9 +269,11 @@ function [pb, src] = pedalBoxOf(car)
 % pushes the front bulkhead ahead of it and checkFrameRules gates FS T 3.20.1 (pedals and master cylinders behind the
 % bulkhead rear plane AND >= 25 mm behind the AIP). 16 Nov 2026: Step 6 had run without it - frameBaseMR002E carries
 % no pedal box (MR002E predates the team box; MR002F's CAD pushed its bulkhead -300 -> -444.6 for it, dev_mr002f_corner)
-% - so every Step 6 candidate kept the bulkhead ~120 mm behind where FS T 3.20.1 puts it. clearance 3 = the ISO 13920
-% class B bulkhead-position tolerance (chassis/buildTolerance) the rule row adds.
-pb = struct('width', 240, 'depth', 330, 'height', 230, 'mcDepth', 110, 'mcHeight', 112, 'oversize', 20, 'clearance', 3);
+% - so every Step 6 candidate kept the bulkhead ~120 mm behind where FS T 3.20.1 puts it. clearance = the ISO 13920
+% class B tolerance of the pedal-tray-to-bulkhead dimension (chassis/buildTolerance, FS T 3.20.1 row: 120-400, +-2) that
+% the rule row adds.
+BT = buildTolerance(); i = find(cellfun(@(k) ~isempty(regexp('FS T 3.20.1 | Pedal box', k, 'once')), BT.rows(:, 1)), 1);
+pb = struct('width', 240, 'depth', 330, 'height', 230, 'mcDepth', 110, 'mcHeight', 112, 'oversize', 20, 'clearance', BT.rows{i, 2});
 src = 'team pedal box default (stageLayoutMass>pedalBoxOf)';
 if isfield(car, 'brakes') && isfield(car.brakes, 'pedalBox_mm') && isstruct(car.brakes.pedalBox_mm)
     f = fieldnames(car.brakes.pedalBox_mm);

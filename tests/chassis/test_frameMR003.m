@@ -72,8 +72,8 @@ function testBuildTolerance(tc)
 % ISO 13920 class-B build tolerance (chassis/buildTolerance.m) is added to the gate / packaging rows, not to SES rows
 B = frameBaseMR003REF(); B.ruleset = 'FSAE2027'; S = frameStations(B, struct('dd', B.diff.x - B.L0));
 R1 = checkFrameRules(S); R0 = checkFrameRules(S, struct('tolerance', false));
-h = strcmp(R1.table.rule, 'F.5.6.4.a'); verifyEqual(tc, R1.table.margin(h) - R0.table.margin(h), 6, 'AbsTol', 1e-9);
+h = strcmp(R1.table.rule, 'F.5.6.4.a'); verifyEqual(tc, R1.table.margin(h) - R0.table.margin(h), 4, 'AbsTol', 1e-9);   % ISO 13920 B, 1000-2000: +-4 (16 Nov 2026; the 3 Nov table had 6)
 s = strcmp(R1.table.rule, 'F.3.4.1'); verifyEqual(tc, R1.table.margin(s), R0.table.margin(s));
 verifyEqual(tc, buildTolerance().tab, [16 23]);
-[bF, ~, info] = frameCornerBoxes(S); verifyGreaterThan(tc, info.usis(1), S.sisLoZ + 2 * S.tubeR + 240 + 2.9);
+[bF, ~, info] = frameCornerBoxes(S); verifyGreaterThan(tc, info.usis(1), S.sisLoZ + 2 * S.tubeR + 240 + 1.9);   % USIS band shrink +-2 (120-400)
 end

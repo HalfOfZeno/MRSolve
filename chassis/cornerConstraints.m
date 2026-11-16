@@ -12,8 +12,11 @@ function [CC, info] = cornerConstraints(S, car, opts)
 %   [CC, info] = cornerConstraints(S, car, opts)        (car is read for nothing yet: kept for the rear actuation box)
 %     opts.tab         [lo hi] pickup bolt centre from the host tube SURFACE, mm (default [17.1 23]: MM-5 head R 11.1
 %                      + 6 mm weld toe .. 23, ISO 13920 class B; carMR004)
-%     opts.tol         hoop-plane / node build tolerance, mm (default 2, ISO 13920 class B)
-%     opts.usisTol     USIS band build tolerance, mm (default 3)
+%     opts.tol         hoop-plane / node build tolerance, mm (default chassis/buildTolerance .pickup: ISO 13920 class B,
+%                      120-400, +-2)
+%     opts.usisTol     USIS band build tolerance, mm (default buildTolerance .usis: +-2; the r77 / r78 solves used 3)
+%     opts.keepOutClearance  rocker / damper / pushrod clearance to the keep-outs, mm (default 15 team clearance +
+%                      buildTolerance .part 2 = 17; the r77 / r78 solves used 15)
 %     opts.lowBase     [front rear]: the LOWER inboard pickups on the hoops sit AT the hoop base node (+-tol) instead
 %                      of anywhere in opts.baseBand (default [true true]: team, 5 Nov 2026 - a pickup mid-leg bends the
 %                      hoop, FLRAI at Z 200 put ~160-340 N m into the FH leg; the r77 front used false)
@@ -41,8 +44,10 @@ function [CC, info] = cornerConstraints(S, car, opts)
 %   info  .source (one line per field), .needs (data still missing)
 if nargin < 2, car = struct(); end %#ok<NASGU>
 if nargin < 3 || isempty(opts), opts = struct(); end
-r = S.tubeR; tab = getfield_or(opts, 'tab', [17.1 23]); tol = getfield_or(opts, 'tol', 2);
-ut = getfield_or(opts, 'usisTol', 3); lowBase = getfield_or(opts, 'lowBase', [true true]);
+BT = buildTolerance();          % 16 Nov 2026 (user): tolerances per the relevant standards (ISO 13920 class B)
+r = S.tubeR; tab = getfield_or(opts, 'tab', [17.1 23]); tol = getfield_or(opts, 'tol', BT.pickup);
+ut = getfield_or(opts, 'usisTol', BT.usis); lowBase = getfield_or(opts, 'lowBase', [true true]);
+koc = getfield_or(opts, 'keepOutClearance', 15 + BT.part);
 if isscalar(lowBase), lowBase = [lowBase lowBase]; end
 legZ = getfield_or(opts, 'legZ', [75 420]);
 usis = [S.sisLoZ + 2 * r + 240, S.sisLoZ + 320] + [ut -ut];      % FS T 3.15.1 USIS centreline band, +- build tolerance
@@ -86,7 +91,7 @@ CC.hoopCouplingFront = struct('tol', tol, 'lean', 0);
 % 100 mm behind the Percy toe; minus the TTX25 body R 24.6 and 15 mm), clear of the pedal box and the rack
 xT12 = t0 + 100 - 24.6 - 15;
 CC.actuationBoxFront_mm = [bhx + r + 15, min(fhX - r - 15, xT12); getfield_or(opts, 'actY', [30 180]); getfield_or(opts, 'actZ', [75 420])];
-CC.actuationKeepOutFront = struct('rockerLeverMax', 100, 'keepOutClearance', 15, 'rackR', 11.25, 'keepOutBoxes', {{pedal}}, ...
+CC.actuationKeepOutFront = struct('rockerLeverMax', 100, 'keepOutClearance', koc, 'rackR', 11.25, 'keepOutBoxes', {{pedal}}, ...
     'rockerPlanar', getfield_or(opts, 'planar', false));
 src(end + 1, :) = {'front', sprintf('FH X %.1f Y %.1f, bulkhead X %.1f (%s), USIS band %s, base %s, rack %s, pedal box %s', ...
     fhX, fhY, bhx, ternary(isfield(S, 'pedalEnv'), 'frameStations', 'pushed 25 + r ahead of the pedal box'), ...
@@ -113,7 +118,7 @@ CC.toeLinkPostRear = struct('x0', mhX0, 'y0', mhY, 'x1', postX, 'y1', poY, 'r', 
 eng = S.engine.box;
 odR = getfield_or(S.chain, 'odR', 272);
 diffBox = [S.diff.x + [-1 1] * odR / 2; S.diff.y + [-1 1] * S.diff.half; S.diff.z + [-1 1] * odR / 2];
-CC.actuationKeepOutRear = struct('rockerLeverMax', 100, 'keepOutClearance', 15, 'keepOutBoxes', {{eng, diffBox}}, ...
+CC.actuationKeepOutRear = struct('rockerLeverMax', 100, 'keepOutClearance', koc, 'keepOutBoxes', {{eng, diffBox}}, ...
     'rockerPlanar', getfield_or(opts, 'planar', false));
 src(end + 1, :) = {'rear', sprintf('MH base X %.1f lean %.2f Y %.1f, post X %.1f Y %.1f, base %s, engine box %s, diff box %s', ...
     mhX0, lean, mhY, postX, poY, mat2str(baseR, 4), mat2str(round(eng, 1)), mat2str(round(diffBox, 1)))};

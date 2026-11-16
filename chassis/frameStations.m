@@ -102,9 +102,9 @@ S.harness = [S.mhX(hz), hz];
 % template (550 mm wide 100 mm from its rear) drop between the upper SIS tubes; the rails run straight FH node -> MH node
 if strcmp(S.ruleset, 'FSAE2027'), zU0 = max(S.sisLoZ - B.tubeR + 290 - B.tubeR, S.sisLoZ + 2 * B.tubeR + 240);   % FSAE F.6.4.4.b AND FS T 3.15.1
 else, zU0 = S.sisLoZ + 2 * B.tubeR + 240; end             % FS T 3.15.1: tube completely >= 240 above the LSIS top
-S.usisZ = getfield_or(B, 'usisZ', zU0 + getfield_or(B, 'usisTol', 3));   % + build tolerance (buildTolerance.usis)   % lowest USIS centreline FSAE F.6.4.4.b AND FS T 3.15.1 allow
+S.usisZ = getfield_or(B, 'usisZ', zU0 + getfield_or(B, 'usisTol', usisTolDefault()));   % + build tolerance (buildTolerance.usis)   % lowest USIS centreline FSAE F.6.4.4.b AND FS T 3.15.1 allow
 if getfield_or(B, 'deriveCockpit', true)
-    Ct = cockpitTemplates(S); S.mh.y = max(S.mh.y, Ct.yMreq);
+    Ct = cockpitTemplates(S, [], struct('t11half', getfield_or(B, 't11half', buildTolerance().t11half))); S.mh.y = max(S.mh.y, Ct.yMreq);   % B.t11half: reproduce older tolerance settings
     [S.mh.topSurf, S.mh.braceAt, S.mh.topWs] = mhGeometry(S.mh, B.tubeR);
 end
 % engine block
@@ -140,4 +140,11 @@ wsTop = wsb + mh.r * (sth * uz + (1 - cth) * nz);
 P = @(ws) [mh.x + ws * sind(L), mh.baseZ + ws * cl];
 top = P(wsTop + r);
 brace = P((mh.braceZ - mh.baseZ) / cl);
+end
+
+function t = usisTolDefault()
+% ISO 13920 class B tolerance on the USIS height (chassis/buildTolerance.m: 120-400, +-2; was a hard 3 before 16 Nov 2026)
+persistent v
+if isempty(v), v = buildTolerance().usis; end
+t = v;
 end
