@@ -3,6 +3,44 @@
 Read this whole file before touching the repo. It is written for an agent that starts with only the FSAE project
 context (FS 2027 rules in `Rules/FS_Rules_2027_v1.0.txt`, the textbooks under `Textbooks/`, the MR002F docs).
 
+## UPDATE 17 Nov 2026 (03:00 Dubai) -- MR003 on Step 6 / Step 7; chats unified; refactor order confirmed
+User (02:30): "Confirm that the refactor is going as planned. Should we first finish the refactor entirely and then move
+into MR003?" Answer given: the order is as planned (chassis-deadline steps first, 15 Nov audit); **no** to finishing the
+refactor first. The Thursday freeze goes ahead with only the model gaps that decide frozen geometry fixed; the rest of the
+refactor (setup box Step 9, steps 10-15 as stages, dashboard M3 / M4 / M6 / M7, Statics app, outer optimiser, chassis
+compliance in the transient) follows the freeze, and MR003 is then re-run through the finished MRSolve as its
+validation case (setup changes only).
+
+State of the plan steps:
+- Done and in use: spec / car / scoring context, score, Monte Carlo, sensitivities, **Step 6 layoutMass** (evaluate +
+  optimize; solves L01A-L05A), **Step 7 corners** (reproduce r77 / r78 + optimize on a rear cage; `axles` option for one-axle
+  re-solves).
+- Built as libraries for MR003, not yet stages: loads + sizing (`structure/bfe`: bfeModelR2, bfeSolveStatic elForce,
+  bfeStrengthScreen with static cases, EN 1993-1-9 fatigue and EN 1993-1-8 lugs), export (`cad/bfeExportSkeleton`,
+  skeleton CSV for the macro chain), corner envelopes (`opt/ranked/cornerEnvelopes`), aero map interface
+  (`aeroMapFamily`, `aeroMapSelect`, `aeroHasRealMap`; P1 / P2.1 / P2.2 applied 17 Nov).
+- Not started: setup box, package / pick / export / visualize stages, dashboard M3 / M4 / M6 / M7, Statics app, outer
+  whole-car optimiser.
+
+Model gaps MR003 exposed this week (all ledgered or in the SSOT): the legacy frameTorsionFE over-predicts K (1003 vs the
+r3 beam model's 787 on the same stations); Step 6 cannot see the steering rack (NARRco 11.4 T15: tie rod <= 10 deg) or
+the real frame K, and did its clearance maths with 1" tube radii (the team uses the 1¼" family); the corner solve lacked
+rows for the tie-rod angle (L-S7-rackTieRod), upright radius (L-S7-uprightRmin), wheel-rate target
+(L-S7-wheelRateTarget), actuation host nodes (user: "always use existing nodes") and the half shaft through the rear-cage
+rails. Fixes are in `runs/_dev/hosts/` and `runs/_dev/tube125/` (shadows) until verified.
+
+Naming (user, 17 Nov): plan v2 applied to the solves. The car is MR003, its first spec MR003A; corner solves F / R +
+number + letter, layout solves L + number + letter (the L prefix extends the table; user OK); register in
+`Handoffs/MR003_SSOT_r0.md`; old labels (lmopt##, s7*) mapped, not renamed.
+
+Process: the aero, frame and intake/exhaust chats were merged into the MRSolve chat (state exports in `Handoffs/unify/`,
+single source of truth `Handoffs/MR003_SSOT_r0.md`), run as parallel workstreams. Session handoff:
+`Handoffs/MR003_MRSolve_session_handoff_r1.md`.
+
+Commits: caf8b99 (freeze tooling), b524724 (tie-rod row, axles option, upright radius floor), 1adaa0b (aero map interface live,
+rev C default capsules, harness bar follows the stations; regression 368 / 4 / 1 of 372, the 4 pre-existing or caused
+by concurrent run records).
+
 ## UPDATE 16 Nov 2026 (early morning) -- margins, pedal box, ISO tolerances, rev A envelopes, pickups-first
 Decisions (user, 16 Nov):
 - Corner pricing: re-price on the MRSolve scorer + front/rear polish.
