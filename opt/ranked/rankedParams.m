@@ -29,6 +29,8 @@ rp.rimRadius  = 1000 * getfield_or(car.geometry, 'rimInnerRadius_m', vp.rimRadiu
 % mm: 20 by default; with a brake package, chassis/upright/brakeStack's -uprightAxialMax (the rotor + caliper of the
 % rim-offset-agnostic upright: 65.6 for the Keizer 13" inner >= outer half set, GP200 + Wilwood 160-1602)
 rp.uprightAxialMin = getfield_or(car.geometry, 'uprightAxialMin_mm', 20);
+rp.uprightRadiusMin = getfield_or(car.geometry, 'uprightRadiusMin_mm', 0);   % 17 Nov 2026: hub / bearing / CV housing
+rp.tieRodAngleMax = getfield_or(car.steering, 'tieRodAngleMax_deg', inf);       % 17 Nov 2026: rack spec (NARRco: 10 deg)
 rp.staticCamber = vp.staticCamberDeg;
 rp.damperLengthExtended = vp.damperLengthExtendedMm;
 rp.damperStroke         = vp.shockStrokeMax;

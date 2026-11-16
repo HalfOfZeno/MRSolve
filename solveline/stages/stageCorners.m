@@ -73,6 +73,7 @@ if strcmp(in.mode, 'optimize')
     % the ranked solve per axle inside the window boxes (targets priced on the scorer by ranking v2 when the file exists)
     [T, tSrc] = rankedTargets(car, in.rankingFile); out.targetsSource = tSrc; out.window = info.planes;
     for a = 1:2
+        if ~any(strcmp(in.axles, ax{a})), out.solve.(ax{a}) = struct('feasible', NaN, 'gMax', NaN, 'time_s', 0, 'cornerStages', [], 'actuationStages', []); out.hp.(ax{a}) = car.geometry.(hpf{a}); continue, end
         rc.checkCancel(); p0 = 0.15 + 0.2 * (a - 1);
         rc.progress(p0, sprintf('%s corner: ranked solve (%d starts, targets %s)', ax{a}, in.nStarts, tSrc));
         oo = struct('seed', in.seed, 'nStarts', in.nStarts, 'targets', T, 'rng', in.rng, ...
@@ -155,7 +156,7 @@ def.deps = {'fn:buildCar', 'fn:frameStations', 'fn:cornerConstraints', 'fn:corne
     'fn:optimizeCornerRanked', 'fn:rankedTargets', 'fn:stationsFromPickups', 'fn:checkFrameRules', 'fn:fsScoreCar', ...
     'car', 'chassis', 'opt', 'rules'};
 def.needs = {};
-def.options = {'mode', 'cc', 'travel_mm', 'cv', 'layoutRun', 'rankingFile', 'nStarts', 'rng', 'seed', 'rules', 'direct', 'ctx', 'carSet', 'budget'};
+def.options = {'mode', 'cc', 'travel_mm', 'cv', 'layoutRun', 'rankingFile', 'nStarts', 'rng', 'seed', 'rules', 'direct', 'ctx', 'carSet', 'budget', 'axles'};
 def.inputs = @inputs;
 def.gate = @gate;
 def.summary = @summary;
@@ -192,6 +193,9 @@ if strcmp(in.mode, 'optimize')
     in.nStarts = getfield_or(sopts, 'nStarts', 12); in.rng = getfield_or(sopts, 'rng', 0);
     in.budget = getfield_or(sopts, 'budget', struct());      % lexOptimize budget overrides (smoke tests)
     in.seed = char(getfield_or(sopts, 'seed', 'car'));
+    % 17 Nov 2026: optimize only these axles; the others keep the Step 6 car's corner (MR003: MR002G's front, which the
+    % forward-moved cockpit had made unreachable for the solver, is kept with the cockpit held)
+    in.axles = cellstr(getfield_or(sopts, 'axles', {'front', 'rear'}));
     in.direct = logical(getfield_or(sopts, 'direct', true));
     in.carSet = getfield_or(sopts, 'carSet', cell(0, 2));   % {'geometry.rimInnerRadius_m', 0.159; ...} on the Step 6 car
     if isempty(in.carSet), in.carSet = cell(0, 2); end

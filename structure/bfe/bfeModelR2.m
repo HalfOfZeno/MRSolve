@@ -27,8 +27,14 @@ so = getf(opts, 'standoff_mm', r + min(sw));
 nd = struct(); for k = 1:height(M.nodes), nd.(M.nodes.name{k}) = [M.nodes.x(k) M.nodes.y(k) M.nodes.z(k)]; end
 centre = M.nodes.name(M.nodes.centre)';
 in = @(p) p - [0 so 0] .* sign(p(2));                 % pickup -> tube centreline (tab standoff inboard in Y)
-% ---- front: posts on the pickups ------------------------------------------------------------------------------------
+% ---- front: posts on the pickups; the FH-leg nodes at the rear-leg pickups ---------------------------------------------
 nd.PL = in(hpF.lower.legPoints(1, :)); nd.PU = in(hpF.upper.legPoints(1, :));
+if isfield(S, 'usisZ') && isfinite(S.usisZ)                 % the USIS nodes at the stations' USIS height (r1 drew 375)
+    nd.F8(3) = S.usisZ; nd.M8 = [S.mhX(S.usisZ), nd.M8(2), S.usisZ];
+end
+fl = hpF.lower.legPoints(2, :); fu = hpF.upper.legPoints(2, :);
+if abs(fl(1) - S.fh.x) <= 2 * r, nd.F7(3) = fl(3); end   % FLRAI up the FH leg (MR002G: 117 mm above the base) gets the node
+if abs(fu(1) - S.fh.x) <= 2 * r && ~isfield(S, 'usisZ'), nd.F8(3) = fu(3); end
 % ---- rear: the cage --------------------------------------------------------------------------------------------------
 cagePt = @(p) [p(1), cageY(p(2)), p(3)];                 % rear pickups: rails in the cage side plane (Y = post.y)
 nd.CL = cagePt(hpR.lower.legPoints(1, :)); nd.CU = cagePt(hpR.upper.legPoints(1, :));
@@ -99,14 +105,19 @@ M.views.CAGE = {'CL', 'CU', 'PB', 'PM', 'PT'};
         end
         [d, o] = sort(d); cand = cand(o);
         chosen = {}; dirs = zeros(0, 3);
+        for relaxed = [false true]
+        if numel(chosen) >= min(2, nTube), break, end
         for j = 1:numel(cand)
+            if any(strcmp(chosen, cand{j})), continue, end
             q = nd.(cand{j}); if ~any(strcmp(centre, cand{j})) && sign(p(2)) < 0, q(2) = -q(2); end
             u = (q - p) / max(norm(q - p), eps); if d(j) < 1, continue, end
             if any(acosd(abs(dirs * u')) < 20), continue, end
-            if crosses(p, q), continue, end                % a weld needs a node where two tubes cross: avoid it
+            if crosses(p, q) && ~relaxed, continue, end     % a weld needs a node where two tubes cross: avoid it
             if size(dirs, 1) == 2 && abs(det([dirs; u])) < 0.15, continue, end
             dirs(end+1, :) = u; chosen{end+1} = cand{j}; %#ok<AGROW>
+            if relaxed, note = [note ' (crossing allowed: add a node)']; end %#ok<AGROW>
             if numel(chosen) == nTube, break, end
+        end
         end
         rows = cell(numel(chosen), 6);
         for j = 1:numel(chosen)
@@ -124,7 +135,7 @@ M.views.CAGE = {'CL', 'CU', 'PB', 'PM', 'PT'};
             for mi = 1:1 + strcmp(m{i, 3}, 'y')
                 if mi == 2, pa(2) = -pa(2); pb(2) = -pb(2); end
                 if min([norm(pa - a), norm(pa - b), norm(pb - a), norm(pb - b)]) < 1, continue, end
-                if segDist(a, b, pa, pb) < 20, hit = true; return, end
+                if segDist(a, b, pa, pb) < 30, hit = true; return, end
             end
         end
     end

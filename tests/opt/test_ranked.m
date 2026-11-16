@@ -140,7 +140,7 @@ rk = fakeRanking();
 f = [tempname '.mat']; ranking = rk; save(f, 'ranking');
 T2 = rankedTargets(s.car, f); delete(f);
 verifyEqual(testCase, {T2.front.corner(1:2).metric}, {'rcHeight', 'rollCamber'});
-verifyEqual(testCase, T2.front.corner(1).target, [10 60]);
+verifyEqual(testCase, T2.front.corner(1).target, [25 50]);   % the fake ranking's [10 60] clamped into kinematicTargets' front band (29fefb5)
 % the roll-camber tolerance is a quarter point at the sweep's exchange rate
 % (fake sweep: 1 point per 0.6 of coefficient -> 0.15), the point-valued
 % stages are the ones the joint polish holds (16 Oct 2026)

@@ -67,6 +67,10 @@ rim = @(p) radialAxial(p, c.wheel.center, c.wheel.spin);
 [rL, aL] = rim(c.lower.bj);
 [rT, aT] = rim(c.tie.outer);
 uprightR = [rU rL rT] - (c.wheel.rimRadius - 20);
+% 17 Nov 2026: and no closer to the spin axis than the hub / bearing housing (+ the outboard CV at the rear) allows:
+% rp.uprightRadiusMin (car.geometry.uprightRadiusMin_mm; 0 = off). Step 7 on lmopt15 put the rear LBJ at r 48.7 mm,
+% inside the 32008 bearing housing (r ~40) + the ball-joint housing (~15)
+rMin = getfield_or(rp, 'uprightRadiusMin', 0); if rMin > 0, uprightR = [uprightR, rMin - [rU rL rT]]; end   % rows only when set (keeps the reproduce count)
 % 16 Nov 2026: the inboard limit is the brake's when the car carries one (rankedParams uprightAxialMin: chassis/upright/
 % brakeStack's uprightAxialMax - the ball joints / steering arm stay inboard of the rotor for every supported rim)
 uprightA = [[aU aL aT] + getfield_or(rp, 'uprightAxialMin', 20), -([aU aL aT] + c.wheel.width/2 + 40)];
@@ -120,6 +124,15 @@ tp = getfield_or(rp, 'toeLinkPost', []);
 if isstruct(tp) && ~isFront
     yr = tp.y0 + (tp.y1 - tp.y0) * (c.tie.inner(1) - tp.x0) / (tp.x1 - tp.x0); dy = tp.side * (c.tie.inner(2) - yr);
     g = [g; (tp.r + tp.tab(1)) - dy; dy - (tp.r + tp.tab(2))];
+end
+% 17 Nov 2026: rack tie-rod angle. NARRco Mk II (the team's 14.4 T13): at most 10 deg between the tie rod and the rack
+% axis, 0 +- 5 recommended (off-axis load <= 934 N per side). MR002G's front tie rod ran at ~55 deg. Every pose (heave,
+% roll, steer). rp.tieRodAngleMax (car.steering.tieRodAngleMax_deg; inf = off, the reproduce count is unchanged).
+tm = getfield_or(rp, 'tieRodAngleMax', inf);
+if isFront && isfinite(tm)
+    vt = poses.TRO - poses.TRI; vt = vt ./ max(vecnorm(vt, 2, 2), eps);
+    d.tieRodAngle = max(acosd(min(abs(vt(:, 2)), 1)));
+    g = [g; d.tieRodAngle - tm];
 end
 % steering / toe link axial load per unit lateral tyre force (2 Nov 2026,
 % MR003: MR002E's rear went to 3.0 kN per kN because nothing priced it)

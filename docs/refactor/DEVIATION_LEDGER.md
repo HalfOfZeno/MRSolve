@@ -264,3 +264,38 @@ car/carVehicleParams; tests/aero/test_aeroMapFamily.m, 9 tests)
   from car.tires.verticalRate_Npmm).
 - **Score effect.** None for MR002F / MR002G: scoring switches the map off (aeroConfig) unless car.aero.maps is set.
 - **Status.** Staged in runs/_dev/aeroP1 while the Step 6 run (lmopt15) uses the aero files; copied in after it ends.
+
+### L-S7-cockpitCoupling (found 17 Nov 2026, Step 7 run 20261116T194915_aab417 on the lmopt15 stations)
+- **What.** Step 6 prices the stations on mass / CG / inertia only. lmopt15 moved the cockpit 143 mm and the Front
+  Hoop 268 mm forward (FH X 146). Step 7 then had to pin the front wishbones' rear legs to that FH (FLRAI at the hoop
+  base: front RC -61 mm, roll camber 0.86) and put the rack above the master cylinders ~475 mm ahead of the front axle
+  (Ackermann -100 %, caster -5 deg). The direct score fell 575.42 / 557.81 -> 568.51 / 552.94.
+- **Split.** About 2.9 pts was the wheel rate (L-S7-wheelRateTarget). The rest (~4.0) is the front geometry the
+  coupling forced. The Step 7 REAR corner with MR002G's front scores 575.25 / 557.69 (= the station pick).
+- **Handling.** MR002G's front corner passes every Step 7 corner / actuation row at the new stations except the rack box
+  and the FH coupling, which follow the cockpit. Step 6 re-run with the cockpit and FH held at the MR002G positions
+  (lmopt18: dxD = dFH = 0, vertical main hoop), front = MR002G corner, rear = Step 7b (rear only).
+- **Model gap (after the freeze).** Step 6 needs a front-suspension coupling term: rack box and FH-coupled pickups
+  priced through the ranked front corner, or Step 6 / Step 7 iterated.
+
+### L-S7-wheelRateTarget (solveline/stages/stageCorners optimize mode)
+- **What.** Without `car.design.wheelRateTarget_Npmm`, the actuation stage designs the motion ratio for the
+  ride-frequency target, with the spring unchanged. Step 7 dropped the front motion ratio 0.90 -> 0.615 and the rear
+  0.98 -> 0.88, so the wheel rates fell 35.5 / 41.9 -> 16.6 / 33.9 N/mm (-2.9 pts).
+- **Fix.** Step 7b sets the parent's wheel rates as the target (carSet design.wheelRateTarget_Npmm [35.46 41.90]).
+  Springs are a setup choice; any motion ratio is re-sprung to the same wheel rate.
+
+### L-S7-uprightRmin (opt/ranked/evaluateCornerR, rankedParams: car.geometry.uprightRadiusMin_mm)
+- **What.** The upright rows only capped the ball-joint radius (rim - 20). Step 7's rear put the LBJ at r 48.7 mm,
+  inside the 32008 bearing housing (r ~40) plus the ball-joint housing (~15), level with the outboard CV.
+- **Fix.** A minimum radius row (0 = off, so the reproduce test's row count is unchanged). Step 7b uses 70 mm.
+
+### L-S7-rackTieRod (opt/ranked/evaluateCornerR, rankedParams: car.steering.tieRodAngleMax_deg)
+- **What.** No row limited the tie-rod angle to the rack axis. The team's rack is the NARRco Mk II 11.4 T15 (user,
+  17 Nov 2026; datasheet 191221): tie rod <= 10 deg to the rack axis (0 +- 5 recommended), off-axis <= 934 N per side,
+  101.65 mm/rev, design input +-120 deg = +-33.84 mm, kinematic length 289.56 (inner points Y +-144.78).
+  MR002G's front corner sits at 59.2 deg (rack 300 mm ahead of the steering arm) and reaches only 12.8 deg of outer lock.
+- **Fix.** A front row: max over the poses of acosd(|tie-rod unit vector . Y|) <= tieRodAngleMax_deg (inf = off, so the
+  reproduce test's row count is unchanged). Step 7f re-solves the front with the T15 box (rackY [143.78 145.78],
+  67.68 mm lock to lock, the 10 deg row) on each station candidate; the station pick includes the front corner it allows.
+- **Supersedes.** The 16-17 Nov runs that assumed the 14.4 T13 (87.88 mm/rev, Y +-182.88) were not launched.
