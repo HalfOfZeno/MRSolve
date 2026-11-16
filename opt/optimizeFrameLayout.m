@@ -102,9 +102,13 @@ if strcmpi(getfield_or(opts, 'Kmodel', 'fe'), 'fe')
     nFE = 40; U = lhsdesign(nFE, nS); Xs = lb + U .* (ub - lb); kk = zeros(nFE, 1); mm = kk;
     for q = 1:nFE, T = frameTorsionFE(frameStations(B, cell2struct(num2cell(Xs(q, :)), names, 2))); kk(q) = T.K_NmPerDeg; mm(q) = T.mass_kg; end
     T0 = frameTorsionFE(frameStations(B, struct('dd', B.diff.x - B.L0))); kRef = T0.K_NmPerDeg;
+    % 16 Nov 2026: the frame-mass reference is the AS-BUILT MR002E geometry the 32.8 kg CAD row belongs to - without the
+    % pedal-box bulkhead push (B.pedalBox), so the push's extra front-bay tube counts against the candidate
+    Bm = B; if isfield(Bm, 'pedalBox'), Bm = rmfield(Bm, 'pedalBox'); end
+    T0m = frameTorsionFE(frameStations(Bm, struct('dd', B.diff.x - B.L0)));
     A = [ones(nFE, 1) Xs];
     Kfit = struct('b', A \ (kk / kRef), 'K0', carRef.chassis.torsionalStiffness_NmPerDeg, 'kRefFE', kRef, 'Xs', Xs, 'kk', kk, ...
-        'bm', A \ (mm / T0.mass_kg), 'm0', B.frame.mass, 'mRefFE', T0.mass_kg);
+        'bm', A \ (mm / T0m.mass_kg), 'm0', B.frame.mass, 'mRefFE', T0m.mass_kg);
     Kfit.r2 = 1 - sum((kk / kRef - A * Kfit.b).^2) / sum((kk / kRef - mean(kk / kRef)).^2);
 end
 x0 = [zeros(1, nS) 0.5 * ones(1, nF) (RS.lo(6:5+nA) + RS.hi(6:5+nA)) / 2];

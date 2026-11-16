@@ -69,6 +69,7 @@ rc.checkCancel();
 rc.progress(0, sprintf('buildCar(''%s'')', spec.id));
 car = buildCar(spec.id);
 B = frameBaseMR002E();
+[B.pedalBox, pbSrc] = pedalBoxOf(car);   % 16 Nov 2026: FS T 3.20.1 - the front bulkhead sits ahead of the team pedal box
 opt = [];
 if strcmp(in.mode, 'optimize')
     [car, opt] = optimizeLayout(car, B, in, rc);
@@ -99,6 +100,9 @@ needs = {['CV joint rating: the limits are TYPICAL published values (articulatio
     ' deg, plunge +/- ' sprintf('%g', cv.plungeMax_mm) ' mm), not the chosen joint''s - ask the joint supplier for its rated angle and plunge']};
 needs{end + 1} = 'intake and exhaust layout intent (restrictor / plenum / runners; header / collector / muffler route)';
 needs{end + 1} = 'frame member logic for the beam FE (dedicated session, open question 3)';
+if ~strcmp(pbSrc, 'car.brakes.pedalBox_mm')
+    needs{end + 1} = 'pedal box dimensions as car data (car.brakes.pedalBox_mm): the team default (240 x 330 x 230, MCs 110 x 112, +20 mm) is used';
+end
 out = struct();
 out.specId = spec.id;
 out.specHash = spec.hash;
@@ -251,6 +255,23 @@ cv = struct('articulationMax_deg', 12, 'articulationReport_deg', rep, 'plungeMax
 if isstruct(given)
     f = fieldnames(given);
     for k = 1:numel(f), cv.(f{k}) = given.(f{k}); end
+end
+end
+
+function [pb, src] = pedalBoxOf(car)
+% The team floor-mount 3-pedal box (supplier top view, 5 Nov 2026: 240 w x 330 d x 230 h, master cylinders 110 deep x
+% 112 high ahead of the pedal arms, +20 mm envelope for adjustment and travel; pads at the Percy toe). frameStations
+% pushes the front bulkhead ahead of it and checkFrameRules gates FS T 3.20.1 (pedals and master cylinders behind the
+% bulkhead rear plane AND >= 25 mm behind the AIP). 16 Nov 2026: Step 6 had run without it - frameBaseMR002E carries
+% no pedal box (MR002E predates the team box; MR002F's CAD pushed its bulkhead -300 -> -444.6 for it, dev_mr002f_corner)
+% - so every Step 6 candidate kept the bulkhead ~120 mm behind where FS T 3.20.1 puts it. clearance 3 = the ISO 13920
+% class B bulkhead-position tolerance (chassis/buildTolerance) the rule row adds.
+pb = struct('width', 240, 'depth', 330, 'height', 230, 'mcDepth', 110, 'mcHeight', 112, 'oversize', 20, 'clearance', 3);
+src = 'team pedal box default (stageLayoutMass>pedalBoxOf)';
+if isfield(car, 'brakes') && isfield(car.brakes, 'pedalBox_mm') && isstruct(car.brakes.pedalBox_mm)
+    f = fieldnames(car.brakes.pedalBox_mm);
+    for k = 1:numel(f), pb.(f{k}) = car.brakes.pedalBox_mm.(f{k}); end
+    src = 'car.brakes.pedalBox_mm';
 end
 end
 
