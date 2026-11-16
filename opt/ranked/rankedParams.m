@@ -25,6 +25,10 @@ rp.tyreWidth  = vp.tyreWidthMm;
 % wheel's INNER clearance radius when the car carries it, car.geometry.rimInnerRadius_m (Keizer 13" FSAE Slepen inner
 % half: 'BRAKE CLEARANCE' diameter 12.520 in = 318.0 mm on its dimension sheets), else the bead-seat radius
 rp.rimRadius  = 1000 * getfield_or(car.geometry, 'rimInnerRadius_m', vp.rimRadiusMm / 1000);
+% 16 Nov 2026: how far inboard of the tyre centreline the upright points (UBJ, LBJ, tie-rod / toe-link outer) must sit,
+% mm: 20 by default; with a brake package, chassis/upright/brakeStack's -uprightAxialMax (the rotor + caliper of the
+% rim-offset-agnostic upright: 65.6 for the Keizer 13" inner >= outer half set, GP200 + Wilwood 160-1602)
+rp.uprightAxialMin = getfield_or(car.geometry, 'uprightAxialMin_mm', 20);
 rp.staticCamber = vp.staticCamberDeg;
 rp.damperLengthExtended = vp.damperLengthExtendedMm;
 rp.damperStroke         = vp.shockStrokeMax;

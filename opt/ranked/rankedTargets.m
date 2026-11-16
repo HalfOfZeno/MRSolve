@@ -58,6 +58,12 @@ for axle = {'front', 'rear'}
             sweep = rc.Sweep{1};
             near = sweep.Value(sweep.Points >= max(sweep.Points) - 0.25);
             rcBand = 1000 * [min(near), max(near)];
+            % 16 Nov 2026 (ranking v2c on fsScoreCar): the near-best band can sit at the END of the swept range (front
+            % 100 mm, rear 10 mm) where the scorer shows a step (rear: +4.8 pts from 37.5 to 10 mm after a flat 0.3 pts
+            % over 37.5-120) that looks like a bar-bound / trim-regime artefact, and the QSS has no jacking - so the band
+            % is clamped into the engineering band of opt/kinematicTargets (front 25-50, rear 50-75 mm; Milliken RCVD
+            % ch. 17, Smith Tune to Win ch. 2). The ranking still ORDERS the stages (points at stake).
+            Kb = K.rcHeight_mm; rcBand = min(max(rcBand, Kb(1)), Kb(2));
             % the roll-camber hold is worth the same quarter point as the
             % roll-centre band (16 Oct 2026): tolerance = 0.25 points at the
             % sweep's mean exchange rate, never tighter than 0.01

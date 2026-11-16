@@ -67,7 +67,9 @@ rim = @(p) radialAxial(p, c.wheel.center, c.wheel.spin);
 [rL, aL] = rim(c.lower.bj);
 [rT, aT] = rim(c.tie.outer);
 uprightR = [rU rL rT] - (c.wheel.rimRadius - 20);
-uprightA = [[aU aL aT] + 20, -([aU aL aT] + c.wheel.width/2 + 40)];
+% 16 Nov 2026: the inboard limit is the brake's when the car carries one (rankedParams uprightAxialMin: chassis/upright/
+% brakeStack's uprightAxialMax - the ball joints / steering arm stay inboard of the rotor for every supported rim)
+uprightA = [[aU aL aT] + getfield_or(rp, 'uprightAxialMin', 20), -([aU aL aT] + c.wheel.width/2 + 40)];
 g = [sum(~poses.valid)
      rp.apexAngleRange(1) - d.apex(:)
      d.apex(:) - rp.apexAngleRange(2)
