@@ -349,12 +349,20 @@ for i = find(bad)'
 end
 pass = ~any(bad);
 hs = out.halfShaft; cv = hs.cvLimits;
-cvOk = hs.maxArticulation_deg <= cv.articulationMax_deg && all(abs(hs.plungeRange_mm) <= cv.plungeMax_mm);
+% The gate judges the same rows the search does: hs.g = [articulation - limit; |plunge| - limit] PLUS the build
+% tolerance (angle atan(4 / L), plunge 4 mm: ISO 13920 class B on both mounts, halfShaftSweep). Without the tolerance
+% the gate could pass a pose the search had rejected (16 Nov 2026).
+if isfield(hs, 'g') && ~isempty(hs.g)
+    cvOk = all(hs.g <= 1e-6);
+else
+    cvOk = hs.maxArticulation_deg <= cv.articulationMax_deg && all(abs(hs.plungeRange_mm) <= cv.plungeMax_mm);
+end
 if ~cvOk
     pass = false;
-    w{end + 1} = sprintf(['half shaft outside the CV limits over %s mm travel: articulation up to %.1f deg (limit %g, ' ...
-        'static plan %.1f, elevation %+.1f), plunge %s mm (limit +/- %g)'], mat2str(cv.travel_mm), hs.maxArticulation_deg, ...
-        cv.articulationMax_deg, hs.planAngle_deg, hs.elevationStatic_deg, mat2str(hs.plungeRange_mm, 3), cv.plungeMax_mm);
+    w{end + 1} = sprintf(['half shaft outside the CV limits over %s mm travel: articulation up to %.1f deg + %.2f tolerance ' ...
+        '(limit %g, static plan %.1f, elevation %+.1f), plunge %s mm + %g tolerance (limit +/- %g)'], mat2str(cv.travel_mm), ...
+        hs.maxArticulation_deg, getfield_or(hs, 'angleTolerance_deg', 0), cv.articulationMax_deg, hs.planAngle_deg, ...
+        hs.elevationStatic_deg, mat2str(hs.plungeRange_mm, 3), getfield_or(hs, 'lengthTolerance_mm', 0), cv.plungeMax_mm);
 end
 w{end + 1} = sprintf('half-shaft articulation margin to the %g deg reported rating: %+.1f deg', cv.articulationReport_deg, ...
     cv.articulationReport_deg - hs.maxArticulation_deg);
