@@ -299,3 +299,20 @@ car/carVehicleParams; tests/aero/test_aeroMapFamily.m, 9 tests)
   reproduce test's row count is unchanged). Step 7f re-solves the front with the T15 box (rackY [143.78 145.78],
   67.68 mm lock to lock, the 10 deg row) on each station candidate; the station pick includes the front corner it allows.
 - **Supersedes.** The 16-17 Nov runs that assumed the 14.4 T13 (87.88 mm/rev, Y +-182.88) were not launched.
+
+### L-S7-steerSense (opt/ranked/evaluateCornerR, steer rows; staged as runs/_dev/hosts/evaluateCornerR.m, 17 Nov 2026)
+- **What.** The lock rows read the left wheel's toe at the rack's +Y end as the outer lock and at the -Y end as the inner
+  lock. That holds for rear steer only (tie rod behind the axle: rack +Y toes the left wheel in). A front-steer arm toes
+  it out, so every front-steer corner scored its inner lock as a negative outer lock and failed the hairpin row
+  (D.11.1.1.d need 21.8 deg) by ~42 deg. On MR003 the T15 rack box sits >= 126 mm ahead of the axle (between the pedal-box
+  rear face and the FS T 4.2.1 template end plane), where rear steer cannot hold the 10 deg tie-rod row: F02B
+  (20261116T222818_f067f2) and F02C (20261116T231639_f7a19e) had no feasible point in the box and lexOptimize returned
+  their seeds.
+- **Fix.** Take the steer sense from the toe slope at the rack centre and mirror the rack axis when it is negative before
+  the lock / Ackermann rows (d.steerSense = +1 rear steer, -1 front steer). Rear-steer results are unchanged. The rack's
+  direction per steering-wheel turn is a mounting choice (rack end for end, pinion re-clocked), so either sense is
+  buildable.
+- **Verification.** F02C's corner re-evaluated: sense -1, inner lock 20.77, outer side over centre (3 invalid poses, as
+  the geometry really does). A front-steer seed (tie outer (-90, 544, 330), inner (-126, 145.78, 330)) gives outer 23.5 /
+  inner 23.3 deg, tie rod 8.3 deg, every pose valid. F02D (20261117T001344_351310) runs with the shadow; merge into
+  opt/ranked with a unit test (a front-steer arm and its rear-steer mirror give the same lock magnitudes) once it passes.

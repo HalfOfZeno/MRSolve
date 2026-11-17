@@ -44,6 +44,17 @@ if isFront
     steer = solveTravelR(c, [rp.travelDesign(1); 0; rp.travelDesign(2)], rack);
     ms = cornerMetricsR(c, steer);
     toe = ms.toe(steer.targetTravel == 0);
+    % 17 Nov 2026 (ledger L-S7-steerSense): the rack sense follows the steering arm. A rear-steer arm (tie rod behind the
+    % axle) toes the left wheel IN for rack +Y; a front-steer arm toes it OUT. Which way the rack runs for a given
+    % steering-wheel turn is a mounting choice (the rack end for end, the pinion re-clocked toward the column), so the
+    % lock rows read the geometry's own sense: mirror the rack axis when the toe slope at the centre is negative. Before
+    % this the rows assumed rear steer: MR003's F02C (front-steer seed) scored its INNER lock (-20.8 deg) as the outer lock
+    % and the 42.5 row pinned the minimax; F02B could not leave rear steer (rack >= 126 mm ahead of the axle -> tie rod
+    % >= 21 deg). F02D (20261117T001344_351310) with this fix: feasible, front steer.
+    nr = numel(toe); ic = (nr + 1) / 2; sense = sign(toe(min(nr, ic + 1)) - toe(max(1, ic - 1)));
+    if ~isfinite(sense) || sense == 0, sense = 1; end
+    if sense < 0, toe = flipud(toe(:)); end
+    d.steerSense = sense;                         % +1 rear steer, -1 front steer
     left = rack < 0;
     inner = -toe(left);
     outer = flipud(toe(~left & rack ~= 0));

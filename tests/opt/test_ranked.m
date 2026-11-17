@@ -217,3 +217,35 @@ F = {'roll_center_height_front_m'; 'roll_camber_coeff_front'; 'roll_center_heigh
 ranking = table(Q, F, [0.03 0.3 0.05 0.3]', [1.2 1.0 0.9 1.1]', zeros(4,1), zeros(4,1), zeros(4,1), [1.2 1.0 0.9 1.1]', {sweepRc; sweepCam; sweepRc; sweepCam}, ...
     'VariableNames', {'Quantity', 'LTSField', 'Optimum', 'PointsAtStake', 'Skidpad', 'Autocross', 'Endurance', 'PointsAtStakeFixedLLTD', 'Sweep'});
 end
+
+function testSteerSenseFollowsTheArm(testCase)
+% 17 Nov 2026 (ledger L-S7-steerSense): the lock rows follow the steering arm. With zero caster the plane X = X_kingpin
+% is a mirror plane of the steer kinematics at zero travel (the upright's rotation R(theta) about the kingpin axis maps
+% to R(-theta)), so mirroring the tie-rod points in X turns a front-steer arm into a rear-steer arm with toe(rack) ->
+% -toe(rack): the sense flips and the outer and inner locks swap (the X mirror also flips the Ackermann sense).
+s = fixture();
+c = hpToCorner(s.hpF, s.rp, 'front');
+c.upper.bj(1) = c.lower.bj(1); kx = c.lower.bj(1);                     % zero caster: the kingpin axis lies in X = kx
+cF = c; cF.tie.outer = [kx - 85, c.lower.bj(2) - 15, c.wheel.center(3) + 60];   % front steer, arm 85 mm ahead
+cF.tie.inner = [kx - 85, 160, c.wheel.center(3) + 60];
+cR = cF; cR.tie.outer(1) = 2 * kx - cF.tie.outer(1); cR.tie.inner(1) = 2 * kx - cF.tie.inner(1);   % its rear-steer mirror
+dF = evaluateCornerR(cF, s.rp); dR = evaluateCornerR(cR, s.rp);
+verifyEqual(testCase, dF.steerSense, -1);
+verifyEqual(testCase, dR.steerSense, 1);
+verifyGreaterThan(testCase, dF.outerLock, 0);                          % a front-steer corner no longer reads a negative lock
+verifyEqual(testCase, dR.outerLock, dF.innerLock, 'AbsTol', 1e-6);
+verifyEqual(testCase, dR.innerLock, dF.outerLock, 'AbsTol', 1e-6);
+end
+
+function testRearSteerLockRowsUnchanged(testCase)
+% a rear-steer corner (the default car) keeps the pre-17 Nov definition: outer = toe at the rack's +Y end, inner = -toe at -Y
+s = fixture();
+c = hpToCorner(s.hpF, s.rp, 'front');
+d = evaluateCornerR(c, s.rp);
+rack = linspace(-s.rp.rackTravel/2, s.rp.rackTravel/2, 9);
+steer = solveTravelR(c, [s.rp.travelDesign(1); 0; s.rp.travelDesign(2)], rack);
+ms = cornerMetricsR(c, steer); toe = ms.toe(steer.targetTravel == 0);
+verifyEqual(testCase, d.steerSense, 1);
+verifyEqual(testCase, d.outerLock, toe(end), 'AbsTol', 1e-9);
+verifyEqual(testCase, d.innerLock, -toe(1), 'AbsTol', 1e-9);
+end
