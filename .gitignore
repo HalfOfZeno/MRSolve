@@ -47,3 +47,12 @@ _handoff_snap/
 
 # --- regenerable saved scoring contexts (saveScoringContext) ---
 /data/scoring/*.mat
+
+# --- 18 Dec 2026 (GitHub publish): local-only material ---
+# Run records are kept locally; the frozen MR003 results are in design_record/MR003.
+# (Run folders already committed stay tracked.)
+runs/2026*/
+runs/_cache/
+runs/_dev/
+Claude outputs/
+*.bak_*
