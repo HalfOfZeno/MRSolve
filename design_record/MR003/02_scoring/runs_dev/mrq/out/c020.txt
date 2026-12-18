@@ -1,0 +1,22 @@
+--- N-H30 min-mass (no floor X, no RK-F8) ---
+tubes: A 31.75x2.1082 (1.541 kg/m)  B 31.75x1.2446 (0.936 kg/m)  C 25.4x1.2446 (0.741 kg/m)  N 19.05x0.889 (0.398 kg/m)  PLT 20x1 (0.469 kg/m)  ENG 80x6 (10.950 kg/m)  LNK 12x6 (0.888 kg/m)  H 30x2 (1.381 kg/m)  
+bulkhead: BB Z 174.00, BT Z 492.25, Y 184.10 -> overall 399.95 wide x 350.00 high (hoop/bulkhead tube OD 31.75)
+suite re-check: fail 0, tube 28.364 kg, hot ends 21 (pairs 1.68 kg) -> total 30.044 kg; K 826.2 (engine out 658.5); views {"FBHS":0,"SIS":0,"MHBS":0}; zero modes 6; sizer changed 0 tubes; worst 0.866
+clearance: engine shortfalls CT-CU -1.2, CT_-CU_ -0.6, M8-CU -0.1, CL-CU -0.1, M1-CU -0.1, CU-PM -0.1 | min IE +2.1 (PM_-PT_) | min rear +1.2 (PB-DLa)
+pickup test fails: FURAI@F8, RLFAI@CL, RUFAI@CU
+removed vs r6: BB-BF, BB-BT_, BB_-BF, BF-F1, BF-F1_, PT-CU, PT_-CU_, RK-F8, RK_-F8_
+added vs r6: 
+tube changes vs r6: F1-F7 A>H, F1_-F7_ A>H, F7-F8 A>H, F7_-F8_ A>H, F8-FB A>H, F8_-FB_ A>H, FB-FT A>H, FB_-FT_ A>H, FT-FT_ A>H, M1-ME A>H, M1_-ME_ A>H, ME-M8 A>H, ME_-M8_ A>H, M8-M3 A>H, M8_-M3_ A>H, M3-MB A>H, M3_-MB_ A>H, MB-MT A>H, MB_-MT_ A>H, MT-MT_ A>H, M3-M3_ A>H, PB-PM C>B, PB_-PM_ C>B, PM-PT C>B, PM_-PT_ C>B, PB-DLa C>B, DLa-DLb N>C, DLb-PB_ N>C, PM-DHa N>C, DHa-DHb N>C, DHb-PM_ N>C, PL-PX B>C, PL_-PX B>C, PX-F1_ B>C, PX-F1 B>C, M8_-EA C>B, M8-EB C>B, 
+gusset pairs: F7-F8(2) F7_-F8_(2) PL-PU(2) PL_-PU_(2) CL-PB(1) CL_-PB_(1) PB-PM(1) PB_-PM_(1) DLb-PB_(1) BT-BX(1) BT_-BX(1) BX-PU_(1) BX-PU(1) PL-PX(2) PL_-PX(2) 
+--- D-H30 min-mass (no floor X, no RK-F8) ---
+tubes: A 31.75x2.1082 (1.541 kg/m)  B 31.75x1.2446 (0.936 kg/m)  C 25.4x1.2446 (0.741 kg/m)  N 19.05x0.889 (0.398 kg/m)  PLT 20x1 (0.469 kg/m)  ENG 80x6 (10.950 kg/m)  LNK 12x6 (0.888 kg/m)  H 30x2 (1.381 kg/m)  
+bulkhead: BB Z 174.00, BT Z 493.30, Y 184.10 -> overall 399.95 wide x 351.05 high (hoop/bulkhead tube OD 31.75)
+suite re-check: fail 0, tube 28.728 kg, hot ends 21 (pairs 1.68 kg) -> total 30.408 kg; K 871.5 (engine out 694.1); views {"FBHS":0,"SIS":0,"MHBS":0}; zero modes 6; sizer changed 0 tubes; worst 0.863
+clearance: engine shortfalls CT-CU -1.2, CT_-CU_ -0.6, M8-CU -0.1, CL-CU -0.1, M1-CU -0.1, CU-PM -0.1 | min IE +2.1 (PM_-PT_) | min rear +1.2 (PB-DLa)
+pickup test fails: FURAI@F8, RLFAI@CL, RUFAI@CU
+removed vs r6: BB-BF, BB_-BF, BF-F1, BF-F1_, PT-CU, PT_-CU_, RK-F8, RK_-F8_
+added vs r6: 
+tube changes vs r6: F1-F7 A>H, F1_-F7_ A>H, F7-F8 A>H, F7_-F8_ A>H, F8-FB A>H, F8_-FB_ A>H, FB-FT A>H, FB_-FT_ A>H, FT-FT_ A>H, M1-ME A>H, M1_-ME_ A>H, ME-M8 A>H, ME_-M8_ A>H, M8-M3 A>H, M8_-M3_ A>H, M3-MB A>H, M3_-MB_ A>H, MB-MT A>H, MB_-MT_ A>H, MT-MT_ A>H, M3-M3_ A>H, PB-PM C>B, PB_-PM_ C>B, PM-PT C>B, PM_-PT_ C>B, PB-DLa C>B, DLa-DLb N>C, DLb-PB_ N>C, PM-DHa N>C, DHa-DHb N>C, DHb-PM_ N>C, PL-PX B>C, PL_-PX B>C, PX-F1_ B>C, PX-F1 B>C, M8_-EA C>B, M8-EB C>B, 
+gusset pairs: F7-F8(2) F7_-F8_(2) PL-PU(2) PL_-PU_(2) CL-PB(1) CL_-PB_(1) PB-PM(1) PB_-PM_(1) DLb-PB_(1) BT-BX(1) BT_-BX(1) BX-PU_(1) BX-PU(1) PL-PX(2) PL_-PX(2) 
+
+[mrq c020: 26.7 s, finished 19-Nov-2026 10:51:59]

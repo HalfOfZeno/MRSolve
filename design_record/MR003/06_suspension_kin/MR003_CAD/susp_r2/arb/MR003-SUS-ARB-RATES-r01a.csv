@@ -1,0 +1,8 @@
+blade_deg,K_front_Nm_per_deg,x_front_opt262,K_rear_Nm_per_deg,x_rear_opt500,note
+0,127.9,0.488,226.0,0.452,"0 = blade flat (soft); hub index stops at the first position >= 1.5x; wheel-referred, rigid tyre [C]"
+15,136.2,0.52,239.7,0.479,"0 = blade flat (soft); hub index stops at the first position >= 1.5x; wheel-referred, rigid tyre [C]"
+30,165.6,0.632,287.1,0.574,"0 = blade flat (soft); hub index stops at the first position >= 1.5x; wheel-referred, rigid tyre [C]"
+45,235.1,0.897,393.4,0.787,"0 = blade flat (soft); hub index stops at the first position >= 1.5x; wheel-referred, rigid tyre [C]"
+60,404.6,1.544,624.8,1.25,"0 = blade flat (soft); hub index stops at the first position >= 1.5x; wheel-referred, rigid tyre [C]"
+75,beyond hub index stop,,1097.2,2.194,"0 = blade flat (soft); hub index stops at the first position >= 1.5x; wheel-referred, rigid tyre [C]"
+90,beyond hub index stop,,beyond hub index stop,,"0 = blade flat (soft); hub index stops at the first position >= 1.5x; wheel-referred, rigid tyre [C]"

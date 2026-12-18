@@ -1,0 +1,41 @@
+pr_setup: 26 tubes (incl. 4 FUFAI plate pseudo-tubes), 40 keep-out clouds, 2 boxes; keepOutClearance 17; footwell rows 41
+st_setup: TRI [-125.9712 144.75 308.0666] TRO [-112.9153 548.7564 337.8929] | rackTravel 67.68 mm | track 1250.0 wheelbase 1550.0 | hairpin outer >= 21.77 deg | 22 tubes, 41 keep-outs
+J1             infe | Ack FL  -1.6 % (mean  -1.2) | bump RMS 0.403 (heave +-30; per-wheel roll = same corner travel), toe@+30 -1.024 toe@-25 +0.483 | tie 13.4 deg (NARRco 10) | frame clr  6.37 (PU_L-RK_L) | rocker / links  0.21 (upper wishbone front leg)
+               lock: outer 23.67 at rack travel 67.68 (need 21.77) -> travel for the hairpin 62.27 mm, c-factor 93.4 mm/rev at +-120 deg (now 101.65) | head r 148.0 | suite rows violated 2
+               r3 M95  min   -3.0 mm (frame tubes / M95_foot_mid_0_L) | rack housing (NARRco box) 1.5; pinion (NARRco box) 28.5; coupling sleeve (NARRco box) 20.5; end-flange mounts r 24 [A ergo r3] 0.2; rack bar 16.2; TRI clevis (NARRco) 11.5; tie rod 12.9; frame tubes -3.0
+               r3 F5   min   -2.8 mm (frame tubes / F5_foot_mid_0_L) | rack housing (NARRco box) 1.5; pinion (NARRco box) 33.6; coupling sleeve (NARRco box) 28.7; end-flange mounts r 24 [A ergo r3] 0.6; rack bar 16.6; TRI clevis (NARRco) 11.9; tie rod 14.1; frame tubes -2.8
+J2             infe | Ack FL  -3.7 % (mean  -3.6) | bump RMS 0.419 (heave +-30; per-wheel roll = same corner travel), toe@+30 -1.054 toe@-25 +0.510 | tie 14.4 deg (NARRco 10) | frame clr -2.12 (PL_L-PU_L) | rocker / links -1.59 (upper wishbone front leg)
+               lock: outer 23.69 at rack travel 67.68 (need 21.77) -> travel for the hairpin 62.19 mm, c-factor 93.3 mm/rev at +-120 deg (now 101.65) | head r 148.0 | suite rows violated 2
+               r3 M95  min    5.4 mm (frame tubes / M95_foot_mid_0_L) | rack housing (NARRco box) 9.9; pinion (NARRco box) 35.0; coupling sleeve (NARRco box) 25.0; end-flange mounts r 24 [A ergo r3] 9.0; rack bar 25.0; TRI clevis (NARRco) 20.3; tie rod 20.7; frame tubes 5.4
+               r3 F5   min    5.9 mm (frame tubes / F5_foot_mid_0_L) | rack housing (NARRco box) 10.6; pinion (NARRco box) 39.5; coupling sleeve (NARRco box) 32.2; end-flange mounts r 24 [A ergo r3] 9.6; rack bar 25.6; TRI clevis (NARRco) 20.9; tie rod 22.2; frame tubes 5.9
+J3             infe | Ack FL  -1.9 % (mean  -1.5) | bump RMS 0.391 (heave +-30; per-wheel roll = same corner travel), toe@+30 -0.989 toe@-25 +0.473 | tie 13.6 deg (NARRco 10) | frame clr  5.58 (PL_L-PU_L) | rocker / links  0.57 (upper wishbone front leg)
+               lock: outer 23.66 at rack travel 67.68 (need 21.77) -> travel for the hairpin 62.27 mm, c-factor 93.4 mm/rev at +-120 deg (now 101.65) | head r 148.0 | suite rows violated 2
+               r3 M95  min   -3.0 mm (frame tubes / M95_foot_mid_0_L) | rack housing (NARRco box) 1.5; pinion (NARRco box) 28.5; coupling sleeve (NARRco box) 20.5; end-flange mounts r 24 [A ergo r3] 0.2; rack bar 16.2; TRI clevis (NARRco) 11.5; tie rod 14.3; frame tubes -3.0
+               r3 F5   min   -2.8 mm (frame tubes / F5_foot_mid_0_L) | rack housing (NARRco box) 1.5; pinion (NARRco box) 33.6; coupling sleeve (NARRco box) 28.7; end-flange mounts r 24 [A ergo r3] 0.6; rack bar 16.6; TRI clevis (NARRco) 11.9; tie rod 15.5; frame tubes -2.8
+J4             infe | Ack FL   4.4 % (mean   4.9) | bump RMS 0.203 (heave +-30; per-wheel roll = same corner travel), toe@+30 -0.544 toe@-25 +0.215 | tie  9.2 deg (NARRco 10) | frame clr -0.61 (PU_L-RK_L) | rocker / links -6.17 (upper wishbone front leg)
+               lock: outer 14.65 at rack travel 67.68 (need 21.77) -> travel for the hairpin 100.60 mm, c-factor 150.9 mm/rev at +-120 deg (now 101.65) | head r 189.2 | suite rows violated 3
+               r3 M95  min   -3.0 mm (frame tubes / M95_foot_mid_0_L) | rack housing (NARRco box) 1.5; pinion (NARRco box) 28.5; coupling sleeve (NARRco box) 20.5; end-flange mounts r 24 [A ergo r3] 0.2; rack bar 16.2; TRI clevis (NARRco) 11.5; tie rod 16.5; frame tubes -3.0
+               r3 F5   min   -2.8 mm (frame tubes / F5_foot_mid_0_L) | rack housing (NARRco box) 1.5; pinion (NARRco box) 33.6; coupling sleeve (NARRco box) 28.7; end-flange mounts r 24 [A ergo r3] 0.6; rack bar 16.6; TRI clevis (NARRco) 11.9; tie rod 17.3; frame tubes -2.8
+variant (ref)  FEAS | Ack FL  10.0 % (mean  10.9) | bump RMS 0.281 (heave +-30; per-wheel roll = same corner travel), toe@+30 -0.748 toe@-25 +0.304 | tie 10.0 deg (NARRco 10) | frame clr  3.11 (PU_L-RK_L) | rocker / links  7.88 (upper wishbone front leg)
+               lock: outer 23.51 at rack travel 67.68 (need 21.77) -> travel for the hairpin 62.67 mm, c-factor 94.0 mm/rev at +-120 deg (now 101.65) | head r 148.0 | suite rows violated 0
+
+POSE B (r2 capsules) with the NARRco clamp boxes raised 30 mm (top-hung clamps), TRI Y 144.75 variant:
+    B_M95   rack clamps (NARRco box) dz +30       22.6 mm (B_M95_foot_mid_0_L)
+    B_M95   rack housing (NARRco box)             -6.1 mm (B_M95_foot_mid_0_L)
+    B_M95   pinion (NARRco box)                   19.3 mm (B_M95_foot_toe_0_L)
+    B_M95   coupling sleeve (NARRco box)          57.3 mm (B_M95_foot_toe_0_L)
+    B_M95   rack bar                              12.7 mm (B_M95_foot_mid_1_L)
+    B_M95   TRI clevis (NARRco)                    8.0 mm (B_M95_foot_mid_1_L)
+    B_M95   tie rod                               15.7 mm (B_M95_foot_mid_0_R)
+    B_M95   frame tubes                            3.5 mm (B_M95_foot_heel_0_L)
+    B_F5    rack clamps (NARRco box) dz +30       36.6 mm (B_F5_foot_mid_0_L)
+    B_F5    rack housing (NARRco box)              8.1 mm (B_F5_foot_mid_0_L)
+    B_F5    pinion (NARRco box)                   35.2 mm (B_F5_foot_toe_0_L)
+    B_F5    coupling sleeve (NARRco box)          73.1 mm (B_F5_foot_toe_0_L)
+    B_F5    rack bar                              26.5 mm (B_F5_foot_mid_1_L)
+    B_F5    TRI clevis (NARRco)                   21.8 mm (B_F5_foot_mid_1_L)
+    B_F5    tie rod                               29.5 mm (B_F5_foot_mid_0_R)
+    B_F5    frame tubes                            4.2 mm (B_F5_foot_heel_0_L)
+column UJ angles (U1 / U2 / U3 kept, pinion 50 mm forward, from the skeleton U points) [C cloud calc]: r6.3e 26.2 / 28.8 / 31.3 deg; J1 / J3 / J4 26.2 / 28.8 / 13.8; J2 (60 mm) 26.2 / 28.8 / 10.5
+
+[mrq e109: 8.8 s, finished 21-Nov-2026 19:07:41]

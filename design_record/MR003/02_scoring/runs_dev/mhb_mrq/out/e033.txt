@@ -1,0 +1,4 @@
+r62.o: fail 0 nGusset 22 worst 0.90190423920901508 passes 1 plate_m 6.7134468172284967
+r63b.o: fail 0 nGusset 24 worst F1_-FL1_ 0.918 tube 29.992 gussets 1.92
+
+[mrq e033: 0.4 s, finished 20-Nov-2026 13:34:48]

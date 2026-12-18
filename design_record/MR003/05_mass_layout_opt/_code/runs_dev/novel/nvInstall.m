@@ -1,0 +1,33 @@
+% nvInstall.m - SCRIPT (runs/_dev/novel, 20 Nov 2026): puts the novel-concepts shadow on the path of THIS MATLAB only.
+% Needs R0 (repo root). No tracked file is touched: the tracked functions are COPIED into this folder under *_nvOrig
+% names (so the shadows wrap today's tracked code), and transientDerivs.m here is the tracked text plus two guarded hooks
+% (rear-wheel steer, parallel corner inerter) that do nothing unless the model carries M.nvRearSteerGain / M.nvInerterB.
+NV = fullfile(R0, 'runs', '_dev', 'novel');
+nvSrc = {fullfile(R0, 'car', 'carCompliance.m'), 'carCompliance'; fullfile(R0, 'car', 'carVehicleParams.m'), 'carVehicleParams'; ...
+         fullfile(R0, 'lapsim', 'transient', 'transientBuildModel.m'), 'transientBuildModel'};
+for nvK = 1:size(nvSrc, 1)
+    nvT = fileread(nvSrc{nvK, 1}); nvA = ['= ' nvSrc{nvK, 2} '(']; nvN = numel(strfind(nvT, nvA));
+    if nvN < 1, error('nvInstall:pattern', 'function line of %s not found', nvSrc{nvK, 2}); end
+    nvI = strfind(nvT, nvA); nvT = [nvT(1:nvI(1) - 1) '= ' nvSrc{nvK, 2} '_nvOrig(' nvT(nvI(1) + numel(nvA):end)];
+    nvFid = fopen(fullfile(NV, [nvSrc{nvK, 2} '_nvOrig.m']), 'w'); fwrite(nvFid, nvT); fclose(nvFid);
+end
+nvT = fileread(fullfile(R0, 'lapsim', 'transient', 'transientDerivs.m'));
+nvP1 = 'dlt = [delta + ack(1), delta + ack(2), 0, 0] + sg .* (toe * pi/180);';
+nvR1 = ['dRnv = 0; if isfield(M, ''nvRearSteerGain''), dRnv = max(min(M.nvRearSteerGain * delta, M.nvRearSteerMax), -M.nvRearSteerMax); end   % NOVEL: rear-wheel steer (FS 2027 T 2.8.11: <= 6 deg)' newline ...
+        'dlt = [delta + ack(1), delta + ack(2), dRnv, dRnv] + sg .* (toe * pi/180);'];
+nvP2 = 'thdd = Mpitch / M.Iyy;';
+nvR2 = ['thdd = Mpitch / M.Iyy;' newline ...
+        'if isfield(M, ''nvInerterB'') && uDof' newline ...
+        '    % NOVEL: parallel corner inerter, F_i = b_i (zu_dd_i - w_dd_i) (Smith 2002). Acceleration terms belong in the mass' newline ...
+        '    % matrix: [Mb + E''BG, -E''B; -BG, Mu + B] a = [Mb a0b; Mu a0u], a0 = the accelerations without the inerter.' newline ...
+        '    Bn = diag(M.nvInerterB); En = [1 1 1 1; -yi; -xs].''; Gn = [1 1 1 1; -yi .* rf; -xs].'';' newline ...
+        '    Mbn = diag([M.ms M.Ixx M.Iyy]); Mun = diag(M.mu);' newline ...
+        '    an = [Mbn + En.'' * Bn * Gn, -En.'' * Bn; -Bn * Gn, Mun + Bn] \ [Mbn * [zdd; phidd; thdd]; Mun * zudd(:)];' newline ...
+        '    zdd = an(1); phidd = an(2); thdd = an(3); zudd = an(4:7).'';' newline ...
+        'end'];
+if numel(strfind(nvT, nvP1)) ~= 1 || numel(strfind(nvT, nvP2)) ~= 1, error('nvInstall:derivs', 'transientDerivs.m changed: hook patterns not found exactly once.'); end
+nvT = strrep(strrep(nvT, nvP1, nvR1), nvP2, nvR2);
+nvFid = fopen(fullfile(NV, 'transientDerivs.m'), 'w'); fwrite(nvFid, nvT); fclose(nvFid);
+addpath(NV, '-begin'); rehash;
+fprintf('nvInstall: shadows on the path: %s | %s | %s | %s\n', which('carCompliance'), which('carVehicleParams'), which('transientBuildModel'), which('transientDerivs'));
+clear nvSrc nvK nvT nvA nvN nvI nvFid nvP1 nvR1 nvP2 nvR2

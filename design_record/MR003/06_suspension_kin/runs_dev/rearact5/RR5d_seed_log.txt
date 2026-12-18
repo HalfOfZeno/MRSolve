@@ -1,0 +1,26 @@
+rear feasSeed from the reference corner: worst row 17.374 -> 14.100000 in 5 s (exit 1, 22 rows violated)
+  scaled search from the reference corner: worst row 17.374 -> 14.100000 in 10 s (exit 1, 20 rows violated)
+  scaled search from the feasSeed result: worst row 14.100 -> 14.100000 in 10 s (exit 1, 20 rows violated)
+  start 1 (+-15 %): worst row 247.768 -> 10.449938 in 17 s (exit -2, 24 rows violated)
+  start 2 (+-15 %): worst row 123.996 -> 6.101402 in 29 s (exit -2, 24 rows violated)
+  start 3 (+-15 %): worst row 80.686 -> 6.526318 in 53 s (exit -2, 27 rows violated)
+  start 4 (+-30 %): worst row 1000.000 -> 1000.000000 in 1 s (exit 1, 31 rows violated)
+  start 5 (+-30 %): worst row 1000.000 -> 1000.000000 in 1 s (exit 1, 27 rows violated)
+  start 6 (+-30 %): worst row 326.035 -> 40.268040 in 31 s (exit -2, 36 rows violated)
+rear seed (start 2): 379 rows, 24 violated, worst 6.10140
+       6.1014  ear host B: lever to its host (tube / plate) <= Lmax
+       6.0562  rocker planar
+       6.0559  host window pivot (rule B)
+       6.0558  clevis spacing pivot
+       6.0558  (e) pickup clevis to the rocker axle >= 28
+       6.0558  (a) axle to tube PB-PM
+       6.0558  (a) axle to tube DHb-PM_ (mirror image)
+       6.0555  pushrod rod-end misalignment
+       6.0552  host window damper eye
+       6.0550  tube clearance (old rule, real tubes)
+       6.0550  (c) pushrod to tube BRIDGE BP-PM b+70
+       6.0058  (c) rocker body to tube DHb-PM_ (mirror image)
+       5.2143  (c) damper body to tube PB-DLa
+       5.0043  bearing span >= 30
+       4.7986  pushrod angle >= 25
+rear seed done: worst row 6.101402, 157 s

@@ -1,0 +1,76 @@
+brace u [0.50658 0.23973 -0.82819] L 332.62 | JU [1263.678 196.836 1104.363] | JL [1353.66 239.418 957.255] | pin-pin 177.62 | n1 [-0.06135 0.96816 0.24272] | n2 [0.42775 -0.9039 0] | n1^n2 25.7 deg | brace-hoop leg 30.50 deg | brace-vertical 34.09 deg
+
+W0 r6.3 welded braces 31.75 x 1.245                            K 983.1 (+0.0, +0.00 %)  engine out 822.7 (+0.0, +0.00 %)  zero modes 6/6  FAIL 0  gusset members 22  hot ends 26  worst U_STATIC 0.875  worst U_BUCKLING 0.248 (F1-F1_)  tube mass +0.000 kg
+   largest U_STATIC changes: F1-F7 0.422->0.422  F1_-F7_ 0.424->0.424  F7-F8 0.389->0.389  F7_-F8_ 0.395->0.395  F8-FA 0.364->0.364  F8_-FA_ 0.371->0.371  FA-FA1 0.216->0.216  FA_-FA1_ 0.222->0.222  FA1-FA2 0.264->0.264  FA1_-FA2_ 0.269->0.269  
+   largest end-util rises: F1-F7 0.875->0.875  F1_-F7_ 0.882->0.882  F7-F8 1.068->1.068  F7_-F8_ 1.076->1.076  F8-FA 0.551->0.551  F8_-FA_ 0.559->0.559  
+   welded brace axial N (unfactored, 14 cases): L [72 -112 69 -11 63 42 191 -74 -298 256 163 -46 -283 283] | R [-124 58 46 -56 20 38 -66 202 252 -297 -37 172 273 -290]
+   factored max tension 326 N, compression -343 N
+   welded braces share of the torsion strain energy 0.0052 (axial 0.07 bending 0.92 torsion 0.00)
+
+W1 stubs + link 30 x 2.0, joints rigid (upper bound)           K 984.2 (+1.1, +0.12 %)  engine out 824.1 (+1.4, +0.17 %)  zero modes 7/6  FAIL 0  gusset members 22  hot ends 26  worst U_STATIC 0.876  worst U_BUCKLING 0.248 (F1-F1_)  tube mass +0.296 kg
+   largest U_STATIC changes: HR-MB 0.071->0.075  MB_-MT_ 0.088->0.091  MB-MT 0.085->0.088  MT-MT_ 0.045->0.046  CT_-CU_ 0.240->0.242  CT-CU 0.243->0.244  HR_-MB_ 0.071->0.070  HR-HR_ 0.109->0.110  M3_-HR_ 0.122->0.122  FL2_-M1_ 0.286->0.285  
+   largest end-util rises: HR_-MB_ 0.103->0.109  HR-MB 0.110->0.115  MB_-MT_ 0.098->0.102  MB-MT 0.096->0.099  MT-MT_ 0.076->0.079  CT_-CU_ 0.271->0.274  
+   MB-JU      H   L   90  end util 0.130  U_STATIC 0.105  ok     U_BUCKLING 0.0012  Nmax   300 N  Mmax  30.2 N m
+   MB_-JU_    H   L   90  end util 0.134  U_STATIC 0.109  ok     U_BUCKLING 0.0012  Nmax   298 N  Mmax  31.2 N m
+   JU-JL      H   L  178  end util 0.086  U_STATIC 0.062  ok     U_BUCKLING 0.0013  Nmax   305 N  Mmax  24.4 N m
+   JU_-JL_    H   L  178  end util 0.089  U_STATIC 0.062  ok     U_BUCKLING 0.0013  Nmax   304 N  Mmax  25.2 N m
+   JL-CT      H   L   65  end util 0.108  U_STATIC 0.097  ok     U_BUCKLING 0.0013  Nmax   310 N  Mmax  31.1 N m
+   JL_-CT_    H   L   65  end util 0.111  U_STATIC 0.100  ok     U_BUCKLING 0.0013  Nmax   310 N  Mmax  32.0 N m
+   JU-JL    factored pin loads: tension 335 N (case 14), compression -351 N (case 9); resultant in the lug plane upper 358 / lower 363 N; along the bolt upper 158 / lower 195 N; torque about the brace 7.0 N m; moment carried by the lug pair (about the in-plane normal) upper 22.2 / lower 24.2 N m; about the bolt upper 16.5 / lower 16.0 N m
+   JU_-JL_  factored pin loads: tension 322 N (case 13), compression -350 N (case 10); resultant in the lug plane upper 357 / lower 362 N; along the bolt upper 146 / lower 189 N; torque about the brace 6.3 N m; moment carried by the lug pair (about the in-plane normal) upper 23.0 / lower 25.2 N m; about the bolt upper 18.3 / lower 15.8 N m
+
+W2 one M10 per end, bolt axes n1 (upper) / n2 (lower)          K 976.5 (-6.6, -0.67 %)  engine out 814.6 (-8.0, -0.98 %)  zero modes 7/6  FAIL 0  gusset members 22  hot ends 26  worst U_STATIC 0.875  worst U_BUCKLING 0.248 (F1-F1_)  tube mass +0.296 kg
+   largest U_STATIC changes: M3_-HR_ 0.122->0.138  MB_-MT_ 0.088->0.073  M3-HR 0.119->0.133  MB-MT 0.085->0.070  MT-MT_ 0.045->0.036  CT-M8 0.137->0.143  CT_-M8_ 0.124->0.128  M3-M3_ 0.199->0.203  F8_-M8_ 0.448->0.450  HR_-MB_ 0.071->0.074  
+   largest end-util rises: M8-M3 0.429->0.442  CT-M8 0.153->0.162  M8_-M3_ 0.431->0.440  M3_-HR_ 0.165->0.172  M3-HR 0.163->0.169  CT_-M8_ 0.139->0.145  
+   MB-JU      H   L   90  end util 0.098  U_STATIC 0.077  ok     U_BUCKLING 0.0006  Nmax   176 N  Mmax  22.2 N m
+   MB_-JU_    H   L   90  end util 0.096  U_STATIC 0.077  ok     U_BUCKLING 0.0005  Nmax   185 N  Mmax  21.9 N m
+   JU-JL      H   L  178  end util 0.071  U_STATIC 0.045  ok     U_BUCKLING 0.0006  Nmax   175 N  Mmax  20.9 N m
+   JU_-JL_    H   L  178  end util 0.074  U_STATIC 0.047  ok     U_BUCKLING 0.0006  Nmax   184 N  Mmax  21.8 N m
+   JL-CT      H   L   65  end util 0.092  U_STATIC 0.082  ok     U_BUCKLING 0.0006  Nmax   174 N  Mmax  27.2 N m
+   JL_-CT_    H   L   65  end util 0.095  U_STATIC 0.085  ok     U_BUCKLING 0.0006  Nmax   182 N  Mmax  28.2 N m
+   JU-JL    factored pin loads: tension 201 N (case 7), compression -160 N (case 9); resultant in the lug plane upper 201 / lower 201 N; along the bolt upper 159 / lower 154 N; torque about the brace 6.5 N m; moment carried by the lug pair (about the in-plane normal) upper 18.9 / lower 24.1 N m; about the bolt upper 0.0 / lower 0.0 N m
+   JU_-JL_  factored pin loads: tension 211 N (case 8), compression -156 N (case 10); resultant in the lug plane upper 212 / lower 212 N; along the bolt upper 149 / lower 143 N; torque about the brace 5.7 N m; moment carried by the lug pair (about the in-plane normal) upper 19.4 / lower 25.0 N m; about the bolt upper 0.0 / lower 0.0 N m
+   torsion strain-energy shares (top 14): F8-M1 0.077  F8_-M1_ 0.077  BT_-FB_ 0.053  BT-FB 0.053  F1-FL1 0.046  F1_-FL1_ 0.045  BT_-F8_ 0.042  BT-F8 0.042  BT-BT_ 0.031  F8-M8 0.025  F8_-M8_ 0.024  FL1-FL1_ 0.016  BT_-PL_ 0.014  BT-PL 0.014  
+   braces (both sides) share 0.0021
+
+W3 one M10 per end, both bolt axes n1 (parallel forks)         K 980.6 (-2.5, -0.25 %)  engine out 820.0 (-2.7, -0.33 %)  zero modes 7/6  FAIL 0  gusset members 22  hot ends 26  worst U_STATIC 0.875  worst U_BUCKLING 0.248 (F1-F1_)  tube mass +0.296 kg
+   largest U_STATIC changes: M3_-HR_ 0.122->0.139  M3-HR 0.119->0.135  MB_-MT_ 0.088->0.083  MB-MT 0.085->0.080  MT-MT_ 0.045->0.040  HR-MB 0.071->0.068  CT_-CU_ 0.240->0.237  CT-CU 0.243->0.240  HR_-MB_ 0.071->0.069  CT_-M8_ 0.124->0.122  
+   largest end-util rises: M8-M3 0.429->0.446  M8_-M3_ 0.431->0.442  M3_-HR_ 0.165->0.172  M3-HR 0.163->0.170  F8_-M8_ 0.515->0.517  M1-CU 0.445->0.446  
+   MB-JU      H   L   90  end util 0.110  U_STATIC 0.089  ok     U_BUCKLING 0.0009  Nmax   224 N  Mmax  25.0 N m
+   MB_-JU_    H   L   90  end util 0.110  U_STATIC 0.090  ok     U_BUCKLING 0.0009  Nmax   228 N  Mmax  25.0 N m
+   JU-JL      H   L  178  end util 0.082  U_STATIC 0.060  ok     U_BUCKLING 0.0009  Nmax   228 N  Mmax  23.6 N m
+   JU_-JL_    H   L  178  end util 0.085  U_STATIC 0.061  ok     U_BUCKLING 0.0010  Nmax   233 N  Mmax  24.5 N m
+   JL-CT      H   L   65  end util 0.101  U_STATIC 0.092  ok     U_BUCKLING 0.0010  Nmax   232 N  Mmax  29.5 N m
+   JL_-CT_    H   L   65  end util 0.104  U_STATIC 0.095  ok     U_BUCKLING 0.0010  Nmax   237 N  Mmax  30.4 N m
+   JU-JL    factored pin loads: tension 217 N (case 7), compression -262 N (case 13); resultant in the lug plane upper 262 / lower 262 N; along the bolt upper 166 / lower 166 N; torque about the brace 7.1 N m; moment carried by the lug pair (about the in-plane normal) upper 22.5 / lower 27.1 N m; about the bolt upper 0.0 / lower 0.0 N m
+   JU_-JL_  factored pin loads: tension 229 N (case 8), compression -268 N (case 14); resultant in the lug plane upper 268 / lower 268 N; along the bolt upper 156 / lower 156 N; torque about the brace 6.4 N m; moment carried by the lug pair (about the in-plane normal) upper 23.5 / lower 28.2 N m; about the bolt upper 0.0 / lower 0.0 N m
+
+W4 ball joints at both pins (lower bound of the bolted brace)  K 943.3 (-39.8, -4.04 %)  engine out 773.2 (-49.4, -6.01 %)  zero modes 8/6  FAIL 0  gusset members 22  hot ends 26  worst U_STATIC 0.870  worst U_BUCKLING 0.248 (F1-F1_)  tube mass +0.296 kg
+   largest U_STATIC changes: CT_-CU_ 0.240->0.116  CT-CU 0.243->0.120  M8-M3 0.271->0.367  M8_-M3_ 0.279->0.354  CT_-M8_ 0.124->0.185  CT-M8 0.137->0.180  MB_-MT_ 0.088->0.046  MB-MT 0.085->0.046  HR-MB 0.071->0.041  HR_-MB_ 0.071->0.042  
+   largest end-util rises: M8-M3 0.429->0.585  M8_-M3_ 0.431->0.577  CT_-M8_ 0.139->0.234  CT-M8 0.153->0.226  ME_-M8_ 0.434->0.471  M1_-ME_ 0.409->0.442  
+   MB-JU      H   L   90  end util 0.038  U_STATIC 0.038  ok     U_BUCKLING 0.0003  Nmax   137 N  Mmax   0.7 N m
+   MB_-JU_    H   L   90  end util 0.037  U_STATIC 0.037  ok     U_BUCKLING 0.0003  Nmax   144 N  Mmax   0.6 N m
+   JU-JL      H   L  178  end util 0.038  U_STATIC 0.038  ok     U_BUCKLING 0.0003  Nmax   136 N  Mmax   0.0 N m
+   JU_-JL_    H   L  178  end util 0.037  U_STATIC 0.037  ok     U_BUCKLING 0.0003  Nmax   142 N  Mmax   0.0 N m
+   JL-CT      H   L   65  end util 0.038  U_STATIC 0.038  ok     U_BUCKLING 0.0003  Nmax   134 N  Mmax   0.4 N m
+   JL_-CT_    H   L   65  end util 0.037  U_STATIC 0.037  ok     U_BUCKLING 0.0003  Nmax   141 N  Mmax   0.3 N m
+   JU-JL    factored pin loads: tension 191 N (case 6), compression -125 N (case 1); resultant in the lug plane upper 191 / lower 191 N; along the bolt upper 0 / lower 0 N; torque about the brace 15.4 N m; moment carried by the lug pair (about the in-plane normal) upper 0.0 / lower 0.0 N m; about the bolt upper 0.0 / lower 0.0 N m
+   JU_-JL_  factored pin loads: tension 192 N (case 5), compression -125 N (case 2); resultant in the lug plane upper 192 / lower 192 N; along the bolt upper 0 / lower 0 N; torque about the brace 15.0 N m; moment carried by the lug pair (about the in-plane normal) upper 0.0 / lower 0.0 N m; about the bolt upper 0.0 / lower 0.0 N m
+
+W5 braces removed (maintenance state, not a running condition) K 931.3 (-51.7, -5.26 %)  engine out 751.5 (-71.1, -8.65 %)  zero modes 7/6  FAIL 0  gusset members 22  hot ends 26  worst U_STATIC 0.872  worst U_BUCKLING 0.248 (F1-F1_)  tube mass -0.623 kg
+   largest U_STATIC changes: M8-M3 0.271->0.445  M8_-M3_ 0.279->0.437  CT-CU 0.243->0.113  CT_-CU_ 0.240->0.118  MB_-MT_ 0.088->0.033  MB-MT 0.085->0.034  HR_-MB_ 0.071->0.032  HR-MB 0.071->0.034  HR-HR_ 0.109->0.075  MT-MT_ 0.045->0.017  
+   largest end-util rises: M8-M3 0.429->0.661  M8_-M3_ 0.431->0.657  ME_-M8_ 0.434->0.472  M1_-ME_ 0.409->0.442  ME-M8 0.395->0.427  M1-ME 0.386->0.413  
+
+fix candidates (hinge models): member pair, tube -> tube, added kg, K / engine-out K for W2 and W3, N m/deg per kg (engine out, W2)
+   CT  -M8   C -> B  +0.213 kg  W2 980.6 / 819.5   W3 985.0 / 824.7   +22.7 N m/deg per kg
+   CT  -CU   C -> B  +0.230 kg  W2 982.2 / 823.8   W3 987.3 / 830.2   +40.0 N m/deg per kg
+   M8  -CU   C -> B  +0.074 kg  W2 976.8 / 816.2   W3 980.9 / 821.3   +21.1 N m/deg per kg
+   HR  -HR_  C -> B  +0.094 kg  W2 978.9 / 817.2   W3 983.1 / 822.5   +26.9 N m/deg per kg
+   HR  -HR_  C -> H  +0.309 kg  W2 979.9 / 818.2   W3 984.1 / 823.5   +11.5 N m/deg per kg
+   M1  -CU   C -> B  +0.113 kg  W2 977.6 / 817.6   W3 981.7 / 822.8   +25.8 N m/deg per kg
+   CU  -PM   C -> B  +0.131 kg  W2 988.8 / 840.3   W3 992.8 / 845.5   +195.1 N m/deg per kg
+   M3  -M3_  H -> A  +0.097 kg  W2 978.0 / 816.0   W3 982.0 / 821.2   +14.0 N m/deg per kg
+   FL1 -FL1_ B -> H  +0.233 kg  W2 979.9 / 817.2   W3 984.0 / 822.6   +11.0 N m/deg per kg
+   MB  -JU   H -> A  +0.106 kg  W2 976.9 / 815.2   W3 981.2 / 820.8   +5.0 N m/deg per kg
+
+[mrq b004: 18.0 s, finished 20-Nov-2026 02:19:58]

@@ -1,0 +1,15 @@
+final 13/46 (3.538): capped 569.548 uncapped 600.491 FSG 410.047 | times [3.933 4.767 69.22 66.893] | top speed at redline 169.3 km/h (44 s)
+final 13/48 (3.692): capped 571.387 uncapped 602.735 FSG 411.541 | times [3.9 4.767 69.176 66.881] | top speed at redline 162.3 km/h (46 s)
+final 13/50 (3.846): capped 572.429 uncapped 603.952 FSG 412.339 | times [3.88 4.767 69.154 66.878] | top speed at redline 155.8 km/h (40 s)
+final 13/52 (4.000): capped 572.537 uncapped 604.060 FSG 412.415 | times [3.878 4.767 69.148 66.881] | top speed at redline 149.8 km/h (0 s)
+final 13/54 (4.154): capped 572.210 uncapped 603.164 FSG 411.732 | times [3.883 4.767 69.182 66.903] | top speed at redline 144.2 km/h (42 s)
+final 13/56 (4.308): capped 571.774 uncapped 602.331 FSG 411.124 | times [3.89 4.767 69.201 66.924] | top speed at redline 139.1 km/h (44 s)
+FW L / RW M: capped 572.537 uncapped 604.060 FSG 412.415 | times [3.878 4.767 69.148 66.881] (0 s)
+FW L / RW H: capped 572.544 uncapped 603.701 FSG 412.077 | times [3.877 4.765 69.168 66.906] (41 s)
+FW M / RW M: capped 572.020 uncapped 605.691 FSG 413.736 | times [3.888 4.761 69.076 66.818] (40 s)
+FW M / RW H: capped 572.151 uncapped 603.641 FSG 412.051 | times [3.885 4.762 69.159 66.909] (36 s)
+FW H / RW M: capped 571.732 uncapped 605.667 FSG 413.725 | times [3.893 4.758 69.07 66.82] (47 s)
+FW H / RW H: capped 571.876 uncapped 604.145 FSG 412.481 | times [3.89 4.759 69.13 66.888] (76 s)
+perf_sweeps DONE
+
+[mrq e140: 459.1 s, finished 22-Nov-2026 14:15:54]

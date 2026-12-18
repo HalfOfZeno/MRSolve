@@ -1,0 +1,71 @@
+msBuild == B.Mbase: members 1, nodes 1, tubes 1, allNodes 1, views 1, hosts 1
+baseline (msSize = r6Size2)        ok 1 fail  0 K  1106.6 tube  30.398 gus  1.00 (17 m, 25 ends) mass  31.398 pts  -37.102 | d kg +0.000 dK    +0.0 dpts +0.000 | views 000 zm 6 pk 3 worst 0.858 pass 2
+  1.2 s; resid 2.58e-13; A 4.97m B 11.71m C 11.92m N 7.39m
+  identical to r6Size2 result: tubes 1, tube_kg diff 0.00e+00
+baseline, one rung per pass        ok 1 fail  0 K  1091.6 tube  30.079 gus  1.24 (19 m, 31 ends) mass  31.319 pts  -37.080 | d kg -0.080 dK   -15.0 dpts +0.022 | views 000 zm 6 pk 3 worst 0.866 pass 2
+  0.8 s; A 4.97m B 10.07m C 13.56m N 7.39m
+  row PB  -DLa  (n, non-primary): base N -> r6Size2 C | oneRung C
+  row BX  -PU_  (y, stiffness): base N -> r6Size2 B | oneRung C
+  row PL  -PX   (y, stiffness): base N -> r6Size2 B | oneRung C
+  row PX  -F1_  (y, stiffness): base N -> r6Size2 B | oneRung C
+      <strong>member</strong>       <strong>tube</strong>      <strong>L</strong>      <strong>util</strong>      <strong>utilG</strong>     <strong>hotEnds</strong>      <strong>status</strong>  
+    <strong>___________</strong>    <strong>_____</strong>    <strong>___</strong>    <strong>______</strong>    <strong>_______</strong>    <strong>_______</strong>    <strong>__________</strong>
+
+    {'PL-PU'  }    {'N'}    152    2.5799    0.45591       2       {'gusset'}
+    {'PL_-PU_'}    {'N'}    152    2.6069    0.45656       2       {'gusset'}
+    {'CL-CU'  }    {'C'}    124    1.1103    0.46039       1       {'gusset'}
+    {'CL_-CU_'}    {'C'}    124    1.1147    0.51086       1       {'gusset'}
+    {'CL-PB'  }    {'C'}    277    1.2475    0.73325       1       {'gusset'}
+    {'CL_-PB_'}    {'C'}    277    1.2252    0.78851       1       {'gusset'}
+    {'PB-PM'  }    {'C'}    192    1.6508    0.62468       2       {'gusset'}
+    {'PB_-PM_'}    {'C'}    192    1.8215    0.76965       2       {'gusset'}
+    {'PB-DLa' }    {'C'}    215    1.5467    0.70814       1       {'gusset'}
+    {'DLa-DLb'}    {'N'}    180    1.7404    0.46314       2       {'gusset'}
+    {'DLb-PB_'}    {'N'}    171    3.1063    0.83746       2       {'gusset'}
+    {'DHa-DHb'}    {'N'}    180    1.5342    0.31395       2       {'gusset'}
+    {'DHb-PM_'}    {'N'}    157    1.5985    0.41167       2       {'gusset'}
+    {'BX-PU_' }    {'C'}    289    1.5206    0.86558       2       {'gusset'}
+    {'BX-PU'  }    {'C'}    289    1.5174    0.86445       2       {'gusset'}
+    {'PL-PX'  }    {'C'}    267    1.0738    0.81553       2       {'gusset'}
+    {'PL_-PX' }    {'C'}    267    1.0622    0.80897       2       {'gusset'}
+    {'M8_-EA' }    {'C'}    121    1.0743    0.48294       1       {'gusset'}
+    {'M8-EB'  }    {'C'}    129    1.1206     0.5418       1       {'gusset'}
+
+tube                kg/m    A mm2     I mm4   Z mm3 | hoop  B-cls C-cls
+ 31.750 x 2.108    1.541   196.32   21670.9  1365.1 |  1     1     1
+ 25.400 x 2.413    1.368   174.26   11636.5   916.3 |  1     1     1
+ 25.000 x 2.500    1.387   176.71   11320.8   905.7 |  1     1     1
+ 26.900 x 2.300    1.395   177.75   13563.5  1008.4 |  1     1     1
+ 28.575 x 2.108    1.376   175.29   15446.2  1081.1 |  1     1     1
+ 30.000 x 2.000    1.381   175.93   17329.0  1155.3 |  1     1     1
+ 28.000 x 2.000    1.282   163.36   13885.8   991.8 |  0     1     1
+ 26.900 x 2.000    1.228   156.45   12203.4   907.3 |  0     1     1
+ 28.000 x 2.500    1.572   200.28   16435.2  1173.9 |  1     1     1
+ 31.750 x 1.651    1.226   156.12   17732.4  1117.0 |  0     1     1
+ 31.750 x 1.245    0.936   119.28   13897.7   875.4 |  0     1     1
+ 30.000 x 1.500    1.054   134.30   13673.7   911.6 |  0     1     1
+ 30.000 x 1.200    0.852   108.57   11276.4   751.8 |  0     0     1
+ 32.000 x 1.200    0.911   116.11   13789.6   861.9 |  0     0     1
+ 28.000 x 1.500    0.980   124.88   10997.1   785.5 |  0     1     1
+ 25.400 x 1.651    0.967   123.18    8726.4   687.1 |  0     1     1
+ 25.400 x 1.245    0.741    94.45    6906.9   543.9 |  0     0     1
+ 25.000 x 1.500    0.869   110.74    7675.7   614.1 |  0     0     1
+ 26.000 x 1.200    0.734    93.49    7204.6   554.2 |  0     0     1
+ 25.000 x 1.200    0.704    89.72    6369.1   509.5 |  0     0     0
+ 28.000 x 1.200    0.793   101.03    9089.0   649.2 |  0     0     1
+ 26.900 x 1.200    0.761    96.89    8016.5   596.0 |  0     0     1
+ 22.225 x 1.651    0.838   106.71    5682.6   511.4 |  0     0     0
+ 22.225 x 1.245    0.644    82.03    4529.6   407.6 |  0     0     0
+ 19.050 x 0.889    0.398    50.72    2096.1   220.1 |  0     0     0
+ 19.050 x 1.245    0.547    69.62    2772.4   291.1 |  0     0     0
+ 15.875 x 0.889    0.329    41.85    1179.1   148.5 |  0     0     0
+ 16.000 x 1.000    0.370    47.12    1331.2   166.4 |  0     0     0
+ 12.700 x 0.889    0.259    32.99     578.5    91.1 |  0     0     0
+ 12.700 x 0.711    0.210    26.79     483.0    76.1 |  0     0     0
+ 14.000 x 1.000    0.321    40.84     867.9   124.0 |  0     0     0
+ 12.000 x 1.000    0.271    34.56     527.0    87.8 |  0     0     0
+ 15.000 x 1.000    0.345    43.98    1083.1   144.4 |  0     0     0
+C:\Users\yoges\Documents\FSAE_SimSuite\structure\bfe\bfeTriangulation.m
+C:\Users\yoges\Documents\FSAE_SimSuite\structure\bfe\bfeSolveTorsion.m
+
+[mrq m004: 2.8 s, finished 18-Nov-2026 13:39:34]

@@ -1,0 +1,72 @@
+Ms: nodes members tubes topology loads views plates hosts pick info foot family bay allNodes centreNames rackX
+R: plateAeq K massTube massPlate mass zeroModes warn split members nMembers massByTube topology info views viewFree pickupTest F
+R.F: names X id E lab cls tube D t A I J L structural M warn
+o: fail nGusset gusset_kg tube_kg plate_m worst Q passes
+members vars: a b mirror cls tube note
+B: Mbase legs sel
+tube A: [31.75 2.1082]
+tube B: [31.75 1.2446]
+tube C: [25.4 1.2446]
+tube N: [19.05 0.889]
+tube PLT: [20 1]
+tube ENG: [80 6]
+tube LNK: [12 6]
+RESFILE CAND [1 7] struct
+RESFILE GR [1 1] struct
+RESFILE Gn [1 7] struct
+RESFILE I5b [1 1] struct
+RESFILE SET [1 16] struct
+RESFILE dh [1 1] double
+RESFILE r0 [1 1] struct
+RESFILE ra [1 1] struct
+RESFILE rb [1 1] struct
+SETS SET [1 16] struct
+SETS r0 [1 1] struct
+GREEDY GR [1 1] struct
+WS: B CAND EV EVn F2 G GR Gn I5 I5b LC5 M MS MSD Mlo Mnd Ms Mt P R Rb Rc S6 S7 SET T T0 Tm a a4 a5 aeroO ans bad c car5 ch def dh e g hT i ib j k ko ko5 lad logf mg mounts0 mrqAge mrqAlive mrqBeat mrqCode mrqDone mrqF mrqFid mrqHb mrqI mrqIdle mrqIn mrqK mrqL mrqN mrqNm mrqOut mrqPid mrqQ mrqStop mrqT mrqTxt mrqW n nm nonRule o opt p pass q r r0 ra rb rc rg rt run s sT so t tn v w
+INDEP tube mass (F.L x A x 7850) 30.3985 kg over 35.984 m, 106 members; o.tube_kg 30.3985
+  cls FBHS               n 10 L 4.667 m  3.460 kg
+  cls bracing            n  4 L 2.134 m  1.999 kg
+  cls bracing-support    n 12 L 3.941 m  2.922 kg
+  cls bulkhead           n  4 L 1.375 m  1.287 kg
+  cls hoop               n 21 L 4.969 m  7.657 kg
+  cls impact             n 10 L 6.557 m  6.140 kg
+  cls mount              n  3 L 0.640 m  0.341 kg
+  cls non-primary        n 22 L 5.146 m  2.933 kg
+  cls stiffness          n 13 L 4.297 m  2.762 kg
+  cls strength           n  7 L 2.258 m  0.899 kg
+K 1106.64 fail 0 zero 6
+F1-F7|hoop|A|119  F1_-F7_|hoop|A|119  F7-F8|hoop|A|184  F7_-F8_|hoop|A|184  F8-FB|hoop|A|286  F8_-FB_|hoop|A|286  FB-FT|hoop|A|153  FB_-FT_|hoop|A|153  FT-FT_|hoop|A|89  M1-ME|hoop|A|217  M1_-ME_|hoop|A|217  ME-M8|hoop|A|86  ME_-M8_|hoop|A|86  M8-M3|hoop|A|279  M8_-M3_|hoop|A|279  M3-MB|hoop|A|530  M3_-MB_|hoop|A|530  MB-MT|hoop|A|130  MB_-MT_|hoop|A|130  MT-MT_|hoop|A|300  M3-M3_|hoop|A|608  BB-BT|bulk|B|319  BB_-BT_|bulk|B|319  BB-BB_|bulk|B|368  BT-BT_|bulk|B|368  BT-FB|brac|B|735  BT_-FB_|brac|B|735  F8-M8|impa|B|1079  F8_-M8_|impa|B|1079  F1-FL1|impa|B|659  F1_-FL1_|impa|B|659  FL1-FL2|impa|B|161  FL1_-FL2_|impa|B|161  FL2-M1|impa|B|259  FL2_-M1_|impa|B|259  F8-M1|impa|B|1121  F8_-M1_|impa|B|1121  BB-PL|FBHS|C|364  BB_-PL_|FBHS|C|364  PL-F1|FBHS|C|361  PL_-F1_|FBHS|C|361  BT-F8|FBHS|C|720  BT_-F8_|FBHS|C|720  BT-PL|FBHS|C|482  BT_-PL_|FBHS|C|482  PL-F8|FBHS|C|406  PL_-F8_|FBHS|C|406  PL-PU|non-|N|152  PL_-PU_|non-|N|152  PU-RK|non-|N|64  PU_-RK_|non-|N|64  RK-F8|non-|N|275  RK_-F8_|non-|N|275  PL-F7|non-|N|349  PL_-F7_|non-|N|349  MB-CT|brac|B|333  MB_-CT_|brac|B|333  CT-M8|brac|C|546  CT_-M8_|brac|C|546  M8-CU|brac|C|190  M8_-CU_|brac|C|190  M1-CL|brac|C|231  M1_-CL_|brac|C|231  CL-CU|brac|C|124  CL_-CU_|brac|C|124  M1-CU|brac|C|291  M1_-CU_|brac|C|291  CT-CU|brac|C|589  CT_-CU_|brac|C|589  CU-PM|non-|C|337  CU_-PM_|non-|C|337  CL-PB|non-|C|277  CL_-PB_|non-|C|277  PB-PM|non-|C|192  PB_-PM_|non-|C|192  PM-PT|non-|C|374  PM_-PT_|non-|C|374  PB-DLa|non-|C|215  DLa-DLb|non-|N|180  DLb-PB_|non-|N|171  PM-DHa|non-|N|204  DHa-DHb|non-|N|180  DHb-PM_|non-|N|157  BT-BX|stif|N|272  BT_-BX|stif|N|272  BX-PU_|stif|B|289  BX-PU|stif|B|289  PL-PX|stif|B|267  PL_-PX|stif|B|267  PX-F1_|stif|B|265  PX-F1|stif|B|265  BB-BF|stif|N|395  BB_-BF|stif|N|395  BF-F1_|stif|N|417  BF-F1|stif|N|417  BB-BT_|stif|C|487  F1-F1_|stre|N|389  F7-HX|stre|N|204  F7_-HX|stre|N|204  HX-F1_|stre|N|204  HX-F1|stre|N|204  M8_-EA|moun|C|121  M8-EB|moun|C|129  PT-CU|stre|N|527  PT_-CU_|stre|N|527  RK-RK_|moun|N|391  
+
+1     function Q = bfeGussetCredit(Q, opts)
+2     %BFEGUSSETCREDIT Gusset credit on a frame2/bfeStrength result (17 Nov 2026, MR003 strength pass; SHADOW).
+3     % The freeze plan puts a gusset at every hot member end (skeleton CSV GUSSET rows; weld spec section 5: 1.6 mm sheet, leg
+4     % <= 80 mm, EN 1993-1-9 Table 8.4 detail 1). A gusseted end is checked at the gusset TIP instead of the node: the bending
+5     % moment there is the linear run between the two end moments (frameFE end forces), the axial and torsion stresses are
+6     % unchanged. Members shorter than two legs are checked at mid-length. Two gussets per hot end (two bending planes) are
+7     % counted for mass: 0.5 * leg^2 * t * rho each.
+8     %   Q.utilEnd(e, end, case)  stress utilisation at each end;  Q.utilTip(e, case)  with gussets at both ends
+9     %   Q.gtable: member, tube, L, util (no gussets), utilG (gusseted), hotEnds, status (ok | gusset | FAIL)
+10    if nargin < 2, opts = struct(); end
+11    g = gf(opts, 'leg', 80); tg = gf(opts, 't', 1.6); rho = 7.85e-6; R = Q.R; nE = size(R.elForce, 1); nC = size(R.elForce, 3);
+12    al = Q.allow; isD = strcmp(Q.kind, 'design'); allow = al.Sy ./ (al.SFr + (al.SFd - al.SFr) * isD);
+13    D = R.D; Ar = R.A; I = pi / 64 * (D.^4 - (D - 2 * R.t).^4); Lel = R.L;
+14    utilEnd = zeros(nE, 2, nC); utilTip = zeros(nE, nC);
+15    for c = 1:nC
+16        f = R.elForce(:, :, c); m1 = [-f(:, 5), -f(:, 6)]; m2 = [f(:, 11), f(:, 12)];
+17        sa = abs(f(:, 7)) ./ Ar; tq = abs(f(:, 10)) .* (D / 2) ./ (2 * I);
+18        vm = @(M) sqrt((sa + M .* (D / 2) ./ I).^2 + 3 * tq.^2) / allow(c);
+19        utilEnd(:, 1, c) = vm(vecnorm(m1, 2, 2)); utilEnd(:, 2, c) = vm(vecnorm(m2, 2, 2));
+20        x = min(g, Lel / 2) ./ Lel; ma = m1 + (m2 - m1) .* x; mb = m1 + (m2 - m1) .* (1 - x);
+21        utilTip(:, c) = vm(max(vecnorm(ma, 2, 2), vecnorm(mb, 2, 2)));
+22    end
+23    eng = strcmp(Q.role, 'engine'); utilEnd(eng, :, :) = 0; utilTip(eng, :) = 0;
+24    u0 = max(max(utilEnd, [], 3), [], 2); uG = max(utilTip, [], 2); hot = sum(max(utilEnd, [], 3) > 1, 2);
+25    st = repmat({'ok'}, nE, 1); st(u0 > 1 & uG <= 1) = {'gusset'}; st(uG > 1) = {'FAIL'};
+26    tb = Q.table.tube; [~, ia] = ismember(Q.lab, Q.table.member); tube = tb(ia);
+27    Q.utilEnd = utilEnd; Q.utilTip = utilTip;
+28    Q.gtable = table(Q.lab, tube, round(Lel), u0, uG, hot, st, 'VariableNames', {'member', 'tube', 'L', 'util', 'utilG', 'hotEnds', 'status'});
+29    Q.nGusset = 2 * sum(hot(~eng)); Q.gussetMass = Q.nGusset * 0.5 * g^2 * tg * rho;
+30    Q.nFail = nnz(uG > 1); Q.nGussetMembers = nnz(u0 > 1 & uG <= 1);
+
+[mrq n001: 19.2 s, finished 18-Nov-2026 17:53:36]

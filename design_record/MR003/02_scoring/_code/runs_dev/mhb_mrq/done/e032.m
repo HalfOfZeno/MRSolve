@@ -1,0 +1,5 @@
+% e032: how solveTravelR moves the rod point (pullrod support?); shadow rankedActuationVariables for the pullrod (rod point bounded round the UPPER ball joint)
+t = splitlines(string(fileread(which('solveTravelR')))); fprintf('solveTravelR: %s (%d lines)\n', which('solveTravelR'), numel(t)); h = find(contains(t, {'outer', 'PO', 'pushrod', 'UBJ'})); for j = h(:)', fprintf('%d: %s\n', j, extractBefore(strtrim(t(j)) + " ", min(strlength(strtrim(t(j))) + 1, 200))); end
+s = fileread(which('rankedActuationVariables')); a = 'bj = c.lower.bj;'; b = 'bj(3) + [-10 60]'; fprintf('RAV hits %d %d\n', numel(strfind(s, a)), numel(strfind(s, b)));
+s = strrep(s, a, ['bj = c.lower.bj; zb = [-10 60]; if strcmpi(getfield_or(c.pushrod, ''arm'', ''lower''), ''upper''), bj = c.upper.bj; zb = [-60 10]; end   % SHADOW runs/_dev/pullrod (20 Nov 2026): pullrod point round the upper ball joint']);
+s = strrep(s, b, 'bj(3) + zb'); fid = fopen('C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\pullrod\rankedActuationVariables.m', 'w'); fwrite(fid, s); fclose(fid); fprintf('shadow RAV written\n');

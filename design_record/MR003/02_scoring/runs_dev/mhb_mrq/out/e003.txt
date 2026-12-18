@@ -1,0 +1,38 @@
+       A: [31.7500 2.1082]
+       B: [31.7500 1.2446]
+       C: [25.4000 1.2446]
+       N: [19.0500 0.8890]
+     PLT: [20 1]
+     ENG: [80 6]
+     LNK: [12 6]
+       H: [30 2]
+    LNKB: [12.4000 6.2000]
+
+A: [31.75 2.1082]
+B: [31.75 1.2446]
+C: [25.4 1.2446]
+N: [19.05 0.889]
+PLT: [20 1]
+ENG: [80 6]
+LNK: [12 6]
+H: [30 2]
+LNKB: [12.4 6.2]
+engine el ENGINE-EA A 1018 I 3.756e+05 D 60 t 6
+DHa-EC A 113.1 I 1018 D 12 t 6
+labels with E: M8_-EA M8-EB DHa-EC DLa-ELa DHa-ELa DHb-ED DLb-ELb DHb-ELb EA-EB EA-EC EA-ED EA-ELa EA-ELb EB-EC EB-ED EB-ELa EB-ELb EC-ED EC-ELa EC-ELb ED-ELa ED-ELb ELa-ELb ME_-EA ME-EB ENGINE-EA ENGINE-EB ENGINE-EC ENGINE-ED
+bfeStrength: ...
+sa = R.tension ./ Ar; sb = R.bending .* (D / 2) ./ I; tq = R.torque .* (D / 2) ./ (2 * I);
+vm = sqrt((abs(sa) + sb).^2 + 3 * tq.^2); Q.util = vm ./ allow;
+Pcr = pi^2 * Em * I ./ (Kb * R.Lb).^2; Q.butil = max(-R.tension, 0) * SFb ./ Pcr;
+Q.util(R.isEngine, :) = 0; Q.butil(R.isEngine, :) = 0;
+[u, ic] = max(Q.util, [], 2); [b, ib] = max(Q.butil, [], 2);
+Q.table = table(lab, F_tube(F, role), round(R.L), round(R.Lb), u, Q.cases(ic)', b, Q.cases(ib)', max(abs(R.tension), [], 2), max(R.bending, []...
+bfeStrength: ...R.bending .* (D / 2) ./ I; tq = R.torque .* (D / 2) ./ (2 * I);
+vm = sqrt((abs(sa) + sb).^2 + 3 * tq.^2); Q.util = vm ./ allow;
+Pcr = pi^2 * Em * I ./ (Kb * R.Lb).^2; Q.butil = max(-R.tension, 0) * SFb ./ Pcr;
+Q.util(R.isEngine, :) = 0; Q.butil(R.isEngine, :) = 0;
+[u, ic] = max(Q.util, [], 2); [b, ib] = max(Q.butil, [], 2);
+Q.table = table(lab, F_tube(F, role), round(R.L), round(R.Lb), u, Q.cases(ic)', b, Q.cases(ib)', max(abs(R.tension), [], 2), max(R.bending, [], 2) / 1000, ...
+    'Varia...
+
+[mrq e003: 0.1 s, finished 20-Nov-2026 10:28:53]

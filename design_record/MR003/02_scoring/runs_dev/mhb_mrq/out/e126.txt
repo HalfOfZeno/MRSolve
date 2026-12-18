@@ -1,0 +1,28 @@
+MC car: C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\rad\mass_r6p3e_r3_d1.mat
+held: tyre grip held at nominal (tires.gripUncertainty.active = false): held at nominal until the TTC data arrive (user, 15 Nov 2026)
+factor CFD downforce factor     aero.cfdFactor set    truncnormal mean 0.800 sd 0.100 on [0.600 1.000]
+factor CdA factor               aero.CD        scale  truncnormal mean 1.000 sd 0.075 on [0.850 1.150]
+factor driver skill             driver.skill   set    truncnormal mean 0.950 sd 0.025 on [0.900 1.000]
+TEST CdA factor 0.850 vs 1.150: uncapped 597.3754 vs 591.1704 (endurance lap 67.139 vs 67.294 s)
+  design  1 [0.6 0.85 0.9]: capped 514.058 uncapped 518.144 (41 s)
+  design  2 [1 0.85 0.9]: capped 554.192 uncapped 567.144 (73 s)
+  design  3 [0.8 1 0.9]: capped 531.816 uncapped 540.038 (103 s)
+  design  4 [0.6 1.15 0.9]: capped 509.035 uncapped 512.768 (141 s)
+  design  5 [1 1.15 0.9]: capped 548.819 uncapped 561.157 (173 s)
+  design  6 [0.8 0.85 0.95]: capped 573.049 uncapped 597.375 (201 s)
+  design  7 [0.6 1 0.95]: capped 551.842 uncapped 568.321 (240 s)
+  design  8 [0.8 1 0.95]: capped 571.069 uncapped 594.342 (274 s)
+  design  9 [1 1 0.95]: capped 574.013 uncapped 619.957 (302 s)
+  design 10 [0.8 1.15 0.95]: capped 568.451 uncapped 591.170 (336 s)
+  design 11 [0.6 0.85 1]: capped 574.962 uncapped 622.796 (373 s)
+  design 12 [1 0.85 1]: capped 575.000 uncapped 677.731 (402 s)
+  design 13 [0.8 1 1]: capped 573.912 uncapped 647.233 (436 s)
+  design 14 [0.6 1.15 1]: capped 572.528 uncapped 616.558 (474 s)
+  design 15 [1 1.15 1]: capped 572.815 uncapped 670.789 (503 s)
+
+MC (20000 samples, seed 1): uncapped mean 594.15 sd 26.28 P10 559.28 P50 594.29 P90 628.80 | capped mean 564.85 sd 11.88 P10 546.12 P50 570.94 P90 574.30
+per event capped P10 [73.18 75 94.72 302.6] | P50 [73.91 75 100 322.1] | P90 [74.63 75 100 325]
+surrogate leave-one-out max |error| 0.12 pts uncapped (gate 3) -> true
+variance share (capped, main effects): CFD downforce factor 0.21, CdA factor 0.01, driver skill 0.79
+
+[mrq e126: 569.0 s, finished 21-Nov-2026 22:27:25]

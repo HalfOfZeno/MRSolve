@@ -1,0 +1,169 @@
+  28: elMass = rho * A .* Lel; elMass(isEng | ~alive) = 0;
+  29: R.memberMass_kg = accumarray(m, elMass, [height(FM.members) 1]);
+  30: R.mass_kg = sum(elMass);
+  31: % ---- assembly ----
+  32: ii = zeros(144 * nE, 1); jj = ii; vv = ii; ke = cell(nE, 1); Tr = ke; p = 0;
+  33: for e = find(alive)'
+  34:     [k, Rt] = beamK(X(E(e, 1), :), X(E(e, 2), :), A(e), I(e), J(e), Em, Gm);
+  35:     dofs = [6 * E(e, 1) - 5 : 6 * E(e, 1), 6 * E(e, 2) - 5 : 6 * E(e, 2)];
+  36:     kg = Rt' * k * Rt; [a, b] = ndgrid(dofs, dofs);
+  37:     ii(p + 1:p + 144) = a(:); jj(p + 1:p + 144) = b(:); vv(p + 1:p + 144) = kg(:); p = p + 144;
+  38:     ke{e} = k; Tr{e} = Rt;
+ 191: function [k, R] = beamK(a, b, A, I, J, E, G)
+ 192: L = norm(b - a); ex = (b - a) / L;
+ 193: ref = [0 0 1]; if abs(ex * ref') > 0.9, ref = [0 1 0]; end
+ 194: ey = cross(ref, ex); ey = ey / norm(ey); ez = cross(ex, ey);
+ 195: lam = [ex; ey; ez]; R = blkdiag(lam, lam, lam, lam);
+ 203: k([1 7], [1 7]) = EA * [1 -1; -1 1]; k([4 10], [4 10]) = GJ * [1 -1; -1 1];
+ 204: idx = [2 6 8 12]; k(idx, idx) = [a1 a2 -a1 a2; a2 a3 -a2 a4; -a1 -a2 a1 -a2; a2 a4 -a2 a3];
+ 205: idx = [3 5 9 11]; k(idx, idx) = [a1 -a2 -a1 -a2; -a2 a3 a2 a4; -a1 a2 a1 a2; -a2 a4 a2 a3];
+ 206: end
+ 207: 
+ 208: 
+    {'DVT-DIFF-A-1'                    }
+    {'DVT-DIFF-P-1'                    }
+    {'DVT-DIFF-P-2'                    }
+    {'DVT-DIFF-P-3'                    }
+    {'DVT-DIFF-P-4'                    }
+    {'DVT-DIFF-P-5'                    }
+    {'angularcontactballbearing_68_iso'}
+    {'plainwasher(typea)_is'           }
+    {'socketheadcapscrew_is'           }
+
+CARTESIAN_POINT 18126
+B_SPLINE_CURVE_WITH_KNOTS 2605
+DIRECTION 454
+TRIMMED_CURVE 327
+LINE 298
+VECTOR 298
+PERSON_AND_ORGANIZATION 89
+CALENDAR_DATE 79
+COORDINATED_UNIVERSAL_TIME_OFFSET 79
+DATE_AND_TIME 79
+LOCAL_TIME 79
+AXIS2_PLACEMENT_3D 78
+CC_DESIGN_PERSON_AND_ORGANIZATION_ASSIGNMENT 62
+PERSON_AND_ORGANIZATION_ROLE 62
+CIRCLE 58
+APPROVAL 44
+APPROVAL_DATE_TIME 44
+APPROVAL_PERSON_ORGANIZATION 44
+APPROVAL_ROLE 44
+APPROVAL_STATUS 44
+CC_DESIGN_APPROVAL 44
+CC_DESIGN_DATE_AND_TIME_ASSIGNMENT 35
+DATE_TIME_ROLE 35
+CC_DESIGN_SECURITY_CLASSIFICATION 26
+PRODUCT_DEFINITION_SHAPE 26
+CIRCLE: 58
+R    0.75 dir [1 0 0] n=4  loc min [-111.5 17.3 -0.3] max [-100.5 29.8 0.3]
+R    1.00 dir [0 0 1] n=4  loc min [-11.5 28.5 0] max [11.5 39 0]
+R    2.00 dir [0 0 1] n=5  loc min [-9.7 62.1 0] max [26.5 74.5 0]
+R    2.50 dir [0 0 1] n=2  loc min [-10.5 44.5 0] max [10.5 44.5 0]
+R    3.73 dir [0 0 1] n=2  loc min [0 33.8 0] max [0 33.8 0]
+R    3.75 dir [0 0 1] n=2  loc min [0 33.8 0] max [0 33.8 0]
+R    4.00 dir [1 0 0] n=5  loc min [-100.9 26.5 -31.8] max [35 44 22]
+R   11.69 dir [1 0 0] n=2  loc min [-27 38.3 0] max [27 38.3 0]
+R   15.00 dir [1 0 0] n=2  loc min [-114.5 0 0] max [-100.5 0 0]
+R   20.00 dir [1 0 0] n=1  loc min [-114.5 0 0] max [-114.5 0 0]
+R   22.50 dir [1 0 0] n=1  loc min [-52 0 0] max [-52 0 0]
+R   24.00 dir [1 0 0] n=1  loc min [-100.5 0 0] max [-100.5 0 0]
+R   26.00 dir [1 0 0] n=3  loc min [0 0 0] max [0 0 0]
+R   27.50 dir [1 0 0] n=1  loc min [-100.5 0 0] max [-100.5 0 0]
+R   32.75 dir [0 0 1] n=1  loc min [0 0 8] max [0 0 8]
+R   34.00 dir [1 0 0] n=2  loc min [0 0 0] max [0 0 0]
+R   37.00 dir [1 0 0] n=2  loc min [0 0 0] max [0 0 0]
+R   38.00 dir [1 0 0] n=1  loc min [-35 0 0] max [-35 0 0]
+R   38.50 dir [1 0 0] n=1  loc min [-35 0 0] max [-35 0 0]
+R   41.37 dir [0 0 1] n=1  loc min [0 0 0] max [0 0 0]
+R   41.37 dir [1 0 0] n=1  loc min [-100.9 0 0] max [-100.9 0 0]
+R   42.00 dir [1 0 0] n=2  loc min [-27 0 0] max [27 0 0]
+R   50.00 dir [0 0 1] n=2  loc min [0 0 0] max [0 0 0]
+R   50.10 dir [1 0 0] n=1  loc min [-100.9 0 0] max [-100.9 0 0]
+R   87.00 dir [0 0 1] n=1  loc min [0 0 0] max [0 0 0]
+R   95.00 dir [0 0 1] n=1  loc min [0 0 0] max [0 0 0]
+R  100.00 dir [0 0 1] n=1  loc min [0 0 0] max [0 0 0]
+CYLINDRICAL_SURFACE: 0
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\frame\bfeModelR3.m
+   130: % ---- diff laterals and carriers (17 Nov: diff = team CAD DVT-DIFF-A-1; bearing housings at Y +64..+99 and -146..-116).
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\frame\r3Inputs.m
+   22: % rear keep-outs (frame members need 15 + 2 mm): diff cloud (team CAD DVT-DIFF-A-1), driven sprocket disk and the chain
+   25: ko(end+1) = struct('name', 'diff (DVT-DIFF-A-1)', 'P', partGeometry(S, 'diff'), 'r', 0);
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\frame2\bfeModelR3.m
+   130: % ---- diff laterals and carriers (17 Nov: diff = team CAD DVT-DIFF-A-1; bearing housings at Y +64..+99 and -146..-116).
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\hosts\evaluateCornerR.m
+   174: % centres mirrored to the left (left and right diff flanges, team CAD DVT-DIFF-A-1, + 25 mm: the frame workstream's
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\hosts\mr003HostModel.m
+   52: yc = [124 166] + 25;   % DVT-DIFF-A-1 output flanges at car Y +124 / -166 (SSOT section 5) + 25 mm to the CV centre (r3Inputs)
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\hosts10\R06A_probe_job.m
+   12: %    at their upsized radius, 15 + 2 clear; CVs at the DVT-DIFF-A-1 flanges + 25 mm, every pose);
+   31: %  CV centres: no part number - DVT-DIFF-A-1 flanges + 25 mm stays (flagged)
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\hosts10\R06A_solve_job.m
+   12: %    at their upsized radius, 15 + 2 clear; CVs at the DVT-DIFF-A-1 flanges + 25 mm, every pose);
+   31: %  CV centres: no part number - DVT-DIFF-A-1 flanges + 25 mm stays (flagged)
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\hosts10\evaluateActuationR.m
+   44: % sets (posed diff CAD DVT-DIFF-A-1, driven sprocket disc, chain belt, posed engine STEP cloud) inflated by r; and the
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\hosts2\evaluateActuationR.m
+   42: % sets (posed diff CAD DVT-DIFF-A-1, driven sprocket disc, chain belt, posed engine STEP cloud) inflated by r; and the
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\hosts2\evaluateCornerR.m
+   176: % centres mirrored to the left (left and right diff flanges, team CAD DVT-DIFF-A-1, + 25 mm: the frame workstream's
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\hosts2\mr003KeepOuts.m
+   4: %   diff        partGeometry(S, 'diff'): the team CAD DVT-DIFF-A-1 cloud, posed (r 0)
+   13: D = partGeometry(S, 'diff'); K(end + 1) = struct('name', 'diff DVT-DIFF-A-1', 'P', thin(D, vox), 'r', 0);
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\hosts3\dbg_R03A.m
+   10: %    at their upsized radius, 15 + 2 clear; CVs at the DVT-DIFF-A-1 flanges + 25 mm, every pose);
+   29: %  CV centres: no part number - DVT-DIFF-A-1 flanges + 25 mm stays (flagged)
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\hosts3\evaluateActuationR.m
+   42: % sets (posed diff CAD DVT-DIFF-A-1, driven sprocket disc, chain belt, posed engine STEP cloud) inflated by r; and the
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\hosts3\evaluateCornerR.m
+   176: % centres mirrored to the left (left and right diff flanges, team CAD DVT-DIFF-A-1, + 25 mm: the frame workstream's
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\hosts3\mr003KeepOuts.m
+   4: %   diff        partGeometry(S, 'diff'): the team CAD DVT-DIFF-A-1 cloud, posed (r 0)
+   13: D = partGeometry(S, 'diff'); K(end + 1) = struct('name', 'diff DVT-DIFF-A-1', 'P', thin(D, vox), 'r', 0);
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\hosts4\evaluateCornerR.m
+   176: % centres mirrored to the left (left and right diff flanges, team CAD DVT-DIFF-A-1, + 25 mm: the frame workstream's
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\hosts5\evaluateActuationR.m
+   44: % sets (posed diff CAD DVT-DIFF-A-1, driven sprocket disc, chain belt, posed engine STEP cloud) inflated by r; and the
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\hosts5\evaluateCornerR.m
+   180: % centres mirrored to the left (left and right diff flanges, team CAD DVT-DIFF-A-1, + 25 mm: the frame workstream's
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\hosts5\job_common.m
+   10: %    at their upsized radius, 15 + 2 clear; CVs at the DVT-DIFF-A-1 flanges + 25 mm, every pose);
+   29: %  CV centres: no part number - DVT-DIFF-A-1 flanges + 25 mm stays (flagged)
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\hosts5\mk_seeds.m
+   11: %    at their upsized radius, 15 + 2 clear; CVs at the DVT-DIFF-A-1 flanges + 25 mm, every pose);
+   30: %  CV centres: no part number - DVT-DIFF-A-1 flanges + 25 mm stays (flagged)
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\hosts5\mr003KeepOuts.m
+   4: %   diff        partGeometry(S, 'diff'): the team CAD DVT-DIFF-A-1 cloud, posed (r 0)
+   13: D = partGeometry(S, 'diff'); K(end + 1) = struct('name', 'diff DVT-DIFF-A-1', 'P', thin(D, vox), 'r', 0);
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\hosts5\test_common.m
+   13: %    at their upsized radius, 15 + 2 clear; CVs at the DVT-DIFF-A-1 flanges + 25 mm, every pose);
+   32: %  CV centres: no part number - DVT-DIFF-A-1 flanges + 25 mm stays (flagged)
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\hosts7\evaluateActuationR.m
+   44: % sets (posed diff CAD DVT-DIFF-A-1, driven sprocket disc, chain belt, posed engine STEP cloud) inflated by r; and the
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\hosts8\env_front.m
+   15: %    at their upsized radius, 15 + 2 clear; CVs at the DVT-DIFF-A-1 flanges + 25 mm, every pose);
+   34: %  CV centres: no part number - DVT-DIFF-A-1 flanges + 25 mm stays (flagged)
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\hosts8\evaluateActuationR.m
+   44: % sets (posed diff CAD DVT-DIFF-A-1, driven sprocket disc, chain belt, posed engine STEP cloud) inflated by r; and the
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\hosts9\evaluateCornerR.m
+   186: % centres mirrored to the left (left and right diff flanges, team CAD DVT-DIFF-A-1, + 25 mm: the frame workstream's
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mass\mrq\done\p003.m
+   12: fl = {'C:\Users\yoges\OneDrive\FSAE_2026\ReferenceComponents\DVT-DIFF-A-1.STEP', 'C:\Users\yoges\OneDrive\FSAE_2026\ReferenceComponents\EngineMounting.STEP'};
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mass\mrq\in\p004.m
+   2: s = fileread('C:\Users\yoges\OneDrive\FSAE_2026\ReferenceComponents\DVT-DIFF-A-1.STEP'); s = regexprep(s, '\s+', '');
+   19:     if contains(t, 'DVT-DIFF'), fprintf('%s\n', f); Lq = splitlines(string(t)); iq = find(contains(Lq, 'DVT-DIFF')); for q = iq(1:min(3, end))', fprintf('   %d: %s\n', q, extractBefore(Lq(q) + " ", min(strlength(Lq(q)) + 1, 300))); end, end, end
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mex\mexAuditCornerSetup.m
+   14: %    at their upsized radius, 15 + 2 clear; CVs at the DVT-DIFF-A-1 flanges + 25 mm, every pose);
+   33: %  CV centres: no part number - DVT-DIFF-A-1 flanges + 25 mm stays (flagged)
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mex\mexAuditEvalAct_cap.m
+   45: % sets (posed diff CAD DVT-DIFF-A-1, driven sprocket disc, chain belt, posed engine STEP cloud) inflated by r; and the
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mex\mexAuditEvalAct_mex.m
+   45: % sets (posed diff CAD DVT-DIFF-A-1, driven sprocket disc, chain belt, posed engine STEP cloud) inflated by r; and the
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mex\prof_probe_job.m
+   12: %    at their upsized radius, 15 + 2 clear; CVs at the DVT-DIFF-A-1 flanges + 25 mm, every pose);
+   32: %  CV centres: no part number - DVT-DIFF-A-1 flanges + 25 mm stays (flagged)
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mex\prof_solve_job.m
+   12: %    at their upsized radius, 15 + 2 clear; CVs at the DVT-DIFF-A-1 flanges + 25 mm, every pose);
+   32: %  CV centres: no part number - DVT-DIFF-A-1 flanges + 25 mm stays (flagged)
+
+[mrq p004: 14.2 s, finished 19-Nov-2026 11:10:56]

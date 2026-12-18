@@ -1,0 +1,95 @@
+corner data: ms [48.2 48.2 83.9 83.9] kg, mu [13.63 13.63 14.68 14.68] kg, ks [35460 35460 41047 41047] N/m, kt 135000, ride f [4.32 4.32 3.52 3.52] Hz, hop f [17.8 17.8 17.43 17.43] Hz
+baseline damping at the wheel (stat-lin, 15 m/s) [7249 7249 8350 8350] N s/m: ride zeta [2.77 2.77 2.25 2.25], hop zeta [2.38 2.38 2.6 2.6]
+modal (suspension only, rigid tyre): heave f 3.83 Hz zeta 2.45 | pitch f 5.45 zeta 3.49 | roll f 10.67 zeta 3.60 ; K_phi 109580 N m/rad of which bars 51829; four-corner floor K_h t^2/4 = 27703 (front) 30048 (rear) vs axle K_phi 67299 / 42281
+baseline (C12/R12, 10 clicks; class A road)    | d sigmaF @15   +0.0   +0.0 % | grip [0.9954 0.99387 0.99243] | d grip +0.0000 % (F +0.0000 R +0.0000) | cs [7249 8350] | ride [0.91 0.79] mm
+damper force x 0.10 (conventional retune)      | d sigmaF @15  -28.5  -22.2 % | grip [0.99825 0.99655 0.99571] | d grip +0.2938 % (F +0.3649 R +0.2480) | cs [268 290] | ride [2.04 2.22] mm
+damper force x 0.15 (conventional retune)      | d sigmaF @15  -38.3  -31.2 % | grip [0.9986 0.99735 0.99676] | d grip +0.3670 % (F +0.4412 R +0.3193) | cs [458 488] | ride [1.52 1.78] mm
+damper force x 0.20 (conventional retune)      | d sigmaF @15  -42.0  -34.9 % | grip [0.99866 0.99764 0.99717] | d grip +0.3923 % (F +0.4652 R +0.3454) | cs [685 724] | ride [1.21 1.5] mm
+damper force x 0.30 (conventional retune)      | d sigmaF @15  -40.1  -34.3 % | grip [0.99837 0.99755 0.99719] | d grip +0.3806 % (F +0.4447 R +0.3394) | cs [1248 1316] | ride [0.93 1.15] mm
+damper force x 0.40 (conventional retune)      | d sigmaF @15  -32.8  -28.8 % | grip [0.99795 0.99704 0.99671] | d grip +0.3333 % (F +0.3870 R +0.2988) | cs [1979 2130] | ride [0.84 0.93] mm
+damper force x 0.50 (conventional retune)      | d sigmaF @15  -24.7  -22.1 % | grip [0.99745 0.99639 0.99597] | d grip +0.2704 % (F +0.3135 R +0.2426) | cs [2823 3131] | ride [0.82 0.82] mm
+damper force x 0.75 (conventional retune)      | d sigmaF @15   -9.4   -8.7 % | grip [0.99634 0.99492 0.99401] | d grip +0.1192 % (F +0.1407 R +0.1053) | cs [5011 5857] | ride [0.86 0.77] mm
+damper force x 1.50 (conventional retune)      | d sigmaF @15  +10.5  +11.7 % | grip [0.99396 0.99242 0.99053] | d grip -0.1596 % (F -0.1818 R -0.1452) | cs [11534 13303] | ride [0.97 0.88] mm
+best conventional damping on this grid: x 0.20
+unsprung -1 kg per corner, damper x 1.00       | d sigmaF @15   -0.8   -1.3 % | grip [0.99542 0.99408 0.99259] | d grip +0.0132 % (F +0.0157 R +0.0114) | cs [7250 8348] | ride [0.89 0.79] mm
+unsprung -1 kg per corner, damper x 0.20       | d sigmaF @15  -42.7  -35.8 % | grip [0.99872 0.99773 0.99726] | d grip +0.4004 % (F +0.4741 R +0.3531) | cs [685 725] | ride [1.2 1.49] mm
+unsprung -2 kg per corner, damper x 1.00       | d sigmaF @15   -1.7   -2.7 % | grip [0.99544 0.9943 0.99277] | d grip +0.0269 % (F +0.0316 R +0.0235) | cs [7251 8347] | ride [0.87 0.79] mm
+unsprung -2 kg per corner, damper x 0.20       | d sigmaF @15  -43.5  -36.7 % | grip [0.99877 0.99783 0.99736] | d grip +0.4087 % (F +0.4831 R +0.3609) | cs [685 726] | ride [1.19 1.49] mm
+S3 parallel inerter 1 kg, damper x 1.00        | d sigmaF @15   +0.0   +0.0 % | grip [0.9954 0.99386 0.99243] | d grip -0.0003 % (F -0.0004 R -0.0003) | cs [7249 8349] | ride [0.91 0.79] mm
+S3 parallel inerter 1 kg, damper x 0.20        | d sigmaF @15  -41.7  -34.9 % | grip [0.99863 0.99764 0.99713] | d grip +0.3899 % (F +0.4615 R +0.3439) | cs [689 726] | ride [1.19 1.5] mm
+S3 parallel inerter 2 kg, damper x 1.00        | d sigmaF @15   +0.0   +0.0 % | grip [0.9954 0.99386 0.99242] | d grip -0.0007 % (F -0.0008 R -0.0006) | cs [7248 8348] | ride [0.91 0.79] mm
+S3 parallel inerter 2 kg, damper x 0.20        | d sigmaF @15  -41.4  -34.9 % | grip [0.99859 0.99762 0.99709] | d grip +0.3869 % (F +0.4571 R +0.3418) | cs [693 727] | ride [1.17 1.5] mm
+S3 parallel inerter 5 kg, damper x 1.00        | d sigmaF @15   +0.1   +0.1 % | grip [0.99538 0.99385 0.9924] | d grip -0.0020 % (F -0.0025 R -0.0017) | cs [7248 8345] | ride [0.9 0.79] mm
+S3 parallel inerter 5 kg, damper x 0.20        | d sigmaF @15  -39.8  -34.2 % | grip [0.99848 0.99754 0.99692] | d grip +0.3747 % (F +0.4401 R +0.3327) | cs [707 735] | ride [1.1 1.48] mm
+S3 parallel inerter 10 kg, damper x 1.00       | d sigmaF @15   +0.3   +0.3 % | grip [0.99536 0.99383 0.99236] | d grip -0.0048 % (F -0.0062 R -0.0040) | cs [7250 8344] | ride [0.89 0.79] mm
+S3 parallel inerter 10 kg, damper x 0.20       | d sigmaF @15  -36.1  -31.7 % | grip [0.99826 0.9973 0.99649] | d grip +0.3450 % (F +0.4007 R +0.3091) | cs [730 753] | ride [1 1.46] mm
+S3 parallel inerter 20 kg, damper x 1.00       | d sigmaF @15   +0.8   +0.7 % | grip [0.9953 0.99377 0.99225] | d grip -0.0129 % (F -0.0168 R -0.0104) | cs [7259 8346] | ride [0.88 0.79] mm
+S3 parallel inerter 20 kg, damper x 0.20       | d sigmaF @15  -26.3  -25.7 % | grip [0.99768 0.99664 0.99526] | d grip +0.2625 % (F +0.2922 R +0.2433) | cs [778 800] | ride [0.85 1.39] mm
+S4 series inerter 25 kg, best damper x 0.25    | d sigmaF @15  -42.4  -29.7 % | grip [0.99832 0.99742 0.99661] | d grip +0.3550 % (F +0.4539 R +0.2915) | cs [968 1018] | ride [1.71 2.62] mm
+S4 series inerter 50 kg, best damper x 0.25    | d sigmaF @15  -45.1  -36.9 % | grip [0.99861 0.99783 0.99731] | d grip +0.4015 % (F +0.4786 R +0.3520) | cs [964 991] | ride [1.11 1.81] mm
+S4 series inerter 100 kg, best damper x 0.25   | d sigmaF @15  -44.2  -37.5 % | grip [0.99863 0.99782 0.99739] | d grip +0.4048 % (F +0.4755 R +0.3595) | cs [958 989] | ride [1 1.47] mm
+S4 series inerter 200 kg, best damper x 0.25   | d sigmaF @15  -43.3  -36.8 % | grip [0.99861 0.99777 0.99735] | d grip +0.4011 % (F +0.4702 R +0.3566) | cs [953 992] | ride [1 1.35] mm
+S4 series inerter 400 kg, best damper x 0.25   | d sigmaF @15  -42.7  -36.2 % | grip [0.99859 0.99772 0.99732] | d grip +0.3977 % (F +0.4667 R +0.3534) | cs [950 994] | ride [1.02 1.32] mm
+S5 series 50 kg + centring 2 kN/m, damper x 0.25 | d sigmaF @15  -45.0  -36.2 % | grip [0.99859 0.99779 0.99726] | d grip +0.3979 % (F +0.4776 R +0.3468) | cs [964 992] | ride [1.15 1.9] mm
+S5 series 50 kg + centring 5 kN/m, damper x 0.25 | d sigmaF @15  -44.6  -34.4 % | grip [0.99855 0.99771 0.99712] | d grip +0.3891 % (F +0.4748 R +0.3341) | cs [962 995] | ride [1.23 2.1] mm
+S5 series 50 kg + centring 10 kN/m, damper x 0.25 | d sigmaF @15  -43.2  -27.9 % | grip [0.9984 0.99736 0.99653] | d grip +0.3531 % (F +0.4628 R +0.2828) | cs [958 1002] | ride [1.5 2.67] mm
+S5 series 50 kg + centring 20 kN/m, damper x 0.25 | d sigmaF @15  -28.7  +27.5 % | grip [0.99702 0.99313 0.98809] | d grip -0.1154 % (F +0.3196 R -0.3942) | cs [960 1048] | ride [2.8 5.76] mm
+S5 series 100 kg + centring 2 kN/m, damper x 0.25 | d sigmaF @15  -44.2  -37.4 % | grip [0.99863 0.99782 0.99738] | d grip +0.4046 % (F +0.4756 R +0.3590) | cs [958 989] | ride [1.01 1.49] mm
+S5 series 100 kg + centring 5 kN/m, damper x 0.25 | d sigmaF @15  -44.3  -37.3 % | grip [0.99863 0.99782 0.99737] | d grip +0.4040 % (F +0.4756 R +0.3581) | cs [958 989] | ride [1.01 1.52] mm
+S5 series 100 kg + centring 10 kN/m, damper x 0.25 | d sigmaF @15  -44.3  -36.9 % | grip [0.99862 0.9978 0.99735] | d grip +0.4023 % (F +0.4754 R +0.3553) | cs [958 989] | ride [1.03 1.6] mm
+S5 series 100 kg + centring 20 kN/m, damper x 0.25 | d sigmaF @15  -44.1  -34.7 % | grip [0.99857 0.9977 0.99719] | d grip +0.3922 % (F +0.4733 R +0.3401) | cs [957 991] | ride [1.1 1.9] mm
+S5 series 200 kg + centring 2 kN/m, damper x 0.25 | d sigmaF @15  -43.3  -36.8 % | grip [0.99861 0.99777 0.99735] | d grip +0.4011 % (F +0.4703 R +0.3566) | cs [953 992] | ride [1 1.36] mm
+S5 series 200 kg + centring 5 kN/m, damper x 0.25 | d sigmaF @15  -43.3  -36.8 % | grip [0.99861 0.99777 0.99735] | d grip +0.4011 % (F +0.4704 R +0.3566) | cs [953 992] | ride [1.01 1.36] mm
+S5 series 200 kg + centring 10 kN/m, damper x 0.25 | d sigmaF @15  -43.4  -36.8 % | grip [0.99861 0.99777 0.99735] | d grip +0.4011 % (F +0.4705 R +0.3565) | cs [953 992] | ride [1.01 1.37] mm
+S5 series 200 kg + centring 20 kN/m, damper x 0.25 | d sigmaF @15  -43.4  -36.7 % | grip [0.99861 0.99777 0.99735] | d grip +0.4008 % (F +0.4707 R +0.3560) | cs [953 991] | ride [1.01 1.41] mm
+heave (third-element) inerter 5 kg per wheel, damper x 1.00 | d sigmaF @15   +0.1   +0.2 % | grip [0.9954 0.99385 0.99242] | d grip -0.0011 % (F -0.0011 R -0.0010) | cs [7251 8345] | ride [0.9 0.79] mm
+heave (third-element) inerter 5 kg per wheel, damper x 0.20 | d sigmaF @15  -39.6  -33.0 % | grip [0.99854 0.99748 0.99701] | d grip +0.3777 % (F +0.4449 R +0.3345) | cs [702 725] | ride [1.1 1.49] mm
+heave (third-element) inerter 20 kg per wheel, damper x 1.00 | d sigmaF @15   +0.5   +0.9 % | grip [0.99535 0.99378 0.99236] | d grip -0.0070 % (F -0.0094 R -0.0055) | cs [7263 8336] | ride [0.88 0.79] mm
+heave (third-element) inerter 20 kg per wheel, damper x 0.20 | d sigmaF @15  -29.9  -25.4 % | grip [0.9981 0.99677 0.99629] | d grip +0.3150 % (F +0.3508 R +0.2919) | cs [758 727] | ride [0.86 1.45] mm
+heave (third-element) inerter 50 kg per wheel, damper x 1.00 | d sigmaF @15   +2.0   +2.7 % | grip [0.99516 0.99357 0.99211] | d grip -0.0285 % (F -0.0429 R -0.0193) | cs [7307 8334] | ride [0.86 0.79] mm
+heave (third-element) inerter 50 kg per wheel, damper x 0.20 | d sigmaF @15  -15.5   -8.8 % | grip [0.99702 0.99522 0.99471] | d grip +0.1752 % (F +0.1319 R +0.2028) | cs [855 751] | ride [0.72 1.34] mm
+unsprung TMD 0.5 kg zeta 0.1, damper x 1.00    | d sigmaF @15   +1.0   +1.2 % | grip [0.9954 0.99373 0.99236] | d grip -0.0067 % (F -0.0099 R -0.0047) | cs [7257 8358] | ride [0.92 0.79] mm
+unsprung TMD 0.5 kg zeta 0.1, damper x 0.20    | d sigmaF @15  -41.8  -34.5 % | grip [0.99863 0.99762 0.9972] | d grip +0.3917 % (F +0.4647 R +0.3448) | cs [697 732] | ride [1.21 1.5] mm
+unsprung TMD 0.5 kg zeta 0.2, damper x 1.00    | d sigmaF @15   +0.9   +0.9 % | grip [0.99541 0.99375 0.99238] | d grip -0.0053 % (F -0.0085 R -0.0033) | cs [7258 8362] | ride [0.92 0.79] mm
+unsprung TMD 0.5 kg zeta 0.2, damper x 0.20    | d sigmaF @15  -41.8  -34.5 % | grip [0.99863 0.99762 0.99719] | d grip +0.3914 % (F +0.4642 R +0.3446) | cs [696 732] | ride [1.21 1.5] mm
+unsprung TMD 1.0 kg zeta 0.1, damper x 1.00    | d sigmaF @15   +2.0   +2.3 % | grip [0.99541 0.9936 0.99231] | d grip -0.0127 % (F -0.0192 R -0.0084) | cs [7265 8368] | ride [0.93 0.79] mm
+unsprung TMD 1.0 kg zeta 0.1, damper x 0.20    | d sigmaF @15  -41.5  -33.9 % | grip [0.99861 0.99758 0.99721] | d grip +0.3900 % (F +0.4627 R +0.3432) | cs [705 739] | ride [1.21 1.5] mm
+unsprung TMD 1.0 kg zeta 0.2, damper x 1.00    | d sigmaF @15   +1.8   +1.8 % | grip [0.99542 0.99365 0.99235] | d grip -0.0096 % (F -0.0162 R -0.0054) | cs [7267 8376] | ride [0.93 0.79] mm
+unsprung TMD 1.0 kg zeta 0.2, damper x 0.20    | d sigmaF @15  -41.5  -34.1 % | grip [0.99861 0.99759 0.9972] | d grip +0.3899 % (F +0.4624 R +0.3433) | cs [705 739] | ride [1.21 1.5] mm
+unsprung TMD 2.0 kg zeta 0.1, damper x 1.00    | d sigmaF @15   +3.8   +4.1 % | grip [0.99542 0.99337 0.99225] | d grip -0.0219 % (F -0.0361 R -0.0128) | cs [7284 8395] | ride [0.95 0.79] mm
+unsprung TMD 2.0 kg zeta 0.1, damper x 0.20    | d sigmaF @15  -40.8  -32.6 % | grip [0.99856 0.9975 0.9972] | d grip +0.3852 % (F +0.4567 R +0.3393) | cs [715 750] | ride [1.21 1.49] mm
+unsprung TMD 2.0 kg zeta 0.2, damper x 1.00    | d sigmaF @15   +3.2   +3.0 % | grip [0.99544 0.99348 0.99232] | d grip -0.0155 % (F -0.0293 R -0.0066) | cs [7290 8411] | ride [0.95 0.79] mm
+unsprung TMD 2.0 kg zeta 0.2, damper x 0.20    | d sigmaF @15  -40.9  -33.0 % | grip [0.99856 0.99752 0.9972] | d grip +0.3859 % (F +0.4572 R +0.3401) | cs [719 752] | ride [1.21 1.49] mm
+third spring +20 N/mm per wheel both axles, damper x 1.00 | d sigmaF @15   +0.3   -0.0 % | grip [0.99538 0.99385 0.99238] | d grip -0.0029 % (F -0.0037 R -0.0025) | cs [7248 8361] | ride [0.92 0.8] mm
+third spring +20 N/mm per wheel both axles, damper x 0.20 | d sigmaF @15  -35.6  -32.4 % | grip [0.99852 0.99732 0.9964] | d grip +0.3511 % (F +0.4137 R +0.3109) | cs [673 744] | ride [1.42 1.4] mm
+third spring +57 N/mm per wheel both axles, damper x 1.00 | d sigmaF @15   +0.9   +0.2 % | grip [0.99529 0.9938 0.99224] | d grip -0.0119 % (F -0.0145 R -0.0103) | cs [7249 8383] | ride [0.95 0.82] mm
+third spring +57 N/mm per wheel both axles, damper x 0.20 | d sigmaF @15  -21.5  -27.5 % | grip [0.99792 0.99653 0.9946] | d grip +0.2449 % (F +0.2677 R +0.2302) | cs [684 770] | ride [1.59 1.33] mm
+third spring +20 N/mm + third damper 1.5 kN s/m per wheel | d sigmaF @15  -32.3  -34.8 % | grip [0.99807 0.9973 0.99671] | d grip +0.3460 % (F +0.3740 R +0.3279) | cs [885 868] | ride [0.89 0.91] mm
+--- road Phi0 = 2.5e-07 m^3: baseline grip [0.99882 0.99841 0.99799] ratio@15 [0.107 0.107 0.0719 0.0719]
+unsprung -2 kg, damper x 0.20                  | grip [0.99964 0.99943 0.99933] | d grip +0.1064 %
+S4 b 100, damper x 0.25                        | grip [0.99959 0.99937 0.99925] | d grip +0.1002 %
+S5 b 100 k1 2000, damper x 0.25                | grip [0.99959 0.99937 0.99925] | d grip +0.1001 %
+S5 b 100 k1 5000, damper x 0.25                | grip [0.99959 0.99937 0.99925] | d grip +0.0998 %
+S5 b 100 k1 10000, damper x 0.25               | grip [0.99959 0.99936 0.99923] | d grip +0.0990 %
+S4 b 50, damper x 0.25                         | grip [0.99959 0.99937 0.99921] | d grip +0.0986 %
+S5 b 200 k1 5000, damper x 0.25                | grip [0.99959 0.99935 0.99923] | d grip +0.0985 %
+S5 b 200 k1 10000, damper x 0.25               | grip [0.99959 0.99935 0.99923] | d grip +0.0985 %
+{"csScale":0.2}                                | grip [0.99962 0.99938 0.99928] | d grip +0.1023 %
+{"layout":"S3","b_kg":5}                       | grip [0.99881 0.99841 0.99798] | d grip -0.0004 %
+{"csScale":0.2,"dmu_kg":-2}                    | grip [0.99964 0.99943 0.99933] | d grip +0.1064 %
+--- road Phi0 = 4e-06 m^3: baseline grip [0.98605 0.98228 0.97994] ratio@15 [0.356 0.356 0.243 0.243]
+unsprung -2 kg, damper x 0.20                  | grip [0.99462 0.98926 0.98684] | d grip +0.7486 %
+S4 b 100, damper x 0.25                        | grip [0.9946 0.9901 0.98789] | d grip +0.8107 %
+S5 b 100 k1 2000, damper x 0.25                | grip [0.99459 0.9901 0.98788] | d grip +0.8102 %
+S5 b 100 k1 5000, damper x 0.25                | grip [0.99459 0.99009 0.98786] | d grip +0.8090 %
+S5 b 100 k1 10000, damper x 0.25               | grip [0.99457 0.99005 0.98781] | d grip +0.8054 %
+S4 b 50, damper x 0.25                         | grip [0.99452 0.99012 0.98773] | d grip +0.8033 %
+S5 b 200 k1 5000, damper x 0.25                | grip [0.99457 0.98999 0.98782] | d grip +0.8036 %
+S5 b 200 k1 10000, damper x 0.25               | grip [0.99457 0.98999 0.98782] | d grip +0.8036 %
+{"csScale":0.2}                                | grip [0.99397 0.98846 0.98593] | d grip +0.6698 %
+{"layout":"S3","b_kg":5}                       | grip [0.98597 0.98219 0.97962] | d grip -0.0164 %
+{"csScale":0.2,"dmu_kg":-2}                    | grip [0.99462 0.98926 0.98684] | d grip +0.7486 %
+36-state + parallel inerter 5 kg: ratio [0.21 0.212 0.13 0.133] (baseline [0.209 0.212 0.13 0.133]) -> [0.5 0.1 0 0.2] % | linear model [0.1 0.1 0.1 0.1] % | 25 s
+36-state + parallel inerter 20 kg: ratio [0.213 0.214 0.131 0.135] (baseline [0.209 0.212 0.13 0.133]) -> [2.2 0.9 0.6 1.3] % | linear model [0.8 0.8 0.7 0.7] % | 16 s
+
+[mrq n006: 4036.2 s, finished 20-Nov-2026 02:55:59]

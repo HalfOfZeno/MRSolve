@@ -1,0 +1,302 @@
+===== stageScore (172 lines)
+  66: function def = definition()
+  67: def = struct();
+  68: def.name = 'score';
+  69: def.deps = {'fn:fsScoreCar', 'fn:buildCar', 'fn:contentHash', ...
+  70:     'aero', 'brakes', 'car', 'chassis', 'kinematics', 'lapsim', 'mass', 'opt', 'powertrain', 'rules', ...
+  71:     'scoring', 'steering', 'structure', 'sweep', 'tires', 'track', 'util', 'vd'};
+  72: def.needs = {};                                % Step 5: {'car', 'context'}
+  73: def.options = {'fidelity', 'ctx', 'fsOpts'};
+  74: def.inputs = @inputs;
+  75: def.gate = @gate;
+  76: def.summary = @summary;
+  77: end
+  78: 
+  79: function [in, key] = inputs(spec, up, sopts, rc) %#ok<INUSL> (up: no upstream stage in Step 4)
+  80: if ~strcmp(spec.kind, 'name')
+  81:     error('MRSolve:score:spec', ['Stage score needs a spec NAME (buildCar(''%s'') builds from car/specs/<id>.m); ' ...
+  82:         'a spec struct cannot be scored until buildCar accepts one.'], spec.id);
+  83: end
+  84: if exist('buildCar', 'file') ~= 2
+  85:     error('MRSolve:score:noBuildCar', 'Stage score needs buildCar (MRSolve Step 3) on the path: buildCar(''%s'') -> car.', spec.id);
+  86: end
+  87: fidelity = 'qss';
+  88: if isfield(sopts, 'fidelity'), fidelity = sopts.fidelity; end
+  89: if ~(ischar(fidelity) || (isstring(fidelity) && isscalar(fidelity)))
+  90:     error('MRSolve:score:fidelity', 'stageOpts.score.fidelity must be text (legacy | qss | qss-fine | 7dof).');
+  91: end
+  92: fidelity = lower(char(fidelity));
+  93: fsOpts = struct();
+  94: if isfield(sopts, 'fsOpts'), fsOpts = sopts.fsOpts; end
+  95: if ~isstruct(fsOpts) || ~isscalar(fsOpts)
+  96:     error('MRSolve:score:fsOpts', 'stageOpts.score.fsOpts must be a scalar struct (fsScoreCar opts).');
+  97: end
+  98: ctxIn = 'FS2027_ctx_v2c';                        % the car's own CoP (L-S5-aeroCop) + the calibration curve (L-S6-vcCurve)
+  99: if isfield(sopts, 'ctx'), ctxIn = sopts.ctx; end
+ 100: ctx = resolveCtx(ctxIn, rc.codeRoot);             % Step 5: ctx = up.context
+ 101: in = struct('ctx', ctx, 'fidelity', fidelity, 'fsOpts', fsOpts);
+ 102: key = struct('ctxName', ctx.name, 'ctxHash', ctx.hash, 'fidelity', fidelity, 'fsOpts', fsOpts);
+ 103: end
+ 104: 
+ 133: function g = gate(out)
+ 134: S = out.S;
+ 135: tot = S.pointsUncapped.total;
+ 136: per = S.pointsUncapped.perEvent;
+ 137: pass = isscalar(tot) && isfinite(tot) && numel(per) == 4 && all(isfinite(per));
+ 138: if pass
+ 139:     msg = sprintf('scored: %.4f pts uncapped, %.4f capped (%s, %s); sigma not available (1 seed)', ...
+ 140:         tot, S.pointsCapped.total, out.fidelity, out.ctx.name);
+ 141: else
+ 142:     msg = sprintf('non-finite score: total %s, per event %s', mat2str(tot), mat2str(per));
+ 143: end
+ 144: w = {'sigma not recorded: one deterministic score (N seeds = 1); mean +/- sigma arrives with the corner solve''s N seeds'};
+ 145: if S.boundActive
+ 146:     w{end + 1} = sprintf('anti-roll bars %s N m/deg sit on a bound of the bar box %s (decision D4: the optimum may lie outside it)', ...
+ 147:         mat2str(S.bars), mat2str(S.barBox));
+ 148: end
+ 149: g = struct('pass', pass, 'message', msg, ...
+ 150:     'metrics', struct('pointsUncapped', tot, 'pointsCapped', S.pointsCapped.total, 'sigma', NaN, 'nSeeds', 1), ...
+ 151:     'warnings', {w});
+ 152: end
+ 153: 
+ 154: function s = summary(out)
+ 155: S = out.S;
+ 156: s = struct();
+ 157: s.ctx = out.ctx;
+ 158: s.fidelity = out.fidelity;
+ 159: s.specId = out.specId;
+ 160: s.carHash = out.carHash;
+ 161: s.eventNames = S.eventNames;
+ 162: s.pointsUncapped = struct('total', S.pointsUncapped.total, 'perEvent', S.pointsUncapped.perEvent);
+ 163: s.pointsCapped = struct('total', S.pointsCapped.total, 'perEvent', S.pointsCapped.perEvent, ...
+ 164:     'totalWithEfficiency', S.pointsCapped.totalWithEfficiency);
+ 165: s.times_s = S.times;
+ 166: s.Tmin_s = S.Tmin;
+ 167: s.bars_NmPerDeg = S.bars;
+ 168: s.boundActive = S.boundActive;
+ 169: s.scorerWarnings = S.warnings;
+ 170: s.timing = out.timing;
+ 171: end
+ 172: 
+===== stageLayoutMass (403 lines)
+ 290: function def = definition()
+ 291: def = struct();
+ 292: def.name = 'layoutMass';
+ 293: def.deps = {'fn:buildCar', 'fn:frameStations', 'fn:optimizeFrameLayout', 'fn:gpSurrogate', 'fn:fsScoreCar', 'fn:frameLayoutApply', 'fn:frameBaseMR002E', 'fn:checkFrameRules', 'fn:frameTorsionFE', ...
+ 294:     'fn:massProperties', 'fn:unsprungModel', 'fn:aeroConfig', 'fn:halfShaftSweep', 'car', 'chassis', 'mass', 'rules', 'structure', 'util'};
+ 295: def.needs = {};                                % Step 5 'car' stage: {'car'}
+ 296: def.options = {'mode', 'configs', 'rules', 'cv', 'surfaceFile', 'search', 'ctx', 'direct', 'refineCop', 'surfaceFit'};
+ 297: def.inputs = @inputs;
+ 298: def.gate = @gate;
+ 299: def.summary = @summary;
+ 300: end
+ 301: 
+ 302: function [in, key] = inputs(spec, up, sopts, rc) %#ok<INUSL>
+ 303: if ~strcmp(spec.kind, 'name')
+ 304:     error('MRSolve:layoutMass:spec', 'Stage layoutMass needs a spec NAME (buildCar(''%s'')).', spec.id);
+ 305: end
+ 306: in = struct();
+ 307: in.mode = lower(char(getfield_or(sopts, 'mode', 'evaluate')));
+ 308: if ~ismember(in.mode, {'evaluate', 'optimize'})
+ 309:     error('MRSolve:layoutMass:mode', 'stageOpts.layoutMass.mode must be ''evaluate'' or ''optimize''.');
+ 310: end
+ 311: in.configs = getfield_or(sopts, 'configs', {'none', 'front', 'full'});
+ 312: if ischar(in.configs), in.configs = {in.configs}; end
+ 313: in.rules = getfield_or(sopts, 'rules', struct());
+ 314: in.cv = getfield_or(sopts, 'cv', []);
+ 315: in.surfaceFile = char(getfield_or(sopts, 'surfaceFile', fullfile(rc.codeRoot, 'tests', 'results', 's6_surface.mat')));
+ 316: in.search = getfield_or(sopts, 'search', struct());
+ 317: in.direct = logical(getfield_or(sopts, 'direct', true));
+ 318: in.refineCop = logical(getfield_or(sopts, 'refineCop', true));
+ 319: in.surfaceFit = lower(char(getfield_or(sopts, 'surfaceFit', 'times')));
+ 320: in.ctx = [];
+ 321: if strcmp(in.mode, 'optimize')
+ 322:     cx = getfield_or(sopts, 'ctx', 'FS2027_ctx_v2c');
+ 323:     if isstruct(cx), in.ctx = cx;
+ 324:     else
+ 325:         fc = fullfile(rc.codeRoot, 'data', 'scoring', [char(cx) '.mat']);
+ 326:         if ~isfile(fc), error('MRSolve:layoutMass:ctxMissing', 'Scoring context %s not found (%s).', char(cx), fc); end
+ 327:         Lc = load(fc, 'ctx'); in.ctx = Lc.ctx;
+ 328:     end
+ 329: end
+ 330: if ~isempty(in.cv) && ~(isstruct(in.cv) && isscalar(in.cv))
+ 331:     error('MRSolve:layoutMass:cv', 'stageOpts.layoutMass.cv must be a struct (articulationMax_deg, plungeMax_mm, travel_mm).');
+ 332: end
+ 333: key = struct('mode', in.mode, 'configs', {in.configs}, 'rules', in.rules, 'cv', in.cv, 'search', in.search, 'direct', in.direct, ...
+ 334:     'refineCop', in.refineCop, 'surfaceFit', in.surfaceFit);
+ 335: if strcmp(in.mode, 'optimize')
+ 336:     key.surface = struct('file', in.surfaceFile, 'md5', fileMd5(in.surfaceFile)); key.ctxHash = in.ctx.hash;
+ 337: end
+ 338: end
+ 339: 
+ 340: function g = gate(out)
+ 341: T = out.rules; A = out.rulesAsDrawn;
+ 342: bad = ~T.pass & ismember(T.kind, {'gate', 'pack'});
+ 343: w = {};
+ 344: for i = find(bad)'
+ 345:     j = find(strcmp(A.check, T.check{i}), 1);
+ 346:     asDrawn = ~isempty(j) && A.pass(j);
+ 347:     w{end + 1} = sprintf('%s (%s): %.2f vs %s%s', T.check{i}, T.rule{i}, T.value(i), T.limit{i}, ...
+ 348:         ternaryText(asDrawn, ' - passes as drawn, fails with the build tolerance', ' - fails as drawn')); %#ok<AGROW>
+ 349: end
+ 350: pass = ~any(bad);
+ 351: hs = out.halfShaft; cv = hs.cvLimits;
+ 352: % The gate judges the same rows the search does: hs.g = [articulation - limit; |plunge| - limit] PLUS the build
+ 353: % tolerance (angle atan(4 / L), plunge 4 mm: ISO 13920 class B on both mounts, halfShaftSweep). Without the tolerance
+ 354: % the gate could pass a pose the search had rejected (16 Nov 2026).
+ 355: if isfield(hs, 'g') && ~isempty(hs.g)
+ 356:     cvOk = all(hs.g <= 1e-6);
+ 357: else
+ 358:     cvOk = hs.maxArticulation_deg <= cv.articulationMax_deg && all(abs(hs.plungeRange_mm) <= cv.plungeMax_mm);
+ 359: end
+ 360: if ~cvOk
+ 361:     pass = false;
+ 362:     w{end + 1} = sprintf(['half shaft outside the CV limits over %s mm travel: articulation up to %.1f deg + %.2f tolerance ' ...
+ 363:         '(limit %g, static plan %.1f, elevation %+.1f), plunge %s mm + %g tolerance (limit +/- %g)'], mat2str(cv.travel_mm), ...
+ 364:         hs.maxArticulation_deg, getfield_or(hs, 'angleTolerance_deg', 0), cv.articulationMax_deg, hs.planAngle_deg, ...
+ 365:         hs.elevationStatic_deg, mat2str(hs.plungeRange_mm, 3), getfield_or(hs, 'lengthTolerance_mm', 0), cv.plungeMax_mm);
+ 366: end
+ 367: w{end + 1} = sprintf('half-shaft articulation margin to the %g deg reported rating: %+.1f deg', cv.articulationReport_deg, ...
+ 368:     cv.articulationReport_deg - hs.maxArticulation_deg);
+ 369: if ~isempty(hs.staleHardpoint), w{end + 1} = hs.staleHardpoint; end
+ 370: w = [w, cellfun(@(s) ['data needed: ', s], out.needs, 'UniformOutput', false)];
+ 371: if pass
+ 372:     msg = sprintf('frame rules and packaging pass with tolerance; mass %.1f kg, %.1f %% front (full aero)', ...
+ 373:         out.mass(end).total_kg, 100 * out.mass(end).frontFraction);
+ 374: else
+ 375:     msg = sprintf('%d frame-rule / packaging row(s) fail with the build tolerance; half shafts %s the CV limits', nnz(bad), ...
+ 376:         ternaryText(cvOk, 'inside', 'OUTSIDE'));
+ 377: end
+ 378: full = out.mass(strcmp({out.mass.config}, 'full'));
+ 379: if isempty(full), full = out.mass(end); end
+ 380: g = struct('pass', pass, 'message', msg, 'metrics', struct('nFail', nnz(bad), 'total_kg', full.total_kg, ...
+ 381:     'frontFraction', full.frontFraction, 'cgHeight_m', full.cgHeight_m, 'halfShaftPlan_deg', hs.planAngle_deg, ...
+ 382:     'halfShaftMaxArticulation_deg', hs.maxArticulation_deg, 'cvOk', cvOk), ...
+ 383:     'warnings', {w});
+ 384: end
+ 385: 
+ 386: function s = summary(out)
+ 387: s = struct('specId', out.specId, 'mode', out.mode, 'stations', out.stations, 'mass', out.mass, ...
+ 388:     'frame', out.frame, 'frameFE', out.frameFE, 'unsprung', out.unsprung, 'halfShaft', out.halfShaft, ...
+ 389:     'nFail', nFail(out.rules), 'nFailAsDrawn', nFail(out.rulesAsDrawn), 'needs', {out.needs});
+ 390: end
+ 391: 
+
+function r = suiteRoot()
+%SUITEROOT The MRSolve repository root (the folder that holds setup.m), from this file's own location (15 Nov 2026).
+% Replaces five local copies that each counted their own folder depth (opt/, opt/ranked/, report/).
+r = fileparts(fileparts(mfilename('fullpath')));
+end
+
+function root = slRoot()
+%SLROOT Repository root of MRSolve: the folder above solveline/, found from this file's own location.
+%
+%   root = slRoot()      absolute path, char
+%
+% It reads no environment variable and no current folder, so every caller (interactive session, the job-queue worker,
+% a pool worker) resolves the same root for the same checkout.
+root = fileparts(fileparts(mfilename('fullpath')));
+end
+
+function [h, manifest] = slHashFiles(files, baseRoot)
+%SLHASHFILES Content hash of a set of files: what the stage cache and the spec hash key on.
+%
+%   [h, manifest] = slHashFiles(files, baseRoot)
+%     files     cellstr of absolute file paths (duplicates are removed)
+%     baseRoot  folder the recorded paths are made relative to (files outside it keep their absolute path)
+%     h         16-character lower-case hex (first 64 bits of an MD5 over the sorted "relpath <TAB> file md5" lines)
+%     manifest  struct array .path (relative, '/' separators), .md5 (32 hex), .bytes
+%
+% CONTRACT
+%   - Depends only on the relative paths and the file CONTENTS: not on dates, the machine or the checkout location.
+%   - Line endings are normalised for text files (.m .txt .csv .json .md .tsv: every CR byte is dropped), so a CRLF
+%     checkout and an LF checkout hash the same. Other files (.mat, .mex*, images) are hashed byte for byte.
+%   - A missing file is an ERROR (MRSolve:hash:missing).
+if ischar(files), files = {files}; end
+files = unique(files(:)');
+rel = cell(size(files));
+for k = 1:numel(files)
+    if ~isfile(files{k})
+        error('MRSolve:hash:missing', 'slHashFiles: file not found: %s', files{k});
+    end
+    rel{k} = relPath(files{k}, baseRoot);
+end
+[rel, order] = sort(rel);
+files = files(order);
+textExt = {'.m', '.txt', '.csv', '.json', '.md', '.tsv'};
+md = java.security.MessageDigest.getInstance('MD5');
+manifest = struct('path', rel, 'md5', '', 'bytes', 0);
+for k = 1:numel(files)
+    b = java.nio.file.Files.readAllBytes(java.io.File(files{k}).toPath());
+    if isempty(b), b = uint8([]); else, b = typecast(b(:), 'uint8'); end
+    [~, ~, ext] = fileparts(files{k});
+    if any(strcmpi(ext, textExt)), b(b == 13) = []; end
+    fm = java.security.MessageDigest.getInstance('MD5');
+    if ~isempty(b), fm.update(b); end
+    fh = lower(reshape(dec2hex(typecast(fm.digest(), 'uint8'))', 1, []));
+    manifest(k).md5 = fh;
+    manifest(k).bytes = numel(b);
+    md.update(uint8(sprintf('%s\t%s\n', rel{k}, fh)));
+end
+h = lower(reshape(dec2hex(typecast(md.digest(), 'uint8'))', 1, []));
+h = h(1:16);
+end
+
+function r = relPath(f, base)
+f = strrep(f, '\', '/'); base = strrep(base, '\', '/');
+if ~isempty(base) && ~endsWith(base, '/'), base = [base '/']; end
+if ~isempty(base) && startsWith(lower(f), lower(base))   % Windows paths are case-insensitive
+    r = f(numel(base) + 1:end);
+else
+    r = f;
+end
+end
+ <strong>stageCache</strong> Content-addressed cache (and checkpoint store) of MRSolve stage outputs.
+ 
+    [h, manifest] = <strong>stageCache</strong>('codeHash', stageFn, deps, codeRoot)
+    key           = <strong>stageCache</strong>('key', stageName, codeHash, inputsHash)
+    [hit, out, meta, file] = <strong>stageCache</strong>('get', cacheRoot, stageName, key)
+    file          = <strong>stageCache</strong>('put', cacheRoot, stageName, key, out, meta)
+    file          = <strong>stageCache</strong>('path', cacheRoot, stageName, key)
+    <strong>stageCache</strong>('clear', cacheRoot)            delete every cached stage output
+    <strong>stageCache</strong>('clear', cacheRoot, stageName) delete one stage's outputs
+ 
+  KEY = contentHash(stage name, stage CODE hash, stage INPUTS hash). Nothing else enters: no date, no run id, no
+  hand-set version number. A stage is re-run exactly when its code or its inputs change.
+ 
+  CODE HASH ('codeHash'): slHashFiles over
+    - the stage function's own file (which(stageFn)) - its gate, summary and input rules live there too, and
+    - every declared dependency in deps (cellstr), each one of
+        'fn:<name>'      the file which(<name>) resolves to (e.g. 'fn:fsScoreCar', 'fn:buildCar')
+        '<folder>'       every file under it, recursively (relative to codeRoot unless absolute), EXCEPT folders named
+                         cache / .git / archive / results and editor temp files (*.asv, *.autosave, *~, *.tmp):
+                         car/cache is the kinematics memo carDerive writes while a stage runs
+        '<file>'         that file (relative to codeRoot unless absolute)
+    An unresolvable dependency is an ERROR (MRSolve:cache:dep): a registry that names a missing file is a bug, and
+    silently skipping it would let stale outputs through. Declared dependencies may over-approximate the call tree
+    (whole library folders): that only costs extra re-runs, never a wrong cache hit.
+ 
+  STORE: <cacheRoot>/<stageName>/<key>.mat (variables out, meta) + <key>.json (meta, human-readable). cacheRoot is
+  <root>/runs/_cache for runSolveline. Writes are atomic (temp file + rename), so a run killed mid-write leaves no
+  half file; the outputs of every finished stage survive a crash, and the re-run (same inputs) resumes from them.
+  A file that exists but cannot be loaded is moved to <key>.corrupt.mat and reported as a miss (warning
+  MRSolve:cache:corrupt), so a damaged entry can be inspected and never blocks a re-run.
+ 
+  meta (struct, JSON-able): stage, key, codeHash, inputsHash, runId, created (ISO UTC), wall_s, matlab.
+
+scratch removed: 1
+. .. 20261115T084227_db6442 20261115T095121_c1a381 20261115T110026_ca4a53 20261115T122640_8aa8f6 20261115T142247_aadc05 20261115T180617_0a9c3f 20261115T184508_d76775 20261115T204218_62c50c 20261115T205332_f2fb9f 20261115T212839_33737a 20261115T214935_cf45ca 20261115T221044_a2aa20 20261115T223046_793c89 20261115T224721_d23138 20261115T231502_dd83d9 20261115T235008_6e0ddc 20261116T001737_07ae30 20261116T043541_8398bd 20261116T175511_48454f 20261116T183209_60c1bb 20261116T183231_8f5287 20261116T183333_6c456d 20261116T183347_7f4230 20261116T184728_44fd59 20261116T185418_4b975e 20261116T190033_41483d 20261116T194008_78206a 20261116T194915_aab417 20261116T195207_7bd130 20261116T203404_929316 20261116T211240_4d443d 20261116T211240_7b1195 20261116T222818_f067f2 20261116T223158_9ca398 20261116T231639_f7a19e 20261117T001344_351310 20261117T044836_737526 20261117T044836_8d2b84 20261117T074153_80442f 20261117T080410_90985b 20261117T080909_7c31b2 20261117T081551_83d983 20261117T084536_2c0b45 20261117T084536_68f0fc 20261117T084536_7506b0 20261117T084536_99f82e 20261117T092651_80f93c 20261117T092651_93df28 20261117T094515_a98f3c 20261117T094515_de0b54 20261117T094516_000a66 20261117T094722_9bcb42 20261117T122803_e5ad34 20261117T133906_ee6002 20261117T141155_cef7b0 20261117T141729_5aca80 20261117T145619_1b67a2 20261118T085754_f600d8 20261118T090547_2b23c7 _cache _dev 
+              <strong>runId</strong>                 <strong>specId</strong>      <strong>solveline</strong>         <strong>status</strong>        <strong>nDone</strong>    <strong>nStages</strong>    <strong>pointsCapped</strong>              <strong>created</strong>           
+    <strong>__________________________</strong>    <strong>__________</strong>    <strong>__________</strong>    <strong>______________</strong>    <strong>_____</strong>    <strong>_______</strong>    <strong>____________</strong>    <strong>____________________________</strong>
+
+    {'20261118T090547_2b23c7'}    {'MR002G'}    {'derive'}    {'gateFailed'}      0         1           NaN         {'2026-11-18T09:05:47.386Z'}
+    {'20261118T085754_f600d8'}    {'MR002G'}    {'derive'}    {'gateFailed'}      0         1           NaN         {'2026-11-18T08:57:55.537Z'}
+    {'20261117T145619_1b67a2'}    {'MR002G'}    {'derive'}    {'gateFailed'}      0         1           NaN         {'2026-11-17T14:56:19.938Z'}
+    {'20261117T141729_5aca80'}    {'MR002G'}    {'derive'}    {'gateFailed'}      0         1           NaN         {'2026-11-17T14:17:29.693Z'}
+    {'20261117T141155_cef7b0'}    {'MR002G'}    {'derive'}    {'running'   }      0         1           NaN         {'2026-11-17T14:11:56.281Z'}
+    {'20261117T133906_ee6002'}    {'MR002G'}    {'derive'}    {'gateFailed'}      0         1           NaN         {'2026-11-17T13:39:07.160Z'}
+    {'20261117T122803_e5ad34'}    {'MR002G'}    {'derive'}    {'gateFailed'}      0         1           NaN         {'2026-11-17T12:28:04.436Z'}
+    {'20261117T094722_9bcb42'}    {'MR002G'}    {'derive'}    {'gateFailed'}      0         1           NaN         {'2026-11-17T09:47:23.421Z'}
+
+
+[mrq d006: 3.1 s, finished 18-Nov-2026 13:37:44]

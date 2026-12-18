@@ -1,0 +1,76 @@
+launch 19.2 s, run 20261118T131009_ef28a6 status done
+stage aeroPackage: done | gate 1 no gate
+stage intakeExhaust: done | gate 1 tightest frame margin +5.3 mm (EXH R2 muffler 125x300 to PM_R-PT_R); intake inside the surface envelope: 1; lowest intake part Z 523 mm
+ok
+tightest intake margin to a frame tube: plenum hull (6.0 L net; runners 200-230) to CT_L-CU_L       22.10 mm   >= 0 after 15 + 3.2          1 runs/_dev/frame2/r6_inputs.mat + runs/_dev/frame2/MR003_frame_r6_skeleton.csv
+tightest exhaust margin to a frame tube: R2 muffler 125x300 to PM_R-PT_R                             5.31 mm   >= 0 after 15 + 4.0          1 runs/_dev/frame2/r6_inputs.mat + runs/_dev/frame2/MR003_frame_r6_skeleton.csv
+inside the surface-envelope plane: throttle body 48 + linkage (runner 200)                         121.18 mm   >= 0 (T 1.1.18 / CV 1.3.1)   1 runs/_dev/frame2/r6_inputs.mat
+inside the surface-envelope plane: duct spigot to remote filter (runner 200)                       113.32 mm   >= 0 (T 1.1.18 / CV 1.3.1)   1 runs/_dev/frame2/r6_inputs.mat
+inside the surface-envelope plane: plenum hull (6.0 L net; runners 200-230)                        164.56 mm   >= 0 (T 1.1.18 / CV 1.3.1)   1 runs/_dev/frame2/r6_inputs.mat
+inside the surface-envelope plane: filter F1 behind the main hoop (right)                          126.13 mm   >= 0 (T 1.1.18 / CV 1.3.1)   1 runs/_dev/frame2/r6_inputs.mat
+lowest intake part: runner 1 (max 230 mm)                                                          523.46 mm   >= 350 (CV 1.3.2)            1 runs/_dev/frame2/r6_inputs.mat
+plenum hull rev G, box 170 x 380 x 122 mm, gross volume                                              7.88 L    -                            1 runs/_dev/frame2/ie_revG_plenum.mat
+restrictor throat (capsule name)                                                                    20.00 mm   -                            1 runs/_dev/frame2/r6_inputs.mat
+runner length, nominal (maximum 230; capsule names)                                                200.00 mm   -                            1 runs/_dev/frame2/r6_inputs.mat
+exhaust primary length (capsule name)                                                              345.00 mm   -                            1 runs/_dev/frame2/r6_inputs.mat
+cross-check: largest difference to the frame check over 86 members (M3_L-M3_R)                       0.00 mm   -                            1 runs/_dev/frame2/r6_final_clear.mat
+ 1 INT runner 1 (max 230 mm)                            51.2 M3_L-M3_R    env   221.7 zmin   523.5
+ 2 INT runner 2 (max 230 mm)                            51.2 M3_L-M3_R    env   221.7 zmin   523.5
+ 3 INT runner 3 (max 230 mm)                            51.2 M3_L-M3_R    env   221.7 zmin   523.5
+ 4 INT runner 4 (max 230 mm)                            51.2 M3_L-M3_R    env   221.7 zmin   523.5
+ 5 INT 20.0 mm throat + nozzle (runner 200)            149.5 M3_L-M3_R    env   162.0 zmin   737.4
+ 6 INT throttle body 48 + linkage (runner 200)         154.5 M3_L-M3_R    env   121.2 zmin   774.6
+ 7 INT duct spigot to remote filter (runner 200)       158.2 MB_L-CT_L    env   113.3 zmin   842.3
+ 8 INT 20.0 mm throat + nozzle (runner 230)            179.3 M3_L-M3_R    env   132.2 zmin   754.7
+ 9 INT throttle body 48 + linkage (runner 230)         159.5 MB_L-CT_L    env    91.3 zmin   791.9
+10 INT duct spigot to remote filter (runner 230)       158.2 MB_L-CT_L    env    83.4 zmin   859.6
+11 EXH primary 1 (345 mm)                               19.7 M8_L-EB      env     NaN zmin   119.2
+12 EXH primary 2 (345 mm)                               85.1 M8_L-EB      env     NaN zmin   128.3
+13 EXH primary 3 (345 mm)                              115.2 M8_R-EA      env     NaN zmin   128.3
+14 EXH primary 4 (345 mm)                               45.1 M8_R-EA      env     NaN zmin   119.2
+15 EXH secondary 1-4                                   213.0 M1_R-CL_R    env     NaN zmin   106.4
+16 EXH secondary 2-3                                   184.7 M1_R-CU_R    env     NaN zmin   106.4
+17 EXH R2 muffler 125x300                                5.3 PM_R-PT_R    env     NaN zmin   387.0
+18 EXH R2 outlet                                       182.8 PM_R-PT_R    env     NaN zmin   424.0
+19 INT plenum hull (6.0 L net; runners 200-230)         22.1 CT_L-CU_L    env   164.6 zmin   590.1
+20 EXH collector R2a (to slip joint)                    64.3 M1_R-CU_R    env     NaN zmin   103.4
+21 EXH R2a tail (M1-M8-CU bay)                           6.8 Main Hoop    env     NaN zmin   201.0
+22 INT filter F1 behind the main hoop (right)           46.7 MB_R-CT_R    env   126.1 zmin   759.0
+ok
+ClA, full FW90 M/M at the static ride heights 35 / 45 mm                                             5.799 m^2  runs/_dev/aero_revA/aero_map_MR003_revA_full_FW90_FMRM.csv
+CdA, full FW90 M/M at the static ride heights 35 / 45 mm                                             1.613 m^2  runs/_dev/aero_revA/aero_map_MR003_revA_full_FW90_FMRM.csv
+CoP (front share), full FW90 M/M at the static ride heights 35 / 45 mm                               0.447 -    runs/_dev/aero_revA/aero_map_MR003_revA_full_FW90_FMRM.csv
+front / rear split ClA_F, full FW90 M/M at the static ride heights 35 / 45 mm                        2.966 m^2  runs/_dev/aero_revA/aero_map_MR003_revA_full_FW90_FMRM.csv
+front / rear split ClA_R, full FW90 M/M at the static ride heights 35 / 45 mm                        2.833 m^2  runs/_dev/aero_revA/aero_map_MR003_revA_full_FW90_FMRM.csv
+PLACEHOLDER: undertray ClA (a constant inside the full maps; not modelled)                           1.900 m^2  runs/_dev/aero_revA/aero_map_MR003_revA_index.csv
+recommended CFD factor on ClA (sd 0.10)                                                              0.800 -    runs/_dev/aero_revA/aero_map_MR003_revA_index.csv
+yaw factor at 5 deg                                                                                  0.970 -    runs/_dev/aero_revA/aero_map_MR003_revA_index.csv
+yaw factor at 10 deg                                                                                 0.880 -    runs/_dev/aero_revA/aero_map_MR003_revA_index.csv
+front wing mount design load (skeleton META wing_loads)                                           1670.000 N    runs/_dev/frame2/MR003_frame_r6_skeleton.csv
+rear wing mount design load (skeleton META wing_loads)                                            1229.000 N    runs/_dev/frame2/MR003_frame_r6_skeleton.csv
+best scored configuration, uncapped points: revA full FW90 FH RM                                   586.494 pts  runs/_dev/aero_revA/score_revA.mat
+same configuration, capped points (bars 700 / 125 N m/deg)                                         565.218 pts  runs/_dev/aero_revA/score_revA.mat
+front wing trailing edge X                                                                        -346.000 mm   aero rev A map generator, MR003/aero/toolchain/mapgen.py
+front wing span                                                                                   1420.000 mm   aero rev A map generator, MR003/aero/toolchain/mapgen.py
+front wing elements                                                                                  2.000 -    aero rev A map generator, MR003/aero/toolchain/mapgen.py
+front wing chord                                                                                   400.000 mm   aero rev A map generator, MR003/aero/toolchain/mapgen.py
+rear wing leading edge X                                                                          1490.900 mm   aero rev A map generator, MR003/aero/toolchain/mapgen.py
+rear wing lowest point Z                                                                           760.000 mm   aero rev A map generator, MR003/aero/toolchain/mapgen.py
+rear wing elements                                                                                   3.000 -    aero rev A map generator, MR003/aero/toolchain/mapgen.py
+rear wing total chord along the inclined chord line                                                660.000 mm   aero rev A map generator, MR003/aero/toolchain/mapgen.py
+rear wing trailing edge X (open item: 7 mm past the design line)                                  2052.000 mm   aero rev A map generator, MR003/aero/toolchain/mapgen.py
+rear wing design line X                                                                           2045.000 mm   aero rev A map generator, MR003/aero/toolchain/mapgen.py
+FS 2027 T 8.2.3: foremost X allowed (700 mm ahead of the front tyres)                             -955.832 mm   aero/designAero.m lines 96-99 (FS 2027 T 8.2.1, T 8.2.3)
+FS 2027 T 8.2.3: rearmost X allowed (250 mm behind the rear tyres)                                2055.832 mm   aero/designAero.m lines 96-99 (FS 2027 T 8.2.1, T 8.2.3)
+44147ebf6c4ab394.view.mat 618948 bytes
+3c03df0e19f8f2ac.view.mat 134811 bytes
+[Warning: 'ColumnFormat' value has no effect when 'Data' value is a table array.] 
+[Warning: 'ColumnFormat' value has no effect when 'Data' value is a table array.] 
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash\snapshots\ie_1_layout.png
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash\snapshots\ie_2_frame_margins.png
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash\snapshots\aero_1_ride_height_map.png
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash\snapshots\aero_2_scored_configurations.png
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash\snapshots\aero_3_side_sketch.png
+status []
+
+[mrq d007: 153.6 s, finished 18-Nov-2026 17:12:35]

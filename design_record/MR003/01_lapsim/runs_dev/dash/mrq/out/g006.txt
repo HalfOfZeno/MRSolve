@@ -1,0 +1,57 @@
+ M app/MRSolve.m
+ M solveline/solvelineStages.m
+ M solveline/stageViews.m
+?? app/pages/pageAero.m
+?? app/pages/pageIntakeExhaust.m
+?? data/car/MR003/MR003_aero_geometry_revA.csv
+?? data/car/MR003/MR003_ie_capsules_revD.csv
+?? solveline/stages/stageAeroPackage.m
+?? solveline/stages/stageIntakeExhaust.m
+?? solveline/views/viewAeroPackage.m
+?? solveline/views/viewIntakeExhaust.m
+?? viz/app/vizAeroConfigs.m
+?? viz/app/vizAeroMap.m
+?? viz/app/vizAeroSide.m
+?? viz/app/vizIeLayout.m
+?? viz/app/vizIeMargins.m
+
+ app/MRSolve.m               | 8 ++++----
+ solveline/solvelineStages.m | 4 +++-
+ solveline/stageViews.m      | 4 +++-
+ 3 files changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/app/MRSolve.m b/app/MRSolve.m
+index b58dece..7c8e627 100644
+--- a/app/MRSolve.m
++++ b/app/MRSolve.m
+@@ -19,2 +19,2 @@ properties (Constant)
+-    PAGES = {'Runs', 'Car', 'Corners', 'Setup', 'Mass', 'Aero', 'Lap', 'Structure', 'Robustness', 'Revisions', 'Export'}
+-    TITLES = {'Runs / jobs', 'Car / spec', 'Corners & kinematics', 'Setup', 'Mass & layout', 'Aero map', ...
++    PAGES = {'Runs', 'Car', 'Corners', 'Setup', 'Mass', 'Aero', 'IntakeExhaust', 'Lap', 'Structure', 'Robustness', 'Revisions', 'Export'}
++    TITLES = {'Runs / jobs', 'Car / spec', 'Corners & kinematics', 'Setup', 'Mass & layout', 'Aero map', 'Intake & exhaust', ...
+@@ -22,2 +22,2 @@ properties (Constant)
+-    MILESTONE = {'M1', 'M2', 'M3', 'M6', 'M5', 'M6', 'M1', 'M5', 'M2', 'M4', 'M3'}   % DESIGN.md section 9
+-    IMPLEMENTED = {'Runs', 'Mass', 'Lap', 'Robustness'}
++    MILESTONE = {'M1', 'M2', 'M3', 'M6', 'M5', 'M6', 'M6', 'M1', 'M5', 'M2', 'M4', 'M3'}   % DESIGN.md section 9
++    IMPLEMENTED = {'Runs', 'Mass', 'Aero', 'IntakeExhaust', 'Lap', 'Robustness'}
+diff --git a/solveline/solvelineStages.m b/solveline/solvelineStages.m
+index 9af4e15..bf57cbc 100644
+--- a/solveline/solvelineStages.m
++++ b/solveline/solvelineStages.m
+@@ -56 +56,3 @@ switch which
+-             'sensitivities', 'Sensitivities dP/dx',              'E',    'stageSensitivities', 5}];
++             'sensitivities', 'Sensitivities dP/dx',              'E',    'stageSensitivities', 5
++             'aeroPackage',   'Aero package (map family, scored configurations)', 'E', 'stageAeroPackage', 16
++             'intakeExhaust', 'Intake + exhaust intent (capsules vs frame, rules)', 'E', 'stageIntakeExhaust', 16}];
+diff --git a/solveline/stageViews.m b/solveline/stageViews.m
+index fc345ff..249cd7f 100644
+--- a/solveline/stageViews.m
++++ b/solveline/stageViews.m
+@@ -17 +17,3 @@ reg = struct('score', {{@viewScore, 2}}, ...   % schema 2 (15 Nov 2026): per-cou
+-    'sensitivities', {{@viewSensitivities, 1}});   % 16 Nov 2026: the dP/dx tornado (Robustness page tab)
++    'sensitivities', {{@viewSensitivities, 1}}, ...   % 16 Nov 2026: the dP/dx tornado (Robustness page tab)
++    'aeroPackage', {{@viewAeroPackage, 1}}, ...        % 18 Nov 2026: map family, scored configurations, side sketch (Aero map page)
++    'intakeExhaust', {{@viewIntakeExhaust, 1}});       % 18 Nov 2026: capsules vs frame and rules (Intake & exhaust page)
+
+
+[mrq g006: 1.6 s, finished 19-Nov-2026 11:01:03]

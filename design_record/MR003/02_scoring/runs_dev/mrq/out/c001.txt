@@ -1,0 +1,17 @@
+pid 25052, cores 6, 26.1.0.3251617 (R2026a) Update 2
+envelope line: MH top (X 1218.1, Z 1322.5) -> rear post top (X 1720.0, Z 735.6), slope -1.169
+  INT runner 1 (max 230 mm)                      X  1241.. 1462 Z  523.. 711 Y   100..  146 | under the line by  353.3 mm
+  INT runner 2 (max 230 mm)                      X  1241.. 1462 Z  523.. 711 Y    26..   70 | under the line by  353.3 mm
+  INT runner 3 (max 230 mm)                      X  1241.. 1462 Z  523.. 711 Y   -48..   -2 | under the line by  353.3 mm
+  INT runner 4 (max 230 mm)                      X  1241.. 1462 Z  523.. 711 Y  -122..  -78 | under the line by  353.3 mm
+  INT 20.0 mm throat + nozzle (runner 200)       X  1361.. 1438 Z  737.. 852 Y   -20..   44 | under the line by  266.6 mm
+  INT throttle body 48 + linkage (runner 200)    X  1331.. 1438 Z  775.. 927 Y   -33..   57 | under the line by  210.7 mm
+  INT duct spigot to remote filter (runner 200)  X  1328.. 1416 Z  842.. 951 Y   -28..   52 | under the line by  195.9 mm
+  INT plenum hull (6.0 L net; runners 200-230)   X  1349.. 1547 Z  590.. 799 Y  -178..  202 | under the line by  253.2 mm
+  INT filter F1 behind the main hoop (right)     X  1257.. 1367 Z  759.. 989 Y  -163..  -53 | under the line by  223.7 mm
+  3: % Adapter onto the suite's own load-case chain: structure/frameLoadCasesFE (lap-sim peaks, 3 g bump, 3 g + 2 g curb per
+  4: % wheel, chain pull, lumped masses) + structure/frameFE (beam FE with inertia relief). The engine is a stiff massless tie
+ 41: if getf(opts, 'chain', true), LN.DIFF_L = id.DLa; LN.DIFF_R = id.DLb; LN.DIFFU_L = id.DHa; LN.DIFFU_R = id.DHb; end   % opts.chain false: chain loop closed inside engine + carrier plates
+ 78: Q.table = sortrows(Q.table, 'util', 'descend'); Q.R = R; Q.massTube = sum(elM); Q.chain_N = info.chain_N;
+
+[mrq c001: 1.0 s, finished 18-Nov-2026 13:20:03]

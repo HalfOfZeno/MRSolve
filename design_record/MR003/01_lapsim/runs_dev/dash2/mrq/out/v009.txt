@@ -1,0 +1,34 @@
+pageStructure: 1 note(s) changed
+pageCorners: 1 note(s) changed
+pageExport: 1 note(s) changed
+found: C:\Users\yoges\Downloads\MR002F_CAD_Package.md | 05-Nov-2026 16:01:17
+found: C:\Users\yoges\OneDrive\FSAE_2026\ReferenceComponents\_claude_view\MR003_CAD_package | 19-Nov-2026 14:15:54
+found: C:\Users\yoges\OneDrive\FSAE_2026\ReferenceComponents\_claude_view\MR003_CAD_package_r6p2.zip | 19-Nov-2026 14:15:59
+found: C:\Users\yoges\OneDrive\FSAE_2026\ReferenceComponents\_claude_view\MR003_frame_r6p2_skeleton.csv | 19-Nov-2026 14:14:07
+found: C:\Users\yoges\OneDrive\FSAE_2026\ReferenceComponents\_claude_view\MR003_CAD_package\1_frame\MR003_frame_r6p2_skeleton.csv | 19-Nov-2026 14:14:07
+found: C:\Users\yoges\OneDrive\FSAE_2026\ReferenceComponents\_claude_view\MR003_SW_macros\MR003_frame_r6p2_skeleton.csv | 20-Nov-2026 01:18:56
+[MRSolve 20261119T221226_3bfaa3] import 20261119T221226_3bfaa3 on MR003A (7 of 7 stages selected), record C:\Users\yoges\Documents\FSAE_SimSuite\runs\20261119T221226_3bfaa3\run.json
+[MRSolve 20261119T221226_3bfaa3] stage layoutMass: cached in 0.2 s - IMPORT of the layoutMass output of run 20261116T223158_9ca398 (spec MR002G, stage gateFailed); that run's own gate: FAIL: 3 frame-rule / packaging row(s) fail with the build tolerance; half shafts inside the CV limits
+[MRSolve 20261119T221226_3bfaa3] stage score: cached in 0.1 s - IMPORT of the score record runs/_dev/cadpack/score_MR003A_r6p2_both.txt: 574.96 capped / 604.69 uncapped (qss, imported record; Tmin FSAA26-CV); headline: MR003A final: F04G + R05B, frame r6.2 (31.48 kg, K 777), aero rev A FW90 M/M, car mass 310.15 kg with driver
+[MRSolve 20261119T221226_3bfaa3] stage aeroPackage: cached in 0.6 s - no gate
+[MRSolve 20261119T221226_3bfaa3] stage intakeExhaust: running (key b477016de5412f5a)
+[MRSolve 20261119T221226_3bfaa3] stage intakeExhaust: done in 1.7 s - tightest frame margin +2.1 mm (EXH R2 muffler 125x300 to PM_R-PT_R); intake inside the surface envelope: 1; lowest intake part Z 523 mm
+[MRSolve 20261119T221226_3bfaa3] stage frameStructure: running (key 90d7da24b044faae)
+[MRSolve 20261119T221226_3bfaa3] stage frameStructure: done in 7.3 s - frame r6.2 imported: 101 elements, 14 load cases; sizing record: 0 failing members, worst utilG 0.902, K 777 / 654 N m/deg (engine in / out)
+[MRSolve 20261119T221226_3bfaa3] stage cornersPack: running (key 561869eead0c2219)
+[MRSolve 20261119T221226_3bfaa3] stage cornersPack: done in 1.7 s - corners imported: front F04G: feasible 1 on 153 rows (worst 5e-09, (a) axle to tube BX-PU); rear R05B: feasible 1 on 209 rows (worst 7e-08, (a) axle to tube PB-PM)
+[MRSolve 20261119T221226_3bfaa3] stage cadPackage: running (key 526c89dc540a17f1)
+[MRSolve 20261119T221226_3bfaa3] stage cadPackage: done in 2.6 s - CAD package: 98 files, 2.9 MB; index none; 0 flag items; 0 of 0 compared files equal their working copy
+[MRSolve 20261119T221226_3bfaa3] import 20261119T221226_3bfaa3: done in 15.7 s
+RUN 20261119T221226_3bfaa3 status done
+  layoutMass     cached     0.2 s | IMPORT of the layoutMass output of run 20261116T223158_9ca398 (spec MR002G, stage gateFailed); that run's own gate: FAIL: 3 frame-rule / packaging row(s) fail with the build tolerance; half shafts inside the CV limits
+       warning: the imported layout run 20261116T223158_9ca398 failed its own gate: 3 frame-rule / packaging row(s) fail with the build tolerance; half shafts inside the CV limits
+  score          cached     0.1 s | IMPORT of the score record runs/_dev/cadpack/score_MR003A_r6p2_both.txt: 574.96 capped / 604.69 uncapped (qss, imported record; Tmin FSAA26-CV); headline: MR003A final: F04G + R05B, frame r6.2 (31.48 kg, K 777), aero rev A FW90 M/M, car mass 310.15 kg with driver
+       warning: IMPORTED text record (runs/_dev/cadpack/score_MR003A_r6p2_both.txt): per-course results, bar box, calibration scale and efficiency are not in it
+  aeroPackage    cached     0.6 s | no gate
+  intakeExhaust  done       1.7 s | tightest frame margin +2.1 mm (EXH R2 muffler 125x300 to PM_R-PT_R); intake inside the surface envelope: 1; lowest intake part Z 523 mm
+  frameStructure done       7.3 s | frame r6.2 imported: 101 elements, 14 load cases; sizing record: 0 failing members, worst utilG 0.902, K 777 / 654 N m/deg (engine in / out)
+  cornersPack    done       1.7 s | corners imported: front F04G: feasible 1 on 153 rows (worst 5e-09, (a) axle to tube BX-PU); rear R05B: feasible 1 on 209 rows (worst 7e-08, (a) axle to tube PB-PM)
+  cadPackage     done       2.6 s | CAD package: 98 files, 2.9 MB; index none; 0 flag items; 0 of 0 compared files equal their working copy
+
+[mrq v009: 38.7 s, finished 20-Nov-2026 02:12:42]

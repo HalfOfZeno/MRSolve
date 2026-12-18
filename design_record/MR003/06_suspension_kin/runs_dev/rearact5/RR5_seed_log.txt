@@ -1,0 +1,72 @@
+rear feasSeed from the reference corner: worst row 87.790 -> 3.560082 in 10 s (exit 2, 20 rows violated)
+  scaled search from the reference corner: worst row 87.790 -> 6.575953 in 12 s (exit -2, 10 rows violated)
+  scaled search from the feasSeed result: worst row 3.560 -> 11.111501 in 4 s (exit -2, 16 rows violated)
+  start 1 (+-15 %): worst row 150.535 -> 12.404265 in 18 s (exit -2, 19 rows violated)
+  start 2 (+-15 %): worst row 127.679 -> 13.066871 in 35 s (exit -2, 25 rows violated)
+  start 3 (+-30 %): worst row 292.188 -> 86.986764 in 14 s (exit 2, 16 rows violated)
+  start 4 (+-30 %): worst row 212.119 -> 96.254573 in 18 s (exit -2, 25 rows violated)
+rear seed (start 0): 329 rows, 20 violated, worst 3.56008
+       3.5601  (a) axle to tube PB-PM
+       3.5590  pushrod rod-end misalignment
+       3.5376  host window pivot (rule B)
+       3.3746  clevis spacing pivot
+       3.3746  (e) pickup clevis to the rocker axle >= 28
+       2.6860  tube clearance (old rule, real tubes)
+       2.6860  (c) damper body to tube PB-PM
+       1.8662  ear host B: lever to its host (tube / plate) <= Lmax
+       1.6476  damper rod-end misalignment
+       1.1135  keep-out clouds / boxes / half shafts
+       1.0333  host window damper eye
+       1.0333  (b) eye to tube PB-PM
+       0.4348  (c) damper body to tube PB-DLa
+       0.3755  ride length
+       0.3046  bearing span <= 60
+rear seed done: worst row 3.560082, 111 s
+rear feasSeed from the reference corner: worst row 6.162 -> 5.122436 in 5 s (exit 2, 14 rows violated)
+  scaled search from the reference corner: worst row 6.162 -> 5.420111 in 8 s (exit -2, 13 rows violated)
+  scaled search from the feasSeed result: worst row 5.122 -> 4.335532 in 6 s (exit 2, 13 rows violated)
+  start 1 (+-15 %): worst row 161.334 -> 0.346483 in 45 s (exit 2, 17 rows violated)
+  start 2 (+-15 %): worst row 122.651 -> 50.572027 in 8 s (exit -2, 20 rows violated)
+  start 3 (+-30 %): worst row 288.955 -> 12.160525 in 23 s (exit -2, 18 rows violated)
+  start 4 (+-30 %): worst row 194.425 -> 93.349903 in 21 s (exit -2, 28 rows violated)
+rear seed (start 1): 329 rows, 17 violated, worst 0.34648
+       0.3465  (a) axle to tube PB-PM
+       0.3465  (c) damper body to tube PB-DLa
+       0.3465  damper rod-end misalignment
+       0.3465  (e) pickup clevis to the rocker axle >= 28
+       0.3465  arms centred between the bearings
+       0.3465  (c) rocker body to tube DHb-PM_ (mirror image)
+       0.3465  pushrod rod-end misalignment
+       0.3465  keep-out clouds / boxes / half shafts
+       0.3465  ride length
+       0.3465  host window pivot (rule B)
+       0.3465  rocker planar
+       0.3465  host window damper eye
+       0.3465  usable travel >= travelMin
+       0.3465  tube clearance (old rule, real tubes)
+       0.3465  (c) damper body to tube PB-PM
+rear seed done: worst row 0.346483, 117 s
+rear feasSeed from the reference corner: worst row 59.027 -> 16.844680 in 10 s (exit 2, 33 rows violated)
+  scaled search from the reference corner: worst row 59.027 -> 15.997815 in 15 s (exit -2, 33 rows violated)
+  scaled search from the feasSeed result: worst row 16.845 -> 16.050422 in 11 s (exit -2, 34 rows violated)
+  start 1 (+-15 %): worst row 161.768 -> 17.847124 in 28 s (exit -2, 29 rows violated)
+  start 2 (+-15 %): worst row 133.184 -> 18.313197 in 22 s (exit -2, 28 rows violated)
+  start 3 (+-30 %): worst row 295.616 -> 29.535820 in 17 s (exit -2, 24 rows violated)
+  start 4 (+-30 %): worst row 227.189 -> 98.224616 in 12 s (exit -2, 32 rows violated)
+rear seed (start -1): 329 rows, 33 violated, worst 15.99782
+      15.9978  (a) axle to tube BRIDGE BP-PM f0.7
+      15.9978  (c) rocker body to tube PB-PM
+      15.9977  host window damper eye
+      15.9977  (a) axle to tube BRIDGE BP-PM f0.6
+      15.9976  (c) damper body to tube BRIDGE BP-PM f1.0
+      15.9968  keep-out clouds / boxes / half shafts
+      15.7766  ear host B: lever to its host (tube / plate) <= Lmax
+      15.6094  (c) rocker body to tube DLb-DHb (mirror image)
+      14.9307  (c) damper body to tube DLb-DHb (mirror image)
+      13.7147  (c) damper body to tube BRIDGE BP-PM f0.9
+      13.6007  (a) axle to tube PB-PM
+      13.2210  pushrod rod-end misalignment
+      12.4549  (c) rocker body to tube DHb-PM_ (mirror image)
+      11.5069  (c) rocker body to tube PM-DHa
+      11.0800  (c) damper body to tube BRIDGE BP-PM f0.8
+rear seed done: worst row 15.997815, 115 s

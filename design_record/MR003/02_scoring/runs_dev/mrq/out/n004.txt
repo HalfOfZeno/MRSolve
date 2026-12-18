@@ -1,0 +1,50 @@
+nvInstall: shadows on the path: C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\novel\carCompliance.m | C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\novel\carVehicleParams.m | C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\novel\transientBuildModel.m | C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\novel\transientDerivs.m
+shadow neutral: model isequal 1, kin isequal 1, MEX ok 1, cores 6
+rigid + rear 0.2 deg/kN: compToeFy [0 0 0.0002 0.0002]  MEX 1
+rigid: compToeFy [0 0 0 0] compCamFy [0 0 0 0]
+heave 20/10: kin wheel rate 55.46 51.05 (base 35.46 41.05); model kw [55460 55460 51047 51047] Karb 23971 4913 (base 39596 12233) roll K check F 67299.0 = 67299.0; MEX 1; LLTD 0.5228 = 0.5228
+RWS: fields 1 0.10472, MEX 0 (expected 0)
+V 10: Fz [661 661 1046 1046] | ratio full-car fixed cs [0.154 0.154 0.113 0.113] | suite quarter car [0.166 0.166 0.106 0.106] | stat-lin [0.178 0.178 0.137 0.137] cs [7676 7676 8481 8481] vd rms [0.011 0.011 0.013 0.013] | grip [0.99545 0.99545 0.99537 0.99537] mean 0.99540 | ride rms [0.747 0.918] mm pitch 0.082 deg
+V 15: Fz [730 730 1144 1144] | ratio full-car fixed cs [0.187 0.187 0.125 0.125] | suite quarter car [0.188 0.188 0.121 0.121] | stat-lin [0.211 0.211 0.141 0.141] cs [7249 7249 8350 8350] vd rms [0.015 0.015 0.014 0.014] | grip [0.99287 0.99287 0.9945 0.9945] mean 0.99387 | ride rms [0.908 0.793] mm pitch 0.082 deg
+[Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('tireValidity', 'C:\Users\yoges\Documents\FSAE_SimSuite\tires\tireValidity.m', 25)" style="font-weight:bold">tireValidity</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\tires\tireValidity.m',25,0)">line 25</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('tireForces', 'C:\Users\yoges\Documents\FSAE_SimSuite\tires\tireForces.m', 33)" style="font-weight:bold">tireForces</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\tires\tireForces.m',33,0)">line 33</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('tire_peak_forces', 'C:\Users\yoges\Documents\FSAE_SimSuite\tires\tire_peak_forces.m', 35)" style="font-weight:bold">tire_peak_forces</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\tires\tire_peak_forces.m',35,0)">line 35</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('roadGripFactor', 'C:\Users\yoges\Documents\FSAE_SimSuite\vd\road\roadGripFactor.m', 25)" style="font-weight:bold">roadGripFactor</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\vd\road\roadGripFactor.m',25,0)">line 25</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('nvFullCarLinear', 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\novel\nvFullCarLinear.m', 77)" style="font-weight:bold">nvFullCarLinear</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\novel\nvFullCarLinear.m',77,0)">line 77</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('mrq_server', 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mrq\mrq_server.m', 33)" style="font-weight:bold">mrq_server</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mrq\mrq_server.m',33,0)">line 33</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('run', 'E:\MATLAB\R2026a\toolbox\matlab\lang\run.m', 100)" style="font-weight:bold">run</a> (<a href="matlab: opentoline('E:\MATLAB\R2026a\toolbox\matlab\lang\run.m',100,0)">line 100</a>)] 
+V 20: Fz [825 825 1282 1282] | ratio full-car fixed cs [0.194 0.194 0.132 0.132] | suite quarter car [0.194 0.194 0.126 0.126] | stat-lin [0.219 0.219 0.145 0.145] cs [6798 6798 7952 7952] vd rms [0.019 0.019 0.017 0.017] | grip [0.9911 0.9911 0.99328 0.99328] mean 0.99243 | ride rms [1.19 0.946] mm pitch 0.095 deg
+     <strong>f_Hz</strong>       <strong>zeta</strong>         <strong>kind</strong>   
+    <strong>_______</strong>    <strong>_______</strong>    <strong>__________</strong>
+
+    0.84775          1    {'pitch' }
+    0.86801          1    {'heave' }
+     1.4621          1    {'roll'  }
+        4.8          1    {'hop FL'}
+     6.0252    0.20043    {'hop RL'}
+      8.756    0.14462    {'hop FR'}
+     10.363    0.11364    {'hop RL'}
+      80.49          1    {'hop FR'}
+     101.43          1    {'hop RL'}
+     117.87          1    {'hop FR'}
+     153.13          1    {'hop RL'}
+
+     <strong>f_Hz</strong>      <strong>zeta</strong>         <strong>kind</strong>   
+    <strong>______</strong>    <strong>_______</strong>    <strong>__________</strong>
+
+    1.2734          1    {'pitch' }
+    1.4652          1    {'heave' }
+    2.2984          1    {'roll'  }
+    5.8424    0.29339    {'hop RL'}
+    7.5555          1    {'hop FR'}
+    8.6928    0.18453    {'hop FL'}
+    10.285    0.13413    {'hop RR'}
+    50.869          1    {'hop FL'}
+    64.381          1    {'hop RR'}
+    79.038          1    {'hop FL'}
+    99.419          1    {'hop RL'}
+
+36-state rough road 15 m/s: ratio [0.209 0.212 0.13 0.133] | its quarter car [0.197 0.197 0.118 0.118] | grip [0.99342 0.9932 0.99514 0.99493] | 50 s
+
+[mrq n004: 155.7 s, finished 20-Nov-2026 01:34:36]

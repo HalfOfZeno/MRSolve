@@ -1,0 +1,405 @@
+
+Image Name:   MATLAB.exe
+PID:          17308
+Session Name: Console
+Session#:     2
+Mem Usage:    120,252 K
+Status:       Running
+User Name:    YOGIWINDOWS\yoges
+CPU Time:     0:00:20
+Window Title: MATLAB R2026a
+
+Image Name:   MATLAB.exe
+PID:          13740
+Session Name: Console
+Session#:     2
+Mem Usage:    911,724 K
+Status:       Running
+User Name:    YOGIWINDOWS\yoges
+CPU Time:     0:02:05
+Window Title: theAwtToolkitWindow
+
+Image Name:   MATLAB.exe
+PID:          8728
+Session Name: Console
+Session#:     2
+Mem Usage:    159,644 K
+Status:       Running
+User Name:    YOGIWINDOWS\yoges
+CPU Time:     0:00:26
+Window Title: MATLAB R2026a
+
+Image Name:   MATLAB.exe
+PID:          15908
+Session Name: Console
+Session#:     2
+Mem Usage:    1,186,668 K
+Status:       Running
+User Name:    YOGIWINDOWS\yoges
+CPU Time:     0:01:43
+Window Title: MATLAB Command Window
+
+Image Name:   MATLAB.exe
+PID:          27204
+Session Name: Console
+Session#:     2
+Mem Usage:    933,988 K
+Status:       Running
+User Name:    YOGIWINDOWS\yoges
+CPU Time:     0:02:19
+Window Title: N/A
+
+Image Name:   MATLAB.exe
+PID:          11240
+Session Name: Console
+Session#:     2
+Mem Usage:    818,192 K
+Status:       Running
+User Name:    YOGIWINDOWS\yoges
+CPU Time:     0:07:00
+Window Title: N/A
+
+Image Name:   MATLAB.exe
+PID:          14304
+Session Name: Console
+Session#:     2
+Mem Usage:    835,568 K
+Status:       Running
+User Name:    YOGIWINDOWS\yoges
+CPU Time:     0:07:01
+Window Title: N/A
+
+Image Name:   MATLAB.exe
+PID:          24124
+Session Name: Console
+Session#:     2
+Mem Usage:    725,664 K
+Status:       Running
+User Name:    YOGIWINDOWS\yoges
+CPU Time:     0:06:51
+Window Title: N/A
+
+Image Name:   MATLAB.exe
+PID:          22692
+Session Name: Console
+Session#:     2
+Mem Usage:    765,996 K
+Status:       Running
+User Name:    YOGIWINDOWS\yoges
+CPU Time:     0:07:01
+Window Title: N/A
+
+Image Name:   MATLAB.exe
+PID:          14028
+Session Name: Console
+Session#:     2
+Mem Usage:    1,174,352 K
+Status:       Running
+User Name:    YOGIWINDOWS\yoges
+CPU Time:     0:01:03
+Window Title: MATLAB Command Window
+
+Image Name:   MATLAB.exe
+PID:          22916
+Session Name: Console
+Session#:     2
+Mem Usage:    1,264,416 K
+Status:       Running
+User Name:    YOGIWINDOWS\yoges
+CPU Time:     0:01:27
+Window Title: MATLAB Command Window
+
+Image Name:   MATLAB.exe
+PID:          16808
+Session Name: Console
+Session#:     2
+Mem Usage:    1,130,280 K
+Status:       Running
+User Name:    YOGIWINDOWS\yoges
+CPU Time:     0:02:15
+Window Title: N/A
+
+stopped 19-Nov-2026 14:18:47 pid 19808 done 25
+
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mrq | 19-Nov-2026 14:18:47 | stopped 19-Nov-2026 14:18:47 pid 19808 done 25
+--- cases
+ 1 ggv     Max lateral (lap sim peak, left turn) | residual 1.4e-13
+ 2 ggv     Max lateral (lap sim peak, right turn) | residual 1e-13
+ 3 ggv     Max braking (lap sim peak) | residual 1.2e-13
+ 4 ggv     Max traction (lap sim peak) | residual 3.8e-14
+ 5 ggv     Combined braking + lateral (friction ellipse, 45 deg) | residual 1.1e-13
+ 6 ggv     Combined braking + lateral (friction ellipse, 45 deg) (right turn) | residual 2.5e-13
+ 7 design  Bump 3.0 g vertical (one wheel) - FL | residual 3.1e-13
+ 8 design  Bump 3.0 g vertical (one wheel) - FR | residual 2.4e-13
+ 9 design  Bump 3.0 g vertical (one wheel) - RL | residual 1.3e-13
+10 design  Bump 3.0 g vertical (one wheel) - RR | residual 1e-13
+11 design  Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FL | residual 3.4e-13
+12 design  Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FR | residual 2.4e-13
+13 design  Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RL | residual 1.3e-13
+14 design  Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RR | residual 1.9e-13
+--- Q.table
+      <strong>member</strong>         <strong>tube</strong>       <strong>L</strong>     <strong>Lb</strong>      <strong>util</strong>                                    <strong>utilCase</strong>                                   <strong>buckling</strong>                                  <strong>bucklingCase</strong>                                  <strong>Nmax_N</strong>    <strong>Mmax_Nm</strong>
+    <strong>___________</strong>    <strong>________</strong>    <strong>___</strong>    <strong>___</strong>    <strong>______</strong>    <strong>______________________________________________________________________</strong>    <strong>_________</strong>    <strong>_______________________________________________________________________</strong>    <strong>______</strong>    <strong>_______</strong>
+    {'PL_-PU_'}    {'N'   }    152    152    2.9383    {'Combined braking + lateral (friction ellipse, 45 deg)'             }    0.0056774    {'Max braking (lap sim peak)'                                         }    1186.6     130.1 
+    {'PL-PU'  }    {'N'   }    152    152    2.9309    {'Combined braking + lateral (friction ellipse, 45 deg) (right turn)'}    0.0057224    {'Max braking (lap sim peak)'                                         }    1197.2    129.75 
+    {'M8_-EA' }    {'LNKB'}    121    121    1.9065    {'Combined braking + lateral (friction ellipse, 45 deg)'             }     0.015349    {'Max traction (lap sim peak)'                                        }    1884.8    71.561 
+    {'M8-EB'  }    {'LNKB'}    129    129     1.883    {'Max braking (lap sim peak)'                                        }     0.018184    {'Max traction (lap sim peak)'                                        }    1968.1    70.038 
+    {'ME_-EA' }    {'LNK' }    139    139    1.4434    {'Combined braking + lateral (friction ellipse, 45 deg)'             }     0.035514    {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RR'}    2867.3    48.538 
+    {'DLb-PB_'}    {'C'   }    171    171    1.3956    {'Bump 3.0 g vertical (one wheel) - RR'                              }            0    {'Max lateral (lap sim peak, left turn)'                              }    2852.9    185.28 
+    {'member'}    {'tube'}    {'L'}    {'Lb'}    {'util'}    {'utilCase'}    {'buckling'}    {'bucklingCase'}    {'Nmax_N'}    {'Mmax_Nm'}
+--- Q.allow
+     Sy: 305
+    SFr: 1.5000
+    SFd: 1.1500
+--- Q.info
+    pickups: [392×3 table]
+    chain_N: 7.5638e+03
+      cases: [1×8 struct]
+--- Q.R
+    memberMass_kg: [122×1 double]
+          mass_kg: 83.7922
+               ok: 1
+          elForce: [126×12×14 double]
+          tension: [126×14 double]
+          bending: [126×14 double]
+           torque: [126×14 double]
+         residual: [14×1 double]
+      residualRel: [14×1 double]
+        caseNames: {1×14 cell}
+                A: [126×1 double]
+                I: [126×1 double]
+                D: [126×1 double]
+                t: [126×1 double]
+                L: [126×1 double]
+            alive: [126×1 logical]
+         isEngine: [126×1 logical]
+               Lb: [126×1 double]
+--- LC(1)
+    name: 'Max lateral (lap sim peak, left turn)'
+       F: [62×6 double]
+    kind: 'ggv'
+--- roles
+    {'engine'}    {'tube'}
+    {'F1-F7'}    {'F1_-F7_'}    {'F7-F8'}    {'F7_-F8_'}    {'F8-FB'}    {'F8_-FB_'}    {'FB-FT'}    {'FB_-FT_'}    {'FT-FT_'}    {'M1-ME'}    {'M1_-ME_'}    {'ME-M8'}
+--- gtable all
+       <strong>member</strong>         <strong>tube</strong>       <strong>L</strong>      <strong>util</strong>      <strong>utilG</strong>     <strong>hotEnds</strong>      <strong>status</strong>  
+    <strong>____________</strong>    <strong>________</strong>    <strong>___</strong>    <strong>______</strong>    <strong>_______</strong>    <strong>_______</strong>    <strong>__________</strong>
+    {'F7-F8'   }    {'H'   }    184    1.1299    0.44716       2       {'gusset'}
+    {'F7_-F8_' }    {'H'   }    184    1.1437    0.45612       2       {'gusset'}
+    {'F1_-FL1_'}    {'B'   }    659    1.0186     0.9019       1       {'gusset'}
+    {'PL-PU'   }    {'N'   }    152    2.9309     0.4002       2       {'gusset'}
+    {'PL_-PU_' }    {'N'   }    152    2.9383    0.40099       2       {'gusset'}
+    {'M1-CL'   }    {'C'   }    231     1.009    0.53264       1       {'gusset'}
+    {'CL-CU'   }    {'C'   }    124    1.1091    0.44414       1       {'gusset'}
+    {'CL_-CU_' }    {'C'   }    124     1.099    0.45914       1       {'gusset'}
+    {'CL-PB'   }    {'C'   }    277    1.2946    0.65424       2       {'gusset'}
+    {'CL_-PB_' }    {'C'   }    277    1.3023    0.68619       2       {'gusset'}
+    {'PB-PM'   }    {'B'   }    192    1.2968     0.7072       1       {'gusset'}
+    {'PB_-PM_' }    {'B'   }    192    1.2302    0.69306       1       {'gusset'}
+    {'DLb-PB_' }    {'C'   }    171    1.3956     0.5083       1       {'gusset'}
+    {'DHb-PM_' }    {'C'   }    157    1.1404    0.45568       1       {'gusset'}
+    {'BT-BX'   }    {'N'   }    272    1.1958    0.79181       1       {'gusset'}
+    {'BT_-BX'  }    {'N'   }    272    1.2053    0.79714       1       {'gusset'}
+    {'BX-PU_'  }    {'B'   }    289    1.0309    0.60825       1       {'gusset'}
+    {'BX-PU'   }    {'B'   }    289    1.0299    0.60829       1       {'gusset'}
+    {'PL-PX'   }    {'C'   }    267    1.1429    0.84731       2       {'gusset'}
+    {'PL_-PX'  }    {'C'   }    267    1.1307    0.83977       2       {'gusset'}
+    {'M8_-EA'  }    {'LNKB'}    121    1.9065    0.37075       2       {'gusset'}
+    {'M8-EB'   }    {'LNKB'}    129     1.883    0.40567       2       {'gusset'}
+    {'ME_-EA'  }    {'LNK' }    139    1.4434       0.42       2       {'gusset'}
+    {'ME-EB'   }    {'LNK' }    150    1.2945    0.41494       2       {'gusset'}
+--- R.members
+       <strong>member</strong>           <strong>cls</strong>         <strong>tube</strong>      <strong>L</strong>       <strong>share</strong>        <strong>axial</strong>       <strong>bending</strong>    <strong>torsion</strong>
+    <strong>____________</strong>    <strong>____________</strong>    <strong>_____</strong>    <strong>____</strong>    <strong>________</strong>    <strong>__________</strong>    <strong>_______</strong>    <strong>_______</strong>
+    {'F8-M1'   }    {'impact'  }    {'B'}    1121    0.068612       0.72866    0.11008    0.16126
+    {'F8_-M1_' }    {'impact'  }    {'B'}    1121    0.068555       0.72925    0.10618    0.16457
+    {'BT_-FB_' }    {'bracing' }    {'B'}     735    0.060269      0.013836    0.87753    0.10863
+    {'BT-FB'   }    {'bracing' }    {'B'}     735     0.06018      0.013853    0.87758    0.10857
+    {'BT-BT_'  }    {'bulkhead'}    {'B'}     368    0.058959    8.9405e-10    0.88478    0.11522
+    {'F1_-FL1_'}    {'impact'  }    {'B'}     659    0.035451       0.60539    0.14944    0.24517
+      <strong>tube</strong>        <strong>kg</strong>          <strong>m</strong>   
+    <strong>________</strong>    <strong>_______</strong>    <strong>_______</strong>
+    {'B'   }     11.887     12.695
+    {'C'   }     8.7404     11.789
+    {'ENG' }     53.112     4.8505
+    {'H'   }     6.8617     4.9685
+    {'LNK' }     1.6539     1.8629
+    {'LNKB'}    0.23635    0.24932
+    {'N'   }     1.3013     3.2683
+      <strong>tube</strong>        <strong>kg</strong>          <strong>m</strong>   
+    <strong>________</strong>    <strong>_______</strong>    <strong>_______</strong>
+    {'B'   }     11.887     12.695
+    {'C'   }     8.7404     11.789
+    {'H'   }     6.8617     4.9685
+    {'LNK' }     1.6539     1.8629
+    {'LNKB'}    0.23635    0.24932
+    {'N'   }     1.3013     3.2683
+     <strong>pickup</strong>       <strong>node</strong>     <strong>nMembers</strong>    <strong>sideTriangulated</strong>    <strong>planAngleMax</strong>    <strong>pass</strong> 
+    <strong>_________</strong>    <strong>______</strong>    <strong>________</strong>    <strong>________________</strong>    <strong>____________</strong>    <strong>_____</strong>
+    {'FLFAI'}    {'PL'}       7             true              48.275       true 
+    {'FUFAI'}    {'PU'}       3             true               45.07       true 
+    {'FLRAI'}    {'F7'}       4             true                  90       true 
+    {'FURAI'}    {'F8'}       6             true              5.8262       false
+    {'RLFAI'}    {'CL'}       3             true              14.063       false
+    {'RUFAI'}    {'CU'}       5             true              16.277       false
+    {'RLRAI'}    {'PB'}       3             true              78.172       true 
+    {'RURAI'}    {'PM'}       4             true                  90       true 
+    {'EA-EC and EB-ED cross (1 mm apart) without a node'  }
+    {'EA-ELa and EB-ELb cross (2 mm apart) without a node'}
+    {'EC-ELb and ED-ELa cross (0 mm apart) without a node'}
+           rearTab: [20.2750 26.1750 20.2750 26.1750]
+                CT: [1×1 struct]
+    braceAngleSide: 31.4529
+      braceAngle3D: 30.5000
+       braceLength: 332.6246
+      sprocketBand: [93.3781 392.9896]
+      diffLaterals: {'PB'  'PM'}
+          diffLatZ: [68.6539 409.4348]
+         names: {1×61 cell}
+             X: [61×3 double]
+            id: [1×1 struct]
+             E: [122×2 double]
+           lab: {122×1 cell}
+           cls: {122×1 cell}
+          tube: {122×1 cell}
+             D: [122×1 double]
+             t: [122×1 double]
+             A: [122×1 double]
+             I: [122×1 double]
+             J: [122×1 double]
+             L: [122×1 double]
+    structural: [122×1 logical]
+             M: [1×1 struct]
+          warn: {3×1 cell}
+--- Ms.nodes
+     <strong>name</strong>       <strong>x</strong>         <strong>y</strong>         <strong>z</strong>       <strong>centre</strong>
+    <strong>______</strong>    <strong>______</strong>    <strong>______</strong>    <strong>______</strong>    <strong>______</strong>
+    {'BB'}    -567.6     184.1       174    false 
+    {'BT'}    -567.6     184.1    492.25    false 
+    {'F1'}    144.72    194.68      82.7    false 
+    {'F8'}    144.72    194.68       386    false 
+    {'FB'}    144.72    194.68     672.5    false 
+           rearTab: [20.2750 26.1750 20.2750 26.1750]
+                CT: [1×1 struct]
+    braceAngleSide: 31.4529
+      braceAngle3D: 30.5000
+       braceLength: 332.6246
+      sprocketBand: [93.3781 392.9896]
+      diffLaterals: {'PB'  'PM'}
+          diffLatZ: [68.6539 409.4348]
+    FLFAI: [-203.4602 223.4750 177.7706]
+    FUFAI: [-188.6503 223.4750 329.4826]
+    FLRAI: [146.5868 227.6500 201.7557]
+    FURAI: [146.7189 230.0116 356.4500]
+    RLFAI: [1.4145e+03 287.9750 193.6072]
+    RUFAI: [1.3866e+03 293.8750 314.3033]
+    RLRAI: [1.6893e+03 287.9750 159.8185]
+    RURAI: [1.7218e+03 293.8750 348.7971]
+    front: {'PL'  'PU'  'F7'  'F8'}
+     rear: {'CL'  'CU'  'PB'  'PM'}
+    member: 'CL-PM'
+         t: 1
+     knock: 1
+       bay: {'CL'  'CU'  'PM'  'PB'}
+    FLFAI: 'PL'
+    FUFAI: 'PU'
+    FLRAI: 'F7'
+    FURAI: 'F8'
+    RLFAI: 'CL'
+    RUFAI: 'CU'
+    RLRAI: 'PB'
+    RURAI: 'PM'
+--- Fe = bfeBuild(Me)
+         names: {1×57 cell}
+             X: [57×3 double]
+            id: [1×1 struct]
+             E: [101×2 double]
+           lab: {101×1 cell}
+           cls: {101×1 cell}
+          tube: {101×1 cell}
+             D: [101×1 double]
+             t: [101×1 double]
+             A: [101×1 double]
+             I: [101×1 double]
+             J: [101×1 double]
+             L: [101×1 double]
+    structural: [101×1 logical]
+             M: [1×1 struct]
+          warn: {0×1 cell}
+--- Fs = bfeBuild(Ms)
+         names: {1×61 cell}
+             X: [61×3 double]
+            id: [1×1 struct]
+             E: [122×2 double]
+           lab: {122×1 cell}
+           cls: {122×1 cell}
+          tube: {122×1 cell}
+             D: [122×1 double]
+             t: [122×1 double]
+             A: [122×1 double]
+             I: [122×1 double]
+             J: [122×1 double]
+             L: [122×1 double]
+    structural: [122×1 logical]
+             M: [1×1 struct]
+          warn: {3×1 cell}
+  Columns 1 through 11
+    {'FBHS'}    {'bracing'}    {'bracing-support'}    {'bulkhead'}    {'engine'}    {'hoop'}    {'impact'}    {'mount'}    {'non-primary'}    {'plate'}    {'stiffness'}
+  Column 12
+    {'strength'}
+    {'FBHS'}    {'bracing'}    {'bracing-support'}    {'bulkhead'}    {'hoop'}    {'impact'}    {'mount'}    {'non-primary'}    {'stiffness'}    {'strength'}
+     static: [1×1 struct]
+    fatigue: [1×1 struct]
+    member: {101×1 cell}
+      util: [101×1 double]
+                 frame: 'r6.2'
+                   set: 'r6.1 member set (lightest legal) on the F04G + R05B actuation points; carrier posts DLa-DHa and DLb-DHb are tubes (B); boss struts ME-EB and ME_-EA are tubes (C); front engine boss joints analysed as pins'
+             criterion: '305 MPa /1.5 recurring /1.15 rare; welded ends by gusset credit'
+               corners: 'F04G + R05B (wishbone, toe-link and steering pickups identical to F04F + R05A)'
+          K_Nm_per_deg: '777 with the engine at 6 bosses (front bosses pinned); 654 engine out'
+               tube_kg: '29.24 (33.26 m; boss struts included)'
+             gusset_kg: '2.24 (28 overstressed member ends, a PAIR of 80 x 1.6 plates each, 0.080 kg per pair)'
+              total_kg: '31.48'
+         new_tube_size: 'H = 30 x 2.0 mm for front hoop, main hoop and harness bar (FS T 3.2 hoop class: wall 2.0, area 175.9 mm2, I 17329 mm4); supply and wall tolerance to confirm'
+              bulkhead: 'overall 399.95 wide x 350.00 high; FS T 3.17.7 limit 400 x 350 without a diagonal: build the height to 349 +0/-1'
+         engine_bosses: 'EA EB front (stub from M8 + strut from ME on a 10 mm tab, see engine_diff_mounts.md); EC ED rear upper and ELa ELb rear lower on the diff carrier plates'
+      plates_not_tubes: 'carrier plates CP-L (EC, ELa, post DLa-DHa) and CP-R (ED, ELb, post DLb-DHb): 8 mm 7075, see engine_diff_mounts.md'
+    engine_boss_points: 'EA [1200.3 -185.7 371.3]; EB [1207.6 176.3 377.8]; EC [1526.1 75.8 511.2]; ED [1526.1 -73.2 511.2]; ELa [1505.1 66.3 253.5]; ELb [1505.1 -64.7 253.5]'
+            wing_loads: 'FW 1670 N on BT/BB; RW 1229 N on PT/PM (rev A peak)'
+          chain_pull_N: '7564'
+                 flags: 'engine CAD 0.1 to 1.2 mm inside the 15 + 2 mm clearance at the CU nodes; engine cam cover 40.4 mm from the Percy back line (seat + firewall + T 4.6.2 gap to fit); see MR003_CAD_package_index'
+--- members of Me vs Ms
+    60     6
+    81     6
+--- I.S
+                v: [1×1 struct]
+      engineShift: -68.9795
+       enginePose: [1×1 struct]
+           engine: [1×1 struct]
+                L: 1550
+            tubeR: 15.8750
+           sisLoZ: 82.7000
+          ruleset: 'FS2027'
+           driver: [1×1 struct]
+               sw: [1×1 struct]
+               bh: [1×1 struct]
+         pedalEnv: [3×2 double]
+       pedalEnvMC: [3×2 double]
+    pedalEnvPedal: [3×2 double]
+               fh: [1×1 struct]
+               mh: [1×1 struct]
+              mhX: @(z)S.mh.x+(z-B.mh.baseZ)*tand(lean)
+             post: [1×1 struct]
+        engineCAD: 1
+          harness: [1.2181e+03 664.5852]
+            usisZ: 356.4500
+             diff: [1×1 struct]
+       rearWheelY: 605
+           frameX: [-567.5962 1720]
+            chain: [1×1 struct]
+        halfShaft: [1×1 struct]
+    layout: 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_cache\layoutMass\e8e790e6a9b4bdf1.mat'
+      rear: 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_cache\corners\686cd4484665301e.mat'
+     front: 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_cache\corners\ebc3ead3230ff69f.mat'
+
+[mrq p002: 4.2 s, finished 20-Nov-2026 01:14:18]

@@ -1,0 +1,23 @@
+run 20261118T131658_a2f98c done
+runner 230: 2 patches in the side view
+last map: front FW120 H | ClA over the ride heights: front FW120 H
+status []
+aero_1_ride_height_map.png 97
+ero_2_scored_configurations.png 97
+ero_3_side_sketch.png 105
+e_1_layout.png 105
+e_2_frame_margins.png 306477
+1.968920e+05 219759
+뇀 235680
+
+pageIntakeExhaust: -
+pageAero: -
+vizIeLayout: -
+vizIeMargins: -
+vizAeroMap: -
+vizAeroConfigs: -
+vizAeroSide: -
+viewIntakeExhaust: -
+viewAeroPackage: load -
+
+[mrq d009: 278.4 s, finished 18-Nov-2026 17:21:30]

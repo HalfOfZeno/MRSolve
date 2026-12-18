@@ -1,0 +1,23 @@
+course,event,real_generated,length_m,lap_time_s,v_mean_kmh,v_max_kmh,v_min_kmh
+Acceleration,Acceleration,rule-defined,75.3,3.878,66.08,103.30,0.00
+Skidpad,Skidpad,rule-defined,52.5,4.767,40.00,40.00,40.00
+FSG 2023 layout,Autocross,real,1222.7,78.419,55.97,100.96,0.00
+FSAEN 2013,Autocross,real,791.3,53.330,53.19,100.97,0.00
+FSG 2012,Autocross,real,1268.0,75.887,59.98,102.94,0.00
+Generated course 1 (stage1i),Autocross,generated,815.8,63.081,46.39,85.67,0.00
+Generated course 2 (stage1i),Autocross,generated,802.7,64.853,44.40,87.01,0.00
+Generated course 3 (stage1i),Autocross,generated,819.2,69.448,42.33,83.45,0.00
+Generated course 4 (stage1i),Autocross,generated,811.0,66.976,43.45,77.61,0.00
+Generated course 5 (stage1i),Autocross,generated,822.3,68.823,42.87,83.02,0.00
+Generated course 6 (stage1i),Autocross,generated,823.8,67.509,43.78,83.24,0.00
+FSG 2023 layout,Endurance,real,1221.4,77.784,56.57,100.96,28.85
+FSAEA 2011,Endurance,real,787.4,52.311,54.27,88.69,43.11
+FSAEM 2014,Endurance,real,1069.0,60.506,63.66,114.23,31.48
+FSAEN 2012,Endurance,real,1168.8,66.034,63.76,100.55,39.11
+FSG 2010,Endurance,real,796.3,48.848,58.75,101.33,31.69
+Generated course 1 (stage1i),Endurance,generated,1002.5,69.484,52.02,93.02,29.47
+Generated course 2 (stage1i),Endurance,generated,997.8,68.615,52.40,93.64,28.86
+Generated course 3 (stage1i),Endurance,generated,1018.6,70.201,52.28,91.35,30.73
+Generated course 4 (stage1i),Endurance,generated,1017.6,72.370,50.70,83.57,28.82
+Generated course 5 (stage1i),Endurance,generated,1020.1,71.069,51.72,89.76,31.30
+Generated course 6 (stage1i),Endurance,generated,1025.8,67.562,54.71,95.14,28.97

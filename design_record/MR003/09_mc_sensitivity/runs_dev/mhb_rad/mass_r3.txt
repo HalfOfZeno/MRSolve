@@ -1,0 +1,16 @@
+car (d) row changes vs car (b) (kg @ X, Y, Z mm):
+  Electrics + battery                                              4.025 @ ( 828.6, -194.5, 450.0) ->   2.771 @ ( 924.7, -149.1, 507.3)
+  Harness mounts [S systems r0]                                    0.549 @ ( 931.4,    0.0, 298.8) ->   0.479 @ ( 890.4,    0.0, 248.5)
+  Fluids, catch cans, coolant [S systems r0]                       2.278 @ ( 987.5,  202.8, 220.4) ->   1.791 @ (1241.9,  132.1, 395.5)
+  Fuel + tank (full)                                               6.871 @ ( 942.8,   64.9, 142.8) ->   6.871 @ ( 943.2,   64.8, 142.8)
+  Pneumatic shifter [S systems r0]                                 1.936 @ (1315.5,   89.0, 561.1) ->   1.948 @ (1315.7,   89.8, 559.5)
+  Radiator + cooling                                              11.879 @ ( 742.0,  112.0, 214.0) ->  11.769 @ ( 738.0,  111.0, 211.7)
+  LV tray + isolators [S radiator agent r1]                        0.330 @ (1078.0, -413.0,  83.0) ->   1.360 @ (1078.0, -420.0,  83.0)
+  ECU check: rows containing ECU/BSPD text: Electrics: LV electrical r3 (no ECU / BSPD) [S systems r3] | LV tray + isolators + ECU 0.88 + BSPD 0.15 [bodywork r1 lv group]
+variant,mass_kg,CG_X,CG_Y,CG_Z,front_share,static ClA/CdA/CoP,capped,uncapped,FSG,t_accel,t_skid,t_AX,t_endu_lap
+(b) mass_r6p3e_r2 (rev B wing parts),315.99,896.3,4.0,320.4,0.4217,[7.0495 1.8339 0.3262],568.320,589.5060,401.0949,3.854,4.809,69.692,67.360
+(b) + r3 wing parts,315.99,896.3,4.0,320.4,0.4217,[7.0995 1.8187 0.3319],568.841,590.5574,401.8729,3.853,4.806,69.664,67.329
+(d) (b) + systems r3 rows, rev B wing parts,315.11,899.2,3.0,320.6,0.4199,[7.0495 1.8339 0.3262],569.076,590.8480,402.0867,3.850,4.806,69.654,67.324
+(d) + r3 wing parts [mass_r6p3e_r3],315.11,899.2,3.0,320.6,0.4199,[7.0995 1.8187 0.3319],569.632,591.9223,402.8870,3.849,4.803,69.623,67.294
+
+deltas (capped / uncapped / FSG): r3 rows alone (d)-(b) [0.7559 1.342 0.9918] | r3 wings on (b) [0.521 1.051 0.778] | r3 wings on (d) [0.5562 1.074 0.8004] | (d)+r3 - (b) [1.312 2.416 1.792] | (d)+r3 - car (c) [0.7805 1.3784 0.9876]

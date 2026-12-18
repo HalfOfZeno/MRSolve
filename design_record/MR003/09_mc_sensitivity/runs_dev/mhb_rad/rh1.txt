@@ -1,0 +1,24 @@
+car (b): [568.32 589.506 401.095] | wheel rate F 35.5 R 41.0 N/mm | spring-rate fields found: car.setup.springRateFront_Npmm, car.setup.springRateRear_Npmm
+
+baseline worst drops (mm): FW lowest (hFW0) 75.0 | floor front 58.1 | skid blocks [A X] 46.6 | floor rear fences 44.8 | frame DLa-DLb 44.9 | sump plate 44.7
+  floor-front worst case Combined braking + lateral (friction ellipse, 45 deg): corners FL 20.2 FR 55.7 RL -11.6 RR 20.2 -> heave 21.1, pitch 33.7, roll -33.7 mm
+
+combos: 540, floor / frame / sump legal: 115
+cheapest legal combos (front mult, rear mult, packer s_max, raise F, raise R | dynamic min per point):
+  [1.5 1 25 10 0 51 6.3 6.4 8.2 15.9 35.5]
+  [1.5 1 25 10 5 48.3 6 7.7 12.7 20.8 39.8]
+  [1.5 1.3 25 10 0 51.2 6.1 6.8 9.4 17.3 36.7]
+  [2 1 Inf 10 5 57.7 10.1 10 6.3 13.6 34.2]
+  [2 1 25 5 0 52.7 5.1 5.5 8.2 15.9 35.6]
+  [2 1.3 Inf 10 0 60.7 10.2 10 8.1 15.4 35.8]
+  [1.5 1 25 10 10 45.6 5.7 9 17.2 25.6 44]
+  [1.5 1.3 25 10 5 48.5 5.8 8.1 13.9 22.1 40.9]
+PICK 1 [1.5 1 25 10 0]: capped 566.289 (-2.031) uncapped 586.0091 (-3.497) FSG 398.4581 (-2.637) | times [3.849 4.819 69.771 67.497] | lowest legal FW static height 44.0 mm
+
+RH1 BEST (uncapped): [1.5 1 25 10 0], lowest legal FW static height 44.0 mm
+  FW 50 mm (legal): ClA 7.2907 CdA 1.8962 CoP 0.3619 | capped 570.379 uncapped 593.6337 FSG 404.3400 | times [3.86 4.798 69.52 67.226]
+  FW 60 mm (legal): ClA 7.2641 CdA 1.9010 CoP 0.3576 | capped 569.805 uncapped 592.3797 FSG 403.3798 | times [3.858 4.802 69.562 67.266]
+  FW 70 mm (legal): ClA 7.2096 CdA 1.8894 CoP 0.3496 | capped 568.949 uncapped 590.6622 FSG 402.0552 | times [3.855 4.808 69.621 67.325]
+  FW 80 mm (legal): ClA 7.1353 CdA 1.8654 CoP 0.3388 | capped 567.611 uncapped 588.3232 FSG 400.2441 | times [3.852 4.813 69.697 67.412]
+FW ClA x 1.352 at FW 50 mm (CoP 0.45): ClA 8.0275 CdA 2.3273 (+0.4500 vs unscaled) CoP 0.4311 | capped 0.450 uncapped 571.4693 FSG 604.5236 | vs car (b) 4.128799e+02 | times [3.149 15.018 11.785]
+FW ClA x 91.000 at FW 51 mm (CoP 0.45): ClA 46.0000 CdA 56.0000 (+57.0000 vs unscaled) CoP 56.0000 | capped 32.000 uncapped 52.0000 FSG 46.0000 | vs car (b) 759 69.097 66.854] | times 

@@ -1,0 +1,25 @@
+msBuild default == rack/cfloor true: 1
+D H30 rk1 cf1 fxX rkf81 ok 1 tube 28.863 hot 38 m1 30.383 m2 31.903 K 1071.8 pts1 -35.998 pts2 -37.928 | f0 v000 z6 b0.21 p3 
+D H30 rk1 cf1 fxX rkf80 ok 1 tube 28.645 hot 39 m1 30.205 m2 31.765 K  963.5 pts1 -36.472 pts2 -38.454 | f0 v000 z6 b0.21 p3 
+D H30 rk1 cf1 fxL rkf81 ok 1 tube 28.540 hot 39 m1 30.100 m2 31.660 K 1032.5 pts1 -35.846 pts2 -37.827 | f0 v000 z6 b0.24 p3 
+D H30 rk1 cf1 fxL rkf80 ok 1 tube 28.321 hot 40 m1 29.921 m2 31.521 K  938.8 pts1 -36.330 pts2 -38.362 | f0 v000 z6 b0.24 p3 
+D H30 rk1 cf1 fx0 rkf81 ok 1 tube 28.217 hot 38 m1 29.737 m2 31.257 K  859.3 pts1 -36.795 pts2 -38.725 | f0 v000 z6 b0.25 p3 
+D H30 rk1 cf1 fx0 rkf80 ok 1 tube 27.998 hot 40 m1 29.598 m2 31.198 K  819.0 pts1 -36.974 pts2 -39.006 | f0 v000 z6 b0.24 p3 
+D H30 rk1 cf0 fxX rkf81 ok 1 tube 28.863 hot 38 m1 30.383 m2 31.903 K 1071.8 pts1 -35.998 pts2 -37.928 | f0 v000 z6 b0.21 p3 
+D H30 rk1 cf0 fxX rkf80 ok 1 tube 28.645 hot 39 m1 30.205 m2 31.765 K  963.5 pts1 -36.472 pts2 -38.454 | f0 v000 z6 b0.21 p3 
+D H30 rk1 cf0 fxL rkf81 ok 1 tube 28.540 hot 39 m1 30.100 m2 31.660 K 1032.5 pts1 -35.846 pts2 -37.827 | f0 v000 z6 b0.24 p3 
+D H30 rk1 cf0 fxL rkf80 ok 1 tube 28.321 hot 40 m1 29.921 m2 31.521 K  938.8 pts1 -36.330 pts2 -38.362 | f0 v000 z6 b0.24 p3 
+D H30 rk1 cf0 fx0 rkf81 ok 1 tube 28.217 hot 38 m1 29.737 m2 31.257 K  859.3 pts1 -36.795 pts2 -38.725 | f0 v000 z6 b0.25 p3 
+D H30 rk1 cf0 fx0 rkf80 ok 1 tube 27.998 hot 40 m1 29.598 m2 31.198 K  819.0 pts1 -36.974 pts2 -39.006 | f0 v000 z6 b0.24 p3 
+D H30 rk0 cf1 fxX rkf81 ok 1 tube 28.707 hot 38 m1 30.227 m2 31.747 K 1056.2 pts1 -35.882 pts2 -37.813 | f0 v000 z6 b0.21 p3 
+MRQ ERROR: Error using msRemove (line 10)
+RK-F8: 0 rows
+
+Error in mrq_server (line 33)
+        mrqTxt = evalc('try, eval(mrqCode); catch mrqE, fprintf(''MRQ ERROR: %s\n'', getReport(mrqE, ''extended'', ''hyperlinks'', ''off'')); end');
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in run (line 100)
+evalin('caller', strcat(scriptStem, ';'));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[mrq n003: 59.6 s, finished 18-Nov-2026 18:02:03]

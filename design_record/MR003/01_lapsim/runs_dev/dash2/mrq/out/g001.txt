@@ -1,0 +1,250 @@
+demo car RB_r6p3b: frame 31.912 kg (r6.2 31.478), K 922.7 N m/deg (r6.2 777.2); car mass 310.58 kg | r63b.tubeKg 29.992 + 0.08 x 24 hot ends; K = r63b.R.K, front bosses pinned (engine out r63b.Rn.K 830.7)
+[Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('cbr600rr_torque_unrestricted', 'C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\cbr600rr_torque_unrestricted.m', 56)" style="font-weight:bold">cbr600rr_torque_unrestricted</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\cbr600rr_torque_unrestricted.m',56,0)">line 56</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('engine_torque_restricted', 'C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\engine_torque_restricted.m', 83)" style="font-weight:bold">engine_torque_restricted</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\engine_torque_restricted.m',83,0)">line 83</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('transientBuildModel', 'C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\transient\transientBuildModel.m', 138)" style="font-weight:bold">transientBuildModel</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\transient\transientBuildModel.m',138,0)">line 138</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('yawMomentDiagram', 'C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\transient\yawMomentDiagram.m', 36)" style="font-weight:bold">yawMomentDiagram</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\transient\yawMomentDiagram.m',36,0)">line 36</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('bestArbMMM>minAy', 'C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\bestArbMMM.m', 50)" style="font-weight:bold">bestArbMMM>minAy</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\bestArbMMM.m',50,0)">line 50</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('bestArbMMM>@(u)minAy(c,aF(1)+u(1)*diff(aF),aR(1)+u(2)*diff(aR),V,co)', 'C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\bestArbMMM.m', 19)" style="font-weight:bold">bestArbMMM>@(u)minAy(c,aF(1)+u(1)*diff(aF),aR(1)+u(2)*diff(aR),V,co)</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\bestArbMMM.m',19,0)">line 19</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('bestArbMMM>@(i)f(G(i,:))', 'C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\bestArbMMM.m', 30)" style="font-weight:bold">bestArbMMM>@(i)f(G(i,:))</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\bestArbMMM.m',30,0)">line 30</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('bestArbMMM', 'C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\bestArbMMM.m', 30)" style="font-weight:bold">bestArbMMM</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\bestArbMMM.m',30,0)">line 30</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('fsScoreCar>solveBranch', 'C:\Users\yoges\Documents\FSAE_SimSuite\scoring\fsScoreCar.m', 217)" style="font-weight:bold">fsScoreCar>solveBranch</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\scoring\fsScoreCar.m',217,0)">line 217</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('fsScoreCar', 'C:\Users\yoges\Documents\FSAE_SimSuite\scoring\fsScoreCar.m', 127)" style="font-weight:bold">fsScoreCar</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\scoring\fsScoreCar.m',127,0)">line 127</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('mrq_server', 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mrq\mrq_server.m', 33)" style="font-weight:bold">mrq_server</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mrq\mrq_server.m',33,0)">line 33</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('run', 'E:\MATLAB\R2026a\toolbox\matlab\lang\run.m', 100)" style="font-weight:bold">run</a> (<a href="matlab: opentoline('E:\MATLAB\R2026a\toolbox\matlab\lang\run.m',100,0)">line 100</a>)] 
+[Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('tireValidity', 'C:\Users\yoges\Documents\FSAE_SimSuite\tires\tireValidity.m', 25)" style="font-weight:bold">tireValidity</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\tires\tireValidity.m',25,0)">line 25</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('tireForces', 'C:\Users\yoges\Documents\FSAE_SimSuite\tires\tireForces.m', 33)" style="font-weight:bold">tireForces</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\tires\tireForces.m',33,0)">line 33</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('tire_peak_forces', 'C:\Users\yoges\Documents\FSAE_SimSuite\tires\tire_peak_forces.m', 35)" style="font-weight:bold">tire_peak_forces</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\tires\tire_peak_forces.m',35,0)">line 35</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('solve_ay_limit/feasible', 'C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\solve_ay_limit.m', 95)" style="font-weight:bold">solve_ay_limit/feasible</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\solve_ay_limit.m',95,0)">line 95</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('solve_ay_limit', 'C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\solve_ay_limit.m', 74)" style="font-weight:bold">solve_ay_limit</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\solve_ay_limit.m',74,0)">line 74</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('build_ggv', 'C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\build_ggv.m', 77)" style="font-weight:bold">build_ggv</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\build_ggv.m',77,0)">line 77</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('fsQssVehicle', 'C:\Users\yoges\Documents\FSAE_SimSuite\scoring\private\fsQssVehicle.m', 11)" style="font-weight:bold">fsQssVehicle</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\scoring\private\fsQssVehicle.m',11,0)">line 11</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('fsEventTimesQSS', 'C:\Users\yoges\Documents\FSAE_SimSuite\scoring\private\fsEventTimesQSS.m', 20)" style="font-weight:bold">fsEventTimesQSS</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\scoring\private\fsEventTimesQSS.m',20,0)">line 20</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('fsScoreCar>solveBranch', 'C:\Users\yoges\Documents\FSAE_SimSuite\scoring\fsScoreCar.m', 220)" style="font-weight:bold">fsScoreCar>solveBranch</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\scoring\fsScoreCar.m',220,0)">line 220</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('fsScoreCar', 'C:\Users\yoges\Documents\FSAE_SimSuite\scoring\fsScoreCar.m', 127)" style="font-weight:bold">fsScoreCar</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\scoring\fsScoreCar.m',127,0)">line 127</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('mrq_server', 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mrq\mrq_server.m', 33)" style="font-weight:bold">mrq_server</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mrq\mrq_server.m',33,0)">line 33</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('run', 'E:\MATLAB\R2026a\toolbox\matlab\lang\run.m', 100)" style="font-weight:bold">run</a> (<a href="matlab: opentoline('E:\MATLAB\R2026a\toolbox\matlab\lang\run.m',100,0)">line 100</a>)] 
+revA: capped 574.957 uncapped 604.686 stretch 412.627 times [3.814 4.783 69.149 66.953] bars [700 125] (134 s)
+  22 laps, largest difference to the scored times 0 s
+  revA: 22 events written; xy sources: track x / y
+RB: capped 575.000 uncapped 605.761 stretch 413.502 times [3.823 4.777 69.092 66.916] bars [700 125] (112 s)
+  22 laps, largest difference to the scored times 0 s
+  RB: 22 events written; xy sources: track x / y
+RB_r6p3b: capped 575.000 uncapped 605.794 stretch 413.571 times [3.824 4.779 69.095 66.895] bars [700 125] (195 s)
+  RB_r6p3b is a NEW score (no record to reproduce)
+  22 laps, largest difference to the scored times 0 s
+  RB_r6p3b: 22 events written; xy sources: track x / y
+MR003A_traces_dash.mat 3.5 MB; csv files 72
+A frame basis: revA, RB: r6.2 mass and K (31.48 kg, K 777); RB_r6p3b: 31.91 kg, K 922.7 (r63b.tubeKg 29.992 + 0.08 x 24 hot ends; K = r63b.R.K, front bosses pinned (engine out r63b.Rn.K 830.7))
+A revA: capped 574.957 | uncapped 604.686 | FSG stretch 412.627 | times [3.814 4.783 69.149 66.953] | per event capped [75 75 100 324.96] uncapped [75.92 97.66 104.44 326.66] | bars [700 125] | 22 laps
+A RB: capped 575.000 | uncapped 605.761 | FSG stretch 413.502 | times [3.823 4.777 69.092 66.916] | per event capped [75 75 100 325] uncapped [75.41 98.22 104.82 327.3] | bars [700 125] | 22 laps
+A RB_r6p3b: capped 575.000 | uncapped 605.794 | FSG stretch 413.571 | times [3.824 4.779 69.095 66.895] | per event capped [75 75 100 325] uncapped [75.35 97.98 104.8 327.67] | bars [700 125] | 22 laps
+B which: MRSolve C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash2\code\MRSolve.m | stageViews C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash2\code\stageViews.m | pageLap C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash2\code\pageLap.m | stageFrameStructure C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash2\code\stageFrameStructure.m | importStages C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash2\code\importStages.m
+B IMPLEMENTED: Runs Car Corners Mass Aero IntakeExhaust Lap Structure Robustness Export | views: score monteCarlo layoutMass sensitivities aeroPackage intakeExhaust frameStructure cornersPack cadPackage lapTraces designRecords
+B rule V pageLap            file / solver calls: 0
+B rule V pageCar            file / solver calls: 0
+B rule V viewLapTraces      file / solver calls: 0
+B rule V viewDesignRecords  file / solver calls: 0
+Running test_import_stages
+...
+Done test_import_stages
+__________
+
+B test_import_stages: passed 3 failed 0 incomplete 0
+Running test_page_lap_telemetry
+....
+Done test_page_lap_telemetry
+__________
+
+B test_page_lap_telemetry: passed 4 failed 0 incomplete 0
+Running test_page_car
+....
+Done test_page_car
+__________
+
+B test_page_car: passed 4 failed 0 incomplete 0
+Running test_page_structure
+........
+Done test_page_structure
+__________
+
+B test_page_structure: passed 8 failed 0 incomplete 0
+Running test_page_corners
+.....
+Done test_page_corners
+__________
+
+B test_page_corners: passed 5 failed 0 incomplete 0
+Running test_page_export
+.....
+Done test_page_export
+__________
+
+B test_page_export: passed 5 failed 0 incomplete 0
+D rev H: 22 capsules
+E attempt 1: RUN 20261120T100531_6178e2 status done
+  layoutMass     cached     | IMPORT of the layoutMass output of run 20261116T223158_9ca398 (spec MR002G, stage gateFailed); that run's own gate: FAIL: 3 frame-rule / packaging row(s) fail with the build tolerance; half shafts inside the CV limits
+       warning: the imported layout run 20261116T223158_9ca398 failed its own gate: 3 frame-rule / packaging row(s) fail with the build tolerance; half shafts inside the CV limits
+  score          done       | IMPORT of the fsScoreCar result of car RB_r6p3b (aero rev B RB, frame r6.3b (31.91 kg, K 923): NEW score): 575.00 capped / 605.794 uncapped, stretch 413.571; times [3.824 4.779 69.095 66.895]; bars [700 125]
+       warning: Efficiency not scored: EFmin not supplied (opts.efficiencyFile): Efficiency (D 9.4) is not scored.
+       warning: bound-active score (D4): front bar 700 N m/deg sits on its box bound [0 700]
+  aeroPackage    done       | no gate
+  intakeExhaust  done       | tightest frame margin +2.1 mm (EXH R2 muffler 125x300 to PM_R-PT_R); intake inside the surface envelope: 1; lowest intake part Z 523 mm
+  frameStructure done       | frame r6.3b (issued 20 Nov 2026) imported: 113 elements, 14 load cases; sizing record: 0 failing members, worst utilG 0.918, K 923 / 831 N m/deg (engine in / out)
+  cornersPack    done       | corners imported: front F04G: feasible 1 on 153 rows (worst 5e-09, (a) axle to tube BX-PU); rear R05B: feasible 1 on 209 rows (worst 7e-08, (a) axle to tube PB-PM)
+  cadPackage     done       | CAD package: 22 files, 1.0 MB; index 0_README_index.md; 24 flag items; 21 of 21 compared files equal their working copy
+  lapTraces      done       | IMPORT of 22 laps of car RB_r6p3b (aero rev B RB, frame r6.3b (31.91 kg, K 923): NEW score): 22 laps; largest difference to the scored lap times 0 s
+  designRecords  done       | 14 design records imported word for word: 35 tables, 185 list items
+Running test_app_design_page
+
+================================================================================
+test_app_design_page/testDesignPage was filtered.
+    Test Diagnostic: no frame model in the design folder (reports/ untracked; page retires at M5)
+================================================================================
+.
+Done test_app_design_page
+__________
+
+Running test_app_shell
+..
+Done test_app_shell
+__________
+
+Running test_app_smoke
+
+================================================================================
+test_app_smoke/testBuildAndDrivePages was filtered.
+    Test Diagnostic: needs an interactive desktop
+================================================================================
+.
+Done test_app_smoke
+__________
+
+Running test_page_mass
+...
+Done test_page_mass
+__________
+
+Running test_runstore
+.......
+Done test_runstore
+__________
+
+Running test_viz_ranked
+.....[Warning: ep.redline_rpm (15500) exceeds the dyno curve's max RPM (14400): the top of the operating range this simulation actually uses is a CLAMPED extrapolation, not
+measured data (this warning fires once per MATLAB session).] 
+[> In cbr600rr_torque_unrestricted (line 68)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In rankingStudy (line 52)
+In test_viz_ranked>testRankingStudyTinyBudget (line 91)]
+Roll-stiffness split, LLTD front   optimum   0.6500    24.28 points at stake (24.28 with LLTD fixed)
+Roll gradient (deg/g)              optimum   0.6000    12.69 points at stake (12.69 with LLTD fixed)
+Roll camber coefficient, front     optimum   0.3000     9.16 points at stake (9.16 with LLTD fixed)
+Roll camber coefficient, rear      optimum   0.3000    16.21 points at stake (16.21 with LLTD fixed)
+Roll centre height, front (m)      optimum   0.0000     1.00 points at stake (1.00 with LLTD fixed)
+Roll centre height, rear (m)       optimum   0.0100     0.01 points at stake (0.01 with LLTD fixed)
+Ranking saved to C:\Users\yoges\AppData\Local\Temp\tp4c34aed4_3b0a_4669_b849_3600c63259af.mat (52 s)
+                  <strong>Quantity</strong>                             <strong>LTSField</strong>               <strong>Optimum</strong>    <strong>PointsAtStake</strong>    <strong>Skidpad</strong>     <strong>Autocross</strong>    <strong>Endurance</strong>    <strong>PointsAtStakeFixedLLTD</strong>
+    <strong>____________________________________</strong>    <strong>______________________________</strong>    <strong>_______</strong>    <strong>_____________</strong>    <strong>________</strong>    <strong>_________</strong>    <strong>_________</strong>    <strong>______________________</strong>
+    {'Roll-stiffness split, LLTD front'}    {'LLTD_front'                }     0.65           24.284        6.5812       5.5497      12.153              24.284       
+    {'Roll camber coefficient, rear'   }    {'roll_camber_coeff_rear'    }      0.3           16.212        4.6304       3.5789      8.0032              16.212       
+    {'Roll gradient (deg/g)'           }    {'roll_gradient_deg_per_g'   }      0.6           12.686        3.5458       2.8433      6.2967              12.686       
+    {'Roll camber coefficient, front'  }    {'roll_camber_coeff_front'   }      0.3           9.1594        2.6656        2.084      4.4098              9.1594       
+    {'Roll centre height, front (m)'   }    {'roll_center_height_front_m'}        0           1.0037       0.40044      0.26842     0.33485              1.0037       
+    {'Roll centre height, rear (m)'    }    {'roll_center_height_rear_m' }     0.01        0.0074085      -0.11745    -0.046942      0.1718           0.0074085       
+.
+Done test_viz_ranked
+__________
+
+Running test_viz_readonly
+test_viz_readonly (legacy, migrating by milestone): app/MRSolveLegacyApp.m: build_ggv, build_vehicle, carDerive, carGlobalSensitivity, carSensitivity, carSweep2D, checkFrameRules, checkRules, fopen, frameFatigueSpectrum, frameTorsionFE, fsEfficiency2027, fsScore2027, kerbStrikeLoads, load, massProperties, monteCarloTracks, optimizeCar, optimizeCorner, optimizeDriveline, optimizeFrameMembers, optimizeSetup, packagingEnvelopes, readtable, runAllEvents, runEvent, save, stabilitySuite, suspensionStructure, unsprungModel, weldabilityCheck, writetable | viz/animateCarSweep.m: runLateralGSweep | viz/app/vizAeroBalance.m: aero_converged, aero_forces, build_vehicle, carDerive | viz/app/vizCarScene.m: runLateralGSweep | viz/app/vizCornerScene.m: solveBellcrank, solveCornerPose | viz/app/vizGGVSurface.m: build_ggv | viz/app/vizMassLayout.m: massProperties | viz/app/vizPackaging.m: frameTorsionFE | viz/app/vizPowertrain.m: aero_forces, wheel_force_at_speed | viz/app/vizRanking.m: load | viz/app/vizRuleMargins.m: checkFrameRules | viz/app/vizSteerSweep.m: computeAckermannSweep | viz/app/vizTires.m: tireForces, tire_peak_forces | viz/app/vizWeldFlags.m: frameTorsionFE, weldabilityCheck | viz/cad/animateEvent.m: build_ggv, build_vehicle, carDerive, maneuverSim, maneuverSlalom, maneuverStepSteer, maneuverTrailBrake, transientLapSim | viz/cad/cadKinematicSweep.m: carDerive | viz/cad/cadModel.m: carDerive, solveCornerPose | viz/cad/poseCar.m: solveBellcrank, solveCornerPose
+.
+Done test_viz_readonly
+__________
+
+Failure Summary:
+
+     Name                                   Failed  Incomplete  Reason(s)
+    ====================================================================================
+     test_app_design_page/testDesignPage                X       Filtered by assumption.
+    ------------------------------------------------------------------------------------
+     test_app_smoke/testBuildAndDrivePages              X       Filtered by assumption.
+F tests/app (C2 first; 20 tests of the 4 superseded files left to B): passed 19 failed 0 incomplete 2 of 21 (308 s)
+  incomplete test_app_design_page/testDesignPage
+  incomplete test_app_smoke/testBuildAndDrivePages
+G banner: 20261120T100531_6178e2  |  MR003A import2  |  done  |  ctx FS2027_ctx_v2c (34b74990)  |  qss, imported: 575.0 capped / 605.8 uncapped  |  code had uncommitted changes
+G Runs           status "" | axes with content 0 of 0 | tables with rows 3 of 3 | note "Run 20261120T100531_6178e2: done, 9 of 9 selected stages finished."
+G Car            status "" | axes with content 0 of 0 | tables with rows 3 of 3 | note "MR003A | 14 design records, word for word from their files | 35 tables, 185 list items"
+G Corners        status "" | axes with content 3 of 3 | tables with rows 9 of 9 | note "MR003A | corners F04G + R05B | motion ratio 0.900 front / 0.968 rear | progression 1.050 / 1.050 | usable travel 52.1 / 51.3 mm"
+G Mass           status "" | axes with content 1 of 1 | tables with rows 5 of 5 | note "MR002G | optimize | 3 rule / packaging rows fail with tolerance (1 as drawn) | half shaft up to 10.4 deg (limit 11) OK"
+G Aero           status "" | axes with content 4 of 4 | tables with rows 1 of 1 | note "MR003A | 93 maps, runs/_dev/aero_revA/aero_map_MR003_revA_index.csv | lowOrder_isolatedElement_CFDequivalent | undertray is a PLACEHOLDER constant"
+G IntakeExhaust  status "" | axes with content 3 of 3 | tables with rows 1 of 1 | note "MR003A | capsules runs/_dev/dash2/mr003a_ie_revH_inputs.mat | plenum runs/_dev/frame2/ie_revG_plenum.mat | frame C:/Users/yoges/OneDrive/FSAE_2026/ReferenceComponents/_claude_view/MR003_SW_macros/MR003_frame_r6p3b_skeleton.csv"
+G Lap            status "" | axes with content 6 of 6 | tables with rows 2 of 2 | note "MR003A | qss, imported | ctx FS2027_ctx_v2c | Tmin FSAA26-CV | perCourse; imported from runs/_dev/dash2/lap/MR003A_traces_dash.mat (car RB_r6p3b)"
+G Structure      status "" | axes with content 6 of 7 | tables with rows 10 of 11 | note "MR003A | frame r6.3b (issued 20 Nov 2026) | 113 elements | tubes 29.99 kg | K 923 / 831 N m/deg (engine in / out) | 7 open flags"
+G Robustness     status "" | axes with content 0 of 4 | tables with rows 0 of 1 | note "Stage monteCarlo: unknown-stage in run 20261120T100531_6178e2 (evaluate solveline)."
+G Export         status "" | axes with content 1 of 1 | tables with rows 6 of 6 | note "MR003A | 22 files, 1.0 MB in C:/Users/yoges/OneDrive/FSAE_2026/ReferenceComponents/_claude_view/MR003_CAD_package | 16 numbered flags | 21 of 21 compared files equal their working copy"
+G Lap telemetry: "MR003A | car RB_r6p3b | 22 laps from runs/_dev/dash2/lap/MR003A_traces_dash.mat | 22 laps; largest difference to the scored lap times 0 s" | laps 22 | map 2 speed 1 gear 1 gg 1 children
+         <strong>event</strong>          <strong>time_s</strong>    <strong>Tmin_s</strong>    <strong>capped</strong>    <strong>uncapped</strong>    <strong>Pmax</strong>    <strong>stretchCapped</strong>
+    <strong>________________</strong>    <strong>______</strong>    <strong>______</strong>    <strong>______</strong>    <strong>________</strong>    <strong>____</strong>    <strong>_____________</strong>
+    {'Acceleration'}    3.8245    3.831       75       75.348      75        33.424    
+    {'Skidpad'     }    4.7791    5.044       75       97.983      75        44.313    
+    {'Autocross'   }    69.095      NaN      100        104.8     100        97.746    
+    {'Endurance'   }    66.895      NaN      325       327.67     325        238.09    
+    {'Total'       }       NaN      NaN      575       605.79     575        413.57    
+                                             <strong>topic</strong>                                                            <strong>file</strong>                   <strong>tables</strong>    <strong>items</strong>
+    <strong>________________________________________________________________________________________</strong>    <strong>_________________________________</strong>    <strong>______</strong>    <strong>_____</strong>
+    {'frame r6.3b: tabs, engine mounts, front actuation, light-weighting'                  }    {'MR003_r6p3b_tasks_r0.md'      }      4        32  
+    {'frame r6.3b: light-weighting study'                                                  }    {'MR003_r6p3b_light_study_r0.md'}      2         3  
+    {'frame r6.3b: issued FE members (U static / buckling, max of pinned and rigid bosses)'}    {'r6p3b_final_fe_members.csv'   }      1         0  
+    {'frame r6.3b: overstressed member ends (gusset rows)'                                 }    {'r6p3b_final_hot_ends.csv'     }      1         0  
+    {'tabs r6.3b'                                                                          }    {'tabs.md'                      }      1         3  
+    {'aero rev B'                                                                          }    {'MR003_aero_revB_status.md'    }      5        12  
+    {'intake / exhaust rev H'                                                              }    {'MR003_ie_revH_status.md'      }      8        19  
+    {'cockpit: footwell and template'                                                      }    {'MR003_cockpit_template_r0.md' }      4        22  
+    {'cockpit: footwell keep-out'                                                          }    {'MR003_footwell_keepout.csv'   }      1         0  
+    {'cockpit: steering column route'                                                      }    {'MR003_column_route_r0.csv'    }      1         0  
+    {'corners CAD'                                                                         }    {'MR003_corners_cad_r0.md'      }      4        75  
+    {'corners CAD parts list'                                                              }    {'MR003_corners_parts_list.csv' }      1         0  
+    {'more parts CAD (drivetrain, attenuator, intake / exhaust, aero)'                     }    {'MR003_more_parts_cad_r0.md'   }      1        19  
+    {'more parts list'                                                                     }    {'MR003_more_parts_list_r0.csv' }      1         0  
+H launch status 0 
+H command: start "MRSolve demo MR003A" matlab -nosplash -r "cd('C:\Users\yoges\Documents\FSAE_SimSuite'); setup; addpath('C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash2\code', '-begin'); app = MRSolve([], '20261120T100531_6178e2');"
+ M app/MRSolve.m
+ M solveline/solvelineStages.m
+ M solveline/stageViews.m
+?? app/pages/pageAero.m
+?? app/pages/pageCorners.m
+?? app/pages/pageExport.m
+?? app/pages/pageIntakeExhaust.m
+?? app/pages/pageStructure.m
+?? solveline/importStages.m
+?? solveline/slMdRead.m
+?? solveline/slSkeletonRead.m
+?? solveline/stages/stageAeroPackage.m
+?? solveline/stages/stageCadPackage.m
+?? solveline/stages/stageCornersPack.m
+?? solveline/stages/stageFrameStructure.m
+?? solveline/stages/stageImportLayoutMass.m
+?? solveline/stages/stageImportScore.m
+?? solveline/stages/stageIntakeExhaust.m
+?? solveline/views/viewAeroPackage.m
+?? solveline/views/viewCadPackage.m
+?? solveline/views/viewCornersPack.m
+?? solveline/views/viewFrameStructure.m
+?? solveline/views/viewIntakeExhaust.m
+?? tests/app/appPagesFixture.m
+?? tests/app/test_import_stages.m
+?? tests/app/test_page_corners.m
+?? tests/app/test_page_export.m
+?? tests/app/test_page_structure.m
+
+ app/MRSolve.m               | 8 ++++----
+ solveline/solvelineStages.m | 4 +++-
+ solveline/stageViews.m      | 7 ++++++-
+ 3 files changed, 13 insertions(+), 6 deletions(-)
+
+GO ok 1 | 
+
+[mrq g001: 1132.9 s, finished 20-Nov-2026 14:12:56]

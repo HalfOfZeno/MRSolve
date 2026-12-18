@@ -1,0 +1,18 @@
+car (d) [569.632 591.922 402.887] | wheel rate F 35.5 R 41.0 N/mm | corner loads: r6.3e ggv lap-sim peak cases (car (b) mass basis, -0.9 kg not re-run)
+  clearance base (FW 90)   (front x1.0, rear x1.0, front packer Inf, raise F 0 R 0; FW static 90): dynamic min FW lowest 15.0 | floor front -23.8 | skid blocks [A X] -14.6 | floor rear fences -0.8 | frame DLa-DLb 7.9 | sump plate 25.8 mm (T 2.2.1 needs > 0; 5 mm margin used)
+  clearance RH1 (FW 50)    (front x1.5, rear x1.0, front packer 25, raise F 10 R 0; FW static 50): dynamic min FW lowest 11.0 | floor front 6.3 | skid blocks [A X] 4.5 | floor rear fences 1.3 | frame DLa-DLb 8.6 | sump plate 29.1 mm (T 2.2.1 needs > 0; 5 mm margin used)
+  clearance RH1 no packer  (front x1.5, rear x1.0, front packer Inf, raise F 10 R 0; FW static 50): dynamic min FW lowest 11.0 | floor front 2.6 | skid blocks [A X] 3.8 | floor rear fences 1.3 | frame DLa-DLb 8.6 | sump plate 29.1 mm (T 2.2.1 needs > 0; 5 mm margin used)
+
+variant | static ClA/CdA/CoP (map at 35/45, before the +10 shift) | capped uncapped FSG | vs car (d) | times accel skid AX endu-lap
+car (d) base | [7.0995 1.8187 0.3319] | [569.632 591.922 402.887] | - | [3.849 4.803 69.623 67.294]
+(1) RH1, FW 90, packer clearance-model only | [7.0995 1.8187 0.3319] | [568.07 588.804 400.557] | [-1.561 -3.118 -2.331] | [3.844 4.814 69.692 67.409]
+(2) RH1, FW 50, packer clearance-model only | [7.3581 1.8863 0.3696] | [572.344 597.725 407.484] | [2.712 5.802 4.597] | [3.856 4.792 69.388 67.089]
+(3) RH1, FW 50, FW ClA x1.315 (CoP 0.45), packer clearance-model only | [8.0353 2.2643 0.45] | [571.946 606.744 414.508] | [2.315 14.822 11.621] | [3.889 4.756 69.042 66.796]
+(3b) RH1, FW 50, FW ClA x1.315, packer clearance-model only | [8.0349 2.264 0.45] | [571.948 606.743 414.507] | [2.316 14.821 11.62] | [3.889 4.756 69.042 66.796]
+
+shadow heave_travel -> C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\rad\packer\heave_travel.m
+  shadow, packer OFF (identity check) (2) RH1, FW 50: [572.344 597.725 407.484] (tracked [572.344 597.725 407.484])
+  (2) RH1, FW 50 + front packer 25 mm (x5) IN the qss: [572.344 597.725 407.484] | vs car (d) [2.712 5.802 4.597] | vs no packer [0 0 0] | times [3.856 4.792 69.388 67.089]
+  (3) RH1, FW 50, FW ClA x1.315 (CoP 0.45) + front packer 25 mm (x5) IN the qss: [571.946 606.744 414.508] | vs car (d) [2.315 14.822 11.621] | vs no packer [0 0 0] | times [3.889 4.756 69.042 66.796]
+  (1) RH1, FW 90 + front packer 25 mm (x5) IN the qss: [568.07 588.804 400.557] | vs car (d) [-1.561 -3.118 -2.331] | vs no packer [0 0 0] | times [3.844 4.814 69.692 67.409]
+restored heave_travel -> C:\Users\yoges\Documents\FSAE_SimSuite\tires\heave_travel.m

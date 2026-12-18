@@ -1,0 +1,33 @@
+STRIP top EC-FH       L 183: Nc 3873 N [Bump 3.0 g vertical , design] Nt 3257; Pcr 28739 -> buckling util 0.27; axial util 0.035; secant 94 / 437 MPa
+STRIP diagonal FH-EL  L 243: Nc 4183 N [Max traction (lap si, ggv] Nt 3552; Pcr 16358 -> buckling util 0.51; axial util 0.049; secant 115 / 335 MPa
+STRIP bottom EL-FL    L 245: Nc 5807 N [Max traction (lap si, ggv] Nt 832; Pcr 16160 -> buckling util 0.72; axial util 0.068; secant 182 / 335 MPa
+JOINT left upper  arm 4.0: rec V 1324 (FE 1324) M 5.3 Nm (no-gap 27.22); rare V 3498 M 14.0 Nm (no-gap 10.30, heel-toe 30.70); Fy 192; spacer stress 75 MPa
+JOINT left lower  arm 13.6: rec V 8909 (FE 7870) M 121.2 Nm (no-gap 1.19); rare V 4065 M 55.3 Nm (no-gap 2.61, heel-toe 7.77); Fy 157; spacer stress 126 MPa
+JOINT right upper arm 48.9: rec V 369 (FE 369) M 18.0 Nm (no-gap 7.99); rare V 3778 M 184.7 Nm (no-gap 0.78, heel-toe 2.33); Fy 861; spacer stress 156 MPa
+JOINT right lower arm 57.3: rec V 1973 (FE 1973) M 113.1 Nm (no-gap 1.27); rare V 4095 M 234.7 Nm (no-gap 0.61, heel-toe 1.83); Fy 1018; spacer stress 179 MPa
+FRAME BOLT FH: rec 4948 N [Max traction (lap ], rare 3808 N; Fy 492
+FRAME BOLT FL: rec 5807 N [Max traction (lap ], rare 2383 N; Fy 511
+FT-R: landing stub [1178.3 -195.7 409.4] strut [1206.8 -195.7 345.1] | area 3932 mass 0.302 | corridor radius margin (r 11) stub 1.1 strut 3.3 | engine: tab gap 4.0 stub 59.6 strut 28.0 | lengths 118 118
+   joint: M_perp rec 188 [Combined braking +] rare 265 [Curb strike 3.0 g ]; no-gap 96 heel-toe 272; My rec 41 rare 69 vs friction 36; V rec 2300 rare 952 vs slip 4131; Fy 1899
+   tab t 10: to stub util 0.85 (202 MPa) [Max braking (lap s, ggv]; to strut 0.32 (76); weld stub 0.73 (193 MPa) [Curb strike 3.0 g ], strut 0.50 (133) [Curb strike 3.0 g ]
+FT-L: landing stub [1239.1 193.3 402.4] strut [1211.2 193.3 351] | area 3962 mass 0.304 | corridor radius margin (r 11) stub 1.5 strut 3.3 | engine: tab gap 4.5 stub 18.1 strut 33.9 | lengths 114 122
+   joint: M_perp rec 221 [Combined braking +] rare 245 [Curb strike 3.0 g ]; no-gap 110 heel-toe 328; My rec 40 rare 63 vs friction 42; V rec 2086 rare 1052 vs slip 4131; Fy 1796
+   tab t 10: to stub util 0.96 (227 MPa) [Max braking (lap s, ggv]; to strut 0.39 (91); weld stub 0.72 (147 MPa) [Combined braking +], strut 0.52 (105) [Combined braking +]
+CLR CP-L plate    Y    75.9..   83.9:    0.3   15.9   26.9   23.9   34.4  141.8
+CLR CP-R plate    Y  -126.0.. -118.0:   13.5   35.1  228.8  225.8   34.3  140.8
+CLR ECC-L flange  Y    83.9..   88.9:   46.0   10.9   21.9   68.6   21.9  133.9
+CLR ECC-R flange  Y  -131.0.. -126.0:   73.5   30.1  236.8  244.2   21.9  132.9
+CLR spacer R upper engine 17.9 mm
+CLR spacer R lower engine 3.5 mm
+CLR spacer L lower engine 4.2 mm
+   1.0e+03 *
+
+    1.7260    0.0763    0.0179    0.0049
+    1.7218    0.4150    0.0136    0.0083
+    1.7276    0.0726    0.0156    0.0106
+    1.7218    0.4179    0.0143    0.0075
+
+   75.8000  -73.2000
+
+
+[mrq p011: 5.4 s, finished 19-Nov-2026 11:39:23]

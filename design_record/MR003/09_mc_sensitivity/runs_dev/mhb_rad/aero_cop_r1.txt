@@ -1,0 +1,38 @@
+item-6 r1 car: 316.35 kg, front share 0.4229, hFW0 90.0, static ClA 7.0495 CdA 1.8339 CoP 0.3262 | capped 568.371 uncapped 589.6029 FSG 401.1982
+  CoP -0.04 (0.286): capped 566.729 uncapped 586.4543 FSG 398.8262
+  CoP +0.04 (0.366): capped 569.328 uncapped 591.9642 FSG 402.9650
+  CoP +0.08 (0.406): capped 570.459 uncapped 594.5223 FSG 404.8945
+  CoP +0.12 (0.446): capped 570.483 uncapped 595.5926 FSG 405.6383
+optimum CoP shift: capped +0.128 uncapped +0.204 FSG +0.197 -> target CoP 0.530 (uncapped; front share 0.4229)
+wheel rates F 35.5 R 41.0 N/mm, tyre 135.0 N/mm (car.tires.verticalRate_Npmm) -> effective F 28.1 R 31.5 N/mm; L 1550 mm
+  worst dynamic drop at FW lowest (front-most, X -839)      75.0 mm in Combined braking + lateral (friction ellipse, 45 deg), side 2 (dF 55.7 dR 20.2 mm)
+  worst dynamic drop at floor front (Z 34.3, X -101.5)      58.1 mm in Combined braking + lateral (friction ellipse, 45 deg), side 2 (dF 55.7 dR 20.2 mm)
+  worst dynamic drop at floor rear fences (Z 44.0, X 1400)  44.8 mm in Max lateral (lap sim peak, left turn), side 2 (dF 42.7 dR 45.0 mm)
+  floor: front dynamic -23.8 mm, rear -0.8 mm (static 34.3 / 44.0, T 2.2.1 static 30)
+
+FW height grid:
+hFW0_mm,static_CoP,FW_dynamic_min_mm,legal
+35.0,0.3409,-40.0,0
+37.5,0.3453,-37.5,0
+40.0,0.3497,-35.0,0
+42.5,0.3541,-32.5,0
+45.0,0.3584,-30.0,0
+47.5,0.3623,-27.5,0
+50.0,0.3619,-25.0,0
+52.5,0.3613,-22.5,0
+55.0,0.3603,-20.0,0
+57.5,0.3591,-17.5,0
+60.0,0.3576,-15.0,0
+70.0,0.3496,-5.0,0
+80.0,0.3388,5.0,1
+90.0,0.3262,15.0,1
+(a) FW static height  35.0 mm (NOT legal): ClA 7.1285 CdA 1.7906 CoP 0.3409 | capped 570.106 (+1.734) uncapped 592.9903 (+3.387) FSG 403.8591 (+2.661) | times [3.86 4.802 69.552 67.232]
+(a) FW static height  40.0 mm (NOT legal): ClA 7.1949 CdA 1.8303 CoP 0.3497 | capped 570.547 (+2.176) uncapped 594.0500 (+4.447) FSG 404.6676 (+3.469) | times [3.862 4.798 69.518 67.197]
+(a) FW static height  45.0 mm (NOT legal): ClA 7.2613 CdA 1.8718 CoP 0.3584 | capped 570.896 (+2.525) uncapped 595.0293 (+5.426) FSG 405.4090 (+4.211) | times [3.864 4.795 69.489 67.164]
+(a) FW static height  50.0 mm (NOT legal): ClA 7.2907 CdA 1.8962 CoP 0.3619 | capped 570.899 (+2.528) uncapped 595.2073 (+5.604) FSG 405.5363 (+4.338) | times [3.865 4.793 69.486 67.159]
+(a) FW static height  55.0 mm (NOT legal): ClA 7.2814 CdA 1.9009 CoP 0.3603 | capped 570.670 (+2.298) uncapped 594.7371 (+5.134) FSG 405.1720 (+3.974) | times [3.865 4.794 69.502 67.175]
+(a) FW static height  60.0 mm (NOT legal): ClA 7.2641 CdA 1.9010 CoP 0.3576 | capped 570.389 (+2.018) uncapped 594.1375 (+4.535) FSG 404.7055 (+3.507) | times [3.864 4.795 69.523 67.196]
+(a) FW static height  80.0 mm (legal): ClA 7.1353 CdA 1.8654 CoP 0.3388 | capped 568.923 (+0.551) uncapped 591.0828 (+1.480) FSG 402.3367 (+1.139) | times [3.86 4.804 69.63 67.303]
+BEST LEGAL setup-only (uncapped): FW height 80.0 mm
+(b) FW ClA x 1.921 at FW height 80.0 mm: ClA 8.9211 CdA 3.1715 CoP 0.5302 | capped 564.017 (-4.354) uncapped 597.5479 (+7.945) FSG 407.3737 (+6.176) | times [3.975 4.722 69.285 67.159]
+(b) FW ClA x 2.023 at FW height 90.0 mm: ClA 8.9451 CdA 3.2449 CoP 0.5302 | capped 562.752 (-5.619) uncapped 595.9919 (+6.389) FSG 406.2405 (+5.042) | times [3.987 4.722 69.317 67.206]

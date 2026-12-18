@@ -1,0 +1,192 @@
+queue mhb: stopped 20-Nov-2026 19:50:35 pid 15332 done 2
+queue dash2: stopped 20-Nov-2026 16:14:27 pid 39280 done 1
+queue mrq: stopped 20-Nov-2026 08:55:08 pid 34752 done 4
+installed 14 files, replaced 0 (backup C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\body\backup_20261121T020025)
+which aeroFloor: C:\Users\yoges\Documents\FSAE_SimSuite\aero\aeroFloor.m
+Running test_aeroMapFamily
+...[Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).] 
+[> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In test_aeroMapFamily>testFlatValuedMapMatchesTheConstants (line 78)]
+[Warning: ep.redline_rpm (15300) exceeds the dyno curve's max RPM (14400): the top of the operating range this simulation actually uses is a CLAMPED extrapolation, not
+measured data (this warning fires once per MATLAB session).] 
+[> In cbr600rr_torque_unrestricted (line 68)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In test_aeroMapFamily>testFlatValuedMapMatchesTheConstants (line 78)]
+......
+Done test_aeroMapFamily
+__________
+
+Running test_aero_body_floor_cooling
+..........
+Done test_aero_body_floor_cooling
+__________
+
+tests/aero: 19 passed, 0 failed, 0 incomplete
+Running test_fsScoreCar
+[Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.] 
+[> In tireValidity (line 25)
+In tireForces (line 33)
+In tire_peak_forces (line 35)
+In solve_ay_limit (line 70)
+In build_ggv (line 77)
+In fsQssVehicle (line 11)
+In fsEventTimesQSS (line 20)
+In fsScoreCar>solveBranch (line 220)
+In fsScoreCar (line 120)
+In test_fsScoreCar>setupOnce (line 23)]
+STEP1 legacy: 368.266106 pts (baseline 368.266106, diff 0), per event [33.413367 53.133085 77.037107 204.68255] (diff [0 0 0 0]), bars [700 500], branch coarse, 187 s
+STEP1 legacy times [3.824796785 4.62486432 64.66852513 67.97842129] (diff [0 0 0 0]); bit-for-bit points/times/bars: 1/1/1
+.......STEP1 qss: 373.261009 pts, per event [33.413367 54.503351 77.526095 207.8182], bars [700 0], 21 s (legacy coarse 368.266106, fine 349.615758)
+STEP2 qss diff in MMM 373.261009 pts vs free-rolling 368.266106 (bars [700 0] vs [700 500])
+... .
+Done test_fsScoreCar
+__________
+
+Running test_fsScoringContextCV
+STEP1B ctx FS2027_ctx_v2b hash e640e8ad3be7f677 built in 12 s; 9 AX courses (3 real), 11 END courses (5 real)
+STEP1B vRefPool 16.5531 m/s, vAnchor FSAA 16.338449 m/s (pool check 16.338449496), FSG26 16.595382 m/s, rAX 0.9900, implied FSAA AX length 800.9 m, ref same-layout AX/END 0.9923
+STEP1B autocross fsg2023_layout               real      w 0.2500  L  1222.4 m  vRef 15.793  vWin 15.433 m/s  Tmin  79.208 s  (stretch  77.982 s)
+STEP1B autocross fsaen2013_autocross          real      w 0.1250  L   791.0 m  vRef 15.002  vWin 14.660 m/s  Tmin  53.958 s  (stretch  53.123 s)
+STEP1B autocross fsg2012_autocross            real      w 0.1250  L  1267.7 m  vRef 16.872  vWin 16.486 m/s  Tmin  76.895 s  (stretch  75.704 s)
+STEP1B autocross stage1i_gen1                 generated w 0.0833  L   815.5 m  vRef 13.107  vWin 12.808 m/s  Tmin  63.675 s  (stretch  62.689 s)
+STEP1B autocross stage1i_gen2                 generated w 0.0833  L   802.4 m  vRef 12.565  vWin 12.278 m/s  Tmin  65.348 s  (stretch  64.336 s)
+STEP1B autocross stage1i_gen3                 generated w 0.0833  L   818.9 m  vRef 11.978  vWin 11.705 m/s  Tmin  69.961 s  (stretch  68.878 s)
+STEP1B autocross stage1i_gen4                 generated w 0.0833  L   810.7 m  vRef 12.278  vWin 11.997 m/s  Tmin  67.574 s  (stretch  66.528 s)
+STEP1B autocross stage1i_gen5                 generated w 0.0833  L   822.0 m  vRef 12.118  vWin 11.841 m/s  Tmin  69.419 s  (stretch  68.344 s)
+STEP1B autocross stage1i_gen6                 generated w 0.0833  L   823.5 m  vRef 12.377  vWin 12.094 m/s  Tmin  68.089 s  (stretch  67.034 s)
+STEP1B endurance fsg2023_layout               real      w 0.1667  L  1222.4 m  vRef 15.916  vWin 15.710 m/s  Tmin  77.810 s  (stretch  76.605 s)
+STEP1B endurance fsaea2011_endurance          real      w 0.0833  L   788.4 m  vRef 15.166  vWin 14.969 m/s  Tmin  52.667 s  (stretch  51.852 s)
+STEP1B endurance fsaem2014_endurance          real      w 0.0833  L  1070.0 m  vRef 17.889  vWin 17.657 m/s  Tmin  60.598 s  (stretch  59.660 s)
+STEP1B endurance fsaen2012_endurance          real      w 0.0833  L  1169.8 m  vRef 17.919  vWin 17.687 m/s  Tmin  66.140 s  (stretch  65.116 s)
+STEP1B endurance fsg2010_endurance            real      w 0.0833  L   797.3 m  vRef 16.512  vWin 16.298 m/s  Tmin  48.920 s  (stretch  48.162 s)
+STEP1B endurance stage1i_gen1                 generated w 0.0833  L  1003.5 m  vRef 14.629  vWin 14.440 m/s  Tmin  69.495 s  (stretch  68.419 s)
+STEP1B endurance stage1i_gen2                 generated w 0.0833  L   998.9 m  vRef 14.728  vWin 14.537 m/s  Tmin  68.711 s  (stretch  67.647 s)
+STEP1B endurance stage1i_gen3                 generated w 0.0833  L  1019.7 m  vRef 14.643  vWin 14.453 m/s  Tmin  70.548 s  (stretch  69.456 s)
+STEP1B endurance stage1i_gen4                 generated w 0.0833  L  1018.5 m  vRef 14.215  vWin 14.031 m/s  Tmin  72.594 s  (stretch  71.470 s)
+STEP1B endurance stage1i_gen5                 generated w 0.0833  L  1021.1 m  vRef 14.481  vWin 14.293 m/s  Tmin  71.439 s  (stretch  70.333 s)
+STEP1B endurance stage1i_gen6                 generated w 0.0833  L  1026.9 m  vRef 15.341  vWin 15.142 m/s  Tmin  67.816 s  (stretch  66.766 s)
+.STEP1B vRef END here [15.92 15.17 17.89 17.92 16.51] vs coordinator [15.52 14.84 17.47 17.46 16.1] m/s
+........STEP1B rebuilds 7 s / 8 s; alt hash 3422b7f1f2d2d645
+. STEP1B qss on FS2027_ctx_v2b: capped 575.000 pts [75 75 100 325] (uncapped 668.949 [75.3514 114.865 117.372 361.362]); stretch capped 433.426 [33.4264 50 100 250]; bars [700 0]; 23 s
+STEP1B   autocross t [76.698 52.131 74.095 61.048 62.743 67.159 64.789 66.63 65.393] s, Tmin [79.208 53.958 76.895 63.675 65.348 69.961 67.574 69.419 68.089] s, P [114.8 115.9 117.1 119.5 118.8 118.9 119.5 119 118.7]
+STEP1B   endurance t [76.066 50.919 59.081 63.908 47.819 67.171 66.537 68.035 70.103 69.011 65.55] s, Tmin [77.81 52.667 60.598 66.14 48.92 69.495 68.711 70.548 72.594 71.439 67.816] s, P [351.8 365.1 355 365.8 351.9 365.4 363.2 368.2 366.5 366.1 365.4]
+.
+Done test_fsScoringContextCV
+__________
+
+Running test_scoringCop
+.....
+Done test_scoringCop
+__________
+
+tests/scoring: 27 passed, 0 failed, 0 incomplete
+Running test_app_design_page
+
+================================================================================
+test_app_design_page/testDesignPage was filtered.
+    Test Diagnostic: no frame model in the design folder (reports/ untracked; page retires at M5)
+================================================================================
+.
+Done test_app_design_page
+__________
+
+Running test_app_shell
+..
+Done test_app_shell
+__________
+
+Running test_app_smoke
+
+================================================================================
+test_app_smoke/testBuildAndDrivePages was filtered.
+    Test Diagnostic: needs an interactive desktop
+================================================================================
+.
+Done test_app_smoke
+__________
+
+Running test_import_stages
+...
+Done test_import_stages
+__________
+
+Running test_page_car
+....
+Done test_page_car
+__________
+
+Running test_page_corners
+.....
+Done test_page_corners
+__________
+
+Running test_page_export
+.....
+Done test_page_export
+__________
+
+Running test_page_lap_telemetry
+....
+Done test_page_lap_telemetry
+__________
+
+Running test_page_mass
+.....
+Done test_page_mass
+__________
+
+Running test_page_structure
+........
+Done test_page_structure
+__________
+
+Running test_runstore
+.......
+Done test_runstore
+__________
+
+Running test_viz_ranked
+.....Roll-stiffness split, LLTD front   optimum   0.6500    24.28 points at stake (24.28 with LLTD fixed)
+Roll gradient (deg/g)              optimum   0.6000    12.69 points at stake (12.69 with LLTD fixed)
+Roll camber coefficient, front     optimum   0.3000     9.16 points at stake (9.16 with LLTD fixed)
+Roll camber coefficient, rear      optimum   0.3000    16.21 points at stake (16.21 with LLTD fixed)
+Roll centre height, front (m)      optimum   0.0000     1.00 points at stake (1.00 with LLTD fixed)
+Roll centre height, rear (m)       optimum   0.0100     0.01 points at stake (0.01 with LLTD fixed)
+Ranking saved to C:\Users\yoges\AppData\Local\Temp\tp5a9fd35f_3ed7_4d95_9c96_9c7670dc1ff8.mat (15 s)
+                  <strong>Quantity</strong>                             <strong>LTSField</strong>               <strong>Optimum</strong>    <strong>PointsAtStake</strong>    <strong>Skidpad</strong>     <strong>Autocross</strong>    <strong>Endurance</strong>    <strong>PointsAtStakeFixedLLTD</strong>
+    <strong>____________________________________</strong>    <strong>______________________________</strong>    <strong>_______</strong>    <strong>_____________</strong>    <strong>________</strong>    <strong>_________</strong>    <strong>_________</strong>    <strong>______________________</strong>
+
+    {'Roll-stiffness split, LLTD front'}    {'LLTD_front'                }     0.65           24.284        6.5812       5.5497      12.153              24.284       
+    {'Roll camber coefficient, rear'   }    {'roll_camber_coeff_rear'    }      0.3           16.212        4.6304       3.5789      8.0032              16.212       
+    {'Roll gradient (deg/g)'           }    {'roll_gradient_deg_per_g'   }      0.6           12.686        3.5458       2.8433      6.2967              12.686       
+    {'Roll camber coefficient, front'  }    {'roll_camber_coeff_front'   }      0.3           9.1594        2.6656        2.084      4.4098              9.1594       
+    {'Roll centre height, front (m)'   }    {'roll_center_height_front_m'}        0           1.0037       0.40044      0.26842     0.33485              1.0037       
+    {'Roll centre height, rear (m)'    }    {'roll_center_height_rear_m' }     0.01        0.0074085      -0.11745    -0.046942      0.1718           0.0074085       
+
+.
+Done test_viz_ranked
+__________
+
+Running test_viz_readonly
+test_viz_readonly (legacy, migrating by milestone): app/MRSolveLegacyApp.m: build_ggv, build_vehicle, carDerive, carGlobalSensitivity, carSensitivity, carSweep2D, checkFrameRules, checkRules, fopen, frameFatigueSpectrum, frameTorsionFE, fsEfficiency2027, fsScore2027, kerbStrikeLoads, load, massProperties, monteCarloTracks, optimizeCar, optimizeCorner, optimizeDriveline, optimizeFrameMembers, optimizeSetup, packagingEnvelopes, readtable, runAllEvents, runEvent, save, stabilitySuite, suspensionStructure, unsprungModel, weldabilityCheck, writetable | viz/animateCarSweep.m: runLateralGSweep | viz/app/vizAeroBalance.m: aero_converged, aero_forces, build_vehicle, carDerive | viz/app/vizCarScene.m: runLateralGSweep | viz/app/vizCornerScene.m: solveBellcrank, solveCornerPose | viz/app/vizGGVSurface.m: build_ggv | viz/app/vizMassLayout.m: massProperties | viz/app/vizPackaging.m: frameTorsionFE | viz/app/vizPowertrain.m: aero_forces, wheel_force_at_speed | viz/app/vizRanking.m: load | viz/app/vizRuleMargins.m: checkFrameRules | viz/app/vizSteerSweep.m: computeAckermannSweep | viz/app/vizTires.m: tireForces, tire_peak_forces | viz/app/vizWeldFlags.m: frameTorsionFE, weldabilityCheck | viz/cad/animateEvent.m: build_ggv, build_vehicle, carDerive, maneuverSim, maneuverSlalom, maneuverStepSteer, maneuverTrailBrake, transientLapSim | viz/cad/cadKinematicSweep.m: carDerive | viz/cad/cadModel.m: carDerive, solveCornerPose | viz/cad/poseCar.m: solveBellcrank, solveCornerPose
+.
+Done test_viz_readonly
+__________
+
+Failure Summary:
+
+     Name                                   Failed  Incomplete  Reason(s)
+    ====================================================================================
+     test_app_design_page/testDesignPage                X       Filtered by assumption.
+    ------------------------------------------------------------------------------------
+     test_app_smoke/testBuildAndDrivePages              X       Filtered by assumption.
+tests/app: 50 passed, 0 failed, 2 incomplete
+TRACKED R0 (body terms zeroed): capped 575.000 uncapped 605.7937 FSG 413.5713 times [3.824 4.779 69.095 66.895]
+TRACKED BA1: capped 574.746 uncapped 611.2783 FSG 417.8787 times [3.836 4.768 68.931 66.671] (shadow 574.7461 / 611.2783 / 417.8787)
+data-file map vs scored map: max |dClA| 0 |dCoP| 0
+INSTALL OK (no commit)
+
+[mrq b016: 753.3 s, finished 21-Nov-2026 02:12:58]

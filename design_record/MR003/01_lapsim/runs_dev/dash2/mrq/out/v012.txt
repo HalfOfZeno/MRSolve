@@ -1,0 +1,43 @@
+launch status 0 
+which MRSolve: C:\Users\yoges\Documents\FSAE_SimSuite\app\MRSolve.m
+banner: 20261119T221317_041378  |  MR003A import  |  done  |  ctx FS2027_ctx_v2c ()  |  qss, imported record: 575.0 capped / 604.7 uncapped  |  code had uncommitted changes
+Runs           status "" | axes with content 0 of 0 | tables with rows 3 of 3
+Corners        status "" | axes with content 3 of 3 | tables with rows 9 of 9
+Mass           status "" | axes with content 1 of 1 | tables with rows 5 of 5
+Aero           status "" | axes with content 4 of 4 | tables with rows 1 of 1
+IntakeExhaust  status "" | axes with content 3 of 3 | tables with rows 1 of 1
+Lap            status "" | axes with content 1 of 2 | tables with rows 1 of 1
+Structure      status "" | axes with content 7 of 7 | tables with rows 11 of 11
+Robustness     status "" | axes with content 0 of 4 | tables with rows 0 of 1
+Export         status "" | axes with content 1 of 1 | tables with rows 6 of 6
+ M app/MRSolve.m
+ M solveline/solvelineStages.m
+ M solveline/stageViews.m
+?? app/pages/pageAero.m
+?? app/pages/pageCorners.m
+?? app/pages/pageExport.m
+?? app/pages/pageIntakeExhaust.m
+?? app/pages/pageStructure.m
+?? solveline/importStages.m
+?? solveline/slMdRead.m
+?? solveline/slSkeletonRead.m
+?? solveline/stages/stageAeroPackage.m
+?? solveline/stages/stageCadPackage.m
+?? solveline/stages/stageCornersPack.m
+?? solveline/stages/stageFrameStructure.m
+?? solveline/stages/stageImportLayoutMass.m
+?? solveline/stages/stageImportScore.m
+?? solveline/stages/stageIntakeExhaust.m
+?? solveline/views/viewAeroPackage.m
+?? solveline/views/viewCadPackage.m
+?? solveline/views/viewCornersPack.m
+?? solveline/views/viewFrameStructure.m
+?? solveline/views/viewIntakeExhaust.m
+?? tests/app/appPagesFixture.m
+?? tests/app/test_import_stages.m
+?? tests/app/test_page_corners.m
+?? tests/app/test_page_export.m
+?? tests/app/test_page_structure.m
+
+
+[mrq v012: 104.0 s, finished 20-Nov-2026 02:26:55]

@@ -1,0 +1,60 @@
+rr_setup: evaluateActuationR -> C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\rearact\evaluateActuationR.m | h11 copy found 1 | rp.earHost 1, rp.realFrame 1 (34 tubes, frame r6.1 (runs/_dev/frame2/r6p1_final.mat)) | pivot [1747.513 299.0328 306.5216] halfSpan 26.181
+rr5: evaluateActuationR -> C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\rearact5\evaluateActuationR.m | h11 -> C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\rearact5\evaluateActuationR_h11.m | patch found 1
+rr5: 66 tubes incl. 32 plate pseudo-tubes; host extra 16
+RR5b: rows {"saddle":10,"Lmax":45,"centre":18,"travelMin":51.2,"forks":false} | rear-face plate BP-PM t 4.0 offset 17.88, rear normal [0.9835 -0.06394 -0.1691], 16 pseudo-lines per side
+
+start 1 RR5 (v1 plate) best: worst row 22.85, 29 violated | MR 1.017
+SEED 1: worst row 7.774, 25 violated | MR 0.812 prog 1.228 travel 60.0 | trans 52.3 | oop rod 15.8 damper 15.8 | ears [19.39 12.36] on CU-PM / BRIDGE BP-PM b+60 (assign 2) | arms axial [30.89 20.65] | pivot load ratio 2.97
+  points: p1 [1688.74 287.075 326.674] p2 [1716.98 312.719 300.527] | axis [0.6106 0.5546 -0.5654] | RP [1750.05 348.456 357.542] RD [1793.87 238.614 315.251] | eye [1725.48 225.308 158.235] | rod outer [1550 530.168 188.401]
+     tube clearance (old rule, real tubes)                      +7.774
+     damper rod-end misalignment                                +7.771
+     pushrod rod-end misalignment                               +7.771
+     host window pivot (rule B)                                 +7.771
+     host window damper eye                                     +7.771
+     keep-out clouds / boxes / half shafts                      +7.771
+     (a) axle to tube BRIDGE BP-PM b+60                         +7.771
+     (c) damper body to tube PB-DLa                             +7.771
+     (a) axle to tube BRIDGE BP-PM b+70                         +7.771
+     ride length                                                +7.771
+     lever cap (damper)                                         +7.771
+     rocker planar                                              +7.771
+     arms centred between the bearings                          +7.771
+     (c) damper body to tube BRIDGE BP-PM b-20                  +7.663
+
+start 2 RR3 best: worst row 17.75, 29 violated | MR 0.961
+SEED 2: worst row 14.100, 24 violated | MR 0.774 prog 1.066 travel 55.8 | trans 31.6 | oop rod 21.6 damper 13.3 | ears [19.13 16.58] on PB-PM / BRIDGE BP-PM b+40 (assign 2) | arms axial [-4.841 42.91] | pivot load ratio 3.30
+  points: p1 [1701.76 291.125 329.639] p2 [1751.46 287.674 300.694] | axis [0.8625 -0.05991 -0.5024] | RP [1728.44 343.152 321.528] RD [1784.14 206.475 338.422] | eye [1729.9 239.686 169.774] | rod outer [1549.87 530.733 186.917]
+     (a) axle to tube BRIDGE BP-PM b+40                         +14.100
+     (a) axle to tube BRIDGE BP-PM b+30                         +14.100
+     rocker planar                                              +14.100
+     pushrod rod-end misalignment                               +13.634
+     tube clearance (old rule, real tubes)                      +13.291
+     (c) damper body to tube BRIDGE BP-PM b-20                  +12.709
+     (c) damper body to tube BRIDGE BP-PM b-30                  +12.399
+     (c) damper body to tube BRIDGE BP-PM b-40                  +11.024
+     (c) damper body to tube BRIDGE BP-PM b-10                  +9.992
+     (c) damper body to tube BRIDGE BP-PM b-50                  +8.328
+     (c) damper body to tube BRIDGE BP-PM b+0                   +7.106
+     damper rod-end misalignment                                +5.315
+     (c) damper body to tube BRIDGE BP-PM b-60                  +4.581
+     (a) axle to tube BRIDGE BP-PM b+50                         +4.100
+
+start 3 R05B centred (r6.3e corner): worst row 24.29, 16 violated | MR 0.968
+SEED 3: worst row 9.634, 20 violated | MR 0.794 prog 1.246 travel 60.0 | trans 45.3 | oop rod 17.6 damper 16.8 | ears [19.79 9.06] on PB-PM / BRIDGE BP-PM b+60 (assign 2) | arms axial [25.18 25.18] | pivot load ratio 3.11
+  points: p1 [1702.2 291.67 316.684] p2 [1719.68 311.779 300.648] | axis [0.5622 0.6466 -0.5156] | RP [1756.25 344.769 363.204] RD [1803.91 249.465 295.665] | eye [1733.97 251.257 140.818] | rod outer [1548.22 520.473 186.996]
+     pushrod rod-end misalignment                               +9.634
+     rocker planar                                              +9.634
+     host window pivot (rule B)                                 +9.634
+     keep-out clouds / boxes / half shafts                      +9.634
+     (a) axle to tube BRIDGE BP-PM b+70                         +9.633
+     ride length                                                +9.632
+     (a) axle to tube BRIDGE BP-PM b+60                         +9.332
+     host window damper eye                                     +9.145
+     damper rod-end misalignment                                +8.771
+     (d) i/e EXH R2 muffler 125x300 (mirror image)              +7.757
+     arms centred between the bearings                          +7.180
+     (c) damper body to tube PB-DLa                             +6.085
+     lever cap (damper)                                         +4.449
+     (c) damper body to tube CL-PB                              +4.163
+
+[mrq e118: 435.3 s, finished 21-Nov-2026 21:55:12]

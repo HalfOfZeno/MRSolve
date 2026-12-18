@@ -1,0 +1,138 @@
+1061: T1 D EFINITIONS
+1105: T 1 Definitions
+1151: T 1 Definitions
+1195: T 2 General Design Requirements
+1197: T2 G ENERAL D ESIGN R EQUIREMENTS
+1199: T 2.1 Vehicle Configuration
+1232: T 2.2 Ground Clearance
+1243: T 2 General Design Requirements
+1245: T 2.3 Bodywork
+1264: T 2.4 Minimum Edge Radii of Bodywork and Aerodynamic Devices
+1270: T 2.5 Suspension
+1279: T 2.6 Wheels
+1297: T 2 General Design Requirements
+1299: T 2.7 Tires
+1316: T 2.8 Steering System
+1354: T 3 General Chassis Design
+1360: T 2.9 Wheelbase, Track and Rollover Stability
+1369: T3 G ENERAL C HASSIS D ESIGN
+1371: T 3.1 General Requirements
+1378: T 3.2 Minimum Material Requirements
+1408: T 3 General Chassis Design
+1443: T 3.3 Critical Component Mounting
+1451: T 3.4 Alternative Materials
+1459: T 3 General Chassis Design
+1482: T 3.5 Composite Structures
+1508: T 3 General Chassis Design
+1532: T 3.6 Laminate Testing
+1564: T 3 General Chassis Design
+1597: T 3.7 Structural Documentation
+1621: T 3 General Chassis Design
+1623: T 3.8 Roll Hoops
+1648: T 3.9 Main Hoop
+1663: T 3.10 Front Hoop
+1679: T 3 General Chassis Design
+1701: T 3.11 Main Hoop Bracing
+1723: T 3.12 Front Hoop Bracing
+1731: T 3 General Chassis Design
+1774: T 3.13 Front Bulkhead
+1784: T 3.14 Front Bulkhead Support
+1797: T 3 General Chassis Design
+1816: T 3.15 Impact Structures
+1850: T 3 General Chassis Design
+1893: T 3.16 Bolted Primary Structure Attachments
+1911: T 3 General Chassis Design
+1954: T 3 General Chassis Design
+1995: T 3.18 Impact Attenuator Data Requirement
+2003: T 3 General Chassis Design
+2005: T 3.19 Impact Attenuator Test Requirements
+2061: T 3.20 Non-Crushable Objects
+2378: T 5 Driver Restraint System
+2387: T5 D RIVER R ESTRAINT S YSTEM
+2389: T 5.1 Definitions
+2402: T 5.2 Belts - General
+2426: T 5 Driver Restraint System
+2435: T 5.3 Belt, Strap and Harness Installation - General
+2449: T 5.4 Lap Belt Mounting
+2470: T 5.5 Shoulder Harness
+2483: T 5 Driver Restraint System
+2554: T 5.6 Anti-Submarine Belt Mounting
+2564: T 5.7 Head Restraint
+2591: T 5.8 Roll Bar Padding
+2842: T 10 Fasteners
+2888: T 10 FASTENERS
+2890: T 10.1 Critical Fasteners
+2898: T 10 Fasteners
+2919: T 10.2 Securing Fasteners
+--- keyword lines
+130: T 3.16.3 1.0 Clarified use of (steel) critical fasteners
+175: T 10.1.2 1.0 Require steel critical fasteners with marked strength classification
+178: T 10.2.7 1.0 Clarified positive locking exception for brake disc floaters
+1015: plugs, see EV 5.4.4.
+1284: T 2.6.2 Wheel lug bolts, drive pegs and studs must be made of steel or titanium. The team must
+1286: Wheel lug bolts, drive pegs and studs must not be hollow.
+1575: with the following non-removable (e.g.: permanent marker or engraving, but no sticker)
+1893: T 3.16 Bolted Primary Structure Attachments
+1894: T 3.16.1 If two parts of the primary structure are bolted together, each attachment point between the
+1895: two parts must be able to carry a load of 30 kN in any direction.
+1900: T 3.16.3 Each attachment point requires a minimum of two 8 mm metric grade 8.8 critical fasteners,
+1916: Figure 9: Bolted roll hoop bracing support
+1919: T 3.16.5 When using bolted joints within the primary structure, no crushing of the laminate core
+1923: are bolted together, for each 200 mm of reference perimeter a minimum of one 8 mm metric
+1927: critical fasteners, must comply with T 10 and require steel backing plates with a minimum
+1960: • If the IA and AIP (IA assembly) are bolted to the front bulkhead, it must be the same
+1970: are considered critical fasteners and must comply with T 10. Attachment(s) using adhesive
+1980: bulkhead or a 4 mm solid aluminium AIP is used, that is bolted to any bulkhead with a
+2602: T 5.9.2 Covers over suspension and steering system components must be removable to allow inspec-
+2891: T 10.1.1 Critical fasteners are defined as bolts, nuts, and other fasteners utilized in the primary
+2893: systems and those specifically designated as critical fasteners in the respective rule.
+2900: T 10.1.2 All threaded critical fasteners must be steel, at least 4 mm metric grade 8.8 (unmodified
+2902: rule, whichever is larger. The strength classification of critical fasteners must be identifiable.
+2905: T 10.1.3 All threaded critical fasteners must be of the type hexagon bolts (ISO 4017, ISO 4014 or
+2909: T 10.1.4 Any bolted joint in the primary structure and mounting of the TSAC to the chassis using
+2910: either tabs or brackets, must have an edge distance ratio “e/D” of 1.5 or greater. “D” equals
+2920: T 10.2.1 All critical fasteners must be secured from unintentional loosening by the use of positive
+2923: T 10.2.2 The following methods are accepted as positive locking mechanisms:
+2954: T 10.2.7 Other positive locking mechanisms than specified can only be accepted for brake disc floaters,
+2982: type, with a red, removable handle. The handle must have a width of at least 50 mm and
+2983: must only be removable in electrically open position. They must be direct acting, i.e. they
+3057: the vehicle. It must be removable to test functionality.
+3323: T 13.1.1 Each team must have a removable device (called the push bar) that attaches to the rear of the
+3339: banana plug test leads rated for 600 V CAT III or better must be attached to the push bar. The
+3345: T 13.2.1 Each team must have one or two removable devices (jacks) that hold the vehicle, so that all
+3829: protected from impacts, see T 3.15. Impact protection must follow T 3.16 when having bolted
+3839: brackets and mechanical fasteners that are considered critical fasteners and must comply
+4089: fuel rail are considered critical fasteners and must comply with T 10.
+4103: used to secure the fuel rail are considered critical fasteners and must comply with T 10.
+4336: CV 5.2.5 The HSC must be removable to be inspected at the Mechanical Inspection and it must be
+4526: follow T 3.16 when having bolted attachments. TS wiring in front of the front hoop may
+4593: use positive locking mechanisms, see T 10.2, that are suitable for high temperatures, see
+4595: positive locking feature if connections are completed as recommended by the manufacturers’
+4596: datasheet and no positive locking is possible.
+4598: EV 4.5.14 Teams must be prepared to demonstrate positive locking. For inaccessible connections,
+4649: the use of positive locking mechanisms. Bolted connections must follow T 10.2, soldered
+4847: EV 5.3.6 Each TSAC must be removable from the vehicle while still remaining rules compliant without
+4862: EV 5.4.4 Maintenance plugs must allow electrical separation of all TS accumulator segments, see
+4865: EV 5.4.5 Maintenance plugs must:
+4899: protection must follow T 3.16 when having bolted attachments. No part of the TSAC may be
+5390: body panels or by providing removable access panels.
+5495: circuit and positive locking mechanism of the maintenance plugs are reachable and visible
+5523: • Multimeter with protected probe tips and two 4 mm banana plug test leads rated for
+5525: • Insulated tools, if bolted connections are used in the TS
+--- FSAE lines
+1366: F.5.9 Main Hoop Braces
+1389: F.5.10 Head Restraint Protection
+1391: F.5.10.1 If used, the Head Restraint Protection frame member must:
+1400: F.5.10.2 The Head Restraint or mounting T.2.8 must not attach to the Head Restraint Protection
+1421: F.5.12 Mechanically Attached Roll Hoop Bracing
+1430: F.5.12.2 Any non permanent joint at the end(s) must be a Double Lug Joint or a Sleeved Butt Joint
+1431: Figure – Double Lug Joint
+1438: F.5.12.3 For Double Lug Joints, each lug must:
+1442: F.5.12.4 All Double Lug Joints, whether fitted parallel or perpendicular to the axis of the tube, must
+1444: F.5.12.5 In a Double Lug Joint the pin or bolt and nut must be 10 mm Metric Grade 9.8 or 3/8 in SAE
+1446: Figure – Sleeved Butt Joint
+1451: F.5.12.6 For Sleeved Butt Joints, the sleeve must:
+1455: F.5.12.7 In a Sleeved Butt Joint, the bolts and nuts must be 6 mm Metric Grade 9.8 or 1/4 in SAE
+2562: b. Head Restraint Protection (if used) F.5.10
+
+[mrq a003: 0.4 s, finished 20-Nov-2026 01:28:29]

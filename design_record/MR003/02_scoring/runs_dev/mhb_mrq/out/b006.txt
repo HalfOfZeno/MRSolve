@@ -1,0 +1,49 @@
+crossing of F8-M1 and FL1-M8: [917.2 273.5 167.72], miss distance 0.00 mm
+
+r6.3 as drafted: added tube 0.000 kg | K 983.1, engine out 822.7 | H1: FL1 moves 42.01 mm, worst element buckling 0.95 (BT-F8), warnings 3
+   FL2-M1     B   vm   1943 MPa  vm/305  6.37  (x1.5 for 19.5 kN:  9.56)  N   19431 N  M  1558.2 N m
+   FL2_-M1_   B   vm   1943 MPa  vm/305  6.37  (x1.5 for 19.5 kN:  9.56)  N   19430 N  M  1558.1 N m
+   FL1-FL2    B   vm   1825 MPa  vm/305  5.99  (x1.5 for 19.5 kN:  8.98)  N   19431 N  M  1455.3 N m
+   FL1_-FL2_  B   vm   1825 MPa  vm/305  5.98  (x1.5 for 19.5 kN:  8.98)  N   19430 N  M  1455.2 N m
+   F1-FL1     B   vm   1765 MPa  vm/305  5.79  (x1.5 for 19.5 kN:  8.68)  N   12608 N  M  1453.0 N m
+   F1_-FL1_   B   vm   1765 MPa  vm/305  5.79  (x1.5 for 19.5 kN:  8.68)  N   12606 N  M  1452.8 N m
+   F1-F7      H   vm    770 MPa  vm/305  2.53  (x1.5 for 19.5 kN:  3.79)  N   -9346 N  M   828.4 N m
+   [FL1-FL1_  B   vm     33 MPa  N     666 N  M    24.0 N m  N/(A 180) 0.03]
+
+(a) + FL1-M8 (31.75 x 1.245), node at the crossing with F8-M1: added tube 0.971 kg | K 1034.8, engine out 856.4 | H1: FL1 moves 19.96 mm, worst element buckling 0.94 (BT-F8), warnings 3
+   FL1_-XN_   B   vm    669 MPa  vm/305  2.19  (x1.5 for 19.5 kN:  3.29)  N   -8055 N  M   526.9 N m
+   FL1-XN     B   vm    669 MPa  vm/305  2.19  (x1.5 for 19.5 kN:  3.29)  N   -8057 N  M   526.9 N m
+   F8_-XN_    B   vm    579 MPa  vm/305  1.90  (x1.5 for 19.5 kN:  2.85)  N  -34212 N  M   256.2 N m
+   F8-XN      B   vm    579 MPa  vm/305  1.90  (x1.5 for 19.5 kN:  2.85)  N  -34211 N  M   256.2 N m
+   F1_-FL1_   B   vm    566 MPa  vm/305  1.86  (x1.5 for 19.5 kN:  2.79)  N   15088 N  M   385.2 N m
+   F1-FL1     B   vm    566 MPa  vm/305  1.86  (x1.5 for 19.5 kN:  2.79)  N   15088 N  M   385.2 N m
+   BB_-PL_    C   vm    474 MPa  vm/305  1.56  (x1.5 for 19.5 kN:  2.33)  N   38528 N  M    36.1 N m
+   [FL1-FL1_  B   vm     10 MPa  N     684 N  M     4.1 N m  N/(A 180) 0.03]
+   [FL1-XN    B   vm    669 MPa  N   -8057 N  M   526.9 N m  N/(A 180) 0.38]
+   [XN-M8     B   vm    270 MPa  N  -13783 N  M   135.0 N m  N/(A 180) 0.64]
+
+(b) + FL1-F8 (31.75 x 1.245): added tube 1.358 kg | K 1018.4, engine out 848.2 | H1: FL1 moves 13.64 mm, worst element buckling 0.94 (BT-F8), warnings 3
+   BB-PL      C   vm    475 MPa  vm/305  1.56  (x1.5 for 19.5 kN:  2.34)  N   38538 N  M    36.6 N m
+   BB_-PL_    C   vm    475 MPa  vm/305  1.56  (x1.5 for 19.5 kN:  2.34)  N   38538 N  M    36.6 N m
+   BT-F8      C   vm    448 MPa  vm/305  1.47  (x1.5 for 19.5 kN:  2.20)  N  -38707 N  M    20.9 N m
+   BT_-F8_    C   vm    448 MPa  vm/305  1.47  (x1.5 for 19.5 kN:  2.20)  N  -38707 N  M    20.9 N m
+   FL1-F8     B   vm    327 MPa  vm/305  1.07  (x1.5 for 19.5 kN:  1.61)  N  -24311 N  M   108.2 N m
+   FL1_-F8_   B   vm    327 MPa  vm/305  1.07  (x1.5 for 19.5 kN:  1.61)  N  -24311 N  M   108.2 N m
+   PL_-F8_    C   vm    287 MPa  vm/305  0.94  (x1.5 for 19.5 kN:  1.41)  N   17633 N  M    54.4 N m
+   [FL1-FL1_  B   vm     11 MPa  N     700 N  M     4.9 N m  N/(A 180) 0.03]
+   [FL1-F8    B   vm    327 MPa  N  -24311 N  M   108.2 N m  N/(A 180) 1.13]
+
+(c) both: added tube 2.329 kg | K 1178.2, engine out 941.2 | H1: FL1 moves 13.36 mm, worst element buckling 0.94 (BT-F8), warnings 3
+   BB-PL      C   vm    474 MPa  vm/305  1.56  (x1.5 for 19.5 kN:  2.33)  N   38538 N  M    36.1 N m
+   BB_-PL_    C   vm    474 MPa  vm/305  1.56  (x1.5 for 19.5 kN:  2.33)  N   38538 N  M    36.1 N m
+   BT-F8      C   vm    445 MPa  vm/305  1.46  (x1.5 for 19.5 kN:  2.19)  N  -38638 N  M    19.6 N m
+   BT_-F8_    C   vm    445 MPa  vm/305  1.46  (x1.5 for 19.5 kN:  2.19)  N  -38638 N  M    19.6 N m
+   FL1-F8     B   vm    289 MPa  vm/305  0.95  (x1.5 for 19.5 kN:  1.42)  N  -20794 N  M   100.2 N m
+   FL1_-F8_   B   vm    289 MPa  vm/305  0.95  (x1.5 for 19.5 kN:  1.42)  N  -20794 N  M   100.2 N m
+   PL_-F8_    C   vm    282 MPa  vm/305  0.93  (x1.5 for 19.5 kN:  1.39)  N   17589 N  M    52.2 N m
+   [FL1-FL1_  B   vm     11 MPa  N     699 N  M     4.3 N m  N/(A 180) 0.03]
+   [FL1-XN    B   vm    152 MPa  N   -1141 N  M   124.3 N m  N/(A 180) 0.05]
+   [XN-M8     B   vm     46 MPa  N   -2422 N  M    22.3 N m  N/(A 180) 0.11]
+   [FL1-F8    B   vm    289 MPa  N  -20794 N  M   100.2 N m  N/(A 180) 0.97]
+
+[mrq b006: 2.4 s, finished 20-Nov-2026 02:22:31]

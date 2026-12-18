@@ -1,0 +1,117 @@
+    {'I5'}    {'LC5'}    {'car5'}    {'ko5'}    {'mounts0'}    {'aeroO'}
+    {'cloud'}    {'ie'}    {'rearKO'}
+    {'S12'}    {'v'}    {'S'}    {'B'}    {'hpR'}    {'hpF'}    {'cloud'}    {'ie'}    {'src'}    {'rearKO'}
+r62.I.ie: 22 items, fields name kind P r clr rides status clrHeat clrFuel
+r62.I.ie == ie_revG.ie: 0 | r62.I.ie == r6_inputs ko5.ie: 0
+fields equal revG: 1 | cloud equal r6_inputs: 1 | S equal r6_inputs I5.S: 0
+plenum P of r62.I.ie equals PG: 0
+    {'I5.S'}    {'ko5.cloud'}    {'ko5.ie'}
+cadpack: 98 files
+  \score_MR003A_frames.txt
+  \score_MR003A_r6p1_both.txt
+  \score_MR003A_r6p2_both.txt
+  \actuation\F04G_console.log
+  \actuation\F04G_solve.txt
+  \actuation\F04G_solve_job.m
+  \actuation\R05B_console.log
+  \actuation\R05B_r2rows_console.log
+  \actuation\R05B_r2rows_solve.txt
+  \actuation\R05B_solve.txt
+  \actuation\R05B_solve_job.m
+  \actuation\actuation_F04G_R05B.md
+  \actuation\actuation_points_F04G_R05B.csv
+  \actuation\evaluateActuationR.m
+  \actuation\h11_car.m
+  \actuation\h11_check_job.m
+  \actuation\h11_feasScaled.m
+  \actuation\h11_links.m
+  \actuation\h11_patch.m
+  \actuation\h11_report.m
+  \actuation\h11_rev3.m
+  \actuation\h11_seed.m
+  \actuation\h11_setup.m
+  \actuation\h11_show.m
+  \actuation\h11_solve.m
+  \actuation\h11_verify.m
+  \actuation\hp_F04G_R05B.mat
+  \actuation\mr003RealFrame.m
+  \actuation\probe_damper_host_span.mat
+  \actuation\rows_block_hosts11.txt
+  \actuation\rows_names_hosts11.txt
+  \actuation\rows_tail_hosts11.txt
+  \actuation\seed_F04G.txt
+  \actuation\seed_R05B.txt
+  \actuation\seed_R05B_r2.txt
+  \actuation\seed_R05B_r3.txt
+  \actuation\verify.mat
+  \engine_diff\carrier_plate_left.png
+  \engine_diff\carrier_plate_right.png
+  \engine_diff\diff_step_circles.mat
+  \engine_diff\ed_design.mat
+  \engine_diff\ed_loads.mat
+  \engine_diff\engine_diff_design.m
+  \engine_diff\engine_diff_design_final.m
+  \engine_diff\engine_diff_mounts.md
+  \engine_diff\engine_diff_points.csv
+  \engine_diff\front_tab_left.png
+  \engine_diff\front_tab_right.png
+  \frame\MR003_frame_r6p2_members.csv
+  \frame\MR003_frame_r6p2_skeleton.csv
+  \frame\r6p2_export_inputs.mat
+  \ie_aero\MR003_aero_reference_r6p1.csv
+  \ie_aero\MR003_diffuser_r2_rear.png
+  \ie_aero\MR003_diffuser_r2_side.png
+  \ie_aero\MR003_ie_capsules_revG.csv
+  \ie_aero\MR003_ie_revG_side.png
+  \ie_aero\MR003_ie_revG_top.png
+  \ie_aero\ie_aero_reference.md
+  \ie_aero\ie_revG.mat
+  \tabs\MR003_frame_r6p1_skeleton_tabs.csv
+  \tabs\bfeExportSkeletonTabs.m
+  \tabs\pickup_loads_by_case.csv
+  \tabs\tabCheck.m
+  \tabs\tabPickupLoads.m
+  \tabs\tab_design.mat
+  \tabs\tab_geom.mat
+  \tabs\tab_loads.mat
+  \tabs\tabs.csv
+  \tabs\tabs.md
+  \tabs_r6p2\MR003_frame_r6p2_skeleton.csv
+  \tabs_r6p2\bfeExportSkeletonTabs.m
+  \tabs_r6p2\export_opts.mat
+  \tabs_r6p2\pickup_loads_by_case.csv
+  \tabs_r6p2\tabCheck.m
+  \tabs_r6p2\tabCsvNodeName.m
+  \tabs_r6p2\tabPickupLoads.m
+  \tabs_r6p2\tab_design.mat
+  \tabs_r6p2\tab_geom.mat
+  \tabs_r6p2\tab_loads.mat
+  \tabs_r6p2\tabs.csv
+  \tabs_r6p2\tabs.md
+  \tabs_r6p2\jobs\u001.m
+  \tabs_r6p2\jobs\u001.txt
+  \tabs_r6p2\jobs\u002.m
+  \tabs_r6p2\jobs\u002.txt
+  \tabs_r6p2\jobs\u003.m
+  \tabs_r6p2\jobs\u003.txt
+  \tabs_r6p2\jobs\u004.m
+  \tabs_r6p2\jobs\u004.txt
+  \tabs_r6p2\jobs\u005.m
+  \tabs_r6p2\jobs\u005.txt
+  \tabs_r6p2\jobs\u006.m
+  \tabs_r6p2\jobs\u006.txt
+  \tabs_r6p2\jobs\u007.m
+  \tabs_r6p2\jobs\u007.txt
+  \tabs_r6p2\jobs\u008.m
+  \tabs_r6p2\jobs\u008.txt
+  \tabs_r6p2\jobs\u009.m
+opt(sopts, 'hpFile', fullfile(c, 'actuation', 'hp_F04G_R05B.mat')), ...
+opt(sopts, 'verifyFile', fullfile(c, 'actuation', 'verify.mat')), ...
+opt(sopts, 'skeletonFile', fullfile(c, 'frame', 'MR003_frame_r6p2_skeleton.csv')), ...
+opt(sopts, 'docFile', fullfile(c, 'actuation', 'actuation_F04G_R05B.md')));
+function [in, key] = inputs(spec, up, sopts, rc) %#ok<INUSL>
+if ~isfield(sopts, 'packageDir') || isempty(sopts.packageDir)
+    error('MRSolve:cadPackage:packageDir', 'Stage cadPackage needs stageOpts.cadPackage.packageDir (the folder of the CAD package).');
+end
+
+[mrq v007: 0.5 s, finished 20-Nov-2026 02:10:25]

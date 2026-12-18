@@ -1,0 +1,695 @@
+{
+  "schema": "MRSolve.run/1",
+  "runId": "20261115T235008_6e0ddc",
+  "solveline": "derive",
+  "status": "done",
+  "created": "2026-11-15T23:50:09.455Z",
+  "started": "2026-11-15T23:50:09.455Z",
+  "finished": "2026-11-16T00:13:38.384Z",
+  "wall_s": 1409.751231,
+  "attempt": 1,
+  "attempts": [],
+  "spec": {
+    "kind": "name",
+    "id": "MR002G",
+    "hash": "f738815c981db01c",
+    "file": "car/specs/MR002G.m",
+    "header": {
+      "id": "MR002G",
+      "parent": "",
+      "reason": "",
+      "status": ""
+    }
+  },
+  "ctx": {
+    "name": "",
+    "hash": ""
+  },
+  "codeVersion": {
+    "gitRev": "cef1a7034dee1589e7dae0a20af8ed976577321a",
+    "dirty": true,
+    "dirtyFiles": [
+      "?? \"Claude outputs/\""
+    ],
+    "gitError": "",
+    "codeRoot": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite"
+  },
+  "machine": {
+    "host": "yogiwindows",
+    "computer": "PCWIN64",
+    "matlab": "26.1.0.3251617 (R2026a) Update 2",
+    "release": "2026a",
+    "numCores": 6,
+    "maxCompThreads": 6,
+    "pid": 8028,
+    "physicalMemory_GB": 15.882068634033203,
+    "pool": {
+      "type": "none",
+      "numWorkers": 0
+    }
+  },
+  "job": {
+    "jobId": "",
+    "workerId": "",
+    "attempt": 0
+  },
+  "opts": {
+    "stages": [
+      "layoutMass"
+    ],
+    "stageOpts": {
+      "layoutMass": {
+        "mode": "optimize",
+        "surfaceFile": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\tests\\results\\s6_surface3.mat",
+        "rules": {
+          "margin": {
+            "skid": 5,
+            "intakeSheet": 15
+          }
+        },
+        "cv": {
+          "articulationMax_deg": 11
+        },
+        "search": {
+          "fixedVars": {
+            "L": 1550
+          },
+          "x0": {
+            "dxD": -142.82121826093811,
+            "dzH": -8.6333551210577752,
+            "dFH": -198.69424145868572,
+            "dMH": -2.5556612270445527,
+            "lean": 9.4875939942985976,
+            "gE": 79.701126209957977,
+            "L": 1550,
+            "dd": 85.5438106342414,
+            "dzE": -5.7929851021286041,
+            "thE": -3.7714915563132365,
+            "dzd": -3.4003470477764637
+          },
+          "rules": {
+            "fast": true,
+            "margin": {
+              "skid": 5,
+              "intakeSheet": 15
+            }
+          }
+        }
+      }
+    },
+    "root": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite",
+    "codeRoot": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite",
+    "registry": "solvelineStages",
+    "cache": "use",
+    "stopOnGateFail": true,
+    "requireGit": false,
+    "specDir": "car\\specs",
+    "cancelFile": "",
+    "pool": false
+  },
+  "stages": [
+    {
+      "name": "spec",
+      "label": "Spec (validate, hash)",
+      "planNo": "0",
+      "step": 5,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "car",
+      "label": "Car (buildCar)",
+      "planNo": "1",
+      "step": 5,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "context",
+      "label": "Context (FS 2027 ctx)",
+      "planNo": "2",
+      "step": 5,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "layoutMass",
+      "label": "Layout + mass",
+      "planNo": "3",
+      "step": 6,
+      "implemented": true,
+      "selected": true,
+      "status": "done",
+      "started": "2026-11-15T23:50:10.076Z",
+      "finished": "2026-11-16T00:13:38.369Z",
+      "wall_s": 1408.259498,
+      "inputsHash": "2f65255aacdda51f",
+      "codeHash": "5a8117e0f4a0297b",
+      "codeFiles": 92,
+      "cacheKey": "756fe403482b8694",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "runs/_cache/layoutMass/756fe403482b8694.mat",
+      "gate": {
+        "pass": true,
+        "message": "frame rules and packaging pass with tolerance; mass 319.9 kg, 38.5 % front (full aero)",
+        "metrics": {
+          "nFail": 0,
+          "total_kg": 319.9101535971725,
+          "frontFraction": 0.38531122311280552,
+          "cgHeight_m": 0.30634764626370548,
+          "halfShaftPlan_deg": 10.076621212770224,
+          "halfShaftMaxArticulation_deg": 10.974022752434049,
+          "cvOk": true
+        }
+      },
+      "summary": {
+        "specId": "MR002G",
+        "mode": "optimize",
+        "stations": {
+          "v": {
+            "dxD": -142.82121826093811,
+            "dzH": -8.6333551210577752,
+            "dFH": -198.69424145868572,
+            "dMH": 49.444338772955462,
+            "lean": 9.4875939942985958,
+            "gE": 75.794876209957977,
+            "L": 1550,
+            "dd": 80.8563106342414,
+            "dzE": -3.9179851021286041,
+            "thE": -0.14649155631323652,
+            "dzd": -5.2753470477764637
+          },
+          "source": "car.chassis.stations (spec)"
+        },
+        "mass": [
+          {
+            "config": "none",
+            "total_kg": 306.9101535971725,
+            "frontFraction": 0.38754792088008172,
+            "cgHeight_m": 0.29472378645731329,
+            "Izz_kgm2": 111.22365077294779,
+            "Ixx_kgm2": 21.897542648363356,
+            "Iyy_kgm2": 64.529982055257562
+          },
+          {
+            "config": "front",
+            "total_kg": 311.9101535971725,
+            "frontFraction": 0.4009854207669149,
+            "cgHeight_m": 0.29240382693069555,
+            "Izz_kgm2": 119.52942135410402,
+            "Ixx_kgm2": 22.013329670637166,
+            "Iyy_kgm2": 73.345395781359542
+          },
+          {
+            "config": "full",
+            "total_kg": 319.9101535971725,
+            "frontFraction": 0.38531122311280552,
+            "cgHeight_m": 0.30634764626370548,
+            "Izz_kgm2": 126.89177818204247,
+            "Ixx_kgm2": 24.35580627944266,
+            "Iyy_kgm2": 82.598495119980925
+          }
+        ],
+        "frame": {
+          "row": "Chassis frame (steel spaceframe)",
+          "mass_kg": 34.698757459715772,
+          "K_NmPerDeg": 741.4542785969137
+        },
+        "frameFE": {
+          "K_NmPerDeg": 1061.2083901979322,
+          "mass_kg": 31.030352568147389
+        },
+        "unsprung": {
+          "total_kg": 56.611396137456694,
+          "front_kg": 13.625456676579496,
+          "rear_kg": 14.680241392148851
+        },
+        "halfShaft": {
+          "inboard_mm": [
+            1630.8563106342415,
+            150,
+            250.52465295222356
+          ],
+          "outboardStatic_mm": [
+            1550,
+            605,
+            255.832
+          ],
+          "travel_mm": [
+            -30,
+            -27,
+            -24,
+            -21,
+            -18,
+            -15,
+            -12,
+            -9,
+            -6,
+            -3,
+            0,
+            3,
+            6,
+            9,
+            12,
+            15,
+            18,
+            21,
+            24,
+            27,
+            30
+          ],
+          "planAngle_deg": 10.076621212770224,
+          "elevationStatic_deg": 0.66829625470138521,
+          "articulation_deg": [
+            10.525983354555773,
+            10.42528167763955,
+            10.336734875382716,
+            10.260687719503796,
+            10.197445689307854,
+            10.147269671266008,
+            10.110371211406806,
+            10.086908514376482,
+            10.076983361983409,
+            10.080639090026276,
+            10.097859717169248,
+            10.12857026687114,
+            10.172638267170061,
+            10.229876358203077,
+            10.300045888259472,
+            10.382861339732516,
+            10.477995399151297,
+            10.585084471710626,
+            10.703734440099119,
+            10.83352647844063,
+            10.974022752434049
+          ],
+          "plunge_mm": [
+            0.62874886492267024,
+            0.4783791338797414,
+            0.34742011278456175,
+            0.23588829408458878,
+            0.14379773837868015,
+            0.071160065571916675,
+            0.017984447555022598,
+            -0.015722397580930192,
+            -0.029956209785950705,
+            -0.024715189741925769,
+            0,
+            0.044186235438189669,
+            0.10783793309445855,
+            0.190947053540242,
+            0.2935031064697,
+            0.41549315731271008,
+            0.55690183537740268,
+            0.71771134351064347,
+            0.8979014692629903,
+            1.0974495975401055,
+            1.316330724724196
+          ],
+          "maxArticulation_deg": 10.974022752434049,
+          "plungeRange_mm": [
+            -0.029956209785950705,
+            1.316330724724196
+          ],
+          "length_mm": 462.1589671336763,
+          "engineClear_mm": 53.95315663732913,
+          "diffBehindAxle_mm": 80.856310634241481,
+          "cvLimits": {
+            "articulationMax_deg": 11,
+            "articulationReport_deg": 22,
+            "plungeMax_mm": 12,
+            "travel_mm": [
+              -30,
+              30
+            ],
+            "source": "typical published values (user decision 15 Nov 2026: 12 deg design, 22 deg reported): RCV Performance FSAE axle kit ~12 deg; Design Judges FSAE axle guide ~12 deg for tripods; Taylor Race small tripod 22 deg at full power (car.chassis.cvMaxAngle_deg); GKN motorsport plunging joints +/-8..20 mm"
+          },
+          "g": [
+            -0.025977247565950989,
+            -10.683669275275804
+          ],
+          "staleHardpoint": "hpRear.driveshaft.inboardPoint [1520 60 155.83] is a stale placeholder (user, 15 Nov 2026: the CAD diff row is the diff position); the corner stage (Step 7) derives it from the diff placement"
+        },
+        "nFail": 0,
+        "nFailAsDrawn": 0,
+        "needs": [
+          "CV joint rating: the limits are TYPICAL published values (articulation <= 11 deg, plunge +/- 12 mm), not the chosen joint's - ask the joint supplier for its rated angle and plunge",
+          "intake and exhaust layout intent (restrictor / plenum / runners; header / collector / muffler route)",
+          "frame member logic for the beam FE (dedicated session, open question 3)"
+        ]
+      },
+      "warnings": [
+        "half-shaft articulation margin to the 22 deg reported rating: +11.0 deg",
+        "hpRear.driveshaft.inboardPoint [1520 60 155.83] is a stale placeholder (user, 15 Nov 2026: the CAD diff row is the diff position); the corner stage (Step 7) derives it from the diff placement",
+        "data needed: CV joint rating: the limits are TYPICAL published values (articulation <= 11 deg, plunge +/- 12 mm), not the chosen joint's - ask the joint supplier for its rated angle and plunge",
+        "data needed: intake and exhaust layout intent (restrictor / plenum / runners; header / collector / muffler route)",
+        "data needed: frame member logic for the beam FE (dedicated session, open question 3)"
+      ],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 1,
+        "message": "0 rule / packaging rows fail with tolerance (0 as drawn); half shaft up to 11.0 deg (limit 11)",
+        "time": "2026-11-16T00:13:37.308Z"
+      }
+    },
+    {
+      "name": "corners",
+      "label": "Corners (ranked F/R solve)",
+      "planNo": "4",
+      "step": 7,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "revisions",
+      "label": "Revisions (child runs)",
+      "planNo": "5",
+      "step": 8,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "setup",
+      "label": "Setup (springs, bars)",
+      "planNo": "6",
+      "step": 9,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "package",
+      "label": "Package (stations, frame rules)",
+      "planNo": "7",
+      "step": 10,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "loadsSizing",
+      "label": "Loads + sizing (static, fatigue)",
+      "planNo": "7b",
+      "step": 11,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "score",
+      "label": "Score (fsScoreCar)",
+      "planNo": "8",
+      "step": 4,
+      "implemented": true,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "pick",
+      "label": "Pick (best pair beyond 2 sigma)",
+      "planNo": "9",
+      "step": 12,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    }
+  ],
+  "warnings": [
+    "spec header not read: specHeader(name) is not on the path yet (Step 3); parent / reason / status left empty"
+  ],
+  "error": {
+    "identifier": "",
+    "message": "",
+    "stage": "",
+    "report": ""
+  }
+}

@@ -1,0 +1,22 @@
+# MR003 rear actuation RR5 (21 Nov 2026), lead-accepted point = queue job e128 (runs/_dev/rearact5/RR5p_seed.mat). Midnight Racing, FS 2027 v1.0.
+# ACCEPTED DEVIATIONS (lead, 21 Nov): usable travel 50.86 mm (limit 51.2); rod / damper out of plane 8.34 / 8.30 deg (limit 8); load line 18.34 mm from the bearing mid-point (limit 18); ~0.34 mm short on the remaining active rows (tab windows 23, axle to PB-PM 17.1, pickup clevis 28, rear-ear lever 45, keep-out / ride-length / body clearances).
+# MR 1.016, progression 1.108, min transmission 41.6 deg, pivot load ratio 2.978, bearing span 44.1 mm (HK1516 pair, raw s0 2.14), axis (unit, ear1 -> ear2) [-0.83275 -0.27275 0.4818].
+# car axes: X rearward, Y left, Z up, mm; origin front-axle centre on the ground; _L / _R explicit
+point,side,description,x,y,z
+RPRO_L,L,pushrod outer point on the lower wishbone,1550.0000,531.0016,186.9173
+RBCP_L,L,rocker pivot (bearing mid-point),1726.0459,292.0741,315.4938
+RBE1_L,L,rocker ear 1 (rear; on PB-PM tab),1744.3991,298.0853,304.8753
+RBE2_L,L,rocker ear 2 (front; on the PM bridge plate),1707.6927,286.0630,326.1123
+RBCPR_L,L,rocker pushrod point,1735.9889,334.9910,327.2202
+RBCDA_L,L,rocker damper point,1791.0580,216.4409,338.6531
+RDCP_L,L,damper chassis eye,1718.7559,226.0991,174.9645
+RPRO_R,R,pushrod outer point on the lower wishbone,1550.0000,-531.0016,186.9173
+RBCP_R,R,rocker pivot (bearing mid-point),1726.0459,-292.0741,315.4938
+RBE1_R,R,rocker ear 1 (rear; on PB-PM tab),1744.3991,-298.0853,304.8753
+RBE2_R,R,rocker ear 2 (front; on the PM bridge plate),1707.6927,-286.0630,326.1123
+RBCPR_R,R,rocker pushrod point,1735.9889,-334.9910,327.2202
+RBCDA_R,R,rocker damper point,1791.0580,-216.4409,338.6531
+RDCP_R,R,damper chassis eye,1718.7559,-226.0991,174.9645
+AXIS_L,L,rocker axis unit (ear1 -> ear2),-0.83275,-0.27275,0.48180
+AXIS_R,R,rocker axis unit (ear1 -> ear2),-0.83275,0.27275,0.48180
+HALFSPAN,-,bearing half span mm,22.039,,

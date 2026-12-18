@@ -1,0 +1,137 @@
+
+=== \runs\_dev\frame2\bfeExportSkeleton.m (219 lines)
+  42:         T.([p 'BCP']) = hp.bellcrank.pivot(:)'; T.([p 'BCPR']) = hp.bellcrank.pushrodArmPoint0(:)'; T.([p 'BCDA']) = hp.bellcrank.damperArmPoint0(:)';
+  43:         T.([p 'PRO']) = hp.pushrod.inboardOnArm(:)'; T.([p 'DCP']) = hp.damper.chassisPoint(:)';
+ 101:       'F_TIEROD','TRI','TRO';'F_PUSHROD','FPRO','FBCPR';'F_DAMPER','FDCP','FBCDA';'F_ROCKER_A','FBCP','FBCPR'; ...
+ 102:       'F_ROCKER_B','FBCP','FBCDA';'F_ROCKER_C','FBCPR','FBCDA';'RL_FRONT','RLFAI','RLBJO';'RL_REAR','RLRAI','RLBJO'; ...
+ 103:       'RU_FRONT','RUFAI','RUBJO';'RU_REAR','RURAI','RUBJO';'R_TOELINK','RTLI','RTLO';'R_PUSHROD','RPRO','RBCPR'; ...
+ 104:       'R_DAMPER','RDCP','RBCDA';'R_ROCKER_A','RBCP','RBCPR';'R_ROCKER_B','RBCP','RBCDA';'R_ROCKER_C','RBCPR','RBCDA'; ...
+ 119:            'RTLI','RODEND','RTLO';'TRI','RACK','TRO';'FBCP','ROCKER','FBCPR';'RBCP','ROCKER','RBCPR';'FDCP','DAMPER','FBCDA';'RDCP','DAMPER','RBCDA'};
+ 131:         elseif any(strcmp(n, {'FBCP', 'RBCP'})), axv = HP.([n(1) 'BCAX']) .* [1 sd{2} 1];
+ 200: elseif endsWith(n, {'BCP', 'BCPR', 'BCDA', 'DCP'}), g = "ACTUATION";
+
+=== \runs\_dev\frame2\bfeStrength.m (82 lines)
+   3: % Adapter onto the suite's own load-case chain: structure/frameLoadCasesFE (lap-sim peaks, 3 g bump, 3 g + 2 g curb per
+  27: hpF = car.geometry.hpFront; hpR = car.geometry.hpRear; H = M.hosts; LN = struct(); LP = struct();
+  29:        'FLRAI', H.FLRAI, hpF.lower.legPoints(2, :); 'TRI', getf(opts, 'rackNode', 'PU'), hpF.tie.inner0; 'FBCP', getf(opts, 'frontRockerNode', 'PU'), hpF.bellcrank.pivot;
+  30:        'FDCP', getf(opts, 'frontDamperNode', 'BX'), hpF.damper.chassisPoint;
+  32:        'RLRAI', H.RLRAI, hpR.lower.legPoints(2, :); 'RTLI', getf(opts, 'toeNode', 'PB'), hpR.tie.inner0; 'RBCP', getf(opts, 'rearRockerNode', 'PM'), hpR.bellcrank.pivot;
+  33:        'RDCP', getf(opts, 'rearDamperNode', 'PB'), hpR.damper.chassisPoint};
+  62: [LC, mN, info] = frameLoadCasesFE(carL, FM, lo);
+
+=== \runs\_dev\frame2\frameFE.m (208 lines)
+   6: %                                   LC : struct array (structure/frameLoadCasesFE.m): .name, .F (nodes x 6: N and N mm)
+
+=== \runs\_dev\frame2\mrxInit.m (5 lines)
+   3: load(fullfile(F2, 'r6_inputs.mat'));   % I5 car5 LC5 mounts0 ko5 aeroO
+
+=== \runs\_dev\frame2\r6Model.m (37 lines)
+  27: A.BXFT = {'BX','FT','y','strength','N','damper node out-of-plane strut to the FH top'};
+
+=== \runs\_dev\frame2\r6Model2.m (41 lines)
+  31: A.BXFT = {'BX','FT','y','strength','N','damper node out-of-plane strut to the FH top'};
+
+=== \runs\_dev\frame2\r6_final_job.m (13 lines)
+   3: F2 = fullfile(r,'runs','_dev','frame2'); Q0 = load(fullfile(F2,'r6_inputs.mat')); W = load(fullfile(F2,'r6_final_work.mat')); G = load(fullfile(F2,'ie_revG_plenum.mat'));
+
+=== \runs\_dev\frame2\r6_search2_job.m (23 lines)
+   6: Q0 = load(fullfile(r,'runs','_dev','frame2','r6_inputs.mat')); I5 = Q0.I5; car5 = Q0.car5; LC5 = Q0.LC5; mounts0 = Q0.mounts0; aeroO = Q0.aeroO;
+  12:         M = r6Model2(I5, sel, mounts0); [Ms, o, h] = r6Size2(I5, car5, M, LC5, struct('chain', false, 'Sy', 305, 'aero', aeroO));
+
+=== \runs\_dev\frame2\r6_search_job.m (22 lines)
+   5: Q0 = load(fullfile(r,'runs','_dev','frame2','r6_inputs.mat')); I5 = Q0.I5; car5 = Q0.car5; LC5 = Q0.LC5; mounts0 = Q0.mounts0;
+  11:         M = r6Model(I5, sel, mounts0); [Ms, o] = r6Size(I5, car5, M, LC5, struct('chain', true, 'Sy', 305));
+
+=== \runs\_dev\frame2\strength_subset_job.m (26 lines)
+   3: % Fixed: USIS 386, D19, CT brace, diffLat c, top X (BX carries the front damper bracket), engine mounts (placeholders).
+   6: Q0 = load(fullfile(r,'runs','_dev','frame2','strength_pool_inputs.mat')); I5 = Q0.I5; car5 = Q0.car5; LC5 = Q0.LC5; mounts = Q0.mounts; G = Q0.G; HX = Q0.HX;
+  16:         M0 = bfeModelR3(I5.S, I5.hpF, I5.hpR, o); [Ms, Qs, h] = bfeSizeLoopG(I5, car5, M0, LC5, struct('chain', false));
+
+=== \runs\_dev\frame2\strength_subset_job_Sy305.m (27 lines)
+   4: % Fixed: USIS 386, D19, CT brace, diffLat c, top X (BX carries the front damper bracket), engine mounts (placeholders).
+   7: Q0 = load(fullfile(r,'runs','_dev','frame2','strength_pool_inputs.mat')); I5 = Q0.I5; car5 = Q0.car5; LC5 = Q0.LC5; mounts = Q0.mounts; G = Q0.G; HX = Q0.HX;
+  17:         M0 = bfeModelR3(I5.S, I5.hpF, I5.hpR, o); [Ms, Qs, h] = bfeSizeLoopG(I5, car5, M0, LC5, struct('chain', false, 'Sy', 305));
+
+=== \runs\_dev\frame2\subset_search_job.m (19 lines)
+   3: % topX is required (BX hosts the front damper bracket, F04F). Hard floor K >= 749 (member logic r1 section 5).
+
+=== \runs\_dev\frame\r3Final.m (89 lines)
+  57: hosts = {'rear', 'toe-link inner', 'PB'; 'rear', 'rocker pivot', 'PM'; 'rear', 'damper eye (candidate)', 'PT'; 'rear', 'damper eye (candidate)', 'CU';
+  58:          'rear', 'damper eye (candidate)', 'CT'; 'rear', 'damper eye (candidate)', 'PM'; 'front', 'rocker pivot', 'PU'; 'front', 'damper eyes (both, one bracket)', 'BX'};
+
+=== \runs\_dev\mass\msEval.m (29 lines)
+   1: function r = msEval(M0, I5, car5, LC5, opt, so)
+  11:     [Ms, o] = msSize(I5, car5, M0, LC5, opt, so);
+
+=== \runs\_dev\mass\msGreedy.m (41 lines)
+   4: % Kept by rule or by task: rule classes, plates, engine, LNK, RK-RK_, M8-EB / M8_-EA, BT-BX / BX-PU_ (front damper node),
+
+=== \runs\_dev\mass\msUpsweep.m (35 lines)
+   1: function [M, r, lg, cl] = msUpsweep(M, I, car5, LC5, opt, so, ko, cb, nSweep)
+   6: r = msEval(M, I, car5, LC5, opt, so); lg = {}; cl = msClear(r.Ms, I, ko, cb);
+  17:         Mt = M; Mt.members.tube{i} = nxt; rt = msEval(Mt, I, car5, LC5, opt, so);
+
+=== \runs\_dev\cadpack\tabs\bfeExportSkeletonTabs.m (221 lines)
+   2: % TABS COPY (19 Nov 2026, runs/_dev/cadpack/tabs): runs/_dev/frame2/bfeExportSkeleton.m + opts.tabAxis (struct pickup -> LEFT-side tab axis) for the tabs the exporter leaves without an axis (RTLI, TRI, FDCP, R
+  43:         T.([p 'BCP']) = hp.bellcrank.pivot(:)'; T.([p 'BCPR']) = hp.bellcrank.pushrodArmPoint0(:)'; T.([p 'BCDA']) = hp.bellcrank.damperArmPoint0(:)';
+  44:         T.([p 'PRO']) = hp.pushrod.inboardOnArm(:)'; T.([p 'DCP']) = hp.damper.chassisPoint(:)';
+ 102:       'F_TIEROD','TRI','TRO';'F_PUSHROD','FPRO','FBCPR';'F_DAMPER','FDCP','FBCDA';'F_ROCKER_A','FBCP','FBCPR'; ...
+ 103:       'F_ROCKER_B','FBCP','FBCDA';'F_ROCKER_C','FBCPR','FBCDA';'RL_FRONT','RLFAI','RLBJO';'RL_REAR','RLRAI','RLBJO'; ...
+ 104:       'RU_FRONT','RUFAI','RUBJO';'RU_REAR','RURAI','RUBJO';'R_TOELINK','RTLI','RTLO';'R_PUSHROD','RPRO','RBCPR'; ...
+ 105:       'R_DAMPER','RDCP','RBCDA';'R_ROCKER_A','RBCP','RBCPR';'R_ROCKER_B','RBCP','RBCDA';'R_ROCKER_C','RBCPR','RBCDA'; ...
+ 120:            'RTLI','RODEND','RTLO';'TRI','RACK','TRO';'FBCP','ROCKER','FBCPR';'RBCP','ROCKER','RBCPR';'FDCP','DAMPER','FBCDA';'RDCP','DAMPER','RBCDA'};
+ 132:         elseif any(strcmp(n, {'FBCP', 'RBCP'})), axv = HP.([n(1) 'BCAX']) .* [1 sd{2} 1];
+ 202: elseif endsWith(n, {'BCP', 'BCPR', 'BCDA', 'DCP'}), g = "ACTUATION";
+
+=== \runs\_dev\cadpack\tabs\tabCheck.m (46 lines)
+   2: %TABCHECK Strength checks of ONE pickup tab (one plate of a double-shear pair, or one rocker ear), 19 Nov 2026, MR003 r6.1.
+
+=== \runs\_dev\cadpack\tabs\tabPickupLoads.m (76 lines)
+   3: % COPY of the pickup loop of structure/frameLoadCasesFE.m (same statics: structure/loadCases cases -> mirrorCases ->
+   4: % unsprung correction -> pickupForces -> structure/cornerMemberForces pivots), without the frame model: frameLoadCasesFE
+   7: %   T = tabPickupLoads(car, LCs)   LCs = the loadCases output the frame was sized with (LC5)
+  14: pivF = {'upperFront', 'FUFAI'; 'upperRear', 'FURAI'; 'lowerFront', 'FLFAI'; 'lowerRear', 'FLRAI'; 'tieRodInner', 'TRI'; 'rockerPivot', 'FBCP'; 'damperChassis', 'FDCP'};
+  15: pivR = {'upperFront', 'RUFAI'; 'upperRear', 'RURAI'; 'lowerFront', 'RLFAI'; 'lowerRear', 'RLRAI'; 'tieRodInner', 'RTLI'; 'rockerPivot', 'RBCP'; 'damperChassis', 'RDCP'};
+
+=== \runs\_dev\mrq\done\c020.m (23 lines)
+   3: load(fullfile(F2, 'r6_inputs.mat')); G_ = load(fullfile(F2, 'ie_revG_plenum.mat')); Q = load(fullfile(R0, 'runs', '_dev', 'mass', 'mass_results.mat')); B6 = load(fullfile(F2, 'r6_final.mat'));
+   9:     [Mv, ov] = r6Size2(Ic, car5, Mc, LC5, struct('chain', true, 'Sy', 305, 'aero', aeroO)); Rv = bfeR3Solve(Mv, Ic.S, struct('clear', false));
+
+=== \runs\_dev\mrq\done\c022.m (14 lines)
+  10: [M1, o1] = r6Size2(I5, car5, Bm.Mbase, LC5, so); R1 = bfeR3Solve(M1, I5.S, struct('clear', false));
+  12: [M2, o2] = r6Size2(r61.I, car5, r61.Ms, LC5, so); Fa = bfeBuild(r61.Ms); Fb = bfeBuild(M2);
+
+workspace: AD B6 Bm Cc D F2 F6 Fa Fb Fc Fv Fx G_ I5 Ic L L61 LC5 M0 M1 M2 Mc Mn Ms Mv Mx P Pm Q Qc R0 R1 RES RUN Rc Rn Rv S SC SR T TNA Tm V aeroO ans base c c2 car car5 cf ch cl ctx cur d e en ep f f2 fam fc fcsv fid files first fn fz g g1 gone gt hh hit hot i i1 i2 i3 i4 ii inx ip iq isPair isT it j k kc ke kgm ko ko5 ln loc m2 mc meta mk mounts0 mrqAge mrqAlive mrqBeat mrqCode mrqDone mrqE mrqF mrqFid mrqHb mrqI mrqIdle mrqIn mrqK mrqL mrqN mrqNm mrqOut mrqPid mrqQ mrqStop mrqT mrqTxt mrqW n new o o1 o2 ov ox p pat pc pk pu q q2 q3 r r61 res40 root rpm s s1_ s2 s2_ sh so t t0 tb tc tf tpA tpB tpC tpD ts tu v w x
+    {'hpFront'}    {'hpRear'}    {'points'}    {'axes'}    {'check'}    {'runs'}
+
+          side: 'L'
+        corner: 'front'
+         upper: [1×1 struct]
+         lower: [1×1 struct]
+           tie: [1×1 struct]
+         wheel: [1×1 struct]
+       pushrod: [1×1 struct]
+     bellcrank: [1×1 struct]
+        damper: [1×1 struct]
+    compliance: [1×1 struct]
+
+          side: 'L'
+        corner: 'rear'
+         upper: [1×1 struct]
+         lower: [1×1 struct]
+           tie: [1×1 struct]
+         wheel: [1×1 struct]
+       pushrod: [1×1 struct]
+     bellcrank: [1×1 struct]
+        damper: [1×1 struct]
+    compliance: [1×1 struct]
+    driveshaft: [1×1 struct]
+
+      F04G: '20261119T082614_95bf14'
+      R05B: '20261119T090739_5108be'
+    layout: '20261116T223158_9ca398'
+     frame: 'r6.1'
+      rows: 'hosts11 r3'
+
+
+[mrq c044: 2.7 s, finished 19-Nov-2026 13:46:55]

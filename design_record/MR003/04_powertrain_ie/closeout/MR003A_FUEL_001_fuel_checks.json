@@ -1,0 +1,30 @@
+{
+ "shell_min_inside_hull_mm": 0.29999999999999716,
+ "shell_worst_pt": [
+  1025.0,
+  -130.0,
+  83.0
+ ],
+ "neck_min_inside_hull": -3.4537424433567097,
+ "neck_pts_outside_Zmin": 619.8378042626598,
+ "exh_primary_a": 113.3,
+ "exh_primary_b": 106.4,
+ "exh_primary_c": 78.8,
+ "exh_primary_d": 134.3,
+ "exh_secondary_A": 188.7,
+ "exh_secondary_B": 141.4,
+ "exh_collector_R2a": 186.3,
+ "exh_tail_R2c": 206.7,
+ "neck21_angle_from_vertical_deg": 0.0,
+ "neck21_r_minmax": [
+  17.6,
+  20.3
+ ],
+ "neck27_angle_from_vertical_deg": 28.0,
+ "neck27_r_minmax": [
+  17.6,
+  19.3
+ ],
+ "tank_gross_L": 5.5,
+ "internal_parts_L_upper_bound": 0.329
+}

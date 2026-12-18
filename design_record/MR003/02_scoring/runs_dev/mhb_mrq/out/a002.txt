@@ -1,0 +1,26 @@
+0 FS-Rules_2026_v1.1.txt 373063 bytes 
+0 FSAE_Rules_2027_V1.txt 395173 bytes 
+\archive\sprints_2026-11\tests\dev\dev_mr005f_frame.m:26: rbFree = strcmp(gv('MR005F_RBFREE', '0'), '1');   % team 4 Nov: the rear box stays   % FS T 3.11.5: rear box optional, side-view triangulation is the test
+\chassis\tabRange.m:8: %   FS T 10.1.4 / FSAE: suspension tabs are exempt from the e/D >= 1.5 primary-structure rule; edge distance BEYOND the
+\opt\optimizeFrameMembers.m:200: % must still pass (FS T 3.11.5 side-view triangulation, rules/frameViewTriangulation)
+\proposals\bfe\drawR2b.m:97: 'Coral: rear rule core (1" x .049), T 3.11.5', 'Grey dashed: rear cage members sized by loads (3/4" x .035)', ...
+\rules\checkFrameRules.m:170: cite('CAD: omit the Main Hoop base lateral (lower rails carry it) or make it bolted (FS T 3.16: 30 kN, 2 x M8 8.8 per point) - it lies under the engine', ...
+\rules\checkFrameRules.m:407: rows = add(rows, 'MH base lateral under the engine (drop-out path)', 'packaging', min(EG(under, 3)) - (S.sisLoZ + r), NaN, 'info', 0, 'info', cite('make it bolted (FS T 3.16) or remove it if the engine must drop out', 'make it bolted (F.5.12) or remove it if the engine must drop out'));
+\rules\frameViewTriangulation.m:3: % (4 Nov 2026, MR005-F). Default use: FS T 3.11.5 - the lower end of each Main Hoop brace (PT) must be supported back to
+\rules\frameViewTriangulation.m:5: % triangulated structure. T 3.11.5 does not name the plane; side view (XZ) is the natural reading (FS query recommended).
+\rules\surfaceEnvelope.m:10: % corners (the rearmost T 3.2 structure: the post is main-hoop bracing support, T 1.1.15 / T 3.11.5) and the outside edge
+\runs\_dev\frame\bfeModelR3.m:120: foot, 'M8', 'y', 'bracing-support', 'C', 'rear rule core (T 3.11.5)'; 'M8', 'CU', 'y', 'bracing-support', 'C', 'rear rule core';
+\runs\_dev\frame2\bfeModelR3.m:120: foot, 'M8', 'y', 'bracing-support', 'C', 'rear rule core (T 3.11.5)'; 'M8', 'CU', 'y', 'bracing-support', 'C', 'rear rule core';
+\structure\frameMacroModel.m:167: % OPT_REAR_BOX_FREE (4 Nov 2026, MR005-F): FS T 3.11.5 needs only a node-to-node triangulated support from the brace foot PT
+\structure\frameMacroModel.m:175: if rbFree, add(M1, PT, 'rear support diagonal', 'support', 'FS T 3.11.5 MH bracing support (PT to M1)', false); end
+\structure\bfe\bfeModelR0.m:80: 'PT','M8','y','bracing-support','C','T 3.11.5'; 'M8','PB','y','bracing-support','C','';
+\structure\bfe\bfeModelR0.m:117: M.views.MHBS = {'M1', 'M7', 'M8', 'PB', 'PM', 'PT'};                % T 3.11.5, side view (plane not named; side assumed)
+\structure\bfe\bfeModelR2.m:50: 'CU','PT','y','bracing-support','C','brace-foot triangle'; 'M8','PT','y','bracing-support','C','T 3.11.5 support to the USIS node';
+\tests\results\_stale_empty_stats_adaptive_check.m:: 
+\docs\MR005_Handoff.md:158: (24.9 kg, 26.4 m of tube) is template-mandatory** at the FS Table 2 minimum. That figure includes the 3.4 kg rear box, which FS only partly requires (T 3.11.5), so the strictly FS-required share is somewhat lower. Hoops and shoulder bar (class A, 1.37 kg/m): 6.6 kg. SIS (class B, 0.94 kg/m): 5.4 kg. FBHS (class C, 0.74 kg/m): 3.7 kg. Rear box (C): 3.4 kg. Roll-hoop braces: 2.8 kg. Harness attachmen
+\docs\MR005_Handoff.md:222: - The whole rear box is hard-coded mandatory: rear post, lower rail, upper rail, diagonal, top lateral. FS T 3.11.5 needs only a side-view-triangulated support, and two members (e.g. PT–M8 and PT–M1) would do.
+\docs\MR005_Handoff.md:281: - Apply it to the main-hoop bracing support in side view (T 3.11.5: PT supported back to the two SIS nodes on the main hoop; two members suffice).
+\docs\MR005_Handoff.md:284: - T 3.11.5 doesn't name its plane. Side view is the natural reading, but send an FS rules query.
+\docs\refactor\dashboard_AUDIT.md:129: `rules/frameViewTriangulation.m` (FS T 1.1.11 / T 3.11.5 node triangulation) has library callers (`structure/frameMacroModel.m`, `opt/optimizeFrameMembers.m`) but no viz. Plan v2 says "frameViewTriangulation → viz/". **It is a rules check, so keep it in `rules/`** and add `vizTriangulation` for the Structure page (flag for the main session: plan text conflicts with the code's role).
+
+[mrq a002: 57.1 s, finished 20-Nov-2026 01:27:35]

@@ -1,0 +1,12 @@
+pr_setup: 26 tubes (incl. 4 FUFAI plate pseudo-tubes), 40 keep-out clouds, 2 boxes; keepOutClearance 17; footwell rows 41
+st_setup: TRI [-125.9712 144.75 308.0666] TRO [-112.9153 548.7564 337.8929] | rackTravel 67.68 mm | track 1250.0 wheelbase 1550.0 | hairpin outer >= 21.77 deg | 22 tubes, 41 keep-outs
+v0 = [-125.9712 308.0666 144.75 -112.9153 548.7564 337.8929]
+one evaluation 1.10 s
+ERROR Undefined function 'st_J' for input arguments of type 'struct'.
+  @(t,m)fprintf('%-26s J %7.2f | Ack FL %6.1f %% (mean %6.1f) outer %.2f inner %.2f | bump RMS %.3f deg, toe@+30 %+.3f, @-25 %+.3f | tie %.1f deg (off-axis %.0f N) | clr %.2f (%s) | keep-out %.1f (%s) | head r %.1f ear r %.1f | tmpl %+.1f pedal %+.1f | suite rows viol %d (worst %.3g) | sense %+d trail %.1f\n',t,st_J(m),m.ackFL,m.ackMean,m.outer,m.inner,m.bumpRMS,m.toe30,m.toeM25,m.tie,m.offAxis_N,m.clr,m.clrName,m.ko,m.koName,m.rHead,m.rEar,m.tmpl,m.pedal,m.nViol,m.gWorst,m.steerSense,m.trail) line 6
+  st_seed line 8
+  run line 100
+  mrq_server line 32
+  run line 100
+
+[mrq e063: 17.5 s, finished 21-Nov-2026 11:36:20]

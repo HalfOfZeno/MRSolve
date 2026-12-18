@@ -1,0 +1,36 @@
+D H30 fxX rkf81          ok 1 tube 28.863 hot 38 m1 30.383 m2 31.903 K 1071.8 pts1 -35.998 pts2 -37.928 | f0 v000 z6 b0.21 p3 
+D H30 fxX rkf80          ok 1 tube 28.645 hot 39 m1 30.205 m2 31.765 K  963.5 pts1 -36.472 pts2 -38.454 | f0 v000 z6 b0.21 p3 
+D H30 fxL rkf81          ok 1 tube 28.540 hot 39 m1 30.100 m2 31.660 K 1032.5 pts1 -35.846 pts2 -37.827 | f0 v000 z6 b0.24 p3 
+D H30 fxL rkf80          ok 1 tube 28.321 hot 40 m1 29.921 m2 31.521 K  938.8 pts1 -36.330 pts2 -38.362 | f0 v000 z6 b0.24 p3 
+D H30 fx0 rkf81          ok 1 tube 28.217 hot 38 m1 29.737 m2 31.257 K  859.3 pts1 -36.795 pts2 -38.725 | f0 v000 z6 b0.25 p3 
+D H30 fx0 rkf80          ok 1 tube 27.998 hot 40 m1 29.598 m2 31.198 K  819.0 pts1 -36.974 pts2 -39.006 | f0 v000 z6 b0.24 p3 
+N H30 fxX rkf81          ok 1 tube 28.499 hot 38 m1 30.019 m2 31.539 K  919.2 pts1 -36.626 pts2 -38.556 | f0 v000 z6 b0.21 p3 
+N H30 fxX rkf80          ok 1 tube 28.280 hot 40 m1 29.880 m2 31.480 K  859.2 pts1 -36.978 pts2 -39.010 | f0 v000 z6 b0.21 p3 
+N H30 fxL rkf81          ok 1 tube 28.176 hot 39 m1 29.736 m2 31.296 K  900.1 pts1 -36.434 pts2 -38.415 | f0 v000 z6 b0.24 p3 
+N H30 fxL rkf80          ok 1 tube 27.957 hot 40 m1 29.557 m2 31.157 K  845.4 pts1 -36.689 pts2 -38.721 | f0 v000 z6 b0.24 p3 
+N H30 fx0 rkf81          ok 1 tube 27.852 hot 39 m1 29.412 m2 30.972 K  808.0 pts1 -36.834 pts2 -38.815 | f0 v000 z6 b0.25 p3 
+N H30 fx0 rkf80          ok 1 tube 27.634 hot 40 m1 29.234 m2 30.834 K  776.2 pts1 -36.887 pts2 -38.919 | f0 v000 z6 b0.24 p3 
+D stock fxX rkf81        ok 1 tube 29.659 hot 34 m1 31.019 m2 32.379 K 1087.9 pts1 -36.719 pts2 -38.446 | f0 v000 z6 b0.21 p3 
+D stock fxL rkf81        ok 1 tube 29.335 hot 34 m1 30.695 m2 32.055 K 1048.9 pts1 -36.515 pts2 -38.242 | f0 v000 z6 b0.24 p3 
+D stock fx0 rkf81        ok 1 tube 29.012 hot 34 m1 30.372 m2 31.732 K  877.9 pts1 -37.438 pts2 -39.165 | f0 v000 z6 b0.25 p3 
+N stock fxX rkf81        ok 1 tube 29.294 hot 34 m1 30.654 m2 32.014 K  936.2 pts1 -37.283 pts2 -39.011 | f0 v000 z6 b0.21 p3 
+N stock fxL rkf81        ok 1 tube 28.971 hot 34 m1 30.331 m2 31.691 K  917.4 pts1 -37.038 pts2 -38.765 | f0 v000 z6 b0.24 p3 
+N stock fx0 rkf81        ok 1 tube 28.648 hot 34 m1 30.008 m2 31.368 K  827.0 pts1 -37.423 pts2 -39.150 | f0 v000 z6 b0.25 p3 
+enum 69 s
+T PLF7 keepL             ok 1 tube 28.401 hot 40 m1 30.001 m2 31.601 K 1030.8 pts1 -35.729 pts2 -37.761 | f0 v000 z6 b0.24 p3 
+T PLF7 keepR             ok 0 tube 28.401 hot 39 m1 29.961 m2 31.521 K 1029.2 pts1 -35.687 pts2 -37.668 | f0 v000 z6 b0.24 p4 
+T PLF7 none              ok 0 tube 28.262 hot 40 m1 29.862 m2 31.462 K 1027.6 pts1 -35.570 pts2 -37.602 | f0 v000 z6 b0.24 p4 
+T PTCU kept, fxL         ok 1 tube 28.960 hot 36 m1 30.400 m2 31.840 K 1036.1 pts1 -36.208 pts2 -38.037 | f0 v000 z6 b0.24 p3 
+T fx keepR               ok 1 tube 28.540 hot 38 m1 30.060 m2 31.580 K 1031.0 pts1 -35.803 pts2 -37.734 | f0 v000 z6 b0.24 p3 
+T fxL -CLPB              ok 1 tube 28.464 hot 40 m1 30.064 m2 31.664 K 1013.0 pts1 -35.904 pts2 -37.936 | f0 v000 z6 b0.24 p3 
+T fxL -RK-RK_            ok 1 tube 28.384 hot 39 m1 29.944 m2 31.504 K 1018.4 pts1 -35.723 pts2 -37.704 | f0 v000 z6 b0.24 p3 
+pickupTest vars: pickup node nMembers sideTriangulated planAngleMax pass | rows 8
+     <strong>pickup</strong>       <strong>node</strong>     <strong>nMembers</strong>    <strong>sideTriangulated</strong>
+    <strong>_________</strong>    <strong>______</strong>    <strong>________</strong>    <strong>________________</strong>
+
+    {'FURAI'}    {'F8'}       7             true       
+    {'RLFAI'}    {'CL'}       3             true       
+    {'RUFAI'}    {'CU'}       5             true       
+
+
+[mrq n004: 102.5 s, finished 18-Nov-2026 18:06:33]

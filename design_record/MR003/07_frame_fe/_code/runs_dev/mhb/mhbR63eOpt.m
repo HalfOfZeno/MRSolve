@@ -1,0 +1,12 @@
+% mhbR63eOpt.m (21 Nov 2026, SHADOW; queue job e061) - OPTION study on the issued r6.3e (not issued): rear posts PB-PM / PB_-PM_ 31.75 x 1.245 -> 31.75 x 2.108 (tube A, as BX-PU in r6.3d)
+% for the rear rocker ear '-' / RURAI '-' host walls (tab pack r6.3e: host 2.2-2.6 / 1.6 on the 1.245 wall under the bounding direction sweep). Same FE set-up and pass rules as mhbR63e.m.
+D3 = struct(); D3.R0 = 'C:\Users\yoges\Documents\FSAE_SimSuite'; cd(D3.R0); addpath(fullfile(D3.R0, 'runs', '_dev', 'frame'), '-begin'); addpath(fullfile(D3.R0, 'runs', '_dev', 'frame2'), '-begin'); addpath(fullfile(D3.R0, 'runs', '_dev', 'mhb'), '-begin'); rehash path;
+C = getfield(load(fullfile(D3.R0, 'runs', '_dev', 'frame2', 'r6p3e_final.mat')), 'r63e'); r62 = getfield(load(fullfile(D3.R0, 'runs', '_dev', 'frame2', 'r6p2_final.mat')), 'r62'); ref = getfield(load(fullfile(D3.R0, 'runs', '_dev', 'mhb', 'mhb_r6p3b_light1.mat'), 'ref'), 'ref');
+isPair = @(M, a, b) (strcmp(M.members.a, a) & strcmp(M.members.b, b)) | (strcmp(M.members.a, b) & strcmp(M.members.b, a));
+M = C.Ms; r = isPair(M, 'PB', 'PM') | isPair(M, 'PB_', 'PM_'); fprintf('PB-PM rows %d: %s -> A\n', nnz(r), strjoin(unique(M.members.tube(r))', ',')); M.members.tube(r) = {'A'};
+F = bfeBuild(M); so = struct('chain', true, 'Sy', 305, 'aero', C.aero, 'cases', C.cases, 'rackNode', 'RS', 'rel', C.rel); Q = bfeGussetCredit(mhbStrength(M, r62.I.S, C.car, so));
+T1 = mhbTorsion(F, struct('release', {mhbRelease(F.X, F.E, F.lab, C.rel)})); Mn = M; Mn.members = Mn.members(~strcmp(Mn.members.cls, 'engine'), :); Fn = bfeBuild(Mn); T2 = mhbTorsion(Fn, struct('release', {mhbRelease(Fn.X, Fn.E, Fn.lab, C.rel(end - 2:end))}));
+gt = Q.gtable; isT = ~ismember(gt.tube, {'LNK', 'LNKB', 'ENG'}) & ~ismember(Q.role(:), {'engine', 'plate'}); q = ~ismember(F.cls(:), {'plate', 'engine', 'hoop'}) & ~ismember(F.tube(:), {'LNK', 'LNKB', 'ENG'});
+tube = ref.tubeKg + sum(7.85e-6 * F.A(q) .* F.L(q)) - ref.mnh; hot = sum(gt.hotEnds(strcmp(gt.status, 'gusset') & isT)); nf = nnz(strcmp(gt.status, 'FAIL') & isT); u = @(m) gt.utilG(find(strcmp(gt.member, m), 1));
+fprintf('r6.3e + PB-PM 31.75 x 2.108 (OPTION): tubes %.3f + gussets %.2f (%d hot) = %.3f kg (r6.3e %.3f) | K %.1f / %.1f (r6.3e %.1f / %.1f) | FAIL %d | worst %.3f | PB-PM %.3f / %.3f\n', tube, 0.08 * hot, hot, tube + 0.08 * hot, C.tubeKg + 0.08 * C.hot, T1.K, T2.K, C.K, C.Kn, nf, max(gt.utilG(isT)), u('PB-PM'), u('PB_-PM_'));
+save(fullfile(D3.R0, 'runs', '_dev', 'mhb', 'final', 'e061_r63e_PBPM2108_option.mat'), 'M', 'Q', 'T1', 'T2', 'tube', 'hot', 'nf');

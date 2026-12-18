@@ -1,0 +1,22 @@
+﻿job_id,repo_path (unchanged),description,SYS-ITEM,KIND,convention_alias,exported_to_tree
+e026,runs\_dev\pullrod,pullrod actuation study,SUS-ACTF,KIN,MR003-SUS-ACTF-KIN-e026,
+e049,runs\_dev\mhb\final\e049_loads.mat,frame FE loads,FRM-FRAME,FEA,MR003-FRM-FRAME-FEA-e049,
+e051,runs\_dev\mhb\final\e051_F05C_bracket.mat,F05C bracket FE,FRM-TABS,FEA,MR003-FRM-TABS-FEA-e051,
+e055,runs\_dev\mhb\final\e055_tabfix.mat,tab fixes FE,FRM-TABS,FEA,MR003-FRM-TABS-FEA-e055,
+e057,runs\_dev\mhb\final\e057_r63e.mat,frame r6.3e FE,FRM-FRAME,FEA,MR003-FRM-FRAME-FEA-e057,
+e061,runs\_dev\mhb\final\e061_r63e_PBPM2108_option.mat,frame r6.3e PB-PM 2.108 option,FRM-FRAME,FEA,MR003-FRM-FRAME-FEA-e061,
+e062,runs\_dev\mhb\final\e062_r63e_final.mat,"frame r6.3e FINAL FE (loads basis for CP r2, FRM_007/008)",FRM-FRAME,FEA,MR003-FRM-FRAME-FEA-e062,
+e128,runs\_dev\rearact5\RR5p_seed.mat,rear actuation RR5 (lead-accepted 21 Nov),SUS-ACTR,KIN,MR003-SUS-ACTR-KIN-e128,
+e133,runs\_dev\dash3\e133.m,car (d2) score + T 2.1.4 / dynamic clearance,PERF-SCORE,SIM,MR003-PERF-SCORE-SIM-e133,
+e134,runs\_dev\dash3\e134.m,Monte Carlo on car (d2),PERF-MC,SIM,MR003-PERF-MC-SIM-e134,MR003-PERF-MC-DATA-e134-F02-Samples.csv; MR003-PERF-MC-DATA-e134-F02-VarianceShare.csv
+e135,runs\_dev\dash3\e135.m,d2data (car d2 data tables),PERF-LAPSIM,DATA,MR003-PERF-LAPSIM-DATA-e135,MR003-SUS-KIN-DATA-e135-FrontHeave.csv; MR003-SUS-KIN-DATA-e135-FrontSteer.csv; MR003-SUS-KIN-DATA-e135-RearHeave.csv; MR003-PERF-MASS-DATA-e135-Components.csv; MR003-AER-MAP-DATA-e135-hF_hR45.csv; MR003-AER-MAP-DATA-e135-hR_hF35.csv; MR003-PERF-LAPSIM-DATA-e135-LapsIndex.csv; MR003-PERF-GEARING-DATA-e135-RpmHistogram.csv
+e136,runs\_dev\dash3\e136.m,sens_d2 (sensitivity / tornado),PERF-SENS,SIM,MR003-PERF-SENS-SIM-e136,MR003-PERF-SENS-DATA-e136-Tornado.csv
+e137,runs\_dev\dash3\e137.m,figs_d2 (deck figures F01-F13),PERF-LAPSIM,FIG,MR003-PERF-LAPSIM-FIG-e137,MR003-PERF-SCORE-FIG-e137-F01-ScoreByEvent.png; MR003-PERF-SCORE-DATA-e137-F01-ScoreByEvent.csv; MR003-PERF-MC-FIG-e137-F02-MonteCarlo.png; MR003-PERF-SENS-FIG-e137-F03-Tornado.png; MR003-PERF-LAPSIM-FIG-e137-F04-SpeedTraces.png; MR003-PERF-LAPSIM-FIG-e137-F05-GG.png; MR003-PERF-SETUP-FIG-e137-F06-Kinematics.png; MR003-PERF-MASS-FIG-e137-F07-MassBreakdown.png; MR003-PERF-GEARING-FIG-e137-F08-RpmTorque.png; MR003-PERF-GEARING-DATA-e137-F08-TorqueCurves.csv; MR003-PERF-LAPSIM-FIG-e137-F09-AeroMap.png
+e138,runs\_dev\dash3\e138_stop.m,queue stop marker,ADM-QUEUE,CODE,MR003-ADM-QUEUE-CODE-e138,
+e139,runs\_dev\dash3\e139.m,d2b,PERF-LAPSIM,SIM,MR003-PERF-LAPSIM-SIM-e139,
+e140,runs\_dev\dash3\e140.m,perf_sweeps (gear / wing sweeps),PERF-GEARING,SIM,MR003-PERF-GEARING-SIM-e140,MR003-PERF-GEARING-FIG-e140-F10-Gearing.png; MR003-PERF-GEARING-DATA-e140-F10-Gearing.csv; MR003-PERF-SETUP-FIG-e140-F11-WingHoles.png; MR003-PERF-SETUP-DATA-e140-F11-WingHoles.csv; MR003-PERF-SETUP-DATA-e140-WingSweep.csv; MR003-PERF-GEARING-DATA-e140-GearSweep.csv; MR003-PERF-GEARING-DATA-e140-ShiftPoints.csv; MR003-PERF-GEARING-DATA-e140-ShiftPointsSummary.csv
+e141,runs\_dev\dash3\e141.m,"perf_setup (setup sheet, event setups, fuel)",PERF-SETUP,SIM,MR003-PERF-SETUP-SIM-e141,MR003-PERF-SETUP-FIG-e141-F12-Dampers.png; MR003-PERF-SETUP-DATA-e141-F12-Dampers.csv; MR003-PERF-LAPSIM-FIG-e141-F13-FuelEfficiency.png; MR003-PERF-LAPSIM-DATA-e141-F13-Fuel.csv; MR003-PERF-LAPSIM-DATA-e141-F13-Efficiency.csv; MR003-PERF-SETUP-DATA-e141-SetupSheet.csv; MR003-PERF-SETUP-DATA-e141-EventSetups.csv; MR003-PERF-SETUP-DATA-e141-Dampers.csv; MR003-PERF-LAPSIM-DATA-e141-Fuel.csv; MR003-PERF-LAPSIM-DATA-e141-EfficiencyVsEFmin.csv; MR003-SUS-DAMPF-DATA-e141-TTX25_C12R12.csv
+e142,runs\_dev\dash3\e142.m,imp3 (import 3),PERF-LAPSIM,SIM,MR003-PERF-LAPSIM-SIM-e142,
+e143,runs\_dev\dash3\e143_stop.m,queue stop marker,ADM-QUEUE,CODE,MR003-ADM-QUEUE-CODE-e143,
+e144-e146,(handoff: perf close-out; e146 = car d2 315.71 kg basis),perf close-out jobs (no script in dash3),PERF-LAPSIM,SIM,MR003-PERF-LAPSIM-SIM-e144-e146,
+e147,runs\_dev\dash3\e147.m,floor_study (rpm floor vs gearing; model B score basis),PERF-GEARING,SIM,MR003-PERF-GEARING-SIM-e147,MR003-PERF-GEARING-FIG-e147-F10-FloorGearing.png; MR003-PERF-GEARING-DATA-e147-FloorGearSweep.csv; MR003-PERF-GEARING-DATA-e147-FloorSlipRpm.csv; MR003-PERF-GEARING-DATA-e147-FloorGearSweep-perf.csv; MR003-PERF-GEARING-DATA-e147-FloorSlipRpm-perf.csv

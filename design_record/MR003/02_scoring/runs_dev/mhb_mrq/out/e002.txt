@@ -1,0 +1,10 @@
+MRQ ERROR: Brace indexing is not supported for variables of type struct.
+
+Error in mrq_server (line 32)
+        mrqTxt = evalc('try, eval(mrqCode); catch mrqE, fprintf(''MRQ ERROR: %s\n'', getReport(mrqE, ''extended'', ''hyperlinks'', ''off'')); end');
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in run (line 100)
+evalin('caller', strcat(scriptStem, ';'));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[mrq e002: 0.6 s, finished 20-Nov-2026 10:28:35]

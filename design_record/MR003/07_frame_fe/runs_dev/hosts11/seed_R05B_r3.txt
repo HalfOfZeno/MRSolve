@@ -1,0 +1,6 @@
+rear feasSeed from the reference corner: worst row 27.511 -> 0.000000 in 96 s (exit 1, 0 rows violated)
+rear seed (start 0): 209 rows, 0 violated, worst 0.00000
+       0.0000  (a) axle to tube PB-PM
+       0.0000  (e) pickup clevis to the rocker axle >= 28
+       0.0000  host window pivot (rule B)
+rear seed done: worst row 0.000000, 96 s

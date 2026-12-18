@@ -1,0 +1,142 @@
+{
+ "frame": "car: X rearward from the front-axle centre, Y left, Z up, mm; LH set, _rh = mirror XZ",
+ "sections": "closed spline through the points (idx order: suction TE -> LE -> pressure TE) + 3-point arc TE through te_arc_mid; loft straight between y0 and y1",
+ "te_mm": {
+  "mains": 3,
+  "flaps": 2,
+  "full_round": true
+ },
+ "flaps": {
+  "FW": {
+   "pivot": [
+    -514.2101235814803,
+    163.20232331686682
+   ],
+   "adjuster_base": [
+    -426.81106485365433,
+    194.197777283394
+   ],
+   "range_deg": [
+    20,
+    32
+   ],
+   "base_deg": 24,
+   "lowest_setting": "20 deg (team decision 21 Nov; rev B 16 deg dropped)"
+  },
+  "RW": {
+   "pivot": [
+    1965.015871510959,
+    951.6324976808243
+   ],
+   "adjuster_base": [
+    1997.893510475475,
+    978.0707357477527
+   ],
+   "range_deg": [
+    42,
+    54
+   ],
+   "base_deg": 46
+  }
+ },
+ "adjuster_positions": {
+  "FW": {
+   "20": [
+    -424.8618309972507,
+    188.02562376994877
+   ],
+   "24": [
+    -426.81106485365433,
+    194.197777283394
+   ],
+   "28": [
+    -429.1860981388573,
+    200.21892406076648
+   ],
+   "32": [
+    -431.97535992943153,
+    206.05972968021035
+   ]
+  },
+  "RW": {
+   "42": [
+    1999.6576604589384,
+    975.7129053694057
+   ],
+   "46": [
+    1997.893510475475,
+    978.0707357477527
+   ],
+   "50": [
+    1995.9691839398251,
+    980.2997616877999
+   ],
+   "54": [
+    1993.894055977438,
+    982.3891235992285
+   ]
+  }
+ },
+ "inserts": {
+  "D_outer": 10.0,
+  "D_inner": 6.0,
+  "L": 12.0,
+  "note": "at the pivot and adjuster points of each flap end; FW flap ends |Y| 228.25 and 710, RW flap2 ends |Y| 692"
+ },
+ "stations": {
+  "FW_main": [
+   -710,
+   710
+  ],
+  "FW_flap": [
+   228.25,
+   710
+  ],
+  "tipplate": [
+   225.25,
+   228.25
+  ],
+  "EP_FW": [
+   710,
+   713
+  ],
+  "footplate_Y": [
+   713,
+   743
+  ],
+  "RW": [
+   -692,
+   692
+  ],
+  "EP_RW": [
+   692,
+   695
+  ]
+ },
+ "front_hardblocks": {
+  "X": [
+   [
+    -737.2,
+    -706.8
+   ],
+   [
+    -643.2,
+    -612.8
+   ]
+  ],
+  "absY": [
+   186.1,
+   196.1
+  ],
+  "note": "F1 r1 arm footprints, M5 tapped (X -722 / -628)"
+ },
+ "r3p1_changes": [
+  "FW_tipplate outline offset 0.3 mm from the round-TE main section (was the sharp-TE polygon: 12.8 mm3 clash); the solid is then also cut with the FW_main solid (removes the residual 8.1 mm3 from loft spline deviation) - in native CAD: offset the tip-plate sketch 0.3 mm from the main section or cut it with the main body",
+  "EP_FW_L/R_edgebead box-trimmed over the footplate root (was <= 230 mm3 overlap)",
+  "EP_FW_L/R_footplate cut with the endplate at its root (R3.2 root round sat 0.2 mm into the plate)"
+ ],
+ "step": {
+  "lh": "MR003_aero_wings_r3.step",
+  "rh": "MR003_aero_wings_r3_rh.step"
+ }
+}

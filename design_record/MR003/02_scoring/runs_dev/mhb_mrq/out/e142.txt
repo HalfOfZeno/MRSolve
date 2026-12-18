@@ -1,0 +1,50 @@
+attempt 1: RUN 20261122T103405_4e0aa1 status gateFailed
+  layoutMass     done       | IMPORT of the MR003A car record: 315.72 kg with driver (240.72 kg car), front 42.2 %, CG height 320 mm; frame row 31.93 kg (tubes 29.93 + gussets 2.00), K 925.3 N m/deg; 9 gaps
+       warning: MASS MISMATCH: the sources give 315.72 / 320.76 kg (spread 5.0 kg); this page uses the SCORED car, 315.72 kg
+  score          done       | IMPORT of the fsScoreCar result of car d2 (MR003 car (d2) = (d1) + FW r4 hole L (BA1 parts swap), frame r6.3e, F05C / R05B; score job dash3 e133 (mhb/rad/d2score.m)): 572.54 capped / 604.060 uncapped, stretch 412.415; times [3.878 4.767 69.148 66.881]; bars [263 500]
+       warning: Efficiency not scored: EFmin not supplied (opts.efficiencyFile): Efficiency (D 9.4) is not scored.
+       warning: bound-active score (D4): rear bar 500 N m/deg sits on its box bound [0 500]
+  aeroPackage    done       | no gate
+       warning: view not written (MATLAB:nonExistentField): Unrecognized field name "fw_elements".
+  intakeExhaust  done       | tightest frame margin +8.0 mm (INT filter F1 behind the main hoop (right) to HR_L-HR_R); intake inside the surface envelope: 1; lowest intake part Z 523 mm
+  frameStructure gateFailed | frame r6.3e (21 Nov 2026: r6.3d + rear-plane diagonal DLa-DHb 25.4 x 1.245 (T 7.3.1) + details r0 steering / engine-tab / FW / diff diff; e055 tab fixes; rocker r1) imported: 112 elements, 14 load cases; sizing record: 0 failing members, worst utilG 0.959, K 925 / 840 N m/deg (engine in / out)
+       warning: view not written (MATLAB:table:UnrecognizedVarName): Unrecognized table variable name 'F_design_N'.
+       warning: cross-check failed: tube mass: frame record against the skeleton META row tube_kg (2 decimals) (NaN kg)
+  cornersPack    notRun     | 
+  cadPackage     notRun     | 
+  lapTraces      notRun     | 
+  designRecords  notRun     | 
+  monteCarlo     notRun     | 
+not done: frameStructure, cornersPack, cadPackage, lapTraces, designRecords, monteCarlo -> aero package back to its rev A defaults (skeleton kept)
+attempt 2: RUN 20261122T103417_9374b9 status gateFailed
+  layoutMass     cached     | IMPORT of the MR003A car record: 315.72 kg with driver (240.72 kg car), front 42.2 %, CG height 320 mm; frame row 31.93 kg (tubes 29.93 + gussets 2.00), K 925.3 N m/deg; 9 gaps
+       warning: MASS MISMATCH: the sources give 315.72 / 320.76 kg (spread 5.0 kg); this page uses the SCORED car, 315.72 kg
+  score          cached     | IMPORT of the fsScoreCar result of car d2 (MR003 car (d2) = (d1) + FW r4 hole L (BA1 parts swap), frame r6.3e, F05C / R05B; score job dash3 e133 (mhb/rad/d2score.m)): 572.54 capped / 604.060 uncapped, stretch 412.415; times [3.878 4.767 69.148 66.881]; bars [263 500]
+       warning: Efficiency not scored: EFmin not supplied (opts.efficiencyFile): Efficiency (D 9.4) is not scored.
+       warning: bound-active score (D4): rear bar 500 N m/deg sits on its box bound [0 500]
+  aeroPackage    done       | no gate
+  intakeExhaust  cached     | tightest frame margin +8.0 mm (INT filter F1 behind the main hoop (right) to HR_L-HR_R); intake inside the surface envelope: 1; lowest intake part Z 523 mm
+  frameStructure gateFailed | frame r6.3e (21 Nov 2026: r6.3d + rear-plane diagonal DLa-DHb 25.4 x 1.245 (T 7.3.1) + details r0 steering / engine-tab / FW / diff diff; e055 tab fixes; rocker r1) imported: 112 elements, 14 load cases; sizing record: 0 failing members, worst utilG 0.959, K 925 / 840 N m/deg (engine in / out)
+       warning: view not written (MATLAB:table:UnrecognizedVarName): Unrecognized table variable name 'F_design_N'.
+       warning: cross-check failed: tube mass: frame record against the skeleton META row tube_kg (2 decimals) (NaN kg)
+  cornersPack    notRun     | 
+  cadPackage     notRun     | 
+  lapTraces      notRun     | 
+  designRecords  notRun     | 
+  monteCarlo     notRun     | 
+not done: frameStructure, cornersPack, cadPackage, lapTraces, designRecords, monteCarlo -> aero package back to its rev A defaults (skeleton kept)
+banner: 20261122T103417_9374b9  |  MR003A import3  |  gateFailed  |  ctx FS2027_ctx_v2c (34b74990)  |  qss, imported: 572.5 capped / 604.1 uncapped  |  code had uncommitted changes
+page Runs           | axes with content 0 of 0 | tables with rows 3 of 3 | note "Run 20261122T103417_9374b9: gateFailed, 4 of 10 selected stages finished."
+page Car            | axes with content 0 of 0 | tables with rows 0 of 3 | note "Stage designRecords: notRun in run 20261122T103417_9374b9 (import solveline, stage designRecords: the design notes, word for word)."
+page Corners        | axes with content 0 of 3 | tables with rows 0 of 9 | note "Stage cornersPack: notRun in run 20261122T103417_9374b9 (import solveline, stage cornersPack: the corner record import)."
+page Mass           | axes with content 1 of 2 | tables with rows 6 of 9 | note "MR003A | car record (import) | 315.72 kg with driver (240.72 kg car) | front 42.2 % | CG height 320 mm | frame 31.93 kg (tubes 29.93 + gussets 2.00), K 925.3 | MASS MISMATCH: 315.7 / 320.8 kg in the sources (this page: the scored car)"
+page Aero           | axes with content 4 of 4 | tables with rows 1 of 1 | note "MR003A | 93 maps, runs/_dev/aero_revA/aero_map_MR003_revA_index.csv | lowOrder_isolatedElement_CFDequivalent | undertray is a PLACEHOLDER constant"
+page IntakeExhaust  | axes with content 3 of 3 | tables with rows 1 of 1 | note "MR003A | capsules runs/_dev/dash2/mr003a_ie_revH_inputs.mat | plenum runs/_dev/frame2/ie_revG_plenum.mat | frame runs/_dev/dash3/MR003_frame_r6p3e_RR5_v144_skeleton.csv"
+page Lap            | axes with content 2 of 6 | tables with rows 1 of 2 | note "MR003A | qss, imported | ctx FS2027_ctx_v2c | Tmin FSAA26-CV | perCourse; imported from runs/_dev/dash3/MR003_d2_traces_dash.mat (car d2)"
+page Structure      | axes with content 0 of 7 | tables with rows 0 of 11 | note "Stage frameStructure: gateFailed in run 20261122T103417_9374b9 (import solveline, stage frameStructure: the frame record import)."
+page Robustness     | axes with content 0 of 4 | tables with rows 0 of 1 | note "Stage monteCarlo: notRun in run 20261122T103417_9374b9 (evaluate solveline)."
+page Export         | axes with content 0 of 1 | tables with rows 0 of 6 | note "Stage cadPackage: notRun in run 20261122T103417_9374b9 (import solveline, stage cadPackage: the CAD package manifest)."
+launch: cd('C:\Users\yoges\Documents\FSAE_SimSuite'); setup; addpath('C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash3\code', '-begin'); app = MRSolve([], '20261122T103417_9374b9');
+imp3 DONE
+
+[mrq e142: 53.7 s, finished 22-Nov-2026 14:34:57]

@@ -1,0 +1,1 @@
+start "MRSolve demo MR003A (tracked)" matlab -nosplash -r "cd('C:\Users\yoges\Documents\FSAE_SimSuite'); setup; app = MRSolve([], '20261120T100531_6178e2');"

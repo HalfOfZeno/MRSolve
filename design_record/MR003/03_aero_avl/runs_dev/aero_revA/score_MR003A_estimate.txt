@@ -1,0 +1,3 @@
+B map + rev A wing masses, frame as scored (35.55 kg, K 795)   uncapped 597.96 capped 573.04 bars [700 125] mass 314.22 kg events [75.3 96.4 103.2 323.1]
+C = B + frame r5b (30.92 + 1.37 kg, K 891)                     uncapped 603.56 capped 574.89 bars [700 125] mass 310.96 kg events [75.8 97.4 104.2 326.2]
+D = B + frame r5a (34.87 + 2.09 kg, K 1123)                    uncapped 596.17 capped 572.19 bars [700 187.5] mass 315.63 kg events [75.1 96.1 102.8 322.2]

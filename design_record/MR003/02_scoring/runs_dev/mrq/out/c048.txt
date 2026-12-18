@@ -1,0 +1,147 @@
+X117: % ---------------------------------------------------------------- tabs: every chassis pickup on its frame node
+X118: tabList = {'FLFAI','RODEND','FLBJO';'FLRAI','RODEND','FLBJO';'FUFAI','RODEND','FUBJO';'FURAI','RODEND','FUBJO'; ...
+X119:            'RLFAI','RODEND','RLBJO';'RLRAI','RODEND','RLBJO';'RUFAI','RODEND','RUBJO';'RURAI','RODEND','RUBJO'; ...
+X120:            'RTLI','RODEND','RTLO';'TRI','RACK','TRO';'FBCP','ROCKER','FBCPR';'RBCP','ROCKER','RBCPR';'FDCP','DAMPER','FBCDA';'RDCP','DAMPER','RBCDA'};
+X121: piv = struct('FLFAI', {{'FLFAI', 'FLRAI'}}, 'FLRAI', {{'FLFAI', 'FLRAI'}}, 'FUFAI', {{'FUFAI', 'FURAI'}}, 'FURAI', {{'FUFAI', 'FURAI'}}, ...
+X122:              'RLFAI', {{'RLFAI', 'RLRAI'}}, 'RLRAI', {{'RLFAI', 'RLRAI'}}, 'RUFAI', {{'RUFAI', 'RURAI'}}, 'RURAI', {{'RUFAI', 'RURAI'}});
+X123: tn = getfield_or(opts, 'tabNode', struct()); tabAx = getfield_or(opts, 'tabAxis', struct()); trows = strings(0, 1); maxFoot = 0;
+X124: for k = 1:size(tabList, 1)
+X125:     n = tabList{k, 1}; if ~isfield(HP, n), continue, end
+X126:     for sd = {'_L', 1; '_R', -1}'
+X127:         p = HP.(n) .* [1 sd{2} 1]; key = [n sd{1}];
+X128:         if isfield(tn, key), ni = find(strcmp(F.names, tn.(key)), 1); else, [~, ni] = min(vecnorm(F.X - p, 2, 2)); end
+X129:         maxFoot = max(maxFoot, norm(F.X(ni, :) - p));
+X130:         axv = [NaN NaN NaN];
+X131:         if isfield(piv, n), a = HP.(piv.(n){1}) .* [1 sd{2} 1]; b = HP.(piv.(n){2}) .* [1 sd{2} 1]; axv = (b - a) / norm(b - a);
+X132:         elseif any(strcmp(n, {'FBCP', 'RBCP'})), axv = HP.([n(1) 'BCAX']) .* [1 sd{2} 1];
+X133:         elseif isfield(tabAx, n), axv = tabAx.(n)(:)' .* [1 sd{2} 1];   % TABS COPY: opts.tabAxis
+X134:         end
+X135:         trows(end + 1) = sprintf('TAB,%s,%s,%s,%s,%s,%s,%s%s,%s', key, fname(F.names{ni}), num(axv(1)), num(axv(2)), num(axv(3)), ...
+X136:             tabList{k, 2}, tabList{k, 3}, sd{1}, loadOf(key)); %#ok<AGROW>
+X137:     end
+X138: end
+X139: % ---------------------------------------------------------------- gussets at the fatigue / static hot ends
+X140: grows = strings(0, 1);
+X186:     function s = uMember(lab)
+X187:         s = ''; if isempty(SR) || ~isfield(SR, 'static'), return, end
+X188:         i = find(strcmp(SR.static.member, lab), 1); if ~isempty(i), s = num(SR.static.util(i)); end
+X189:     end
+X190:     function s = loadOf(key)
+X191:         s = ''; if isempty(SR) || ~isfield(SR, 'lugs'), return, end
+X192:         i = find(strcmp(SR.lugs.pickup, key), 1); if ~isempty(i), s = num(SR.lugs.F_N(i)); end
+X193:     end
+     <strong>pivot</strong>                  <strong>axis_old</strong>                            <strong>axis_new</strong>                <strong>halfSpan_old</strong>    <strong>halfSpan_new</strong>
+    <strong>________</strong>    <strong>________________________________</strong>    <strong>________________________________</strong>    <strong>____________</strong>    <strong>____________</strong>
+
+    {'FBCP'}    -0.50345      -0.324    -0.80097    -0.48597    -0.26137    -0.83398       24.604              30   
+    {'RBCP'}     0.83815     0.17256    -0.51743     0.86986     0.27451    -0.40988       28.717          26.181   
+
+      <strong>name</strong>               <strong>old_F04F_R05A</strong>                    <strong>new_F04G_R05B</strong>            <strong>moved_mm</strong>
+    <strong>_________</strong>    <strong>_____________________________</strong>    <strong>_____________________________</strong>    <strong>________</strong>
+
+    {'FPRO' }    -69.757     527.83     190.12    -70.684     528.12     189.77     1.0336 
+    {'FBCP' }    -217.09     178.63     333.18    -233.41     197.98      339.8      26.16 
+    {'FBCPR'}    -247.09     190.14      376.6    -258.86     211.03     378.95     24.094 
+    {'FBCDA'}    -315.22     193.38     358.98    -317.64     207.12     356.65     14.143 
+    {'FDCP' }    -395.63     45.559     424.23    -387.31      53.85     421.85     11.984 
+    {'RPRO' }       1550     515.65     186.92       1550     525.39     186.94     9.7451 
+    {'RBCP' }     1715.7     269.89     316.04     1726.2     292.31     316.56     24.768 
+    {'RBCPR'}     1741.3      315.6     317.61     1740.8     343.29     324.34     28.494 
+    {'RBCDA'}     1763.4     178.45     312.02     1790.6     214.83     339.06     52.855 
+    {'RDCP' }     1687.8     219.94     153.97     1720.2     228.03     174.41     39.135 
+
+           front: [1×1 struct]
+            rear: [1×1 struct]
+    frontMetrics: [1×1 struct]
+     rearMetrics: [1×1 struct]
+      frontLinks: [1×1 struct]
+       rearLinks: [1×1 struct]
+
+pickup      old max N  new max N  governing case (new)
+FUFAI_L          3674       3673  Max braking (lap sim peak) (ggv)
+FURAI_L          2755       2758  Combined braking + lateral (friction ellipse, 45 deg) (right turn) (ggv)
+FLFAI_L          9692       9676  Max braking (lap sim peak) (ggv)
+FLRAI_L          6203       6425  Combined braking + lateral (friction ellipse, 45 deg) (right turn) (ggv)
+TRI_L             821        817  Combined braking + lateral (friction ellipse, 45 deg) (right turn) (ggv)
+FBCP_L           1996       1764  Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FL (design)
+FDCP_L           2919       3382  Combined braking + lateral (friction ellipse, 45 deg) (right turn) (ggv)
+RUFAI_L          1461       1459  Bump 3.0 g vertical (one wheel) - RL (design)
+RURAI_L          2489       2489  Combined braking + lateral (friction ellipse, 45 deg) (right turn) (ggv)
+RLFAI_L          2666       2852  Max lateral (lap sim peak, right turn) (ggv)
+RLRAI_L          5688       5210  Bump 3.0 g vertical (one wheel) - RL (design)
+RTLI_L           1094       1093  Max traction (lap sim peak) (ggv)
+RBCP_L           8457       7847  Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RL (design)
+RDCP_L           2709       2681  Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RL (design)
+    {'R'}    {'RACK'}    {'mat'}
+
+     pickup: 'FLFAI'
+       kind: 'RODEND'
+       host: 'PL-F1'
+         D0: 25.4000
+         t0: 1.2446
+       node: 'PL'
+      aNode: 0
+          h: 15.0000
+       hAct: 15.0000
+          u: [0.9976 0.0119 0.0684]
+          n: [-0.0119 0.9999 -8.1335e-04]
+          p: [-203.4602 223.4750 177.7706]
+          g: [1×1 struct]
+          U: [1×1 struct]
+         U0: [1×1 struct]
+         v0: [0.3326 0.5847 1.4417 0.6790 1.1941 2.1411]
+          v: [0.3326 0.3508 0.3272 0.2296 0.5543 0.7225]
+       hist: 'tear-out 1.44 / net 0.68 -> e/D 2.0; weld 1.12 / root 2.02 -> t 4; weld 0.75 / root 1.13 -> t 5; '
+       Fraw: 9.6921e+03
+    rawCase: 'Max braking (lap sim peak)'
+         Fd: 1.4538e+04
+      dCase: 'Max braking (lap sim peak)'
+         Vd: [6.5792e+03 1.2878e+04 1.4921e+03]
+        Fax: 6.8186e+03
+       pass: 1
+        ang: 19.2109
+       nTab: 2
+    earNote: ''
+         eD: 2
+      inWin: 0
+     rodend: 1.1739
+       elig: 1
+       good: 0
+        alt: 'alternative host PL-PU: h 18.2, t 4, foot 60, host wall 5.16'
+
+pickup,side,kind,foot_node,host_tube,host_OD_mm,host_wall_mm,foot_type,foot_to_node_mm,surface_to_bolt_mm,in_window,bolt,hole_mm,tab_t_mm,width_mm,e_mm,e_over_D,foot_len_mm,weld_leg_mm,n_plates,F_raw_N,raw_case,F_design_N,design_case,F_axial_design_N,u_bolt,u_bearing,u_tearout,u_net,u_weld,u_root,u_host,u_rodend_MM5,ax,ay,az,x,y,z,status,fixes,note
+FLFAI,L,RODEND,PL_L,PL-F1,25.4,1.2446,transverse,0.0,15.0,0,M8 8.8,8.2,5,32,16,2.00,25.4,5,2,9692,"Max braking (lap sim peak)",14538,"Max braking (lap sim peak)",6819,0.33,0.35,0.33,0.23,0.55,0.72,1.25,1.17,0.9976,0.0119,0.0684,-203.460,223.475,177.771,FLAG host wall + rod end,"tear-out 1.44 / net 0.68 -> e/D 2.0; weld 1.12 / root 2.02 -> t 4; weld 0.75 / root 1.13 -> t 5;","tabs saddle the lower ...
+FLFAI,R,RODEND,PL_R,PL-F1 (mirror),25.4,1.2446,transverse,0.0,15.0,0,M8 8.8,8.2,5,32,16,2.00,25.4,5,2,9692,"Max braking (lap sim peak)",14538,"Max braking (lap sim peak)",6819,0.33,0.35,0.33,0.23,0.55,0.72,1.25,1.17,0.9976,-0.0119,0.0684,-203.460,-223.475,177.771,FLAG host wall + rod end,"tear-out 1.44 / net 0.68 -> e/D 2.0; weld 1.12 / root 2.02 -> t 4; weld 0.75 / root 1.13 -> t 5;","tabs saddl ...
+FLRAI,L,RODEND,F7_L,F7-F8,30,2,longitudinal,0.0,18.0,1,M8 8.8,8.2,3,24,12,1.50,50,3,2,6203,"Combined braking + lateral (friction ellipse, 45 deg) (right turn)",9305,"Combined braking + lateral (friction ellipse, 45 deg) (right turn)",3938,0.22,0.38,0.95,0.45,0.40,0.83,0.86,0.75,0.9976,0.0119,0.0684,146.587,227.650,201.756,OK upsized,"weld 0.95 / root 1.81 -> foot 30; weld 0.72 / root 1.42 -> foot ...
+FLRAI,R,RODEND,F7_R,F7-F8 (mirror),30,2,longitudinal,0.0,18.0,1,M8 8.8,8.2,3,24,12,1.50,50,3,2,6203,"Combined braking + lateral (friction ellipse, 45 deg) (right turn)",9305,"Combined braking + lateral (friction ellipse, 45 deg) (right turn)",3938,0.22,0.38,0.95,0.45,0.40,0.83,0.86,0.75,0.9976,-0.0119,0.0684,146.587,-227.650,201.756,OK upsized,"weld 0.95 / root 1.81 -> foot 30; weld 0.72 / root 1 ...
+FUFAI,L,RODEND,PU_L,PU-RK,19.05,0.889,transverse,0.0,18.2,1,M8 8.8,8.2,4,24,12,1.50,19.05,4,2,3674,"Max braking (lap sim peak)",5511,"Max braking (lap sim peak)",2710,0.12,0.16,0.40,0.19,0.65,0.99,1.57,0.44,0.9966,0.0194,0.0801,-188.650,223.475,329.483,FLAG host wall,"weld 0.96 / root 1.70 -> t 4;","tabs saddle the PU-RK rail at node PU; host wall 1.57 with 180 MPa (0.93 with 305) on the 19.05 x  ...
+TAB,FLFAI_L,PL_L,0.9976,0.0119,0.06835,RODEND,FLBJO_L,1.454e+04
+TAB,FLFAI_R,PL_R,0.9976,-0.0119,0.06835,RODEND,FLBJO_R,1.454e+04
+TAB,FLRAI_L,F7_L,0.9976,0.0119,0.06835,RODEND,FLBJO_L,9305
+TAB,FLRAI_R,F7_R,0.9976,-0.0119,0.06835,RODEND,FLBJO_R,9305
+TAB,FUFAI_L,PU_L,0.9966,0.01942,0.08014,RODEND,FUBJO_L,5511
+TAB,FUFAI_R,PU_R,0.9966,-0.01942,0.08014,RODEND,FUBJO_R,5511
+TAB,FURAI_L,F8_L,0.9966,0.01942,0.08014,RODEND,FUBJO_L,4133
+TAB,FURAI_R,F8_R,0.9966,-0.01942,0.08014,RODEND,FUBJO_R,4133
+TAB,RLFAI_L,CL_L,0.9925,-1.187e-11,-0.1221,RODEND,RLBJO_L,3999
+TAB,RLFAI_R,CL_R,0.9925,1.187e-11,-0.1221,RODEND,RLBJO_R,3999
+TAB,RLRAI_L,PB_L,0.9925,-1.187e-11,-0.1221,RODEND,RLBJO_L,6541
+TAB,RLRAI_R,PB_R,0.9925,1.187e-11,-0.1221,RODEND,RLBJO_R,6541
+TAB,RUFAI_L,CU_L,0.9947,2.755e-10,0.1024,RODEND,RUBJO_L,1832
+TAB,RUFAI_R,CU_R,0.9947,-2.755e-10,0.1024,RODEND,RUBJO_R,1832
+TAB,RURAI_L,PM_L,0.9947,2.755e-10,0.1024,RODEND,RUBJO_L,3734
+TAB,RURAI_R,PM_R,0.9947,-2.755e-10,0.1024,RODEND,RUBJO_R,3734
+TAB,RTLI_L,PB_L,0.9777,0.1784,-0.1106,RODEND,RTLO_L,1640
+TAB,RTLI_R,PB_R,0.9777,-0.1784,-0.1106,RODEND,RTLO_R,1640
+TAB,TRI_L,RK_L,0,1,0,RACK,TRO_L,1232
+TAB,TRI_R,RK_R,0,-1,0,RACK,TRO_R,1232
+TAB,FBCP_L,PU_L,-0.5034,-0.324,-0.801,ROCKER,FBCPR_L,2975
+TAB,FBCP_R,PU_R,-0.5034,0.324,-0.801,ROCKER,FBCPR_R,2975
+TAB,RBCP_L,PM_L,0.8381,0.1726,-0.5174,ROCKER,RBCPR_L,1.039e+04
+TAB,RBCP_R,PM_R,0.8381,-0.1726,-0.5174,ROCKER,RBCPR_R,1.039e+04
+TAB,FDCP_L,BX,0.5858,0.03866,0.8095,DAMPER,FBCDA_L,4378
+TAB,FDCP_R,BX,0.5858,-0.03866,0.8095,DAMPER,FBCDA_R,4378
+TAB,RDCP_L,PB_L,0.905,0.03305,-0.4241,DAMPER,RBCDA_L,3316
+TAB,RDCP_R,PB_R,0.905,-0.03305,-0.4241,DAMPER,RBCDA_R,3316
+
+[mrq c048: 2.7 s, finished 19-Nov-2026 13:51:55]

@@ -1,0 +1,18 @@
+PB_L-DLa       gap   -1.33 at X  1729.3 Y    64.0 Z   68.7 (OD 31.75)
+DLa-DLb        gap    1.84 at X  1729.3 Y    64.0 Z   68.7 (OD 25.40)
+DLb-PB_R       gap    1.84 at X  1729.3 Y  -116.0 Z   68.7 (OD 25.40)
+PB_L-PM_L      gap   36.00 at X  1689.3 Y   255.0 Z  159.8 (OD 31.75)
+PB_R-PM_R      gap   36.00 at X  1689.3 Y  -255.0 Z  159.8 (OD 31.75)
+CL_L-PB_L      gap   39.18 at X  1689.3 Y   255.0 Z  159.8 (OD 25.40)
+CL_R-PB_R      gap   39.18 at X  1689.3 Y  -255.0 Z  159.8 (OD 25.40)
+M1_L-CL_L      gap   58.87 at X  1290.7 Y   286.0 Z  123.7 (OD 25.40)
+DLb-PB_R t=0.1 Y -129.9 Z 77.8 gap 10.98
+DLb-PB_R t=0.3 Y -157.7 Z 96.0 gap 29.26
+DLb-PB_R t=0.5 Y -185.5 Z 114.3 gap 47.53
+DLb-PB_R t=0.6 Y -199.4 Z 123.4 gap 56.67
+DLb-PB_R t=0.7 Y -213.3 Z 132.5 gap 65.81
+DLb-PB_R t=0.8 Y -227.2 Z 141.6 gap 20.02
+DLb-PB_R t=0.9 Y -241.1 Z 150.7 gap 29.60
+DLb-PB_R t=1.0 Y -255.0 Z 159.8 gap 39.18
+
+[mrq k010: 9.7 s, finished 19-Nov-2026 11:21:46]

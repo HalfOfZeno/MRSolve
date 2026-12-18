@@ -1,0 +1,145 @@
+X139: % ---------------------------------------------------------------- gussets at the fatigue / static hot ends
+X140: grows = strings(0, 1);
+X141: if ~isempty(SR) && isfield(SR, 'fatigue') && ~isempty(SR.fatigue)
+X142:     hot = SR.fatigue.member(SR.fatigue.D > 0.5);
+X143:     if isfield(SR, 'static'), hot = union(hot, SR.static.member(SR.static.util > 0.8)); end
+X144:     for h = 1:numel(hot)
+X145:         e = find(strcmp(F.lab(:), hot{h}), 1); if isempty(e), continue, end
+X146:         for en = 1:2
+X147:             n0 = F.E(e, en); inc = find(any(F.E == n0, 2)); inc(inc == e) = [];
+X148:             d1 = F.X(F.E(e, 3 - en), :) - F.X(n0, :); d1 = d1 / norm(d1); best = inf; pick = 0;
+X149:             for q = reshape(inc, 1, [])
+X150:                 o = F.E(q, F.E(q, :) ~= n0); d2 = F.X(o, :) - F.X(n0, :); d2 = d2 / norm(d2); ang = acosd(d1 * d2');
+X151:                 if ang >= 30 && ang <= 150 && abs(ang - 90) < best, best = abs(ang - 90); pick = q; end
+X152:             end
+X153:             if pick > 0
+X154:                 grows(end + 1) = sprintf('GUSSET,%s,%s,%s,%g,%g', fname(F.names{n0}), memName(e), memName(pick), gLeg, gT); %#ok<AGROW>
+X155:             end
+X156:         end
+X157:     end
+X158:     grows = unique(grows, 'stable');
+X159: end
+X160: % ---------------------------------------------------------------- write
+X161: eng = S.engine.box;
+X162: prm = {'WHEELBASE', HP.RWC(1) - HP.FWC(1), 'Step 7 (RWC_X - FWC_X)'; 'TRACK_F', 2 * HP.FWC(2), 'Step 7'; 'TRACK_R', 2 * HP.RWC(2), 'Step 7'; ...
+X163:     'TYRE_RL', HP.FWC(3), 'loaded radius = wheel-centre height'; 'SY_WELD', 180, 'FS T 3.2.4 welded yield'; 'SU_WELD', 300, 'FS T 3.2.4 welded ultimate'; ...
+X164:     'GUSSET_LEG', gLeg, 'EN 1993-1-9 Table 8.4 detail 1 (50 < L <= 80 mm -> FAT 71)'; 'GUSSET_T', gT, 'gusset sheet'; ...
+X165:     'RE_BORE', 8, 'M8 rod end, double shear (team spec; confirm part)'; 'TAB_T', getfield_or(getfield_or(SR, 'lugSpec', struct()), 't', 3), 'pickup tab thickness (bfeStrengthScreen lug check)'; ...
+X166:     'ENGBOX_X0', eng(1), 'engine box (posed)'; 'ENGBOX_X1', eng(4), ''; 'ENGBOX_Y', eng(5), ''; 'ENGBOX_Z0', eng(3), ''; 'ENGBOX_Z1', eng(6), ''; ...
+    {'member'}    {'tube'}    {'L'}    {'util'}    {'utilG'}    {'hotEnds'}    {'status'}
+
+       <strong>member</strong>       <strong>tube</strong>      <strong>L</strong>      <strong>util</strong>      <strong>utilG</strong>     <strong>hotEnds</strong>      <strong>status</strong>  
+    <strong>____________</strong>    <strong>_____</strong>    <strong>___</strong>    <strong>______</strong>    <strong>_______</strong>    <strong>_______</strong>    <strong>__________</strong>
+
+    {'F7-F8'   }    {'H'}    184    1.1299    0.44716       2       {'gusset'}
+    {'F7_-F8_' }    {'H'}    184    1.1437    0.45612       2       {'gusset'}
+    {'F1_-FL1_'}    {'B'}    659    1.0186     0.9019       1       {'gusset'}
+    {'PL-PU'   }    {'N'}    152    2.9309     0.4002       2       {'gusset'}
+    {'PL_-PU_' }    {'N'}    152    2.9383    0.40099       2       {'gusset'}
+    {'M1-CL'   }    {'C'}    231     1.009    0.53264       1       {'gusset'}
+    {'CL-CU'   }    {'C'}    124    1.1091    0.44414       1       {'gusset'}
+    {'CL_-CU_' }    {'C'}    124     1.099    0.45914       1       {'gusset'}
+    {'CL-PB'   }    {'C'}    277    1.2946    0.65424       2       {'gusset'}
+    {'CL_-PB_' }    {'C'}    277    1.3023    0.68619       2       {'gusset'}
+    {'PB-PM'   }    {'B'}    192    1.2968     0.7072       1       {'gusset'}
+    {'PB_-PM_' }    {'B'}    192    1.2302    0.69306       1       {'gusset'}
+    {'DLb-PB_' }    {'C'}    171    1.3956     0.5083       1       {'gusset'}
+    {'DHb-PM_' }    {'C'}    157    1.1404    0.45568       1       {'gusset'}
+    {'BT-BX'   }    {'N'}    272    1.1958    0.79181       1       {'gusset'}
+    {'BT_-BX'  }    {'N'}    272    1.2053    0.79714       1       {'gusset'}
+    {'BX-PU_'  }    {'B'}    289    1.0309    0.60825       1       {'gusset'}
+    {'BX-PU'   }    {'B'}    289    1.0299    0.60829       1       {'gusset'}
+    {'PL-PX'   }    {'C'}    267    1.1429    0.84731       2       {'gusset'}
+    {'PL_-PX'  }    {'C'}    267    1.1307    0.83977       2       {'gusset'}
+
+40 GUSSET rows
+GUSSET,BT_L,BT_L-BX,BB_L-BT_L,80,1.6
+GUSSET,BX,BT_L-BX,BT_R-BX,80,1.6
+GUSSET,BT_R,BT_R-BX,BB_R-BT_R,80,1.6
+GUSSET,BX,BT_R-BX,BT_L-BX,80,1.6
+GUSSET,BX,BX-PU_L,BT_L-BX,80,1.6
+GUSSET,PU_L,BX-PU_L,PL_L-PU_L,80,1.6
+GUSSET,BX,BX-PU_R,BT_R-BX,80,1.6
+GUSSET,PU_R,BX-PU_R,PL_R-PU_R,80,1.6
+GUSSET,CL_L,CL_L-CU_L,M1_L-CL_L,80,1.6
+GUSSET,CU_L,CL_L-CU_L,CU_L-PM_L,80,1.6
+GUSSET,CL_L,CL_L-PB_L,CL_L-CU_L,80,1.6
+GUSSET,PB_L,CL_L-PB_L,PB_L-PM_L,80,1.6
+GUSSET,CL_R,CL_R-CU_R,M1_R-CL_R,80,1.6
+GUSSET,CU_R,CL_R-CU_R,CU_R-PM_R,80,1.6
+GUSSET,CL_R,CL_R-PB_R,CL_R-CU_R,80,1.6
+GUSSET,PB_R,CL_R-PB_R,PB_R-PM_R,80,1.6
+GUSSET,DHb,DHb-PM_R,DLb-DHb,80,1.6
+GUSSET,PM_R,DHb-PM_R,CU_R-PM_R,80,1.6
+GUSSET,DLb,DLb-PB_R,DLb-DHb,80,1.6
+GUSSET,PB_R,DLb-PB_R,CL_R-PB_R,80,1.6
+GUSSET,F1_L,F1_L-FL1_L,F1_L-F7_L,80,1.6
+GUSSET,F1_R,F1_R-FL1_R,F1_R-F7_R,80,1.6
+GUSSET,F7_L,F7_L-F8_L,PL_L-F7_L,80,1.6
+GUSSET,F8_L,F7_L-F8_L,F8_L-M8_L,80,1.6
+GUSSET,F7_R,F7_R-F8_R,PL_R-F7_R,80,1.6
+GUSSET,F8_R,F7_R-F8_R,F8_R-M8_R,80,1.6
+GUSSET,M1_L,M1_L-CL_L,M1_L-ME_L,80,1.6
+GUSSET,CL_L,M1_L-CL_L,CL_L-CU_L,80,1.6
+GUSSET,PB_L,PB_L-PM_L,CL_L-PB_L,80,1.6
+GUSSET,PM_L,PB_L-PM_L,CU_L-PM_L,80,1.6
+GUSSET,PB_R,PB_R-PM_R,CL_R-PB_R,80,1.6
+GUSSET,PM_R,PB_R-PM_R,CU_R-PM_R,80,1.6
+GUSSET,PL_L,PL_L-PU_L,BB_L-PL_L,80,1.6
+GUSSET,PU_L,PL_L-PU_L,BX-PU_L,80,1.6
+GUSSET,PL_L,PL_L-PX,PL_L-PU_L,80,1.6
+GUSSET,PX,PL_L-PX,PL_R-PX,80,1.6
+GUSSET,PL_R,PL_R-PU_R,BB_R-PL_R,80,1.6
+GUSSET,PU_R,PL_R-PU_R,BX-PU_R,80,1.6
+GUSSET,PL_R,PL_R-PX,PL_R-PU_R,80,1.6
+GUSSET,PX,PL_R-PX,PL_L-PX,80,1.6
+META,car,MR003
+META,ruleset,FS2027
+META,units,mm
+META,frame,r6.2
+META,set,r6.1 member set (lightest legal) on the F04G + R05B actuation points; carrier posts DLa-DHa and DLb-DHb are tubes (B); boss struts ME-EB and ME_-EA are tubes (C); front engine boss joints an ...
+META,criterion,305 MPa /1.5 recurring /1.15 rare; welded ends by gusset credit
+META,corners,F04G + R05B (wishbone; toe-link and steering pickups identical to F04F + R05A)
+META,K_Nm_per_deg,777 with the engine at 6 bosses (front bosses pinned); 654 engine out
+META,tube_kg,29.24 (33.26 m; boss struts included)
+META,gusset_kg,2.24 (28 overstressed member ends; a PAIR of 80 x 1.6 plates each; 0.080 kg per pair)
+META,total_kg,31.48
+META,new_tube_size,H = 30 x 2.0 mm for front hoop; main hoop and harness bar (FS T 3.2 hoop class: wall 2.0; area 175.9 mm2; I 17329 mm4); supply and wall tolerance to confirm
+META,bulkhead,overall 399.95 wide x 350.00 high; FS T 3.17.7 limit 400 x 350 without a diagonal: build the height to 349 +0/-1
+META,engine_bosses,EA EB front (stub from M8 + strut from ME on a 10 mm tab; see engine_diff_mounts.md); EC ED rear upper and ELa ELb rear lower on the diff carrier plates
+META,plates_not_tubes,carrier plates CP-L (EC; ELa; post DLa-DHa) and CP-R (ED; ELb; post DLb-DHb): 8 mm 7075; see engine_diff_mounts.md
+META,engine_boss_points,EA [1200.3 -185.7 371.3]; EB [1207.6 176.3 377.8]; EC [1526.1 75.8 511.2]; ED [1526.1 -73.2 511.2]; ELa [1505.1 66.3 253.5]; ELb [1505.1 -64.7 253.5]
+META,wing_loads,FW 1670 N on BT/BB; RW 1229 N on PT/PM (rev A peak)
+META,chain_pull_N,7564
+META,flags,engine CAD 0.1 to 1.2 mm inside the 15 + 2 mm clearance at the CU nodes; engine cam cover 40.4 mm from the Percy back line (seat + firewall + T 4.6.2 gap to fit); see MR003_CAD_package_ind ...
+META,tabs,LOAD_N = governing design load per pickup (suite load cases; x 1.5 recurring; x 1.15 rare) on the F04G + R05B points; axes of RTLI TRI FDCP RDCP filled through opts.tabAxis; TAB_T is the de ...
+TAB,FLFAI_L,PL_L,0.9976,0.0119,0.06835,RODEND,FLBJO_L,1.451e+04
+TAB,FLFAI_R,PL_R,0.9976,-0.0119,0.06835,RODEND,FLBJO_R,1.451e+04
+TAB,FLRAI_L,F7_L,0.9976,0.0119,0.06835,RODEND,FLBJO_L,9637
+TAB,FLRAI_R,F7_R,0.9976,-0.0119,0.06835,RODEND,FLBJO_R,9637
+TAB,FUFAI_L,PU_L,0.9966,0.01942,0.08014,RODEND,FUBJO_L,5509
+TAB,FUFAI_R,PU_R,0.9966,-0.01942,0.08014,RODEND,FUBJO_R,5509
+TAB,FURAI_L,F8_L,0.9966,0.01942,0.08014,RODEND,FUBJO_L,4137
+TAB,FURAI_R,F8_R,0.9966,-0.01942,0.08014,RODEND,FUBJO_R,4137
+TAB,RLFAI_L,CL_L,0.9925,-1.187e-11,-0.1221,RODEND,RLBJO_L,4277
+TAB,RLFAI_R,CL_R,0.9925,1.187e-11,-0.1221,RODEND,RLBJO_R,4277
+TAB,RLRAI_L,PB_L,0.9925,-1.187e-11,-0.1221,RODEND,RLBJO_L,5992
+TAB,RLRAI_R,PB_R,0.9925,1.187e-11,-0.1221,RODEND,RLBJO_R,5992
+TAB,RUFAI_L,CU_L,0.9947,2.755e-10,0.1024,RODEND,RUBJO_L,1832
+TAB,RUFAI_R,CU_R,0.9947,-2.755e-10,0.1024,RODEND,RUBJO_R,1832
+TAB,RURAI_L,PM_L,0.9947,2.755e-10,0.1024,RODEND,RUBJO_L,3734
+TAB,RURAI_R,PM_R,0.9947,-2.755e-10,0.1024,RODEND,RUBJO_R,3734
+TAB,RTLI_L,PB_L,0.9777,0.1784,-0.1106,RODEND,RTLO_L,1640
+TAB,RTLI_R,PB_R,0.9777,-0.1784,-0.1106,RODEND,RTLO_R,1640
+TAB,TRI_L,RK_L,0,1,0,RACK,TRO_L,1226
+TAB,TRI_R,RK_R,0,-1,0,RACK,TRO_R,1226
+TAB,FBCP_L,PU_L,-0.486,-0.2614,-0.834,ROCKER,FBCPR_L,2644
+TAB,FBCP_R,PU_R,-0.486,0.2614,-0.834,ROCKER,FBCPR_R,2644
+TAB,RBCP_L,PM_L,0.8699,0.2745,-0.4099,ROCKER,RBCPR_L,9619
+TAB,RBCP_R,PM_R,0.8699,-0.2745,-0.4099,ROCKER,RBCPR_R,9619
+TAB,FDCP_L,BX,0.622,0.04964,0.7814,DAMPER,FBCDA_L,5073
+TAB,FDCP_R,BX,0.622,-0.04964,0.7814,DAMPER,FBCDA_R,5073
+TAB,RDCP_L,PB_L,0.661,0.7158,-0.2252,DAMPER,RBCDA_L,3315
+TAB,RDCP_R,PB_R,0.661,-0.7158,-0.2252,DAMPER,RBCDA_R,3315
+
+[mrq c052: 0.5 s, finished 19-Nov-2026 14:12:32]

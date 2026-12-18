@@ -1,0 +1,5 @@
+md bytes 26434
+masses: plate 0.634 ecc 0.141 SRU 0.068 SRL 0.081 SLL 0.044 BLU 0.016 tabs 0.033 0.030 FT 0.302 0.304 SFL 0.025 | rear 1.885 front 0.631 hw 0.55
+checks: EL brg 80 to 56 net 56 aReq 9.91 | EC aReq 9.87 | frame lug 91 31 31 | tab 181 74 74 aReq 8.67 M8 115 weld 114 oop 105 | ecc 152 vs 36 | joggle k 5.5 s 320 steel 1.9 1279 spacer k 34 strip 75
+
+[mrq p015: 0.4 s, finished 19-Nov-2026 11:49:38]

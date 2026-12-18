@@ -1,0 +1,484 @@
+
+=== C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\cadpack\tabs_r6p2\tab_design.mat
+   EAR            struct   [1 4] 11663 B
+   R              struct   [1 13] 144588 B
+   RACK           struct   [1 1] 1726 B
+   mat            struct   [1 1] 539 B
+  -- EAR (struct array [1 4]) fields: pickup, ear, p, h, aAlong, U, F
+    pickup: 'FBCP'
+       ear: 1
+         p: [-247.9868 190.1368 314.7767]
+         h: 30.9926
+    aAlong: 249.3203
+         U: [1×1 struct]
+         F: 3.8885e+03
+  -- R (struct array [1 13]) fields: pickup, kind, host, D0, t0, node, aNode, h, hAct, u, n, p, g, U, U0, v0, v, hist, Fraw, rawCase, Fd, dCase, Vd, Fax, pass, ang, nTab, earNote, eD, inWin, rodend, elig, good, alt
+     pickup: 'FLFAI'
+       kind: 'RODEND'
+       host: 'PL-F1'
+         D0: 25.4000
+         t0: 1.2446
+       node: 'PL'
+      aNode: 0
+          h: 15.0000
+       hAct: 15.0000
+          u: [0.9976 0.0119 0.0684]
+          n: [-0.0119 0.9999 -8.1335e-04]
+          p: [-203.4602 223.4750 177.7706]
+          g: [1×1 struct]
+          U: [1×1 struct]
+         U0: [1×1 struct]
+         v0: [0.3318 0.5833 1.4383 0.6774 1.1956 2.1432]
+          v: [0.3318 0.3500 0.3264 0.2291 0.5550 0.7233]
+       hist: 'tear-out 1.44 / net 0.68 -> e/D 2.0; weld 1.12 / root 2.02 -> t 4; weld 0.75 / root 1.13 -> t 5; '
+       Fraw: 9.6758e+03
+    rawCase: 'Max braking (lap sim peak)'
+         Fd: 1.4514e+04
+      dCase: 'Max braking (lap sim peak)'
+         Vd: [6.5834e+03 1.2846e+04 1.5079e+03]
+        Fax: 6.8235e+03
+       pass: 1
+        ang: 19.2109
+       nTab: 2
+    earNote: ''
+         eD: 2
+      inWin: 0
+     rodend: 1.1720
+       elig: 1
+       good: 0
+        alt: 'alternative host PL-PU: h 18.2, t 4, foot 60, host wall 5.15'
+  -- RACK:
+       Fraw: 817.1269
+    rawCase: 'Combined braking + lateral (friction ellipse, 45 deg) (right turn)'
+         Fd: 1.2257e+03
+      dCase: 'Combined braking + lateral (friction ellipse, 45 deg) (right turn)'
+       Fnet: 887.6358
+    netCase: 'Combined braking + lateral (friction ellipse, 45 deg)'
+         Vn: [40.9873 -848.4552 257.5676]
+          u: [0 1 0]
+          p: [-125.9712 143.7800 308.0666]
+        Fax: 1.2059e+03
+  -- mat:
+     fy: 305
+    fyw: 180
+    fub: 800
+    fy0: 180
+
+=== C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\cadpack\tabs_r6p2\tab_geom.mat
+   AX             struct   [1 1] 2095 B
+   HP             struct   [1 1] 2095 B
+  -- AX:
+    FLFAI: [0.9976 0.0119 0.0684]
+    FLRAI: [0.9976 0.0119 0.0684]
+    FUFAI: [0.9966 0.0194 0.0801]
+    FURAI: [0.9966 0.0194 0.0801]
+    RLFAI: [0.9925 -1.1866e-11 -0.1221]
+    RLRAI: [0.9925 -1.1866e-11 -0.1221]
+    RUFAI: [0.9947 2.7548e-10 0.1024]
+    RURAI: [0.9947 2.7548e-10 0.1024]
+     FBCP: [-0.4860 -0.2614 -0.8340]
+     RBCP: [0.8699 0.2745 -0.4099]
+     RTLI: [0.9777 0.1784 -0.1106]
+      TRI: [0 1 0]
+     FDCP: [0.1983 0.3060 0.9312]
+     RDCP: [0.9088 0.1857 -0.3736]
+  -- HP:
+    FUFAI: [-188.6503 223.4750 329.4826]
+    FURAI: [146.7189 230.0116 356.4500]
+    FLFAI: [-203.4602 223.4750 177.7706]
+    FLRAI: [146.5868 227.6500 201.7557]
+      TRI: [-125.9712 143.7800 308.0666]
+     FBCP: [-233.4079 197.9778 339.7959]
+     FDCP: [-387.3053 53.8503 421.8516]
+    RUFAI: [1.3866e+03 293.8750 314.3033]
+    RURAI: [1.7218e+03 293.8750 348.7971]
+    RLFAI: [1.4145e+03 287.9750 193.6072]
+    RLRAI: [1.6893e+03 287.9750 159.8185]
+     RTLI: [1.6684e+03 253 198.2957]
+     RBCP: [1.7262e+03 292.3079 316.5637]
+     RDCP: [1.7202e+03 228.0288 174.4093]
+
+=== C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\cadpack\tabs_r6p2\tab_loads.mat
+   TL             table    [392 7] 192261 B
+  -- TL table [392 7]: case, kind, pickup, Fx, Fy, Fz, F_N
+                      <strong>case</strong>                        <strong>kind</strong>        <strong>pickup</strong>         <strong>Fx</strong>         <strong>Fy</strong>         <strong>Fz</strong>        <strong>F_N</strong>  
+    <strong>_________________________________________</strong>    <strong>_______</strong>    <strong>___________</strong>    <strong>_______</strong>    <strong>_______</strong>    <strong>_______</strong>    <strong>______</strong>
+    {'Max lateral (lap sim peak, left turn)'}    {'ggv'}    {'FUFAI_L'}    -74.921     -140.7    -20.636    160.74
+    {'Max lateral (lap sim peak, left turn)'}    {'ggv'}    {'FURAI_L'}     42.833    -77.785    -4.8056    88.929
+    {'Max lateral (lap sim peak, left turn)'}    {'ggv'}    {'FLFAI_L'}     418.25     820.66    -33.792    921.72
+    {'Max lateral (lap sim peak, left turn)'}    {'ggv'}    {'FLRAI_L'}    -82.187     118.69     22.792    146.16
+
+=== C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\cadpack\tabs_r6p2\export_opts.mat
+   SR             struct   [1 1] 22063 B
+   meta           struct   [1 1] 5741 B
+   tabAxis        struct   [1 1] 607 B
+  -- SR:
+     static: [1×1 struct]
+    fatigue: [1×1 struct]
+       lugs: [28×2 table]
+    lugSpec: [1×1 struct]
+  -- meta:
+                 frame: 'r6.2'
+                   set: 'r6.1 member set (lightest legal) on the F04G + R05B actuation points; carrier posts DLa-DHa and DLb-DHb are tubes (B); boss struts ME-EB and ME_-EA are tubes (C); front engine boss joints analysed as pins'
+             criterion: '305 MPa /1.5 recurring /1.15 rare; welded ends by gusset credit'
+               corners: 'F04G + R05B (wishbone, toe-link and steering pickups identical to F04F + R05A)'
+          K_Nm_per_deg: '777 with the engine at 6 bosses (front bosses pinned); 654 engine out'
+               tube_kg: '29.24 (33.26 m; boss struts included)'
+             gusset_kg: '2.24 (28 overstressed member ends, a PAIR of 80 x 1.6 plates each, 0.080 kg per pair)'
+              total_kg: '31.48'
+         new_tube_size: 'H = 30 x 2.0 mm for front hoop, main hoop and harness bar (FS T 3.2 hoop class: wall 2.0, area 175.9 mm2, I 17329 mm4); supply and wall tolerance to confirm'
+              bulkhead: 'overall 399.95 wide x 350.00 high; FS T 3.17.7 limit 400 x 350 without a diagonal: build the height to 349 +0/-1'
+         engine_bosses: 'EA EB front (stub from M8 + strut from ME on a 10 mm tab, see engine_diff_mounts.md); EC ED rear upper and ELa ELb rear lower on the diff carrier plates'
+      plates_not_tubes: 'carrier plates CP-L (EC, ELa, post DLa-DHa) and CP-R (ED, ELb, post DLb-DHb): 8 mm 7075, see engine_diff_mounts.md'
+    engine_boss_points: 'EA [1200.3 -185.7 371.3]; EB [1207.6 176.3 377.8]; EC [1526.1 75.8 511.2]; ED [1526.1 -73.2 511.2]; ELa [1505.1 66.3 253.5]; ELb [1505.1 -64.7 253.5]'
+            wing_loads: 'FW 1670 N on BT/BB; RW 1229 N on PT/PM (rev A peak)'
+          chain_pull_N: '7564'
+                 flags: 'engine CAD 0.1 to 1.2 mm inside the 15 + 2 mm clearance at the CU nodes; engine cam cover 40.4 mm from the Percy back line (seat + firewall + T 4.6.2 gap to fit); see MR003_CAD_package_index'
+                  tabs: 'LOAD_N = governing design load per pickup (suite load cases; x 1.5 recurring; x 1.15 rare) on the F04G + R05B points; axes of RTLI TRI FDCP RDCP filled through opts.tabAxis; TAB_T is the default: per-pickup tab size; checks and open items in runs/_dev/cadpack/tabs_r6p2/tabs.csv and tabs.md'
+  -- tabAxis:
+    RTLI: [0.9777 0.1784 -0.1106]
+     TRI: [0 1 0]
+    FDCP: [0.6220 0.0496 0.7814]
+    RDCP: [0.6610 0.7158 -0.2252]
+
+=== C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\cadpack\engine_diff\ed_design.mat
+   ED             struct   [1 1] 59937 B
+  -- ED:
+       chain: [1×1 struct]
+          cp: [1×1 struct]
+       strip: [1×3 struct]
+         brg: [1×1 struct]
+       rbolt: [1×1 struct]
+       joint: [1×4 struct]
+       fbolt: [1×2 struct]
+          ft: [1×2 struct]
+         FiF: 2.7540e+04
+          tT: 10
+        engY: [75.8000 -73.2000]
+         CLR: [4×6 double]
+     clNames: {'engine cloud'  'diff (r > 41 mm)'  'driven sprocket'  'chain belt'  'CV boots'  'half shafts'}
+    solNames: {'CP-L plate'  'CP-R plate'  'ECC-L flange'  'ECC-R flange'}
+        solY: [4×2 double]
+          TC: [3×1 double]
+     tbNames: {3×1 cell}
+          LX: [4×4 double]
+    latNames: {4×1 cell}
+          OL: {[60×2 double]  [24×2 double]  [24×2 double]}
+     csvRows: 233
+
+=== C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\cadpack\engine_diff\ed_loads.mat
+   G              struct   [1 1] 73698 B
+   NF             struct   [1 1] 4602 B
+   NM             struct   [1 1] 4602 B
+   cases          cell     [1 14] 2886 B
+   kind           cell     [1 14] 1700 B
+  -- G:
+     M8___EA: [1×1 struct]
+     ME___EA: [1×1 struct]
+      M8__EB: [1×1 struct]
+      ME__EB: [1×1 struct]
+     DHa__EC: [1×1 struct]
+    DLa__ELa: [1×1 struct]
+    DHa__ELa: [1×1 struct]
+    DLa__DHa: [1×1 struct]
+     DHb__ED: [1×1 struct]
+    DLb__ELb: [1×1 struct]
+    DHb__ELb: [1×1 struct]
+    DLb__DHb: [1×1 struct]
+     PB__DLa: [1×1 struct]
+    DLa__DLb: [1×1 struct]
+    DLb__PB_: [1×1 struct]
+     PM__DHa: [1×1 struct]
+    DHa__DHb: [1×1 struct]
+    DHb__PM_: [1×1 struct]
+  -- NF:
+     EA: [14×3 double]
+     EB: [14×3 double]
+     EC: [14×3 double]
+    ELa: [14×3 double]
+     ED: [14×3 double]
+    ELb: [14×3 double]
+    DHa: [14×3 double]
+    DLa: [14×3 double]
+    DHb: [14×3 double]
+    DLb: [14×3 double]
+  -- NM:
+     EA: [14×3 double]
+     EB: [14×3 double]
+     EC: [14×3 double]
+    ELa: [14×3 double]
+     ED: [14×3 double]
+    ELb: [14×3 double]
+    DHa: [14×3 double]
+    DLa: [14×3 double]
+    DHb: [14×3 double]
+    DLb: [14×3 double]
+
+=== C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\cadpack\engine_diff\diff_step_circles.mat
+   T              double   [58 7] 3248 B
+
+=== C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\cadpack\actuation\hp_F04G_R05B.mat
+   axes           table    [2 5] 2273 B
+   check          struct   [1 1] 27401 B
+   hpFront        struct   [1 1] 5735 B
+   hpRear         struct   [1 1] 6035 B
+   points         table    [10 4] 3435 B
+   runs           struct   [1 1] 799 B
+  -- hpFront:
+          side: 'L'
+        corner: 'front'
+         upper: [1×1 struct]
+         lower: [1×1 struct]
+           tie: [1×1 struct]
+         wheel: [1×1 struct]
+       pushrod: [1×1 struct]
+     bellcrank: [1×1 struct]
+        damper: [1×1 struct]
+    compliance: [1×1 struct]
+  -- hpRear:
+          side: 'L'
+        corner: 'rear'
+         upper: [1×1 struct]
+         lower: [1×1 struct]
+           tie: [1×1 struct]
+         wheel: [1×1 struct]
+       pushrod: [1×1 struct]
+     bellcrank: [1×1 struct]
+        damper: [1×1 struct]
+    compliance: [1×1 struct]
+    driveshaft: [1×1 struct]
+  -- points table [10 4]: name, old_F04F_R05A, new_F04G_R05B, moved_mm
+      <strong>name</strong>               <strong>old_F04F_R05A</strong>                    <strong>new_F04G_R05B</strong>            <strong>moved_mm</strong>
+    <strong>_________</strong>    <strong>_____________________________</strong>    <strong>_____________________________</strong>    <strong>________</strong>
+    {'FPRO' }    -69.757     527.83     190.12    -70.684     528.12     189.77     1.0336 
+    {'FBCP' }    -217.09     178.63     333.18    -233.41     197.98      339.8      26.16 
+    {'FBCPR'}    -247.09     190.14      376.6    -258.86     211.03     378.95     24.094 
+    {'FBCDA'}    -315.22     193.38     358.98    -317.64     207.12     356.65     14.143 
+  -- axes table [2 5]: pivot, axis_old, axis_new, halfSpan_old, halfSpan_new
+     <strong>pivot</strong>                  <strong>axis_old</strong>                            <strong>axis_new</strong>                <strong>halfSpan_old</strong>    <strong>halfSpan_new</strong>
+    <strong>________</strong>    <strong>________________________________</strong>    <strong>________________________________</strong>    <strong>____________</strong>    <strong>____________</strong>
+    {'FBCP'}    -0.50345      -0.324    -0.80097    -0.48597    -0.26137    -0.83398       24.604              30   
+    {'RBCP'}     0.83815     0.17256    -0.51743     0.86986     0.27451    -0.40988       28.717          26.181   
+  -- check:
+           front: [1×1 struct]
+            rear: [1×1 struct]
+    frontMetrics: [1×1 struct]
+     rearMetrics: [1×1 struct]
+      frontLinks: [1×1 struct]
+       rearLinks: [1×1 struct]
+  -- runs:
+      F04G: '20261119T082614_95bf14'
+      R05B: '20261119T090739_5108be'
+    layout: '20261116T223158_9ca398'
+     frame: 'r6.1'
+      rows: 'hosts11 r3'
+
+=== C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\cadpack\actuation\verify.mat
+   VV             struct   [1 1] 689823 B
+   hpF04F         struct   [1 1] 5735 B
+   hpR05A         struct   [1 1] 6035 B
+   resF           struct   [1 1] 23958 B
+   resR           struct   [1 1] 25593 B
+  -- VV:
+    front: [1×1 struct]
+     rear: [1×1 struct]
+  -- hpF04F:
+          side: 'L'
+        corner: 'front'
+         upper: [1×1 struct]
+         lower: [1×1 struct]
+           tie: [1×1 struct]
+         wheel: [1×1 struct]
+       pushrod: [1×1 struct]
+     bellcrank: [1×1 struct]
+        damper: [1×1 struct]
+    compliance: [1×1 struct]
+  -- hpR05A:
+          side: 'L'
+        corner: 'rear'
+         upper: [1×1 struct]
+         lower: [1×1 struct]
+           tie: [1×1 struct]
+         wheel: [1×1 struct]
+       pushrod: [1×1 struct]
+     bellcrank: [1×1 struct]
+        damper: [1×1 struct]
+    compliance: [1×1 struct]
+    driveshaft: [1×1 struct]
+  -- resF:
+          label: 'F04G'
+           axle: 'front'
+          runId: '20261119T082614_95bf14'
+         status: 'gateFailed'
+           gate: [1×1 struct]
+             hp: [1×1 struct]
+          solve: [1×1 struct]
+         report: [1×1 struct]
+         direct: [1×1 struct]
+    outputsPath: 'runs/_cache/corners/256f48b04bc34a8c.mat'
+         time_s: 273.3843
+  -- resR:
+          label: 'R05B'
+           axle: 'rear'
+          runId: '20261119T090739_5108be'
+         status: 'gateFailed'
+           gate: [1×1 struct]
+             hp: [1×1 struct]
+          solve: [1×1 struct]
+         report: [1×1 struct]
+         direct: [1×1 struct]
+    outputsPath: 'runs/_cache/corners/579d4dec6245380c.mat'
+         time_s: 1.1194e+03
+
+=== C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\cadpack\actuation\probe_damper_host_span.mat
+   probeHost      struct   [1 1] 4596 B
+  -- probeHost:
+         span: [0.1500 0.8500 8]
+      gScaled: 0.3295
+    gFeasSeed: 0.2650
+            c: [1×1 struct]
+
+=== C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\turbo\turbo_curves.mat
+   SC             struct   [1 4] 26531 B
+   TNA            double   [25 1] 200 B
+   base           struct   [1 1] 1636 B
+   ep             struct   [1 1] 4782 B
+   rpm            double   [25 1] 200 B
+  -- SC (struct array [1 4]) fields: name, tp, rpm, T, d
+    name: 'A 1.3 bar, CR 12'
+      tp: [1×1 struct]
+     rpm: [25×1 double]
+       T: [25×1 double]
+       d: [1×1 struct]
+  -- base:
+       pManCap_Pa: 150000
+     torqueCap_Nm: Inf
+             etaC: 0.6500
+            etaTM: 0.6000
+            epsIC: 0.7000
+          dpIC_Pa: 5000
+             T3_K: 1150
+            p4_Pa: 105000
+            pulse: 0.9200
+           indEff: 0.9500
+    turbFlow_kgps: 0.0680
+         flowFrac: 0.9800
+  -- ep:
+                displacement_cc: 599
+                    redline_rpm: 15300
+                       idle_rpm: 1300
+                 min_usable_rpm: 4000
+                     launch_rpm: 9500
+                           fuel: 'gasoline'
+                restrictor_d_mm: 20
+        legacy_restrictor_model: 0
+                  restrictor_Cd: 0.9700
+                        eta_rec: 0.8500
+                   pulse_factor: 0.9200
+                           beta: 0.8600
+                isfc_kg_per_kWh: 0.2450
+                            afr: 12.8000
+            friction_fmep_a_bar: 0.4000
+    friction_fmep_b_bar_per_mps: 0.0600
+                       stroke_m: 0.0425
+              restrictor_Cd_eff: 0.6200
+                      intake_VE: 0.9000
+                  ambient_P0_Pa: 101325
+                   ambient_T0_K: 298
+                launch_rpm_auto: 1
+                 BSFC_g_per_kWh: 400
+      gasoline_density_kg_per_L: 0.7450
+          gasoline_CO2_kg_per_L: 2.3100
+               E85_CO2_kg_per_L: 1.6500
+                  dyno_csv_path: 'C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\cbr600rr_dyno.csv'
+       dyno_restricted_csv_path: 'C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\cbr600rr_dyno_restricted.csv'
+                       identity: 'Honda CBR600RR 2006 (PC37/PC37A, 599 cc)'
+                        dynoCsv: 'powertrain/engine/cbr600rr_dyno.csv (unrestricted, 2006 bike, Akrapovic SuperFlow)'
+
+=== C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\turbo\turbo_scores.mat
+   RES            struct   [1 7] 142091 B
+   RUN            struct   [1 7] 13406 B
+   TNA            double   [50 1] 400 B
+   rpm            double   [50 1] 400 B
+  -- RES (struct array [1 7]) fields: S, name, T, rpm
+       S: [1×1 struct]
+    name: 'NA baseline'
+       T: [50×1 double]
+     rpm: [50×1 double]
+  -- RUN (struct array [1 7]) fields: name, tp, dm, fd
+    name: 'NA baseline'
+      tp: []
+      dm: 0
+      fd: 4
+
+=== C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\turbo\turbo_scores2.mat
+   RES2           struct   [1 4] 79140 B
+   RUN            struct   [1 4] 8600 B
+   TNA            double   [50 1] 400 B
+   rpm            double   [50 1] 400 B
+  -- RES2 (struct array [1 4]) fields: S, name, T
+       S: [1×1 struct]
+    name: 'F ceiling: 1.5 bar, no CR loss, steady flow +10 kg'
+       T: [50×1 double]
+  -- RUN (struct array [1 4]) fields: name, tp, dm, fd
+    name: 'F ceiling: 1.5 bar, no CR loss, steady flow +10 kg'
+      tp: [1×1 struct]
+      dm: 10
+      fd: 4
+
+=== C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\cadpack\ie_aero\ie_revG.mat
+   ie             struct   [1 22] 262054 B
+  -- ie (struct array [1 22]) fields: name, kind, P, r, clr, rides, status, clrHeat, clrFuel
+       name: 'INT runner 1 (max 230 mm)'
+       kind: 'intake'
+          P: [36×3 double]
+          r: 22.5000
+        clr: 15
+      rides: 'engine'
+     status: 'deliver'
+    clrHeat: NaN
+    clrFuel: NaN
+
+=== C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\frame2\r6_final_clear.mat
+   Rc             struct   [1 1] 332997 B
+   el             double   [1 1] 8 B
+  -- Rc:
+           plateAeq: []
+                  K: 1.1572e+03
+           massTube: 87.2360
+          massPlate: 0
+               mass: 87.2360
+          zeroModes: 6
+               warn: {3×1 cell}
+              split: [0.5242 0.3411 0.1347]
+            members: [131×8 table]
+           nMembers: 131
+         massByTube: [5×3 table]
+           topology: 'r3 (CT brace, 1.25 family, bay D19)'
+               info: [1×1 struct]
+              views: [1×1 struct]
+           viewFree: [1×1 struct]
+         pickupTest: [8×6 table]
+              clear: [131×9 table]
+      rearMinMargin: -35.4407
+    engineMinMargin: -56.8083
+        ieMinMargin: -33.3615
+         filterName: 'INT filter F1 behind the main hoop (right)'
+       filterMargin: 46.6996
+       filterMember: 'MB_-CT_'
+                  F: [1×1 struct]
+F ceiling: 1.5 bar, no CR loss, steady flow +10 kg | 73.6 Nm @ 9500, 74.5 kW @ 9750 | MAIN capped 572.99 uncapped 600.12 [78.5 95.5 103 323.2] | FSG capped 408.84 uncapped 408.84 [35.4 42.8 95.9 234.7] | times [3.766 4.806 69.381 67.151] | 372 s
+F +0 kg                      | 73.6 Nm @ 9500, 74.5 kW @ 9750 | MAIN capped 575.00 uncapped 615.11 [79.6 98.1 105.9 331.5] | FSG capped 420.22 uncapped 420.22 [36 44.4 98.8 241] | times [3.746 4.778 68.936 66.677] | 253 s
+D +0 kg                      | 69.6 Nm @ 9500, 70.4 kW @ 9750 | MAIN capped 575.00 uncapped 609.97 [77.3 98.1 105.2 329.3] | FSG capped 416.52 uncapped 416.52 [34.6 44.4 98.2 239.3] | times [3.787 4.778 69.032 66.803] | 238 s
+A +0 kg                      | 65.0 Nm @ 9750, 67.7 kW @ 10000 | MAIN capped 575.00 uncapped 606.48 [75.8 98.1 104.8 327.8] | FSG capped 414.00 uncapped 414.00 [33.7 44.4 97.7 238.2] | times [3.816 4.778 69.101 66.888] | 244 s
+
+NA baseline                  | 53.5 Nm @ 11000, 66.1 kW @ 13000 | MAIN capped 575.00 uncapped 607.28 [76.1 98.1 105 328.1] | FSG capped 414.59 uncapped 414.59 [33.9 44.4 97.9 238.4] | times [3.81 4.778 69.072 66.872] | 243 s
+A 1.3 bar CR12 +10 kg        | 65.0 Nm @ 9750, 67.7 kW @ 10000 | MAIN capped 569.14 uncapped 591.48 [74.7 95.5 101.9 319.5] | FSG capped 402.62 uncapped 402.62 [33 42.8 94.9 231.9] | times [3.837 4.806 69.546 67.365] | 326 s
+B 1.5 bar CR10 +10 kg        | 68.1 Nm @ 9000, 65.0 kW @ 9250 | MAIN capped 564.87 uncapped 586.55 [72.6 95.5 101.2 317.3] | FSG capped 399.06 uncapped 399.06 [31.7 42.8 94.2 230.2] | times [3.877 4.806 69.65 67.49] | 276 s
+C 1.8 bar CR9 +10 kg         | 75.9 Nm @ 8000, 64.3 kW @ 8250 | MAIN capped 563.19 uncapped 584.31 [71.6 95.5 100.6 316.6] | FSG capped 397.39 uncapped 397.39 [31.2 42.8 93.7 229.7] | times [3.895 4.806 69.735 67.534] | 289 s
+D = B steady flow +10 kg     | 69.6 Nm @ 9500, 70.4 kW @ 9750 | MAIN capped 570.90 uncapped 594.90 [76.2 95.5 102.3 320.9] | FSG capped 405.08 uncapped 405.08 [34 42.8 95.3 233] | times [3.808 4.806 69.48 67.282] | 254 s
+B +0 kg (power only)         | 68.1 Nm @ 9000, 65.0 kW @ 9250 | MAIN capped 573.21 uncapped 601.74 [73.7 98.1 104.1 325.8] | FSG capped 410.57 uncapped 410.57 [32.4 44.4 97.1 236.7] | times [3.855 4.778 69.203 67.001] | 237 s
+B +10 kg, final drive 3.5    | 68.1 Nm @ 9000, 65.0 kW @ 9250 | MAIN capped 567.77 uncapped 589.94 [73.9 95.5 101.7 318.8] | FSG capped 401.53 uncapped 401.53 [32.6 42.8 94.7 231.4] | times [3.851 4.806 69.573 67.401] | 239 s
+
+
+[mrq p003: 1.8 s, finished 20-Nov-2026 01:14:21]

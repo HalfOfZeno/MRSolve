@@ -1,0 +1,205 @@
+name,kind,group,rides,status,r_mm,clr_frame_mm,clr_heat_shielded_mm,clr_fuel_mm,i,x,y,z
+INT runner 1 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,0,1332.5,123,548.5
+INT runner 1 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,1,1333,123,551.12
+INT runner 1 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,2,1333.63,123,553.71
+INT runner 1 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,3,1334.4,123,556.26
+INT runner 1 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,4,1335.31,123,558.77
+INT runner 1 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,5,1336.34,123,561.22
+INT runner 1 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,6,1337.51,123,563.62
+INT runner 1 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,7,1338.81,123,565.95
+INT runner 1 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,8,1340.22,123,568.21
+INT runner 1 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,9,1341.76,123,570.38
+INT runner 1 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,10,1343.4,123,572.48
+INT runner 1 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,11,1345.16,123,574.48
+INT runner 1 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,12,1347.02,123,576.39
+INT runner 1 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,13,1348.98,123,578.2
+INT runner 1 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,14,1351.04,123,579.89
+INT runner 1 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,15,1353.18,123,581.48
+INT runner 1 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,16,1484.26,123,673.26
+INT runner 2 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,0,1332.5,48,548.5
+INT runner 2 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,1,1333,48,551.12
+INT runner 2 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,2,1333.63,48,553.71
+INT runner 2 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,3,1334.4,48,556.26
+INT runner 2 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,4,1335.31,48,558.77
+INT runner 2 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,5,1336.34,48,561.22
+INT runner 2 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,6,1337.51,48,563.62
+INT runner 2 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,7,1338.81,48,565.95
+INT runner 2 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,8,1340.22,48,568.21
+INT runner 2 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,9,1341.76,48,570.38
+INT runner 2 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,10,1343.4,48,572.48
+INT runner 2 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,11,1345.16,48,574.48
+INT runner 2 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,12,1347.02,48,576.39
+INT runner 2 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,13,1348.98,48,578.2
+INT runner 2 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,14,1351.04,48,579.89
+INT runner 2 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,15,1353.18,48,581.48
+INT runner 2 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,16,1484.26,48,673.26
+INT runner 3 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,0,1332.5,-25,548.5
+INT runner 3 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,1,1333,-25,551.12
+INT runner 3 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,2,1333.63,-25,553.71
+INT runner 3 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,3,1334.4,-25,556.26
+INT runner 3 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,4,1335.31,-25,558.77
+INT runner 3 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,5,1336.34,-25,561.22
+INT runner 3 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,6,1337.51,-25,563.62
+INT runner 3 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,7,1338.81,-25,565.95
+INT runner 3 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,8,1340.22,-25,568.21
+INT runner 3 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,9,1341.76,-25,570.38
+INT runner 3 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,10,1343.4,-25,572.48
+INT runner 3 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,11,1345.16,-25,574.48
+INT runner 3 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,12,1347.02,-25,576.39
+INT runner 3 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,13,1348.98,-25,578.2
+INT runner 3 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,14,1351.04,-25,579.89
+INT runner 3 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,15,1353.18,-25,581.48
+INT runner 3 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,16,1484.26,-25,673.26
+INT runner 4 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,0,1332.5,-100,548.5
+INT runner 4 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,1,1333,-100,551.12
+INT runner 4 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,2,1333.63,-100,553.71
+INT runner 4 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,3,1334.4,-100,556.26
+INT runner 4 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,4,1335.31,-100,558.77
+INT runner 4 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,5,1336.34,-100,561.22
+INT runner 4 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,6,1337.51,-100,563.62
+INT runner 4 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,7,1338.81,-100,565.95
+INT runner 4 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,8,1340.22,-100,568.21
+INT runner 4 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,9,1341.76,-100,570.38
+INT runner 4 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,10,1343.4,-100,572.48
+INT runner 4 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,11,1345.16,-100,574.48
+INT runner 4 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,12,1347.02,-100,576.39
+INT runner 4 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,13,1348.98,-100,578.2
+INT runner 4 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,14,1351.04,-100,579.89
+INT runner 4 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,15,1353.18,-100,581.48
+INT runner 4 (nom 200 mm),intake,runner_nom,engine,info,22.5,15,NaN,NaN,16,1484.26,-100,673.26
+INT runner 1 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,0,1332.5,123,548.5
+INT runner 1 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,1,1333,123,551.12
+INT runner 1 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,2,1333.63,123,553.71
+INT runner 1 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,3,1334.4,123,556.26
+INT runner 1 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,4,1335.31,123,558.77
+INT runner 1 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,5,1336.34,123,561.22
+INT runner 1 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,6,1337.51,123,563.62
+INT runner 1 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,7,1338.81,123,565.95
+INT runner 1 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,8,1340.22,123,568.21
+INT runner 1 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,9,1341.76,123,570.38
+INT runner 1 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,10,1343.4,123,572.48
+INT runner 1 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,11,1345.16,123,574.48
+INT runner 1 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,12,1347.02,123,576.39
+INT runner 1 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,13,1348.98,123,578.2
+INT runner 1 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,14,1351.04,123,579.89
+INT runner 1 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,15,1353.18,123,581.48
+INT runner 1 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,16,1508.83,123,690.47
+INT runner 2 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,0,1332.5,48,548.5
+INT runner 2 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,1,1333,48,551.12
+INT runner 2 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,2,1333.63,48,553.71
+INT runner 2 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,3,1334.4,48,556.26
+INT runner 2 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,4,1335.31,48,558.77
+INT runner 2 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,5,1336.34,48,561.22
+INT runner 2 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,6,1337.51,48,563.62
+INT runner 2 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,7,1338.81,48,565.95
+INT runner 2 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,8,1340.22,48,568.21
+INT runner 2 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,9,1341.76,48,570.38
+INT runner 2 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,10,1343.4,48,572.48
+INT runner 2 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,11,1345.16,48,574.48
+INT runner 2 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,12,1347.02,48,576.39
+INT runner 2 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,13,1348.98,48,578.2
+INT runner 2 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,14,1351.04,48,579.89
+INT runner 2 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,15,1353.18,48,581.48
+INT runner 2 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,16,1508.83,48,690.47
+INT runner 3 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,0,1332.5,-25,548.5
+INT runner 3 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,1,1333,-25,551.12
+INT runner 3 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,2,1333.63,-25,553.71
+INT runner 3 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,3,1334.4,-25,556.26
+INT runner 3 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,4,1335.31,-25,558.77
+INT runner 3 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,5,1336.34,-25,561.22
+INT runner 3 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,6,1337.51,-25,563.62
+INT runner 3 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,7,1338.81,-25,565.95
+INT runner 3 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,8,1340.22,-25,568.21
+INT runner 3 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,9,1341.76,-25,570.38
+INT runner 3 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,10,1343.4,-25,572.48
+INT runner 3 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,11,1345.16,-25,574.48
+INT runner 3 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,12,1347.02,-25,576.39
+INT runner 3 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,13,1348.98,-25,578.2
+INT runner 3 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,14,1351.04,-25,579.89
+INT runner 3 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,15,1353.18,-25,581.48
+INT runner 3 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,16,1508.83,-25,690.47
+INT runner 4 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,0,1332.5,-100,548.5
+INT runner 4 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,1,1333,-100,551.12
+INT runner 4 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,2,1333.63,-100,553.71
+INT runner 4 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,3,1334.4,-100,556.26
+INT runner 4 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,4,1335.31,-100,558.77
+INT runner 4 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,5,1336.34,-100,561.22
+INT runner 4 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,6,1337.51,-100,563.62
+INT runner 4 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,7,1338.81,-100,565.95
+INT runner 4 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,8,1340.22,-100,568.21
+INT runner 4 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,9,1341.76,-100,570.38
+INT runner 4 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,10,1343.4,-100,572.48
+INT runner 4 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,11,1345.16,-100,574.48
+INT runner 4 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,12,1347.02,-100,576.39
+INT runner 4 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,13,1348.98,-100,578.2
+INT runner 4 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,14,1351.04,-100,579.89
+INT runner 4 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,15,1353.18,-100,581.48
+INT runner 4 (max 230 mm),intake,runner_max,engine,deliver,22.5,15,NaN,NaN,16,1508.83,-100,690.47
+INT 20.0 mm throat + nozzle (runner 200),intake,stack_runner 200,engine,deliver,32,15,NaN,NaN,0,1476.46,12,771.57
+INT 20.0 mm throat + nozzle (runner 200),intake,stack_runner 200,engine,deliver,32,15,NaN,NaN,1,1463,12,821.8
+INT throttle body 48 + linkage (runner 200),intake,stack_runner 200,engine,deliver,45,15,NaN,NaN,0,1463,12,821.8
+INT throttle body 48 + linkage (runner 200),intake,stack_runner 200,engine,deliver,45,15,NaN,NaN,1,1446.18,12,884.58
+INT duct spigot to remote filter (runner 200),intake,stack_runner 200,engine,deliver,40,15,NaN,NaN,0,1446.18,12,884.58
+INT duct spigot to remote filter (runner 200),intake,stack_runner 200,engine,deliver,40,15,NaN,NaN,1,1438.41,12,913.56
+INT 20.0 mm throat + nozzle (runner 230),intake,stack_runner 230,engine,deliver,32,15,NaN,NaN,0,1501.04,12,788.78
+INT 20.0 mm throat + nozzle (runner 230),intake,stack_runner 230,engine,deliver,32,15,NaN,NaN,1,1487.58,12,839
+INT throttle body 48 + linkage (runner 230),intake,stack_runner 230,engine,deliver,45,15,NaN,NaN,0,1487.58,12,839
+INT throttle body 48 + linkage (runner 230),intake,stack_runner 230,engine,deliver,45,15,NaN,NaN,1,1470.75,12,901.79
+INT duct spigot to remote filter (runner 230),intake,stack_runner 230,engine,deliver,40,15,NaN,NaN,0,1470.75,12,901.79
+INT duct spigot to remote filter (runner 230),intake,stack_runner 230,engine,deliver,40,15,NaN,NaN,1,1462.99,12,930.77
+EXH primary 1 (345 mm),exhaust,primary,engine,deliver,20,15,25,50,0,1248,123,423
+EXH primary 1 (345 mm),exhaust,primary,engine,deliver,20,15,25,50,1,1222.83,123,385.7
+EXH primary 1 (345 mm),exhaust,primary,engine,deliver,20,15,25,50,2,1208,123,232
+EXH primary 1 (345 mm),exhaust,primary,engine,deliver,20,15,25,50,3,1245,15,142
+EXH primary 2 (345 mm),exhaust,primary,engine,deliver,20,15,25,50,0,1248,48,423
+EXH primary 2 (345 mm),exhaust,primary,engine,deliver,20,15,25,50,1,1222.83,48,385.7
+EXH primary 2 (345 mm),exhaust,primary,engine,deliver,20,15,25,50,2,1208,48,234
+EXH primary 2 (345 mm),exhaust,primary,engine,deliver,20,15,25,50,3,1262,-62,151
+EXH primary 3 (345 mm),exhaust,primary,engine,deliver,20,15,25,50,0,1248,-25,423
+EXH primary 3 (345 mm),exhaust,primary,engine,deliver,20,15,25,50,1,1222.83,-25,385.7
+EXH primary 3 (345 mm),exhaust,primary,engine,deliver,20,15,25,50,2,1208,-25,152
+EXH primary 3 (345 mm),exhaust,primary,engine,deliver,20,15,25,50,3,1262,-62,151
+EXH primary 4 (345 mm),exhaust,primary,engine,deliver,20,15,25,50,0,1248,-100,423
+EXH primary 4 (345 mm),exhaust,primary,engine,deliver,20,15,25,50,1,1222.83,-100,385.7
+EXH primary 4 (345 mm),exhaust,primary,engine,deliver,20,15,25,50,2,1208,-100,246
+EXH primary 4 (345 mm),exhaust,primary,engine,deliver,20,15,25,50,3,1245,15,142
+EXH secondary 1-4,exhaust,secondary,engine,deliver,23,15,25,50,0,1245,15,142
+EXH secondary 1-4,exhaust,secondary,engine,deliver,23,15,25,50,1,1320,-20,132
+EXH secondary 2-3,exhaust,secondary,engine,deliver,23,15,25,50,0,1262,-62,151
+EXH secondary 2-3,exhaust,secondary,engine,deliver,23,15,25,50,1,1320,-20,132
+EXH R2 muffler 125x300,exhaust,R2,frame,deliver,63,15,25,50,0,1640,-355,450
+EXH R2 muffler 125x300,exhaust,R2,frame,deliver,63,15,25,50,1,1940,-355,450
+EXH R2 outlet,exhaust,R2,frame,deliver,26,15,NaN,50,0,1940,-355,450
+EXH R2 outlet,exhaust,R2,frame,deliver,26,15,NaN,50,1,1995,-370,452
+EXH R1s tail (shield floor),exhaust,R1s,frame,alt,26,15,25,50,0,1400,-195,150
+EXH R1s tail (shield floor),exhaust,R1s,frame,alt,26,15,25,50,1,1700,-215,120
+EXH R1s tail (shield floor),exhaust,R1s,frame,alt,26,15,25,50,2,1800,-215,125
+EXH R1s muffler transverse,exhaust,R1s,frame,alt,63,15,25,50,0,1830,-40,190
+EXH R1s muffler transverse,exhaust,R1s,frame,alt,63,15,25,50,1,1830,-330,190
+INT plenum hull (6.0 L net; runners 200-230),intake,hull,engine,deliver,0,15,NaN,NaN,0,1419.12,-153,731.42
+INT plenum hull (6.0 L net; runners 200-230),intake,hull,engine,deliver,0,15,NaN,NaN,1,1419.12,177,731.42
+INT plenum hull (6.0 L net; runners 200-230),intake,hull,engine,deliver,0,15,NaN,NaN,2,1516.63,-153,592.16
+INT plenum hull (6.0 L net; runners 200-230),intake,hull,engine,deliver,0,15,NaN,NaN,3,1516.63,177,592.16
+INT plenum hull (6.0 L net; runners 200-230),intake,hull,engine,deliver,0,15,NaN,NaN,4,1533.8,-153,811.72
+INT plenum hull (6.0 L net; runners 200-230),intake,hull,engine,deliver,0,15,NaN,NaN,5,1533.8,177,811.72
+INT plenum hull (6.0 L net; runners 200-230),intake,hull,engine,deliver,0,15,NaN,NaN,6,1631.31,-153,672.46
+INT plenum hull (6.0 L net; runners 200-230),intake,hull,engine,deliver,0,15,NaN,NaN,7,1631.31,177,672.46
+INT plenum hull (6.0 L net; runners 200-230),intake,hull,engine,deliver,0,15,NaN,NaN,8,1443.69,-153,748.62
+INT plenum hull (6.0 L net; runners 200-230),intake,hull,engine,deliver,0,15,NaN,NaN,9,1443.69,177,748.62
+INT plenum hull (6.0 L net; runners 200-230),intake,hull,engine,deliver,0,15,NaN,NaN,10,1541.2,-153,609.37
+INT plenum hull (6.0 L net; runners 200-230),intake,hull,engine,deliver,0,15,NaN,NaN,11,1541.2,177,609.37
+INT plenum hull (6.0 L net; runners 200-230),intake,hull,engine,deliver,0,15,NaN,NaN,12,1558.38,-153,828.93
+INT plenum hull (6.0 L net; runners 200-230),intake,hull,engine,deliver,0,15,NaN,NaN,13,1558.38,177,828.93
+INT plenum hull (6.0 L net; runners 200-230),intake,hull,engine,deliver,0,15,NaN,NaN,14,1655.88,-153,689.67
+INT plenum hull (6.0 L net; runners 200-230),intake,hull,engine,deliver,0,15,NaN,NaN,15,1655.88,177,689.67
+EXH collector R2a (to slip joint),exhaust,tail_engine,engine,deliver,26,15,25,50,0,1320,-20,132
+EXH collector R2a (to slip joint),exhaust,tail_engine,engine,deliver,26,15,25,50,1,1295.09221793768,-147,208.835422910505
+EXH collector R2a (to slip joint),exhaust,tail_engine,engine,deliver,26,15,25,50,2,1309.54535142088,-178,229.59853762186
+EXH R2a tail (M1-M8-CU bay),exhaust,R2,frame,deliver,26,15,25,50,0,1240.9,-178,227
+EXH R2a tail (M1-M8-CU bay),exhaust,R2,frame,deliver,26,15,25,50,1,1245.4,-211.6,242.3
+EXH R2a tail (M1-M8-CU bay),exhaust,R2,frame,deliver,26,15,25,50,2,1307.4,-342.9,349.2
+EXH R2a tail (M1-M8-CU bay),exhaust,R2,frame,deliver,26,15,25,50,3,1504,-311.2,349.4
+EXH R2a tail (M1-M8-CU bay),exhaust,R2,frame,deliver,26,15,25,50,4,1599,-365.9,420.2
+EXH R2a tail (M1-M8-CU bay),exhaust,R2,frame,deliver,26,15,25,50,5,1640,-355,450
+INT filter F1 behind the main hoop (right),intake,filter_F1,engine,deliver,55,15,NaN,NaN,0,1382.14593550537,-108,816.414833570252
+INT filter F1 behind the main hoop (right),intake,filter_F1,engine,deliver,55,15,NaN,NaN,1,1382.45274636918,-108,936.414441349169

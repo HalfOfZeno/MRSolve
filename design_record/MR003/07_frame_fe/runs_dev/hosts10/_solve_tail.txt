@@ -1,0 +1,20 @@
+% ---- R06A full ranked actuation-only solves (18 Nov 2026) at the pivot-load-ratio caps the probe bracketed: 3.0 (feasible seed) and 2.8 ----
+addpath(fullfile(root, 'runs', '_dev', 'hosts10'), '-begin');
+H10 = fullfile(root, 'runs', '_dev', 'hosts10'); Pq = load(fullfile(H10, 'R06A_probe.mat'));
+cc.actuationExtra.rear.toeArmMin = 127; fid = fopen(fullfile(H10, 'R06A_solve.txt'), 'w');
+fprintf(fid, 'layout run %s\nevaluateCornerR: %s\nevaluateActuationR: %s\n', LAYOUT_RUN, which('evaluateCornerR'), which('evaluateActuationR'));
+for cap = [3.0 2.8]
+    try
+        kq = find(cellfun(@(o) ~isempty(o) && abs(o.cap - cap) < 1e-9, Pq.out), 1); cs(strcmp(cs(:, 1), 'geometry.hpRear'), 2) = {Pq.out{kq}.hp};
+        cc.actuationExtra.rear.pivotLoadRatioMax = cap; t0 = tic;
+        so = struct('mode', 'optimize', 'layoutRun', LAYOUT_RUN, 'nStarts', 12, 'direct', true, 'axles', {{'rear'}}, 'rankedStages', 'actuation', 'seed', 'car', 'cc', cc, ...
+            'rankingFile', fullfile(root, 'reports', 'ranking', 'ranking_v2c.mat'), 'carSet', {cs});
+        run = runSolveline('MR002G', 'derive', struct('stages', {{'corners'}}, 'stageOpts', struct('corners', so)));
+        k = strcmp({run.stages.name}, 'corners'); s = run.stages(k);
+        fprintf(fid, 'cap %.1f: %s %s (%.0f s)\n%s\n', cap, run.runId, run.status, toc(t0), s.gate.message); fprintf(fid, '  %s\n', s.warnings{:});
+        Qo = load(fullfile(root, s.outputsPath)); da = Qo.out.rear.actuation; fprintf(fid, '  rear actuation: feasible %g, gMax %.5f; %s\n', Qo.out.solve.rear.feasible, Qo.out.solve.rear.gMax, jsonencode(da));
+    catch e
+        fprintf(fid, 'cap %.1f ERROR %s\n', cap, getReport(e, 'extended', 'hyperlinks', 'off'));
+    end
+end
+fprintf(fid, 'done\n'); fclose(fid);

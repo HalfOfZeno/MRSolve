@@ -1,0 +1,43 @@
+F05C pivot [-234.02 202.139 348.088] axis [-0.5597 -0.1315 -0.8182]
+
+r6.3c + F05C + true-mass RB cases: FAIL 0 | worst 0.952 (F1_-FL1_) | hot ends 24 (r6.3c issued: 24, worst 0.931)
+  BX-PU    U 0.707 (r6.3c issued 0.634) gusset hot 1
+  BX-PU_   U 0.710 (r6.3c issued 0.637) gusset hot 1
+  BT-BX    U 0.533 (r6.3c issued 0.588) ok hot 0
+  BT_-BX   U 0.537 (r6.3c issued 0.592) ok hot 0
+  PL-PU    U 0.347 (r6.3c issued 0.333) gusset hot 2
+  PL_-PU_  U 0.351 (r6.3c issued 0.338) gusset hot 2
+  PU-RK    U 0.193 (r6.3c issued 0.276) ok hot 0
+  PU_-RK_  U 0.205 (r6.3c issued 0.291) ok hot 0
+  BT-PL    U 0.256 (r6.3c issued 0.224) ok hot 0
+  PL-PX    U 0.861 (r6.3c issued 0.830) gusset hot 2
+  hot ends at PU / BX: PL-PU@PU 1.30; PL_-PU_@PU_ 1.31; BX-PU_@PU_ 1.04; BX-PU@PU 1.04; 
+
+F05C rocker (design): pivot resultant max 2999 N | ear 1 (p1) max 1701 N | ear 2 (p2) max 3817 N | damper eye max 3729 N
+
+option                       | ear 1: h  host  plate-max | ear 2: h  host  plate-max | added mass (2 ears, one side) kg
+plain ears                   td 0.0 t 3 Lf 60 |  25.8  0.90  0.15 |  27.7  1.69  0.44 | 0.140 false
+plain ears                   td 0.0 t 4 Lf 60 |  25.8  0.90  0.12 |  27.7  1.69  0.33 | 0.186 false
+plain ears                   td 0.0 t 5 Lf 60 |  25.8  0.90  0.09 |  27.7  1.69  0.26 | 0.233 false
+welded-saddle doubler        td 1.0 t 3 Lf 40 |  25.8  0.34  0.24 |  27.7  0.81  0.89 | 0.163 true
+welded-saddle doubler        td 1.0 t 3 Lf 50 |  25.8  0.31  0.17 |  27.7  0.60  0.59 | 0.192 true
+welded-saddle doubler        td 1.0 t 3 Lf 60 |  25.8  0.28  0.15 |  27.7  0.52  0.43 | 0.220 true
+welded-saddle doubler        td 1.0 t 4 Lf 40 |  25.8  0.34  0.18 |  27.7  0.81  0.67 | 0.197 true
+welded-saddle doubler        td 1.0 t 4 Lf 50 |  25.8  0.31  0.13 |  27.7  0.60  0.44 | 0.231 true
+welded-saddle doubler        td 1.0 t 4 Lf 60 |  25.8  0.28  0.12 |  27.7  0.52  0.32 | 0.266 true
+welded-saddle doubler        td 1.0 t 5 Lf 40 |  25.8  0.34  0.14 |  27.7  0.81  0.53 | 0.230 true
+welded-saddle doubler        td 1.0 t 5 Lf 50 |  25.8  0.31  0.10 |  27.7  0.60  0.36 | 0.271 true
+welded-saddle doubler        td 1.0 t 5 Lf 60 |  25.8  0.28  0.09 |  27.7  0.52  0.26 | 0.313 true
+BX-PU 31.75 x 2.108 (member) td 0.0 t 3 Lf 40 |  25.8  0.38  0.25 |  27.7  0.89  0.92 | 0.274 true
+BX-PU 31.75 x 2.108 (member) td 0.0 t 3 Lf 50 |  25.8  0.34  0.17 |  27.7  0.68  0.61 | 0.294 true
+BX-PU 31.75 x 2.108 (member) td 0.0 t 3 Lf 60 |  25.8  0.31  0.15 |  27.7  0.59  0.44 | 0.314 true
+BX-PU 31.75 x 2.108 (member) td 0.0 t 4 Lf 40 |  25.8  0.38  0.18 |  27.7  0.89  0.69 | 0.307 true
+BX-PU 31.75 x 2.108 (member) td 0.0 t 4 Lf 50 |  25.8  0.34  0.13 |  27.7  0.68  0.46 | 0.334 true
+BX-PU 31.75 x 2.108 (member) td 0.0 t 4 Lf 60 |  25.8  0.31  0.12 |  27.7  0.59  0.33 | 0.361 true
+BX-PU 31.75 x 2.108 (member) td 0.0 t 5 Lf 40 |  25.8  0.38  0.15 |  27.7  0.89  0.55 | 0.340 true
+BX-PU 31.75 x 2.108 (member) td 0.0 t 5 Lf 50 |  25.8  0.34  0.10 |  27.7  0.68  0.37 | 0.374 true
+BX-PU 31.75 x 2.108 (member) td 0.0 t 5 Lf 60 |  25.8  0.31  0.09 |  27.7  0.59  0.26 | 0.408 true
+
+LIGHTEST PASSING: welded-saddle doubler, td 1.0, plate t 3, foot 40 | ear h 25.8 / 27.7 | host 0.34 / 0.81 | plate checks max 0.89 | mass 0.163 kg per side (doubler 0.064, plates 0.099, member 0.000)
+
+[mrq e051: 13.8 s, finished 20-Nov-2026 19:27:04]

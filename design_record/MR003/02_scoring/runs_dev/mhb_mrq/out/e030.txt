@@ -1,0 +1,24 @@
+pr_setup: 26 tubes (incl. 4 FUFAI plate pseudo-tubes), 40 keep-out clouds, 2 boxes; keepOutClearance 17; footwell rows 41
+rp: minTransmissionAngle_deg 75, rodEndMisalign 5, keepOutClearance 17, clouds 40, boxes 2
+F04G on the new rows: 3 of 178 rows violated; worst:
+   damper rod-end misalignment                   2.32
+   transmission angle                            0.32
+   pushrod rod-end misalignment                  0.14
+F04G metrics: MR 0.900 prog 1.050 | levers 42.3 / 82.8 (ratio 1.96) | min transmission 40.0 deg (tangent 50.0) | out of plane 5.1 / 7.3 | pivot load ratio 1.24 (ride 1.23) | rod / damper force per unit wheel load 2.32 / 1.11
+c.pushrod: {"outer":[-70.683748396597068,528.122446583577,189.77236550691575],"arm":"lower"}
+c.rocker fields: p1 p2 pushrod damper
+hp.bellcrank: {"pivot":[-233.40791422459336,197.97779264509728,339.79589427454528],"axisDir":[-0.48596608300935279,-0.26136767891612239,-0.83398075672196759],"pushrodArmPoint0":[-258.86406645299172,211.03354395914872,378.951766062902],"damperArmPoint0":[-317.63527590179314,207.12373607042611,356.65442523180735],"halfSpan":29.999729641569829}
+pullrod mapping: c.pushrod.arm = upper
+hpToCorner 6: % lower arm, rocker pivot axis as two points, rocker pushrod / damper points,
+hpToCorner 13: c.upper = arm(hp.upper);
+hpToCorner 14: c.lower = arm(hp.lower);
+hpToCorner 20: c.pushrod.arm = getfield_or(hp.pushrod, 'attachedTo', 'lower');   % 17 Nov 2026: 'upper' = pullrod (solveCornerR)
+hpToCorner 26: function a = arm(w)
+cornerToHp 6: % mounts), tie rod, pushrod on the lower arm, bellcrank pivot = the rocker
+cornerToHp 9: hp.upper = armOut(hp.upper, c.upper);
+cornerToHp 10: hp.lower = armOut(hp.lower, c.lower);
+cornerToHp 15: hp.pushrod = struct('attachedTo', getfield_or(c.pushrod, 'arm', 'lower'), 'inboardOnArm', c.pushrod.outer(:)');   % 17 Nov: pullrod keeps 'upper'
+cornerToHp 23: function w = armOut(w, a)
+solveTravelR 3: % and rack displacements (mm): travel is mapped to lower-arm rotation on a
+
+[mrq e030: 10.6 s, finished 20-Nov-2026 13:31:58]

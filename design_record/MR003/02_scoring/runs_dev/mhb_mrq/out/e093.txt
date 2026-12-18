@@ -1,0 +1,24 @@
+MR003 radiator A / B1 / B2 r1 re-score (runs/_dev/mhb/rad/rad_AB_r1.m, 21-Nov-2026 12:46:42). Model as r0 (e059). Bodywork basis: agent r1 totals MINUS the seat shell 2.55 kg (in the seat row) at the brep shell CG (863, 0, 326); Al / SS panels INCLUDED; + LV tray 0.33 kg.
+
+(1) Config A exit sweep (inlet 0.0693 m2 per pod, series):
+exit_m2,exit_over_face,Qavg_course9_kW,Qmin_kW,Qavg_11courses_min_kW,CdA_cooling_m2,meets_25kW
+0.0520,0.450,24.86,13.07,24.86,0.0470,0
+0.0540,0.468,25.02,13.13,25.02,0.0489,1
+0.0560,0.485,25.17,13.19,25.17,0.0507,1
+0.0580,0.502,25.31,13.24,25.31,0.0524,1
+0.0600,0.519,25.44,13.29,25.44,0.0541,1
+0.0640,0.554,25.66,13.38,25.66,0.0572,1
+A: Q_avg at 0.0560 = 25.17 kW (true); smallest passing exit in the sweep: 0.054 -> A scored at exit 0.0560 m2
+
+(2) scored configs:
+config,inlet_m2,exit_m2,Qavg_course9_kW,margin_kW,CdA_cooling,CdA_pods,total_mass_kg,radiator_row_kg,bodywork_row_kg,CG_X,CG_Z,front_share,static_ClA,static_CdA,static_CoP,capped,uncapped,FSG,t_accel,t_skid,t_AX,t_endu_lap
+A,0.0693,0.0560,25.17,+0.17,0.0507,0.0339,316.78,12.41,12.46,930.8,302.7,0.3995,7.0495,1.8339,0.3262,573.625,602.2143,410.9822,3.851,4.784,69.217,66.946
+B1,0.0561,0.0421,6.96,-18.04,0.0157,0.0376,310.84,7.42,11.51,933.4,304.3,0.3978,7.0495,1.8025,0.3262,575.000,611.1580,417.6889,3.830,4.768,68.969,66.680
+B2,0.0561,0.0421,13.57,-11.43,0.0314,0.0289,318.70,14.74,12.05,927.4,302.0,0.4017,7.0495,1.8096,0.3262,573.018,599.6410,409.0502,3.856,4.790,69.291,67.021
+basis: bodywork row = agent total - seat shell 2.55 (seat row) at the brep shell CG (863, 0, 326); Al / SS panels (A 3.53, B1 3.35, B2 3.53) kept in. If the BA1 12.85 row excluded them, add 1.25 x 3.5 kg points back (e059 slope, uncapped).
+
+(4) ITEM 6 r1 car (item-6 rows + A r1 radiator 12.41 + bodywork r1 12.46 kg @ [653.4 -4.8 211.6] + LV tray 0.33; A cooling drag at exit 0.0560): 316.35 kg, CG X 894.6 Y 4.3 Z 319.3, front share 0.4229
+    capped 568.371 uncapped 589.6029 FSG 401.1982 | times [3.856 4.809 69.686 67.348] | vs item-6 r0 (e087) [-5.964 -13.85 -10.46]
+wrote C:\MR003_CAD\radiator\MRSolve_cooling_AB_r1.txt
+
+[mrq e093: 238.4 s, finished 21-Nov-2026 12:50:39]

@@ -1,0 +1,47 @@
+
+==== pass 1: force from the engine on the frame at each boss (N, car axes X rearward Y left Z up), raw suite load; design = x factor. Frame-side elements: EA: M8_-EA, ME_-EA; EB: M8-EB, ME-EB; EC: DHa-EC; ED: DHb-ED; ELa: DLa-ELa, DHa-ELa; ELb: DLb-ELb, DHb-ELb; 
+1  Max lateral (lap sim peak, left tu|  -484 -1128  -772  1450 |  -505   380    12   632 |   534  -212  -228   618 |   117  -194   -70   237 | -1313  -180  -427  1393 |  1325  -487     1  1412 x1.50
+2  Max lateral (lap sim peak, right t|  -215  -253    -7   332 |  -195   983  -820  1294 |   107   189   -41   221 |   368   139  -123   412 |  1134   179   -56  1150 | -1549   575  -409  1702 x1.50
+3  Max braking (lap sim peak)        | -1606  1365  -231  2120 | -1582 -1444  -247  2156 |   371   -53  -148   403 |   185    17   -53   194 |  -530   -46  -292   607 |  -350   133  -197   424 x1.50
+4  Max traction (lap sim peak)       |   339 -2072   614  2187 |   813  2055   502  2266 |  1482  -127  -664  1629 |   334  -129  -157   391 |  7974  -125 -1052  8044 | -1945   409  -708  2109 x1.50
+5  Combined braking + lateral (fricti| -1625   -24  -562  1719 |  -763 -1187  -110  1415 |   514  -141  -213   574 |   125   -78   -43   153 | -1414  -143  -326  1458 |   573  -220    -5   614 x1.50
+6  Combined braking + lateral (fricti|  -595  1209  -106  1352 | -1410  -131  -609  1541 |   240    55   -93   263 |   290    65   -91   311 |   289    77   -95   313 | -1391   475  -249  1491 x1.50
+7  Bump 3.0 g vertical (one wheel) - |  -276  -250   115   390 |  -394   297  -671   833 |  -328    -1   153   362 |   476  -115  -223   538 |   753    -1    14   753 |  -311    82  -321   454 x1.15
+8  Bump 3.0 g vertical (one wheel) - |  -383  -277  -720   861 |  -273   257   183   417 |   503    12  -233   555 |  -386   140   184   450 |  -318    20  -374   491 |   779  -161   -17   796 x1.15
+9  Bump 3.0 g vertical (one wheel) - |  -529  -414  -885  1111 |  -674   616   160   927 |  2783   -39 -1289  3067 | -2463   700  1161  2811 | -2543   -34 -1030  2744 |  3428  -841  -246  3538 x1.15
+10 Bump 3.0 g vertical (one wheel) - |  -686  -575   -43   896 |  -578   420 -1027  1251 | -2224    44  1031  2452 |  2929  -707 -1371  3311 |  3357    62    -5  3357 | -2788   763  -791  2997 x1.15
+11 Curb strike 3.0 g vertical + 2.0 g|  -323  -238   -38   403 |  -359   307  -510   695 |  -140   -18    65   155 |   282   -78  -132   321 |   665   -15   -61   668 |  -221    45  -265   348 x1.15
+12 Curb strike 3.0 g vertical + 2.0 g|  -335  -286  -567   718 |  -307   245    22   393 |   315    29  -145   348 |  -192   103    93   237 |  -230    34  -299   379 |   689  -124   -72   703 x1.15
+13 Curb strike 3.0 g vertical + 2.0 g|  -175  -678  -767  1039 |  -228  1223  -348  1292 |  1747   126  -809  1930 | -1329   537   652  1575 | -1153   125  -602  1307 |  1150  -153  -270  1191 x1.15
+14 Curb strike 3.0 g vertical + 2.0 g|  -451 -1301  -430  1442 |  -397   765  -838  1203 | -1075  -129   504  1194 |  1838  -598  -881  2124 |  1205   -93  -114  1214 | -1121   173  -429  1213 x1.15
+design |F| envelope: EA 3281 (case 4); EB 3399 (case 4); EC 3527 (case 9); ED 3807 (case 10); ELa 12067 (case 4); ELb 4069 (case 9); 
+moment at boss |M| max N m (raw): EA 118.1; EB 108.5; EC 25.1; ED 25.8; ELa 22.2; ELb 23.5; 
+per case max/mean: 1.52 2.00 2.19 2.90 1.74 1.75 1.50 1.45 1.50 1.41 1.61 1.55 1.39 1.52
+per case most-loaded: EA ELb EB ELa EA EB EB EA ELb ELa EB EA EC ED
+envelope max/mean (6 envelopes): 2.40; sum of |F| design per case: 8614  7666  8855 24941  8900  7907  3830  4106 16329 16403  2978  3195  9583  9649
+|vector sum over bosses| raw per case: 2373 2351 3702 9116 3392 3354  937  980 2129 2206  946  969 2447 2487
+frame-side elements, end axial N (raw, + tension) min/max: EA_M8__EA -1905/+1586; EA_ME__EA -2831/+1249; EB_M8_EB -1988/+1538; EB_ME_EB -2635/+1245; EC_DHa_EC -3065/+2451; ED_DHb_ED -3310/+2807; ELa_DLa_ELa -5860/+764; ELa_DHa_ELa -4368/+2460; ELb_DLb_ELb -2400/+1151; ELb_DHb_ELb -2063/+2477; 
+
+soft crankcase ENGs [40 3]: K 941.9 N m/deg (rigid 947.1, none 794.2); worst frame util 0.931
+
+==== pass 2: force from the engine on the frame at each boss (N, car axes X rearward Y left Z up), raw suite load; design = x factor. Frame-side elements: EA: M8_-EA, ME_-EA; EB: M8-EB, ME-EB; EC: DHa-EC; ED: DHb-ED; ELa: DLa-ELa, DHa-ELa; ELb: DLb-ELb, DHb-ELb; 
+design |F| envelope: EA 3240 (case 4); EB 3363 (case 4); EC 3297 (case 9); ED 3595 (case 10); ELa 11869 (case 4); ELb 3936 (case 9); 
+moment at boss |M| max N m (raw): EA 122.8; EB 108.2; EC 23.2; ED 23.8; ELa 21.4; ELb 22.5; 
+per case max/mean: 1.57 1.98 2.19 2.92 1.62 1.74 1.37 1.35 1.51 1.43 1.53 1.50 1.37 1.50
+per case most-loaded: ELb ELb EB ELa EA ELb ELa ELb ELb ELa ELa ELb EC ED
+envelope max/mean (6 envelopes): 2.43; sum of |F| design per case: 8367  7541  8097 24381  8255  7475  3734  4014 15602 15731  2858  3094  9049  9216
+|vector sum over bosses| raw per case: 2015 1996 3090 8859 2856 2821  801  835 1833 1891  808  827 2085 2115
+frame-side elements, end axial N (raw, + tension) min/max: EA_M8__EA -1882/+1459; EA_ME__EA -2690/+1255; EB_M8_EB -2000/+1418; EB_ME_EB -2473/+1266; EC_DHa_EC -2864/+2377; ED_DHb_ED -3125/+2711; ELa_DLa_ELa -5751/+729; ELa_DHa_ELa -4314/+2227; ELb_DLb_ELb -2353/+1127; ELb_DHb_ELb -1961/+2258; 
+
+soft crankcase ENGs [25 2]: K 929.6 N m/deg (rigid 947.1, none 794.2); worst frame util 0.933
+
+==== pass 3: force from the engine on the frame at each boss (N, car axes X rearward Y left Z up), raw suite load; design = x factor. Frame-side elements: EA: M8_-EA, ME_-EA; EB: M8-EB, ME-EB; EC: DHa-EC; ED: DHb-ED; ELa: DLa-ELa, DHa-ELa; ELb: DLb-ELb, DHb-ELb; 
+design |F| envelope: EA 3206 (case 4); EB 3370 (case 4); EC 3072 (case 9); ED 3376 (case 10); ELa 11538 (case 4); ELb 3695 (case 9); 
+moment at boss |M| max N m (raw): EA 123.1; EB 108.5; EC 22.8; ED 23.4; ELa 21.2; ELb 22.3; 
+per case max/mean: 1.57 1.96 2.19 2.92 1.60 1.75 1.36 1.34 1.52 1.42 1.52 1.48 1.37 1.51
+per case most-loaded: ELb ELb EB ELa EA ELb ELa ELb ELb ELa ELa ELb EC ED
+envelope max/mean (6 envelopes): 2.45; sum of |F| design per case: 8153  7340  7911 23729  7973  7265  3560  3825 14621 14757  2735  2960  8533  8717
+|vector sum over bosses| raw per case: 1928 1911 2949 8799 2731 2696  771  802 1763 1817  777  795 1997 2025
+frame-side elements, end axial N (raw, + tension) min/max: EA_M8__EA -1845/+1419; EA_ME__EA -2673/+1249; EB_M8_EB -2008/+1384; EB_ME_EB -2426/+1261; EC_DHa_EC -2669/+2214; ED_DHb_ED -2935/+2545; ELa_DLa_ELa -5606/+633; ELa_DHa_ELa -4177/+2019; ELb_DLb_ELb -2261/+1041; ELb_DHb_ELb -1782/+2053; 
+
+[mrq e005: 9.7 s, finished 20-Nov-2026 10:31:17]

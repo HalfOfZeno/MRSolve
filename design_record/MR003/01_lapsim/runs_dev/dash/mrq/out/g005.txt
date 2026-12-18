@@ -1,0 +1,9 @@
+MRSolve
+20261118T132222_4cce7d
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash\snapshots\merged_ie_1_layout.png
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash\snapshots\merged_ie_2_frame_margins.png
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash\snapshots\merged_aero_1_ride_height_map.png
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash\snapshots\merged_aero_2_scored_configurations.png
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash\snapshots\merged_aero_3_side_sketch.png
+
+[mrq g005: 293.8 s, finished 19-Nov-2026 11:00:27]

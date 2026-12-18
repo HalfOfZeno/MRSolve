@@ -1,0 +1,10 @@
+steer +0 dz -25.0  min gap tyre-FW 89.4 mm at FW [-344.   730.7  232.7] ; tyre Xmin -258.6
+steer +0 dz  +0.0  min gap tyre-FW 86.1 mm at FW [-344.5  628.5  300.2] ; tyre Xmin -258.6
+steer +0 dz +32.7  min gap tyre-FW 85.9 mm at FW [-344.5  628.5  300.2] ; tyre Xmin -258.6
+steer -24 dz -25.0  min gap tyre-FW 103.4 mm at FW [-344.5  615.   300.1] ; tyre Xmin -247.9
+steer -24 dz  +0.0  min gap tyre-FW 99.5 mm at FW [-344.5  615.   300.1] ; tyre Xmin -247.9
+steer -24 dz +32.7  min gap tyre-FW 96.9 mm at FW [-344.5  615.   300.1] ; tyre Xmin -247.9
+steer +24 dz -25.0  min gap tyre-FW 46.9 mm at FW [-344.6  624.1  300.6] ; tyre Xmin -305.1
+steer +24 dz  +0.0  min gap tyre-FW 42.6 mm at FW [-344.6  624.1  300.6] ; tyre Xmin -305.1
+steer +24 dz +32.7  min gap tyre-FW 39.8 mm at FW [-344.6  624.1  300.6] ; tyre Xmin -305.1
+T 2.1.3 fore line X = -336.6 ; FW aft-most X outboard of the inboard wheel plane |Y| 505.6 = -344.0

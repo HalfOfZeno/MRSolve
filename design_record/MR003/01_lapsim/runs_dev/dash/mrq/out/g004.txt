@@ -1,0 +1,15 @@
+Running test_viz_readonly
+test_viz_readonly (legacy, migrating by milestone): app/MRSolveLegacyApp.m: build_ggv, build_vehicle, carDerive, carGlobalSensitivity, carSensitivity, carSweep2D, checkFrameRules, checkRules, fopen, frameFatigueSpectrum, frameTorsionFE, fsEfficiency2027, fsScore2027, kerbStrikeLoads, load, massProperties, monteCarloTracks, optimizeCar, optimizeCorner, optimizeDriveline, optimizeFrameMembers, optimizeSetup, packagingEnvelopes, readtable, runAllEvents, runEvent, save, stabilitySuite, suspensionStructure, unsprungModel, weldabilityCheck, writetable | viz/animateCarSweep.m: runLateralGSweep | viz/app/vizAeroBalance.m: aero_converged, aero_forces, build_vehicle, carDerive | viz/app/vizCarScene.m: runLateralGSweep | viz/app/vizCornerScene.m: solveBellcrank, solveCornerPose | viz/app/vizGGVSurface.m: build_ggv | viz/app/vizMassLayout.m: massProperties | viz/app/vizPackaging.m: frameTorsionFE | viz/app/vizPowertrain.m: aero_forces, wheel_force_at_speed | viz/app/vizRanking.m: load | viz/app/vizRuleMargins.m: checkFrameRules | viz/app/vizSteerSweep.m: computeAckermannSweep | viz/app/vizTires.m: tireForces, tire_peak_forces | viz/app/vizWeldFlags.m: frameTorsionFE, weldabilityCheck | viz/cad/animateEvent.m: build_ggv, build_vehicle, carDerive, maneuverSim, maneuverSlalom, maneuverStepSteer, maneuverTrailBrake, transientLapSim | viz/cad/cadKinematicSweep.m: carDerive | viz/cad/cadModel.m: carDerive, solveCornerPose | viz/cad/poseCar.m: solveBellcrank, solveCornerPose
+.
+Done test_viz_readonly
+__________
+
+tests/app/test_viz_readonly.m: passed=1 failed=0 incomplete=0
+Running test_app_shell
+..
+Done test_app_shell
+__________
+
+tests/app/test_app_shell.m: passed=2 failed=0 incomplete=0
+
+[mrq g004: 118.1 s, finished 19-Nov-2026 10:55:06]

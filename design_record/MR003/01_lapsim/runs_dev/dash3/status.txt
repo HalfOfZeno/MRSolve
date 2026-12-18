@@ -1,0 +1,9 @@
+Sun Nov 22 07:30:47 UTC 2026 dash3 fork started
+Sun Nov 22 07:36:23 UTC 2026 e133/e134 written (d2 score, MC d2), waiting for RAM >= 2 GB
+Sun Nov 22 07:47:28 UTC 2026 e133/e134 reviewed; RAM 1.25 GB free (MECE670 batch + 3 pool workers, other project) - waiting; preparing figure jobs
+Sun Nov 22 07:52:30 UTC 2026 d2data.m + sens_d2.m written; RAM 0.77 GB free - waiting
+Sun Nov 22 07:56:12 UTC 2026 queued e133 e135 e136 e134 e137 e138_stop in mhb/mrq/in; RAM 2.8 GB free
+Sun Nov 22 08:08:41 UTC 2026 queued perf jobs e139 d2b, e140 sweeps, e141 setup, e142 imp3, e143 stop; e138 neutralised
+Sun Nov 22 09:32:56 UTC 2026 e133-e136, e144, e146 done; new car (d2) = midpoint skirt bound 572.537/604.060/412.415; MC (e145) on new d2 running
+Sun Nov 22 09:41:13 UTC 2026 dash3 fork RESTARTED after server restart; queue order verified: e145 (MC d2, running) -> e137 figs -> e138 no-op -> e139 d2b -> e140 sweeps -> e141 setup/fuel/events -> e142 imp3 -> e143 stop; no new jobs needed
+Sun Nov 22 09:51:49 UTC 2026 e140 (gear sweep) moved up after e145; NEW e147 floor_study (rpm floor vs gearing, clutch-engaged variant B) queued after e140, before e137 figs

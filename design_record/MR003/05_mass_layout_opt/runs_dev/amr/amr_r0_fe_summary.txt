@@ -1,0 +1,4 @@
+V0 r6.3b issued (tracked aeroMountLoads) | FAIL 0 | worst 0.918 | hot 24 | K 922.7 / 830.7 | tube kg 22.682
+V1 r6.3b, corrected aeroMountLoads, rev B CPs | FAIL 0 | worst 0.929 | hot 23 | K 922.7 / 830.7 | tube kg 22.682
+V2 S1 swan neck on PM + F1 arms on BB | FAIL 0 | worst 0.931 | hot 24 | K 922.7 / 830.7 | tube kg 21.981
+V3 S2 swan neck on PM + CU, F1 arms on BB | FAIL 0 | worst 0.932 | hot 25 | K 922.7 / 830.7 | tube kg 21.981

@@ -1,0 +1,8 @@
+car (c) baseline (rev B wing parts in BA1): static [7.0495 1.8339 0.3262] | [568.851 590.544 401.899] | times [3.854 4.807 69.655 67.325]
+(1) r3 PARTS in BA1, FW 90: static [7.0995 1.8187 0.3319] | [569.375 591.561 402.652] | delta vs rev B parts [0.523 1.017 0.753] | times [3.853 4.804 69.626 67.297]
+select front: No M|M map at the nominal clearance 80 mm to take the hole delta from.
+(2) r3 FAMILY (rev B undertray / body constants, NOT BA1): static [6.0176 1.7085 0.4585] | [565.49 585.971 398.292] | vs car (c) [-3.362 -4.573 -3.608]
+(d) RH1 (front spring x1.5, front +10) + r3, FW 90: static(map at 35/45) [7.0995 1.8187 0.3319] | [567.707 588.331 400.236] | vs car (c) [-1.144 -2.213 -1.663] | times [3.848 4.814 69.696 67.418]
+(d) RH1 (front spring x1.5, front +10) + r3, FW 50: static(map at 35/45) [7.3581 1.8863 0.3696] | [571.327 595.835 406.013] | vs car (c) [2.476 5.291 4.113] | times [3.86 4.792 69.447 67.16]
+(d) RH1 + r3 + FW ClA x1.35, FW 50: static ClA 8.1101 CdA 2.3116 CoP 0.4580 | [571.534 606.508 414.361] | vs car (c) [2.682 15.964 12.461] | times [3.897 4.753 69.037 66.801]
+(d) RH1 + r3 + FW ClA x1.315 (CoP 0.45), FW 50: static ClA 8.0353 CdA 2.2643 CoP 0.4500 | [571.748 606.374 414.267] | vs car (c) [2.897 15.83 12.367] | times [3.893 4.757 69.045 66.799]

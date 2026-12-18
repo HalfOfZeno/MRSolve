@@ -1,0 +1,195 @@
+
+=== r6.3 A: as the skeleton (hoop top as chords F8-FB-FT)
+ K 988.9 (r6.2 777.2, +27.2 %)   engine out 827.4 (r6.2 653.7, +26.6 %)   zero modes 6/6   warnings 3
+   warn: EA-EC and EB-ED cross (1 mm apart) without a node
+   warn: EA-ELa and EB-ELb cross (2 mm apart) without a node
+   warn: EC-ELb and ED-ELa cross (0 mm apart) without a node
+ FAIL 0   gusset members 22   hot ends 26 (r6.2: 28)   worst utilG 0.873   worst buckling 0.248 (F1-F1_)   tube mass 84.493 kg (r6.2 83.792)   FE ok 1, max residual 4.9e-13
+   VERDICT CHANGE F1-FL1: ok -> gusset (U_STATIC 0.875 -> 0.851, end util 0.989 -> 1.019)
+   VERDICT CHANGE M1_-CL_: ok -> gusset (U_STATIC 0.535 -> 0.541, end util 0.995 -> 1.004)
+   hot ends change F7-F8: 2 -> 1 (end util 1.130 -> 1.027)
+   hot ends change F7_-F8_: 2 -> 1 (end util 1.144 -> 1.034)
+   hot ends change F1-FL1: 0 -> 1 (end util 0.989 -> 1.019)
+   hot ends change M1_-CL_: 0 -> 1 (end util 0.995 -> 1.004)
+   hot ends change PL-PX: 2 -> 1 (end util 1.143 -> 1.147)
+   hot ends change PL_-PX: 2 -> 1 (end util 1.131 -> 1.137)
+   U_STATIC changes > 0.02 (members that exist in r6.2): F8_-M8_ 0.620->0.450  F8-M8 0.601->0.442  FL2_-M1_ 0.425->0.284  FL2-M1 0.401->0.266  F7-HX 0.604->0.495  F8_-M1_ 0.532->0.425  F7_-HX 0.588->0.484  F8-M1 0.513->0.418  F7_-F8_ 0.456->0.378  F7-F8 0.447->0.372  BT_-F8_ 0.391->0.317  PL_-F8_ 0.582->0.513  BT-F8 0.373->0.305  PL-F8 0.576->0.513  M8-CU 0.515->0.452  M8_-CU_ 0.467->0.407  BT-BT_ 0.371->0.313  BT_-BX 0.797->0.744  BT-BX 0.792->0.740  ME-M8 0.334->0.286  ME_-M8_ 0.319->0.273  FB-FT 0.361->0.406  M1_-ME_ 0.218->0.174  FT-FT_ 0.174->0.216  FB_-FT_ 0.365->0.404  CT-M8 0.175->0.137  CT_-M8_ 0.161->0.125  PL-F7 0.284->0.255  F1_-FL1_ 0.902->0.873  M1-ME 0.205->0.177  PL_-F7_ 0.284->0.256  MB_-MT_ 0.111->0.087  F1-FL1 0.875->0.851  MB-MT 0.107->0.084  F1_-F7_ 0.451->0.430  F1-F1_ 0.692->0.672  PU_-RK_ 0.149->0.129  F1-F7 0.448->0.428  
+   U_BUCKLING changes > 0.01: BT-FB 0.016->0.036  BT_-FB_ 0.017->0.038  F8_-M8_ 0.110->0.099  F1-FL1 0.191->0.085  F1_-FL1_ 0.188->0.085  FL1-FL2 0.175->0.028  FL1_-FL2_ 0.171->0.028  FL2-M1 0.162->0.027  FL2_-M1_ 0.159->0.026  BT-F8 0.077->0.094  BT_-F8_ 0.070->0.087  
+   member       tube     L  endUtil U_STATIC status   U_BUCKL  Nmax_N Mmax_Nm  static case            buckling case        r62_US   r62_UB
+   F1-F7        H      119    0.887    0.428 ok         0.000    1657   195.3  Brake+lat (right turn) Bump - FR             0.448    0.000
+   F1_-F7_      H      119    0.894    0.430 ok         0.000    1654   196.9  Brake+lat              Bump - FL             0.451    0.000
+   F7-F8        H      184    1.027    0.372 gusset     0.000    1615   220.6  Brake+lat (right turn) Max lateral           0.447    0.000
+   F7_-F8_      H      184    1.034    0.378 gusset     0.000    1629   221.9  Brake+lat              Max lateral           0.456    0.000
+   F8-FB        H      316    0.553    0.396 ok         0.003     755   119.0  Brake+lat (right turn) Bump - FR             0.405    0.001
+   F8_-FB_      H      316    0.563    0.405 ok         0.003     730   121.0  Brake+lat              Bump - FL             0.413    0.001
+   FB-FT        H       65    0.549    0.406 ok         0.000     447   148.1  Brake+lat              Bump - FR             0.361    0.000
+   FB_-FT_      H       65    0.547    0.404 ok         0.000     446   146.0  Brake+lat (right turn) Bump - FL             0.365    0.000
+   FT-FT_       H       89    0.280    0.216 ok         0.000     457    63.2  Brake+lat              Bump - FR             0.174    0.000
+   M8-M3        H      279    0.429    0.271 ok         0.002     530    99.7  Max braking            Bump - FL             0.289    0.002
+   M8_-M3_      H      279    0.431    0.279 ok         0.002     576    99.0  Max traction           Bump - FR             0.293    0.002
+   M3-HR        H      259    0.163    0.119 ok         0.001     229    38.0  Max braking            Bump - FL               new      new
+   M3_-HR_      H      259    0.165    0.122 ok         0.001     247    38.5  Max braking            Bump - FR               new      new
+   HR-MB        H      271    0.110    0.071 ok         0.001     200    25.3  Max braking            Bump - FL               new      new
+   HR_-MB_      H      271    0.103    0.071 ok         0.001     214    24.8  Max braking            Bump - FR               new      new
+   MB-MT        H      130    0.095    0.084 ok         0.000     120    26.9  Bump - RL              Bump - RL             0.107    0.000
+   MB_-MT_      H      130    0.098    0.087 ok         0.000     125    27.7  Bump - RR              Bump - RR             0.111    0.000
+   MT-MT_       H      300    0.076    0.044 ok         0.000      27    22.0  Bump - RR              Max braking           0.054    0.000
+   M3-M3_       H      608    0.267    0.200 ok         0.008     559    64.5  Max lateral            Max braking           0.211    0.008
+   BB-BT        B      318    0.219    0.124 ok         0.000     544    36.8  Brake+lat (right turn) Bump - RL             0.125    0.000
+   BB_-BT_      B      318    0.220    0.124 ok         0.000     542    37.0  Brake+lat              Bump - RR             0.126    0.000
+   BT-BT_       B      368    0.442    0.313 ok         0.000    3129    80.5  Brake+lat (right turn) Max lateral           0.371    0.000
+   BT-FB        B      743    0.481    0.399 ok         0.036    1510    97.0  Max lateral            Bump - FL             0.404    0.016
+   BT_-FB_      B      743    0.486    0.401 ok         0.038    1479    95.5  Max lateral            Bump - FR             0.414    0.017
+   F8-M8        B     1079    0.502    0.442 ok         0.101    1861    79.9  Brake+lat              Max braking           0.601    0.104
+   F8_-M8_      B     1079    0.518    0.450 ok         0.099    1818    82.4  Brake+lat              Max braking           0.620    0.110
+   F1-FL1       B      659    1.019    0.851 gusset     0.085    4207   150.3  Brake+lat (right turn) Brake+lat (right turn)    0.875    0.191
+   F1_-FL1_     B      659    1.047    0.873 gusset     0.085    4181   155.4  Brake+lat              Brake+lat             0.902    0.188
+   FL1-FL2      B      161    0.423    0.340 ok         0.028    3451    62.8  Brake+lat (right turn) Brake+lat (right turn)    0.350    0.175
+   FL1_-FL2_    B      161    0.447    0.338 ok         0.028    3389    69.8  Brake+lat              Brake+lat             0.351    0.171
+   F8-M1        B     1121    0.451    0.418 ok         0.117    4139    58.4  Max lateral            Bump - FR             0.513    0.114
+   F8_-M1_      B     1121    0.462    0.425 ok         0.102    4098    60.5  Brake+lat              Bump - FL             0.532    0.099
+   PL-F1        C      361    0.858    0.724 ok         0.111    9083    45.8  Brake+lat (right turn) Max braking           0.715    0.111
+   PL_-F1_      C      361    0.871    0.732 ok         0.111    9063    47.5  Brake+lat              Max braking           0.724    0.111
+   BT-F8        C      720    0.312    0.305 ok         0.094    4097    18.0  Brake+lat (right turn) Bump - FR             0.373    0.077
+   BT_-F8_      C      720    0.327    0.317 ok         0.087    4087    17.0  Brake+lat              Bump - FL             0.391    0.070
+   BT-PL        C      481    0.352    0.260 ok         0.044    2017    32.9  Brake+lat (right turn) Max lateral           0.263    0.042
+   BT_-PL_      C      481    0.353    0.260 ok         0.043    1959    32.9  Brake+lat              Max lateral           0.264    0.041
+   PL-F8        C      406    0.568    0.513 ok         0.038    2456    48.5  Brake+lat (right turn) Brake+lat (right turn)    0.576    0.042
+   PL_-F8_      C      406    0.563    0.513 ok         0.038    2474    47.8  Brake+lat              Brake+lat             0.582    0.042
+   PL-F7        N      349    0.363    0.255 ok         0.010     786    16.1  Brake+lat              Bump - FL             0.284    0.008
+   PL_-F7_      N      349    0.353    0.256 ok         0.010     796    15.6  Brake+lat (right turn) Bump - FR             0.284    0.008
+   MB-CT        B      333    0.163    0.105 ok         0.002     296    29.6  Max braking            Bump - RL             0.112    0.001
+   MB_-CT_      B      333    0.166    0.110 ok         0.002     295    30.5  Max braking            Bump - RR             0.117    0.001
+   CT-M8        C      546    0.154    0.137 ok         0.014     503    15.5  Brake+lat              Max braking           0.175    0.014
+   CT_-M8_      C      546    0.139    0.125 ok         0.014     483    14.0  Brake+lat (right turn) Max braking           0.161    0.014
+   CT-CU        C      589    0.271    0.243 ok         0.021     641    26.4  Max braking            Curb - RL             0.259    0.021
+   CT_-CU_      C      589    0.271    0.240 ok         0.021     659    26.9  Max braking            Curb - RR             0.258    0.021
+   BT-BX        N      272    1.084    0.740 gusset     0.102    4454    32.0  Brake+lat              Max braking           0.792    0.102
+   BT_-BX       N      272    1.092    0.744 gusset     0.102    4459    32.0  Brake+lat (right turn) Max braking           0.797    0.102
+   PX-F1_       C      265    0.791    0.685 ok         0.000    9492    48.5  Brake+lat              Max lateral           0.690    0.000
+   PX-F1        C      265    0.805    0.693 ok         0.000    9431    46.3  Brake+lat              Max lateral           0.697    0.000
+   F1-F1_       N      389    0.818    0.672 ok         0.248    5278    19.1  Brake+lat              Max braking           0.692    0.245
+   F7-HX        N      204    0.614    0.495 ok         0.037    2884    17.7  Brake+lat              Max braking           0.604    0.037
+   F7_-HX       N      204    0.598    0.484 ok         0.036    2841    17.1  Brake+lat (right turn) Max braking           0.588    0.036
+   HX-F1_       N      204    0.664    0.471 ok         0.039    3009    19.9  Brake+lat              Max braking           0.481    0.038
+   HX-F1        N      204    0.649    0.476 ok         0.038    2971    19.3  Brake+lat (right turn) Max braking           0.466    0.038
+   FL1-FL1_     B      523    0.840    0.599 ok         0.002     128   149.2  Brake+lat              Curb - RL               new      new
+   HR-HR_       C      482    0.162    0.110 ok         0.002      73    20.7  Max lateral            Max traction            new      new
+   torsion strain-energy share: FL1-FL1_ 0.0155, HR-HR_ 0.0028, BT-FB 0.058 + BT_-FB_ 0.058
+      <strong>tube</strong>        <strong>kg</strong>          <strong>m</strong>   
+    <strong>________</strong>    <strong>_______</strong>    <strong>_______</strong>
+
+    {'B'   }     12.392     13.235
+    {'C'   }      9.098     12.271
+    {'ENG' }     53.112     4.8505
+    {'H'   }     6.6993     4.8509
+    {'LNK' }     1.6539     1.8629
+    {'LNKB'}    0.23635    0.24932
+    {'N'   }     1.3013     3.2683
+
+
+=== r6.3 B: front hoop bend in 6 chords on the R150 arc (reference)
+ K 983.1 (r6.2 777.2, +26.5 %)   engine out 822.7 (r6.2 653.7, +25.9 %)   zero modes 6/6   warnings 3
+   warn: EA-EC and EB-ED cross (1 mm apart) without a node
+   warn: EA-ELa and EB-ELb cross (2 mm apart) without a node
+   warn: EC-ELb and ED-ELa cross (0 mm apart) without a node
+ FAIL 0   gusset members 22   hot ends 26 (r6.2: 28)   worst utilG 0.875   worst buckling 0.248 (F1-F1_)   tube mass 84.552 kg (r6.2 83.792)   FE ok 1, max residual 6.4e-13
+   VERDICT CHANGE F1-FL1: ok -> gusset (U_STATIC 0.875 -> 0.853, end util 0.989 -> 1.021)
+   VERDICT CHANGE M1_-CL_: ok -> gusset (U_STATIC 0.535 -> 0.541, end util 0.995 -> 1.004)
+   hot ends change F7-F8: 2 -> 1 (end util 1.130 -> 1.068)
+   hot ends change F7_-F8_: 2 -> 1 (end util 1.144 -> 1.076)
+   hot ends change F1-FL1: 0 -> 1 (end util 0.989 -> 1.021)
+   hot ends change M1_-CL_: 0 -> 1 (end util 0.995 -> 1.004)
+   hot ends change PL-PX: 2 -> 1 (end util 1.143 -> 1.147)
+   hot ends change PL_-PX: 2 -> 1 (end util 1.131 -> 1.137)
+   U_STATIC changes > 0.02 (members that exist in r6.2): F8_-M8_ 0.620->0.448  F8-M8 0.601->0.445  FL2_-M1_ 0.425->0.286  FL2-M1 0.401->0.267  F7-HX 0.604->0.494  F8_-M1_ 0.532->0.424  F7_-HX 0.588->0.483  F8-M1 0.513->0.417  PL_-F8_ 0.582->0.503  PL-F8 0.576->0.503  BT-BT_ 0.371->0.305  M8-CU 0.515->0.453  F7_-F8_ 0.456->0.395  M8_-CU_ 0.467->0.408  F7-F8 0.447->0.389  BT_-BX 0.797->0.744  BT-BX 0.792->0.739  BT_-F8_ 0.391->0.342  ME-M8 0.334->0.286  ME_-M8_ 0.319->0.273  BT-F8 0.373->0.329  M1_-ME_ 0.218->0.174  CT-M8 0.175->0.137  CT_-M8_ 0.161->0.124  PL-F7 0.284->0.250  PL_-F7_ 0.284->0.250  BT_-FB_ 0.414->0.381  M1-ME 0.205->0.177  F1_-F7_ 0.451->0.424  F1_-FL1_ 0.902->0.875  F1-F7 0.448->0.422  FT-FT_ 0.174->0.199  MB_-MT_ 0.111->0.088  BT-FB 0.404->0.381  MB-MT 0.107->0.085  F1-FL1 0.875->0.853  
+   U_BUCKLING changes > 0.01: BT-FB 0.016->0.038  BT_-FB_ 0.017->0.039  F8_-M8_ 0.110->0.099  F1-FL1 0.191->0.085  F1_-FL1_ 0.188->0.085  FL1-FL2 0.175->0.028  FL1_-FL2_ 0.171->0.028  FL2-M1 0.162->0.027  FL2_-M1_ 0.159->0.026  BT-F8 0.077->0.097  BT_-F8_ 0.070->0.090  
+   member       tube     L  endUtil U_STATIC status   U_BUCKL  Nmax_N Mmax_Nm  static case            buckling case        r62_US   r62_UB
+   F1-F7        H      119    0.875    0.422 ok         0.000    1640   192.7  Brake+lat (right turn) Bump - FR             0.448    0.000
+   F1_-F7_      H      119    0.882    0.424 ok         0.000    1638   194.3  Brake+lat              Bump - FL             0.451    0.000
+   F7-F8        H      184    1.068    0.389 gusset     0.000    1580   230.6  Brake+lat (right turn) Max lateral           0.447    0.000
+   F7_-F8_      H      184    1.076    0.395 gusset     0.000    1594   231.9  Brake+lat              Bump - RL             0.456    0.000
+   F8-FA        H      168    0.551    0.364 ok         0.001     595   118.2  Brake+lat (right turn) Bump - FR               new      new
+   F8_-FA_      H      168    0.559    0.371 ok         0.001     576   119.6  Brake+lat              Bump - FL               new      new
+   FA-FA1       H       56    0.230    0.216 ok         0.000     648    51.3  Brake+lat (right turn) Bump - FR               new      new
+   FA_-FA1_     H       56    0.235    0.222 ok         0.000     626    49.9  Brake+lat              Bump - FL               new      new
+   FA1-FA2      H       56    0.287    0.264 ok         0.000     693    64.3  Brake+lat (right turn) Bump - FR               new      new
+   FA1_-FA2_    H       56    0.291    0.269 ok         0.000     668    62.0  Brake+lat              Bump - FL               new      new
+   FA2-FB       H       56    0.314    0.307 ok         0.000     702    68.3  Brake+lat (right turn) Bump - FR               new      new
+   FA2_-FB_     H       56    0.318    0.311 ok         0.000     703    67.7  Brake+lat              Bump - FL               new      new
+   FB-FA3       H       22    0.558    0.510 ok         0.000     419   145.7  Brake+lat              Bump - FR               new      new
+   FB_-FA3_     H       22    0.557    0.508 ok         0.000     418   143.2  Brake+lat (right turn) Bump - FL               new      new
+   FA3-FA4      H       22    0.466    0.418 ok         0.000     437   118.5  Brake+lat              Bump - FR               new      new
+   FA3_-FA4_    H       22    0.464    0.416 ok         0.000     436   115.9  Brake+lat (right turn) Bump - FL               new      new
+   FA4-FT       H       22    0.372    0.325 ok         0.000     446    89.1  Brake+lat              Bump - FR               new      new
+   FA4_-FT_     H       22    0.370    0.324 ok         0.000     446    86.4  Brake+lat (right turn) Bump - FL               new      new
+   FT-FT_       H       89    0.280    0.199 ok         0.000     447    63.4  Brake+lat              Max lateral           0.174    0.000
+   M8-M3        H      279    0.429    0.271 ok         0.002     532    99.7  Max braking            Bump - FL             0.289    0.002
+   M8_-M3_      H      279    0.431    0.279 ok         0.002     578    99.0  Max traction           Bump - FR             0.293    0.002
+   M3-HR        H      259    0.163    0.119 ok         0.001     232    38.0  Max braking            Bump - FL               new      new
+   M3_-HR_      H      259    0.165    0.122 ok         0.001     250    38.5  Max braking            Bump - FR               new      new
+   HR-MB        H      271    0.110    0.071 ok         0.001     204    25.3  Max braking            Bump - FL               new      new
+   HR_-MB_      H      271    0.103    0.071 ok         0.001     218    24.9  Max braking            Bump - FR               new      new
+   MB-MT        H      130    0.096    0.085 ok         0.000     121    27.0  Bump - RL              Bump - RL             0.107    0.000
+   MB_-MT_      H      130    0.098    0.088 ok         0.000     126    27.8  Bump - RR              Bump - RR             0.111    0.000
+   MT-MT_       H      300    0.076    0.045 ok         0.000      27    22.1  Bump - RR              Max braking           0.054    0.000
+   M3-M3_       H      608    0.266    0.199 ok         0.008     559    64.5  Max lateral            Max braking           0.211    0.008
+   BB-BT        B      318    0.221    0.124 ok         0.000     548    37.1  Brake+lat (right turn) Bump - RL             0.125    0.000
+   BB_-BT_      B      318    0.222    0.125 ok         0.000     546    37.3  Brake+lat              Bump - RR             0.126    0.000
+   BT-BT_       B      368    0.427    0.305 ok         0.000    3131    77.4  Brake+lat (right turn) Max lateral           0.371    0.000
+   BT-FB        B      743    0.458    0.381 ok         0.038    1556    90.2  Max lateral            Bump - FL             0.404    0.016
+   BT_-FB_      B      743    0.461    0.381 ok         0.039    1528    89.0  Max lateral            Bump - FR             0.414    0.017
+   F8-M8        B     1079    0.505    0.445 ok         0.101    1860    80.3  Brake+lat              Max braking           0.601    0.104
+   F8_-M8_      B     1079    0.515    0.448 ok         0.099    1817    81.7  Brake+lat              Max braking           0.620    0.110
+   F1-FL1       B      659    1.021    0.853 gusset     0.085    4208   150.7  Brake+lat (right turn) Brake+lat (right turn)    0.875    0.191
+   F1_-FL1_     B      659    1.050    0.875 gusset     0.085    4184   155.9  Brake+lat              Brake+lat             0.902    0.188
+   FL1-FL2      B      161    0.424    0.339 ok         0.028    3450    62.9  Brake+lat (right turn) Brake+lat (right turn)    0.350    0.175
+   FL1_-FL2_    B      161    0.448    0.337 ok         0.028    3389    69.9  Brake+lat              Brake+lat             0.351    0.171
+   F8-M1        B     1121    0.450    0.417 ok         0.116    4143    58.1  Max lateral            Bump - FR             0.513    0.114
+   F8_-M1_      B     1121    0.458    0.424 ok         0.101    4104    60.1  Max lateral            Bump - FL             0.532    0.099
+   PL-F1        C      361    0.860    0.726 ok         0.111    9081    46.3  Brake+lat (right turn) Max braking           0.715    0.111
+   PL_-F1_      C      361    0.874    0.734 ok         0.111    9063    47.8  Brake+lat              Max braking           0.724    0.111
+   BT-F8        C      720    0.340    0.329 ok         0.097    4239    19.5  Brake+lat (right turn) Bump - FR             0.373    0.077
+   BT_-F8_      C      720    0.355    0.342 ok         0.090    4234    18.4  Brake+lat              Bump - FL             0.391    0.070
+   BT-PL        C      481    0.358    0.264 ok         0.044    2044    33.2  Brake+lat (right turn) Max lateral           0.263    0.042
+   BT_-PL_      C      481    0.359    0.265 ok         0.043    1993    33.3  Brake+lat              Max lateral           0.264    0.041
+   PL-F8        C      406    0.561    0.503 ok         0.037    2418    48.0  Max braking            Max braking           0.576    0.042
+   PL_-F8_      C      406    0.555    0.503 ok         0.038    2427    47.3  Max braking            Max braking           0.582    0.042
+   PL-F7        N      349    0.367    0.250 ok         0.012     695    16.3  Brake+lat              Bump - FL             0.284    0.008
+   PL_-F7_      N      349    0.358    0.250 ok         0.012     702    15.8  Brake+lat (right turn) Bump - FR             0.284    0.008
+   MB-CT        B      333    0.163    0.105 ok         0.002     298    29.7  Max braking            Bump - RL             0.112    0.001
+   MB_-CT_      B      333    0.166    0.110 ok         0.002     297    30.6  Max braking            Bump - RR             0.117    0.001
+   CT-M8        C      546    0.153    0.137 ok         0.014     503    15.4  Brake+lat              Max braking           0.175    0.014
+   CT_-M8_      C      546    0.139    0.124 ok         0.014     483    13.9  Brake+lat (right turn) Max braking           0.161    0.014
+   CT-CU        C      589    0.271    0.243 ok         0.021     643    26.4  Max braking            Curb - RL             0.259    0.021
+   CT_-CU_      C      589    0.271    0.240 ok         0.022     661    26.9  Max braking            Curb - RR             0.258    0.021
+   BT-BX        N      272    1.081    0.739 gusset     0.102    4455    32.0  Brake+lat              Max braking           0.792    0.102
+   BT_-BX       N      272    1.088    0.744 gusset     0.102    4459    31.9  Brake+lat (right turn) Max braking           0.797    0.102
+   PX-F1_       C      265    0.796    0.686 ok         0.000    9488    49.0  Brake+lat              Max lateral           0.690    0.000
+   PX-F1        C      265    0.807    0.694 ok         0.000    9427    46.8  Brake+lat              Max lateral           0.697    0.000
+   F1-F1_       N      389    0.823    0.675 ok         0.248    5290    19.3  Brake+lat              Max braking           0.692    0.245
+   F7-HX        N      204    0.615    0.494 ok         0.037    2869    18.0  Brake+lat              Max braking           0.604    0.037
+   F7_-HX       N      204    0.599    0.483 ok         0.036    2826    17.4  Brake+lat (right turn) Max braking           0.588    0.036
+   HX-F1_       N      204    0.661    0.475 ok         0.038    2997    20.0  Brake+lat              Max braking           0.481    0.038
+   HX-F1        N      204    0.645    0.481 ok         0.038    2958    19.3  Brake+lat (right turn) Max braking           0.466    0.038
+   FL1-FL1_     B      523    0.844    0.601 ok         0.002     128   149.8  Brake+lat              Curb - RL               new      new
+   HR-HR_       C      482    0.161    0.109 ok         0.002      73    20.7  Max lateral            Max traction            new      new
+   torsion strain-energy share: FL1-FL1_ 0.0155, HR-HR_ 0.0029, BT-FB 0.053 + BT_-FB_ 0.053
+      <strong>tube</strong>        <strong>kg</strong>          <strong>m</strong>   
+    <strong>________</strong>    <strong>_______</strong>    <strong>_______</strong>
+
+    {'B'   }     12.392     13.235
+    {'C'   }      9.098     12.271
+    {'ENG' }     53.112     4.8505
+    {'H'   }     6.7589     4.8941
+    {'LNK' }     1.6539     1.8629
+    {'LNKB'}    0.23635    0.24932
+    {'N'   }     1.3013     3.2683
+
+model B without FL1-FL1_: K 947.0
+model B without HR-HR_: K 979.3
+FB [144.719 108.068 689.946]; BT-FB length 743.14 mm (r6.2 734.8); plan angle to X -6.09 deg; FB centre 29.1 mm below the FH top surface (z 719)
+r6.3 hot ends: F7-F8@F8 1.068; F7_-F8_@F8_ 1.076; F1-FL1@F1 1.021; F1_-FL1_@F1_ 1.050; PL-PU@PL 2.162; PL-PU@PU 2.669; PL_-PU_@PL_ 2.164; PL_-PU_@PU_ 2.674; M1-CL@CL 1.022; M1_-CL_@CL_ 1.004; CL-CU@CL 1.096; CL_-CU_@CL_ 1.091; CL-PB@CL 1.292; CL-PB@PB 1.247; CL_-PB_@CL_ 1.302; CL_-PB_@PB_ 1.238; PB-PM@PM 1.267; PB_-PM_@PM_ 1.200; DLb-PB_@PB_ 1.391; DHb-PM_@PM_ 1.140; BT-BX@BX 1.081; BT_-BX@BX 1.088; BX-PU_@PU_ 1.002; BX-PU@PU 1.001; PL-PX@PX 1.147; PL_-PX@PX 1.137; 
+r6.2 hot ends: F7-F8@F7 1.054; F7-F8@F8 1.130; F7_-F8_@F7_ 1.070; F7_-F8_@F8_ 1.144; F1_-FL1_@F1_ 1.019; PL-PU@PL 2.444; PL-PU@PU 2.931; PL_-PU_@PL_ 2.445; PL_-PU_@PU_ 2.938; M1-CL@CL 1.009; CL-CU@CL 1.109; CL_-CU_@CL_ 1.099; CL-PB@CL 1.295; CL-PB@PB 1.266; CL_-PB_@CL_ 1.302; CL_-PB_@PB_ 1.238; PB-PM@PM 1.297; PB_-PM_@PM_ 1.230; DLb-PB_@PB_ 1.396; DHb-PM_@PM_ 1.140; BT-BX@BX 1.196; BT_-BX@BX 1.205; BX-PU_@PU_ 1.031; BX-PU@PU 1.030; PL-PX@PL 1.015; PL-PX@PX 1.143; PL_-PX@PL_ 1.016; PL_-PX@PX 1.131; 
+
+[mrq b003: 3.5 s, finished 20-Nov-2026 02:15:11]

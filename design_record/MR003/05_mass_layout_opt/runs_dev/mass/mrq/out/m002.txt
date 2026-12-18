@@ -1,0 +1,258 @@
+fields of F: names X id E lab cls tube D t A I J L structural M warn
+cls FBHS             n  10  L   4666.7 mm  mass   3.460 kg
+cls bracing          n   4  L   2134.4 mm  mass   1.999 kg
+cls bracing-support  n  12  L   3940.9 mm  mass   2.922 kg
+cls bulkhead         n   4  L   1375.0 mm  mass   1.287 kg
+cls engine           n  15  L   4850.5 mm  mass  53.112 kg
+cls hoop             n  21  L   4968.5 mm  mass   7.657 kg
+cls impact           n  10  L   6557.3 mm  mass   6.140 kg
+cls mount            n   3  L    640.5 mm  mass   0.341 kg
+cls non-primary      n  22  L   5145.5 mm  mass   2.933 kg
+cls plate            n  10  L   2567.7 mm  mass   2.698 kg
+cls stiffness        n  13  L   4296.6 mm  mass   2.762 kg
+cls strength         n   7  L   2258.4 mm  mass   0.899 kg
+tube A    (non plate/engine) n  21  L   4968.5 mm  mass   7.657 kg
+tube B    (non plate/engine) n  24  L  11708.4 mm  mass  10.963 kg
+tube C    (non plate/engine) n  34  L  11919.0 mm  mass   8.837 kg
+tube ENG  (non plate/engine) n   0  L      0.0 mm  mass   0.000 kg
+tube LNK  (non plate/engine) n   0  L      0.0 mm  mass   0.000 kg
+tube N    (non plate/engine) n  27  L   7388.0 mm  mass   2.942 kg
+total tubes 30.3985 kg
+       <strong>member</strong>         <strong>tube</strong>       <strong>L</strong>        <strong>util</strong>         <strong>utilG</strong>      <strong>hotEnds</strong>      <strong>status</strong>              <strong>cls</strong>               <strong>kg</strong>   
+    <strong>_____________</strong>    <strong>_______</strong>    <strong>____</strong>    <strong>_________</strong>    <strong>_________</strong>    <strong>_______</strong>    <strong>__________</strong>    <strong>___________________</strong>    <strong>________</strong>
+
+    {'BB-BB_'   }    {'B'  }     368      0.16961      0.14569       0       {'ok'    }    {'bulkhead'       }     0.34475
+    {'BB-BF'    }    {'N'  }     395      0.31647      0.27996       0       {'ok'    }    {'stiffness'      }     0.15712
+    {'BB-BT'    }    {'B'  }     319      0.13603     0.088562       0       {'ok'    }    {'bulkhead'       }     0.29897
+    {'BB-BT_'   }    {'C'  }     487      0.14374      0.11745       0       {'ok'    }    {'stiffness'      }     0.36134
+    {'BB-PL'    }    {'C'  }     364      0.71479      0.50086       0       {'ok'    }    {'FBHS'           }     0.27013
+    {'BB_-BF'   }    {'N'  }     395      0.32299      0.28489       0       {'ok'    }    {'stiffness'      }     0.15712
+    {'BB_-BT_'  }    {'B'  }     319      0.12433     0.076233       0       {'ok'    }    {'bulkhead'       }     0.29897
+    {'BB_-PL_'  }    {'C'  }     364      0.70942      0.49981       0       {'ok'    }    {'FBHS'           }     0.27013
+    {'BF-F1'    }    {'N'  }     417      0.40784      0.35223       0       {'ok'    }    {'stiffness'      }     0.16615
+    {'BF-F1_'   }    {'N'  }     417      0.40247      0.34797       0       {'ok'    }    {'stiffness'      }     0.16615
+    {'BT-BT_'   }    {'B'  }     368      0.44513      0.30937       0       {'ok'    }    {'bulkhead'       }     0.34475
+    {'BT-BX'    }    {'N'  }     272      0.77387       0.5576       0       {'ok'    }    {'stiffness'      }     0.10826
+    {'BT-F8'    }    {'C'  }     720      0.36435      0.34302       0       {'ok'    }    {'FBHS'           }     0.53414
+    {'BT-FB'    }    {'B'  }     735      0.39246      0.32257       0       {'ok'    }    {'bracing'        }     0.68781
+    {'BT-PL'    }    {'C'  }     482      0.25338      0.19345       0       {'ok'    }    {'FBHS'           }     0.35734
+    {'BT_-BX'   }    {'N'  }     272      0.78324      0.56303       0       {'ok'    }    {'stiffness'      }     0.10826
+    {'BT_-F8_'  }    {'C'  }     720       0.3801      0.35676       0       {'ok'    }    {'FBHS'           }     0.53414
+    {'BT_-FB_'  }    {'B'  }     735      0.39674      0.32598       0       {'ok'    }    {'bracing'        }     0.68781
+    {'BT_-PL_'  }    {'C'  }     482      0.26037      0.19606       0       {'ok'    }    {'FBHS'           }     0.35734
+    {'BX-PU'    }    {'B'  }     289       1.0586      0.59263       1       {'gusset'}    {'stiffness'      }     0.27072
+    {'BX-PU_'   }    {'B'  }     289       1.0602      0.59291       1       {'gusset'}    {'stiffness'      }     0.27072
+    {'CL-CU'    }    {'C'  }     124       1.1093      0.46034       1       {'gusset'}    {'bracing-support'}    0.091847
+    {'CL-PB'    }    {'C'  }     277       1.2475      0.73337       1       {'gusset'}    {'non-primary'    }     0.20524
+    {'CL_-CU_'  }    {'C'  }     124        1.114      0.51081       1       {'gusset'}    {'bracing-support'}    0.091847
+    {'CL_-PB_'  }    {'C'  }     277       1.2251       0.7891       1       {'gusset'}    {'non-primary'    }     0.20524
+    {'CT-CU'    }    {'C'  }     589      0.24471      0.21551       0       {'ok'    }    {'bracing-support'}     0.43678
+    {'CT-M8'    }    {'C'  }     546      0.10249     0.092305       0       {'ok'    }    {'bracing-support'}      0.4051
+    {'CT_-CU_'  }    {'C'  }     589      0.24167      0.21383       0       {'ok'    }    {'bracing-support'}     0.43678
+    {'CT_-M8_'  }    {'C'  }     546     0.091441     0.082525       0       {'ok'    }    {'bracing-support'}      0.4051
+    {'CU-PM'    }    {'C'  }     337      0.68537      0.48932       0       {'ok'    }    {'non-primary'    }     0.24981
+    {'CU_-PM_'  }    {'C'  }     337      0.74141      0.52279       0       {'ok'    }    {'non-primary'    }     0.24981
+    {'DHa-DHb'  }    {'N'  }     180       1.5341      0.31393       2       {'gusset'}    {'non-primary'    }    0.071669
+    {'DHa-EC'   }    {'LNK'}     216      0.81058      0.29857       0       {'ok'    }    {'plate'          }     0.19155
+    {'DHa-ELa'  }    {'LNK'}     274      0.46153      0.23768       0       {'ok'    }    {'plate'          }     0.24314
+    {'DHb-ED'   }    {'LNK'}     220      0.78829      0.27724       0       {'ok'    }    {'plate'          }       0.195
+    {'DHb-ELb'  }    {'LNK'}     279      0.49196       0.2382       0       {'ok'    }    {'plate'          }     0.24736
+    {'DHb-PM_'  }    {'N'  }     157       1.5987       0.4122       2       {'gusset'}    {'non-primary'    }    0.062366
+    {'DLa-DHa'  }    {'A'  }     352      0.49719      0.30557       0       {'ok'    }    {'plate'          }     0.54306
+    {'DLa-DLb'  }    {'N'  }     180       1.7401      0.46306       2       {'gusset'}    {'non-primary'    }    0.071669
+    {'DLa-ELa'  }    {'LNK'}     291      0.68512      0.37757       0       {'ok'    }    {'plate'          }     0.25792
+    {'DLb-DHb'  }    {'A'  }     352      0.48815      0.28619       0       {'ok'    }    {'plate'          }     0.54306
+    {'DLb-ELb'  }    {'LNK'}     295      0.62507      0.33273       0       {'ok'    }    {'plate'          }     0.26191
+    {'DLb-PB_'  }    {'N'  }     171       3.1064      0.83745       2       {'gusset'}    {'non-primary'    }    0.068066
+    {'EA-EB'    }    {'ENG'}     362     0.018738     0.016275       0       {'ok'    }    {'engine'         }      3.9652
+    {'EA-EC'    }    {'ENG'}     441    0.0092281    0.0073255       0       {'ok'    }    {'engine'         }      4.8246
+    {'EA-ED'    }    {'ENG'}     372     0.012475    0.0099236       0       {'ok'    }    {'engine'         }      4.0737
+    {'EA-ELa'   }    {'ENG'}     413     0.020465     0.017903       0       {'ok'    }    {'engine'         }      4.5186
+    {'EA-ELb'   }    {'ENG'}     348     0.016447      0.01036       0       {'ok'    }    {'engine'         }      3.8156
+    {'EB-EC'    }    {'ENG'}     360     0.014093     0.010935       0       {'ok'    }    {'engine'         }      3.9386
+    {'EB-ED'    }    {'ENG'}     426     0.010529    0.0082122       0       {'ok'    }    {'engine'         }      4.6653
+    {'EB-ELa'   }    {'ENG'}     341     0.027339     0.023719       0       {'ok'    }    {'engine'         }      3.7306
+    {'EB-ELb'   }    {'ENG'}     403    0.0098023    0.0081174       0       {'ok'    }    {'engine'         }       4.408
+    {'EC-ED'    }    {'ENG'}     149     0.015964    0.0022169       0       {'ok'    }    {'engine'         }      1.6315
+    {'EC-ELa'   }    {'ENG'}     259     0.012473    0.0072015       0       {'ok'    }    {'engine'         }      2.8334
+    {'EC-ELb'   }    {'ENG'}     294    0.0057909    0.0051601       0       {'ok'    }    {'engine'         }      3.2224
+    {'ED-ELa'   }    {'ENG'}     294    0.0080628    0.0069054       0       {'ok'    }    {'engine'         }      3.2172
+    {'ED-ELb'   }    {'ENG'}     259    0.0065667    0.0044943       0       {'ok'    }    {'engine'         }       2.833
+    {'ELa-ELb'  }    {'ENG'}     131     0.030067    0.0038286       0       {'ok'    }    {'engine'         }      1.4344
+    {'ENGINE-EA'}    {'ENG'}     242            0            0       0       {'ok'    }    {'-'              }         NaN
+    {'ENGINE-EB'}    {'ENG'}     235            0            0       0       {'ok'    }    {'-'              }         NaN
+    {'ENGINE-EC'}    {'ENG'}     330            0            0       0       {'ok'    }    {'-'              }         NaN
+    {'ENGINE-ED'}    {'ENG'}     330            0            0       0       {'ok'    }    {'-'              }         NaN
+    {'F1-F1_'   }    {'N'  }     389      0.65596      0.54097       0       {'ok'    }    {'strength'       }     0.15502
+    {'F1-F7'    }    {'A'  }     119      0.80823      0.38513       0       {'ok'    }    {'hoop'           }     0.18348
+    {'F1-FL1'   }    {'B'  }     659      0.93954      0.82864       0       {'ok'    }    {'impact'         }     0.61674
+    {'F1_-F7_'  }    {'A'  }     119      0.81463       0.3878       0       {'ok'    }    {'hoop'           }     0.18348
+    {'F1_-FL1_' }    {'B'  }     659      0.97263      0.85832       0       {'ok'    }    {'impact'         }     0.61674
+    {'F7-F8'    }    {'A'  }     184      0.93974      0.37684       0       {'ok'    }    {'hoop'           }     0.28394
+    {'F7-HX'    }    {'N'  }     204      0.66737      0.49899       0       {'ok'    }    {'strength'       }    0.081055
+    {'F7_-F8_'  }    {'A'  }     184      0.95347      0.38593       0       {'ok'    }    {'hoop'           }     0.28394
+    {'F7_-HX'   }    {'N'  }     204      0.64742      0.48607       0       {'ok'    }    {'strength'       }    0.081055
+    {'F8-FB'    }    {'A'  }     287      0.47774      0.35915       0       {'ok'    }    {'hoop'           }     0.44153
+    {'F8-M1'    }    {'B'  }    1121      0.56357      0.51035       0       {'ok'    }    {'impact'         }      1.0494
+    {'F8-M8'    }    {'B'  }    1079      0.70317      0.61248       0       {'ok'    }    {'impact'         }      1.0102
+    {'F8_-FB_'  }    {'A'  }     287      0.48369       0.3654       0       {'ok'    }    {'hoop'           }     0.44153
+    {'F8_-M1_'  }    {'B'  }    1121      0.58596      0.52995       0       {'ok'    }    {'impact'         }      1.0494
+    {'F8_-M8_'  }    {'B'  }    1079      0.73308       0.6375       0       {'ok'    }    {'impact'         }      1.0102
+    {'FB-FT'    }    {'A'  }     153      0.46892      0.30222       0       {'ok'    }    {'hoop'           }     0.23621
+    {'FB_-FT_'  }    {'A'  }     153      0.47646       0.3073       0       {'ok'    }    {'hoop'           }     0.23621
+    {'FL1-FL2'  }    {'B'  }     161      0.39331      0.37341       0       {'ok'    }    {'impact'         }     0.15059
+    {'FL1_-FL2_'}    {'B'  }     161      0.39869      0.37579       0       {'ok'    }    {'impact'         }     0.15059
+    {'FL2-M1'   }    {'B'  }     259      0.46615      0.43509       0       {'ok'    }    {'impact'         }     0.24291
+    {'FL2_-M1_' }    {'B'  }     259      0.49691      0.45751       0       {'ok'    }    {'impact'         }     0.24291
+    {'FT-FT_'   }    {'A'  }      89      0.16572       0.1568       0       {'ok'    }    {'hoop'           }      0.1377
+    {'HX-F1'    }    {'N'  }     204       0.5661      0.37832       0       {'ok'    }    {'strength'       }    0.081055
+    {'HX-F1_'   }    {'N'  }     204      0.58023      0.38937       0       {'ok'    }    {'strength'       }    0.081055
+    {'M1-CL'    }    {'C'  }     231      0.99681      0.49759       0       {'ok'    }    {'bracing-support'}     0.17116
+    {'M1-CU'    }    {'C'  }     291      0.45315      0.27752       0       {'ok'    }    {'bracing-support'}     0.21546
+    {'M1-ME'    }    {'A'  }     217      0.43652      0.20962       0       {'ok'    }    {'hoop'           }     0.33488
+    {'M1_-CL_'  }    {'C'  }     231      0.98968      0.48476       0       {'ok'    }    {'bracing-support'}     0.17116
+    {'M1_-CU_'  }    {'C'  }     291       0.4683      0.27953       0       {'ok'    }    {'bracing-support'}     0.21546
+    {'M1_-ME_'  }    {'A'  }     217      0.46016      0.22068       0       {'ok'    }    {'hoop'           }     0.33488
+    {'M3-M3_'   }    {'A'  }     608      0.19428      0.14705       0       {'ok'    }    {'hoop'           }     0.93761
+    {'M3-MB'    }    {'A'  }     530      0.11484     0.086892       0       {'ok'    }    {'hoop'           }     0.81715
+    {'M3_-MB_'  }    {'A'  }     530      0.12018      0.09118       0       {'ok'    }    {'hoop'           }     0.81715
+    {'M8-CU'    }    {'C'  }     190      0.89482      0.40459       0       {'ok'    }    {'bracing-support'}     0.14058
+    {'M8-EB'    }    {'C'  }     129       1.1239       0.5404       1       {'gusset'}    {'mount'          }     0.09534
+    {'M8-M3'    }    {'A'  }     279       0.2828      0.17362       0       {'ok'    }    {'hoop'           }     0.42933
+    {'M8_-CU_'  }    {'C'  }     190      0.89234      0.37846       0       {'ok'    }    {'bracing-support'}     0.14058
+    {'M8_-EA'   }    {'C'  }     121       1.0739      0.48158       1       {'gusset'}    {'mount'          }    0.089509
+    {'M8_-M3_'  }    {'A'  }     279      0.28918      0.18292       0       {'ok'    }    {'hoop'           }     0.42933
+    {'MB-CT'    }    {'B'  }     333      0.14687      0.09835       0       {'ok'    }    {'bracing'        }     0.31144
+    {'MB-MT'    }    {'A'  }     130     0.075698      0.07023       0       {'ok'    }    {'hoop'           }     0.20065
+    {'MB_-CT_'  }    {'B'  }     333      0.14742     0.098019       0       {'ok'    }    {'bracing'        }     0.31144
+    {'MB_-MT_'  }    {'A'  }     130     0.073744     0.069391       0       {'ok'    }    {'hoop'           }     0.20065
+    {'ME-EB'    }    {'C'  }     150        0.854      0.51587       0       {'ok'    }    {'plate'          }     0.11127
+    {'ME-M8'    }    {'A'  }      86      0.44033      0.22138       0       {'ok'    }    {'hoop'           }     0.13254
+    {'ME_-EA'   }    {'C'  }     139      0.85048      0.49968       0       {'ok'    }    {'plate'          }     0.10338
+    {'ME_-M8_'  }    {'A'  }      86      0.46558       0.2155       0       {'ok'    }    {'hoop'           }     0.13254
+    {'MT-MT_'   }    {'A'  }     300     0.064691     0.038462       0       {'ok'    }    {'hoop'           }     0.46234
+    {'PB-DLa'   }    {'C'  }     215       1.5468      0.70815       1       {'gusset'}    {'non-primary'    }     0.15968
+    {'PB-PM'    }    {'C'  }     192       1.6509      0.62466       2       {'gusset'}    {'non-primary'    }     0.14217
+    {'PB_-PM_'  }    {'C'  }     192       1.8216      0.76966       2       {'gusset'}    {'non-primary'    }     0.14217
+    {'PL-F1'    }    {'C'  }     361       0.6152      0.53925       0       {'ok'    }    {'FBHS'           }      0.2676
+    {'PL-F7'    }    {'N'  }     349      0.34697      0.23479       0       {'ok'    }    {'non-primary'    }     0.13896
+    {'PL-F8'    }    {'C'  }     406      0.55596       0.5323       0       {'ok'    }    {'FBHS'           }     0.30079
+    {'PL-PU'    }    {'N'  }     152       2.6344      0.37611       2       {'gusset'}    {'non-primary'    }    0.060693
+    {'PL-PX'    }    {'B'  }     267      0.94299      0.71868       0       {'ok'    }    {'stiffness'      }     0.24963
+    {'PL_-F1_'  }    {'C'  }     361      0.62698      0.54728       0       {'ok'    }    {'FBHS'           }      0.2676
+    {'PL_-F7_'  }    {'N'  }     349      0.33618      0.23699       0       {'ok'    }    {'non-primary'    }     0.13896
+    {'PL_-F8_'  }    {'C'  }     406      0.55391       0.5352       0       {'ok'    }    {'FBHS'           }     0.30079
+    {'PL_-PU_'  }    {'N'  }     152       2.6665      0.37671       2       {'gusset'}    {'non-primary'    }    0.060693
+    {'PL_-PX'   }    {'B'  }     267      0.93293      0.71286       0       {'ok'    }    {'stiffness'      }     0.24963
+    {'PM-DHa'   }    {'N'  }     204      0.99691      0.44922       0       {'ok'    }    {'non-primary'    }    0.081302
+    {'PM-PT'    }    {'C'  }     374       0.1774        0.135       0       {'ok'    }    {'non-primary'    }     0.27737
+    {'PM_-PT_'  }    {'C'  }     374      0.18188      0.13916       0       {'ok'    }    {'non-primary'    }     0.27737
+    {'PT-CU'    }    {'N'  }     527      0.32368      0.25499       0       {'ok'    }    {'strength'       }     0.20998
+    {'PT_-CU_'  }    {'N'  }     527      0.30103      0.23668       0       {'ok'    }    {'strength'       }     0.20998
+    {'PU-RK'    }    {'N'  }      64      0.89172      0.53529       0       {'ok'    }    {'non-primary'    }    0.025313
+    {'PU_-RK_'  }    {'N'  }      64      0.90061      0.54412       0       {'ok'    }    {'non-primary'    }    0.025313
+    {'PX-F1'    }    {'B'  }     265      0.71932      0.57898       0       {'ok'    }    {'stiffness'      }     0.24823
+    {'PX-F1_'   }    {'B'  }     265      0.74392      0.57119       0       {'ok'    }    {'stiffness'      }     0.24823
+    {'RK-F8'    }    {'N'  }     275      0.78994      0.47561       0       {'ok'    }    {'non-primary'    }     0.10932
+    {'RK-RK_'   }    {'N'  }     391      0.50713      0.37513       0       {'ok'    }    {'mount'          }     0.15574
+    {'RK_-F8_'  }    {'N'  }     275      0.77488      0.47001       0       {'ok'    }    {'non-primary'    }     0.10932
+
+       <strong>member</strong>       <strong>tube</strong>      <strong>L</strong>      <strong>Lb</strong>      <strong>util</strong>                                     <strong>utilCase</strong>                                     <strong>buckling</strong>                                  <strong>bucklingCase</strong>                                  <strong>Nmax_N</strong>    <strong>Mmax_Nm</strong>
+    <strong>____________</strong>    <strong>_____</strong>    <strong>___</strong>    <strong>____</strong>    <strong>_______</strong>    <strong>_______________________________________________________________________</strong>    <strong>__________</strong>    <strong>_______________________________________________________________________</strong>    <strong>______</strong>    <strong>_______</strong>
+
+    {'DLb-PB_' }    {'N'}    171     171     3.1064    {'Bump 3.0 g vertical (one wheel) - RR'                               }             0    {'Max lateral (lap sim peak, left turn)'                              }    3275.7    167.08 
+    {'PL_-PU_' }    {'N'}    152     152     2.6665    {'Combined braking + lateral (friction ellipse, 45 deg)'              }     0.0042521    {'Combined braking + lateral (friction ellipse, 45 deg) (right turn)' }    1539.7    118.21 
+    {'PL-PU'   }    {'N'}    152     152     2.6344    {'Combined braking + lateral (friction ellipse, 45 deg) (right turn)' }     0.0043141    {'Combined braking + lateral (friction ellipse, 45 deg)'              }    1546.2    116.85 
+    {'PB_-PM_' }    {'C'}    192     192     1.8216    {'Bump 3.0 g vertical (one wheel) - RR'                               }             0    {'Max lateral (lap sim peak, left turn)'                              }    3639.9    240.62 
+    {'DLa-DLb' }    {'N'}    180     180     1.7401    {'Bump 3.0 g vertical (one wheel) - RR'                               }             0    {'Max lateral (lap sim peak, left turn)'                              }    2641.2    90.842 
+    {'PB-PM'   }    {'C'}    192     192     1.6509    {'Bump 3.0 g vertical (one wheel) - RL'                               }             0    {'Max lateral (lap sim peak, left turn)'                              }    3558.1    218.26 
+    {'DHb-PM_' }    {'N'}    157     157     1.5987    {'Bump 3.0 g vertical (one wheel) - RR'                               }       0.02178    {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RR'}    2869.7    80.708 
+    {'PB-DLa'  }    {'C'}    215     215     1.5468    {'Bump 3.0 g vertical (one wheel) - RL'                               }             0    {'Max lateral (lap sim peak, left turn)'                              }    3383.1    203.61 
+    {'DHa-DHb' }    {'N'}    180     180     1.5341    {'Bump 3.0 g vertical (one wheel) - RL'                               }       0.02021    {'Bump 3.0 g vertical (one wheel) - RL'                               }    2016.4    80.779 
+    {'CL-PB'   }    {'C'}    277     277     1.2475    {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RL'}       0.01723    {'Bump 3.0 g vertical (one wheel) - RL'                               }    2394.8    167.39 
+    {'CL_-PB_' }    {'C'}    277     277     1.2251    {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RR'}      0.017707    {'Bump 3.0 g vertical (one wheel) - RR'                               }    2461.1    162.29 
+    {'M8-EB'   }    {'C'}    129     129     1.1239    {'Combined braking + lateral (friction ellipse, 45 deg)'              }     0.0026438    {'Max lateral (lap sim peak, left turn)'                              }    2118.6    122.14 
+    {'CL_-CU_' }    {'C'}    124     124      1.114    {'Max lateral (lap sim peak, left turn)'                              }     0.0031787    {'Bump 3.0 g vertical (one wheel) - RR'                               }    2206.2    135.97 
+    {'CL-CU'   }    {'C'}    124     124     1.1093    {'Max lateral (lap sim peak, right turn)'                             }     0.0031011    {'Bump 3.0 g vertical (one wheel) - RL'                               }    2152.4    135.83 
+    {'M8_-EA'  }    {'C'}    121     121     1.0739    {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RR'}     0.0022567    {'Max lateral (lap sim peak, right turn)'                             }    2284.4    141.28 
+    {'BX-PU_'  }    {'B'}    289     289     1.0602    {'Combined braking + lateral (friction ellipse, 45 deg)'              }      0.011531    {'Max braking (lap sim peak)'                                         }    2956.2    179.02 
+    {'BX-PU'   }    {'B'}    289     289     1.0586    {'Combined braking + lateral (friction ellipse, 45 deg) (right turn)' }      0.011651    {'Max braking (lap sim peak)'                                         }    2987.1     178.5 
+    {'PM-DHa'  }    {'N'}    204     204    0.99691    {'Bump 3.0 g vertical (one wheel) - RL'                               }      0.040249    {'Bump 3.0 g vertical (one wheel) - RL'                               }    3120.5    44.441 
+    {'M1-CL'   }    {'C'}    231     231    0.99681    {'Max traction (lap sim peak)'                                        }      0.011558    {'Max traction (lap sim peak)'                                        }    2309.8    97.474 
+    {'M1_-CL_' }    {'C'}    231     231    0.98968    {'Max traction (lap sim peak)'                                        }     0.0096243    {'Max traction (lap sim peak)'                                        }    1923.4    98.442 
+    {'F1_-FL1_'}    {'B'}    659    1079    0.97263    {'Combined braking + lateral (friction ellipse, 45 deg)'              }       0.19327    {'Combined braking + lateral (friction ellipse, 45 deg)'              }    3558.3    146.79 
+    {'F7_-F8_' }    {'A'}    184     184    0.95347    {'Combined braking + lateral (friction ellipse, 45 deg)'              }    7.4735e-05    {'Max lateral (lap sim peak, right turn)'                             }    1403.3    238.08 
+    {'PL-PX'   }    {'B'}    267     267    0.94299    {'Max braking (lap sim peak)'                                         }             0    {'Max lateral (lap sim peak, left turn)'                              }    9751.7    95.669 
+    {'F7-F8'   }    {'A'}    184     184    0.93974    {'Combined braking + lateral (friction ellipse, 45 deg) (right turn)' }    9.8669e-05    {'Max lateral (lap sim peak, left turn)'                              }    1386.8    235.04 
+    {'F1-FL1'  }    {'B'}    659    1079    0.93954    {'Combined braking + lateral (friction ellipse, 45 deg) (right turn)' }       0.19447    {'Combined braking + lateral (friction ellipse, 45 deg) (right turn)' }    3580.4    140.73 
+
+  Columns 1 through 6
+
+    {'Max lateral (lap…'}    {'Max lateral (lap…'}    {'Max braking (lap…'}    {'Max traction (la…'}    {'Combined braking…'}    {'Combined braking…'}
+
+  Columns 7 through 12
+
+    {'Bump 3.0 g verti…'}    {'Bump 3.0 g verti…'}    {'Bump 3.0 g verti…'}    {'Bump 3.0 g verti…'}    {'Curb strike 3.0 …'}    {'Curb strike 3.0 …'}
+
+  Columns 13 through 14
+
+    {'Curb strike 3.0 …'}    {'Curb strike 3.0 …'}
+
+  Columns 1 through 13
+
+    {'ggv'}    {'ggv'}    {'ggv'}    {'ggv'}    {'ggv'}    {'ggv'}    {'design'}    {'design'}    {'design'}    {'design'}    {'design'}    {'design'}    {'design'}
+
+  Column 14
+
+    {'design'}
+
+                                   <strong>name</strong>                                      <strong>kind</strong>   
+    <strong>__________________________________________________________________</strong>    <strong>__________</strong>
+
+    {'Max lateral (lap sim peak, left turn)'                         }    {'ggv'   }
+    {'Max braking (lap sim peak)'                                    }    {'ggv'   }
+    {'Max traction (lap sim peak)'                                   }    {'ggv'   }
+    {'Combined braking + lateral (friction ellipse, 45 deg)'         }    {'ggv'   }
+    {'Bump 3.0 g vertical (one wheel)'                               }    {'design'}
+    {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel)'}    {'design'}
+
+    {'name'}    {'kind'}    {'V_mps'}    {'ax'}    {'ay'}    {'corners'}    {'FxAtWheelCentre'}    {'staticFz'}
+
+    chain: 1
+       Sy: 305
+     aero: [1×1 struct]
+
+     FW: {'BT'  [-564.4000 220 493.3000]  'BB'  [-564.4000 220 183.3000]}
+     RW: {'PT'  [1.7527e+03 255 722.9000]  'PM'  [1.7533e+03 255 348.7971]}
+      c: [-532 154 1808 908]
+     CL: 5.2600
+    cop: 0.5760
+     LD: 3.5000
+
+    2.23 s  self     0.00  calls      1  run
+    2.23 s  self     0.06  calls      1  mrq_server
+    2.17 s  self     0.06  calls      1  bfeStrength
+    1.00 s  self     0.08  calls      1  frameLoadCasesFE
+    0.65 s  self     0.18  calls      1  bfeBuild
+    0.56 s  self     0.00  calls      1  carDerive
+    0.56 s  self     0.00  calls      1  carDerive>carDeriveCore
+    0.52 s  self     0.01  calls      1  carDerive>carDerivedKey
+    0.37 s  self     0.37  calls      1  structHash
+    0.25 s  self     0.02  calls     56  frameLoadCasesFE>pickupForces
+    0.25 s  self     0.08  calls   8648  ismember
+    0.19 s  self     0.08  calls      1  frameFE
+    0.17 s  self     0.08  calls   8648  ismember>ismemberR2012a
+    0.14 s  self     0.03  calls      2  massProperties
+    0.14 s  self     0.02  calls      5  table.table>table.table
+    0.13 s  self     0.06  calls     56  cornerMemberForces
+    0.11 s  self     0.01  calls      5  tabular.tabular>tabular.initInternals
+    0.09 s  self     0.01  calls      1  tabular.sortrows
+    0.09 s  self     0.09  calls   8648  ismember>ismemberBuiltinTypes
+    0.08 s  self     0.01  calls     10  tabularDimension.tabularDimension>tabularDimension.createLike
+    0.08 s  self     0.01  calls      5  varNamesDim>varNamesDim.createLike
+    0.08 s  self     0.05  calls     56  solveCornerPose
+    0.07 s  self     0.01  calls      2  struct2table
+    0.07 s  self     0.01  calls     10  tabularDimension.tabularDimension>tabularDimension.setLabels
+    0.07 s  self     0.01  calls    133  setdiff
+
+[mrq m002: 5.0 s, finished 18-Nov-2026 13:33:37]

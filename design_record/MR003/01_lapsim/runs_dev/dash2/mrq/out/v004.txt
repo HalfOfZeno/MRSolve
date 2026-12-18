@@ -1,0 +1,26 @@
+launch status 0 
+r6_inputs 18-Nov-2026 12:41:14 | ie_revG 19-Nov-2026 11:19:57 | fields of ie_revG: ie
+ 1 INT runner 1 (max 230 mm)                          [36 3] r 22.5 | INT runner 1 (max 230 mm)                          [36 3] r 22.5 | dmax 0.00
+ 2 INT runner 2 (max 230 mm)                          [36 3] r 22.5 | INT runner 2 (max 230 mm)                          [36 3] r 22.5 | dmax 0.00
+ 3 INT runner 3 (max 230 mm)                          [36 3] r 22.5 | INT runner 3 (max 230 mm)                          [36 3] r 22.5 | dmax 0.00
+ 4 INT runner 4 (max 230 mm)                          [36 3] r 22.5 | INT runner 4 (max 230 mm)                          [36 3] r 22.5 | dmax 0.00
+ 5 INT 20.0 mm throat + nozzle (runner 200)           [7 3] r 32 | INT 20.0 mm throat + nozzle (runner 200)           [7 3] r 32 | dmax 0.00
+ 6 INT throttle body 48 + linkage (runner 200)        [8 3] r 45 | INT throttle body 48 + linkage (runner 200)        [8 3] r 45 | dmax 0.00
+ 7 INT duct spigot to remote filter (runner 200)      [5 3] r 40 | INT duct spigot to remote filter (runner 200)      [5 3] r 40 | dmax 0.00
+ 8 INT 20.0 mm throat + nozzle (runner 230)           [7 3] r 32 | INT 20.0 mm throat + nozzle (runner 230)           [7 3] r 32 | dmax 0.00
+ 9 INT throttle body 48 + linkage (runner 230)        [8 3] r 45 | INT throttle body 48 + linkage (runner 230)        [8 3] r 45 | dmax 0.00
+10 INT duct spigot to remote filter (runner 230)      [5 3] r 40 | INT duct spigot to remote filter (runner 230)      [5 3] r 40 | dmax 0.00
+11 EXH primary 1 (345 mm)                             [37 3] r 20 | EXH primary 1 (345 mm)                             [37 3] r 20 | dmax 0.00
+12 EXH primary 2 (345 mm)                             [37 3] r 20 | EXH primary 2 (345 mm)                             [37 3] r 20 | dmax 0.00
+13 EXH primary 3 (345 mm)                             [37 3] r 20 | EXH primary 3 (345 mm)                             [37 3] r 20 | dmax 0.00
+14 EXH primary 4 (345 mm)                             [37 3] r 20 | EXH primary 4 (345 mm)                             [37 3] r 20 | dmax 0.00
+15 EXH secondary 1-4                                  [10 3] r 23 | EXH secondary 1-4                                  [10 3] r 23 | dmax 0.00
+16 EXH secondary 2-3                                  [9 3] r 23 | EXH secondary 2-3                                  [9 3] r 23 | dmax 0.00
+17 EXH R2 muffler 125x300                             [31 3] r 63 | EXH R2 muffler 125x300                             [31 3] r 63 | dmax 30.00
+18 EXH R2 outlet                                      [7 3] r 26 | EXH R2 outlet                                      [2 3] r 26 | dmax NaN
+19 INT plenum hull (6.0 L net; runners 200-230)       [9385 3] r 0 | INT plenum hull (6.0 L net; runners 200-230)       [9385 3] r 0 | dmax 39.24
+20 EXH collector R2a (to slip joint)                  [22 3] r 26 | EXH collector R2a (to slip joint)                  [22 3] r 26 | dmax 0.00
+21 EXH R2a tail (M1-M8-CU bay)                        [65 3] r 26 | EXH R2a tail (M1-M8-CU bay)                        [65 3] r 26 | dmax 30.00
+22 INT filter F1 behind the main hoop (right)         [14 3] r 55 | INT filter F1 behind the main hoop (right)         [14 3] r 55 | dmax 0.00
+
+[mrq v004: 0.3 s, finished 20-Nov-2026 02:06:06]

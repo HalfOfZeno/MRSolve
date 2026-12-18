@@ -1,0 +1,21 @@
+R05B: rear actuation-only solve on frame r6.1, 19-Nov-2026 13:07:39
+layout run 20261116T223158_9ca398
+evaluateCornerR: C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\hosts9\evaluateCornerR.m
+evaluateActuationR: C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\hosts11\evaluateActuationR.m
+rows: hosts11 r3 (19 Nov 2026); 29 tubes, 16 i/e capsules
+20261119T090739_5108be gateFailed (1119 s)
+optimize: front INFEASIBLE, rear feasible; half shaft inboard 10.3 / outboard 10.4 deg
+  front corner: 1 constraint row(s) violated (gMax 10)
+  Step 6 re-check at the pickup stations: Heel above the lower front-bulkhead support (packaging) 0.61 vs 0
+  Step 6 re-check at the pickup stations: Exhaust envelope (rev B, engine-fixed) to nearest frame tube: EXH secondary 1-4 / M1-M1_R (packaging) 15.02 vs 15
+  Step 6 re-check at the pickup stations: Exhaust envelope (rev B, frame-hung R2) to nearest frame tube: EXH R2 tail (side bay - outboard) / M8_R-PB_R (packaging) 14.86 vs 15
+  stations from the pickups: FH X 146.7, MH base X 1218.1 (Step 6 pick), rear cage front plane X 1400.5, rear post X 1705.5 (cage 305 mm long; post shift -14.5 mm, no station variable yet)
+  direct fsScoreCar: 574.69 uncapped / 557.26 capped (Step 6 pick 574.99 / 557.42)
+  data needed: frame member logic (host tubes for the rocker pivots / damper eyes): the actuation stage runs without host-tab rows
+  data needed: rear rocker / damper box (chassis.actuationBoxRear_mm): the car's own value is used (not derived from the stations yet)
+  data needed: rear cage member logic (user, other chat, 16 Nov 2026): the cage front-plane laterals must clear the engine; the corner boxes use the rails at the post Y
+  rear actuation: solver feasible 1, gMax 2.72e-07; report feasible 1, gMax 2.72e-07 (0 rows violated)
+  {"motionRatio":0.96826320702599555,"progression":1.0500250185956275,"usableTravel":51.2872117965381,"droop":21.287211796538106,"bump":30,"rockerSweep":35.761091436131593,"tyreClearance":82.357637913700344,"keepOutCloudG":-0.93480661071318139,"tubeClearanceG":-7.4429095775485621E-8,"nodeWindowG":-1,"pushrodOutOfPlane_deg":13.193891475079498,"damperOutOfPlane_deg":3.7843165013094375,"hostPivot":{"node":"PM","tube":18},"hostDamper":{"node":"PB","tube":18},"hostWindowPivot":-0.28946601122616755,"hostWindowDamper":3.83090963396171E-8,"hostTabPivot":null,"hostTabDamper":null,"transmissionAngleMin_deg":40.000000247332018,"rockerAxialOffset":25.489882153641094,"pushrodLoadRatio":2.121237475608992,"damperLoadRatio":1.0327770308152919,"pivotLoadRatio":3.0578463444957036,"pivotLoadRatioRide":2.9532528940285854,"rfPickupToAxle":27.99999997007551,"rfAxleToTube":17.099999927991234,"rfEyeToTube":20.792554434115658,"rfRockerG":-0.31045505927344408,"rfDamperG":-2.5460643371388869E-8,"rfPushrodG":-60.130418612466144,"rfIEG":-19.66437761249162}
+  stage 1 motionRatio: value 0.9683 target 0.9783 error 0.0100 (tol 0.01)
+  stage 2 progression: value 1.0500 target 1.0500 error 0.0000 (tol 0.01)
+done

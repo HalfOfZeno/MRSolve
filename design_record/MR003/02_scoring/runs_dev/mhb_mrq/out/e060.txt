@@ -1,0 +1,25 @@
+base radiator component: Radiator + cooling 7.00 kg at (1468, 250, 200)
+A_cg               Q9  24.9 kW (min 13.1) | 11 courses 24.9-30.8 | Q8 13.1 (fan 24.7) | standstill fan-model 22.7, 0.25 m3/s 22.8 | Vf20 4.16 Vex20 10.27 | CdA cool 0.0470 pods 0.0339 extra 0.000 | Ain 0.0693 Aex 0.0520 | false
+C1_in0.60_ex0.45   Q9  10.1 kW (min  8.7) | 11 courses 10.1-11.1 | Q8  2.6 (fan  8.7) | standstill fan-model  8.1, 0.25 m3/s 11.7 | Vf20 3.54 Vex20 8.95 | CdA cool 0.0137 pods 0.0336 extra 0.006 | Ain 0.0421 Aex 0.0316 | false
+C1_in0.60_ex0.60   Q9  10.3 kW (min  8.9) | 11 courses 10.3-11.4 | Q8  2.6 (fan  8.9) | standstill fan-model  8.3, 0.25 m3/s 11.7 | Vf20 3.67 Vex20 6.94 | CdA cool 0.0168 pods 0.0336 extra 0.006 | Ain 0.0421 Aex 0.0421 | false
+C1_in0.60_ex0.80   Q9  10.5 kW (min  9.1) | 11 courses 10.5-11.6 | Q8  2.6 (fan  9.1) | standstill fan-model  8.4, 0.25 m3/s 11.7 | Vf20 3.75 Vex20 5.32 | CdA cool 0.0193 pods 0.0336 extra 0.006 | Ain 0.0421 Aex 0.0561 | false
+C1_in0.80_ex0.45   Q9  10.1 kW (min  8.8) | 11 courses 10.1-11.1 | Q8  2.6 (fan  8.8) | standstill fan-model  8.1, 0.25 m3/s 11.7 | Vf20 3.55 Vex20 8.97 | CdA cool 0.0137 pods 0.0336 extra 0.006 | Ain 0.0561 Aex 0.0316 | false
+C1_in0.80_ex0.60   Q9  10.3 kW (min  9.0) | 11 courses 10.3-11.4 | Q8  2.6 (fan  9.0) | standstill fan-model  8.3, 0.25 m3/s 11.7 | Vf20 3.68 Vex20 6.96 | CdA cool 0.0168 pods 0.0336 extra 0.006 | Ain 0.0561 Aex 0.0421 | false
+C1_in0.80_ex0.80   Q9  10.5 kW (min  9.1) | 11 courses 10.5-11.6 | Q8  2.6 (fan  9.1) | standstill fan-model  8.4, 0.25 m3/s 11.7 | Vf20 3.76 Vex20 5.33 | CdA cool 0.0194 pods 0.0336 extra 0.006 | Ain 0.0561 Aex 0.0561 | false
+C1_in1.00_ex0.45   Q9  10.1 kW (min  8.8) | 11 courses 10.1-11.1 | Q8  2.6 (fan  8.8) | standstill fan-model  8.1, 0.25 m3/s 11.7 | Vf20 3.55 Vex20 8.97 | CdA cool 0.0137 pods 0.0336 extra 0.006 | Ain 0.0702 Aex 0.0316 | false
+C1_in1.00_ex0.60   Q9  10.3 kW (min  9.0) | 11 courses 10.3-11.4 | Q8  2.6 (fan  9.0) | standstill fan-model  8.3, 0.25 m3/s 11.7 | Vf20 3.68 Vex20 6.97 | CdA cool 0.0168 pods 0.0336 extra 0.006 | Ain 0.0702 Aex 0.0421 | false
+C1_in1.00_ex0.80   Q9  10.5 kW (min  9.1) | 11 courses 10.5-11.6 | Q8  2.6 (fan  9.1) | standstill fan-model  8.4, 0.25 m3/s 11.7 | Vf20 3.76 Vex20 5.33 | CdA cool 0.0194 pods 0.0336 extra 0.006 | Ain 0.0702 Aex 0.0561 | false
+C2_in0.60_ex0.45   Q9  22.3 kW (min 11.4) | 11 courses 22.3-28.0 | Q8 11.4 (fan 24.4) | standstill fan-model 22.7, 0.25 m3/s 22.8 | Vf20 3.57 Vex20 8.88 | CdA cool 0.0461 pods 0.0108 extra 0.000 | Ain 0.0693 Aex 0.0520 | false
+C2_in0.60_ex0.60   Q9  23.2 kW (min 11.7) | 11 courses 23.2-29.2 | Q8 11.7 (fan 24.8) | standstill fan-model 23.1, 0.25 m3/s 22.8 | Vf20 3.85 Vex20 7.16 | CdA cool 0.0573 pods 0.0108 extra 0.000 | Ain 0.0693 Aex 0.0693 | false
+C2_in0.60_ex0.80   Q9  23.8 kW (min 11.9) | 11 courses 23.8-30.0 | Q8 11.9 (fan 25.1) | standstill fan-model 23.3, 0.25 m3/s 22.8 | Vf20 4.05 Vex20 5.63 | CdA cool 0.0674 pods 0.0108 extra 0.000 | Ain 0.0693 Aex 0.0924 | false
+C2_in0.80_ex0.45   Q9  22.4 kW (min 11.4) | 11 courses 22.4-28.1 | Q8 11.4 (fan 24.4) | standstill fan-model 22.7, 0.25 m3/s 22.8 | Vf20 3.59 Vex20 8.93 | CdA cool 0.0462 pods 0.0011 extra 0.000 | Ain 0.0924 Aex 0.0520 | false
+C2_in0.80_ex0.60   Q9  23.3 kW (min 11.7) | 11 courses 23.3-29.3 | Q8 11.7 (fan 24.8) | standstill fan-model 23.1, 0.25 m3/s 22.8 | Vf20 3.88 Vex20 7.21 | CdA cool 0.0575 pods 0.0011 extra 0.000 | Ain 0.0924 Aex 0.0693 | false
+C2_in0.80_ex0.80   Q9  23.9 kW (min 11.9) | 11 courses 23.9-30.2 | Q8 11.9 (fan 25.1) | standstill fan-model 23.3, 0.25 m3/s 22.8 | Vf20 4.08 Vex20 5.67 | CdA cool 0.0677 pods 0.0011 extra 0.000 | Ain 0.0924 Aex 0.0924 | false
+C1_: NO feasible inlet / exit (best Q9 10.5 kW) - scoring the highest-Q one
+C2_: NO feasible inlet / exit (best Q9 23.9 kW) - scoring the highest-Q one
+SCORE A_cg               mass 316.24 (rad row 11.20 at [690 0 225], body row 13.45) | CG [927.6 0.1 298.6] | static ClA 7.0495 CdA 1.8302 CoP 0.3262 | capped 573.857 uncapped 605.2241 FSG 413.3370 | times [3.853 4.779 69.112 66.838] (99 s)
+SCORE C1_in1.00_ex0.80   mass 310.64 (rad row 6.80 at [1420 260 640], body row 12.25) | CG [948.1 5.8 309.5] | static ClA 7.0495 CdA 1.8082 CoP 0.3262 | capped 575.000 uncapped 609.9505 FSG 416.6976 | times [3.822 4.772 69.019 66.735] (85 s)
+SCORE C2_in0.80_ex0.80   mass 314.54 (rad row 9.90 at [1040 0 150], body row 13.05) | CG [940 0.1 296.8] | static ClA 7.0495 CdA 1.8180 CoP 0.3262 | capped 574.365 uncapped 610.5929 FSG 417.4425 | times [3.843 4.77 68.939 66.673] (81 s)
+appended C:\MR003_CAD\radiator\MRSolve_cooling_C_r0.txt
+
+[mrq e060: 274.1 s, finished 21-Nov-2026 11:12:29]

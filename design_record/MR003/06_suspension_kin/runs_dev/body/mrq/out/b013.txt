@@ -1,0 +1,22 @@
+Running test_aero_body_floor_cooling
+..........
+Done test_aero_body_floor_cooling
+__________
+
+                                  <strong>Name</strong>                                  <strong>Passed</strong>    <strong>Failed</strong>    <strong>Incomplete</strong>    <strong>Duration</strong>      <strong>Details</strong>   
+    <strong>________________________________________________________________</strong>    <strong>______</strong>    <strong>______</strong>    <strong>__________</strong>    <strong>________</strong>    <strong>____________</strong>
+
+    {'test_aero_body_floor_cooling/testVlmFreeAirFlatPlate'        }    true      false       false         2.2522    {1×1 struct}
+    {'test_aero_body_floor_cooling/testVlmGroundEffectRaisesLift'  }    true      false       false         1.6802    {1×1 struct}
+    {'test_aero_body_floor_cooling/testFloorCalibrationSeniorZhang'}    true      false       false        0.14357    {1×1 struct}
+    {'test_aero_body_floor_cooling/testFloorPhysicsTrends'         }    true      false       false         1.3635    {1×1 struct}
+    {'test_aero_body_floor_cooling/testFloorRulesHelper'           }    true      false       false       0.092336    {1×1 struct}
+    {'test_aero_body_floor_cooling/testCoolingCoreSanity'          }    true      false       false       0.014504    {1×1 struct}
+    {'test_aero_body_floor_cooling/testCoolingDuctMomentumDrag'    }    true      false       false       0.090589    {1×1 struct}
+    {'test_aero_body_floor_cooling/testCoolingDesignAverages'      }    true      false       false       0.052319    {1×1 struct}
+    {'test_aero_body_floor_cooling/testBodyDragBuildUp'            }    true      false       false       0.043893    {1×1 struct}
+    {'test_aero_body_floor_cooling/testMapPartsConstantsAndFloor'  }    true      false       false         1.3687    {1×1 struct}
+
+SHADOW TESTS: 10 passed, 0 failed, 0 incomplete
+
+[mrq b013: 19.7 s, finished 21-Nov-2026 01:56:19]

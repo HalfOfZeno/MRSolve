@@ -1,0 +1,60 @@
+[MRSolve 20261119T220345_e826f7] import 20261119T220345_e826f7 on MR003A (4 of 7 stages selected), record C:\Users\yoges\Documents\FSAE_SimSuite\runs\20261119T220345_e826f7\run.json
+[MRSolve 20261119T220345_e826f7] stage layoutMass: running (key fa54580ed998cff0)
+[MRSolve 20261119T220345_e826f7] stage layoutMass: done in 3.1 s - IMPORT of the layoutMass output of run 20261116T223158_9ca398 (spec MR002G, stage gateFailed); that run's own gate: FAIL: 3 frame-rule / packaging row(s) fail with the build tolerance; half shafts inside the CV limits
+[MRSolve 20261119T220345_e826f7] stage score: running (key 6fd5f9c3167789d6)
+[MRSolve 20261119T220345_e826f7] stage score: done in 1.2 s - IMPORT of the score record runs/_dev/cadpack/score_MR003A_r6p2_both.txt: 574.96 capped / 604.69 uncapped (qss, imported record; Tmin FSAA26-CV); headline: MR003A final: F04G + R05B, frame r6.2 (31.48 kg, K 777), aero rev A FW90 M/M, car mass 310.15 kg with driver
+[MRSolve 20261119T220345_e826f7] stage aeroPackage: running (key 9c0f57ebc5e7c116)
+[MRSolve 20261119T220345_e826f7] stage aeroPackage: done in 15.2 s - no gate
+[MRSolve 20261119T220345_e826f7] stage intakeExhaust: running (key 685ec58557333f33)
+[MRSolve 20261119T220345_e826f7] stage intakeExhaust: done in 2.1 s - tightest frame margin +2.1 mm (EXH R2 muffler 125x300 to PM_R-PT_R); intake inside the surface envelope: 1; lowest intake part Z 523 mm
+[MRSolve 20261119T220345_e826f7] import 20261119T220345_e826f7: done in 24.6 s
+RUN 20261119T220345_e826f7 status done
+  layoutMass     done       3.1 s | IMPORT of the layoutMass output of run 20261116T223158_9ca398 (spec MR002G, stage gateFailed); that run's own gate: FAIL: 3 frame-rule / packaging row(s) fail with the build tolerance; half shafts inside the CV limits
+       warning: the imported layout run 20261116T223158_9ca398 failed its own gate: 3 frame-rule / packaging row(s) fail with the build tolerance; half shafts inside the CV limits
+  score          done       1.2 s | IMPORT of the score record runs/_dev/cadpack/score_MR003A_r6p2_both.txt: 574.96 capped / 604.69 uncapped (qss, imported record; Tmin FSAA26-CV); headline: MR003A final: F04G + R05B, frame r6.2 (31.48 kg, K 777), aero rev A FW90 M/M, car mass 310.15 kg with driver
+       warning: IMPORTED text record (runs/_dev/cadpack/score_MR003A_r6p2_both.txt): per-course results, bar box, calibration scale and efficiency are not in it
+  aeroPackage    done       15.2 s | no gate
+  intakeExhaust  done       2.1 s | tightest frame margin +2.1 mm (EXH R2 muffler 125x300 to PM_R-PT_R); intake inside the surface envelope: 1; lowest intake part Z 523 mm
+frame record names its layout source: C:\Users\yoges\Documents\FSAE_SimSuite\runs\_cache\layoutMass\e8e790e6a9b4bdf1.mat
+layout run 20261116T223158_9ca398 output: runs/_cache/layoutMass/e8e790e6a9b4bdf1.mat
+  differs: EXH R2 outlet | EXH R2 outlet
+r6_inputs ko5.ie against ie_revG.mat: same names / sizes 0, largest point difference 39.24 mm
+banner: 20261119T220345_e826f7  |  MR003A import  |  done  |  ctx FS2027_ctx_v2c ()  |  qss, imported record: 575.0 capped / 604.7 uncapped  |  code had uncommitted changes
+Runs           12.7 s | status "" | axes with content 0 of 0 | tables with rows 3 of 3 | note "Run 20261119T220345_e826f7: done, 4 of 4 selected stages finished."
+Mass           11.5 s | status "" | axes with content 1 of 1 | tables with rows 5 of 5 | note "MR002G | optimize | 3 rule / packaging rows fail with tolerance (1 as drawn) | half shaft up to 10.4 deg (limit 11) OK"
+Aero           16.1 s | status "" | axes with content 4 of 4 | tables with rows 1 of 1 | note "MR003A | 93 maps, runs/_dev/aero_revA/aero_map_MR003_revA_index.csv | lowOrder_isolatedElement_CFDequivalent | undertray is a PLACEHOLDER constant"
+IntakeExhaust  12.4 s | status "" | axes with content 3 of 3 | tables with rows 1 of 1 | note "MR003A | capsules runs/_dev/frame2/r6_inputs.mat | plenum runs/_dev/frame2/ie_revG_plenum.mat | frame runs/_dev/cadpack/frame/MR003_frame_r6p2_skeleton.csv"
+Lap            7.3 s | status "" | axes with content 1 of 2 | tables with rows 1 of 1 | note "MR003A | qss, imported record | ctx FS2027_ctx_v2c | Tmin FSAA26-CV | imported text record runs/_dev/cadpack/score_MR003A_r6p2_both.txt"
+Robustness     3.8 s | status "" | axes with content 0 of 4 | tables with rows 0 of 1 | note "Stage monteCarlo: unknown-stage in run 20261119T220345_e826f7 (evaluate solveline)."
+        <strong>event</strong>        <strong>time_s</strong>    <strong>Tmin_s</strong>    <strong>capped</strong>    <strong>uncapped</strong>    <strong>Pmax</strong>    <strong>stretchCapped</strong>
+    <strong>_____________</strong>    <strong>______</strong>    <strong>______</strong>    <strong>______</strong>    <strong>________</strong>    <strong>____</strong>    <strong>_____________</strong>
+    {'accel'    }     3.814    3.831         75       75.9      75          33.8    
+    {'skidpad'  }     4.783    5.044         75       97.7      75          44.1    
+    {'autocross'}    69.149      NaN        100      104.4     100          97.4    
+    {'endurance'}    66.953      NaN        325      326.7     325         237.3    
+    {'Total'    }       NaN      NaN     574.96     604.69     575        412.63    
+Mass: stations 1 x 6, rules 66 rows
+    <strong>aero config</strong>    <strong>mass_kg</strong>    <strong>front fraction</strong>    <strong>CG height_mm</strong>    <strong>Izz_kgm2</strong>
+    <strong>___________</strong>    <strong>_______</strong>    <strong>______________</strong>    <strong>____________</strong>    <strong>________</strong>
+     {'none' }     307.76        0.38773           295.16        109.72 
+     {'front'}     312.76        0.40113           292.84        118.03 
+     {'full' }     320.76        0.38549           306.74        125.39 
+    <strong>frame row kg</strong>    <strong>K used N m/deg</strong>    <strong>beam-FE K</strong>    <strong>beam-FE tube kg</strong>    <strong>unsprung kg</strong>
+    <strong>____________</strong>    <strong>______________</strong>    <strong>_________</strong>    <strong>_______________</strong>    <strong>___________</strong>
+       35.547           795.31         1010.2          31.859           56.611   
+                                                   <strong>check</strong>                                                    <strong>value</strong>      <strong>unit</strong>                 <strong>limit</strong>                  <strong>ok</strong>  
+    <strong>____________________________________________________________________________________________________</strong>    <strong>______</strong>    <strong>______</strong>    <strong>______________________________</strong>    <strong>_____</strong>
+    {'tightest intake margin to a frame tube: plenum hull (6.0 L net; runners 200-230) to CT_L-CU_L'   }      22.1    {'mm'}    {'>= 0 after 15 + 3.2'       }    true 
+    {'tightest exhaust margin to a frame tube: R2 muffler 125x300 to PM_R-PT_R'                        }      2.13    {'mm'}    {'>= 0 after 15 + 4.0'       }    true 
+    {'perpendicular depth inside the surface-envelope plane: throttle body 48 + linkage (runner 200)'  }    122.35    {'mm'}    {'>= 0 (T 1.1.18 / CV 1.3.1)'}    true 
+    {'perpendicular depth inside the surface-envelope plane: duct spigot to remote filter (runner 200)'}    114.41    {'mm'}    {'>= 0 (T 1.1.18 / CV 1.3.1)'}    true 
+    {'perpendicular depth inside the surface-envelope plane: plenum hull (6.0 L net; runners 200-230)' }    166.03    {'mm'}    {'>= 0 (T 1.1.18 / CV 1.3.1)'}    true 
+    {'perpendicular depth inside the surface-envelope plane: filter F1 behind the main hoop (right)'   }    127.08    {'mm'}    {'>= 0 (T 1.1.18 / CV 1.3.1)'}    true 
+    {'lowest intake part: runner 1 (max 230 mm)'                                                       }    523.46    {'mm'}    {'>= 350 (CV 1.3.2)'         }    true 
+    {'plenum hull rev G, box 170 x 380 x 122 mm, gross volume'                                         }      7.88    {'L' }    {'-'                         }    true 
+    {'restrictor throat (capsule name)'                                                                }        20    {'mm'}    {'-'                         }    true 
+    {'runner length, nominal (maximum 230; capsule names)'                                             }       200    {'mm'}    {'-'                         }    true 
+    {'exhaust primary length (capsule name)'                                                           }       345    {'mm'}    {'-'                         }    true 
+Runs: 63 rows; first row 20261119T220345_e826f7 MR003A import done capped 574.96 uncapped 604.69
+
+[mrq v003: 105.8 s, finished 20-Nov-2026 02:05:23]

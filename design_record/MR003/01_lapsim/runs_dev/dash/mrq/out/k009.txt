@@ -1,0 +1,11 @@
+MRQ ERROR: Error using mrq_server (line 33)
+Error: Function definitions are not supported in this context. Functions can only be created as local or nested functions in code files.
+
+Error in mrq_server (line 33)
+        mrqTxt = evalc('try, eval(mrqCode); catch mrqE, fprintf(''MRQ ERROR: %s\n'', getReport(mrqE, ''extended'', ''hyperlinks'', ''off'')); end');
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in run (line 100)
+evalin('caller', strcat(scriptStem, ';'));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[mrq k009: 0.0 s, finished 19-Nov-2026 11:21:11]

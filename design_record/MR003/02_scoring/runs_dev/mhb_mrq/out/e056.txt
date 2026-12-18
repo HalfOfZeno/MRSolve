@@ -1,0 +1,199 @@
+copy CSV: 1  | withdrawn flag still present: 0 | e055 text present: 1
+r63d fields: name, Ms, Me, o, R, Rn, I, car, hot, tubeKg, gq, frontBosses, rel, source, K, Kn, aero, cases
+Ms fields: nodes, members, tubes, topology, loads, views, plates, hosts, pick, info, foot, family, bay, allNodes, centreNames, rackX
+members vars: a, b, mirror, cls, tube, note | rows 89
+cls: FBHS, bracing, bracing-support, bulkhead, engine, hoop, impact, mount, non-primary, plate, stiffness, strength
+tube: A, B, C, ENG, H, LNK, LNKB, N
+      <strong>a</strong>         <strong>b</strong>       <strong>mirror</strong>      <strong>cls</strong>       <strong>tube</strong>               <strong>note</strong>           
+    <strong>______</strong>    <strong>______</strong>    <strong>______</strong>    <strong>________</strong>    <strong>_____</strong>    <strong>_________________________</strong>
+
+    {'F1'}    {'F7'}    {'y'}     {'hoop'}    {'H'}    {'front hoop (T 3.10.1)'}
+    {'F7'}    {'F8'}    {'y'}     {'hoop'}    {'H'}    {'front hoop (T 3.10.1)'}
+    {'F8'}    {'FA'}    {'y'}     {'hoop'}    {'H'}    {'front hoop (T 3.10.1)'}
+
+       <strong>a</strong>          <strong>b</strong>       <strong>mirror</strong>          <strong>cls</strong>            <strong>tube</strong>                                      <strong>note</strong>                                 
+    <strong>_______</strong>    <strong>_______</strong>    <strong>______</strong>    <strong>_______________</strong>    <strong>________</strong>    <strong>_____________________________________________________________________</strong>
+
+    {'PB' }    {'DLa'}    {'n'}     {'non-primary'}    {'B'   }    {'diff low lateral, from RLRAI under the sprocket'                  }
+    {'DLa'}    {'DLb'}    {'n'}     {'non-primary'}    {'C'   }    {0×0 char                                                           }
+    {'DLb'}    {'PB_'}    {'n'}     {'non-primary'}    {'C'   }    {0×0 char                                                           }
+    {'PM' }    {'DHa'}    {'n'}     {'non-primary'}    {'C'   }    {'diff high lateral, from RURAI over the sprocket'                  }
+    {'DHa'}    {'DHb'}    {'n'}     {'non-primary'}    {'C'   }    {0×0 char                                                           }
+    {'DHb'}    {'PM_'}    {'n'}     {'non-primary'}    {'B'   }    {0×0 char                                                           }
+    {'DLa'}    {'DHa'}    {'n'}     {'non-primary'}    {'B'   }    {'diff carrier, left'                                               }
+    {'DLb'}    {'DHb'}    {'n'}     {'non-primary'}    {'B'   }    {'diff carrier, right'                                              }
+    {'M8_'}    {'EA' }    {'n'}     {'mount'      }    {'LNKB'}    {'engine front right stub'                                          }
+    {'M8' }    {'EB' }    {'n'}     {'mount'      }    {'LNKB'}    {'engine front left stub'                                           }
+    {'DHa'}    {'EC' }    {'n'}     {'plate'      }    {'LNK' }    {'carrier plate L (stand-in)'                                       }
+    {'DLa'}    {'ELa'}    {'n'}     {'plate'      }    {'LNK' }    {'carrier plate L (stand-in)'                                       }
+    {'DHa'}    {'ELa'}    {'n'}     {'plate'      }    {'LNK' }    {'carrier plate L diagonal (stand-in)'                              }
+    {'DHb'}    {'ED' }    {'n'}     {'plate'      }    {'LNK' }    {'carrier plate R (stand-in)'                                       }
+    {'DLb'}    {'ELb'}    {'n'}     {'plate'      }    {'LNK' }    {'carrier plate R (stand-in)'                                       }
+    {'DHb'}    {'ELb'}    {'n'}     {'plate'      }    {'LNK' }    {'carrier plate R diagonal (stand-in)'                              }
+    {'EA' }    {'EB' }    {'n'}     {'engine'     }    {'ENG' }    {'crankcase (rigid stand-in)'                                       }
+    {'EA' }    {'EC' }    {'n'}     {'engine'     }    {'ENG' }    {'crankcase (rigid stand-in)'                                       }
+    {'EA' }    {'ED' }    {'n'}     {'engine'     }    {'ENG' }    {'crankcase (rigid stand-in)'                                       }
+    {'EA' }    {'ELa'}    {'n'}     {'engine'     }    {'ENG' }    {'crankcase (rigid stand-in)'                                       }
+    {'EA' }    {'ELb'}    {'n'}     {'engine'     }    {'ENG' }    {'crankcase (rigid stand-in)'                                       }
+    {'EB' }    {'EC' }    {'n'}     {'engine'     }    {'ENG' }    {'crankcase (rigid stand-in)'                                       }
+    {'EB' }    {'ED' }    {'n'}     {'engine'     }    {'ENG' }    {'crankcase (rigid stand-in)'                                       }
+    {'EB' }    {'ELa'}    {'n'}     {'engine'     }    {'ENG' }    {'crankcase (rigid stand-in)'                                       }
+    {'EB' }    {'ELb'}    {'n'}     {'engine'     }    {'ENG' }    {'crankcase (rigid stand-in)'                                       }
+    {'EC' }    {'ED' }    {'n'}     {'engine'     }    {'ENG' }    {'crankcase (rigid stand-in)'                                       }
+    {'EC' }    {'ELa'}    {'n'}     {'engine'     }    {'ENG' }    {'crankcase (rigid stand-in)'                                       }
+    {'EC' }    {'ELb'}    {'n'}     {'engine'     }    {'ENG' }    {'crankcase (rigid stand-in)'                                       }
+    {'ED' }    {'ELa'}    {'n'}     {'engine'     }    {'ENG' }    {'crankcase (rigid stand-in)'                                       }
+    {'ED' }    {'ELb'}    {'n'}     {'engine'     }    {'ENG' }    {'crankcase (rigid stand-in)'                                       }
+    {'ELa'}    {'ELb'}    {'n'}     {'engine'     }    {'ENG' }    {'crankcase (rigid stand-in)'                                       }
+    {'ME_'}    {'EA' }    {'n'}     {'plate'      }    {'LNK' }    {'front boss gusset to the MH leg (stand-in)'                       }
+    {'ME' }    {'EB' }    {'n'}     {'plate'      }    {'LNK' }    {'front boss gusset to the MH leg (stand-in)'                       }
+    {'RS' }    {'RS_'}    {'n'}     {'plate'      }    {'LNK' }    {'rack housing (Al D38.1 x 3 stand-in: EA as LNK), pinned both ends'}
+    {'HR' }    {'HR_'}    {'n'}     {'mount'      }    {'C'   }    {'r6.3 head restraint tube'                                         }
+
+allNodes (47): BB BT F1 F8 FUp FB FT F7 PL PU M1 M8 M3 MB MT FL1 FL2 CL CU PB PM CT DLa DLb DHa DHb PX BF BX FX EA EB EC ED HX ELa ELb ME RK FA FA1 FA2 FA3 FA4 HR RS RS_
+  DLa [1729.25 64 68.7]
+  DLb [1729.25 -116 68.7]
+  DHa [1721.753 64 421]
+  DHb [1721.753 -116 421]
+  EA [1200.286 -185.7 371.2981]
+  EB [1207.569 176.3 377.8167]
+  EC [1526.129 75.8 511.2317]
+  ED [1526.129 -73.2 511.2317]
+  ELa [1505.1 66.3 253.5]
+  ELb [1505.1 -64.7 253.5]
+  PM [1721.753 255 348.7971]
+  PB [1689.25 255 159.8185]
+  CU [1386.587 255 314.3033]
+  RS [-125.9712 60 340.1088]
+  RK [-125.9712 195.5682 340.1088]
+  PU [-188.6503 195.775 329.4826]
+  BX [-383.9465 0 413.3675]
+    FLFAI: 'PL'
+    FUFAI: 'PU'
+    FLRAI: 'F7'
+    FURAI: 'F8'
+    RLFAI: 'CL'
+    RUFAI: 'CU'
+    RLRAI: 'PB'
+    RURAI: 'PM'
+
+rel: struct
+  1×11 <a href="matlab:helpPopup('struct')" style="font-weight:bold">struct</a> array with fields:
+
+    lab
+    end
+    type
+    axis
+
+     lab: 'M8_-EA'
+     end: 2
+    type: 'ball'
+    axis: []
+
+     lab: 'M8_-EA'
+     end: 2
+    type: 'hinge'
+    axis: [-0.1474 0.9815 -0.1218]
+
+     lab: 'ME_-EA'
+     end: 2
+    type: 'ball'
+    axis: []
+
+     lab: 'ME_-EA'
+     end: 2
+    type: 'hinge'
+    axis: [-0.1277 0.8498 0.5113]
+
+     lab: 'M8-EB'
+     end: 2
+    type: 'ball'
+    axis: []
+
+     lab: 'M8-EB'
+     end: 2
+    type: 'hinge'
+    axis: [-0.0818 -0.9946 -0.0636]
+
+     lab: 'ME-EB'
+     end: 2
+    type: 'ball'
+    axis: []
+
+     lab: 'ME-EB'
+     end: 2
+    type: 'hinge'
+    axis: [-0.0701 -0.8522 0.5185]
+
+     lab: 'RS-RS_'
+     end: 1
+    type: 'ball'
+    axis: []
+
+     lab: 'RS-RS_'
+     end: 2
+    type: 'ball'
+    axis: []
+
+     lab: 'RS-RS_'
+     end: 1
+    type: 'hinge'
+    axis: [0 -1 0]
+
+aero:      FW: {'BB'  [-573.5000 191.1000 151.7500]  'BB'  [-556 191.1000 151.7500]}
+     RW: {'PM'  [1702 255 401]  'PM'  [1742 255 401]}
+      c: [-574.6000 170.3000 1.7751e+03 902.5000]
+     CL: 5.2600
+    cop: 0.5760
+     LD: 3.5000
+
+cases: 6
+                                   <strong>name</strong>                                      <strong>kind</strong>       <strong>V_mps</strong>      <strong>ax</strong>         <strong>ay</strong>       <strong>corners</strong>      <strong>FxAtWheelCentre</strong>                 <strong>staticFz</strong>              
+    <strong>__________________________________________________________________</strong>    <strong>__________</strong>    <strong>_____</strong>    <strong>_______</strong>    <strong>______</strong>    <strong>__________</strong>    <strong>_______________</strong>    <strong>___________________________________</strong>
+
+    {'Max lateral (lap sim peak, left turn)'                         }    {'ggv'   }     30            0     17.68    1×1 struct         false         606.5     606.5    966.82    966.82
+    {'Max braking (lap sim peak)'                                    }    {'ggv'   }     30      -25.581         0    1×1 struct         false         606.5     606.5    966.82    966.82
+    {'Max traction (lap sim peak)'                                   }    {'ggv'   }     10       12.117         0    1×1 struct         true          606.5     606.5    966.82    966.82
+    {'Combined braking + lateral (friction ellipse, 45 deg)'         }    {'ggv'   }     30      -18.089    12.502    1×1 struct         false         606.5     606.5    966.82    966.82
+    {'Bump 3.0 g vertical (one wheel)'                               }    {'design'}      0            0         0    1×1 struct         false         606.5     606.5    966.82    966.82
+    {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel)'}    {'design'}      0            0         0    1×1 struct         false         606.5     606.5    966.82    966.82
+
+Q fields: LC, X, E, nodeMass, ok, cases, kind, info, residualRel, lab, role, allow, util, butil, table, R, massTube, chain_N, utilEnd, utilTip, gtable, nGusset, gussetMass, nFail, nGussetMembers
+Q.R fields: memberMass_kg, mass_kg, ok, elForce, tension, bending, torque, residual, residualRel, caseNames, A, I, D, t, L, alive, isEngine, Lb
+elForce size [139 12 14]; cases Max lateral (lap sim peak, left turn) | Max lateral (lap sim peak, right turn) | Max braking (lap sim peak) | Max traction (lap sim peak) | Combined braking + lateral (friction ellipse, 45 deg) | Combined braking + lateral (friction ellipse, 45 deg) (right turn) | Bump 3.0 g vertical (one wheel) - FL | Bump 3.0 g vertical (one wheel) - FR | Bump 3.0 g vertical (one wheel) - RL | Bump 3.0 g vertical (one wheel) - RR | Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FL | Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FR | Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RL | Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RR; kinds ggv | ggv | ggv | ggv | ggv | ggv | design | design | design | design | design | design | design | design
+  el 107 M8_-EA role tube nodes 22-49
+  el 108 M8-EB role tube nodes 21-50
+  el 109 DHa-EC role tube nodes 45-51
+  el 110 DLa-ELa role tube nodes 43-54
+  el 111 DHa-ELa role tube nodes 45-54
+  el 112 DHb-ED role tube nodes 46-52
+  el 113 DLb-ELb role tube nodes 44-55
+  el 114 DHb-ELb role tube nodes 46-55
+  el 115 EA-EB role tube nodes 49-50
+  el 116 EA-EC role tube nodes 49-51
+  el 117 EA-ED role tube nodes 49-52
+  el 118 EA-ELa role tube nodes 49-54
+  el 119 EA-ELb role tube nodes 49-55
+  el 120 EB-EC role tube nodes 50-51
+  el 121 EB-ED role tube nodes 50-52
+  el 122 EB-ELa role tube nodes 50-54
+  el 123 EB-ELb role tube nodes 50-55
+  el 124 EC-ED role tube nodes 51-52
+  el 125 EC-ELa role tube nodes 51-54
+  el 126 EC-ELb role tube nodes 51-55
+  el 127 ED-ELa role tube nodes 52-54
+  el 128 ED-ELb role tube nodes 52-55
+  el 129 ELa-ELb role tube nodes 54-55
+  el 130 ME_-EA role tube nodes 57-49
+  el 131 ME-EB role tube nodes 56-50
+  el 136 ENGINE-EA role engine nodes 74-49
+  el 137 ENGINE-EB role engine nodes 74-50
+  el 138 ENGINE-EC role engine nodes 74-51
+  el 139 ENGINE-ED role engine nodes 74-52
+K 924.19 Kn 832.14 tubeKg 29.640 hot 22
+r62.I fields: S12, v, S, B, hpR, hpF, cloud, ie, src, rearKO
+C:\Users\yoges\Documents\FSAE_SimSuite\proposals\bfe\bfeBuild.m
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\mhbRelease.m
+'tabPickupLoads' not found.
+
+[mrq e056: 1.9 s, finished 21-Nov-2026 10:44:23]

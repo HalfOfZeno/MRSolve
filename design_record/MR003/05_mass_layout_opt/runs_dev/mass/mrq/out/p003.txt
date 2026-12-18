@@ -1,0 +1,148 @@
+   1: function R = frameFE(FM, sec, LC, opts)
+  23: m = FM.elMember; isEng = strcmp(FM.members.role(m), 'engine');
+  38:     ke{e} = k; Tr{e} = Rt;
+  77:         fl = ke{e} * (Tr{e} * u(dofs));
+  89:     % eight rear pickups held vertically - it over-constrains the rear bay's warping (+27..37 % K on MR004)
+  93:         dofs = [6 * E(e, 1) - 5 : 6 * E(e, 1), 6 * E(e, 2) - 5 : 6 * E(e, 2)]; ul = Tr{e} * ut(dofs);
+ 100: function Lb = bucklingLengths(E, Lel, em, alive, nN)
+ 119: function j = nearestUsed(X, used, p)
+ 123: function Fi = inertiaRelief(F, X, mN)
+ 136: function [Kt, u] = torsionK(FM, K, X, used, mode)
+ 166: function [Kt, u] = torsionFreeFree(FM, K, X, used)
+ 191: function [k, R] = beamK(a, b, A, I, J, E, G)
+ 111: function F = addChain(FM, F, Tc, car)
+ 112: % chain tension Tc (N) on the TIGHT (top) strand under drive (4 Nov 2026 review: the old version pulled along the
+ 113: % centre-to-centre line, 18-25 deg off the strand, and gave each engine lug Tc/4 with no moment - ~1.3 kN m of
+ 114: % fictitious roll / yaw). Statics: the strand pulls the engine sprocket rearward along the strand at its tangent point,
+ 115: % and the engine reacts that force AND its moment through the four lugs (rigid crankcase: least-norm rigid distribution);
+ 116: % it pulls the rear sprocket forward at its tangent point - the force goes through the diff bearings into the carrier
+ 117: % nodes, the torque Tc rR into the axle and the wheels (the tyre Fx is applied at the wheel centre for an inboard drive).
+ 118: % The frame's net load is then (0, Tc rR, 0): the axle-torque reaction, as it must be.
+ 119: dl = car.powertrain.driveline; pch = dl.chainPitch_mm;
+ 120: rF = pch / (2 * sind(180 / getfield_or(dl, 'frontSprocketTeeth', 13))); rR = pch / (2 * sind(180 / dl.rearSprocketTeeth));
+ 121: CF = [FM.V.SPR_X FM.V.SPR_Y FM.V.SPR_Z]; CR = [FM.V.DIFF_X FM.V.SPR_Y FM.V.DIFF_Z];   % rear sprocket on the diff axis, in the chain plane
+ 122: d = CR([1 3]) - CF([1 3]); Lc = norm(d); e = d / Lc; n = [-e(2), e(1)];                 % side view (x, z); n points up
+ 123: sb = (rR - rF) / Lc; cb = sqrt(max(1 - sb^2, 0)); np = n * cb - e * sb;                % normal of the upper tangent
+ 124: PF = CF; PF([1 3]) = CF([1 3]) + rF * np; PR = CR; PR([1 3]) = CR([1 3]) + rR * np;
+ 125: t = (PR - PF) / norm(PR - PF);                                                          % strand direction, front -> rear
+ 126: % engine side: Tc t at PF, through the lugs
+ 127: L = {'ENG_A', 'ENG_B', 'ENG_C', 'ENG_D'}; nl = cellfun(@(q) FM.loadNode.(q), L);
+ 128: F(nl, 1:3) = F(nl, 1:3) + rigidSplit(FM.X(nl, :), PF, Tc * t);
+ 129: % rear side: -Tc t at the sprocket centre (its torque goes into the axle), through the carrier nodes
+ 130: if isfield(FM.loadNode, 'DIFFU_L'), cn = {'DIFF_L', 'DIFF_R', 'DIFFU_L', 'DIFFU_R'}; else, cn = {'DIFF_L', 'DIFF_R'}; end
+ 131: nc = cellfun(@(q) FM.loadNode.(q), cn);
+ 132: F(nc, 1:3) = F(nc, 1:3) + rigidSplit(FM.X(nc, :), CR, -Tc * t);
+ 133: end
+ 134: 
+ 135: function f = rigidSplit(P, P0, F0)
+ 136: % least-norm nodal forces (k x 3) on the nodes P that are statically equivalent to force F0 at P0 (force and moment)
+ 137: k = size(P, 1); A = zeros(6, 3 * k); S = @(v) [0 -v(3) v(2); v(3) 0 -v(1); -v(2) v(1) 0];
+ 138: for i = 1:k, A(1:3, 3 * i - 2:3 * i) = eye(3); A(4:6, 3 * i - 2:3 * i) = S(P(i, :) - P0); end
+ 139: x = pinv(A) * [F0(:); 0; 0; 0]; f = reshape(x, 3, k).';
+ 140: end
+ 141: 
+         primary_reduction: 2.1111
+               gear_ratios: [2.6667 1.9375 1.6111 1.4091 1.2609 1.1667]
+               final_drive: 4
+      driveline_efficiency: 0.9200
+                   n_gears: 6
+        crank_inertia_kgm2: 0.0060
+             shiftCutInQSS: 1
+               shift_cut_s: 0.0500
+                 diff_type: 'lsd'
+    diff_torque_bias_ratio: 2.5000
+                       lsd: [1×1 struct]
+          cutKeepsFriction: 0
+        frontSprocketTeeth: 13
+         rearSprocketTeeth: 52
+             chainPitch_mm: 15.8750
+      chainCentreTarget_mm: 198.8598
+
+diff profile  Y: rmin rmax n
+ -165.. -160:    0.0   45.9 164
+ -160.. -155:   10.3   30.5 180
+ -155.. -150:    0.0   30.5 128
+ -150.. -145:    0.0   30.5 181
+ -145.. -140:    0.0   39.1 188
+ -140.. -135:    0.0   40.0 195
+ -135.. -130:    0.0   40.0 82
+ -130.. -125:    0.0   40.0 62
+ -125.. -120:    0.0   40.0 55
+ -120.. -115:    0.0   40.0 14
+ -115.. -110:    0.0   27.5 55
+ -110.. -105:    0.0   27.5 6
+ -105.. -100:    0.0   27.5 5
+ -100..  -95:   26.0   27.5 5
+  -95..  -90:    0.0   27.5 5
+  -90..  -85:   26.0   27.5 5
+  -85..  -80:    0.0   30.0 43
+  -80..  -75:    0.0   30.0 7
+  -75..  -70:    0.0   44.0 12
+  -70..  -65:    0.0   52.4 291
+  -65..  -60:    0.0   50.0 508
+  -60..  -55:    0.0   50.0 176
+  -55..  -50:    0.0   50.0 422
+  -50..  -45:    0.0   45.6 14
+  -45..  -40:    0.0   45.6 11
+  -40..  -35:    0.0   45.6 39
+  -35..  -30:    0.0   47.1 70
+  -30..  -25:    0.0   52.2 149
+  -25..  -20:   15.3   48.4 124
+  -20..  -15:   37.0   47.0 84
+  -15..  -10:   37.0   44.0 10
+  -10..   -5:   37.0   44.0 11
+   -5..    0:   37.0   44.0 111
+    0..    5:    0.0   50.0 406
+    5..   10:    0.0   50.0 496
+   10..   15:    0.0   50.0 371
+   15..   20:    0.0   52.4 28
+   20..   25:    0.0   30.0 7
+   25..   30:    0.0   30.0 46
+   30..   35:    0.0   26.0 3
+   35..   40:   26.0   27.5 5
+   40..   45:    0.0   27.5 4
+   45..   50:   26.0   27.5 5
+   50..   55:    0.0   27.5 5
+   55..   60:    0.0   27.5 5
+   60..   65:    0.0   29.5 35
+   65..   70:    0.0   40.0 19
+   70..   75:    0.0   40.0 39
+   75..   80:    3.2   40.0 113
+   80..   85:    0.0   40.0 29
+   85..   90:    0.0   40.0 31
+   90..   95:    0.0   32.9 70
+   95..  100:    0.0   52.0 372
+  100..  105:    0.0   50.1 245
+  105..  110:   11.5  100.0 1478
+  110..  115:    0.0  100.0 260
+  115..  120:    0.0  110.3 1467
+  120..  125:    0.0   45.9 143
+  125..  130:    0.0    0.0 1
+  130..  135:    0.0    0.0 1
+  135..  140:    0.0    0.0 1
+  140..  145:    0.0    0.0 1
+  145..  150:    0.0    0.0 1
+  155..  160:    0.0    0.0 1
+sprocket r 0.0..128.0 centre 1626.2 251.8
+
+C:\Users\yoges\OneDrive\FSAE_2026\ReferenceComponents\DVT-DIFF-A-1.STEP
+    {'SI_UNIT($,.RADIAN.)'}    {'SI_UNIT($,.STERADIAN.)'}    {'SI_UNIT(.MILLI.,.METRE.)'}
+
+  Columns 1 through 7
+
+    {'DVT-DIFF-A-1'}    {'DVT-DIFF-P-1'}    {'DVT-DIFF-P-2'}    {'DVT-DIFF-P-3'}    {'DVT-DIFF-P-4'}    {'DVT-DIFF-P-5'}    {'angularcontactba…'}
+
+  Columns 8 through 9
+
+    {'plainwasher(type…'}    {'socketheadcapscr…'}
+
+bbox [-156.6 -100 -52.7] .. [104.8 109.9 52.7], 0 cylinders
+
+C:\Users\yoges\OneDrive\FSAE_2026\ReferenceComponents\EngineMounting.STEP
+    {'SI_UNIT($,.METRE.)'}    {'SI_UNIT($,.RADIAN.)'}    {'SI_UNIT($,.STERADIAN.)'}
+
+    {'EngineMounting'}
+
+bbox [0 0 -0.1] .. [0.9 0.9 0.1], 0 cylinders
+
+[mrq p003: 21.4 s, finished 19-Nov-2026 11:10:06]

@@ -1,0 +1,131 @@
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\frame\bfeR3Solve.m
+93 lines
+   1: function R = bfeR3Solve(M, S, opts)
+   2: %BFER3SOLVE Build and check one r3 frame variant (17 Nov 2026, frame workstream, SHADOW in runs/_dev/frame).
+   3: %   R = bfeR3Solve(M, S)          M = bfeModelR3(...), S = frameStations of the pick
+   4: %   R = bfeR3Solve(M, S, opts)    opts.clear (true): clearances; opts.cloud / opts.ie (cached engine cloud / capsules)
+   5: % Steps: bfeBuild -> shear-plate sections -> free-free torsion (bfeSolveTorsion) -> mass (tubes + real plate mass) ->
+   6: % T 1.1.11 views (bfeTriangulation) -> pickup-node test (r2 decision 11) -> clearances to the posed engine cloud and the
+   7: % intake / exhaust capsules (rev C, MRSolve tolerances: intake 15 + 3.2, exhaust 15 + 4.0; engine 15 + 2).
+   8: % Shear plate (r2 #9): racking stiffness of a t-mm steel web in the bay CL-CU-PM-PB as one equivalent diagonal,
+   9: % A_eq = knock * t * G * L^3 / (E * a * b)   (a = bay length, b = mean bay height, L = diagonal length): equal racking
+  10: % stiffness k = G t a / b of the panel and E A_eq a^2 / L^3 of the diagonal. Bending / torsion of the diagonal ~ 0, and it
+  48: if gf(opts, 'clear', true)
+  49:     cloud = gf(opts, 'cloud', []); if isempty(cloud), cloud = partGeometry(S, 'engine'); end
+  50:     ie = gf(opts, 'ie', []); if isempty(ie), ie = ieEnvelopesRevB(S, struct('file', fullfile(suiteRoot(), 'data', 'car', 'MR003', 'MR003_ie_capsules_revC.csv'))); end
+  51:     m = size(F.E, 1); cEng = inf(m, 1); cIE = inf(m, 1); wIE = repmat({''}, m, 1);
+  52:     for e = 1:m
+  53:         a = F.X(F.E(e, 1), :); b = F.X(F.E(e, 2), :); rt = F.D(e) / 2;
+  56:         for k = 1:numel(ie)
+  57:             tol = 3.2; if strcmpi(ie(k).kind, 'exhaust'), tol = 4.0; end
+  58:             mg = min(segPts(a, b, ie(k).P)) - ie(k).r - rt - ie(k).clr - tol;
+  59:             if mg < cIE(e), cIE(e) = mg; wIE{e} = ie(k).name; end
+  60:         end
+  61:     end
+  70:     end
+  71:     R.clear = table(F.lab, F.cls, F.tube, round(cEng, 1), round(cEng - 17, 1), round(cIE, 1), wIE, round(cR, 1), wR, ...
+  72:         'VariableNames', {'member', 'cls', 'tube', 'engine_mm', 'engineMargin_mm', 'ieMargin_mm', 'ieCapsule', 'rearMargin_mm', 'rearObject'});
+  73:     R.rearMinMargin = min(cR);
+  74:     R.clear = sortrows(R.clear, 'engineMargin_mm');
+  75:     R.engineMinMargin = min(cEng - 17); R.ieMinMargin = min(cIE);
+  79:         for e = 1:m
+  80:             if strcmp(F.tube{e}, 'PLT'), continue, end
+  81:             fm(e) = min(segPts(F.X(F.E(e, 1), :), F.X(F.E(e, 2), :), ie(fi).P)) - ie(fi).r - F.D(e) / 2 - ie(fi).clr - 3.2;
+  82:         end
+  83:         [R.filterMargin, ef] = min(fm); R.filterMember = F.lab{ef};
+  84:     end
+  85: end
+  86: R.F = F;
+  87: end
+  88: 
+  89: function d = segPts(a, b, P)
+  90: u = b - a; L2 = u * u'; t = max(0, min(1, ((P - a) * u') / L2)); d = vecnorm(P - (a + t .* u), 2, 2);
+  91: end
+  92: function v = gf(s, f, d), if isstruct(s) && isfield(s, f), v = s.(f); else, v = d; end, end
+  93: 
+       <strong>member</strong>              <strong>cls</strong>          <strong>tube</strong>     <strong>ieMargin_mm</strong>                        <strong>ieCapsule</strong>                    
+    <strong>_____________</strong>    <strong>_______________</strong>    <strong>_____</strong>    <strong>___________</strong>    <strong>_________________________________________________</strong>
+
+    {'PB_-PM_'  }    {'non-primary'}    {'C'}        47.6       {'EXH R2 muffler 125x300'                       }
+    {'FL2-M1'   }    {'impact'     }    {'B'}       171.2       {'EXH primary 1 (345 mm)'                       }
+    {'F8-M1'    }    {'impact'     }    {'B'}       152.1       {'EXH primary 1 (345 mm)'                       }
+    {'DLa-DLb'  }    {'non-primary'}    {'N'}       332.3       {'EXH R2a tail (M1-M8-CU bay)'                  }
+    {'DLb-PB_'  }    {'non-primary'}    {'N'}       191.1       {'EXH R2a tail (M1-M8-CU bay)'                  }
+    {'FL2_-M1_' }    {'impact'     }    {'B'}       129.3       {'EXH R2a tail (M1-M8-CU bay)'                  }
+    {'F8_-M1_'  }    {'impact'     }    {'B'}       127.4       {'EXH R2a tail (M1-M8-CU bay)'                  }
+    {'PB-DLa'   }    {'non-primary'}    {'C'}       429.4       {'EXH collector R2a (to slip joint)'            }
+    {'PB-PM'    }    {'non-primary'}    {'C'}       328.5       {'INT plenum hull (6.0 L net; runners 200-230)' }
+    {'PM-PT'    }    {'non-primary'}    {'C'}       150.5       {'INT plenum hull (6.0 L net; runners 200-230)' }
+    {'MB-CT'    }    {'bracing'    }    {'B'}        98.3       {'INT plenum hull (6.0 L net; runners 200-230)' }
+    {'MB_-CT_'  }    {'bracing'    }    {'B'}        46.7       {'INT filter F1 behind the main hoop (right)'   }
+    {'FL1-FL2'  }    {'impact'     }    {'B'}       223.7       {'EXH primary 1 (345 mm)'                       }
+    {'FL1_-FL2_'}    {'impact'     }    {'B'}       244.3       {'EXH primary 4 (345 mm)'                       }
+    {'F1-FL1'   }    {'impact'     }    {'B'}       339.8       {'EXH primary 1 (345 mm)'                       }
+    {'F1_-FL1_' }    {'impact'     }    {'B'}       353.7       {'EXH primary 4 (345 mm)'                       }
+    {'MB-MT'    }    {'hoop'       }    {'A'}         272       {'INT duct spigot to remote filter (runner 230)'}
+    {'MB_-MT_'  }    {'hoop'       }    {'A'}       181.7       {'INT filter F1 behind the main hoop (right)'   }
+    {'MT-MT_'   }    {'hoop'       }    {'A'}       295.2       {'INT filter F1 behind the main hoop (right)'   }
+    {'F8-FB'    }    {'hoop'       }    {'A'}       952.6       {'EXH primary 1 (345 mm)'                       }
+    {'F8_-FB_'  }    {'hoop'       }    {'A'}       953.6       {'EXH primary 4 (345 mm)'                       }
+    {'FB-FT'    }    {'hoop'       }    {'A'}       997.3       {'EXH primary 1 (345 mm)'                       }
+    {'FB_-FT_'  }    {'hoop'       }    {'A'}       998.7       {'EXH primary 4 (345 mm)'                       }
+    {'FT-FT_'   }    {'hoop'       }    {'A'}      1004.1       {'EXH primary 3 (345 mm)'                       }
+    {'BT-FB'    }    {'bracing'    }    {'B'}       997.4       {'EXH primary 1 (345 mm)'                       }
+    {'BT_-FB_'  }    {'bracing'    }    {'B'}       999.2       {'EXH primary 4 (345 mm)'                       }
+    {'F7-F8'    }    {'hoop'       }    {'A'}       942.3       {'EXH primary 1 (345 mm)'                       }
+    {'F7_-F8_'  }    {'hoop'       }    {'A'}       944.2       {'EXH primary 4 (345 mm)'                       }
+    {'BT-F8'    }    {'FBHS'       }    {'C'}       955.8       {'EXH primary 1 (345 mm)'                       }
+    {'PL-F8'    }    {'FBHS'       }    {'C'}       955.8       {'EXH primary 1 (345 mm)'                       }
+    {'BT_-F8_'  }    {'FBHS'       }    {'C'}       956.8       {'EXH primary 4 (345 mm)'                       }
+    {'PL_-F8_'  }    {'FBHS'       }    {'C'}       956.8       {'EXH primary 4 (345 mm)'                       }
+    {'RK-F8'    }    {'non-primary'}    {'N'}         959       {'EXH primary 1 (345 mm)'                       }
+    {'RK_-F8_'  }    {'non-primary'}    {'N'}         960       {'EXH primary 4 (345 mm)'                       }
+    {'F1_-F7_'  }    {'hoop'       }    {'A'}       945.1       {'EXH primary 4 (345 mm)'                       }
+    {'F1-F7'    }    {'hoop'       }    {'A'}       942.7       {'EXH primary 1 (345 mm)'                       }
+    {'PL_-F7_'  }    {'non-primary'}    {'N'}       951.4       {'EXH primary 4 (345 mm)'                       }
+    {'F7_-HX'   }    {'strength'   }    {'N'}       946.3       {'EXH primary 3 (345 mm)'                       }
+    {'PL-F7'    }    {'non-primary'}    {'N'}       949.1       {'EXH primary 1 (345 mm)'                       }
+    {'F7-HX'    }    {'strength'   }    {'N'}       946.6       {'EXH primary 3 (345 mm)'                       }
+    {'HX-F1_'   }    {'strength'   }    {'N'}       946.4       {'EXH primary 3 (345 mm)'                       }
+    {'HX-F1'    }    {'strength'   }    {'N'}       946.6       {'EXH primary 3 (345 mm)'                       }
+    {'PX-F1'    }    {'stiffness'  }    {'B'}         953       {'EXH primary 1 (345 mm)'                       }
+    {'PX-F1_'   }    {'stiffness'  }    {'B'}       956.5       {'EXH primary 3 (345 mm)'                       }
+    {'PL-F1'    }    {'FBHS'       }    {'C'}       956.2       {'EXH primary 1 (345 mm)'                       }
+    {'F1-F1_'   }    {'strength'   }    {'N'}       948.5       {'EXH primary 3 (345 mm)'                       }
+    {'PL_-F1_'  }    {'FBHS'       }    {'C'}       959.7       {'EXH primary 3 (345 mm)'                       }
+    {'BF-F1'    }    {'stiffness'  }    {'N'}       959.4       {'EXH primary 1 (345 mm)'                       }
+    {'BF-F1_'   }    {'stiffness'  }    {'N'}       962.9       {'EXH primary 3 (345 mm)'                       }
+    {'PL-PX'    }    {'stiffness'  }    {'B'}        1114       {'EXH primary 3 (345 mm)'                       }
+    {'PL_-PX'   }    {'stiffness'  }    {'B'}        1114       {'EXH primary 3 (345 mm)'                       }
+    {'RK-RK_'   }    {'mount'      }    {'N'}      1220.5       {'EXH primary 4 (345 mm)'                       }
+    {'PU-RK'    }    {'non-primary'}    {'N'}      1223.7       {'EXH primary 1 (345 mm)'                       }
+    {'PU_-RK_'  }    {'non-primary'}    {'N'}      1224.1       {'EXH primary 4 (345 mm)'                       }
+    {'BX-PU'    }    {'stiffness'  }    {'B'}      1278.9       {'EXH primary 1 (345 mm)'                       }
+    {'BX-PU_'   }    {'stiffness'  }    {'B'}      1279.3       {'EXH primary 4 (345 mm)'                       }
+    {'PL-PU'    }    {'non-primary'}    {'N'}      1285.2       {'EXH primary 1 (345 mm)'                       }
+    {'PL_-PU_'  }    {'non-primary'}    {'N'}      1285.7       {'EXH primary 4 (345 mm)'                       }
+    {'BB_-PL_'  }    {'FBHS'       }    {'C'}      1296.1       {'EXH primary 4 (345 mm)'                       }
+    {'BT_-PL_'  }    {'FBHS'       }    {'C'}      1296.1       {'EXH primary 4 (345 mm)'                       }
+    {'BB-PL'    }    {'FBHS'       }    {'C'}      1294.1       {'EXH primary 1 (345 mm)'                       }
+    {'BT-PL'    }    {'FBHS'       }    {'C'}      1294.1       {'EXH primary 1 (345 mm)'                       }
+    {'BB-BF'    }    {'stiffness'  }    {'N'}      1312.8       {'EXH primary 3 (345 mm)'                       }
+    {'BB_-BF'   }    {'stiffness'  }    {'N'}      1312.8       {'EXH primary 3 (345 mm)'                       }
+    {'BT-BX'    }    {'stiffness'  }    {'N'}        1486       {'EXH primary 2 (345 mm)'                       }
+    {'BT_-BX'   }    {'stiffness'  }    {'N'}        1486       {'EXH primary 2 (345 mm)'                       }
+    {'BT-BT_'   }    {'bulkhead'   }    {'B'}      1668.7       {'EXH primary 4 (345 mm)'                       }
+    {'BB-BT'    }    {'bulkhead'   }    {'B'}      1653.2       {'EXH primary 1 (345 mm)'                       }
+    {'BB_-BT_'  }    {'bulkhead'   }    {'B'}      1654.1       {'EXH primary 4 (345 mm)'                       }
+    {'BB-BT_'   }    {'stiffness'  }    {'C'}      1655.2       {'EXH primary 1 (345 mm)'                       }
+    {'BB-BB_'   }    {'bulkhead'   }    {'B'}      1652.5       {'EXH primary 3 (345 mm)'                       }
+
+           rearTab: [20.2750 26.1750 20.2750 26.1750]
+                CT: [1×1 struct]
+    braceAngleSide: 31.4529
+      braceAngle3D: 30.5000
+       braceLength: 332.6246
+      sprocketBand: [93.3781 392.9896]
+      diffLaterals: {'PB'  'PM'}
+          diffLatZ: [68.6539 409.4348]
+
+
+[mrq d005: 0.1 s, finished 18-Nov-2026 13:36:32]

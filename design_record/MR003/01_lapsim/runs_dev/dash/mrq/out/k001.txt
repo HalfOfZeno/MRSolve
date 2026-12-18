@@ -1,0 +1,37 @@
+    {'P0'}    {'PG'}    {'ur'}    {'vr'}
+
+    {'cloud'}    {'ie'}    {'rearKO'}
+
+ 1 INT runner 1 (max 230 mm)          intake   r=22.5 n=36 rides=engine st=deliver | P1=[1263 123 545.96] Pend=[1439 123 688.38]
+ 2 INT runner 2 (max 230 mm)          intake   r=22.5 n=36 rides=engine st=deliver | P1=[1263 48 545.96] Pend=[1439 48 688.38]
+ 3 INT runner 3 (max 230 mm)          intake   r=22.5 n=36 rides=engine st=deliver | P1=[1263 -25 545.96] Pend=[1439 -25 688.38]
+ 4 INT runner 4 (max 230 mm)          intake   r=22.5 n=36 rides=engine st=deliver | P1=[1263 -100 545.96] Pend=[1439 -100 688.38]
+ 5 INT 20.0 mm throat + nozzle (runner 200) intake   r=32 n=7 rides=engine st=deliver | P1=[1406.4 12 769.4] Pend=[1392.8 12 819.59]
+ 6 INT throttle body 48 + linkage (runner 200) intake   r=45 n=8 rides=engine st=deliver | P1=[1392.8 12 819.59] Pend=[1375.9 12 882.33]
+ 7 INT duct spigot to remote filter (runner 200) intake   r=40 n=5 rides=engine st=deliver | P1=[1375.9 12 882.33] Pend=[1368 12 911.29]
+ 8 INT 20.0 mm throat + nozzle (runner 230) intake   r=32 n=7 rides=engine st=deliver | P1=[1431 12 786.67] Pend=[1417.4 12 836.85]
+ 9 INT throttle body 48 + linkage (runner 230) intake   r=45 n=8 rides=engine st=deliver | P1=[1417.4 12 836.85] Pend=[1400.4 12 899.6]
+10 INT duct spigot to remote filter (runner 230) intake   r=40 n=5 rides=engine st=deliver | P1=[1400.4 12 899.6] Pend=[1392.6 12 928.56]
+11 EXH primary 1 (345 mm)             exhaust  r=20 n=37 rides=engine st=deliver | P1=[1178.9 123 420.24] Pend=[1176.6 15 139.24]
+12 EXH primary 2 (345 mm)             exhaust  r=20 n=37 rides=engine st=deliver | P1=[1178.9 48 420.24] Pend=[1193.6 -62 148.28]
+13 EXH primary 3 (345 mm)             exhaust  r=20 n=37 rides=engine st=deliver | P1=[1178.9 -25 420.24] Pend=[1193.6 -62 148.28]
+14 EXH primary 4 (345 mm)             exhaust  r=20 n=37 rides=engine st=deliver | P1=[1178.9 -100 420.24] Pend=[1176.6 15 139.24]
+15 EXH secondary 1-4                  exhaust  r=23 n=10 rides=engine st=deliver | P1=[1176.6 15 139.24] Pend=[1251.6 -20 129.43]
+16 EXH secondary 2-3                  exhaust  r=23 n=9 rides=engine st=deliver | P1=[1193.6 -62 148.28] Pend=[1251.6 -20 129.43]
+17 EXH R2 muffler 125x300             exhaust  r=63 n=31 rides=frame st=deliver | P1=[1640 -355 450] Pend=[1940 -355 450]
+18 EXH R2 outlet                      exhaust  r=26 n=7 rides=frame st=deliver | P1=[1940 -355 450] Pend=[1995 -370 452]
+19 INT plenum hull (6.0 L net; runners 200-230) intake   r=0 n=9385 rides=engine st=deliver | P1=[1349.2 -153 729.1] Pend=[1586.1 177 687.96]
+20 EXH collector R2a (to slip joint)  exhaust  r=26 n=22 rides=engine st=deliver | P1=[1251.6 -20 129.43] Pend=[1240.9 -178 227]
+21 EXH R2a tail (M1-M8-CU bay)        exhaust  r=26 n=65 rides=frame st=deliver | P1=[1240.9 -178 227] Pend=[1640 -355 450]
+22 INT filter F1 behind the main hoop (right) intake   r=55 n=14 rides=engine st=deliver | P1=[1312 -108 814] Pend=[1312 -108 934]
+        9385           3
+
+char
+    {'name'}    {'kind'}    {'P'}    {'r'}    {'clr'}    {'rides'}    {'status'}    {'clrHeat'}    {'clrFuel'}
+
+       22360           3
+
+    {'Ms'}    {'o'}    {'R'}    {'Rn'}    {'Rc'}    {'I'}    {'name'}
+
+
+[mrq k001: 6.8 s, finished 19-Nov-2026 11:07:42]

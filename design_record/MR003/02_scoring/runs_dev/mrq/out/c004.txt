@@ -1,0 +1,15 @@
+A6p all six                      fail 0  K  1106.6  tube 30.398 kg  gussets 1.00 kg (17)  worst 0.858  pts  -37.102  plate legs  1573 mm  zero modes 6
+      upsized: PB-DLa N->C, BX-PU_ N->B, BX-PU N->B, PL-PX N->B, PL_-PX N->B, PX-F1_ N->B, PX-F1 N->B,
+      leg utilisation (12 mm rod stand-in, 305 MPa basis): DHa-EC 0.81, DLa-ELa 0.69, DHa-ELa 0.46, DHb-ED 0.79, DLb-ELb 0.63, DHb-ELb 0.49
+BUp front + rear upper           fail 0  K  1046.0  tube 31.243 kg  gussets 1.08 kg (19)  worst 0.873  pts  -38.597  plate legs   435 mm  zero modes 6
+      upsized: CL-PB C->A, CL_-PB_ C->A, PB-DLa N->B, DLa-DLb N->A, DLb-PB_ N->B, DHa-DHb N->C, BX-PU_ N->B, BX-PU N->B, PL-PX N->B, PL_-PX N->B, PX-F1_ N->B, PX-F1 N->B,
+      leg utilisation (12 mm rod stand-in, 305 MPa basis): DHa-EC 1.56, DHb-ED 1.29
+CLp front + rear lower           fail 0  K   965.4  tube 30.398 kg  gussets 1.08 kg (16)  worst 0.865  pts  -38.073  plate legs  1138 mm  zero modes 6
+      upsized: PB-DLa N->C, BX-PU_ N->B, BX-PU N->B, PL-PX N->B, PL_-PX N->B, PX-F1_ N->B, PX-F1 N->B,
+      leg utilisation (12 mm rod stand-in, 305 MPa basis): DLa-ELa 1.18, DHa-ELa 1.19, DLb-ELb 0.90, DHb-ELb 0.98
+BU2 front + rear upper, 2 legs   fail 0  K  1089.4  tube 31.195 kg  gussets 1.08 kg (19)  worst 0.926  pts  -38.307  plate legs  1411 mm  zero modes 6
+      upsized: CL-PB C->A, CL_-PB_ C->A, PB-DLa N->C, DLa-DLb N->B, DLb-PB_ N->A, DHa-DHb N->C, BX-PU_ N->B, BX-PU N->B, PL-PX N->B, PL_-PX N->B, PX-F1_ N->B, PX-F1 N->B,
+      leg utilisation (12 mm rod stand-in, 305 MPa basis): DHa-EC 1.28, DHb-ED 1.04, DLa-EC 0.40, DLb-ED 0.33
+R06A solve file: 17 lines, cap 2.8 present 0, done 0
+
+[mrq c004: 8.8 s, finished 18-Nov-2026 13:23:22]

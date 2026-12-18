@@ -1,0 +1,16 @@
+rr_setup: evaluateActuationR -> C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\rearact\evaluateActuationR.m | h11 copy found 1 | rp.earHost 1, rp.realFrame 1 (34 tubes, frame r6.1 (runs/_dev/frame2/r6p1_final.mat)) | pivot [1747.513 299.0328 306.5216] halfSpan 26.181
+RR2 SEED: worst row 2.604, 18 violated | MR 0.877 prog 1.064 travel 56.2 | ear levers [14.51 47.19] (PB-PM / PB-PM) | arms axial [-5.645 16.85] | trans 40.8 oop 10.5 / 15.5 | pivot [1731.83 287.389 312.206] axis [0.8028 0.1007 -0.5877]
+   lever cap (damper)                                      +2.6036
+   (c) rocker body to tube DHb-PM_ (mirror image)          +2.6036
+   (e) pickup clevis to the rocker axle >= 28              +2.6036
+   (a) axle to tube PB-PM                                  +2.6036
+   arms centred between the bearings                       +2.6036
+   host window pivot (rule B)                              +2.6036
+   keep-out clouds / boxes / half shafts                   +2.6036
+   ears clear of the rocker forks                          +2.6036
+   clevis spacing pivot                                    +2.4990
+   bearing span <= 60                                      +2.4979
+   (c) damper body to tube PB-DLa                          +2.3301
+   ride length                                             +2.2940
+
+[mrq e071: 765.3 s, finished 21-Nov-2026 12:02:44]

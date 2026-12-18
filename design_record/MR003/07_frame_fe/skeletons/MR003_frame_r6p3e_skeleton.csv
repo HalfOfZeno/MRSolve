@@ -1,0 +1,407 @@
+# MR003 r6.3e ISSUED skeleton (21 Nov 2026) = r6.3d + details r0 diff (steering / engine-tab ends / FW F1 / diff / rear-plane diagonal DLa-DHb for T 7.3.1) + e055 tab fixes + rocker r1 + rear rocker ear pair +24.5 mm (systems r1 item 7). MEMBER col 10 / 11 = U_STATIC / U_BUCKLING of the r6.3e FE (job e062, mhbR63e2.m; F05C hardpoints, true-mass RB cases, pinned front bosses).
+# frame: origin front-axle centre on the ground, X rearward, Y left, Z up, mm; both sides explicit (_L/_R)
+META,car,MR003
+META,ruleset,FS2027
+META,units,mm
+META,frame,r6.3e (21 Nov 2026: r6.3d + rear-plane diagonal DLa-DHb 25.4 x 1.245 (T 7.3.1) + details r0 steering / engine-tab / FW / diff diff; e055 tab fixes; rocker r1)
+META,set,r6.3b = r6.2 + FB on the FH bend + HR_L-HR_R + rack tubes 25.4 x 1.245; gusset trade CL-CU / CL-PB / DHb-PM_ to 31.75 x 1.245; PL-PU to 25.4 x 1.245 (FBHS); RK_L-RK_R centre span replaced by stubs RK-RS + rack housing; no FL1 cross tube; no lap-belt diagonals; front engine bosses analysed as pins
+META,criterion,"305 MPa /1.5 recurring /1.15 rare; welded ends by gusset credit; buckling SF 2 on the unfactored load, K 0.8; 14 cases (current load set); MEMBER col 10 / 11 from the r6.3e FE (job e062, mhbR63e2.m: F05C hardpoints, rear rocker pivot +24.5 mm along its axis, true-mass RB cases, pinned front bosses)"
+META,corners,F05C front (issued 20 Nov 2026; MR003_actuation_F05C.csv) + R05B rear; wishbone / toe / steering pickups unchanged
+META,K_Nm_per_deg,925 with the engine at 6 bosses (front bosses pinned); 840 engine out
+META,tube_kg,"29.93 (r6.3d 29.64 + 0.294: DLa-DHb 25.4 x 1.245, 395.7 mm)"
+META,gusset_kg,"2.00 (25 hot member ends; F05C loads, true-mass RB cases, pinned front bosses; the diagonal relieves PB-DLa@PB; the RBCP move adds CU-PM@PM, PB-PM@PM x2, PM-DHa@PM, DHb-PM_R@PM_R, CL_R-CU_R@CL_R)"
+META,total_kg,"31.93 (tubes 29.93 + gussets 2.00); worst U_STATIC 0.959 (F1_R-FL1_R), U_BUCKLING 0.239; 0 FAIL"
+META,new_tube_size,H = 30 x 2.0 mm for front hoop; main hoop and harness bar (FS T 3.2 hoop class: wall 2.0; area 175.9 mm2; I 17329 mm4); supply and wall tolerance to confirm
+META,bulkhead,overall 399.95 wide x 350.00 high; FS T 3.17.7 limit 400 x 350 without a diagonal: build the height to 349 +0/-1
+META,engine_bosses,EA EB front (stub from M8 + strut from ME on a 10 mm tab; see engine_diff_mounts.md); EC ED rear upper and ELa ELb rear lower on the diff carrier plates
+META,plates_not_tubes,carrier plates CP-L (EC; ELa; post DLa-DHa) and CP-R (ED; ELb; post DLb-DHb): 8 mm 7075; see engine_diff_mounts.md
+META,engine_boss_points,EA [1200.3 -185.7 371.3]; EB [1207.6 176.3 377.8]; EC [1526.1 75.8 511.2]; ED [1526.1 -73.2 511.2]; ELa [1505.1 66.3 253.5]; ELb [1505.1 -64.7 253.5]
+META,wing_loads,"FW 1670 N on BB (two F1 arm bolts, both on node BB); RW 1229 N on PM (two S1 clevis bolts on node PM); rev B peaks FW 1298 / RW 1258 N; aeroMountLoads moment-sign fix shadowed in the FE job (amr r0)"
+META,chain_pull_N,7564
+META,flags,engine CAD 0.1 to 1.2 mm inside the 15 + 2 mm clearance at the CU nodes; engine cam cover 40.4 mm from the Percy back line (seat + firewall + T 4.6.2 gap to fit); see MR003_CAD_package_index
+META,tabs,LOAD_N = governing design load per pickup (suite load cases; x 1.5 recurring; x 1.15 rare) on the F04G + R05B points; axes of RTLI TRI FDCP RDCP filled through opts.tabAxis; TAB_T is the default: per-pickup tab size; checks and open items in runs/_dev/cadpack/tabs_r6p2/tabs.csv and tabs.md
+META,r6p3_changes,FB_L / FB_R moved onto the R150 bend at (144.72; +-108.068; 689.946) of the front hoop (they were 41.17 mm off the hoop centre line); added FL1_L-FL1_R (lap + anti-submarine belt anchorage tube; FS T 5.3.1; T 3.2.1 harness attachment 31.75 x 1.245) and HR_L-HR_R (head restraint mount between the main hoop legs at z 916; FS T 5.7; 25.4 x 1.245). DRAFT: frame FE not re-run; U columns of the changed and new members are r6.2 values or blank; harness tabs and the head restraint plate are not designed
+META,r6p3b_changes,FL1_L-FL1_R removed; RK_L-RK_R removed and replaced by RK_L-RS_L / RS_R-RK_R (25.4 x 1.245) to rack clamps at |Y| 50-70; the rack housing closes the load path (LINK RACK_HOUSING); PL-PU 19.05 x 0.889 -> 25.4 x 1.245; CL-CU / CL-PB / DHb-PM_ 25.4 -> 31.75 x 1.245; PEDAL_FACE Z 298.07 -> 240; SW_TOP / SW_BOT for the wheel centre +20 mm with the rim vertical; column U1-U3 + pinion (MOUNT); TAB rows from tabs_r6p3b (TRI on RS)
+META,T2.8.9,"rack attached to primary structure: RS-RK stubs, PU-RK and PL-PU are 25.4 x 1.245 (A 94.5 mm2, I 6909 mm4 >= T 3.2.1 Table 2 front bulkhead support: 1.2 mm / 91 mm2 / 6695 mm4) and are declared front bulkhead support system members (T 1.1.12) ending at node PL; include them in the SES; confirm the reading with a rules question"
+META,r6p3c_changes,aero mounts r0: posts PM-PT / PM_-PT_ and nodes PT removed (-0.701 kg tube); rear wing on S1 CFRP swan necks bolted to clevis tabs on top of PM; front wing on F1 7075 arms bolted to a tab under BB (all FW mount parts below Z 160; nothing in the AIP front view); BT carries no wing load. FE job MR003_aero_mounts_FE_job_r0.m V2
+META,envelope_note,"T 1.1.16 / T 1.1.18: without PT the rearmost T 3.2 structure is the rear box (DHa / DHb top Z 437); rev H1 intake inside the surface envelope by >= 32.7 mm (delivered items), 2.8 mm for the 230 mm reserve spigot"
+META,r6p3c_open,RURAI upper tab plate was designed on PM-PT (tabs_r6p3b): post removed -> re-run the RURAI tab on the S1 clevis tabs / PM node; PM_L gusset (PM_L-DHa / PB_L-PM_L) new; stub M8_L ends on the FT-L tab face
+META,r6p3d_changes,"BX-PU / BX-PU_ 31.75 x 1.245 -> 31.75 x 2.108 (same OD: BX and PU joint fit-up unchanged; class stiffness, no T 3.2 minimum); F05C rocker / damper / pushrod points; FBCP TAB axis + load; rocker ears plain 3 mm (MR003_F05C_rocker_ears_r6p3d.step); RURAI upper plate on CU-PM (r6.3c tab re-run)"
+META,r6p3e_changes,"details r0 diff applied (groups A steering: TRI +-144.75 / U3 / pinion X -143.97 / rack clamps |Y| 64.8-74.3; B: EB_TAB_STUB, FW F1 M4 bolts; B2: ME_L-EB, ME_R-EA, M8_R-EA end on the FT tab faces (FE links to the bosses unchanged); C: diff on the new-chain axis; D: MEMBER DLa-DHb 25.4 x 1.245); TAB FDCP axis [0.4372 +-0.0600 0.8974] (e055), FBCP ears +-31 mm, FLRAI 2.0 mm doublers (e055); rocker r1: M12 10.9 pivots, ear holes 12.2, R18 lugs, ear design loads front 4.5 / 2.8 kN (TAB LOAD = the larger ear); REAR rocker ear pair (TAB RBCP) moved +24.5 mm along the pivot axis onto the arm plane (systems r1 item 7, lead-approved): POINT RBCP_L/R, bearing loads 4.73 / 4.50 kN design (was 2.71 / 11.94), TAB LOAD 4732; tab pack MR003_tabs_r6p3e (rear ear + HOLD: no frame host; rear rocker r1 to be redrawn on the moved boss)"
+META,T7.3.1,"lowest lubrication point (sump Z 78.5 at X 1372-1489) above the line MH lowest point (M1, Z 67.7) -> lowest triangulated member behind the sump (DLa-DLb, bottom Z 56; triangles DLa-DLb-DHb and DLa-DHb-DHa) by 14.3 mm: PASS (details r0 item 5a geometry; frame Z unchanged in r6.3e)"
+PARAM,WHEELBASE,1550,Step 7 (RWC_X - FWC_X)
+PARAM,TRACK_F,1250,Step 7
+PARAM,TRACK_R,1210,Step 7
+PARAM,TYRE_RL,255.832,loaded radius = wheel-centre height
+PARAM,SY_WELD,180,FS T 3.2.4 welded yield
+PARAM,SU_WELD,300,FS T 3.2.4 welded ultimate
+PARAM,GUSSET_LEG,80,EN 1993-1-9 Table 8.4 detail 1 (50 < L <= 80 mm -> FAT 71)
+PARAM,GUSSET_T,1.6,gusset sheet
+PARAM,RE_BORE,8,M8 rod end; double shear (team spec; confirm part)
+PARAM,TAB_T,3,pickup tab thickness (bfeStrengthScreen lug check)
+PARAM,ENGBOX_X0,1071.31,engine box (posed)
+PARAM,ENGBOX_X1,1560.73,
+PARAM,ENGBOX_Y,230,
+PARAM,ENGBOX_Z0,77.971,
+PARAM,ENGBOX_Z1,638.217,
+PARAM,DIFF_X,1618.60,diff centre on the new-chain eccentric axis (engine_diff_mounts.md sec. 5); r6.3e (was 1626.17)
+PARAM,DIFF_Y,-25.6,
+PARAM,DIFF_Z,252.93,r6.3e (was 251.79)
+PARAM,DIFF_HALF,150,
+PARAM,MH_LEAN_DEG,0,main hoop lean (stations)
+PARAM,FH_R,150,FH top corner bend radius
+PARAM,MH_R,150,MH top corner bend radius
+PARAM,TYRE_OD,511.664,loaded
+PARAM,RIM_D,330.2,13 in Keizer
+POINT,BB_L,NODE,-567.5962,184.1000,174.0000,frame node (beam FE)
+POINT,BB_R,NODE,-567.5962,-184.1000,174.0000,frame node (beam FE)
+POINT,BT_L,NODE,-567.5962,184.1000,492.2500,frame node (beam FE)
+POINT,BT_R,NODE,-567.5962,-184.1000,492.2500,frame node (beam FE)
+POINT,F1_L,NODE,144.7189,194.6750,82.7000,frame node (beam FE)
+POINT,F1_R,NODE,144.7189,-194.6750,82.7000,frame node (beam FE)
+POINT,F8_L,NODE,144.7189,194.6750,386.0000,frame node (beam FE)
+POINT,F8_R,NODE,144.7189,-194.6750,386.0000,frame node (beam FE)
+POINT,FB_L,NODE,144.7189,108.0680,689.9460,frame node on the bent front hoop centre line; brace lower edge within 50 mm of the hoop top (T 3.12.2; audit r1). r6.2: y 194.6750 z 672.5
+POINT,FB_R,NODE,144.7189,-108.0680,689.9460,frame node on the bent front hoop centre line; brace lower edge within 50 mm of the hoop top (T 3.12.2; audit r1). r6.2: y -194.6750 z 672.5
+POINT,FT_L,NODE,144.7189,44.6750,704.0000,frame node (beam FE)
+POINT,FT_R,NODE,144.7189,-44.6750,704.0000,frame node (beam FE)
+POINT,F7_L,NODE,144.7189,194.6750,201.7557,frame node (beam FE)
+POINT,F7_R,NODE,144.7189,-194.6750,201.7557,frame node (beam FE)
+POINT,PL_L,NODE,-203.4602,195.7750,177.7706,frame node (beam FE)
+POINT,PL_R,NODE,-203.4602,-195.7750,177.7706,frame node (beam FE)
+POINT,PU_L,NODE,-188.6503,195.7750,329.4826,frame node (beam FE)
+POINT,PU_R,NODE,-188.6503,-195.7750,329.4826,frame node (beam FE)
+POINT,M1_L,NODE,1218.0856,304.1986,82.7000,frame node (beam FE)
+POINT,M1_R,NODE,1218.0856,-304.1986,82.7000,frame node (beam FE)
+POINT,M8_L,NODE,1218.0856,304.1986,386.0000,frame node (beam FE)
+POINT,EB_TAB_STUB,MOUNT,1239.1000,195.3000,402.4000,"stub M8_L-EB landing centre on the outboard face of tab FT-L, now 12 mm (MR003_details_r0); the FE keeps the link to the boss EB"
+POINT,M8_R,NODE,1218.0856,-304.1986,386.0000,frame node (beam FE)
+POINT,M3_L,NODE,1218.0856,304.1986,664.5852,frame node (beam FE)
+POINT,M3_R,NODE,1218.0856,-304.1986,664.5852,frame node (beam FE)
+POINT,MB_L,NODE,1218.0856,175.2599,1178.9000,frame node (beam FE)
+POINT,MB_R,NODE,1218.0856,-175.2599,1178.9000,frame node (beam FE)
+POINT,MT_L,NODE,1218.0856,150.0000,1306.6238,frame node (beam FE)
+POINT,MT_R,NODE,1218.0856,-150.0000,1306.6238,frame node (beam FE)
+POINT,FL1_L,NODE,800.0000,261.5382,82.7000,frame node (beam FE)
+POINT,FL1_R,NODE,800.0000,-261.5382,82.7000,frame node (beam FE)
+POINT,FL2_L,NODE,960.0000,277.8642,82.7000,frame node (beam FE)
+POINT,FL2_R,NODE,960.0000,-277.8642,82.7000,frame node (beam FE)
+POINT,CL_L,NODE,1414.4931,255.0000,193.6072,frame node (beam FE)
+POINT,CL_R,NODE,1414.4931,-255.0000,193.6072,frame node (beam FE)
+POINT,CU_L,NODE,1386.5874,255.0000,314.3033,frame node (beam FE)
+POINT,CU_R,NODE,1386.5874,-255.0000,314.3033,frame node (beam FE)
+POINT,PB_L,NODE,1689.2502,255.0000,159.8185,frame node (beam FE)
+POINT,PB_R,NODE,1689.2502,-255.0000,159.8185,frame node (beam FE)
+POINT,PM_L,NODE,1721.7534,255.0000,348.7971,frame node (beam FE)
+POINT,PM_R,NODE,1721.7534,-255.0000,348.7971,frame node (beam FE)
+POINT,CT_L,NODE,1386.5874,255.0000,903.4225,frame node (beam FE)
+POINT,CT_R,NODE,1386.5874,-255.0000,903.4225,frame node (beam FE)
+POINT,DLa,NODE,1729.2502,64.0000,68.7000,frame node (beam FE)
+POINT,DLb,NODE,1729.2502,-116.0000,68.7000,frame node (beam FE)
+POINT,DHa,NODE,1721.7534,64.0000,421.0000,frame node (beam FE)
+POINT,DHb,NODE,1721.7534,-116.0000,421.0000,frame node (beam FE)
+POINT,PX,NODE,-28.8802,0.0000,130.1014,frame node (beam FE)
+POINT,BX,NODE,-383.9465,0.0000,413.3675,frame node (beam FE)
+POINT,EA,NODE,1200.2856,-185.7000,371.2981,frame node (beam FE)
+POINT,EB,NODE,1207.5689,176.3000,377.8167,frame node (beam FE)
+POINT,HX,NODE,144.7189,0.0000,142.2279,frame node (beam FE)
+POINT,ME_L,NODE,1218.0856,304.1986,300.0000,frame node (beam FE)
+POINT,ME_R,NODE,1218.0856,-304.1986,300.0000,frame node (beam FE)
+POINT,RK_L,NODE,-125.9712,195.5682,340.1088,frame node (beam FE)
+POINT,RK_R,NODE,-125.9712,-195.5682,340.1088,frame node (beam FE)
+POINT,RS_L,NODE,-125.9712,60.0000,340.1088,"rack stub end (FE node unchanged); clamp on the housing band |Y| 64.8-74.3, centre 69.55 (RACK_CLAMP_L); r6.3e text only"
+POINT,RS_R,NODE,-125.9712,-60.0000,340.1088,rack stub end (FE node unchanged); clamp band |Y| 64.8-74.3 (RACK_CLAMP_R); r6.3e text only
+POINT,FBCDA_L,ACTUATION,-333.2020,217.6520,376.7750,F05C (issued 20 Nov 2026)
+POINT,FBCDA_R,ACTUATION,-333.2020,-217.6520,376.7750,F05C (issued 20 Nov 2026)
+POINT,FBCP_L,ACTUATION,-234.0205,202.1390,348.0880,F05C (issued 20 Nov 2026) rocker bearing mid-point
+POINT,FBCP_R,ACTUATION,-234.0205,-202.1390,348.0880,F05C (issued 20 Nov 2026) rocker bearing mid-point
+POINT,FBCPR_L,ACTUATION,-266.2350,228.9930,372.7160,F05C (issued 20 Nov 2026)
+POINT,FBCPR_R,ACTUATION,-266.2350,-228.9930,372.7160,F05C (issued 20 Nov 2026)
+POINT,FDCP_L,ACTUATION,-385.8900,48.9565,413.7190,F05C (issued 20 Nov 2026)
+POINT,FDCP_R,ACTUATION,-385.8900,-48.9565,413.7190,F05C (issued 20 Nov 2026)
+POINT,FLBJO_L,OUTBOARD,-23.8375,562.4034,197.3786,Step 7 hardpoint
+POINT,FLBJO_R,OUTBOARD,-23.8375,-562.4034,197.3786,Step 7 hardpoint
+POINT,FLFAI_L,PICKUP,-203.4602,223.4750,177.7706,Step 7 hardpoint
+POINT,FLFAI_R,PICKUP,-203.4602,-223.4750,177.7706,Step 7 hardpoint
+POINT,FLRAI_L,PICKUP,146.5868,227.6500,201.7557,Step 7 hardpoint
+POINT,FLRAI_R,PICKUP,146.5868,-227.6500,201.7557,Step 7 hardpoint
+POINT,FPRO_L,OUTBOARD,-70.8329,529.9470,192.3520,F05C (issued 20 Nov 2026)
+POINT,FPRO_R,OUTBOARD,-70.8329,-529.9470,192.3520,F05C (issued 20 Nov 2026)
+POINT,FUBJO_L,OUTBOARD,-22.4385,535.8039,380.8320,Step 7 hardpoint
+POINT,FUBJO_R,OUTBOARD,-22.4385,-535.8039,380.8320,Step 7 hardpoint
+POINT,FUFAI_L,PICKUP,-188.6503,223.4750,329.4826,Step 7 hardpoint
+POINT,FUFAI_R,PICKUP,-188.6503,-223.4750,329.4826,Step 7 hardpoint
+POINT,FURAI_L,PICKUP,146.7189,230.0116,356.4500,Step 7 hardpoint
+POINT,FURAI_R,PICKUP,146.7189,-230.0116,356.4500,Step 7 hardpoint
+POINT,FWC_L,WHEEL,0.0000,625.0000,255.8320,Step 7 hardpoint
+POINT,FWC_R,WHEEL,0.0000,-625.0000,255.8320,Step 7 hardpoint
+POINT,RBCDA_L,ACTUATION,1790.5541,214.8331,339.0599,Step 7 hardpoint
+POINT,RBCDA_R,ACTUATION,1790.5541,-214.8331,339.0599,Step 7 hardpoint
+POINT,RBCP_L,ACTUATION,1747.5125,299.0333,306.5217,"rear rocker bearing-pair mid-point, moved +24.5 mm along the pivot axis onto the arm plane (systems r1 item 7, lead-approved 21 Nov 2026; was Step 7 hardpoint (1726.2010, +292.3079, 316.5637))"
+POINT,RBCP_R,ACTUATION,1747.5125,-299.0333,306.5217,"rear rocker bearing-pair mid-point, moved +24.5 mm along the pivot axis onto the arm plane (systems r1 item 7, lead-approved 21 Nov 2026; was Step 7 hardpoint (1726.2010, -292.3079, 316.5637))"
+POINT,RBCPR_L,ACTUATION,1740.7936,343.2880,324.3363,Step 7 hardpoint
+POINT,RBCPR_R,ACTUATION,1740.7936,-343.2880,324.3363,Step 7 hardpoint
+POINT,RDCP_L,ACTUATION,1720.1676,228.0288,174.4093,Step 7 hardpoint
+POINT,RDCP_R,ACTUATION,1720.1676,-228.0288,174.4093,Step 7 hardpoint
+POINT,RLBJO_L,OUTBOARD,1490.0000,541.0016,196.9173,Step 7 hardpoint
+POINT,RLBJO_R,OUTBOARD,1490.0000,-541.0016,196.9173,Step 7 hardpoint
+POINT,RLFAI_L,PICKUP,1414.4931,287.9750,193.6072,Step 7 hardpoint
+POINT,RLFAI_R,PICKUP,1414.4931,-287.9750,193.6072,Step 7 hardpoint
+POINT,RLRAI_L,PICKUP,1689.2502,287.9750,159.8185,Step 7 hardpoint
+POINT,RLRAI_R,PICKUP,1689.2502,-287.9750,159.8185,Step 7 hardpoint
+POINT,RPRO_L,OUTBOARD,1550.0000,525.3942,186.9409,Step 7 hardpoint
+POINT,RPRO_R,OUTBOARD,1550.0000,-525.3942,186.9409,Step 7 hardpoint
+POINT,RTLI_L,PICKUP,1668.3906,253.0000,198.2957,Step 7 hardpoint
+POINT,RTLI_R,PICKUP,1668.3906,-253.0000,198.2957,Step 7 hardpoint
+POINT,RTLO_L,OUTBOARD,1618.4056,540.3665,219.9201,Step 7 hardpoint
+POINT,RTLO_R,OUTBOARD,1618.4056,-540.3665,219.9201,Step 7 hardpoint
+POINT,RUBJO_L,OUTBOARD,1490.0000,515.0557,364.7602,Step 7 hardpoint
+POINT,RUBJO_R,OUTBOARD,1490.0000,-515.0557,364.7602,Step 7 hardpoint
+POINT,RUFAI_L,PICKUP,1386.5874,293.8750,314.3033,Step 7 hardpoint
+POINT,RUFAI_R,PICKUP,1386.5874,-293.8750,314.3033,Step 7 hardpoint
+POINT,RURAI_L,PICKUP,1721.7534,293.8750,348.7971,Step 7 hardpoint
+POINT,RURAI_R,PICKUP,1721.7534,-293.8750,348.7971,Step 7 hardpoint
+POINT,RWC_L,WHEEL,1550.0000,605.0000,255.8320,Step 7 hardpoint
+POINT,RWC_R,WHEEL,1550.0000,-605.0000,255.8320,Step 7 hardpoint
+POINT,TRI_L,PICKUP,-125.9712,144.7500,308.0666,inner tie-rod point on the NARRco clevis pin (vendor solid: pins 289.5 apart = 11.4 in); r6.3e (was +-143.78); rod end Aurora AM-4T / AB-4T 1/4 in in the 15 mm clevis slot with HM spacers
+POINT,TRI_R,PICKUP,-125.9712,-144.7500,308.0666,inner tie-rod point on the NARRco clevis pin (vendor solid: pins 289.5 apart = 11.4 in); r6.3e (was +-143.78); rod end Aurora AM-4T / AB-4T 1/4 in in the 15 mm clevis slot with HM spacers
+POINT,TRO_L,OUTBOARD,-112.9153,548.7564,337.8929,Step 7 hardpoint
+POINT,TRO_R,OUTBOARD,-112.9153,-548.7564,337.8929,Step 7 hardpoint
+POINT,ENG_COM,MOUNT,1316.2511,0.0000,267.5942,engine centre of mass (posed)
+POINT,SPR,MOUNT,1458.0205,115.8000,357.9570,countershaft sprocket centre
+POINT,DIFF,MOUNT,1618.6000,-25.6000,252.9300,"diff centre, new 60-link chain (1 % worn: 1623.48 / 250.32); r6.3e"
+POINT,PERCY_HIP,DRIVER,721.1788,0.0000,211.3666,Percy hip (T 4.3)
+POINT,PERCY_SH,DRIVER,958.7788,0.0000,639.8666,Percy shoulder
+POINT,PERCY_HEAD,DRIVER,1007.3788,0.0000,915.6666,Percy head centre (r 150)
+POINT,PEDAL_FACE,DRIVER,-199.7212,0.0000,240.0000,rearmost pedal face = ball of foot (cockpit r0: lowered from Z 298.07; hip to face 921.3 mm; pedal box 172 mm tall)
+POINT,SW_TOP,DRIVER,323.1800,0.0000,711.4000,"steering-wheel rim top (centre +20 mm, rim vertical, D250; FH top 719: T 2.8.8 margin 7.6 mm)"
+POINT,SW_BOT,DRIVER,323.1800,0.0000,461.4000,steering-wheel rim bottom
+POINT,WHEEL_CENTRE,DRIVER,323.1800,0.0000,586.4000,"steering wheel centre (+20 mm on Z, rim plane vertical; cockpit r0)"
+POINT,QR_FACE,MOUNT,293.1800,0.0000,586.4000,column-side quick-release face (QR boss envelope D50 x 45)
+POINT,QR_BOSS_FRONT,MOUNT,248.1800,0.0000,586.4000,upper column starts
+POINT,U1,MOUNT,-41.8400,0.0000,586.4000,single U-joint 30.0 deg (Borgeson 3/4 in)
+POINT,U2,MOUNT,-107.1500,0.0000,548.6900,single U-joint 30.0 deg
+POINT,U3,MOUNT,-143.9700,0.0000,488.0700,single U-joint; lower shaft coaxial with the vendor pinion (18.0 mm ahead of the rack axis); joint angles 30.0 / 28.7 / 31.3 deg (Borgeson single 35 max); r6.3e (was X -142.15)
+POINT,PINION_BOSS_TOP,MOUNT,-143.9700,0.0000,329.7000,"vendor housing pinion-boss top; pinion shaft D15.88 to Z 350.6 (coupling); r6.3e (was -142.15 / 363.07, assumed D40 x 55 boss)"
+POINT,PINION_AXIS_AT_RACK,MOUNT,-143.9700,0.0000,308.0700,"pinion axis vertical, 18.0 mm forward of the rack axis (vendor solid); r6.3e (was 16.2)"
+POINT,RACK_AXIS_CENTRE,MOUNT,-125.9700,0.0000,308.0700,rack axis centre (TRI_L / TRI_R line)
+POINT,HARNESS_BAR,DRIVER,1218.0856,0.0000,664.5852,shoulder-harness bar centreline (stations)
+POINT,FH_CORNER_L,STATION,144.7189,194.6750,704.0000,FH control corner (bend R 150)
+POINT,FH_CORNER_R,STATION,144.7189,-194.6750,704.0000,FH control corner (bend R 150)
+POINT,MH_TAPER_L,STATION,1218.0856,304.1986,664.5852,MH taper kink (bend R 100)
+POINT,MH_TAPER_R,STATION,1218.0856,-304.1986,664.5852,MH taper kink
+POINT,MH_CORNER_L,STATION,1218.0856,143.2396,1306.6238,MH control corner (bend R 150)
+POINT,MH_CORNER_R,STATION,1218.0856,-143.2396,1306.6238,MH control corner
+POINT,HR_L,NODE,1218.0856,241.1689,916.0000,head restraint tube on the main hoop leg (r6.3)
+POINT,HR_R,NODE,1218.0856,-241.1689,916.0000,head restraint tube on the main hoop leg (r6.3)
+POINT,RWC1_L,MOUNT,1702.0000,255.0000,401.0000,"rear wing swan neck S1: clevis bolt 1 (M8 8.8, axis Y) in 2 x 2.5 mm 4130 tabs welded on top of node PM_L (was the PM-PT weld); MR003_RW_swanneck_S1.step"
+POINT,RWC2_L,MOUNT,1742.0000,255.0000,401.0000,"rear wing swan neck S1: clevis bolt 2 (M8 8.8, axis Y), same tab pair"
+POINT,RWC1_R,MOUNT,1702.0000,-255.0000,401.0000,"rear wing swan neck S1: clevis bolt 1, right (mirror)"
+POINT,RWC2_R,MOUNT,1742.0000,-255.0000,401.0000,"rear wing swan neck S1: clevis bolt 2, right (mirror)"
+POINT,RWF1_L,MOUNT,1540.0000,255.0000,800.0000,"S1 foot on the RW main-element TOP (pressure side): M6 8.8 into a bonded insert / local rib (wing-side hard point, 2.1 kN design pull)"
+POINT,RWF2_L,MOUNT,1635.0000,255.0000,801.5000,S1 foot bolt 2 (95 mm from bolt 1)
+POINT,RWF1_R,MOUNT,1540.0000,-255.0000,800.0000,"S1 foot bolt 1, right"
+POINT,RWF2_R,MOUNT,1635.0000,-255.0000,801.5000,"S1 foot bolt 2, right"
+POINT,FWA_L,MOUNT,-569.0000,191.1000,151.7500,"front wing F1: arm-to-tab bolt, ROUND hole, M4 8.8 crash fuse (T 3.19.4: 95 + 13.9 = 108.9 kN); tab 4 mm 4130 under BB / BB-PL, X -577.5..-542.5 (5.97 mm behind the AIP rear face -583.471); MR003_details_r0"
+POINT,FWS_L,MOUNT,-551.5000,191.1000,151.7500,"front wing F1: arm-to-tab bolt, M4 8.8, hole SLOTTED +-3 mm in X"
+POINT,FWA_R,MOUNT,-569.0000,-191.1000,151.7500,"front wing F1: arm-to-tab bolt, ROUND hole, M4 8.8 crash fuse (T 3.19.4: 95 + 13.9 = 108.9 kN); tab 4 mm 4130 under BB / BB-PL, X -577.5..-542.5 (5.97 mm behind the AIP rear face -583.471); MR003_details_r0"
+POINT,FWS_R,MOUNT,-551.5000,-191.1000,151.7500,"front wing F1: arm-to-tab bolt, M4 8.8, hole SLOTTED +-3 mm in X"
+POINT,FWW1_L,MOUNT,-722.0000,191.1000,124.4000,"F1 arm pad on the FW main-plane top: M5 into a bonded insert (31 % chord, t 34 mm)"
+POINT,FWW2_L,MOUNT,-628.0000,191.1000,124.2000,"F1 arm pad 2 (67 % chord, t 14 mm)"
+POINT,FWW1_R,MOUNT,-722.0000,-191.1000,124.4000,"F1 arm pad 1, right"
+POINT,FWW2_R,MOUNT,-628.0000,-191.1000,124.2000,"F1 arm pad 2, right"
+LINK,FL_FRONT_L,FLFAI_L,FLBJO_L,SUSPENSION
+LINK,FL_FRONT_R,FLFAI_R,FLBJO_R,SUSPENSION
+LINK,FL_REAR_L,FLRAI_L,FLBJO_L,SUSPENSION
+LINK,FL_REAR_R,FLRAI_R,FLBJO_R,SUSPENSION
+LINK,FU_FRONT_L,FUFAI_L,FUBJO_L,SUSPENSION
+LINK,FU_FRONT_R,FUFAI_R,FUBJO_R,SUSPENSION
+LINK,FU_REAR_L,FURAI_L,FUBJO_L,SUSPENSION
+LINK,FU_REAR_R,FURAI_R,FUBJO_R,SUSPENSION
+LINK,F_TIEROD_L,TRI_L,TRO_L,SUSPENSION
+LINK,F_TIEROD_R,TRI_R,TRO_R,SUSPENSION
+LINK,F_PUSHROD_L,FPRO_L,FBCPR_L,ACTUATION
+LINK,F_PUSHROD_R,FPRO_R,FBCPR_R,ACTUATION
+LINK,F_DAMPER_L,FDCP_L,FBCDA_L,ACTUATION
+LINK,F_DAMPER_R,FDCP_R,FBCDA_R,ACTUATION
+LINK,F_ROCKER_A_L,FBCP_L,FBCPR_L,ACTUATION
+LINK,F_ROCKER_A_R,FBCP_R,FBCPR_R,ACTUATION
+LINK,F_ROCKER_B_L,FBCP_L,FBCDA_L,ACTUATION
+LINK,F_ROCKER_B_R,FBCP_R,FBCDA_R,ACTUATION
+LINK,F_ROCKER_C_L,FBCPR_L,FBCDA_L,ACTUATION
+LINK,F_ROCKER_C_R,FBCPR_R,FBCDA_R,ACTUATION
+LINK,RL_FRONT_L,RLFAI_L,RLBJO_L,SUSPENSION
+LINK,RL_FRONT_R,RLFAI_R,RLBJO_R,SUSPENSION
+LINK,RL_REAR_L,RLRAI_L,RLBJO_L,SUSPENSION
+LINK,RL_REAR_R,RLRAI_R,RLBJO_R,SUSPENSION
+LINK,RU_FRONT_L,RUFAI_L,RUBJO_L,SUSPENSION
+LINK,RU_FRONT_R,RUFAI_R,RUBJO_R,SUSPENSION
+LINK,RU_REAR_L,RURAI_L,RUBJO_L,SUSPENSION
+LINK,RU_REAR_R,RURAI_R,RUBJO_R,SUSPENSION
+LINK,R_TOELINK_L,RTLI_L,RTLO_L,SUSPENSION
+LINK,R_TOELINK_R,RTLI_R,RTLO_R,SUSPENSION
+LINK,R_PUSHROD_L,RPRO_L,RBCPR_L,ACTUATION
+LINK,R_PUSHROD_R,RPRO_R,RBCPR_R,ACTUATION
+LINK,R_DAMPER_L,RDCP_L,RBCDA_L,ACTUATION
+LINK,R_DAMPER_R,RDCP_R,RBCDA_R,ACTUATION
+LINK,R_ROCKER_A_L,RBCP_L,RBCPR_L,ACTUATION
+LINK,R_ROCKER_A_R,RBCP_R,RBCPR_R,ACTUATION
+LINK,R_ROCKER_B_L,RBCP_L,RBCDA_L,ACTUATION
+LINK,R_ROCKER_B_R,RBCP_R,RBCDA_R,ACTUATION
+LINK,R_ROCKER_C_L,RBCPR_L,RBCDA_L,ACTUATION
+LINK,R_ROCKER_C_R,RBCPR_R,RBCDA_R,ACTUATION
+LINK,F_UPRIGHT_L,FLBJO_L,FUBJO_L,SUSPENSION
+LINK,F_UPRIGHT_R,FLBJO_R,FUBJO_R,SUSPENSION
+LINK,R_UPRIGHT_L,RLBJO_L,RUBJO_L,SUSPENSION
+LINK,R_UPRIGHT_R,RLBJO_R,RUBJO_R,SUSPENSION
+HOOP,Front Hoop,hoop,H,30,2,F1_L:0;FH_CORNER_L:150;FH_CORNER_R:150;F1_R:0,0.5022,0.0006,FS T 3.10 Front Hoop
+HOOP,Main Hoop,hoop,H,30,2,M1_L:0;MH_TAPER_L:100;MH_CORNER_L:150;MH_CORNER_R:150;MH_TAPER_R:100;M1_R:0,0.4156,0.0118,FS T 3.9 Main Hoop (one piece; lean 0.00 deg)
+MEMBER,M3_L-M3_R,M3_L,M3_R,hoop,H,30,2,1,0.2435,0.0118,hoop
+MEMBER,BB_L-BT_L,BB_L,BT_L,bulkhead,B,31.75,1.245,1,0.1607,0.0001,bulkhead
+MEMBER,BB_R-BT_R,BB_R,BT_R,bulkhead,B,31.75,1.245,1,0.1588,0.0001,bulkhead
+MEMBER,BB_L-BB_R,BB_L,BB_R,bulkhead,B,31.75,1.245,1,0.2168,0.0000,bulkhead
+MEMBER,BT_L-BT_R,BT_L,BT_R,bulkhead,B,31.75,1.245,1,0.2452,0.0000,bulkhead
+MEMBER,BT_L-FB_L,BT_L,FB_L,bracing,B,31.75,1.245,1,0.3685,0.0360,bracing
+MEMBER,BT_R-FB_R,BT_R,FB_R,bracing,B,31.75,1.245,1,0.3595,0.0370,bracing
+MEMBER,F8_L-M8_L,F8_L,M8_L,impact,B,31.75,1.245,1,0.6408,0.1004,impact
+MEMBER,F8_R-M8_R,F8_R,M8_R,impact,B,31.75,1.245,1,0.6261,0.1049,impact
+MEMBER,F1_L-FL1_L,F1_L,FL1_L,impact,B,31.75,1.245,1,0.9431,0.2110,impact
+MEMBER,F1_R-FL1_R,F1_R,FL1_R,impact,B,31.75,1.245,1,0.9594,0.2067,impact
+MEMBER,FL1_L-FL2_L,FL1_L,FL2_L,impact,B,31.75,1.245,1,0.3301,0.1981,impact
+MEMBER,FL1_R-FL2_R,FL1_R,FL2_R,impact,B,31.75,1.245,1,0.3345,0.1935,impact
+MEMBER,FL2_L-M1_L,FL2_L,M1_L,impact,B,31.75,1.245,1,0.4210,0.1882,impact
+MEMBER,FL2_R-M1_R,FL2_R,M1_R,impact,B,31.75,1.245,1,0.4482,0.1834,impact
+MEMBER,F8_L-M1_L,F8_L,M1_L,impact,B,31.75,1.245,1,0.5648,0.1214,impact
+MEMBER,F8_R-M1_R,F8_R,M1_R,impact,B,31.75,1.245,1,0.5764,0.1104,impact
+MEMBER,BB_L-PL_L,BB_L,PL_L,FBHS,C,25.4,1.245,1,0.5252,0.0045,FBHS
+MEMBER,BB_R-PL_R,BB_R,PL_R,FBHS,C,25.4,1.245,1,0.5322,0.0044,FBHS
+MEMBER,PL_L-F1_L,PL_L,F1_L,FBHS,C,25.4,1.245,1,0.7451,0.1141,FBHS
+MEMBER,PL_R-F1_R,PL_R,F1_R,FBHS,C,25.4,1.245,1,0.7498,0.1129,FBHS
+MEMBER,BT_L-F8_L,BT_L,F8_L,FBHS,C,25.4,1.245,1,0.4689,0.0997,FBHS
+MEMBER,BT_R-F8_R,BT_R,F8_R,FBHS,C,25.4,1.245,1,0.4838,0.0949,FBHS
+MEMBER,BT_L-PL_L,BT_L,PL_L,FBHS,C,25.4,1.245,1,0.2573,0.0525,FBHS
+MEMBER,BT_R-PL_R,BT_R,PL_R,FBHS,C,25.4,1.245,1,0.2571,0.0515,FBHS
+MEMBER,PL_L-F8_L,PL_L,F8_L,FBHS,C,25.4,1.245,1,0.5504,0.0408,FBHS
+MEMBER,PL_R-F8_R,PL_R,F8_R,FBHS,C,25.4,1.245,1,0.5777,0.0413,FBHS
+MEMBER,PL_L-PU_L,PL_L,PU_L,FBHS,C,25.4,1.245,0,0.3374,0.0015,"FBHS (rack load path, T 2.8.9)"
+MEMBER,PL_R-PU_R,PL_R,PU_R,FBHS,C,25.4,1.245,0,0.3414,0.0015,"FBHS (rack load path, T 2.8.9)"
+MEMBER,PU_L-RK_L,PU_L,RK_L,FBHS,C,25.4,1.245,0,0.1867,0.0000,"FBHS (rack load path, T 2.8.9)"
+MEMBER,PU_R-RK_R,PU_R,RK_R,FBHS,C,25.4,1.245,0,0.1989,0.0000,"FBHS (rack load path, T 2.8.9)"
+MEMBER,PL_L-F7_L,PL_L,F7_L,non-primary,N,19.05,0.889,0,0.3118,0.0086,non-primary
+MEMBER,PL_R-F7_R,PL_R,F7_R,non-primary,N,19.05,0.889,0,0.3119,0.0086,non-primary
+MEMBER,MB_L-CT_L,MB_L,CT_L,bracing,B,31.75,1.245,1,0.1277,0.0019,bracing
+MEMBER,MB_R-CT_R,MB_R,CT_R,bracing,B,31.75,1.245,1,0.1391,0.0021,bracing
+MEMBER,CT_L-M8_L,CT_L,M8_L,bracing-support,C,25.4,1.245,1,0.2330,0.0203,bracing-support
+MEMBER,CT_R-M8_R,CT_R,M8_R,bracing-support,C,25.4,1.245,1,0.1989,0.0172,bracing-support
+MEMBER,M8_L-CU_L,M8_L,CU_L,bracing-support,C,25.4,1.245,1,0.5472,0.0046,bracing-support
+MEMBER,M8_R-CU_R,M8_R,CU_R,bracing-support,C,25.4,1.245,1,0.4534,0.0053,bracing-support
+MEMBER,M1_L-CL_L,M1_L,CL_L,bracing-support,C,25.4,1.245,1,0.5563,0.0114,bracing-support
+MEMBER,M1_R-CL_R,M1_R,CL_R,bracing-support,C,25.4,1.245,1,0.5430,0.0099,bracing-support
+MEMBER,CL_L-CU_L,CL_L,CU_L,bracing-support,B,31.75,1.245,1,0.4697,0.0018,bracing-support
+MEMBER,CL_R-CU_R,CL_R,CU_R,bracing-support,B,31.75,1.245,1,0.5000,0.0021,bracing-support
+MEMBER,M1_L-CU_L,M1_L,CU_L,bracing-support,C,25.4,1.245,1,0.3909,0.0020,bracing-support
+MEMBER,M1_R-CU_R,M1_R,CU_R,bracing-support,C,25.4,1.245,1,0.3186,0.0052,bracing-support
+MEMBER,CT_L-CU_L,CT_L,CU_L,bracing-support,C,25.4,1.245,1,0.2427,0.0262,bracing-support
+MEMBER,CT_R-CU_R,CT_R,CU_R,bracing-support,C,25.4,1.245,1,0.2648,0.0283,bracing-support
+MEMBER,CU_L-PM_L,CU_L,PM_L,non-primary,C,25.4,1.245,0,0.7214,0.0045,non-primary
+MEMBER,CU_R-PM_R,CU_R,PM_R,non-primary,C,25.4,1.245,0,0.6568,0.0098,non-primary
+MEMBER,CL_L-PB_L,CL_L,PB_L,non-primary,B,31.75,1.245,0,0.7146,0.0080,non-primary
+MEMBER,CL_R-PB_R,CL_R,PB_R,non-primary,B,31.75,1.245,0,0.7127,0.0094,non-primary
+MEMBER,PB_L-PM_L,PB_L,PM_L,non-primary,B,31.75,1.245,0,0.6714,0.0000,non-primary
+MEMBER,PB_R-PM_R,PB_R,PM_R,non-primary,B,31.75,1.245,0,0.6124,0.0000,non-primary
+MEMBER,PB_L-DLa,PB_L,DLa,non-primary,B,31.75,1.245,0,0.4478,0.0008,non-primary
+MEMBER,DLa-DLb,DLa,DLb,non-primary,C,25.4,1.245,0,0.5347,0.0011,non-primary
+MEMBER,DLb-PB_R,DLb,PB_R,non-primary,C,25.4,1.245,0,0.4818,0.0016,non-primary
+MEMBER,PM_L-DHa,PM_L,DHa,non-primary,C,25.4,1.245,0,0.6779,0.0111,non-primary
+MEMBER,DHa-DHb,DHa,DHb,non-primary,C,25.4,1.245,0,0.6097,0.0080,non-primary
+MEMBER,DHb-PM_R,DHb,PM_R,non-primary,B,31.75,1.245,0,0.5356,0.0027,non-primary
+MEMBER,DLa-DHa,DLa,DHa,non-primary,B,31.75,1.245,0,0.2288,0.0129,non-primary
+MEMBER,DLb-DHb,DLb,DHb,non-primary,B,31.75,1.245,0,0.2095,0.0102,non-primary
+MEMBER,BT_L-BX,BT_L,BX,stiffness,N,19.05,0.889,1,0.5085,0.0979,stiffness
+MEMBER,BT_R-BX,BT_R,BX,stiffness,N,19.05,0.889,1,0.5126,0.0980,stiffness
+MEMBER,BX-PU_R,BX,PU_R,stiffness,A,31.75,2.108,1,0.4955,0.0093,"stiffness; r6.3d: wall 2.108 for the F05C rocker ears (plain 3 mm ears, host wall 0.38 / 0.89)"
+MEMBER,BX-PU_L,BX,PU_L,stiffness,A,31.75,2.108,1,0.4927,0.0094,"stiffness; r6.3d: wall 2.108 for the F05C rocker ears (plain 3 mm ears, host wall 0.38 / 0.89)"
+MEMBER,PL_L-PX,PL_L,PX,stiffness,C,25.4,1.245,1,0.8555,0.0000,stiffness
+MEMBER,PL_R-PX,PL_R,PX,stiffness,C,25.4,1.245,1,0.8482,0.0000,stiffness
+MEMBER,PX-F1_R,PX,F1_R,stiffness,C,25.4,1.245,1,0.7167,0.0000,stiffness
+MEMBER,PX-F1_L,PX,F1_L,stiffness,C,25.4,1.245,1,0.7189,0.0000,stiffness
+MEMBER,F1_L-F1_R,F1_L,F1_R,strength,N,19.05,0.889,1,0.6909,0.2385,strength
+MEMBER,F7_L-HX,F7_L,HX,strength,N,19.05,0.889,1,0.6137,0.0396,strength
+MEMBER,F7_R-HX,F7_R,HX,strength,N,19.05,0.889,1,0.6002,0.0384,strength
+MEMBER,HX-F1_R,HX,F1_R,strength,N,19.05,0.889,1,0.4879,0.0409,strength
+MEMBER,HX-F1_L,HX,F1_L,strength,N,19.05,0.889,1,0.4831,0.0398,strength
+MEMBER,M8_L-EB_TAB_STUB,M8_L,EB_TAB_STUB,mount,B,31.75,1.245,1,0.4057,,"mount stub to the FT-L tab face (r6.3c: ends on the tab, not at the boss node EB)"
+MEMBER,RK_L-RS_L,RK_L,RS_L,FBHS,C,25.4,1.245,1,0.2827,0.0075,rack stub to the clamp (front bulkhead support system: T 2.8.9)
+MEMBER,RS_R-RK_R,RS_R,RK_R,FBHS,C,25.4,1.245,1,0.2823,0.0075,rack stub to the clamp (front bulkhead support system: T 2.8.9)
+MEMBER,HR_L-HR_R,HR_L,HR_R,mount,C,25.4,1.245,0,0.1503,0.0016,head restraint mount (FS T 5.7.3: 890 N)
+LINK,RACK_HOUSING,RS_L,RS_R,STEERING
+LINK,COL_UPPER,QR_BOSS_FRONT,U1,STEERING
+LINK,COL_1,U1,U2,STEERING
+LINK,COL_2,U2,U3,STEERING
+LINK,COL_LOWER,U3,PINION_BOSS_TOP,STEERING
+TAB,FLFAI_L,PL_L,-0.06809,-0.02162,0.9974,RODEND,FLBJO_L,1.451e+04
+TAB,FLFAI_R,PL_R,-0.06809,0.02162,0.9974,RODEND,FLBJO_R,1.451e+04
+TAB,FLRAI_L,F7_L,-0.06809,-0.02162,0.9974,RODEND,FLBJO_L,9637
+TAB,FLRAI_R,F7_R,-0.06809,0.02162,0.9974,RODEND,FLBJO_R,9637
+TAB,FUFAI_L,PU_L,-0.0772,-0.1216,0.9896,RODEND,FUBJO_L,5509
+TAB,FUFAI_R,PU_R,-0.0772,0.1216,0.9896,RODEND,FUBJO_R,5509
+TAB,FURAI_L,F8_L,-0.0772,-0.1216,0.9896,RODEND,FUBJO_L,4137
+TAB,FURAI_R,F8_R,-0.0772,0.1216,0.9896,RODEND,FUBJO_R,4137
+TAB,RLFAI_L,CL_L,0.1219,-0.04935,0.9913,RODEND,RLBJO_L,4277
+TAB,RLFAI_R,CL_R,0.1219,0.04935,0.9913,RODEND,RLBJO_R,4277
+TAB,RLRAI_L,PB_L,0.1219,-0.04935,0.9913,RODEND,RLBJO_L,5992
+TAB,RLRAI_R,PB_R,0.1219,0.04935,0.9913,RODEND,RLBJO_R,5992
+TAB,RUFAI_L,CU_L,-0.1008,-0.1763,0.9792,RODEND,RUBJO_L,1832
+TAB,RUFAI_R,CU_R,-0.1008,0.1763,0.9792,RODEND,RUBJO_R,1832
+TAB,RURAI_L,PM_L,-0.1008,-0.1763,0.9792,RODEND,RUBJO_L,3734
+TAB,RURAI_R,PM_R,-0.1008,0.1763,0.9792,RODEND,RUBJO_R,3734
+TAB,RTLI_L,PB_L,0.9777,0.1784,-0.1106,RODEND,RTLO_L,1640
+TAB,RTLI_R,PB_R,0.9777,-0.1784,-0.1106,RODEND,RTLO_R,1640
+TAB,TRI_L,RS_L,0,1,0,RACK,TRO_L,1226
+TAB,TRI_R,RS_R,0,-1,0,RACK,TRO_R,1226
+TAB,FBCP_L,PU_L,-0.5597,-0.1315,-0.8182,ROCKER,FBCPR_L,4500
+TAB,FBCP_R,PU_R,-0.5597,0.1315,-0.8182,ROCKER,FBCPR_R,4500
+TAB,RBCP_L,PM_L,0.8699,0.2745,-0.4099,ROCKER,RBCPR_L,4732
+TAB,RBCP_R,PM_R,0.8699,-0.2745,-0.4099,ROCKER,RBCPR_R,4732
+TAB,FDCP_L,BX,0.4372,0.0600,0.8974,DAMPER,FBCDA_L,3729
+TAB,FDCP_R,BX,0.4372,-0.0600,0.8974,DAMPER,FBCDA_R,3729
+TAB,RDCP_L,PB_L,0.661,0.7158,-0.2252,DAMPER,RBCDA_L,3315
+TAB,RDCP_R,PB_R,0.661,-0.7158,-0.2252,DAMPER,RBCDA_R,3315
+TAB,RWCLEVIS_L,PM_L,0,1,0,CLEVIS,RWC1_L,4567
+TAB,RWCLEVIS_R,PM_R,0,-1,0,CLEVIS,RWC1_R,4567
+TAB,FWARM_L,BB_L,0,1,0,CLEVIS,FWA_L,750
+TAB,FWARM_R,BB_R,0,-1,0,CLEVIS,FWA_R,750
+POINT,RACK_CLAMP_L,MOUNT,-125.9700,69.5500,308.0700,rack clamp centre on the housing D28.44 band |Y| 64.8-74.3 (vendor solid); the clamp hangs 4.8-14.3 mm outboard of the RS stub end; not an FE node
+POINT,RACK_CLAMP_R,MOUNT,-125.9700,-69.5500,308.0700,rack clamp centre on the housing D28.44 band |Y| 64.8-74.3 (vendor solid); the clamp hangs 4.8-14.3 mm outboard of the RS stub end; not an FE node
+META,r6p3e_steering,"TRI on the clevis pins (Y +-144.75); U3 / pinion X -143.97; rack clamps on the |Y| 64.8-74.3 band (the r6p3b_changes text ""|Y| 50-70"" is superseded); inner tie-rod rod end 1/4 in (Aurora AM-4T, 16 deg, 23.4 kN static radial); bump steer -0.68 deg at +30 mm unchanged within 0.004 deg; MRSolve re-check of TRI recommended"
+POINT,EB_TAB_STRUT,MOUNT,1211.2000,195.3000,351.0000,"strut ME_L-EB landing centre on the outboard face of FT-L 12 mm ((u, v) = (3.6, -26.8) from the bolt); engine gap 30.8 mm; the FE keeps the link to the boss"
+POINT,EA_TAB_STUB,MOUNT,1178.3000,-197.7000,409.4000,"stub M8_R-EA landing centre on the outboard face of FT-R 12 mm ((u, v) = (-22.0, 38.1)); engine gap 12.2 mm; the FE keeps the link to the boss"
+POINT,EA_TAB_STRUT,MOUNT,1206.8000,-197.7000,345.1000,"strut ME_R-EA landing centre on the outboard face of FT-R 12 mm ((u, v) = (6.5, -26.2)); engine gap 28.5 mm; the FE keeps the link to the boss"
+MEMBER,ME_L-EB_TAB_STRUT,ME_L,EB_TAB_STRUT,mount,C,25.4,1.245,1,0.4149,,ends on the FT tab face beside the bolt (r6.3e proposal); FE link to the boss unchanged
+MEMBER,ME_R-EA_TAB_STRUT,ME_R,EA_TAB_STRUT,mount,C,25.4,1.245,1,0.42,,ends on the FT tab face beside the bolt (r6.3e proposal); FE link to the boss unchanged
+MEMBER,M8_R-EA_TAB_STUB,M8_R,EA_TAB_STUB,mount,B,31.75,1.245,1,0.3708,,ends on the FT tab face beside the bolt (r6.3e proposal); FE link to the boss unchanged
+MEMBER,DLa-DHb,DLa,DHb,non-primary,C,25.4,1.245,1,0.1880,0.0215,"rear-plane diagonal for T 7.3.1 (lowest triangulated member behind the sump = DLa-DLb, bottom Z 56); 395.7 mm, 0.29 kg; r6.3e FE U 0.188"
+GUSSET,F7_L,F7_L-F8_L,PL_L-F7_L,80,1.6
+GUSSET,F8_L,F7_L-F8_L,F8_L-M8_L,80,1.6
+GUSSET,F7_R,F7_R-F8_R,PL_R-F7_R,80,1.6
+GUSSET,F8_R,F7_R-F8_R,F8_R-M8_R,80,1.6
+GUSSET,F1_L,F1_L-FL1_L,HX-F1_L,80,1.6
+GUSSET,F1_R,F1_R-FL1_R,HX-F1_R,80,1.6
+GUSSET,PL_L,PL_L-PU_L,BB_L-PL_L,80,1.6
+GUSSET,PU_L,PL_L-PU_L,BX-PU_L,80,1.6
+GUSSET,PL_R,PL_R-PU_R,BB_R-PL_R,80,1.6
+GUSSET,PU_R,PL_R-PU_R,BX-PU_R,80,1.6
+GUSSET,CL_R,CL_R-CU_R,M1_R-CL_R,80,1.6
+GUSSET,PM_L,CU_L-PM_L,PM_L-DHa,80,1.6
+GUSSET,CL_L,CL_L-PB_L,CL_L-CU_L,80,1.6
+GUSSET,PB_L,CL_L-PB_L,PB_L-PM_L,80,1.6
+GUSSET,CL_R,CL_R-PB_R,CL_R-CU_R,80,1.6
+GUSSET,PB_R,CL_R-PB_R,PB_R-PM_R,80,1.6
+GUSSET,PM_L,PB_L-PM_L,CU_L-PM_L,80,1.6
+GUSSET,PM_R,PB_R-PM_R,CU_R-PM_R,80,1.6
+GUSSET,PB_R,DLb-PB_R,CL_R-PB_R,80,1.6
+GUSSET,PM_R,DHb-PM_R,CU_R-PM_R,80,1.6
+GUSSET,PL_L,PL_L-PX,PL_L-PU_L,80,1.6
+GUSSET,PX,PL_L-PX,PX-F1_L,80,1.6
+GUSSET,PL_R,PL_R-PX,PL_R-PU_R,80,1.6
+GUSSET,PX,PL_R-PX,PX-F1_R,80,1.6

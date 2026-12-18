@@ -1,0 +1,94 @@
+{
+ "r1": {
+  "exit": [
+   1469.0,
+   12.7,
+   656.0
+  ],
+  "jet_dir": [
+   0.502,
+   -0.0,
+   -0.865
+  ],
+  "runners": [
+   {
+    "runner": 1,
+    "y": 123.0,
+    "min_gap_diffuser_to_bellmouth": 70.68976806660864,
+    "exit_to_mouth": 127.55853303667644,
+    "jet_axis_to_mouth": 118.42635311495883,
+    "mouth_along_jet": -47.39597280740165
+   },
+   {
+    "runner": 2,
+    "y": 48.0,
+    "min_gap_diffuser_to_bellmouth": 20.972874351221822,
+    "exit_to_mouth": 73.17228773944267,
+    "jet_axis_to_mouth": 55.777012589650084,
+    "mouth_along_jet": -47.36146703384311
+   },
+   {
+    "runner": 3,
+    "y": -25.0,
+    "min_gap_diffuser_to_bellmouth": 21.199647737220957,
+    "exit_to_mouth": 74.37948588002772,
+    "jet_axis_to_mouth": 57.37926071862812,
+    "mouth_along_jet": -47.327881414246136
+   },
+   {
+    "runner": 4,
+    "y": -100.0,
+    "min_gap_diffuser_to_bellmouth": 71.56363471528255,
+    "exit_to_mouth": 129.67386884924872,
+    "jet_axis_to_mouth": 120.74207585941603,
+    "mouth_along_jet": -47.29337564068759
+   }
+  ]
+ },
+ "r2": {
+  "exit": [
+   1524.4,
+   10.4,
+   635.4
+  ],
+  "jet_dir": [
+   0.575,
+   0.0,
+   -0.818
+  ],
+  "runners": [
+   {
+    "runner": 1,
+    "y": 123.0,
+    "min_gap_diffuser_to_bellmouth": 90.67501848389932,
+    "exit_to_mouth": 166.86695510691789,
+    "jet_axis_to_mouth": 133.9089314802703,
+    "mouth_along_jet": -99.56394315446941
+   },
+   {
+    "runner": 2,
+    "y": 48.0,
+    "min_gap_diffuser_to_bellmouth": 54.222400858915115,
+    "exit_to_mouth": 128.74868370594692,
+    "jet_axis_to_mouth": 81.61518401771282,
+    "mouth_along_jet": -99.5750234434762
+   },
+   {
+    "runner": 3,
+    "y": -25.0,
+    "min_gap_diffuser_to_bellmouth": 54.22091278689945,
+    "exit_to_mouth": 128.11071746497575,
+    "jet_axis_to_mouth": 80.5917038098209,
+    "mouth_along_jet": -99.58580825810947
+   },
+   {
+    "runner": 4,
+    "y": -100.0,
+    "min_gap_diffuser_to_bellmouth": 90.69768467945124,
+    "exit_to_mouth": 165.36020917606103,
+    "jet_axis_to_mouth": 132.0017369979803,
+    "mouth_along_jet": -99.59688854711625
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+CLR CP-L plate    Y    75.9..   83.9:    1.1   15.9   26.9   23.9   34.4  141.8
+CLR CP-R plate    Y  -126.0.. -118.0:   12.0   35.1  228.8  225.8   34.3  140.8
+CLR ECC-L flange  Y    83.9..   88.9:   46.0   10.9   21.9   68.6   21.9  133.9
+CLR ECC-R flange  Y  -131.0.. -126.0:   73.5   30.1  236.8  244.2   21.9  132.9
+CLR spacer R upper engine 17.9 mm                                              
+CLR spacer R lower engine 3.5 mm                                               
+CLR spacer L lower engine 4.2 mm                                               
+outline 1: 406 -> 60 vertices, area ratio 0.9966                               
+outline 2: 39 -> 24 vertices, area ratio 0.9965                                
+outline 3: 39 -> 24 vertices, area ratio 0.9964                                
+CSV rows 233                                                                   
+plate area 28615 mm2, mass (D14 engine holes) 0.634 kg
+engine points inside the outline, 76.5 < Y < 130: 0
+nearest engine point to the EL axis in the plate/bolt-head Y band (74..100): r = 18.2 mm
+
+[mrq p014: 36.1 s, finished 19-Nov-2026 11:45:14]

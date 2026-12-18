@@ -1,0 +1,17 @@
+r62.name: char
+r62.Ms: struct {nodes members tubes topology loads views plates hosts pick info foot family bay allNodes centreNames rackX}
+r62.Me: struct {nodes members tubes topology loads views plates hosts pick info foot family bay allNodes centreNames rackX}
+r62.o: struct {fail nGusset gusset_kg tube_kg plate_m worst Q passes}
+r62.R: struct {plateAeq K massTube massPlate mass zeroModes warn split members nMembers massByTube topology info views viewFree pickupTest F}
+r62.Rn: struct {plateAeq K massTube massPlate mass zeroModes warn split members nMembers massByTube topology info views viewFree pickupTest F}
+r62.I: struct {S12 v S B hpR hpF cloud ie src rearKO}
+r62.car: struct {meta model geometry mass setup tires aero powertrain brakes steering chassis design structure ref sim driver}
+r62.hot: double [1 1] 28
+r62.tubeKg: double [1 1] 29.238
+r62.gq: logical
+Ms members 81, Me members 60; Me classes FBHS bracing bracing-support bulkhead hoop impact mount non-primary stiffness strength
+Me = Ms without classes: engine plate (66 members)
+torsion: K 922.7 / 830.7; T1 fields reactionMax K Kpair members split energyCheck mass massByTube zeroModes u f bc n; r62.R fields plateAeq K massTube massPlate mass zeroModes warn split members nMembers massByTube topology info views viewFree pickupTest F
+saved r6p3b_final.mat: tubeKg 29.992, hot 24, frame mass (tubeKg + 0.08 hot) 31.912 kg vs r6.2 31.478 kg (+0.433); K 922.7 vs r6.2 777.2
+
+[mrq e031: 2.3 s, finished 20-Nov-2026 13:33:41]

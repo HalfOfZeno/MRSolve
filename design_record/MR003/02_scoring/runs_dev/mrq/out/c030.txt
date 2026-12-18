@@ -1,0 +1,6 @@
+launch mass 0, mex 0
+C:\Users\yoges\Documents\FSAE_SimSuite\structure\bfe\bfeStrengthScreen.m
+cad: MR005_build_car_F.bas, MR005_weldment_F.bas, bfeExportSkeleton.m, chassisNodes.m, cornerDrawing.m, exportDrawings.m, exportFrameVariables.m, exportSkeletonCSV.m, frameTabCheck.m, hardpointRows.m, hardpointsFromXlsx.m, hardpointsToXlsx.m, mr002f_cope_test.m, mr002f_trim_runner.m, teamVariableMap.m
+capsule files: MR003_ie_capsules_revE.csv, MR003_ie_capsules_revF.csv
+
+[mrq c030: 7.5 s, finished 19-Nov-2026 11:04:55]

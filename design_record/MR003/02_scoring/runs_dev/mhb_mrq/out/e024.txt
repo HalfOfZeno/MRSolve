@@ -1,0 +1,13 @@
+RB score: capped {"total":575,"perEvent":[75,75,99.999999999999972,325],"Pmax":[75,75,100,325],"efficiency":null,"efficiencyNote":"EFmin not supplied (opts.efficiencyFile): Efficiency (D 9.4) is not scored.","totalWithEfficiency":null} | uncapped {"total":605.76062728845955,"perEvent":[75.411776433006352,98.222717393274067,104.82312539722466,327.3030080649545],"efficiency":null} | stretch {"name":"FSG 2026 EV-class winners (FSG26_EV_Tmin.csv, reference-car transfer): stretch benchmark","Tmin":[3.369,4.678,null,null],"Pmax":[50,50,100,250],"pointsUncapped":{"total":413.5018933382463,"perEvent":[33.463264792752796,44.453616758421347,97.772475525661292,237.81253626141088]},"pointsCapped":{"total":413.5018933382463,"perEvent":[33.463264792752796,44.453616758421347,97.772475525661292,237.81253626141088]}}
+accel lap_time 3.8233 vs timesRaw 3.8233; skidpad 4.7766 vs 4.7766
+ft.accel fields: s kappa closed length ds x y heading timing_start_s
+ft.skidpad fields: s kappa closed length ds x y heading closure_heading_error_deg closure_gap_m
+autocross: class cell size [1 9]
+  autocross: 1226 rows, columns s V rpm gear ax long_g lat_g dt t throttle brake Fz_FL Fz_FR Fz_RL Fz_RR Fz_front Fz_rear
+endurance: class cell size [1 11]
+  endurance: 1222 rows, columns s V rpm gear ax long_g lat_g dt t throttle brake Fz_FL Fz_FR Fz_RL Fz_RR Fz_front Fz_rear
+accel track xy fields: x y
+skidpad track xy fields: x y
+OneDrive MR003_lap: 23 CSVs
+
+[mrq e024: 4.5 s, finished 20-Nov-2026 13:26:43]

@@ -1,0 +1,29 @@
+skirt bound factors [A]: FW ClA x 0.9584, FW CdA x 0.9461 (lo); midpoint x 0.9792 / x 0.9731
+d2noskirt  static ClA CdA CoP [7.7786 2.0882 0.4273] | [572.417 602.259 410.984] | vs skirt car [-0.012 -2.23 -1.738] (125 s)
+d2         static ClA CdA CoP [7.8344 2.1111 0.4339] | [572.537 604.06 412.415] | vs skirt car [0.107 -0.429 -0.307] (135 s)
+car (d1) [571.069 594.342 404.828] | d2 hi (skirt, old line) [572.43 604.489 412.722] | d2 MID (= car d2) [572.537 604.06 412.415] | d2 lo (no skirt) [572.417 602.259 410.984]
+times d2 mid [3.878 4.767 69.148 66.881] | per event capped [72.537 75 100 325]
+
+d2 loads: dClA front +0.761 rear -0.230 m2 over (d1), vTop 36.6 m/s, added per-wheel front +301 N rear -91 N (every ggv case, conservative)
+point | X | CAD Z | true static Z | dynamic min
+FW r4 main low point (|Y|<223.5) | -831.7 | 65.0 | 80.4 | 18.8
+FW skirt LE (X -941) +8 | -941.0 | 57.0 | 73.1 | 8.4
+FW skirt mid (X -642.5) +8 | -642.5 | 51.8 | 65.9 | 9.8
+FW skirt TE (X -344) +8 | -344.0 | 46.6 | 58.8 | 11.1
+floor front | -101.5 | 34.3 | 45.0 | 2.6
+skid blocks | 400.0 | 32.0 | 39.4 | 2.8
+floor rear fences | 1400.0 | 44.0 | 45.0 | 8.6
+frame DLa-DLb | 1500.0 | 52.8 | 53.1 | 16.8
+sump plate | 1316.0 | 70.5 | 72.0 | 35.7
+
+d2noskirt loads: dClA front +0.686 rear -0.211 m2 over (d1), vTop 36.7 m/s, added per-wheel front +273 N rear -84 N (every ggv case, conservative)
+point | X | CAD Z | true static Z | dynamic min
+FW r4 main low point (|Y|<223.5) | -831.7 | 65.0 | 80.4 | 19.4
+FW skirt LE (X -941) +8 | -941.0 | 57.0 | 73.1 | 9.0
+FW skirt mid (X -642.5) +8 | -642.5 | 51.8 | 65.9 | 10.3
+FW skirt TE (X -344) +8 | -344.0 | 46.6 | 58.8 | 11.5
+floor front | -101.5 | 34.3 | 45.0 | 2.9
+skid blocks | 400.0 | 32.0 | 39.4 | 3.0
+floor rear fences | 1400.0 | 44.0 | 45.0 | 8.6
+frame DLa-DLb | 1500.0 | 52.8 | 53.1 | 16.8
+sump plate | 1316.0 | 70.5 | 72.0 | 35.6

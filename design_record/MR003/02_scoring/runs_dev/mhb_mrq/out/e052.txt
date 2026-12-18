@@ -1,0 +1,5 @@
+copied C:\MR003_CAD\MR003_F05C_rocker_bracket_rh.step
+copied C:\MR003_CAD\MR003_F05C_rocker_bracket.step
+copied C:\MR003_CAD\MR003_F05C_tab_changes.csv
+
+[mrq e052: 0.1 s, finished 20-Nov-2026 19:29:54]

@@ -1,0 +1,54 @@
+
+FLFAI t 3 M8 e/D 2.0 w 32 | start [0.38 0.66 1.63 0.77 2.17 2.00] host 5.22 | final [0.38 0.66 0.62 0.43 0.52 0.53] host 3.36 rod end 1.17 | thrust 854 N = 6 % (r6.2 6823 N = 47 %) | governing host PL-F1 (plate -1) longitudinal, radial stand-off 15.0 (window 0), 0.0 mm from node PL | tear-out 1.63 / net 0.77 -> e/D 2.0; weld 1.36 / root 1.28 -> foot 40; host wall 4.10 -> foot 50; host wall 3.68 -> foot 60; 
+   plate +1: BT-PL  25.4x1.2446 longitudinal (45 deg) lever 16.4 foot 60 | 0.38 0.66 0.62 0.43 0.49 0.48 host 3.31 | Pn 6433 Ps 3335 Pa 427 | on tubes over the foot 100 % (host 33 %) | 305: 1.95; foot 100: 2.52; RHS pair: 2.00 | map: PL-F8 -30..-2; BT-PL -1..18; BB-PL 19..30; 
+   plate -1: PL-F1  25.4x1.2446 longitudinal (71 deg) lever 18.4 foot 60 | 0.38 0.66 0.62 0.43 0.52 0.53 host 3.36 | Pn 6433 Ps 3335 Pa 427 | on tubes over the foot 100 % (host 52 %) | 305: 1.98; foot 100: 2.55; RHS pair: 2.03 | map: PL-F1 -30..1; BB-PL 2..30; 
+
+FLRAI t 4 M8 e/D 2.0 w 32 | start [0.25 0.44 1.08 0.51 1.51 1.46] host 1.49 | final [0.25 0.33 0.31 0.21 0.77 0.73] host 1.02 rod end 0.78 | thrust 821 N = 9 % (r6.2 4102 N = 43 %) | governing host F1-F7 (plate -1) transverse, radial stand-off 18.0 (window 1), 0.0 mm from node F7 | tear-out 1.08 / net 0.51 -> e/D 2.0; weld 1.04 / root 1.04 -> t 4; 
+   plate +1: F7-F8  30x2 transverse   ( 4 deg) lever 17.8 foot 30 | 0.25 0.33 0.31 0.21 0.76 0.71 host 1.01 | Pn 4191 Ps 2343 Pa 410 | on tubes over the foot 100 % (host 94 %) | 305: 0.59; foot 30: 1.01; RHS pair: 0.83 | map: - -30..-16; F7-F8 -15..13; PL-F7 14..30; 
+   plate -1: F1-F7  30x2 transverse   ( 4 deg) lever 18.3 foot 30 | 0.25 0.33 0.31 0.21 0.77 0.73 host 1.02 | Pn 4191 Ps 2343 Pa 410 | on tubes over the foot 97 % (host 97 %) | 305: 0.60; foot 30: 1.02; RHS pair: 0.84 | map: - -30..-15; F1-F7 -14..15; - 16..30; 
+
+FUFAI t 4 M8 e/D 1.5 w 24 | start [0.14 0.25 0.62 0.29 1.33 1.30] host 3.71 | final [0.14 0.19 0.46 0.22 0.99 0.92] host 2.98 rod end 0.44 | thrust 568 N = 10 % (r6.2 2709 N = 49 %) | governing host PL-PU (plate -1) transverse, radial stand-off 18.2 (window 1), 0.0 mm from node PU | weld 1.33 / root 1.30 -> t 4; host wall 3.73 -> foot 30; host wall 3.30 -> foot 40; host wall 2.98 -> foot 50; host wall 2.98 -> foot 60; 
+   plate +1: PU-RK  19.05x0.889 longitudinal (85 deg) lever 19.8 foot 60 | 0.14 0.19 0.46 0.22 0.16 0.17 host 2.23 | Pn 2409 Ps 1308 Pa 284 | on tubes over the foot 90 % (host 52 %) | 305: 1.32; foot 100: 1.88; RHS pair: 0.93 | map: PU-RK -30..1; - 2..7; BX-PU 8..30; 
+   plate -1: PL-PU  19.05x0.889 transverse   (12 deg) lever 19.6 foot 19.05 | 0.14 0.19 0.46 0.22 0.99 0.92 host 2.98 | Pn 2409 Ps 1308 Pa 284 | on tubes over the foot 89 % (host 89 %) | 305: 1.76; foot 19.05: 2.98; RHS pair: 1.76 | map: - -30..-8; PL-PU -7..11; - 12..30; 
+
+FURAI t 3 M8 e/D 1.5 w 24 | start [0.11 0.19 0.46 0.22 0.79 0.84] host 0.76 | final [0.11 0.19 0.46 0.22 0.79 0.84] host 0.76 rod end 0.33 | thrust 503 N = 12 % (r6.2 1898 N = 46 %) | governing host F7-F8 (plate -1) transverse, radial stand-off 20.4 (window 1), 29.6 mm from node F8 | 
+   plate +1: F7-F8  30x2 transverse   ( 8 deg) lever 19.5 foot 24 | 0.11 0.19 0.46 0.22 0.73 0.75 host 0.70 | Pn 1743 Ps 1085 Pa 251 | on tubes over the foot 100 % (host 100 %) | 305: 0.42; foot 24: 0.70; RHS pair: 0.47 | map: F8-M1 -30..-24; - -23..-16; F7-F8 -15..14; - 15..20; PL-F8 21..30; 
+   plate -1: F7-F8  30x2 transverse   ( 8 deg) lever 21.7 foot 24 | 0.11 0.19 0.46 0.22 0.79 0.84 host 0.76 | Pn 1743 Ps 1085 Pa 251 | on tubes over the foot 100 % (host 100 %) | 305: 0.45; foot 24: 0.76; RHS pair: 0.49 | map: - -30..-15; F7-F8 -14..15; - 16..30; 
+
+RLFAI t 3 M8 e/D 1.5 w 24 | start [0.11 0.19 0.48 0.23 0.54 0.54] host 1.52 | final [0.11 0.19 0.48 0.23 0.14 0.17] host 1.03 rod end 0.35 | thrust 674 N = 16 % (r6.2 1034 N = 24 %) | governing host CL-PB (plate -1) longitudinal, radial stand-off 20.3 (window 1), 0.0 mm from node CL | host wall 1.52 -> foot 30; host wall 1.39 -> foot 40; host wall 1.24 -> foot 50; host wall 1.12 -> foot 60; 
+   plate +1: CL-PB  25.4x1.2446 longitudinal (90 deg) lever 22.3 foot 60 | 0.11 0.19 0.48 0.23 0.13 0.14 host 1.02 | Pn 2073 Ps 517 Pa 337 | on tubes over the foot 77 % (host 41 %) | 305: 0.60; foot 70: 0.95; RHS pair: 0.62 | map: CL-PB -30..-6; CL-CU -5..16; - 17..30; 
+   plate -1: CL-PB  25.4x1.2446 longitudinal (90 deg) lever 25.3 foot 60 | 0.11 0.19 0.48 0.23 0.14 0.17 host 1.03 | Pn 2073 Ps 517 Pa 337 | on tubes over the foot 100 % (host 43 %) | 305: 0.61; foot 70: 0.96; RHS pair: 0.62 | map: CL-PB -30..-5; M1-CL -4..30; 
+
+RLRAI t 3 M8 e/D 1.5 w 24 | start [0.16 0.27 0.67 0.32 1.30 1.11] host 2.48 | final [0.16 0.27 0.67 0.32 0.59 0.51] host 1.43 rod end 0.48 | thrust 795 N = 13 % (r6.2 3448 N = 58 %) | governing host CL-PB (plate -1) longitudinal, radial stand-off 20.3 (window 1), 0.0 mm from node PB | weld 1.30 / root 1.11 -> foot 30; host wall 2.16 -> foot 31.75; host wall 2.09 -> foot 40; host wall 1.82 -> foot 50; host wall 1.60 -> foot 60; 
+   plate +1: PB-PM  31.75x1.2446 transverse   ( 4 deg) lever 16.7 foot 31.75 | 0.16 0.27 0.67 0.32 0.59 0.51 host 0.96 | Pn 2450 Ps 1724 Pa 397 | on tubes over the foot 100 % (host 87 %) | 305: 0.57; foot 31.75: 0.96; RHS pair: 1.60 | map: - -30..-17; PB-PM -16..11; CL-PB 12..30; 
+   plate -1: CL-PB  25.4x1.2446 longitudinal (90 deg) lever 25.3 foot 60 | 0.16 0.27 0.67 0.32 0.27 0.29 host 1.43 | Pn 2450 Ps 1724 Pa 397 | on tubes over the foot 74 % (host 51 %) | 305: 0.85; foot 100: 1.04; RHS pair: 0.87 | map: - -30..-24; PB-DLa -23..-10; - -9..-1; CL-PB 0..30; 
+
+RUFAI t 3 M8 e/D 1.5 w 24 | start [0.05 0.08 0.21 0.10 0.37 0.46] host 0.73 | final [0.05 0.08 0.21 0.10 0.37 0.46] host 0.73 rod end 0.15 | thrust 283 N = 15 % (r6.2 794 N = 43 %) | governing host CU-PM (plate +1) longitudinal, radial stand-off 26.2 (window 0), 0.0 mm from node CU | 
+   plate +1: CU-PM  25.4x1.2446 longitudinal (90 deg) lever 25.7 foot 24 | 0.05 0.08 0.21 0.10 0.34 0.42 host 0.73 | Pn 825 Ps 397 Pa 142 | on tubes over the foot 100 % (host 32 %) | 305: 0.43; foot 70: 0.41; RHS pair: 0.44 | map: CU-PM -30..-5; CT-CU -4..-2; M8-CU -1..30; 
+   plate -1: CL-CU  25.4x1.2446 transverse   (12 deg) lever 28.2 foot 24 | 0.05 0.08 0.21 0.10 0.37 0.46 host 0.58 | Pn 825 Ps 397 Pa 142 | on tubes over the foot 100 % (host 56 %) | 305: 0.34; foot 24: 0.58; RHS pair: 0.45 | map: - -30..-15; CL-CU -14..1; M1-CU 2..30; 
+
+RURAI t 3 M8 e/D 1.5 w 24 | start [0.10 0.17 0.42 0.20 0.96 0.87] host 1.57 | final [0.10 0.17 0.42 0.20 0.58 0.54] host 0.93 rod end 0.30 | thrust 243 N = 7 % (r6.2 2665 N = 71 %) | governing host PB-PM (plate -1) transverse, radial stand-off 23.0 (window 1), 0.0 mm from node PM | host wall 1.57 -> foot 30; host wall 1.04 -> foot 31.75; 
+   plate +1: PM-PT  31.75x1.2446 transverse   (12 deg) lever 21.8 foot 31.75 | 0.10 0.17 0.42 0.20 0.51 0.47 host 0.83 | Pn 1305 Ps 1332 Pa 122 | on tubes over the foot 100 % (host 81 %) | 305: 0.49; foot 31.75: 0.83; RHS pair: 1.06 | map: - -30..-17; PM-PT -16..9; CU-PM 10..30; 
+   plate -1: PB-PM  31.75x1.2446 transverse   (19 deg) lever 25.3 foot 31.75 | 0.10 0.17 0.42 0.20 0.58 0.54 host 0.93 | Pn 1305 Ps 1332 Pa 122 | on tubes over the foot 90 % (host 90 %) | 305: 0.55; foot 31.75: 0.93; RHS pair: 1.13 | map: - -30..-13; PB-PM -12..20; - 21..30; 
+
+tabs.csv 28 x 42 (r6.2 28 x 42); same header 1; same pickup / side order 1; rows 17-28 identical to r6.2: 0; x y z unchanged on all rows: 1
+skeleton: 28 TAB rows, 16 re-oriented; lines changed against the r6.2 skeleton: 17
+    "TAB,FLFAI_L,PL_L,-0.06809,-0.02162,0.9974,RODEND,FLBJO_L,1.451e+04"
+    "TAB,FLFAI_R,PL_R,-0.06809,0.02162,0.9974,RODEND,FLBJO_R,1.451e+04"
+    "TAB,FLRAI_L,F7_L,-0.06809,-0.02162,0.9974,RODEND,FLBJO_L,9637"
+    "TAB,FLRAI_R,F7_R,-0.06809,0.02162,0.9974,RODEND,FLBJO_R,9637"
+    "TAB,FUFAI_L,PU_L,-0.0772,-0.1216,0.9896,RODEND,FUBJO_L,5509"
+    "TAB,FUFAI_R,PU_R,-0.0772,0.1216,0.9896,RODEND,FUBJO_R,5509"
+    "TAB,FURAI_L,F8_L,-0.0772,-0.1216,0.9896,RODEND,FUBJO_L,4137"
+    "TAB,FURAI_R,F8_R,-0.0772,0.1216,0.9896,RODEND,FUBJO_R,4137"
+    "TAB,RLFAI_L,CL_L,0.1219,-0.04935,0.9913,RODEND,RLBJO_L,4277"
+    "TAB,RLFAI_R,CL_R,0.1219,0.04935,0.9913,RODEND,RLBJO_R,4277"
+    "TAB,RLRAI_L,PB_L,0.1219,-0.04935,0.9913,RODEND,RLBJO_L,5992"
+    "TAB,RLRAI_R,PB_R,0.1219,0.04935,0.9913,RODEND,RLBJO_R,5992"
+    "TAB,RUFAI_L,CU_L,-0.1008,-0.1763,0.9792,RODEND,RUBJO_L,1832"
+    "TAB,RUFAI_R,CU_R,-0.1008,0.1763,0.9792,RODEND,RUBJO_R,1832"
+    "TAB,RURAI_L,PM_L,-0.1008,-0.1763,0.9792,RODEND,RUBJO_L,3734"
+    "TAB,RURAI_R,PM_R,-0.1008,0.1763,0.9792,RODEND,RUBJO_R,3734"
+
+
+[mrq v003: 6.7 s, finished 20-Nov-2026 08:54:56]

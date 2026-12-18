@@ -1,0 +1,1 @@
+cd('C:\Users\yoges\Documents\FSAE_SimSuite'); setup; addpath('C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash3\code', '-begin'); app = MRSolve([], '20261122T103417_9374b9');

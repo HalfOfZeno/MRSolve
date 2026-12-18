@@ -1,0 +1,3 @@
+ko fields: cloud, ie, rearKO; ie(19) INT plenum hull (6.0 L net; runners 200-230) P [9385 3] -> rev G [9385 3]
+bfeR3Solve with clearances: 3 s; fields plateAeq, K, massTube, massPlate, mass, zeroModes, warn, split, members, nMembers, massByTube, topology, info, views, viewFree, pickupTest, clear, rearMinMargin, engineMinMargin, ieMinMargin, filterName, filterMargin, filterMember, F
+done

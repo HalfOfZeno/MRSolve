@@ -1,0 +1,305 @@
+{
+ "worst": {
+  "case": "Max lateral (lap sim peak, left turn)",
+  "side": "R",
+  "factor": 1.5,
+  "E1_raw": 6171.185404650927,
+  "E2_raw": 580.4627464882997,
+  "E1_des": 9256.778106976391,
+  "E2_des": 870.6941197324495,
+  "offset_mm": 21.35918931086287
+ },
+ "worst_ear2": {
+  "case": "Max lateral (lap sim peak, left turn)",
+  "side": "R",
+  "factor": 1.5,
+  "E1_raw": 6171.185404650927,
+  "E2_raw": 580.4627464882997,
+  "E1_des": 9256.778106976391,
+  "E2_des": 870.6941197324495,
+  "offset_mm": 21.35918931086287
+ },
+ "U1_2mm": 2.3957743056003915,
+ "rows": [
+  {
+   "case": "Max lateral (lap sim peak, left turn)",
+   "side": "L",
+   "factor": 1.5,
+   "E1_raw": 2541.18203615573,
+   "E2_raw": 239.02401359097124,
+   "E1_des": 3811.7730542335953,
+   "E2_des": 358.53602038645687,
+   "offset_mm": 21.359189310862867
+  },
+  {
+   "case": "Max lateral (lap sim peak, left turn)",
+   "side": "R",
+   "factor": 1.5,
+   "E1_raw": 6171.185404650927,
+   "E2_raw": 580.4627464882997,
+   "E1_des": 9256.778106976391,
+   "E2_des": 870.6941197324495,
+   "offset_mm": 21.35918931086287
+  },
+  {
+   "case": "Max lateral (lap sim peak, right turn)",
+   "side": "L",
+   "factor": 1.5,
+   "E1_raw": 6171.185404650927,
+   "E2_raw": 580.4627464882997,
+   "E1_des": 9256.778106976391,
+   "E2_des": 870.6941197324495,
+   "offset_mm": 21.35918931086287
+  },
+  {
+   "case": "Max lateral (lap sim peak, right turn)",
+   "side": "R",
+   "factor": 1.5,
+   "E1_raw": 2541.18203615573,
+   "E2_raw": 239.02401359097124,
+   "E1_des": 3811.7730542335953,
+   "E2_des": 358.53602038645687,
+   "offset_mm": 21.359189310862867
+  },
+  {
+   "case": "Max braking (lap sim peak)",
+   "side": "L",
+   "factor": 1.5,
+   "E1_raw": 3025.221431347258,
+   "E2_raw": 284.5528412501852,
+   "E1_des": 4537.8321470208875,
+   "E2_des": 426.82926187527784,
+   "offset_mm": 21.359189310862867
+  },
+  {
+   "case": "Max braking (lap sim peak)",
+   "side": "R",
+   "factor": 1.5,
+   "E1_raw": 3025.221431347258,
+   "E2_raw": 284.5528412501852,
+   "E1_des": 4537.8321470208875,
+   "E2_des": 426.82926187527784,
+   "offset_mm": 21.359189310862867
+  },
+  {
+   "case": "Max traction (lap sim peak)",
+   "side": "L",
+   "factor": 1.5,
+   "E1_raw": 3392.718863327239,
+   "E2_raw": 319.1197120711023,
+   "E1_des": 5089.078294990859,
+   "E2_des": 478.67956810665345,
+   "offset_mm": 21.35918931086287
+  },
+  {
+   "case": "Max traction (lap sim peak)",
+   "side": "R",
+   "factor": 1.5,
+   "E1_raw": 3392.718863327239,
+   "E2_raw": 319.1197120711023,
+   "E1_des": 5089.078294990859,
+   "E2_des": 478.67956810665345,
+   "offset_mm": 21.35918931086287
+  },
+  {
+   "case": "Combined braking + lateral (friction ellipse, 45 deg)",
+   "side": "L",
+   "factor": 1.5,
+   "E1_raw": 1744.7743919504285,
+   "E2_raw": 164.11377541674864,
+   "E1_des": 2617.161587925643,
+   "E2_des": 246.17066312512296,
+   "offset_mm": 21.359189310862867
+  },
+  {
+   "case": "Combined braking + lateral (friction ellipse, 45 deg)",
+   "side": "R",
+   "factor": 1.5,
+   "E1_raw": 4955.1051943775665,
+   "E2_raw": 466.07803552606765,
+   "E1_des": 7432.657791566349,
+   "E2_des": 699.1170532891015,
+   "offset_mm": 21.359189310862867
+  },
+  {
+   "case": "Combined braking + lateral (friction ellipse, 45 deg) (right turn)",
+   "side": "L",
+   "factor": 1.5,
+   "E1_raw": 4955.1051943775665,
+   "E2_raw": 466.07803552606765,
+   "E1_des": 7432.657791566349,
+   "E2_des": 699.1170532891015,
+   "offset_mm": 21.359189310862867
+  },
+  {
+   "case": "Combined braking + lateral (friction ellipse, 45 deg) (right turn)",
+   "side": "R",
+   "factor": 1.5,
+   "E1_raw": 1744.7743919504285,
+   "E2_raw": 164.11377541674864,
+   "E1_des": 2617.161587925643,
+   "E2_des": 246.17066312512296,
+   "offset_mm": 21.359189310862867
+  },
+  {
+   "case": "Bump 3.0 g vertical (one wheel) - FL",
+   "side": "L",
+   "factor": 1.15,
+   "E1_raw": 2353.9740788462996,
+   "E2_raw": 221.41520135492968,
+   "E1_des": 2707.0701906732443,
+   "E2_des": 254.6274815581691,
+   "offset_mm": 21.359189310862874
+  },
+  {
+   "case": "Bump 3.0 g vertical (one wheel) - FL",
+   "side": "R",
+   "factor": 1.15,
+   "E1_raw": 2353.9740788462996,
+   "E2_raw": 221.41520135492968,
+   "E1_des": 2707.0701906732443,
+   "E2_des": 254.6274815581691,
+   "offset_mm": 21.359189310862874
+  },
+  {
+   "case": "Bump 3.0 g vertical (one wheel) - FR",
+   "side": "L",
+   "factor": 1.15,
+   "E1_raw": 2353.9740788462996,
+   "E2_raw": 221.41520135492968,
+   "E1_des": 2707.0701906732443,
+   "E2_des": 254.6274815581691,
+   "offset_mm": 21.359189310862874
+  },
+  {
+   "case": "Bump 3.0 g vertical (one wheel) - FR",
+   "side": "R",
+   "factor": 1.15,
+   "E1_raw": 2353.9740788462996,
+   "E2_raw": 221.41520135492968,
+   "E1_des": 2707.0701906732443,
+   "E2_des": 254.6274815581691,
+   "offset_mm": 21.359189310862874
+  },
+  {
+   "case": "Bump 3.0 g vertical (one wheel) - RL",
+   "side": "L",
+   "factor": 1.15,
+   "E1_raw": 7324.660120805916,
+   "E2_raw": 688.9587740488287,
+   "E1_des": 8423.359138926804,
+   "E2_des": 792.3025901561529,
+   "offset_mm": 21.359189310862874
+  },
+  {
+   "case": "Bump 3.0 g vertical (one wheel) - RL",
+   "side": "R",
+   "factor": 1.15,
+   "E1_raw": 2353.9740788462996,
+   "E2_raw": 221.41520135492968,
+   "E1_des": 2707.0701906732443,
+   "E2_des": 254.6274815581691,
+   "offset_mm": 21.359189310862874
+  },
+  {
+   "case": "Bump 3.0 g vertical (one wheel) - RR",
+   "side": "L",
+   "factor": 1.15,
+   "E1_raw": 2353.9740788462996,
+   "E2_raw": 221.41520135492968,
+   "E1_des": 2707.0701906732443,
+   "E2_des": 254.6274815581691,
+   "offset_mm": 21.359189310862874
+  },
+  {
+   "case": "Bump 3.0 g vertical (one wheel) - RR",
+   "side": "R",
+   "factor": 1.15,
+   "E1_raw": 7324.660120805916,
+   "E2_raw": 688.9587740488287,
+   "E1_des": 8423.359138926804,
+   "E2_des": 792.3025901561529,
+   "offset_mm": 21.359189310862874
+  },
+  {
+   "case": "Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FL",
+   "side": "L",
+   "factor": 1.15,
+   "E1_raw": 2353.9740788462996,
+   "E2_raw": 221.41520135492968,
+   "E1_des": 2707.0701906732443,
+   "E2_des": 254.6274815581691,
+   "offset_mm": 21.359189310862874
+  },
+  {
+   "case": "Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FL",
+   "side": "R",
+   "factor": 1.15,
+   "E1_raw": 2353.9740788462996,
+   "E2_raw": 221.41520135492968,
+   "E1_des": 2707.0701906732443,
+   "E2_des": 254.6274815581691,
+   "offset_mm": 21.359189310862874
+  },
+  {
+   "case": "Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FR",
+   "side": "L",
+   "factor": 1.15,
+   "E1_raw": 2353.9740788462996,
+   "E2_raw": 221.41520135492968,
+   "E1_des": 2707.0701906732443,
+   "E2_des": 254.6274815581691,
+   "offset_mm": 21.359189310862874
+  },
+  {
+   "case": "Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FR",
+   "side": "R",
+   "factor": 1.15,
+   "E1_raw": 2353.9740788462996,
+   "E2_raw": 221.41520135492968,
+   "E1_des": 2707.0701906732443,
+   "E2_des": 254.6274815581691,
+   "offset_mm": 21.359189310862874
+  },
+  {
+   "case": "Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RL",
+   "side": "L",
+   "factor": 1.15,
+   "E1_raw": 7614.234420932893,
+   "E2_raw": 716.1961818631278,
+   "E1_des": 8756.369584072827,
+   "E2_des": 823.6256091425969,
+   "offset_mm": 21.359189310862874
+  },
+  {
+   "case": "Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RL",
+   "side": "R",
+   "factor": 1.15,
+   "E1_raw": 2353.9740788462996,
+   "E2_raw": 221.41520135492968,
+   "E1_des": 2707.0701906732443,
+   "E2_des": 254.6274815581691,
+   "offset_mm": 21.359189310862874
+  },
+  {
+   "case": "Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RR",
+   "side": "L",
+   "factor": 1.15,
+   "E1_raw": 2353.9740788462996,
+   "E2_raw": 221.41520135492968,
+   "E1_des": 2707.0701906732443,
+   "E2_des": 254.6274815581691,
+   "offset_mm": 21.359189310862874
+  },
+  {
+   "case": "Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RR",
+   "side": "R",
+   "factor": 1.15,
+   "E1_raw": 7614.234420932893,
+   "E2_raw": 716.1961818631278,
+   "E1_des": 8756.369584072827,
+   "E2_des": 823.6256091425969,
+   "offset_mm": 21.359189310862874
+  }
+ ]
+}

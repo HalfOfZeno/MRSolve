@@ -1,0 +1,51 @@
+dh 1.050 mm; BT z 493.300 -> 492.250; overall height now 350.000; diagonal row present 1 / 0
+baseline (r6Size2 sizing)          ok 1 f 0 tube 30.398 hot 25 m1 31.398 m2 32.398 K 1106.6 pts1 -37.102 pts2 -38.372 buck 0.20 v 000 pk 3 
+BT lowered, diagonal kept          ok 1 f 0 tube 30.395 hot 25 m1 31.395 m2 32.395 K 1105.9 pts1 -37.101 pts2 -38.371 buck 0.20 v 000 pk 3 
+BT lowered, diagonal removed       ok 1 f 0 tube 30.034 hot 25 m1 31.034 m2 32.034 K  953.1 pts1 -37.617 pts2 -38.887 buck 0.20 v 000 pk 3 
+  lever (r6Size2 sizing): d kg1 -0.364 d kg2 -0.364 dK -153.5 dpts1 -0.515 dpts2 -0.515
+C4  H30, with diagonal             ok 1 f 0 tube 28.401 hot 38 m1 29.921 m2 31.441 K 1027.7 pts1 -35.644 pts2 -37.574 buck 0.24 v 000 pk 3 
+    B 10.07m C 13.56m H 4.97m N 5.17m | gusset members 24
+C5  H30+S12.7, with diagonal       ok 1 f 0 tube 28.287 hot 37 m1 29.767 m2 31.247 K  987.7 pts1 -35.703 pts2 -37.583 buck 0.57 v 000 pk 3 
+    B 11.73m C 12.08m H 4.97m N 1.74m S 3.07m | gusset members 26
+C4n H30, no diagonal (BT low)      ok 1 f 0 tube 28.037 hot 38 m1 29.557 m2 31.077 K  898.0 pts1 -36.226 pts2 -38.156 buck 0.24 v 000 pk 3 
+    B 10.07m C 13.07m H 4.97m N 5.17m | gusset members 24
+C5n H30+S12.7, no diagonal         ok 1 f 0 tube 27.922 hot 37 m1 29.402 m2 30.882 K  872.1 pts1 -36.258 pts2 -38.138 buck 0.47 v 000 pk 3 
+    B 11.72m C 11.59m H 4.97m N 1.74m S 3.07m | gusset members 26
+C0n stock tubes, no diag, no removal ok 1 f 0 tube 29.714 hot 31 m1 30.954 m2 32.194 K  939.4 pts1 -37.636 pts2 -39.211 buck 0.21 v 000 pk 3 
+    A 4.97m B 10.07m C 13.07m N 7.39m | gusset members 19
+--- greedy, H30, no diagonal, BT lowered (127 s) ---
+ 0 start                        tube 28.919 hot 35 m1 30.319 m2 31.719 K  922.4 pts1 -36.979 pts2 -38.757
+ 1 half floorXbb (keep R)       tube 28.595 hot 35 m1 29.995 m2 31.395 K  903.3 pts1 -36.737 pts2 -38.515
+ 2 -PTCU                        tube 28.176 hot 38 m1 29.696 m2 31.216 K  900.1 pts1 -36.384 pts2 -38.314
+ 3 half PLF7 (keep L)           tube 28.037 hot 38 m1 29.557 m2 31.077 K  898.0 pts1 -36.226 pts2 -38.156
+ 4 -F1x                         tube 28.021 hot 40 m1 29.621 m2 31.221 K  898.6 pts1 -36.303 pts2 -38.335
+ 5 -DHa-DHb                     tube 28.011 hot 43 m1 29.731 m2 31.451 K  899.8 pts1 -36.432 pts2 -38.617
+ 6 -floorXbb (last half)        tube 27.688 hot 44 m1 29.448 m2 31.208 K  808.7 pts1 -36.874 pts2 -39.109
+--- gusset vs upsize on C4 (0.080 kg per hot end) ---
+  CL-CU C -> B: m2 31.441 -> 31.329 (hot 38 -> 36, K 1028.9)
+  PB-PM C -> B: m2 31.329 -> 31.244 (hot 36 -> 34, K 1031.4)
+C4u C4 + upsizes instead of pairs  ok 1 f 0 tube 28.524 hot 34 m1 29.884 m2 31.244 K 1031.4 pts1 -35.577 pts2 -37.304 buck 0.24 v 000 pk 3 
+CLEAR C4  H30, with diagonal: min eng -1.2 ie 5.3 rear 3.2 | negative (eng/ie/rear): CT-CU(C) -1.2/22.1/105.7; CT_-CU_(C) -0.6/32.4/158.0; M8-CU(C) -0.1/136.7/109.1; CL-CU(C) -0.1/216.3/109.1; M1-CU(C) -0.1/172.2/109.1; CU-PM(C) -0.1/216.3/9.8; 
+   upsized: PB-DLa N>C; BX-PU_ N>C; PL-PX N>C; PX-F1_ N>C; 
+   gussets: F7-F8(2) F7_-F8_(2) PL-PU(2) PL_-PU_(2) CL-CU(1) CL_-CU_(1) CL-PB(1) CL_-PB_(1) PB-PM(2) PB_-PM_(2) PM-PT(1) PM_-PT_(1) PB-DLa(1) DLa-DLb(2) DLb-PB_(2) PM-DHa(1) DHa-DHb(2) DHb-PM_(2) BX-PU_(2) BX-PU(2) PL-PX(2) PL_-PX(2) M8_-EA(1) M8-EB(1)
+CLEAR C5  H30+S12.7, with diagonal: min eng -1.2 ie 5.3 rear 0.1 | negative (eng/ie/rear): CT-CU(C) -1.2/22.1/105.7; CT_-CU_(C) -0.6/32.4/158.0; M8-CU(C) -0.1/136.7/109.1; CL-CU(C) -0.1/216.3/109.1; M1-CU(C) -0.1/172.2/109.1; CU-PM(C) -0.1/216.3/9.8; 
+   upsized: PL-F1 C>B; PL-PU S>N; PU-RK S>N; CL-PB C>B; PB-PM C>B; PB-DLa S>C; DLa-DLb S>C; DLb-PB_ S>N; PM-DHa S>N; BT-BX S>N; BX-PU_ S>C; PL-PX S>C; PX-F1_ S>C; F1-F1_ S>N; 
+   gussets: F1_-F7_(1) F7-F8(2) F7_-F8_(2) F1_-FL1_(1) PL-PU(2) PL_-PU_(2) M8-CU(1) M8_-CU_(1) CL-CU(1) CL_-CU_(1) CL-PB(1) PB-PM(2) PB_-PM_(1) PM-PT(1) PM_-PT_(1) PB-DLa(1) DLa-DLb(2) DLb-PB_(2) PM-DHa(2) DHb-PM_(2) BX-PU_(2) BX-PU(2) PL-PX(1) PL_-PX(1) M8_-EA(1) M8-EB(1) DHa-EC(2) DHa-ELa(1) DHb-ED(2) DHb-ELb(1) ME_-EA(1) ME-EB(1)
+CLEAR C4n H30, no diagonal (BT low): min eng -1.2 ie 5.3 rear 3.2 | negative (eng/ie/rear): CT-CU(C) -1.2/22.1/105.7; CT_-CU_(C) -0.6/32.4/158.0; M8-CU(C) -0.1/136.7/109.1; CL-CU(C) -0.1/216.3/109.1; M1-CU(C) -0.1/172.2/109.1; CU-PM(C) -0.1/216.3/9.8; 
+   upsized: PB-DLa N>C; BX-PU_ N>C; PL-PX N>C; PX-F1_ N>C; 
+   gussets: F7-F8(2) F7_-F8_(2) PL-PU(2) PL_-PU_(2) CL-CU(1) CL_-CU_(1) CL-PB(1) CL_-PB_(1) PB-PM(2) PB_-PM_(2) PM-PT(1) PM_-PT_(1) PB-DLa(1) DLa-DLb(2) DLb-PB_(2) PM-DHa(1) DHa-DHb(2) DHb-PM_(2) BX-PU_(2) BX-PU(2) PL-PX(2) PL_-PX(2) M8_-EA(1) M8-EB(1)
+CLEAR C5n H30+S12.7, no diagonal: min eng -1.2 ie 5.3 rear 0.1 | negative (eng/ie/rear): CT-CU(C) -1.2/22.1/105.7; CT_-CU_(C) -0.6/32.4/158.0; M8-CU(C) -0.1/136.7/109.1; CL-CU(C) -0.1/216.3/109.1; M1-CU(C) -0.1/172.2/109.1; CU-PM(C) -0.1/216.3/9.8; 
+   upsized: PL-F1 C>B; PL-PU S>N; PU-RK S>N; CL-PB C>B; PB-PM C>B; PB-DLa S>C; DLa-DLb S>C; DLb-PB_ S>N; PM-DHa S>N; BT-BX S>N; BX-PU_ S>C; PL-PX S>C; PX-F1_ S>C; F1-F1_ S>N; 
+   gussets: F1_-F7_(1) F7-F8(2) F7_-F8_(2) F1_-FL1_(1) PL-PU(2) PL_-PU_(2) M8-CU(1) M8_-CU_(1) CL-CU(1) CL_-CU_(1) CL-PB(1) PB-PM(2) PB_-PM_(1) PM-PT(1) PM_-PT_(1) PB-DLa(1) DLa-DLb(2) DLb-PB_(2) PM-DHa(2) DHb-PM_(2) BX-PU_(2) BX-PU(2) PL-PX(1) PL_-PX(1) M8_-EA(1) M8-EB(1) DHa-EC(2) DHa-ELa(1) DHb-ED(2) DHb-ELb(1) ME_-EA(1) ME-EB(1)
+CLEAR C0n stock tubes, no diag, no removal: min eng -1.2 ie 5.3 rear 3.2 | negative (eng/ie/rear): CT-CU(C) -1.2/22.1/105.7; CT_-CU_(C) -0.6/32.4/158.0; M8-CU(C) -0.1/136.7/109.1; CL-CU(C) -0.1/216.3/109.1; M1-CU(C) -0.1/172.2/109.1; CU-PM(C) -0.1/216.3/9.8; 
+   upsized: PB-DLa N>C; BX-PU_ N>C; PL-PX N>C; PX-F1_ N>C; 
+   gussets: PL-PU(2) PL_-PU_(2) CL-CU(1) CL_-CU_(1) CL-PB(1) CL_-PB_(1) PB-PM(2) PB_-PM_(2) PB-DLa(1) DLa-DLb(2) DLb-PB_(2) DHa-DHb(2) DHb-PM_(2) BX-PU_(2) BX-PU(2) PL-PX(2) PL_-PX(2) M8_-EA(1) M8-EB(1)
+CLEAR C4g H30, no diagonal, greedy step 3: min eng -1.2 ie 5.3 rear 3.2 | negative (eng/ie/rear): CT-CU(C) -1.2/22.1/105.7; CT_-CU_(C) -0.6/32.4/158.0; M8-CU(C) -0.1/136.7/109.1; CL-CU(C) -0.1/216.3/109.1; M1-CU(C) -0.1/172.2/109.1; CU-PM(C) -0.1/216.3/9.8; 
+   upsized: PB-DLa N>C; BX-PU_ N>C; PL-PX N>C; PX-F1_ N>C; 
+   gussets: F7-F8(2) F7_-F8_(2) PL-PU(2) PL_-PU_(2) CL-CU(1) CL_-CU_(1) CL-PB(1) CL_-PB_(1) PB-PM(2) PB_-PM_(2) PM-PT(1) PM_-PT_(1) PB-DLa(1) DLa-DLb(2) DLb-PB_(2) PM-DHa(1) DHa-DHb(2) DHb-PM_(2) BX-PU_(2) BX-PU(2) PL-PX(2) PL_-PX(2) M8_-EA(1) M8-EB(1)
+CLEAR C4u H30, with diagonal, gusset/upsize split: min eng -3.3 ie 5.3 rear 3.2 | negative (eng/ie/rear): CL-CU(B) -3.3/213.1/105.9; CL_-CU_(B) -2.2/29.0/127.0; CT-CU(C) -1.2/22.1/105.7; CT_-CU_(C) -0.6/32.4/158.0; M8-CU(C) -0.1/136.7/109.1; M1-CU(C) -0.1/172.2/109.1; CU-PM(C) -0.1/216.3/9.8; 
+   upsized: PB-DLa N>C; BX-PU_ N>C; PL-PX N>C; PX-F1_ N>C; 
+   gussets: F7-F8(2) F7_-F8_(2) PL-PU(2) PL_-PU_(2) CL-PB(1) CL_-PB_(1) PB-PM(1) PB_-PM_(1) PM-PT(1) PM_-PT_(1) PB-DLa(1) DLa-DLb(2) DLb-PB_(2) PM-DHa(1) DHa-DHb(2) DHb-PM_(2) BX-PU_(2) BX-PU(2) PL-PX(2) PL_-PX(2) M8_-EA(1) M8-EB(1)
+CLEAR baseline: negative: CT-CU(-1.2) CT_-CU_(-0.6) M8-CU(-0.1) CL-CU(-0.1) M1-CU(-0.1) CU-PM(-0.1)
+
+[mrq m007: 145.6 s, finished 18-Nov-2026 17:27:22]

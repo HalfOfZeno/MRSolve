@@ -1,0 +1,23 @@
+CHAIN  C0 198.86 (60.76 links)  60 links new C 191.87, 1% worn C 197.39 | bore centre B = [1622.40 254.17], e 4.0, C range 190.95..197.87, theta new 129.7 worn 42.0
+   diff centre new chain [1618.60 252.93], worn [1623.48 250.32], model [1626.17 251.79]
+   upper strand direction (x,z) [0.9989 -0.0461] = -2.64 deg from horizontal
+PROFILE EC [1526.1 511.2] EL [1505.1 253.5] FH [1684 418] FL [1693.8 98] B [1622.4 254.17] | strip lengths top 183.4 diag 243.0 bottom 244.5 (sum 671) | area 28098 mm2, mass R 0.632 L 0.623 kg
+STRIP top EC-FH    L 183 (FE 216): Nc 3873 N [Bump 3.0 g vertical , side 2, design] Pcr 28739 (FE length 20756) -> buckling util (SF 2.0) 0.27 (0.37); axial util 0.035 [Bump 3.0 g vertical ]; secant e=6: 94 MPa (allow 437)
+STRIP diag FH-EL   L 243 (FE 274): Nc 4183 N [Max traction (lap si, side 1, ggv] Pcr 16358 (FE length 12882) -> buckling util (SF 2.0) 0.51 (0.65); axial util 0.049 [Max traction (lap si]; secant e=6: 115 MPa (allow 335)
+STRIP bottom EL-FL L 245 (FE 291): Nc 5807 N [Max traction (lap si, side 1, ggv] Pcr 16156 (FE length 11448) -> buckling util (SF 2.0) 0.72 (1.01); axial util 0.068 [Max traction (lap si]; secant e=6: 182 MPa (allow 335)
+BEARING  Tc 7564 N: left 9089 N, right -1525 N (plate mid-planes 75.9 / -122.0, chain 115.8)
+REAR BOLT M10 10.9: Fi 36105 N at 72 Nm (K 0.2); spacer D28/d10.5: kern 3.99 mm, A 529, Z 2113; no-gap moment 144 Nm, heel-toe 430 Nm; slip (mu 0.15) 5416 N
+JOINT left upper  (EC) arm 2.0: recurring V 1324 N [Max traction (lap ] M 2.6 Nm (no-gap margin 54.44); rare V 3498 N [Bump 3.0 g vertica] M 7.0 Nm (no-gap 20.60, heel-toe 61.41); |Fy| max 192 N; bolt shear 17 / 45 MPa; spacer stress rare 72 MPa
+JOINT left lower  (ELa) arm 9.6: recurring V 9089 N [Max traction (lap ] M 87.3 Nm (no-gap margin 1.65); rare V 4065 N [Bump 3.0 g vertica] M 39.0 Nm (no-gap 3.69, heel-toe 11.01); |Fy| max 157 N; bolt shear 116 / 52 MPa; spacer stress rare 87 MPa
+JOINT right upper (ED) arm 48.9: recurring V 369 N [Combined braking +] M 18.0 Nm (no-gap margin 7.99); rare V 3778 N [Bump 3.0 g vertica] M 184.7 Nm (no-gap 0.78, heel-toe 2.33); |Fy| max 861 N; bolt shear 5 / 48 MPa; spacer stress rare 156 MPa
+JOINT right lower (ELb) arm 57.3: recurring V 1973 N [Max traction (lap ] M 113.1 Nm (no-gap margin 1.27); rare V 4095 N [Bump 3.0 g vertica] M 234.7 Nm (no-gap 0.61, heel-toe 1.83); |Fy| max 1018 N; bolt shear 25 / 52 MPa; spacer stress rare 179 MPa
+FRAME BOLT FH: recurring 4948 N [Max traction (lap ], rare 3808 N [Bump 3.0 g vertica]; |Fy| max 492 N
+FRAME BOLT FL: recurring 5807 N [Max traction (lap ], rare 2383 N [Bump 3.0 g vertica]; |Fy| max 511 N
+FT-R boss [1200.3 -185.7 371.3] Rb 11.6: stub landing [1225 -197.7 391.7] strut landing [1206.8 -197.7 345.1] (car) | tab area 3566 mm2 mass 0.328 kg | corridor clearance stub 1.3 strut 3.3 mm | stub CL length 106.9 strut 116.2
+   joint (Fi 27540 N assumed): M_perp recurring 188 Nm [Combined braking +], rare 265 Nm [Curb strike 3.0 g ]; no-gap 96 Nm, heel-toe 272 Nm; My max rec 41 rare 69 vs friction 36 Nm; shear max rec 2300 rare 952 vs slip 4131 N; |Fy| max 1899 N
+   tab t 12: section to stub util 0.65 (199 MPa) [Curb strike 3.0 g , design]; to strut util 0.22 (53 MPa) [Combined braking +]; weld stub util 0.73 (193 MPa) [Curb strike 3.0 g , design], strut util 0.50 (133 MPa) [Curb strike 3.0 g ]
+FT-L boss [1207.6 177.3 377.8] Rb 14.0: stub landing [1237.5 189.3 401.2] strut landing [1211.2 189.3 351] (car) | tab area 3864 mm2 mass 0.356 kg | corridor clearance stub 0.8 strut 3.3 mm | stub CL length 117.5 strut 125.9
+   joint (Fi 27540 N assumed): M_perp recurring 221 Nm [Combined braking +], rare 245 Nm [Curb strike 3.0 g ]; no-gap 110 Nm, heel-toe 328 Nm; My max rec 40 rare 63 vs friction 42 Nm; shear max rec 2086 rare 1052 vs slip 4131 N; |Fy| max 1796 N
+   tab t 12: section to stub util 0.67 (158 MPa) [Max braking (lap s, ggv]; to strut util 0.27 (64 MPa) [Combined braking +]; weld stub util 0.72 (147 MPa) [Combined braking +, ggv], strut util 0.52 (105 MPa) [Combined braking +]
+
+[mrq p007: 4.1 s, finished 19-Nov-2026 11:31:55]

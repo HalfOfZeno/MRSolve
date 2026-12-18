@@ -1,0 +1,5 @@
+copy r6p3e_fe_members.csv: 1 
+copy r6p3e_hot_ends.csv: 1 
+copy r6p3e_engine_end_forces.csv: 1 
+
+[mrq e058: 0.0 s, finished 21-Nov-2026 10:53:35]

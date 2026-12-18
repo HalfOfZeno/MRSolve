@@ -1,0 +1,28 @@
+A start: m2 32.559 K 1091.6 pts2 -38.655 ok 1
+A step 1 -PTCU: tube 29.659 hot 34 m1 31.019 m2 32.379 K 1087.9 pts1 -36.719 pts2 -38.446
+A step 2 half floorXbb (keep L): tube 29.335 hot 34 m1 30.695 m2 32.055 K 1048.9 pts1 -36.515 pts2 -38.242
+A step 3 half PLF7 (keep L): tube 29.196 hot 34 m1 30.556 m2 31.916 K 1047.4 pts1 -36.347 pts2 -38.074
+A step 4 half FHplaneX (keep L): tube 29.168 hot 36 m1 30.608 m2 32.048 K 1048.0 pts1 -36.409 pts2 -38.238
+A step 5 -DHa-DHb: tube 29.158 hot 41 m1 30.798 m2 32.438 K 1049.5 pts1 -36.643 pts2 -38.725
+A step 6 -floorXbb (last half): tube 28.835 hot 42 m1 30.515 m2 32.195 K 875.7 pts1 -37.639 pts2 -39.773
+H30 start: m2 32.083 K 1075.5 pts2 -38.137 ok 1
+H30 step 1 -PTCU: tube 28.863 hot 38 m1 30.383 m2 31.903 K 1071.8 pts1 -35.998 pts2 -37.928
+H30 step 2 half floorXbb (keep R): tube 28.540 hot 38 m1 30.060 m2 31.580 K 1031.0 pts1 -35.803 pts2 -37.734
+H30 step 3 half PLF7 (keep L): tube 28.401 hot 38 m1 29.921 m2 31.441 K 1027.7 pts1 -35.644 pts2 -37.574
+H30 step 4 -F1x: tube 28.386 hot 40 m1 29.986 m2 31.586 K 1027.2 pts1 -35.729 pts2 -37.761
+H30 step 5 -DHa-DHb: tube 28.376 hot 43 m1 30.096 m2 31.816 K 1028.6 pts1 -35.862 pts2 -38.046
+H30 step 6 -floorXbb (last half): tube 28.053 hot 44 m1 29.813 m2 31.573 K 859.4 pts1 -36.890 pts2 -39.126
+H30 S127 start: m2 31.723 K 980.1 pts2 -38.254 ok 1
+H30 S127 step 1 -DHa-DHb: tube 28.666 hot 36 m1 30.106 m2 31.546 K 1015.6 pts1 -35.943 pts2 -37.771
+H30 S127 step 2 -PTCU: tube 28.392 hot 38 m1 29.912 m2 31.432 K 1014.8 pts1 -35.701 pts2 -37.632
+H30 S127 step 3 half floorXbb (keep L): tube 28.377 hot 37 m1 29.857 m2 31.337 K 988.2 pts1 -35.814 pts2 -37.693
+H30 S127 step 4 half PLF7 (keep L): tube 28.287 hot 37 m1 29.767 m2 31.247 K 987.7 pts1 -35.703 pts2 -37.583
+H30 S127 step 5 -F1x: tube 28.385 hot 39 m1 29.945 m2 31.505 K 990.3 pts1 -35.907 pts2 -37.888
+H30 S127 step 6 -floorXbb (last half): tube 28.175 hot 39 m1 29.735 m2 31.295 K 850.8 pts1 -36.867 pts2 -38.848
+H30 noDiag start: m2 31.719 K 922.4 pts2 -38.757 ok 1
+H30 noDiag step 1 half floorXbb (keep R): tube 28.595 hot 35 m1 29.995 m2 31.395 K 903.3 pts1 -36.737 pts2 -38.515
+H30 noDiag step 2 -PTCU: tube 28.176 hot 38 m1 29.696 m2 31.216 K 900.1 pts1 -36.384 pts2 -38.314
+H30 noDiag step 3 half PLF7 (keep L): tube 28.037 hot 38 m1 29.557 m2 31.077 K 898.0 pts1 -36.226 pts2 -38.156
+H30 noDiag step 4 -F1x: tube 28.021 hot 40 m1 29.621 m2 31.221 K 898.6 pts1 -36.303 pts2 -38.335
+H30 noDiag step 5 -DHa-DHb: tube 28.011 hot 43 m1 29.731 m2 31.451 K 899.8 pts1 -36.432 pts2 -38.617
+H30 noDiag step 6 -floorXbb (last half): tube 27.688 hot 44 m1 29.448 m2 31.208 K 808.7 pts1 -36.874 pts2 -39.109

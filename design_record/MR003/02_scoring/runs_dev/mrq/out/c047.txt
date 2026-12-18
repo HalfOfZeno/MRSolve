@@ -1,0 +1,89 @@
+ED check: Unrecognized field name "fb".
+
+r6.2 FINAL: fail 0, sizer tube 29.026 kg, export tubes (with boss struts) 29.238 kg, 33.26 m, gusset ends 28 (2.24 kg), total 31.478 kg, K 777.2 (engine out 653.7), worst 0.902, passes 1
+  B: 29 elements  12.94 m 12.120 kg
+  C: 37 elements  12.08 m  8.955 kg
+  H: 21 elements   4.97 m  6.862 kg
+  N: 14 elements   3.27 m  1.301 kg
+  tube changes against r6.1: DLa-DHa A->B (non-primary)  DLb-DHb A->B (non-primary)  M8_-EA B->LNKB (mount)  M8-EB B->LNKB (mount)  ME_-EA C->LNK (plate)  ME-EB C->LNK (plate)  
+  gusset pairs: F7-F8(2) F7_-F8_(2) F1_-FL1_(1) PL-PU(2) PL_-PU_(2) M1-CL(1) CL-CU(1) CL_-CU_(1) CL-PB(2) CL_-PB_(2) PB-PM(1) PB_-PM_(1) DLb-PB_(1) DHb-PM_(1) BT-BX(1) BT_-BX(1) BX-PU_(1) BX-PU(1) PL-PX(2) PL_-PX(2) 
+  clearance: min engine -1.2, IE 2.1, rear 1.2; not worse than r6.1: 1 
+  Columns 1 through 11
+
+    {'plateAeq'}    {'K'}    {'massTube'}    {'massPlate'}    {'mass'}    {'zeroModes'}    {'warn'}    {'split'}    {'members'}    {'nMembers'}    {'massByTube'}
+
+  Columns 12 through 17
+
+    {'topology'}    {'info'}    {'views'}    {'viewFree'}    {'pickupTest'}    {'F'}
+
+     <strong>pickup</strong>       <strong>node</strong>     <strong>nMembers</strong>    <strong>sideTriangulated</strong>    <strong>planAngleMax</strong>    <strong>pass</strong> 
+    <strong>_________</strong>    <strong>______</strong>    <strong>________</strong>    <strong>________________</strong>    <strong>____________</strong>    <strong>_____</strong>
+
+    {'FLFAI'}    {'PL'}       7             true              48.275       true 
+    {'FUFAI'}    {'PU'}       3             true               45.07       true 
+    {'FLRAI'}    {'F7'}       4             true                  90       true 
+    {'FURAI'}    {'F8'}       6             true              5.8262       false
+    {'RLFAI'}    {'CL'}       3             true              14.063       false
+    {'RUFAI'}    {'CU'}       5             true              16.277       false
+    {'RLRAI'}    {'PB'}       3             true              78.172       true 
+    {'RURAI'}    {'PM'}       4             true                  90       true 
+
+    FLFAI: [0.9976 0.0119 0.0684]
+    FLRAI: [0.9976 0.0119 0.0684]
+    FUFAI: [0.9966 0.0194 0.0801]
+    FURAI: [0.9966 0.0194 0.0801]
+    RLFAI: [0.9925 -1.1866e-11 -0.1221]
+    RLRAI: [0.9925 -1.1866e-11 -0.1221]
+    RUFAI: [0.9947 2.7548e-10 0.1024]
+    RURAI: [0.9947 2.7548e-10 0.1024]
+     FBCP: [-0.5034 -0.3240 -0.8010]
+     RBCP: [0.8381 0.1726 -0.5174]
+     RTLI: [0.9777 0.1784 -0.1106]
+      TRI: [0 1 0]
+     FDCP: [0.0238 0.3928 0.9193]
+     RDCP: [0.8762 -0.1492 -0.4582]
+
+table
+                      <strong>case</strong>                        <strong>kind</strong>        <strong>pickup</strong>         <strong>Fx</strong>         <strong>Fy</strong>         <strong>Fz</strong>        <strong>F_N</strong>  
+    <strong>_________________________________________</strong>    <strong>_______</strong>    <strong>___________</strong>    <strong>_______</strong>    <strong>_______</strong>    <strong>_______</strong>    <strong>______</strong>
+
+    {'Max lateral (lap sim peak, left turn)'}    {'ggv'}    {'FUFAI_L'}    -74.914    -140.69    -20.688    160.73
+    {'Max lateral (lap sim peak, left turn)'}    {'ggv'}    {'FURAI_L'}      42.83    -77.771    -4.8347    88.917
+    {'Max lateral (lap sim peak, left turn)'}    {'ggv'}    {'FLFAI_L'}     422.91     834.91    -32.043    936.46
+    {'Max lateral (lap sim peak, left turn)'}    {'ggv'}    {'FLRAI_L'}    -98.894     146.72     20.468    178.12
+
+X123: tn = getfield_or(opts, 'tabNode', struct()); tabAx = getfield_or(opts, 'tabAxis', struct()); trows = strings(0, 1); maxFoot = 0;
+X133:         elseif isfield(tabAx, n), axv = tabAx.(n)(:)' .* [1 sd{2} 1];   % TABS COPY: opts.tabAxis
+X191:         s = ''; if isempty(SR) || ~isfield(SR, 'lugs'), return, end
+X192:         i = find(strcmp(SR.lugs.pickup, key), 1); if ~isempty(i), s = num(SR.lugs.F_N(i)); end
+P 1: function T = tabPickupLoads(car, LCs, opts)
+P 2: %TABPICKUPLOADS Chassis pickup force VECTORS per load case (19 Nov 2026, MR003 r6.1 tab pack).
+P 3: % COPY of the pickup loop of structure/frameLoadCasesFE.m (same statics: structure/loadCases cases -> mirrorCases ->
+P 4: % unsprung correction -> pickupForces -> structure/cornerMemberForces pivots), without the frame model: frameLoadCasesFE
+P 5: % only keeps |F| per pickup (info.pickups); the tab design needs the vector. Nothing else is changed. The magnitudes are
+P 6: % checked against r61.o.Q.info.pickups by the caller.
+P 7: %   T = tabPickupLoads(car, LCs)   LCs = the loadCases output the frame was sized with (LC5)
+P 8: %   T  table: case, kind, pickup (FLFAI_L ...), Fx, Fy, Fz (N, force ON THE CHASSIS, car frame X rearward Y left Z up), F_N
+P 9: if nargin < 3, opts = struct(); end
+P10: car = carDerive(car);
+P11: [hpF, hpR] = carHardpoints(car);
+P12: cor = struct('F', struct('hp', hpF, 'd', deriveCornerGeometry(hpF), 'sweep', car.derived.sweepFront, 'rate', car.derived.wheelRateFront_Npmm), ...
+P13:              'R', struct('hp', hpR, 'd', deriveCornerGeometry(hpR), 'sweep', car.derived.sweepRear, 'rate', car.derived.wheelRateRear_Npmm));
+C 1: function U = tabCheck(P, g)
+C 2: %TABCHECK Strength checks of ONE pickup tab (one plate of a double-shear pair, or one rocker ear), 19 Nov 2026, MR003 r6.1.
+C 3: %   U = tabCheck(P, g)
+C 4: %   P  nCases x 3 force on THIS tab (N, car frame, already factored: design load)
+C 5: %   g  .u bolt axis, .n unit vector host tube -> bolt centre (in the tab plane), .dt host tube axis (unit)
+C 6: %      .t tab thickness, .d bolt, .d0 hole, .e hole centre to the free end, .w width, .Lf foot (weld run) length, .h tube
+C 7: %      surface to bolt centre, .z fillet leg (throat a = 0.7 z), .rc clamped radius under the spacer / bolt head,
+C 8: %      .fy .fyw tab yield away from / at the weld, .fub bolt ultimate, .D0 .t0 host tube, .fy0 host wall yield (welded)
+C 9: % Checks (utilisation = demand / resistance, max over the cases):
+C10: %   bolt     EN 1993-1-8 Table 3.4: Fv,Rd = 0.6 fub A / gM2 per shear plane, shank in the plane (as bfeStrengthScreen)
+C11: %   bearing  EN 1993-1-8 Table 3.10 (pin): Fb,Rd = 1.5 t d fy / gM0 (as bfeStrengthScreen)
+C12: %   tearout  EN 1993-1-8 Table 3.9: a >= F gM0 / (2 t fy) + 2 d0 / 3, a = e - d0/2  ->  F,Rd = 2 t fy (a - 2 d0 / 3) / gM0
+C13: %   net      EN 1993-1-8 Table 3.9: c >= F gM0 / (2 t fy) + d0 / 3,  c = (w - d0)/2  ->  F,Rd = 2 t fy (c - d0 / 3) / gM0
+C14: %   weld     two fillets (one each side of the plate) of length Lf, throat a: resultant throat stress (EN 1993-1-8
+C15: %            4.5.3.3 simplified method: every component taken as shear) from the normal force, the in-plane moment
+C16: %            Ps h and the out-of-plane moment Pa Lc / 2 (clamped stack: fixed - guided plate, Lc = h - rc - z) against
+
+[mrq c047: 8.6 s, finished 19-Nov-2026 13:51:09]

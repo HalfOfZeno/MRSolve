@@ -1,0 +1,4 @@
+CdA x1.03                  capped 575.000 uncapped 605.2032 stretch 413.1504 | dU -0.591 dS -0.421 | times [3.829 4.779 69.105 66.91] bars [700 125] (49 s)
+ClA x1.03                  capped 575.000 uncapped 608.7572 stretch 415.8525 | dU +2.963 dS +2.281 | times [3.824 4.773 69.001 66.795] bars [700 125] (44 s)
+CoP +0.02                  capped 574.909 uncapped 604.7699 stretch 412.7015 | dU -1.024 dS -0.870 | times [3.825 4.775 69.126 66.959] bars [700 125] (48 s)
+mass +5 kg (radiator row)  capped 572.784 uncapped 598.1544 stretch 407.7537 | dU -7.639 dS -5.818 | times [3.836 4.791 69.311 67.154] bars [700 125] (73 s)

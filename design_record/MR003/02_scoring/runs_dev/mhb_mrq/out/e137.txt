@@ -1,0 +1,12 @@
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash3\deck_figs\F01_score_by_event.png
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash3\deck_figs\F02_monte_carlo.png
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash3\deck_figs\F03_tornado.png
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash3\deck_figs\F04_speed_traces.png
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash3\deck_figs\F05_gg_diagram.png
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash3\deck_figs\F06_kinematics.png
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash3\deck_figs\F07_mass_breakdown.png
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash3\deck_figs\F08_rpm_torque.png
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash3\deck_figs\F09_aero_map.png
+figs_d2 DONE
+
+[mrq e137: 45.2 s, finished 22-Nov-2026 14:32:37]

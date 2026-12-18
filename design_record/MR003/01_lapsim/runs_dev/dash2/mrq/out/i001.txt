@@ -1,0 +1,194 @@
+1 mhb queue: stopped 20-Nov-2026 15:23:39 pid 15560 (ended by the user; e034 infeasible, aborted) after 67.8 min (ok 1)
+2 backup C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash2\backup_20261120T152347: 7 replaced files saved, 8 new files (no backup needed)
+3 which: C:\Users\yoges\Documents\FSAE_SimSuite\app\MRSolve.m | C:\Users\yoges\Documents\FSAE_SimSuite\solveline\stageViews.m | C:\Users\yoges\Documents\FSAE_SimSuite\app\pages\pageLap.m | C:\Users\yoges\Documents\FSAE_SimSuite\app\pages\pageCar.m | C:\Users\yoges\Documents\FSAE_SimSuite\solveline\importStages.m | C:\Users\yoges\Documents\FSAE_SimSuite\solveline\stages\stageFrameStructure.m | C:\Users\yoges\Documents\FSAE_SimSuite\solveline\views\viewLapTraces.m
+3 IMPLEMENTED: Runs Car Corners Mass Aero IntakeExhaust Lap Structure Robustness Export | views: score monteCarlo layoutMass sensitivities aeroPackage intakeExhaust frameStructure cornersPack cadPackage lapTraces designRecords
+Running test_app_design_page
+
+================================================================================
+test_app_design_page/testDesignPage was filtered.
+    Test Diagnostic: no frame model in the design folder (reports/ untracked; page retires at M5)
+================================================================================
+.
+Done test_app_design_page
+__________
+
+Running test_app_shell
+..
+Done test_app_shell
+__________
+
+Running test_app_smoke
+
+================================================================================
+test_app_smoke/testBuildAndDrivePages was filtered.
+    Test Diagnostic: needs an interactive desktop
+================================================================================
+.
+Done test_app_smoke
+__________
+
+Running test_import_stages
+...
+Done test_import_stages
+__________
+
+Running test_page_car
+....
+Done test_page_car
+__________
+
+Running test_page_corners
+.....
+Done test_page_corners
+__________
+
+Running test_page_export
+.....
+Done test_page_export
+__________
+
+Running test_page_lap_telemetry
+....
+Done test_page_lap_telemetry
+__________
+
+Running test_page_mass
+...
+Done test_page_mass
+__________
+
+Running test_page_structure
+........
+Done test_page_structure
+__________
+
+Running test_runstore
+.......
+Done test_runstore
+__________
+
+Running test_viz_ranked
+.....[Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).] 
+[> In cbr600rr_torque_unrestricted (line 56)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In rankingStudy (line 52)
+In test_viz_ranked>testRankingStudyTinyBudget (line 91)]
+[Warning: ep.redline_rpm (15500) exceeds the dyno curve's max RPM (14400): the top of the operating range this simulation actually uses is a CLAMPED extrapolation, not
+measured data (this warning fires once per MATLAB session).] 
+[> In cbr600rr_torque_unrestricted (line 68)
+In engine_torque_restricted (line 83)
+In build_vehicle (line 87)
+In rankingStudy (line 52)
+In test_viz_ranked>testRankingStudyTinyBudget (line 91)]
+Roll-stiffness split, LLTD front   optimum   0.6500    24.28 points at stake (24.28 with LLTD fixed)
+Roll gradient (deg/g)              optimum   0.6000    12.69 points at stake (12.69 with LLTD fixed)
+Roll camber coefficient, front     optimum   0.3000     9.16 points at stake (9.16 with LLTD fixed)
+Roll camber coefficient, rear      optimum   0.3000    16.21 points at stake (16.21 with LLTD fixed)
+Roll centre height, front (m)      optimum   0.0000     1.00 points at stake (1.00 with LLTD fixed)
+Roll centre height, rear (m)       optimum   0.0100     0.01 points at stake (0.01 with LLTD fixed)
+Ranking saved to C:\Users\yoges\AppData\Local\Temp\tp8b313544_6ad9_4809_b485_702729842dfb.mat (30 s)
+                  <strong>Quantity</strong>                             <strong>LTSField</strong>               <strong>Optimum</strong>    <strong>PointsAtStake</strong>    <strong>Skidpad</strong>     <strong>Autocross</strong>    <strong>Endurance</strong>    <strong>PointsAtStakeFixedLLTD</strong>
+    <strong>____________________________________</strong>    <strong>______________________________</strong>    <strong>_______</strong>    <strong>_____________</strong>    <strong>________</strong>    <strong>_________</strong>    <strong>_________</strong>    <strong>______________________</strong>
+    {'Roll-stiffness split, LLTD front'}    {'LLTD_front'                }     0.65           24.284        6.5812       5.5497      12.153              24.284       
+    {'Roll camber coefficient, rear'   }    {'roll_camber_coeff_rear'    }      0.3           16.212        4.6304       3.5789      8.0032              16.212       
+    {'Roll gradient (deg/g)'           }    {'roll_gradient_deg_per_g'   }      0.6           12.686        3.5458       2.8433      6.2967              12.686       
+    {'Roll camber coefficient, front'  }    {'roll_camber_coeff_front'   }      0.3           9.1594        2.6656        2.084      4.4098              9.1594       
+    {'Roll centre height, front (m)'   }    {'roll_center_height_front_m'}        0           1.0037       0.40044      0.26842     0.33485              1.0037       
+    {'Roll centre height, rear (m)'    }    {'roll_center_height_rear_m' }     0.01        0.0074085      -0.11745    -0.046942      0.1718           0.0074085       
+.
+Done test_viz_ranked
+__________
+
+Running test_viz_readonly
+test_viz_readonly (legacy, migrating by milestone): app/MRSolveLegacyApp.m: build_ggv, build_vehicle, carDerive, carGlobalSensitivity, carSensitivity, carSweep2D, checkFrameRules, checkRules, fopen, frameFatigueSpectrum, frameTorsionFE, fsEfficiency2027, fsScore2027, kerbStrikeLoads, load, massProperties, monteCarloTracks, optimizeCar, optimizeCorner, optimizeDriveline, optimizeFrameMembers, optimizeSetup, packagingEnvelopes, readtable, runAllEvents, runEvent, save, stabilitySuite, suspensionStructure, unsprungModel, weldabilityCheck, writetable | viz/animateCarSweep.m: runLateralGSweep | viz/app/vizAeroBalance.m: aero_converged, aero_forces, build_vehicle, carDerive | viz/app/vizCarScene.m: runLateralGSweep | viz/app/vizCornerScene.m: solveBellcrank, solveCornerPose | viz/app/vizGGVSurface.m: build_ggv | viz/app/vizMassLayout.m: massProperties | viz/app/vizPackaging.m: frameTorsionFE | viz/app/vizPowertrain.m: aero_forces, wheel_force_at_speed | viz/app/vizRanking.m: load | viz/app/vizRuleMargins.m: checkFrameRules | viz/app/vizSteerSweep.m: computeAckermannSweep | viz/app/vizTires.m: tireForces, tire_peak_forces | viz/app/vizWeldFlags.m: frameTorsionFE, weldabilityCheck | viz/cad/animateEvent.m: build_ggv, build_vehicle, carDerive, maneuverSim, maneuverSlalom, maneuverStepSteer, maneuverTrailBrake, transientLapSim | viz/cad/cadKinematicSweep.m: carDerive | viz/cad/cadModel.m: carDerive, solveCornerPose | viz/cad/poseCar.m: solveBellcrank, solveCornerPose
+.
+Done test_viz_readonly
+__________
+
+Failure Summary:
+
+     Name                                   Failed  Incomplete  Reason(s)
+    ====================================================================================
+     test_app_design_page/testDesignPage                X       Filtered by assumption.
+    ------------------------------------------------------------------------------------
+     test_app_smoke/testBuildAndDrivePages              X       Filtered by assumption.
+4 tests/app: passed 48 failed 0 incomplete 2 of 50 (313 s)
+  incomplete test_app_design_page/testDesignPage
+  incomplete test_app_smoke/testBuildAndDrivePages
+4 banner: 20261120T100531_6178e2  |  MR003A import2  |  done  |  ctx FS2027_ctx_v2c (34b74990)  |  qss, imported: 575.0 capped / 605.8 uncapped  |  code had uncommitted changes
+4 Runs           status "" | axes with content 0 of 0 | tables with rows 3 of 3 | as in g001 1 | note "Run 20261120T100531_6178e2: done, 9 of 9 selected stages finished."
+4 Car            status "" | axes with content 0 of 0 | tables with rows 3 of 3 | as in g001 1 | note "MR003A | 14 design records, word for word from their files | 35 tables, 185 list items"
+4 Corners        status "" | axes with content 3 of 3 | tables with rows 9 of 9 | as in g001 1 | note "MR003A | corners F04G + R05B | motion ratio 0.900 front / 0.968 rear | progression 1.050 / 1.050 | usable travel 52.1 / 51.3 mm"
+4 Mass           status "" | axes with content 1 of 1 | tables with rows 5 of 5 | as in g001 1 | note "MR002G | optimize | 3 rule / packaging rows fail with tolerance (1 as drawn) | half shaft up to 10.4 deg (limit 11) OK"
+4 Aero           status "" | axes with content 4 of 4 | tables with rows 1 of 1 | as in g001 1 | note "MR003A | 93 maps, runs/_dev/aero_revA/aero_map_MR003_revA_index.csv | lowOrder_isolatedElement_CFDequivalent | undertray is a PLACEHOLDER constant"
+4 IntakeExhaust  status "" | axes with content 3 of 3 | tables with rows 1 of 1 | as in g001 1 | note "MR003A | capsules runs/_dev/dash2/mr003a_ie_revH_inputs.mat | plenum runs/_dev/frame2/ie_revG_plenum.mat | frame C:/Users/yoges/OneDrive/FSAE_2026/ReferenceComponents/_claude_view/MR003_SW_macros/MR003_frame_r6p3b_skeleton.csv"
+4 Lap            status "" | axes with content 6 of 6 | tables with rows 2 of 2 | as in g001 1 | note "MR003A | qss, imported | ctx FS2027_ctx_v2c | Tmin FSAA26-CV | perCourse; imported from runs/_dev/dash2/lap/MR003A_traces_dash.mat (car RB_r6p3b)"
+4 Structure      status "" | axes with content 6 of 7 | tables with rows 10 of 11 | as in g001 1 | note "MR003A | frame r6.3b (issued 20 Nov 2026) | 113 elements | tubes 29.99 kg | K 923 / 831 N m/deg (engine in / out) | 7 open flags"
+4 Robustness     status "" | axes with content 0 of 4 | tables with rows 0 of 1 | as in g001 1 | note "Stage monteCarlo: unknown-stage in run 20261120T100531_6178e2 (evaluate solveline)."
+4 Export         status "" | axes with content 1 of 1 | tables with rows 6 of 6 | as in g001 1 | note "MR003A | 22 files, 1.0 MB in C:/Users/yoges/OneDrive/FSAE_2026/ReferenceComponents/_claude_view/MR003_CAD_package | 16 numbered flags | 21 of 21 compared files equal their working copy"
+4 Lap telemetry: "MR003A | car RB_r6p3b | 22 laps from runs/_dev/dash2/lap/MR003A_traces_dash.mat | 22 laps; largest difference to the scored lap times 0 s" | laps 22 | map 2 speed 1 gear 1 gg 1
+5 all checks pass on the tracked code
+6 launch status 0 
+6 command: start "MRSolve demo MR003A (tracked)" matlab -nosplash -r "cd('C:\Users\yoges\Documents\FSAE_SimSuite'); setup; app = MRSolve([], '20261120T100531_6178e2');"
+git diff --numstat (tracked):
+4	4	app/MRSolve.m
+84	5	app/pages/pageLap.m
+3	1	solveline/solvelineStages.m
+8	1	solveline/stageViews.m
+
+new    80 lines  app\pages\pageCar.m
+new    39 lines  solveline\views\viewLapTraces.m
+new    17 lines  solveline\views\viewDesignRecords.m
+new    61 lines  solveline\stages\stageLapTraces.m
+new    53 lines  solveline\stages\stageImportScoreMat.m
+new    84 lines  solveline\stages\stageDesignRecords.m
+new   108 lines  tests\app\test_page_lap_telemetry.m
+new    67 lines  tests\app\test_page_car.m
+replaced   162 ->   162 lines  app\MRSolve.m
+replaced    27 ->    29 lines  solveline\stageViews.m
+replaced    61 ->   140 lines  app\pages\pageLap.m
+replaced   244 ->   261 lines  solveline\stages\stageFrameStructure.m
+replaced    25 ->    34 lines  solveline\importStages.m
+replaced    98 ->   102 lines  tests\app\test_import_stages.m
+replaced   130 ->   164 lines  tests\app\test_page_structure.m
+ M app/MRSolve.m
+ M app/pages/pageLap.m
+ M solveline/solvelineStages.m
+ M solveline/stageViews.m
+?? app/pages/pageAero.m
+?? app/pages/pageCar.m
+?? app/pages/pageCorners.m
+?? app/pages/pageExport.m
+?? app/pages/pageIntakeExhaust.m
+?? app/pages/pageStructure.m
+?? solveline/importStages.m
+?? solveline/slMdRead.m
+?? solveline/slSkeletonRead.m
+?? solveline/stages/stageAeroPackage.m
+?? solveline/stages/stageCadPackage.m
+?? solveline/stages/stageCornersPack.m
+?? solveline/stages/stageDesignRecords.m
+?? solveline/stages/stageFrameStructure.m
+?? solveline/stages/stageImportLayoutMass.m
+?? solveline/stages/stageImportScore.m
+?? solveline/stages/stageImportScoreMat.m
+?? solveline/stages/stageIntakeExhaust.m
+?? solveline/stages/stageLapTraces.m
+?? solveline/views/viewAeroPackage.m
+?? solveline/views/viewCadPackage.m
+?? solveline/views/viewCornersPack.m
+?? solveline/views/viewDesignRecords.m
+?? solveline/views/viewFrameStructure.m
+?? solveline/views/viewIntakeExhaust.m
+?? solveline/views/viewLapTraces.m
+?? tests/app/appPagesFixture.m
+?? tests/app/test_import_stages.m
+?? tests/app/test_page_car.m
+?? tests/app/test_page_corners.m
+?? tests/app/test_page_export.m
+?? tests/app/test_page_lap_telemetry.m
+?? tests/app/test_page_structure.m
+
+
+[mrq i001: 4502.9 s, finished 20-Nov-2026 15:30:59]

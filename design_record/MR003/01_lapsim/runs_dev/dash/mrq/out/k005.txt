@@ -1,0 +1,11 @@
+MRQ ERROR: Error using mrq_server (line 33)
+Error: Unexpected '{'. When calling a function or indexing a variable, use parentheses. Otherwise, check for mismatched delimiters.
+
+Error in mrq_server (line 33)
+        mrqTxt = evalc('try, eval(mrqCode); catch mrqE, fprintf(''MRQ ERROR: %s\n'', getReport(mrqE, ''extended'', ''hyperlinks'', ''off'')); end');
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in run (line 100)
+evalin('caller', strcat(scriptStem, ';'));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[mrq k005: 0.2 s, finished 19-Nov-2026 11:12:23]

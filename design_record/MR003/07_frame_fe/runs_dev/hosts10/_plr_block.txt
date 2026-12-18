@@ -1,0 +1,15 @@
+% rocker pivot load ratio (18 Nov 2026, R06A, shadow hosts10; frame load audit r0: the R05A rear pivot carried 2.8-3.2 x the
+% wheel load). Statics of the massless rocker at every valid pose, per unit vertical wheel load W: virtual work gives the damper
+% force F_d = W / |MR|; moments about the pivot axis u give the rod force F_p m_p + F_d m_d = 0 with m = (r x e) . u (signed, so a
+% pullrod comes out negative = tension); pivot reaction = |F_p e_p + F_d e_d|. e_p = rod line outer -> rocker, e_d = damper line
+% chassis eye -> rocker (a compressed damper pushes the rocker away from its eye). rp.pivotLoadRatioMax caps the worst pose.
+plrMax = getfield_or(rp, 'pivotLoadRatioMax', inf); rho = NaN(numel(z), 1);
+for kk = find(pose.valid(:)).'
+    eP = unit(pose.RP(kk, :) - pose.PO(kk, :)); eD = unit(pose.RD(kk, :) - c.damper.chassis);
+    mP = dot(cross(pose.RP(kk, :) - c.rocker.p1, eP), u); mD = dot(cross(pose.RD(kk, :) - c.rocker.p1, eD), u);
+    if abs(mP) < 1e-6, mP = 1e-6; end
+    Fd = 1 / max(abs(mr(kk)), 1e-6); Fp = -Fd * mD / mP;
+    rho(kk) = norm(Fp * eP + Fd * eD); if kk == i0, d.pushrodLoadRatio = Fp; d.damperLoadRatio = Fd; end
+end
+d.pivotLoadRatio = max(rho); d.pivotLoadRatioRide = rho(i0); plr = -1;
+if isfinite(plrMax), plr = d.pivotLoadRatio - plrMax; end

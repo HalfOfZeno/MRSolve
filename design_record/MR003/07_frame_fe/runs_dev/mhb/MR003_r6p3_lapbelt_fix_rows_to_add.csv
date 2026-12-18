@@ -1,0 +1,14 @@
+# rows to add to / replace in MR003_frame_r6p3_skeleton.csv for the lap belt fix C3; mm; car axes
+POINT,XN_L,NODE,917.1980,273.4970,167.7210,NEW node where FL1-M8 crosses the SIS diagonal F8-M1 (splits F8-M1; no existing node moves)
+POINT,XN_R,NODE,917.1980,-273.4970,167.7210,NEW node where FL1-M8 crosses the SIS diagonal F8-M1
+MEMBER,F8_L-XN_L,F8_L,XN_L,impact,B,31.75,1.245,1,0.2558,0.0174,impact (F8-M1 split at XN)
+MEMBER,XN_L-M1_L,XN_L,M1_L,impact,B,31.75,1.245,1,0.3048,0.0026,impact (F8-M1 split at XN)
+MEMBER,F8_R-XN_R,F8_R,XN_R,impact,B,31.75,1.245,1,0.2597,0.0160,impact (F8-M1 split at XN)
+MEMBER,XN_R-M1_R,XN_R,M1_R,impact,B,31.75,1.245,1,0.3155,0.0024,impact (F8-M1 split at XN)
+MEMBER,FL1_L-XN_L,FL1_L,XN_L,harness,B,31.75,1.245,1,0.2422,0.0015,"lap belt node support, FL1 to the crossing with F8-M1 (NEW)"
+MEMBER,XN_L-M8_L,XN_L,M8_L,harness,B,31.75,1.245,1,0.2726,0.0086,"lap belt node support, crossing to the upper SIS node (NEW)"
+MEMBER,FL1_L-F8_L,FL1_L,F8_L,harness,B,31.75,1.245,1,0.2812,0.0166,"lap belt node support, forward diagonal (NEW)"
+MEMBER,FL1_R-XN_R,FL1_R,XN_R,harness,B,31.75,1.245,1,0.2388,0.0014,"lap belt node support, FL1 to the crossing with F8-M1 (NEW)"
+MEMBER,XN_R-M8_R,XN_R,M8_R,harness,B,31.75,1.245,1,0.2953,0.0083,"lap belt node support, crossing to the upper SIS node (NEW)"
+MEMBER,FL1_R-F8_R,FL1_R,F8_R,harness,B,31.75,1.245,1,0.2821,0.0146,"lap belt node support, forward diagonal (NEW)"
+# delete: MEMBER F8_L-M1_L and F8_R-M1_R (replaced by F8-XN + XN-M1)

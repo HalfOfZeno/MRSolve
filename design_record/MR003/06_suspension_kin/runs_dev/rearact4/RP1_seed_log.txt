@@ -1,0 +1,52 @@
+rear feasSeed from the reference corner: worst row 51.603 -> 14.338258 in 29 s (exit -2, 22 rows violated)
+  scaled search from the reference corner: worst row 51.603 -> 21.355803 in 29 s (exit -2, 23 rows violated)
+  scaled search from the feasSeed result: worst row 14.338 -> 14.909037 in 24 s (exit -2, 22 rows violated)
+  start 1 (+-15 %): worst row 147.745 -> 14.156149 in 71 s (exit -2, 31 rows violated)
+  start 2 (+-15 %): worst row 127.698 -> 16.179952 in 44 s (exit -2, 28 rows violated)
+  start 3 (+-15 %): worst row 75.074 -> 21.355906 in 25 s (exit 2, 28 rows violated)
+  start 4 (+-30 %): worst row 142.159 -> 19.633499 in 81 s (exit -2, 20 rows violated)
+  start 5 (+-30 %): worst row 89.103 -> 16.775400 in 87 s (exit -2, 20 rows violated)
+  start 6 (+-30 %): worst row 132.968 -> 59.796440 in 8 s (exit 2, 25 rows violated)
+rear seed (start 1): 239 rows, 31 violated, worst 14.15615
+      14.1561  (c) pushrod to tube CL-PB
+      14.1561  tube clearance (old rule, real tubes)
+      14.1559  (a) axle to tube PB-DLa
+      14.1559  pushrod rod-end misalignment
+      14.1559  (c) damper body to tube CL-PB
+      14.1559  pushrod angle >= 25
+      14.1559  pushrod point within 30 of the arm plane
+      14.1559  usable travel >= 51.2
+      14.1559  lever cap (damper)
+      14.1559  rocker planar
+      14.1558  (c) pushrod to tube PB-PM
+      14.0641  lever >= 30 (pushrod)
+      12.3904  keep-out clouds / boxes / half shafts
+      12.2199  host window pivot (rule B)
+      12.1411  ride length
+rear seed done: worst row 14.156149, 400 s
+rear feasSeed from the reference corner: worst row 119.042 -> 21.320744 in 68 s (exit -2, 18 rows violated)
+  scaled search from the reference corner: worst row 119.042 -> 46.296476 in 31 s (exit -2, 27 rows violated)
+  scaled search from the feasSeed result: worst row 21.321 -> 21.640653 in 23 s (exit -2, 26 rows violated)
+  start 1 (+-15 %): worst row 92.417 -> 23.362385 in 40 s (exit -2, 17 rows violated)
+  start 2 (+-15 %): worst row 83.955 -> 22.441719 in 47 s (exit -2, 22 rows violated)
+  start 3 (+-15 %): worst row 108.911 -> 21.738950 in 32 s (exit -2, 24 rows violated)
+  start 4 (+-30 %): worst row 148.162 -> 140.668401 in 4 s (exit 2, 28 rows violated)
+  start 5 (+-30 %): worst row 100.712 -> 28.469599 in 24 s (exit -2, 17 rows violated)
+  start 6 (+-30 %): worst row 139.572 -> 15.414649 in 38 s (exit -2, 24 rows violated)
+rear seed (start 6): 239 rows, 24 violated, worst 15.41465
+      15.4146  (c) rocker body to tube PB-DLa
+      15.4145  host window damper eye
+      15.4102  lever cap (damper)
+      15.4100  lever >= 30 (pushrod)
+      15.4099  pushrod angle >= 25
+      15.4099  pushrod point within 30 of the arm plane
+      15.4099  tube clearance (old rule, real tubes)
+      15.4099  (c) pushrod to tube CL-PB
+      15.4098  ride length
+      15.1336  rocker planar
+      14.6756  (c) pushrod to tube PB-PM
+      13.6846  (c) damper body to tube DLb-PB_ (mirror image)
+      13.3243  (c) rocker body to tube DLb-PB_ (mirror image)
+      11.7471  host window pivot (rule B)
+      11.4978  (c) damper body to tube PB-DLa
+rear seed done: worst row 15.414649, 307 s

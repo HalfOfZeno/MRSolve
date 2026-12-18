@@ -1,0 +1,4 @@
+A frame basis: revA, RB: r6.2 mass and K (31.48 kg, K 777); RB_r6p3b: 31.91 kg, K 922.7 (r63b.tubeKg 29.992 + 0.08 x 24 hot ends; K = r63b.R.K, front bosses pinned (engine out r63b.Rn.K 830.7))
+A revA: capped 574.957 | uncapped 604.686 | FSG stretch 412.627 | times [3.814 4.783 69.149 66.953] | per event capped [75 75 100 324.96] uncapped [75.92 97.66 104.44 326.66] | bars [700 125] | 22 laps
+A RB: capped 575.000 | uncapped 605.761 | FSG stretch 413.502 | times [3.823 4.777 69.092 66.916] | per event capped [75 75 100 325] uncapped [75.41 98.22 104.82 327.3] | bars [700 125] | 22 laps
+A RB_r6p3b: capped 575.000 | uncapped 605.794 | FSG stretch 413.571 | times [3.824 4.779 69.095 66.895] | per event capped [75 75 100 325] uncapped [75.35 97.98 104.8 327.67] | bars [700 125] | 22 laps

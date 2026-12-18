@@ -1,0 +1,1234 @@
+{
+  "schema": "MRSolve.run/1",
+  "runId": "20261117T141729_5aca80",
+  "solveline": "derive",
+  "status": "gateFailed",
+  "created": "2026-11-17T14:17:29.693Z",
+  "started": "2026-11-17T14:17:29.693Z",
+  "finished": "2026-11-17T14:18:30.855Z",
+  "wall_s": 61.4859749,
+  "attempt": 1,
+  "attempts": [],
+  "spec": {
+    "kind": "name",
+    "id": "MR002G",
+    "hash": "f738815c981db01c",
+    "file": "car/specs/MR002G.m",
+    "header": {
+      "id": "MR002G",
+      "parent": "",
+      "reason": "",
+      "status": ""
+    }
+  },
+  "ctx": {
+    "name": "",
+    "hash": ""
+  },
+  "codeVersion": {
+    "gitRev": "67f13623968df904603c7ce7174a85be093c1646",
+    "dirty": true,
+    "dirtyFiles": [
+      "?? \"Claude outputs/\"",
+      "?? data/car/MR003/MR003_ie_capsules_revD.csv",
+      "?? proposals/",
+      "?? reports/ranking/ranking_v2c.mat"
+    ],
+    "gitError": "",
+    "codeRoot": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite"
+  },
+  "machine": {
+    "host": "yogiwindows",
+    "computer": "PCWIN64",
+    "matlab": "26.1.0.3251617 (R2026a) Update 2",
+    "release": "2026a",
+    "numCores": 6,
+    "maxCompThreads": 6,
+    "pid": 25352,
+    "physicalMemory_GB": 15.882068634033203,
+    "pool": {
+      "type": "none",
+      "numWorkers": 0
+    }
+  },
+  "job": {
+    "jobId": "",
+    "workerId": "",
+    "attempt": 0
+  },
+  "opts": {
+    "stages": [
+      "corners"
+    ],
+    "stageOpts": {
+      "corners": {
+        "mode": "optimize",
+        "layoutRun": "20261116T223158_9ca398",
+        "nStarts": 12,
+        "direct": true,
+        "axles": [
+          "none"
+        ],
+        "seed": "car",
+        "cc": {
+          "rack": "between",
+          "rackY": [
+            143.78,
+            145.78
+          ],
+          "lowBase": [
+            false,
+            true
+          ],
+          "baseBand": [
+            80,
+            230
+          ],
+          "actuationExtra": {
+            "front": {
+              "hostModel": {
+                "nodes": "<struct [1 16]>",
+                "tubes": "<struct [1 28]>",
+                "hosts": {
+                  "pivot": "<cell, nested too deep to record>",
+                  "damper": "<cell, nested too deep to record>"
+                },
+                "share": "<struct [1 2]>",
+                "tab": [
+                  17.1,
+                  23
+                ],
+                "axTol": 2,
+                "sepMin": 28,
+                "mirrorDamper": true,
+                "tabDamper": [
+                  17.1,
+                  40
+                ],
+                "tabDamperNodes": [
+                  "<char, nested too deep to record>"
+                ]
+              },
+              "floorSpace": {
+                "zf": [
+                  35,
+                  0.0064516129032258064
+                ],
+                "panel": 8,
+                "clear": 17
+              },
+              "legOrderMin": 28
+            },
+            "rear": {
+              "hostModel": {
+                "nodes": "<struct [1 18]>",
+                "tubes": "<struct [1 22]>",
+                "hosts": {
+                  "pivot": "<cell, nested too deep to record>",
+                  "damper": "<cell, nested too deep to record>",
+                  "toe": "<cell, nested too deep to record>"
+                },
+                "share": "<struct [1 4]>",
+                "tab": [
+                  17.1,
+                  23
+                ],
+                "axTol": 2,
+                "sepMin": 28,
+                "mirrorDamper": true
+              },
+              "halfShaftWindow": {
+                "pIn": [
+                  [
+                    1626.1688106342415,
+                    149,
+                    251.79027795222356
+                  ],
+                  [
+                    1626.1688106342415,
+                    191,
+                    251.79027795222356
+                  ]
+                ],
+                "bootR": 45,
+                "bootL": 80,
+                "shaftR": 15,
+                "clear": 17,
+                "tubes": [
+                  "<char, nested too deep to record>",
+                  "<char, nested too deep to record>",
+                  "<char, nested too deep to record>",
+                  "<char, nested too deep to record>",
+                  "<char, nested too deep to record>",
+                  "<char, nested too deep to record>",
+                  "<char, nested too deep to record>",
+                  "<char, nested too deep to record>",
+                  "<char, nested too deep to record>",
+                  "<char, nested too deep to record>",
+                  "<char, nested too deep to record>",
+                  "<char, nested too deep to record>"
+                ],
+                "articulationMax": 12
+              },
+              "keepOutClouds": "<struct [1 4]>",
+              "floorSpace": {
+                "zf": [
+                  35,
+                  0.0064516129032258064
+                ],
+                "panel": 8,
+                "clear": 17,
+                "roof": [
+                  1290,
+                  8,
+                  1660,
+                  18,
+                  150,
+                  485
+                ]
+              },
+              "legOrderMin": 28
+            }
+          },
+          "tieInnerBoxRear": [
+            [
+              1690.6,
+              253,
+              47.6
+            ],
+            [
+              1736,
+              293.875,
+              447.4
+            ]
+          ],
+          "toeLinkPostOff": true,
+          "rearFrontPlane": false,
+          "actuationBoxRear": [
+            [
+              1250.9606205120174,
+              1860.875
+            ],
+            [
+              116.125,
+              393.875
+            ],
+            [
+              25,
+              938.875
+            ]
+          ],
+          "keepOutBoxesRear": [
+            [
+              [
+                1461,
+                1848
+              ],
+              [
+                -725,
+                725
+              ],
+              [
+                730,
+                871
+              ]
+            ]
+          ],
+          "planar": true,
+          "rearPostFree": true,
+          "postWindow_mm": [
+            -120,
+            0
+          ],
+          "actY": [
+            0,
+            233.875
+          ],
+          "actZ": [
+            75,
+            631.875
+          ]
+        },
+        "rankingFile": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\reports\\ranking\\ranking_v2c.mat",
+        "carSet": [
+          "geometry.rimInnerRadius_m",
+          "geometry.uprightAxialMin_mm",
+          "geometry.uprightRadiusMin_mm",
+          "design.wheelRateTarget_Npmm",
+          "steering.rackTravel_mm",
+          "steering.rackMmPerTurn",
+          "steering.tieRodAngleMax_deg",
+          "steering.rackModel",
+          "geometry.hpFront",
+          "geometry.hpRear",
+          "design.minGroundClearance_mm",
+          "design.maxPivotInclination_deg",
+          0.159,
+          65.6,
+          60,
+          [
+            35.46,
+            41.9
+          ],
+          67.68,
+          101.65,
+          9.5,
+          "NARRco Mk II 11.4 T15",
+          {
+            "side": "L",
+            "corner": "front",
+            "upper": {
+              "ballJoint0": [
+                -22.438484502187642,
+                535.80393190242046,
+                380.832
+              ],
+              "axisPoint": [
+                -20.965668033850307,
+                226.74327807100025,
+                342.96630738058388
+              ],
+              "axisDir": [
+                0.99659456439290561,
+                0.01942425532572525,
+                0.080137210629993308
+              ],
+              "legSpread": 336.51514729337242,
+              "legPoints": [
+                [
+                  -188.65025134807678,
+                  223.475,
+                  329.48261476116778
+                ],
+                [
+                  146.71891528037617,
+                  230.0115561420005,
+                  356.45
+                ]
+              ]
+            },
+            "lower": {
+              "ballJoint0": [
+                -23.837473785620169,
+                562.403411425569,
+                197.37858313958057
+              ],
+              "axisPoint": [
+                -28.436716879672304,
+                225.5625,
+                189.76317009302502
+              ],
+              "axisDir": [
+                0.99759014425958514,
+                0.011898229769690754,
+                0.068354489278229985
+              ],
+              "legSpread": 350.89253450419153,
+              "legPoints": [
+                [
+                  -203.46018393749625,
+                  223.475,
+                  177.77063009923617
+                ],
+                [
+                  146.58675017815165,
+                  227.65,
+                  201.75571008681388
+                ]
+              ]
+            },
+            "tie": {
+              "outer0": [
+                -112.91531011994878,
+                548.75637734189729,
+                337.89290804317
+              ],
+              "inner0": [
+                -125.97121826093812,
+                143.78,
+                308.06664487894221
+              ],
+              "rackAxisDir": [
+                0,
+                1,
+                0
+              ]
+            },
+            "wheel": {
+              "center0": [
+                0,
+                625,
+                255.832
+              ],
+              "staticRadius": 255.832,
+              "width": 239,
+              "staticCamber0": -3.0311888873143009,
+              "rimRadius": 165.1
+            },
+            "pushrod": {
+              "attachedTo": "lower",
+              "inboardOnArm": [
+                -69.756742950572644,
+                527.82661364544754,
+                190.12084190053167
+              ]
+            },
+            "bellcrank": {
+              "pivot": [
+                -217.091790903355,
+                178.6301663083556,
+                333.17738377585442
+              ],
+              "axisDir": [
+                -0.50344954746786386,
+                -0.32400434651838245,
+                -0.80097424215239232
+              ],
+              "pushrodArmPoint0": [
+                -247.08941672403671,
+                190.14449580873313,
+                376.59924067002055
+              ],
+              "damperArmPoint0": [
+                -315.2245904247643,
+                193.38355178616979,
+                358.98213484284338
+              ],
+              "halfSpan": 24.604205540582704
+            },
+            "damper": {
+              "chassisPoint": [
+                -395.62572196638178,
+                45.55883685314253,
+                424.22517055251348
+              ]
+            },
+            "compliance": {
+              "toePerFy": 0,
+              "camberPerFy": 0,
+              "toePerMz": 0
+            }
+          },
+          {
+            "side": "L",
+            "corner": "rear",
+            "upper": {
+              "ballJoint0": [
+                1610,
+                510.8745953547122,
+                380.832
+              ],
+              "axisPoint": [
+                1545.7344923815174,
+                293.27686419632886,
+                361.15672951440075
+              ],
+              "axisDir": [
+                0.95281943006462189,
+                0.0040494408540805446,
+                -0.30351068468852738
+              ],
+              "legSpread": 277.52591421015887,
+              "legPoints": [
+                [
+                  1413.518450678574,
+                  292.71495180879452,
+                  403.27276963476817
+                ],
+                [
+                  1677.9505340844607,
+                  293.83877658386319,
+                  319.04068939403334
+                ]
+              ]
+            },
+            "lower": {
+              "ballJoint0": [
+                1605.94499563818,
+                540.997889991304,
+                173.08491354426886
+              ],
+              "axisPoint": [
+                1568.1802391533995,
+                293.785415125418,
+                162.60001478683176
+              ],
+              "axisDir": [
+                0.99160717410970844,
+                0.00061282387518485088,
+                0.12928587200872449
+              ],
+              "legSpread": 292.36744261951418,
+              "legPoints": [
+                [
+                  1423.22341236459,
+                  293.695830250836,
+                  143.70052490381946
+                ],
+                [
+                  1713.1370659422089,
+                  293.875,
+                  181.49950466984407
+                ]
+              ]
+            },
+            "tie": {
+              "outer0": [
+                1635.6956940808855,
+                493.25126749065925,
+                153.0725646436839
+              ],
+              "inner0": [
+                1694.995190696141,
+                280.49804353894177,
+                162.93395671433677
+              ],
+              "rackAxisDir": [
+                0,
+                1,
+                0
+              ]
+            },
+            "wheel": {
+              "center0": [
+                1550,
+                605,
+                255.832
+              ],
+              "staticRadius": 255.832,
+              "width": 239,
+              "staticCamber0": -1.5815186554261842,
+              "rimRadius": 165.1
+            },
+            "pushrod": {
+              "attachedTo": "lower",
+              "inboardOnArm": [
+                1639.91239143188,
+                488.42266168304928,
+                205.16150254440086
+              ]
+            },
+            "bellcrank": {
+              "pivot": [
+                1708.2977363485491,
+                250.76027817235098,
+                332.87606082934929
+              ],
+              "axisDir": [
+                0.86789634369056845,
+                0.48940182562727386,
+                0.085098705520320742
+              ],
+              "pushrodArmPoint0": [
+                1700.5351748524959,
+                296.69884903440681,
+                355.29882735699971
+              ],
+              "damperArmPoint0": [
+                1764.4242167135574,
+                168.83924996657205,
+                335.53925231154614
+              ],
+              "halfSpan": 19.585133824163403
+            },
+            "damper": {
+              "chassisPoint": [
+                1722.2450709259272,
+                224.73926785210594,
+                169.54083766505536
+              ]
+            },
+            "compliance": {
+              "toePerFy": 0,
+              "camberPerFy": 0,
+              "toePerMz": 0
+            },
+            "driveshaft": {
+              "inboardPoint": [
+                1520,
+                60,
+                155.832
+              ]
+            }
+          },
+          32,
+          90
+        ]
+      }
+    },
+    "root": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite",
+    "codeRoot": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite",
+    "registry": "solvelineStages",
+    "cache": "use",
+    "stopOnGateFail": true,
+    "requireGit": false,
+    "specDir": "car\\specs",
+    "cancelFile": "",
+    "pool": false
+  },
+  "stages": [
+    {
+      "name": "spec",
+      "label": "Spec (validate, hash)",
+      "planNo": "0",
+      "step": 5,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "car",
+      "label": "Car (buildCar)",
+      "planNo": "1",
+      "step": 5,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "context",
+      "label": "Context (FS 2027 ctx)",
+      "planNo": "2",
+      "step": 5,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "layoutMass",
+      "label": "Layout + mass",
+      "planNo": "3",
+      "step": 6,
+      "implemented": true,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "corners",
+      "label": "Corners (ranked F/R solve)",
+      "planNo": "4",
+      "step": 7,
+      "implemented": true,
+      "selected": true,
+      "status": "gateFailed",
+      "started": "2026-11-17T14:17:30.140Z",
+      "finished": "2026-11-17T14:18:30.841Z",
+      "wall_s": 60.6848879,
+      "inputsHash": "7bd7f3a8ea7c0e20",
+      "codeHash": "dd2d815547d3b845",
+      "codeFiles": 125,
+      "cacheKey": "444ad889d58c6f7a",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "runs/_cache/corners/444ad889d58c6f7a.mat",
+      "gate": {
+        "pass": false,
+        "message": "optimize: front feasible, rear feasible; half shaft inboard 10.3 / outboard 10.4 deg",
+        "metrics": {
+          "frontGMax": 1.3049898939243576E-9,
+          "rearGMax": 0,
+          "cvInboard_deg": 10.347623475388724,
+          "cvOutboard_deg": 10.365546935649707,
+          "cvOk": true
+        }
+      },
+      "summary": {
+        "specId": "MR002G",
+        "mode": "optimize",
+        "stations": {
+          "v": {
+            "dxD": -142.82121826093811,
+            "dzH": -8.6333551210577752,
+            "dFH": -128.45986645868572,
+            "dMH": 122.00683877295543,
+            "lean": 0,
+            "gE": 73.841751209957977,
+            "L": 1550,
+            "dd": 76.1688106342414,
+            "dzE": -2.0429851021286041,
+            "thE": -0.14649155631323652,
+            "dzd": -4.0097220477764637
+          },
+          "source": "Step 6 run 20261116T223158_9ca398: pick + station window"
+        },
+        "front": {
+          "metrics": {
+            "rcHeight": 52.062733127422057,
+            "rcMigration": 24.607067470701772,
+            "camberGain": -0.029927902202745733,
+            "rollCamber": 0.67350407742857943,
+            "bumpSteer": 0.26088507297110003,
+            "heaveCamber": 0.76898423878447053,
+            "caster": 0.43692087701879923,
+            "kpi": 8.250000000068896,
+            "scrub": 33.978056031513461,
+            "trail": 25.342654377603672,
+            "anti": 19.751112019333288,
+            "kingpinLength": 185.37703644108774,
+            "apex": [
+              56.763092513271971,
+              55.000000916069304
+            ],
+            "pivotInclination": [
+              4.5973218840729215,
+              3.9197578841109788
+            ],
+            "steerSense": -1,
+            "ackermann": 3.2690594268704256,
+            "outerLock": 21.772025717340828,
+            "innerLock": 22.003442011656773,
+            "tyreClearance": 5.00000005080284,
+            "groundClearance": 146.95752571334779,
+            "groundClearanceStatic": 177.77063009923617,
+            "tieRodAngle": 9.50000000130499,
+            "toeLinkRatio": 0.2783946142966196,
+            "floorClear": 133.49638586817954
+          },
+          "actuation": {
+            "motionRatio": 0.90982944548562161,
+            "progression": 1.0499999402187905,
+            "usableTravel": 51.983516401778004,
+            "droop": 21.983516401778004,
+            "bump": 30,
+            "rockerSweep": 31.885976726314386,
+            "tyreClearance": 70.369318213153733,
+            "keepOutCloudG": -0.70002541492777937,
+            "tubeClearanceG": -1,
+            "nodeWindowG": -1,
+            "pushrodOutOfPlane_deg": 9.33609090487869,
+            "damperOutOfPlane_deg": 13.639692952210456,
+            "hostPivot": {
+              "node": "PU",
+              "tube": 10
+            },
+            "hostDamper": {
+              "node": "BX",
+              "tube": 21
+            },
+            "hostWindowPivot": -0.15087267138443394,
+            "hostWindowDamper": -0.04350299911971689,
+            "hostTabPivot": null,
+            "hostTabDamper": null,
+            "transmissionAngleMin_deg": 40.235990494922113,
+            "rockerAxialOffset": 23.95581156032242
+          },
+          "boxNames": [
+            "upper_mf",
+            "upper_mr",
+            "lower_mf",
+            "lower_mr",
+            "tie_inner"
+          ],
+          "gMax": 1.3049898939243576E-9,
+          "nViolated": 0,
+          "feasible": true,
+          "boxViolations": []
+        },
+        "rear": {
+          "metrics": {
+            "rcHeight": 52.005789344631445,
+            "rcMigration": 27.745593165322571,
+            "camberGain": -0.037044815839978852,
+            "rollCamber": 0.60879510222688,
+            "bumpSteer": 0.020182408979586324,
+            "heaveCamber": 0.966459331265255,
+            "caster": 1.1182112869849896,
+            "kpi": 8.250378342206302,
+            "scrub": 38.904824955054323,
+            "trail": -52.566560390969926,
+            "anti": 14.609379635721567,
+            "kingpinLength": 209.95882422747161,
+            "apex": [
+              61.969537533350625,
+              60.271212594250386
+            ],
+            "pivotInclination": [
+              -17.668735189614669,
+              7.428328954377835
+            ],
+            "tyreClearance": 24.14239709239331,
+            "groundClearance": 113.70043866519373,
+            "groundClearanceStatic": 143.70052490381946,
+            "toeLinkRatio": 3.44252100089332,
+            "toeLinkTubeClear": 13.362707928816839,
+            "toeHostWindow": -0.48445204449269852,
+            "toeHost": {
+              "node": "PB",
+              "tube": 6
+            },
+            "halfShaftWindow": 0.39020936598350886,
+            "cvInboard": 11.356085324905184,
+            "cvOutboard": 11.340620276287519,
+            "cvPlunge": 2.6521214438300262,
+            "floorClear": 84.361817502841888,
+            "diffuserRoofClear": 6.0937453833734452
+          },
+          "actuation": {
+            "motionRatio": 0.9765610373829986,
+            "progression": 1.0499999979492389,
+            "usableTravel": 50.488884411329394,
+            "droop": 20.488884411329391,
+            "bump": 30,
+            "rockerSweep": 36.712605845084653,
+            "tyreClearance": 62.921878712478446,
+            "keepOutCloudG": -1,
+            "tubeClearanceG": -1,
+            "nodeWindowG": -1,
+            "pushrodOutOfPlane_deg": 6.9054832376755249,
+            "damperOutOfPlane_deg": 8.9542681644647377,
+            "hostPivot": {
+              "node": "PM",
+              "tube": 7
+            },
+            "hostDamper": {
+              "node": "PB",
+              "tube": 6
+            },
+            "hostWindowPivot": -0.841930853543321,
+            "hostWindowDamper": -0.92329648721407764,
+            "hostTabPivot": null,
+            "hostTabDamper": null,
+            "transmissionAngleMin_deg": 44.495139214611065,
+            "rockerAxialOffset": 17.653470112187708
+          },
+          "boxNames": [
+            "upper_mf",
+            "upper_mr",
+            "lower_mf",
+            "lower_mr",
+            "tie_inner"
+          ],
+          "gMax": 0,
+          "nViolated": 0,
+          "feasible": true,
+          "boxViolations": []
+        },
+        "cv": {
+          "maxInboard_deg": 10.347623475388724,
+          "maxOutboard_deg": 10.365546935649707,
+          "plungeRange_mm": [
+            -2.6496251571194875,
+            1.6733868308290312
+          ],
+          "length_mm": 461.34913377023526,
+          "angleTolerance_deg": 0.49675475417437975,
+          "lengthTolerance_mm": 4,
+          "valid": true,
+          "limits": {
+            "articulationMax_deg": 12,
+            "plungeMax_mm": 12,
+            "outboardOffset_mm": 0
+          },
+          "g": [
+            -1.1556217704368965,
+            -1.1376983101759137,
+            -5.3503748428805125
+          ]
+        },
+        "targetsSource": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\reports\\ranking\\ranking_v2c.mat",
+        "solve": {
+          "front": {
+            "feasible": null,
+            "gMax": null,
+            "time_s": 0
+          },
+          "rear": {
+            "feasible": null,
+            "gMax": null,
+            "time_s": 0
+          }
+        },
+        "recheck": {
+          "v": {
+            "dxD": -142.82121826093811,
+            "dzH": -8.6333551210577752,
+            "dFH": -126.52594900979798,
+            "dMH": 122.00683877295543,
+            "lean": 0,
+            "gE": 73.841751209957977,
+            "L": 1550,
+            "dd": 76.1688106342414,
+            "dzE": -2.0429851021286041,
+            "thE": -0.14649155631323652,
+            "dzd": -4.0097220477764637
+          },
+          "info": {
+            "frontHoopX": 146.65283272926391,
+            "mainHoopBaseX": 1218.0856205120174,
+            "rearPostX": 1695.5438000133349,
+            "postShift_mm": -24.456199986665069,
+            "rearCage": true,
+            "cageFrontX": 1418.370931521582,
+            "cageLength_mm": 277.172868491753,
+            "residual_mm": {
+              "FH": 0.06608255111225958,
+              "MH": 4.8524808430080384,
+              "cageFront": 4.8524808430080384,
+              "post": 17.593265928874075
+            }
+          },
+          "nFail": 3
+        },
+        "direct": {
+          "ctx": "FS2027_ctx_v2c",
+          "uncapped": 574.31893004368044,
+          "capped": 557.106296535221,
+          "bars": [
+            700,
+            125
+          ],
+          "before": {
+            "uncapped": 574.98716966661254,
+            "capped": 557.42170222129732,
+            "bars": [
+              700,
+              187.5
+            ]
+          }
+        }
+      },
+      "warnings": [
+        "Step 6 re-check at the pickup stations: Heel above the lower front-bulkhead support (packaging) 0.61 vs 0",
+        "Step 6 re-check at the pickup stations: Exhaust envelope (rev B, engine-fixed) to nearest frame tube: EXH secondary 1-4 / M1-M1_R (packaging) 15.02 vs 15",
+        "Step 6 re-check at the pickup stations: Exhaust envelope (rev B, frame-hung R2) to nearest frame tube: EXH R2 tail (side bay - outboard) / M8_R-PB_R (packaging) 14.86 vs 15",
+        "stations from the pickups: FH X 146.7, MH base X 1218.1 (Step 6 pick), rear cage front plane X 1418.4, rear post X 1695.5 (cage 277 mm long; post shift -24.5 mm, no station variable yet)",
+        "direct fsScoreCar: 574.32 uncapped / 557.11 capped (Step 6 pick 574.99 / 557.42)",
+        "data needed: frame member logic (host tubes for the rocker pivots / damper eyes): the actuation stage runs without host-tab rows",
+        "data needed: rear rocker / damper box (chassis.actuationBoxRear_mm): the car's own value is used (not derived from the stations yet)",
+        "data needed: rear cage member logic (user, other chat, 16 Nov 2026): the cage front-plane laterals must clear the engine; the corner boxes use the rails at the post Y"
+      ],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 1,
+        "message": "front gMax 1.3e-09, rear gMax 0; half shaft inboard 10.3 / outboard 10.4 deg (limit 12); Step 6 re-check: 3 row(s) fail",
+        "time": "2026-11-17T14:18:30.446Z"
+      }
+    },
+    {
+      "name": "revisions",
+      "label": "Revisions (child runs)",
+      "planNo": "5",
+      "step": 8,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "setup",
+      "label": "Setup (springs, bars)",
+      "planNo": "6",
+      "step": 9,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "package",
+      "label": "Package (stations, frame rules)",
+      "planNo": "7",
+      "step": 10,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "loadsSizing",
+      "label": "Loads + sizing (static, fatigue)",
+      "planNo": "7b",
+      "step": 11,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "score",
+      "label": "Score (fsScoreCar)",
+      "planNo": "8",
+      "step": 4,
+      "implemented": true,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "pick",
+      "label": "Pick (best pair beyond 2 sigma)",
+      "planNo": "9",
+      "step": 12,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    }
+  ],
+  "warnings": [
+    "spec header not read: specHeader(name) is not on the path yet (Step 3); parent / reason / status left empty"
+  ],
+  "error": {
+    "identifier": "",
+    "message": "",
+    "stage": "",
+    "report": ""
+  }
+}

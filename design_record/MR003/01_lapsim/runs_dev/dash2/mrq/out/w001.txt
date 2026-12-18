@@ -1,0 +1,37 @@
+1: function S = fsScoreCar(car, ctx, fidelity, opts)
+70: error('fsScoreCar:args', 'fsScoreCar(car, ctx, fidelity[, opts]): fidelity is required (''legacy'' | ''qss'' | ''qss-fine'' | ''7dof'').');
+84: checkCtx(ctx);
+87: h = scoringContextHash(ctx);
+94: if strcmp(fidelity, 'legacy') && ~strcmp(ctx.TminSource, 'legacy-FSG26-scaled')
+105: c0 = fsApplyScoringConventions(car, ctx.scoringCar);
+109: if isfield(ctx.barSearch, 'V_mps') && ~isempty(ctx.barSearch.V_mps), Vsearch = ctx.barSearch.V_mps; end
+120: Bc = solveBranch(c0, box, Vsearch, true, ctx, []);
+121: Bf = solveBranch(c0, box, ctx.barSearch.legacyFineV_mps, false, ctx, []);
+127: B = solveBranch(c0, box, Vsearch, false, ctx, o.barStart);
+131: error('fsScoreCar:eventFailed', 'Non-finite points for car %s (times %s s).', carHash, mat2str(B.T, 6));
+135: tm = B.times;
+136: if ~isequal(o.efficiency, false) && isfinite(ctx.efficiency.EFmin)
+139: Fq = fuelModelSI(rr{q}, B.ev.veh); fk(q) = Fq.fuel_kg; Lm(q) = Fq.lap_m;
+143: R = fsScoreTimes(tm, ctx, o.efficiency);
+160: S.times = R.timesSummary;
+161: S.timesRaw = tm;          % the exact struct scored by fsScoreTimes: per-course times (+ fuel); stageMonteCarlo fits these
+184: function o = parseOpts(opts)
+204: function checkCtx(ctx)
+205: if ~isstruct(ctx) || ~isscalar(ctx), error('fsScoreCar:ctx', 'ctx must be a scalar struct from buildScoringContext.'); end
+208: miss = setdiff(need, fieldnames(ctx));
+210: if ~strcmp(ctx.version, 'FS2027_ctx_v2')
+215: function B = solveBranch(c0, box, V, coarse, ctx, barStart)
+219: t = tic; k = ayCalibration(c, ctx.Vc, @mmdOneSided); c.sim.ayScale = k; tc = toc(t);
+220: t = tic; [T, ev] = fsEventTimesQSS(c, ctx.tracks); te = toc(t);
+221: times = struct('accel_s', T(1), 'skidpad_s', T(2), 'autocross_s', ev.autocrossLap_s, 'endurance_s', ev.enduranceLap_s);
+226: R = fsScoreTimes(times, ctx, false);   % branch selection on the dynamic events only (as mr005fScore)
+227: B = struct('P', R.totalUncapped, 'per', R.perEventUncapped, 'T', T, 'times', times, 'bars', bars, 'ayScale', k, 'ev', ev, ...
+232: function b = stripBranch(B)
+  Columns 1 through 7
+    {'benchFromCar.m'}    {'buildScoringCont…'}    {'efficiency_model…'}    {'fsEfficiency2027…'}    {'fsLapTraces.m'}    {'fsScore2027.m'}    {'fsScoreCar.m'}
+  Columns 8 through 14
+    {'fsScoreTimes.m'}    {'fsTminTransfer.m'}    {'fsae_total_score…'}    {'fuelModelSI.m'}    {'points_accelerat…'}    {'points_autocross…'}    {'points_endurance…'}
+  Columns 15 through 20
+    {'points_skidpad.m'}    {'saveScoringConte…'}    {'scoringContextHa…'}    {'scoringCop.m'}    {'time_score_linea…'}    {'time_score_quadr…'}
+
+[mrq w001: 0.5 s, finished 20-Nov-2026 08:51:34]

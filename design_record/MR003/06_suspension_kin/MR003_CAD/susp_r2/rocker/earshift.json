@@ -1,0 +1,196 @@
+{
+ "no_arb": {
+  "s_opt": -21.0,
+  "ears_at_opt": [
+   4513,
+   4501
+  ],
+  "ears_at_0": [
+   8694,
+   817
+  ],
+  "load_lines": [
+   {
+    "case": "Max lateral (lap sim peak, left turn)",
+    "kind": "ggv",
+    "w_star": -20.99460563709248,
+    "R_des": 3672.073167649081
+   },
+   {
+    "case": "Max lateral (lap sim peak, right turn)",
+    "kind": "ggv",
+    "w_star": -20.994605637092477,
+    "R_des": 8860.738059759102
+   },
+   {
+    "case": "Max braking (lap sim peak)",
+    "kind": "ggv",
+    "w_star": -20.994605637092477,
+    "R_des": 4365.883541527657
+   },
+   {
+    "case": "Max traction (lap sim peak)",
+    "kind": "ggv",
+    "w_star": -20.99460563709248,
+    "R_des": 4920.84956249546
+   },
+   {
+    "case": "Combined braking + lateral (friction ellipse,",
+    "kind": "ggv",
+    "w_star": -20.99460563709248,
+    "R_des": 2502.283782458608
+   },
+   {
+    "case": "Combined braking + lateral (friction ellipse,",
+    "kind": "ggv",
+    "w_star": -20.994605637092484,
+    "R_des": 7161.90026614417
+   },
+   {
+    "case": "Bump 3.0 g vertical (one wheel) - FL",
+    "kind": "design",
+    "w_star": -20.99460563709248,
+    "R_des": 2607.723212535737
+   },
+   {
+    "case": "Bump 3.0 g vertical (one wheel) - FR",
+    "kind": "design",
+    "w_star": -20.99460563709248,
+    "R_des": 2607.723212535737
+   },
+   {
+    "case": "Bump 3.0 g vertical (one wheel) - RL",
+    "kind": "design",
+    "w_star": -20.99460563709248,
+    "R_des": 8111.760196323977
+   },
+   {
+    "case": "Bump 3.0 g vertical (one wheel) - RR",
+    "kind": "design",
+    "w_star": -20.99460563709248,
+    "R_des": 2607.723212535737
+   },
+   {
+    "case": "Curb strike 3.0 g vertical + 2.0 g lateral in",
+    "kind": "design",
+    "w_star": -20.99460563709248,
+    "R_des": 2607.723212535737
+   },
+   {
+    "case": "Curb strike 3.0 g vertical + 2.0 g lateral in",
+    "kind": "design",
+    "w_star": -20.99460563709248,
+    "R_des": 2607.723212535737
+   },
+   {
+    "case": "Curb strike 3.0 g vertical + 2.0 g lateral in",
+    "kind": "design",
+    "w_star": -20.994605637092477,
+    "R_des": 8357.771820148102
+   },
+   {
+    "case": "Curb strike 3.0 g vertical + 2.0 g lateral in",
+    "kind": "design",
+    "w_star": -20.99460563709248,
+    "R_des": 2607.723212535737
+   }
+  ]
+ },
+ "arb": {
+  "s_opt": -19.1,
+  "ears_at_opt": [
+   4209,
+   4215
+  ],
+  "ears_at_0": [
+   6673,
+   1634
+  ],
+  "load_lines": [
+   {
+    "case": "Max lateral (lap sim peak, left turn)",
+    "kind": "ggv",
+    "w_star": -28.694908125246496,
+    "R_des": 5755.093466579958
+   },
+   {
+    "case": "Max lateral (lap sim peak, right turn)",
+    "kind": "ggv",
+    "w_star": -14.521402499616922,
+    "R_des": 6876.42762421573
+   },
+   {
+    "case": "Max braking (lap sim peak)",
+    "kind": "ggv",
+    "w_star": -20.994605637092477,
+    "R_des": 4365.883541527657
+   },
+   {
+    "case": "Max traction (lap sim peak)",
+    "kind": "ggv",
+    "w_star": -20.99460563709248,
+    "R_des": 4920.84956249546
+   },
+   {
+    "case": "Combined braking + lateral (friction ellipse,",
+    "kind": "ggv",
+    "w_star": -28.872005119777018,
+    "R_des": 3976.103068600649
+   },
+   {
+    "case": "Combined braking + lateral (friction ellipse,",
+    "kind": "ggv",
+    "w_star": -15.51463235019366,
+    "R_des": 5753.832409962202
+   },
+   {
+    "case": "Bump 3.0 g vertical (one wheel) - FL",
+    "kind": "design",
+    "w_star": -10.954009188378274,
+    "R_des": 1803.539241257075
+   },
+   {
+    "case": "Bump 3.0 g vertical (one wheel) - FR",
+    "kind": "design",
+    "w_star": -10.954009188378274,
+    "R_des": 1803.539241257075
+   },
+   {
+    "case": "Bump 3.0 g vertical (one wheel) - RL",
+    "kind": "design",
+    "w_star": -10.954009188378276,
+    "R_des": 5610.211144882767
+   },
+   {
+    "case": "Bump 3.0 g vertical (one wheel) - RR",
+    "kind": "design",
+    "w_star": -10.954009188378274,
+    "R_des": 1803.539241257075
+   },
+   {
+    "case": "Curb strike 3.0 g vertical + 2.0 g lateral in",
+    "kind": "design",
+    "w_star": -10.954009188378274,
+    "R_des": 1803.539241257075
+   },
+   {
+    "case": "Curb strike 3.0 g vertical + 2.0 g lateral in",
+    "kind": "design",
+    "w_star": -10.954009188378274,
+    "R_des": 1803.539241257075
+   },
+   {
+    "case": "Curb strike 3.0 g vertical + 2.0 g lateral in",
+    "kind": "design",
+    "w_star": -10.95400918837828,
+    "R_des": 5780.356356322112
+   },
+   {
+    "case": "Curb strike 3.0 g vertical + 2.0 g lateral in",
+    "kind": "design",
+    "w_star": -10.954009188378274,
+    "R_des": 1803.539241257075
+   }
+  ]
+ }
+}

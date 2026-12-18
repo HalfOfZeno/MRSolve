@@ -1,0 +1,65 @@
+r6.3b sizes: 2 rows PU-RK / RK-RK_ N -> C
+check: PU-RK in FR 25.4x1.2446, RK-RK_ 25.4x1.2446
+RURAI A0    td 0.0: t 3 M8 e/D 1.5 | 0.10 0.17 0.42 0.20 0.58 0.54 | host 0.96 [CU-PM 0.96 / PB-PM 0.93] | rod-end tilt 4.5 deg (limit 14) | thrust 243 N (7 %) | dbl  0.000 kg | host wall 1.59 -> foot 30; host wall 1.35 -> foot 31.75; host wall 1.30 -> foot 40; host wall 1.11 -> foot 50; 
+RURAI A1    td 0.0: t 3 M8 e/D 1.5 | 0.07 0.12 0.29 0.14 0.30 0.88 | host 0.74 [PB-PM 0.74 / PB-PM 0.73] | rod-end tilt 45.5 deg (limit 14) | thrust 2665 N (71 %) | dbl  0.000 kg | weld 0.73 / root 1.92 -> foot 30; weld 0.55 / root 1.51 -> foot 40; weld 0.39 / root 1.12 -> foot 50; 
+RURAI A1    td 1.0: t 3 M8 e/D 1.5 | 0.07 0.12 0.29 0.14 0.30 0.88 | host 0.74 [PB-PM 0.74 / PB-PM 0.73] | rod-end tilt 45.5 deg (limit 14) | thrust 2665 N (71 %) | dbl  0.000 kg | weld 0.73 / root 1.92 -> foot 30; weld 0.55 / root 1.51 -> foot 40; weld 0.39 / root 1.12 -> foot 50; 
+RURAI A1    td 1.5: t 3 M8 e/D 1.5 | 0.07 0.12 0.29 0.14 0.30 0.88 | host 0.74 [PB-PM 0.74 / PB-PM 0.73] | rod-end tilt 45.5 deg (limit 14) | thrust 2665 N (71 %) | dbl  0.000 kg | weld 0.73 / root 1.92 -> foot 30; weld 0.55 / root 1.51 -> foot 40; weld 0.39 / root 1.12 -> foot 50; 
+RURAI A1    td 2.0: t 3 M8 e/D 1.5 | 0.07 0.12 0.29 0.14 0.30 0.88 | host 0.74 [PB-PM 0.74 / PB-PM 0.73] | rod-end tilt 45.5 deg (limit 14) | thrust 2665 N (71 %) | dbl  0.000 kg | weld 0.73 / root 1.92 -> foot 30; weld 0.55 / root 1.51 -> foot 40; weld 0.39 / root 1.12 -> foot 50; 
+RURAI A1    td 3.0: t 3 M8 e/D 1.5 | 0.07 0.12 0.29 0.14 0.30 0.88 | host 0.74 [PB-PM 0.74 / PB-PM 0.73] | rod-end tilt 45.5 deg (limit 14) | thrust 2665 N (71 %) | dbl  0.000 kg | weld 0.73 / root 1.92 -> foot 30; weld 0.55 / root 1.51 -> foot 40; weld 0.39 / root 1.12 -> foot 50; 
+car mass components total 310.15 kg
+frame row 31.478 kg -> 31.211 (r6.3c)
+car total now 309.88 kg (lead quotes 310.58)
+setup.springRateFront_Npmm: 43.78175
+setup.springRateRear_Npmm: 43.78175
+setup.springCatalog_lbin: [250,300,350,400,450,500,550,600,650,700,750]
+[Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('cbr600rr_torque_unrestricted', 'C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\cbr600rr_torque_unrestricted.m', 56)" style="font-weight:bold">cbr600rr_torque_unrestricted</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\cbr600rr_torque_unrestricted.m',56,0)">line 56</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('engine_torque_restricted', 'C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\engine_torque_restricted.m', 83)" style="font-weight:bold">engine_torque_restricted</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\engine_torque_restricted.m',83,0)">line 83</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('build_vehicle', 'C:\Users\yoges\Documents\FSAE_SimSuite\car\build_vehicle.m', 87)" style="font-weight:bold">build_vehicle</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\car\build_vehicle.m',87,0)">line 87</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('loadCases', 'C:\Users\yoges\Documents\FSAE_SimSuite\structure\loadCases.m', 28)" style="font-weight:bold">loadCases</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\structure\loadCases.m',28,0)">line 28</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('mrq_server', 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\mrq\mrq_server.m', 32)" style="font-weight:bold">mrq_server</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\mrq\mrq_server.m',32,0)">line 32</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('run', 'E:\MATLAB\R2026a\toolbox\matlab\lang\run.m', 100)" style="font-weight:bold">run</a> (<a href="matlab: opentoline('E:\MATLAB\R2026a\toolbox\matlab\lang\run.m',100,0)">line 100</a>)] 
+[Warning: ep.redline_rpm (15300) exceeds the dyno curve's max RPM (14400): the top of the operating range this simulation actually uses is a CLAMPED extrapolation, not
+measured data (this warning fires once per MATLAB session).] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('cbr600rr_torque_unrestricted', 'C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\cbr600rr_torque_unrestricted.m', 68)" style="font-weight:bold">cbr600rr_torque_unrestricted</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\cbr600rr_torque_unrestricted.m',68,0)">line 68</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('engine_torque_restricted', 'C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\engine_torque_restricted.m', 83)" style="font-weight:bold">engine_torque_restricted</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\engine_torque_restricted.m',83,0)">line 83</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('build_vehicle', 'C:\Users\yoges\Documents\FSAE_SimSuite\car\build_vehicle.m', 87)" style="font-weight:bold">build_vehicle</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\car\build_vehicle.m',87,0)">line 87</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('loadCases', 'C:\Users\yoges\Documents\FSAE_SimSuite\structure\loadCases.m', 28)" style="font-weight:bold">loadCases</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\structure\loadCases.m',28,0)">line 28</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('mrq_server', 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\mrq\mrq_server.m', 32)" style="font-weight:bold">mrq_server</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\mrq\mrq_server.m',32,0)">line 32</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('run', 'E:\MATLAB\R2026a\toolbox\matlab\lang\run.m', 100)" style="font-weight:bold">run</a> (<a href="matlab: opentoline('E:\MATLAB\R2026a\toolbox\matlab\lang\run.m',100,0)">line 100</a>)] 
+[Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('tireValidity', 'C:\Users\yoges\Documents\FSAE_SimSuite\tires\tireValidity.m', 25)" style="font-weight:bold">tireValidity</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\tires\tireValidity.m',25,0)">line 25</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('tireForces', 'C:\Users\yoges\Documents\FSAE_SimSuite\tires\tireForces.m', 33)" style="font-weight:bold">tireForces</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\tires\tireForces.m',33,0)">line 33</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('tire_peak_forces', 'C:\Users\yoges\Documents\FSAE_SimSuite\tires\tire_peak_forces.m', 35)" style="font-weight:bold">tire_peak_forces</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\tires\tire_peak_forces.m',35,0)">line 35</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('solve_ay_limit/feasible', 'C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\solve_ay_limit.m', 97)" style="font-weight:bold">solve_ay_limit/feasible</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\solve_ay_limit.m',97,0)">line 97</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('solve_ay_limit', 'C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\solve_ay_limit.m', 74)" style="font-weight:bold">solve_ay_limit</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\solve_ay_limit.m',74,0)">line 74</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('build_ggv', 'C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\build_ggv.m', 77)" style="font-weight:bold">build_ggv</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\build_ggv.m',77,0)">line 77</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('loadCases', 'C:\Users\yoges\Documents\FSAE_SimSuite\structure\loadCases.m', 30)" style="font-weight:bold">loadCases</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\structure\loadCases.m',30,0)">line 30</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('mrq_server', 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\mrq\mrq_server.m', 32)" style="font-weight:bold">mrq_server</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\mrq\mrq_server.m',32,0)">line 32</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('run', 'E:\MATLAB\R2026a\toolbox\matlab\lang\run.m', 100)" style="font-weight:bold">run</a> (<a href="matlab: opentoline('E:\MATLAB\R2026a\toolbox\matlab\lang\run.m',100,0)">line 100</a>)] 
+
+case | LC5 V ax ay | new V ax ay | sum |F| corners LC5 -> new (N)
+1 Max lateral (lap sim peak, lef | 30.0   0.00  17.64 | 30.0   0.00  17.68 |    7926 ->    7935 (+0.1 %)
+2 Max braking (lap sim peak)     | 30.0 -25.58   0.00 | 30.0 -25.58   0.00 |    9907 ->    9907 (+0.0 %)
+3 Max traction (lap sim peak)    | 10.0  12.12   0.00 | 10.0  12.12   0.00 |    5379 ->    5379 (+0.0 %)
+4 Combined braking + lateral (fr | 30.0 -18.09  12.48 | 30.0 -18.09  12.50 |    9175 ->    9180 (+0.0 %)
+5 Bump 3.0 g vertical (one wheel |  0.0   0.00   0.00 |  0.0   0.00   0.00 |    9440 ->    9440 (+0.0 %)
+6 Curb strike 3.0 g vertical + 2 |  0.0   0.00   0.00 |  0.0   0.00   0.00 |   11345 ->   11345 (+0.0 %)
+
+pickup | design max LC5 -> new (N) | change
+FBCP_L      2644 ->    2650 (+0.2 %)
+FDCP_L      5073 ->    5187 (+2.3 %)
+FLFAI_L    14514 ->   14514 (+0.0 %)
+FLRAI_L     9637 ->    9679 (+0.4 %)
+FUFAI_L     5509 ->    5509 (+0.0 %)
+FURAI_L     4137 ->    4157 (+0.5 %)
+RBCP_L      9619 ->    9577 (-0.4 %)
+RDCP_L      3315 ->    3301 (-0.4 %)
+RLFAI_L     4277 ->    4268 (-0.2 %)
+RLRAI_L     5992 ->    5992 (+0.0 %)
+RTLI_L      1640 ->    1640 (+0.0 %)
+RUFAI_L     1832 ->    1832 (+0.0 %)
+RURAI_L     3734 ->    3719 (-0.4 %)
+TRI_L       1226 ->    1230 (+0.4 %)
+
+[mrq e049: 22.6 s, finished 20-Nov-2026 19:22:21]

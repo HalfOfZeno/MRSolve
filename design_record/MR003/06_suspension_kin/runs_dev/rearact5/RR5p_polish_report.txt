@@ -1,0 +1,22 @@
+start (e115 seed 2): worst 0.3465, 17 violated
+feasSeed 60000: 0.3438 (exit -2, 3 s)
+h11_feasScaled pass 1: 0.3438 (exit 2, 1 s)
+POLISHED (feasSeed): worst 0.3438, 17 violated | MR 1.016 prog 1.108 travel 50.86 | trans 41.6 | oop rod 8.34 damper 8.30 | ears [45.34 30.75] on PB-PM / BRIDGE BP-PM f0.2 | arms axial [-14.34 -22.35] (centre -18.34) | PLR 2.978 | halfSpan 22.04
+  points: p1 [1744.399 298.0853 304.8753] p2 [1707.693 286.063 326.1123] | axis [-0.83275 -0.27275 0.4818] | RP [1735.989 334.991 327.2202] RD [1791.058 216.4409 338.6531] | eye [1718.756 226.0991 174.9645] | rod outer [1550 531.0016 186.9173]
+     arms centred between the bearings                          +0.3438
+     pushrod rod-end misalignment                               +0.3438
+     host window damper eye                                     +0.3438
+     (a) axle to tube PB-PM                                     +0.3438
+     keep-out clouds / boxes / half shafts                      +0.3438
+     ride length                                                +0.3438
+     host window pivot (rule B)                                 +0.3438
+     usable travel >= travelMin                                 +0.3438
+     tube clearance (old rule, real tubes)                      +0.3438
+     (c) damper body to tube PB-PM                              +0.3438
+     (c) rocker body to tube DHb-PM_ (mirror image)             +0.3438
+     (e) pickup clevis to the rocker axle >= 28                 +0.3438
+     ear host A: lever to its host (plate / tube) <= Lmax       +0.3438
+     (c) damper body to tube PB-DLa                             +0.3407
+     rocker planar                                              +0.3128
+     damper rod-end misalignment                                +0.3005
+     clevis spacing pivot                                       +0.1911

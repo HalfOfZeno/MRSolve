@@ -1,0 +1,12 @@
+rev,tube_kg,K_engine_in,K_engine_out,source
+r5a,,1123.4,,META K_NmPerDeg (single value)
+r5b,,891.1,,META K_NmPerDeg (single value)
+r6,30.4,1107.0,906.0,META
+r6.1,28.36,826.0,659.0,META
+r6.2,29.24,777.0,654.0,META
+r6.3b,29.99,923.0,831.0,META
+r6.3c,29.29,923.0,831.0,META
+r6.3d,29.64,924.0,832.0,META
+r6.3e,29.93,925.3,839.6,e062 FE; META tube_kg
+r6.3g6,,922.7,837.1,FRM_008
+r6.3g8,30.13,925.0,837.4,g8 note; tube_kg = r6.3e + 2 x 0.10 [C]

@@ -1,0 +1,183 @@
+    {'ENGINE-EA'}    {'ENGINE-EB'}    {'ENGINE-EC'}    {'ENGINE-ED'}
+Fe in Q: 101 of 101; Fe in gtable 101; Fe in Q.table 101; Fe in R.members 101
+gtable order == Q.lab order: 1
+max |X diff| Fe vs Q nodes over elements: 0
+PL-PU: util row max 2.9309, table util 2.9309, utilEnd max [2.444 2.931], utilTip 0.4002, butil max 0.0057
+    {'Ms'}    {'o'}    {'R'}    {'Rn'}    {'Rc'}    {'I'}    {'name'}
+  Columns 1 through 13
+    {'LC'}    {'X'}    {'E'}    {'nodeMass'}    {'ok'}    {'cases'}    {'kind'}    {'info'}    {'residualRel'}    {'lab'}    {'role'}    {'allow'}    {'util'}
+  Columns 14 through 24
+    {'butil'}    {'table'}    {'R'}    {'massTube'}    {'chain_N'}    {'utilEnd'}    {'utilTip'}    {'gtable'}    {'nGusset'}    {'gussetMass'}    {'nFail'}
+  Column 25
+    {'nGussetMembers'}
+    {'M'}    {'Ms'}    {'Rc'}    {'Rk'}    {'Rn'}    {'Rt'}    {'o'}    {'sel'}
+S 17:     nm = strsplit(F.lab{e}, '-'); bayN = M.plates.bay; if endsWith(nm{1}, '_'), bayN = strcat(bayN, '_'); end
+S 26: R.zeroModes = T.zeroModes; R.warn = F.warn; R.split = T.split; R.members = T.members; R.nMembers = size(F.E, 1);
+S 29: vn = fieldnames(M.views); R.views = struct(); R.viewFree = struct();
+S 30: for k = 1:numel(vn), V = bfeTriangulation(F, vn{k}); R.views.(vn{k}) = V.mechanisms; R.viewFree.(vn{k}) = strjoin(V.free, ' '); end
+S 46: R.pickupTest = cell2table(pk, 'VariableNames', {'pickup', 'node', 'nMembers', 'sideTriangulated', 'planAngleMax', 'pass'});
+c047: r6.2 FINAL: fail 0, sizer tube 29.026 kg, export tubes (with boss struts) 29.238 kg, 33.26 m, gusset ends 28 (2.24 kg), total 31.478 kg, K 777.2 (engine out 653.7), worst 0.902, passes 1
+c047:   B: 29 elements  12.94 m 12.120 kg
+c047:   C: 37 elements  12.08 m  8.955 kg
+c047:   H: 21 elements   4.97 m  6.862 kg
+c047:   N: 14 elements   3.27 m  1.301 kg
+c047:   clearance: min engine -1.2, IE 2.1, rear 1.2; not worse than r6.1: 1 
+--- resF.report.metrics
+                 rcHeight: 52.0627
+              rcMigration: 24.6071
+               camberGain: -0.0299
+               rollCamber: 0.6735
+                bumpSteer: 0.2609
+              heaveCamber: 0.7690
+                   caster: 0.4369
+                      kpi: 8.2500
+                    scrub: 33.9781
+                    trail: 25.3427
+                     anti: 19.7511
+            kingpinLength: 185.3770
+                     apex: [56.7631 55.0000]
+         pivotInclination: [4.5973 3.9198]
+               steerSense: -1
+                ackermann: 3.2691
+                outerLock: 21.7720
+                innerLock: 22.0034
+            tyreClearance: 5.0000
+          groundClearance: 146.9575
+    groundClearanceStatic: 177.7706
+              tieRodAngle: 9.5000
+             toeLinkRatio: 0.2784
+                   toeArm: 90.3092
+               floorClear: 133.4964
+--- actuation fields
+  Columns 1 through 9
+    {'motionRatio'}    {'progression'}    {'usableTravel'}    {'droop'}    {'bump'}    {'rockerSweep'}    {'tyreClearance'}    {'keepOutCloudG'}    {'tubeClearanceG'}
+  Columns 10 through 16
+    {'nodeWindowG'}    {'pushrodOutOfPlan…'}    {'damperOutOfPlane…'}    {'hostPivot'}    {'hostDamper'}    {'hostWindowPivot'}    {'hostWindowDamper'}
+  Columns 17 through 23
+    {'hostTabPivot'}    {'hostTabDamper'}    {'transmissionAngl…'}    {'rockerAxialOffset'}    {'pushrodLoadRatio'}    {'damperLoadRatio'}    {'pivotLoadRatio'}
+  Columns 24 through 30
+    {'pivotLoadRatioRi…'}    {'rfAxleToTube'}    {'rfEyeToTube'}    {'rfRockerG'}    {'rfDamperG'}    {'rfPushrodG'}    {'rfIEG'}
+    uncapped: 574.9872
+      capped: 557.4217
+        bars: [700 187.5000]
+         frontGMax: 5.3981e-09
+          rearGMax: 27.5113
+     cvInboard_deg: 10.3373
+    cvOutboard_deg: 10.3837
+              cvOk: 1
+--- VV.front.old / new fields
+  Columns 1 through 11
+    {'label'}    {'feasible'}    {'gMax'}    {'worstRow'}    {'nRows'}    {'nViolated'}    {'violated'}    {'gViolated'}    {'d'}    {'hostPivot'}    {'hostDamper'}
+  Columns 12 through 19
+    {'pivotToHost'}    {'axleToHost'}    {'axleToOther'}    {'axleOtherName'}    {'eyeToHost'}    {'eyeToOther'}    {'eyeOtherName'}    {'rockerToOther'}
+  Columns 20 through 26
+    {'rockerOtherName'}    {'rockerTipToHost'}    {'rockerAxisLineTo…'}    {'damperToOther'}    {'damperOtherName'}    {'damperToHost'}    {'damperAxisLineTo…'}
+  Columns 27 through 35
+    {'pushrodToTube'}    {'pushrodTubeName'}    {'ieClear'}    {'ieName'}    {'ieNeed'}    {'ieMargin'}    {'exhClear'}    {'intClear'}    {'cloudClear'}
+  Columns 36 through 40
+    {'cloudName'}    {'plateClear'}    {'plateName'}    {'travelChecked'}    {'points'}
+  Columns 1 through 11
+    {'label'}    {'feasible'}    {'gMax'}    {'worstRow'}    {'nRows'}    {'nViolated'}    {'violated'}    {'gViolated'}    {'d'}    {'hostPivot'}    {'hostDamper'}
+  Columns 12 through 19
+    {'pivotToHost'}    {'axleToHost'}    {'axleToOther'}    {'axleOtherName'}    {'eyeToHost'}    {'eyeToOther'}    {'eyeOtherName'}    {'rockerToOther'}
+  Columns 20 through 26
+    {'rockerOtherName'}    {'rockerTipToHost'}    {'rockerAxisLineTo…'}    {'damperToOther'}    {'damperOtherName'}    {'damperToHost'}    {'damperAxisLineTo…'}
+  Columns 27 through 35
+    {'pushrodToTube'}    {'pushrodTubeName'}    {'ieClear'}    {'ieName'}    {'ieNeed'}    {'ieMargin'}    {'exhClear'}    {'intClear'}    {'cloudClear'}
+  Columns 36 through 40
+    {'cloudName'}    {'plateClear'}    {'plateName'}    {'travelChecked'}    {'points'}
+    {'axle'}    {'wheel'}    {'upper'}    {'lower'}    {'tie'}    {'pushrod'}    {'rocker'}    {'damper'}
+  Columns 1 through 8
+    {'wheelbase'}    {'trackFront'}    {'trackRear'}    {'mass'}    {'frontWeightFract…'}    {'cgHeight'}    {'unsprungMassCorn…'}    {'frontBrakeBias'}
+  Columns 9 through 16
+    {'tyreRadius'}    {'tyreWidth'}    {'rimRadius'}    {'uprightAxialMin'}    {'uprightRadiusMin'}    {'tieRodAngleMax'}    {'staticCamber'}    {'damperLengthExte…'}
+  Columns 17 through 23
+    {'damperStroke'}    {'damperRideFracti…'}    {'springRatesLbIn'}    {'targetRideFreqHz'}    {'targetWheelRate'}    {'rollGradientTarg…'}    {'rackTravel'}
+  Columns 24 through 31
+    {'rackXRange'}    {'actuationBox'}    {'actuationPointZ'}    {'rockerLeverMax'}    {'keepOutClearance'}    {'rackR'}    {'keepOutBoxes'}    {'rockerPlanar'}
+  Columns 32 through 39
+    {'hostModel'}    {'floorSpace'}    {'legOrderMin'}    {'realFrame'}    {'rowsVersion'}    {'lowerMfFloorLine'}    {'maxToeLinkRatio'}    {'cornerBox'}
+  Columns 40 through 47
+    {'toeLinkPost'}    {'hoopCoupling'}    {'rearLegBend'}    {'travelDesign'}    {'minUsableTravel'}    {'minGroundClearan…'}    {'maxHeaveCamber'}    {'frontHoopX'}
+  Columns 48 through 54
+    {'mainHoopX'}    {'chassisHalfWidth'}    {'pickupStandoff'}    {'sisFloorHeight'}    {'sisHeight'}    {'tyreClearance'}    {'apexAngleRange'}
+  Columns 55 through 59
+    {'maxPivotInclinat…'}    {'kingpinLengthMin'}    {'hairpinOuterSteer'}    {'rackAheadOfFront…'}    {'g'}
+  Columns 1 through 11
+    {'specId'}    {'specHash'}    {'mode'}    {'stations'}    {'constraints'}    {'targetsSource'}    {'window'}    {'solve'}    {'hp'}    {'front'}    {'rear'}
+  Columns 12 through 15
+    {'cv'}    {'recheck'}    {'car'}    {'direct'}
+          metrics: [1×1 struct]
+                g: [45×1 double]
+        actuation: [1×1 struct]
+       gActuation: [209×1 double]
+             gBox: [5×1 double]
+         boxNames: {'upper_mf'  'upper_mr'  'lower_mf'  'lower_mr'  'tie_inner'}
+             gMax: 2.7172e-07
+        nViolated: 0
+         feasible: 1
+    boxViolations: {1×0 cell}
+             travel_mm: [25×1 double]
+           inboard_deg: [25×1 double]
+          outboard_deg: [25×1 double]
+             plunge_mm: [25×1 double]
+        maxInboard_deg: 10.3373
+       maxOutboard_deg: 10.3837
+        plungeRange_mm: [-3.1069 1.8494]
+             length_mm: 461.3491
+    angleTolerance_deg: 0.4968
+    lengthTolerance_mm: 4
+                 valid: 1
+                limits: [1×1 struct]
+                     g: [3×1 double]
+    {'feasible'}    {'gMax'}    {'time_s'}    {'cornerStages'}    {'actuationStages'}
+         ctx: 'FS2027_ctx_v2c'
+    uncapped: 574.6850
+      capped: 557.2619
+        bars: [700 187.5000]
+      before: [1×1 struct]
+        v: [1×1 struct]
+     info: [1×1 struct]
+    rules: [66×9 table]
+    nFail: 3
+        S: [1×1 struct]
+     pushrodOuter: [-70.6837 528.1224 189.7724]
+            pivot: [-233.4079 197.9778 339.7959]
+             axis: [-0.4860 -0.2614 -0.8340]
+         halfSpan: 29.9997
+               p1: [-218.8291 205.8188 364.8151]
+               p2: [-247.9868 190.1368 314.7767]
+    rockerPushrod: [-258.8641 211.0335 378.9518]
+     rockerDamper: [-317.6353 207.1237 356.6544]
+        damperEye: [-387.3053 53.8503 421.8516]
+    node: 'PU'
+    tube: 16
+joint left upper node EC Vr 1324 (Max traction (lap sim peak)) Vd 3498 (Bump 3.0 g vertical (one wheel) - RL) sSp 74.9 Fy 191.7 arm 4
+joint left lower node ELa Vr 8909 (Max traction (lap sim peak)) Vd 4065 (Bump 3.0 g vertical (one wheel) - RR) sSp 125.6 Fy 157.1 arm 13.6
+joint right upper node ED Vr 369 (Combined braking + lateral (friction ellipse, 45 deg)) Vd 3778 (Bump 3.0 g vertical (one wheel) - RR) sSp 155.7 Fy 860.9 arm 48.9
+joint right lower node ELb Vr 1973 (Max traction (lap sim peak)) Vd 4095 (Bump 3.0 g vertical (one wheel) - RL) sSp 179.3 Fy 1017.9 arm 57.3
+strip top EC-FH L 183 Nc 3873 (Bump 3.0 g vertical (one wheel) - RR) Pcr 28739 ub 0.270 ua 0.035 sec 93.8 allow 437.4
+strip diagonal FH-EL L 243 Nc 4183 (Max traction (lap sim peak)) Pcr 16358 ub 0.511 ua 0.049 sec 115.1 allow 335.3
+strip bottom EL-FL L 245 Nc 5807 (Max traction (lap sim peak)) Pcr 16160 ub 0.719 ua 0.068 sec 182.0 allow 335.3
+fbolt FH Vr 4948 (Max traction (lap sim peak)) Vd 3808 (Bump 3.0 g vertical (one wheel) - RR) Fy 492.1
+fbolt FL Vr 5807 (Max traction (lap sim peak)) Vd 2383 (Bump 3.0 g vertical (one wheel) - RL) Fy 511.2
+ft FT-R mass 0.302 uStub 0.853 (Max braking (lap sim peak)) uStrut 0.323 (Combined braking + lateral (friction ellipse, 45 deg) (right turn)) uw [0.729 0.5]
+ft FT-L mass 0.304 uStub 0.959 (Max braking (lap sim peak)) uStrut 0.387 (Combined braking + lateral (friction ellipse, 45 deg)) uw [0.722 0.518]
+ed md 26981 bytes
+tabs md 25973 bytes
+  1 # MR003 engine mounts and diff carrier plates: CAD definition r0 (19 Nov 2026)
+  6 ## 1. How the stand-ins were turned into parts
+ 18 ## 2. Part list and mass
+ 37 ## 3. Carrier plates CP-L / CP-R
+ 86 ### Checks
+106 ## 4. Engine bolts, spacers, and the right-side offset
+133 ## 5. Eccentric carriers and chain tension
+143 ## 6. Frame tabs on the posts
+157 ## 7. Front tabs FT-R / FT-L
+185 ### Checks
+206 ## 8. Clearances (minimum distances, CAD clouds of the suite, keep-out radii subtracted)
+217 ## 9. To measure on the real parts
+225 ## 10. Open risks
+236 ## 11. Files
+
+[mrq p005: 5.6 s, finished 20-Nov-2026 01:16:33]

@@ -1,0 +1,12 @@
+pr_setup: 26 tubes (incl. 4 FUFAI plate pseudo-tubes), 40 keep-out clouds, 2 boxes; keepOutClearance 17; footwell rows 41
+st_setup: TRI [-125.9712 144.75 308.0666] TRO [-112.9153 548.7564 337.8929] | rackTravel 67.68 mm | track 1250.0 wheelbase 1550.0 | hairpin outer >= 21.77 deg | 22 tubes, 41 keep-outs
+suite uprightAxialMin 65.60 mm; rim radius 165.1
+MAX-ACK no relaxation, footwell >= 17 (r6.3e) infe Ack FL    8.8 % (mean   9.7) | bump RMS 0.297, toe@+30 -0.766 | tie  9.8 deg (off-axis 208 N) | clr  4.01 (PU_L-RK_L) | keep-out   17.0 | head r 148.2 ear r 158.5 | TRO axial -65.6 | suite viol 1 | TRI [-126.14 149.12 307.74] TRO [-108.06 555.03 336.68]
+  balanced (J) no relaxation, footwell >= 17 (r6.3e) FEAS J 64.98 Ack FL    9.8 % (mean  10.7) | bump RMS 0.260, toe@+30 -0.668 | tie 10.0 deg (off-axis 213 N) | clr  5.37 (PU_L-RK_L) | keep-out   17.0 | head r 149.8 ear r 160.1 | TRO axial -65.6 | suite viol 0 | TRI [-122.72 164.75 309.14] TRO [-108.62 554.93 338.44]
+ERROR Number of fields in structure arrays being concatenated do not match. Concatenation of structure arrays requires that these arrays have the same set of fields.
+  st_solve3 line 24
+  run line 100
+  mrq_server line 32
+  run line 100
+
+[mrq e073: 19.0 s, finished 21-Nov-2026 12:03:04]

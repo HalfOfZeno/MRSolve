@@ -1,0 +1,10 @@
+launch of the MEX-audit MATLAB instance: status 0 
+"MATLAB.exe","2452","Console","1","131,792 K"
+"MATLAB.exe","6444","Console","1","3,333,268 K"
+"MATLAB.exe","23060","Console","1","1,442,300 K"
+"MATLAB.exe","25052","Console","1","1,190,504 K"
+"MATLAB.exe","1948","Console","1","1,271,132 K"
+"MATLAB.exe","14296","Console","1","32,720 K"
+
+
+[mrq c003: 0.7 s, finished 18-Nov-2026 13:21:55]

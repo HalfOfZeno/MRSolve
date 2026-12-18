@@ -1,0 +1,53 @@
+S2C floor r2-like (1.29, 8/18): floor ClA rows hF [10 20 30 35 40 50], cols hR [20 30 40 45 50 60]
+    1.9540    1.2540    0.8570    0.7150    0.5730    0.4260
+    3.4390    2.4090    1.8780    1.7000    1.5570    1.3420
+    0.9350    3.1730    2.4900    2.2560    2.0670    1.7820
+    0.7370    1.8150    2.7350    2.4800    2.2750    1.9630
+    0.5750    1.5800    2.9370    2.6740    2.4550    2.1230
+    0.3330    1.1960    1.7650    1.9800    2.7340    2.3810
+
+xcp:
+   1.0e+07 *
+
+    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000
+    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000
+    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000
+   -2.3844    0.0000    0.0000    0.0000    0.0000    0.0000
+   -6.4291    0.0000    0.0000    0.0000    0.0000    0.0000
+    1.7939    0.0000    0.0000    0.0000    0.0000    0.0000
+
+S2E floor 1.40 4/16: floor ClA rows hF [10 20 30 35 40 50], cols hR [20 30 40 45 50 60]
+    1.9790    1.3620    1.0560    0.8700    0.6660    0.4640
+    3.5450    2.4410    1.8870    1.7030    1.5570    1.3380
+    0.9360    3.2360    2.5090    2.2650    2.0700    1.7770
+    0.7250    1.8220    2.7570    2.4900    2.2770    1.9570
+    0.5530    1.5750    2.9590    2.6810    2.4540    2.1130
+    0.2950    1.1690    1.7430    1.9590    2.7210    2.3590
+
+xcp:
+   1.0e+07 *
+
+    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000
+    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000
+    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000
+   -2.4073    0.0000    0.0000    0.0000    0.0000    0.0000
+   -6.6439    0.0000    0.0000    0.0000    0.0000    0.0000
+    2.0142    0.0000    0.0000    0.0000    0.0000    0.0000
+
+aero_converged help: <strong>aero_converged</strong> Aero forces at the ride heights the car actually has at
+  speed V and longitudinal acceleration ax (14 Oct 2026): the downforce
+  compresses the suspension (tires/heave_travel.m, the same travel the
+  camber model uses), the lower ride heights change the coefficients
+  (aero/aeroMap.m), and the two are iterated to a fixed point (four
+  passes; the contraction is small because the wheel rate is high).
+  Without a ride-height map this is exactly aero_forces(V, veh.aero, ax).
+ 
+    [Fdown, Fdrag, h, cop, info] = <strong>aero_converged</strong>(veh, V, ax)
+      h    [hF hR] per element of V (mm): the converged ride heights
+      cop  the centre-of-pressure front share at those heights (same size
+           as V) - callers put it in veh.aero.CoP_front_frac so that
+           four_corner_loads and camber_to_ground split the downforce the
+           same way
+      info.travelF_mm / travelR_mm, info.iterations, info.residual_N
+
+[mrq b010: 6.4 s, finished 21-Nov-2026 01:42:26]

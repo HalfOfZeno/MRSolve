@@ -1,0 +1,90 @@
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\mhbStrengthX.m
+    {'name'}    {'mass_kg'}    {'x_mm'}    {'y_mm'}    {'z_mm'}    {'Ixx_kgm2'}    {'Iyy_kgm2'}    {'Izz_kgm2'}    {'sprung'}    {'corner'}    {'tag'}
+
+  Columns 1 through 7
+
+    {'Chassis frame (s…'}    {'Engine + gearbox…'}    {'Driver'}    {'Fuel + tank (ful…'}    {'Seat, pedals, co…'}    {'Front wing'}    {'Rear wing'}
+
+  Columns 8 through 14
+
+    {'Undertray, sidep…'}    {'Radiator + cooli…'}    {'Electrics + batt…'}    {'Exhaust'}    {'Differential, sp…'}    {'Half shafts (inb…'}    {'Brake hydraulics…'}
+
+  Columns 15 through 20
+
+    {'Suspension links…'}    {'Misc: fasteners,…'}    {'Wheel assembly F…'}    {'Wheel assembly FR'}    {'Wheel assembly RL'}    {'Wheel assembly RR'}
+
+                                      <strong>name</strong>                                       <strong>mass_kg</strong>     <strong>x_mm</strong>      <strong>y_mm</strong>      <strong>z_mm</strong>     <strong>Ixx_kgm2</strong>    <strong>Iyy_kgm2</strong>    <strong>Izz_kgm2</strong>    <strong>sprung</strong>      <strong>corner</strong>            <strong>tag</strong>      
+    <strong>_________________________________________________________________________</strong>    <strong>_______</strong>    <strong>______</strong>    <strong>______</strong>    <strong>______</strong>    <strong>________</strong>    <strong>________</strong>    <strong>________</strong>    <strong>______</strong>    <strong>__________</strong>    <strong>_______________</strong>
+
+    {'Chassis frame (steel spaceframe)'                                     }    35.547     800.03         0       384         6           12          8      true      {0×0 char}    {'CAD'        }
+    {'Engine + gearbox (CBR600RR, dry)'                                     }        58     1316.3         0    267.59         3            4        2.5      true      {0×0 char}    {'CAD'        }
+    {'Driver'                                                               }        75     670.18         0    435.37         3            4        1.5      true      {0×0 char}    {'CAD'        }
+    {'Fuel + tank (full)'                                                   }         8     1468.5         0    150.16       0.1          0.1        0.1      true      {0×0 char}    {'PLACEHOLDER'}
+    {'Seat, pedals, controls, steering'                                     }        10     507.18         0    191.37       0.3          0.5        0.5      true      {0×0 char}    {'REAL'       }
+    {'Front wing'                                                           }         5       -350         0       150       0.6          0.1        0.6      true      {0×0 char}    {'PLACEHOLDER'}
+    {'Rear wing'                                                            }         8       1900         0       850         1          0.2          1      true      {0×0 char}    {'PLACEHOLDER'}
+    {'Undertray, sidepods, bodywork'                                        }        12     628.59         0       100         3            5          4      true      {0×0 char}    {'PLACEHOLDER'}
+    {'Radiator + cooling'                                                   }         7     1468.2    250.06       200       0.1          0.1        0.1      true      {0×0 char}    {'REAL'       }
+    {'Electrics + battery'                                                  }         5     1466.6    6.0156    120.04      0.05         0.05       0.05      true      {0×0 char}    {'REAL'       }
+    {'Exhaust'                                                              }         4       1468         0     200.2      0.05          0.1        0.1      true      {0×0 char}    {'REAL'       }
+    {'Differential, sprockets, mounts'                                      }         8     1626.2         0    251.79       0.1          0.1        0.1      true      {0×0 char}    {'CAD'        }
+    {'Half shafts (inboard halves; outboard halves in the wheel assemblies)'}       0.6     1588.1         0       229         0          0.1        0.1      true      {0×0 char}    {'REAL'       }
+    {'Brake hydraulics, pedal box'                                          }         2     157.18         0       200         0            0          0      true      {0×0 char}    {'REAL'       }
+    {'Suspension links, rockers, dampers (sprung share)'                    }         8        750         0       270       0.5            1          1      true      {0×0 char}    {'REAL'       }
+    {'Misc: fasteners, looms, ballast allowance'                            }        18     1299.6         0    150.23       0.5            1          1      true      {0×0 char}    {'REAL'       }
+    {'Wheel assembly FL (wheel, tyre, upright, hub, brake)'                 }    13.625          0       625    255.83      0.08      0.36044       0.08      false     {'FL'    }    {'MODEL'      }
+    {'Wheel assembly FR'                                                    }    13.625          0      -625    255.83      0.08      0.36044       0.08      false     {'FR'    }    {'MODEL'      }
+    {'Wheel assembly RL'                                                    }     14.68       1550       605    255.83      0.08      0.36124       0.08      false     {'RL'    }    {'MODEL'      }
+    {'Wheel assembly RR'                                                    }     14.68       1550      -605    255.83      0.08      0.36124       0.08      false     {'RR'    }    {'MODEL'      }
+
+XN [917.198 273.497 167.721] | XD [800 261.538 200.838] | XU [800 261.538 386] | FL1 [800 261.538 82.7]
+
+=== C0 r6.3 as drafted: added tube 0.000 kg | K 983.1, engine out 822.7 | 14 cases: FAIL 0, gusset members 22, hot ends 26, worst U_STATIC 0.875, worst U_BUCKLING 0.248 | warnings 3
+   driver mass in the inertia relief: 1 | residual 1.0e-13 | per case (58.5 / 45 / 65 deg): worst sigma/305 at a node [4.77 3.91 5.15], with 80 mm gussets [3.75 3.09 4], worst buckling (SF 1) [0.1 0.08 0.11]
+      58.5 deg, top members (sigma/305 node, gusset tip; N kN, M N m): FL2-M1 4.77 3.10 (-0.6, 1269); FL2_-M1_ 4.76 3.10 (-1.7, 1258); F1-FL1 4.72 3.75 (-5.9, 1216); F1_-FL1_ 4.70 3.75 (-7.0, 1204); FL1-FL2 4.56 2.63 (0.0, 1216); FL1_-FL2_ 4.56 2.63 (-1.1, 1208); F1-F7 2.01 1.02 (-2.9, 688); F1_-F7_ 2.00 1.01 (-3.1, 683); 
+      rail and new members: F1-FL1 node 5.03 tip 4.00 buckl 0.06 N -5.9 kN; FL1-FL2 node 4.90 tip 2.84 buckl 0.01 N 0.0 kN; FL2-M1 node 5.15 tip 3.35 buckl 0.01 N -0.6 kN; FL1-FL1_ node 0.12 tip 0.11 buckl 0.00 N 0.6 kN; 
+   driver mass in the inertia relief: 0 | residual 1.1e-13 | per case (58.5 / 45 / 65 deg): worst sigma/305 at a node [5.25 4.32 5.65], with 80 mm gussets [4.04 3.35 4.3], worst buckling (SF 1) [0.11 0.13 0.11]
+      58.5 deg, top members (sigma/305 node, gusset tip; N kN, M N m): FL2-M1 5.25 3.37 (-0.9, 1396); FL2_-M1_ 5.23 3.38 (-2.1, 1382); F1-FL1 5.08 4.04 (-6.9, 1306); F1_-FL1_ 5.06 4.03 (-8.0, 1293); FL1-FL2 4.91 2.91 (-0.5, 1306); FL1_-FL2_ 4.90 2.91 (-1.8, 1296); F1-F7 2.17 1.10 (-2.8, 745); F1_-F7_ 2.16 1.09 (-3.2, 739); 
+      rail and new members: F1-FL1 node 5.40 tip 4.30 buckl 0.07 N -6.9 kN; FL1-FL2 node 5.26 tip 3.13 buckl 0.01 N -0.5 kN; FL2-M1 node 5.65 tip 3.64 buckl 0.01 N -0.9 kN; FL1-FL1_ node 0.14 tip 0.13 buckl 0.00 N 0.8 kN; 
+
+=== C1 + FL1-XN-M8 (node XN where it crosses F8-M1): added tube 0.971 kg | K 1034.8, engine out 856.4 | 14 cases: FAIL 0, gusset members 20, hot ends 24, worst U_STATIC 0.850, worst U_BUCKLING 0.246 | warnings 3
+   driver mass in the inertia relief: 1 | residual 1.3e-13 | per case (58.5 / 45 / 65 deg): worst sigma/305 at a node [1.07 0.96 1.1], with 80 mm gussets [0.69 0.64 0.7], worst buckling (SF 1) [0.15 0.14 0.15]
+      58.5 deg, top members (sigma/305 node, gusset tip; N kN, M N m): FL1-XN 1.07 0.38 (-11.1, 204); FL1_-XN_ 1.03 0.38 (-11.2, 193); F1-FL1 0.84 0.69 (-3.8, 197); F1_-FL1_ 0.83 0.68 (-4.4, 189); F8-XN 0.69 0.62 (-10.1, 111); F8_-XN_ 0.65 0.59 (-9.2, 106); CL-PB 0.57 0.35 (0.9, 89); XN-M8 0.53 0.49 (-12.8, 47); 
+      rail and new members: F1-FL1 node 0.86 tip 0.70 buckl 0.04 N -3.8 kN; FL1-FL2 node 0.49 tip 0.34 buckl 0.00 N 9.7 kN; FL2-M1 node 0.48 tip 0.39 buckl 0.00 N 9.1 kN; FL1-FL1_ node 0.06 tip 0.05 buckl 0.00 N 0.6 kN; FL1-XN node 1.10 tip 0.41 buckl 0.01 N -11.1 kN; XN-M8 node 0.56 tip 0.52 buckl 0.04 N -12.8 kN; 
+   driver mass in the inertia relief: 0 | residual 1.6e-13 | per case (58.5 / 45 / 65 deg): worst sigma/305 at a node [1.2 1.07 1.24], with 80 mm gussets [0.77 0.71 0.79], worst buckling (SF 1) [0.19 0.17 0.19]
+      58.5 deg, top members (sigma/305 node, gusset tip; N kN, M N m): FL1-XN 1.20 0.38 (-11.7, 234); FL1_-XN_ 1.16 0.37 (-11.8, 222); F1-FL1 0.95 0.77 (-4.6, 219); F1_-FL1_ 0.94 0.77 (-5.2, 212); CL-PB 0.87 0.49 (0.8, 139); F8-XN 0.82 0.74 (-12.3, 130); F8_-XN_ 0.78 0.71 (-11.4, 126); CL_-PB_ 0.77 0.41 (0.7, 123); 
+      rail and new members: F1-FL1 node 0.97 tip 0.79 buckl 0.05 N -4.6 kN; FL1-FL2 node 0.39 tip 0.33 buckl 0.00 N 9.4 kN; FL2-M1 node 0.38 tip 0.35 buckl 0.00 N 9.1 kN; FL1-FL1_ node 0.12 tip 0.11 buckl 0.00 N 0.8 kN; FL1-XN node 1.24 tip 0.41 buckl 0.01 N -11.7 kN; XN-M8 node 0.63 tip 0.57 buckl 0.05 N -13.6 kN; 
+
+=== C2 + FL1-F8: added tube 1.358 kg | K 1018.4, engine out 848.2 | 14 cases: FAIL 0, gusset members 20, hot ends 24, worst U_STATIC 0.849, worst U_BUCKLING 0.245 | warnings 3
+   driver mass in the inertia relief: 1 | residual 3.0e-13 | per case (58.5 / 45 / 65 deg): worst sigma/305 at a node [1.44 1.06 1.6], with 80 mm gussets [0.95 0.71 1.08], worst buckling (SF 1) [0.22 0.18 0.23]
+      58.5 deg, top members (sigma/305 node, gusset tip; N kN, M N m): FL1_-FL2_ 1.44 0.92 (-13.7, 283); FL1-FL2 1.37 0.87 (-12.9, 272); FL2_-M1_ 1.21 0.95 (-14.4, 217); FL2-M1 1.16 0.91 (-13.6, 211); FL1_-F8_ 0.97 0.88 (-17.3, 132); FL1-F8 0.97 0.88 (-17.6, 129); F1_-FL1_ 0.67 0.56 (-4.1, 149); F1-FL1 0.63 0.52 (-3.0, 145); 
+      rail and new members: F1-FL1 node 0.68 tip 0.56 buckl 0.03 N -3.0 kN; FL1-FL2 node 1.53 tip 0.99 buckl 0.06 N -12.9 kN; FL2-M1 node 1.32 tip 1.04 buckl 0.06 N -13.6 kN; FL1-FL1_ node 0.08 tip 0.07 buckl 0.00 N 0.7 kN; FL1-F8 node 1.04 tip 0.95 buckl 0.23 N -17.6 kN; 
+   driver mass in the inertia relief: 0 | residual 3.3e-13 | per case (58.5 / 45 / 65 deg): worst sigma/305 at a node [1.48 1.09 1.65], with 80 mm gussets [1.03 0.74 1.17], worst buckling (SF 1) [0.24 0.2 0.25]
+      58.5 deg, top members (sigma/305 node, gusset tip; N kN, M N m): FL1_-FL2_ 1.48 1.03 (-15.6, 281); FL1-FL2 1.42 0.98 (-14.8, 270); FL2_-M1_ 1.36 1.03 (-15.9, 246); FL2-M1 1.32 1.00 (-15.1, 241); FL1_-F8_ 1.00 0.92 (-18.9, 129); FL1-F8 1.00 0.92 (-19.3, 126); CL-PB 0.92 0.51 (0.8, 148); CL_-PB_ 0.83 0.44 (0.7, 133); 
+      rail and new members: F1-FL1 node 0.69 tip 0.58 buckl 0.04 N -3.6 kN; FL1-FL2 node 1.58 tip 1.10 buckl 0.07 N -14.8 kN; FL2-M1 node 1.49 tip 1.13 buckl 0.07 N -15.1 kN; FL1-FL1_ node 0.12 tip 0.11 buckl 0.00 N 0.9 kN; FL1-F8 node 1.08 tip 0.99 buckl 0.25 N -19.3 kN; 
+
+=== C3 + FL1-XN-M8 and FL1-F8: added tube 2.329 kg | K 1178.2, engine out 941.2 | 14 cases: FAIL 0, gusset members 19, hot ends 23, worst U_STATIC 0.847, worst U_BUCKLING 0.244 | warnings 3
+   driver mass in the inertia relief: 1 | residual 7.6e-14 | per case (58.5 / 45 / 65 deg): worst sigma/305 at a node [0.57 0.67 0.53], with 80 mm gussets [0.38 0.45 0.39], worst buckling (SF 1) [0.11 0.1 0.11]
+      58.5 deg, top members (sigma/305 node, gusset tip; N kN, M N m): CL-PB 0.57 0.35 (0.9, 89); CL_-PB_ 0.46 0.28 (0.8, 72); DLb-PB_ 0.46 0.11 (0.8, 72); FL1-F8 0.40 0.38 (-8.9, 42); FL1_-F8_ 0.39 0.36 (-8.4, 42); CU-PM 0.38 0.25 (0.6, 60); PB-DLa 0.37 0.14 (0.8, 92); DLa-DLb 0.36 0.32 (0.6, 56); 
+      rail and new members: F1-FL1 node 0.29 tip 0.25 buckl 0.03 N -3.2 kN; FL1-FL2 node 0.26 tip 0.09 buckl 0.00 N 1.1 kN; FL2-M1 node 0.17 tip 0.11 buckl 0.00 N 0.5 kN; FL1-FL1_ node 0.06 tip 0.05 buckl 0.00 N 0.6 kN; FL1-XN node 0.37 tip 0.27 buckl 0.00 N -8.1 kN; XN-M8 node 0.34 tip 0.31 buckl 0.03 N -7.9 kN; FL1-F8 node 0.41 tip 0.39 buckl 0.11 N -8.9 kN; 
+   driver mass in the inertia relief: 0 | residual 1.2e-13 | per case (58.5 / 45 / 65 deg): worst sigma/305 at a node [0.86 0.94 0.83], with 80 mm gussets [0.48 0.59 0.44], worst buckling (SF 1) [0.13 0.12 0.13]
+      58.5 deg, top members (sigma/305 node, gusset tip; N kN, M N m): CL-PB 0.86 0.48 (0.8, 138); CL_-PB_ 0.76 0.41 (0.7, 122); DLb-PB_ 0.63 0.17 (1.2, 97); CU-PM 0.59 0.37 (1.2, 92); CU_-PM_ 0.52 0.32 (1.3, 79); PB-DLa 0.50 0.20 (1.3, 124); M8-CU 0.46 0.37 (2.9, 61); ME_-M8_ 0.46 0.12 (2.0, 148); 
+      rail and new members: F1-FL1 node 0.32 tip 0.28 buckl 0.04 N -3.8 kN; FL1-FL2 node 0.25 tip 0.14 buckl 0.00 N -0.5 kN; FL2-M1 node 0.16 tip 0.12 buckl 0.01 N -0.8 kN; FL1-FL1_ node 0.11 tip 0.10 buckl 0.00 N 0.9 kN; FL1-XN node 0.45 tip 0.31 buckl 0.00 N -8.2 kN; XN-M8 node 0.35 tip 0.31 buckl 0.03 N -8.0 kN; FL1-F8 node 0.46 tip 0.44 buckl 0.13 N -10.3 kN; 
+
+=== C4 + vertical strut FL1-XD-XU (to F8-M1 and F8-M8 at x 800): added tube 0.568 kg | K 1016.6, engine out 845.1 | 14 cases: FAIL 0, gusset members 19, hot ends 23, worst U_STATIC 0.846, worst U_BUCKLING 0.245 | warnings 3
+   driver mass in the inertia relief: 1 | residual 3.1e-13 | per case (58.5 / 45 / 65 deg): worst sigma/305 at a node [2.07 1.74 2.22], with 80 mm gussets [1.22 1.02 1.3], worst buckling (SF 1) [0.06 0.07 0.06]
+      58.5 deg, top members (sigma/305 node, gusset tip; N kN, M N m): XD-XU 2.07 0.65 (-2.7, 533); XD_-XU_ 2.05 0.64 (-2.7, 528); FL1-XD 2.04 0.77 (-7.9, 488); FL1_-XD_ 2.00 0.77 (-7.8, 475); XU-M8 1.80 1.22 (4.8, 446); XU_-M8_ 1.79 1.21 (4.5, 445); F1-FL1 1.32 1.08 (-4.5, 320); F1_-FL1_ 1.31 1.08 (-5.2, 312); 
+      rail and new members: F1-FL1 node 1.39 tip 1.13 buckl 0.05 N -4.5 kN; FL1-FL2 node 0.70 tip 0.38 buckl 0.02 N -4.3 kN; FL2-M1 node 0.72 tip 0.58 buckl 0.03 N -4.8 kN; FL1-FL1_ node 0.06 tip 0.06 buckl 0.00 N 0.6 kN; FL1-XD node 2.15 tip 0.83 buckl 0.00 N -7.9 kN; XD-XU node 2.22 tip 0.69 buckl 0.00 N -2.7 kN; 
+   driver mass in the inertia relief: 0 | residual 3.9e-13 | per case (58.5 / 45 / 65 deg): worst sigma/305 at a node [2.24 1.91 2.35], with 80 mm gussets [1.36 1.14 1.43], worst buckling (SF 1) [0.09 0.08 0.08]
+      58.5 deg, top members (sigma/305 node, gusset tip; N kN, M N m): FL1-XD 2.24 0.79 (-8.7, 534); XD-XU 2.20 0.71 (-2.9, 565); FL1_-XD_ 2.18 0.78 (-8.6, 518); XD_-XU_ 2.16 0.69 (-2.9, 556); XU-M8 1.96 1.36 (7.0, 472); XU_-M8_ 1.94 1.33 (6.7, 468); F1-FL1 1.44 1.18 (-5.4, 345); F1_-FL1_ 1.42 1.17 (-6.1, 336); 
+      rail and new members: F1-FL1 node 1.51 tip 1.24 buckl 0.06 N -5.4 kN; FL1-FL2 node 0.67 tip 0.45 buckl 0.03 N -5.6 kN; FL2-M1 node 0.87 tip 0.66 buckl 0.03 N -5.6 kN; FL1-FL1_ node 0.11 tip 0.11 buckl 0.00 N 0.9 kN; FL1-XD node 2.35 tip 0.85 buckl 0.00 N -8.7 kN; XD-XU node 2.35 tip 0.75 buckl 0.00 N -2.9 kN; 
+
+=== C5 + FL1-XN only (strut to the SIS diagonal): added tube 0.272 kg | K 1000.3, engine out 835.5 | 14 cases: FAIL 0, gusset members 21, hot ends 25, worst U_STATIC 0.852, worst U_BUCKLING 0.246 | warnings 3
+   driver mass in the inertia relief: 1 | residual 6.6e-14 | per case (58.5 / 45 / 65 deg): worst sigma/305 at a node [3.29 2.74 3.49], with 80 mm gussets [2.65 2.21 2.81], worst buckling (SF 1) [0.07 0.06 0.07]
+      58.5 deg, top members (sigma/305 node, gusset tip; N kN, M N m): F1-FL1 3.29 2.65 (-6.0, 833); F1_-FL1_ 3.27 2.64 (-6.6, 824); F8-XN 2.30 1.93 (-1.0, 606); F8_-XN_ 2.25 1.89 (-0.2, 600); XN_-M1_ 2.18 1.32 (2.0, 566); XN-M1 2.16 1.31 (1.5, 566); FL2_-M1_ 1.71 1.21 (-2.7, 436); FL2-M1 1.71 1.21 (-2.2, 440); 
+      rail and new members: F1-FL1 node 3.49 tip 2.81 buckl 0.06 N -6.0 kN; FL1-FL2 node 1.69 tip 0.88 buckl 0.01 N -1.6 kN; FL2-M1 node 1.87 tip 1.33 buckl 0.01 N -2.2 kN; FL1-FL1_ node 0.13 tip 0.13 buckl 0.00 N 0.6 kN; FL1-XN node 1.77 tip 0.37 buckl 0.00 N -1.7 kN; 
+   driver mass in the inertia relief: 0 | residual 7.3e-14 | per case (58.5 / 45 / 65 deg): worst sigma/305 at a node [3.56 2.98 3.76], with 80 mm gussets [2.87 2.41 3.03], worst buckling (SF 1) [0.08 0.07 0.08]
+      58.5 deg, top members (sigma/305 node, gusset tip; N kN, M N m): F1-FL1 3.56 2.87 (-6.9, 899); F1_-FL1_ 3.53 2.85 (-7.6, 888); F8-XN 2.53 2.13 (-2.6, 657); F8_-XN_ 2.48 2.09 (-1.8, 649); XN_-M1_ 2.26 1.36 (0.9, 597); XN-M1 2.25 1.35 (0.3, 599); FL2-M1 1.92 1.33 (-2.9, 492); FL2_-M1_ 1.92 1.33 (-3.4, 486); 
+      rail and new members: F1-FL1 node 3.76 tip 3.03 buckl 0.07 N -6.9 kN; FL1-FL2 node 1.73 tip 0.97 buckl 0.02 N -2.6 kN; FL2-M1 node 2.10 tip 1.46 buckl 0.02 N -2.9 kN; FL1-FL1_ node 0.16 tip 0.15 buckl 0.00 N 0.9 kN; FL1-XN node 2.01 tip 0.43 buckl 0.00 N -1.6 kN; 
+
+[mrq c001: 64.5 s, finished 20-Nov-2026 08:32:43]

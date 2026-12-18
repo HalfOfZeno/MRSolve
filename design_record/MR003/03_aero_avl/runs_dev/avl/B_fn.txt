@@ -1,0 +1,19 @@
+ ---------------------------------------------------------------
+ Surface Forces (referred to Sref,Cref,Bref about Xref,Yref,Zref)
+ Standard axis orientation,  X fwd, Z down         
+
+     Sref =  0.8340       Cref =    0.6000   Bref =    1.3900
+     Xref =      0.0000   Yref =    0.0000   Zref =    0.0000
+
+ n      Area      CL      CD      Cm      CY      Cn      Cl     CDi     CDv
+ 1     0.834  0.1014  0.0013 -0.0204 -0.0000  0.0000 -0.0000  0.0013  0.0000   rw
+ 2     0.230 -0.0000 -0.0000 -0.0000  0.0002 -0.0000 -0.0002 -0.0000  0.0000   ep
+ 3     0.230 -0.0000 -0.0000 -0.0000 -0.0002  0.0000  0.0002 -0.0000  0.0000   ep (YDUP)
+
+ Surface Forces (referred to Ssurf, Cave about root LE on hinge axis)
+
+   n     Ssurf      Cave       cl       cd      cdv
+   1     0.834     0.600   0.1014   0.0013   0.0000  rw
+   2     0.230     0.640  -0.0006  -0.0000   0.0000  ep
+   3     0.230     0.640  -0.0006  -0.0000   0.0000  ep (YDUP)
+ ---------------------------------------------------------------

@@ -1,0 +1,18 @@
+rep 1 hits 1
+rep 2 hits 1
+rep 3 hits 1
+rep 4 hits 1
+rep 5 hits 1
+rep 6 hits 1
+rep 7 hits 1
+CHOICE FLFAI: 1, doubler 1.5 on PL-F1+BT-PL (0.139 kg/side), wall 0.86, plates t 3, utils 0.38 0.66 0.62 0.43 0.91 0.87, rod-end tilt 3.7 | r6.3 wall 3.36; r6.2 wall 1.27 but static rod-end tilt 28.7 deg > 14 (MM-5 spacer stack): doubler 1.5 mm on PL-F1+BT-PL (0.139 kg; r6.3 option 0.139 kg, r6.2 option Inf kg)
+CHOICE FLRAI: 1, doubler 1.0 on F1-F7+F7-F8 (0.095 kg/side), wall 0.59, plates t 3, utils 0.25 0.44 0.41 0.29 0.90 0.90, rod-end tilt 3.8 | r6.3 wall 1.02; r6.2 wall 0.84 but static rod-end tilt 26.3 deg > 14 (MM-5 spacer stack): doubler 1.0 mm on F1-F7+F7-F8 (0.095 kg; r6.3 option 0.095 kg, r6.2 option Inf kg)
+CHOICE FUFAI: 1, doubler 1.5 on PL-PU+PU-RK (0.093 kg/side), wall 0.81, plates t 3, utils 0.14 0.25 0.62 0.29 0.98 0.96, rod-end tilt 4.0 | r6.3 wall 2.98; r6.2 wall 2.00 but static rod-end tilt 29.5 deg > 14 (MM-5 spacer stack): doubler 1.5 mm on PL-PU+PU-RK (0.093 kg; r6.3 option 0.093 kg, r6.2 option Inf kg)
+CHOICE FURAI: 1, doubler 0.0 on  (0.000 kg/side), wall 0.76, plates t 3, utils 0.11 0.19 0.46 0.22 0.79 0.84, rod-end tilt 4.1 | r6.3 orientation passes (host 0.76)
+CHOICE RLFAI: 1, doubler 1.0 on CL-PB (0.035 kg/side), wall 0.47, plates t 3, utils 0.11 0.19 0.48 0.23 0.53 0.53, rod-end tilt 5.4 | r6.3 wall 1.03; r6.2 wall 0.42 but static rod-end tilt 16.4 deg > 14 (MM-5 spacer stack): doubler 1.0 mm on CL-PB (0.035 kg; r6.3 option 0.035 kg, r6.2 option Inf kg)
+CHOICE RLRAI: 1, doubler 1.0 on CL-PB (0.040 kg/side), wall 0.96, plates t 3, utils 0.16 0.27 0.67 0.32 0.77 0.67, rod-end tilt 4.4 | r6.3 wall 1.43; r6.2 wall 1.21 but static rod-end tilt 38.6 deg > 14 (MM-5 spacer stack): doubler 1.0 mm on CL-PB (0.040 kg; r6.3 option 0.040 kg, r6.2 option Inf kg)
+CHOICE RUFAI: 1, doubler 0.0 on  (0.000 kg/side), wall 0.73, plates t 3, utils 0.05 0.08 0.21 0.10 0.37 0.46, rod-end tilt 5.8 | r6.3 orientation passes (host 0.73)
+CHOICE RURAI: 1, doubler 0.0 on  (0.000 kg/side), wall 0.93, plates t 3, utils 0.10 0.17 0.42 0.20 0.58 0.54, rod-end tilt 4.5 | r6.3 orientation passes (host 0.93)
+doubler mass total both sides 0.806 kg; plate mass of the 16 wishbone tabs (both sides) 0.944 kg
+
+[mrq e013: 3.5 s, finished 20-Nov-2026 10:42:13]

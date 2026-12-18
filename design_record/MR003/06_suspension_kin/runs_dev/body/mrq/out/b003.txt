@@ -1,0 +1,29 @@
+hpFront:
+  side (char)
+  corner (char)
+  upper (struct)
+  lower (struct)
+  tie (struct)
+  wheel (struct)
+  pushrod (struct)
+  bellcrank (struct)
+  damper (struct)
+  compliance (struct)
+hpRear:
+  side (char)
+  corner (char)
+  upper (struct)
+  lower (struct)
+  tie (struct)
+  wheel (struct)
+  pushrod (struct)
+  bellcrank (struct)
+  damper (struct)
+  compliance (struct)
+  driveshaft (struct)
+tire R0 0.2286 unloadedDiameter 523 treadWidth 203 rim 8
+chassis fields: frontHoopX_mm mainHoopX_mm sideHalfWidth_mm sideWallDepth_mm lowerSISHeight_mm cvMaxAngle_deg torsionalStiffness_NmPerDeg massPerStiffness_kgPerNmDeg sisHeight_mm pickupStandoff_mm sideHalfWidthRear_mm actuationBoxFront_mm frontHoopHalfWidth_mm mainHoopHalfWidth_mm rearPostX_mm sisBand_mm hoopBaseBand_mm halfShaftZ_mm mainHoopLean_deg frontBulkheadX_mm stations cornerBoxFront_mm hoopCouplingFront actuationKeepOutFront cornerBoxRear_mm hoopCouplingRear toeLinkPostRear actuationKeepOutRear actuationBoxRear_mm
+structure fields: loadFactors safetyFactor bucklingK material catalogue speeds_mps compliance
+engine fields: displacement_cc redline_rpm idle_rpm min_usable_rpm launch_rpm fuel restrictor_d_mm legacy_restrictor_model restrictor_Cd eta_rec pulse_factor beta isfc_kg_per_kWh afr friction_fmep_a_bar friction_fmep_b_bar_per_mps stroke_m restrictor_Cd_eff intake_VE ambient_P0_Pa ambient_T0_K launch_rpm_auto BSFC_g_per_kWh gasoline_density_kg_per_L gasoline_CO2_kg_per_L E85_CO2_kg_per_L dyno_csv_path dyno_restricted_csv_path identity dynoCsv
+
+[mrq b003: 0.0 s, finished 21-Nov-2026 00:46:55]

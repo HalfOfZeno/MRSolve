@@ -1,0 +1,26 @@
+copy stageIntakeExhaust.m ok=1 
+copy stageAeroPackage.m ok=1 
+copy viewIntakeExhaust.m ok=1 
+copy viewAeroPackage.m ok=1 
+copy pageIntakeExhaust.m ok=1 
+copy pageAero.m ok=1 
+copy vizIeLayout.m ok=1 
+copy vizIeMargins.m ok=1 
+copy vizAeroMap.m ok=1 
+copy vizAeroConfigs.m ok=1 
+copy vizAeroSide.m ok=1 
+copy MR003_aero_geometry_revA.csv ok=1 
+patched app\MRSolve.m
+patched solveline\stageViews.m
+NOMATCH solveline\solvelineStages.m row 1
+MRQ ERROR: Error using mrq_server (line 33)
+patch context mismatch
+
+Error in mrq_server (line 33)
+        mrqTxt = evalc('try, eval(mrqCode); catch mrqE, fprintf(''MRQ ERROR: %s\n'', getReport(mrqE, ''extended'', ''hyperlinks'', ''off'')); end');
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in run (line 100)
+evalin('caller', strcat(scriptStem, ';'));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[mrq g002: 1.5 s, finished 19-Nov-2026 10:52:22]

@@ -1,0 +1,103 @@
+member,cls,tube,engine_mm,engineMargin_mm,ieMargin_mm,ieCapsule,rearMargin_mm,rearObject
+M3-EB,mount,C,-10.7,-11.8,19.6,EXH primary 1 (345 mm),185,chain belt
+M8-EB,mount,C,-10.6,9,19.7,EXH primary 1 (345 mm),185,chain belt
+CU_-ED,mount,C,-9.5,-26.5,74.5,EXH R2 tail (side bay - outboard),125.7,CV boot R +30
+DHa-EC,mount,C,-9,-2.9,79.1,INT plenum hull (6.0 L net; runners 200-230),24.3,chain belt
+M3_-EA,mount,C,-8.4,-17.3,45.1,EXH primary 4 (345 mm),336.2,chain belt
+DHb-ED,mount,C,-8.3,-4.5,79.1,INT plenum hull (6.0 L net; runners 200-230),100.6,diff (DVT-DIFF-A-1)
+CU-EC,mount,C,-2.4,2.2,79.1,INT plenum hull (6.0 L net; runners 200-230),29.5,chain belt
+M8_-EA,mount,C,-1.3,10.1,45.1,EXH primary 4 (345 mm),336.2,chain belt
+CT_-CU_,bracing-support,C,18.8,1.8,67.1,INT filter F1 above plenum (right),125.7,CV boot R +30
+M3-M3_,hoop,A,19.5,2.5,55.8,INT runner 1 (max 230 mm),316.1,chain belt
+M8_-CU_,bracing-support,C,21.9,4.9,74.5,EXH R2 tail (side bay - outboard),125.7,CV boot R +30
+CL_-CU_,bracing-support,C,21.9,4.9,-21.2,EXH R2 tail (side bay - outboard),93,CV boot R +30
+M1_-CU_,bracing-support,C,21.9,4.9,46.9,EXH collector + tail to slip joint,125.7,CV boot R +30
+CU_-PM_,non-primary,C,21.9,4.9,52.4,EXH R2 tail (side bay - outboard),-9.5,CV boot R +30
+M8-CU,bracing-support,C,30.2,13.2,140.2,EXH primary 1 (345 mm),103.1,chain belt
+M1-CU,bracing-support,C,30.5,13.5,176,EXH primary 1 (345 mm),103.1,chain belt
+CL-CU,bracing-support,C,42.9,25.9,203.9,INT plenum hull (6.0 L net; runners 200-230),96.1,CV boot L +30
+CT-CU,bracing-support,C,47.1,30.1,47.1,INT plenum hull (6.0 L net; runners 200-230),101.5,chain belt
+CU-PM,non-primary,C,47.1,30.1,203.9,INT plenum hull (6.0 L net; runners 200-230),-3.8,CV boot L +30
+CL-PB,non-primary,C,70.2,53.2,281.9,EXH primary 1 (345 mm),-21.2,CV boot L -30
+M1-CL,bracing-support,C,70.9,53.9,190.9,EXH primary 1 (345 mm),103.1,CV boot L -30
+M1_-M8_,hoop,A,73.3,56.3,93.8,EXH collector + tail to slip joint,321.2,CV boot R -30
+M8_-M3_,hoop,A,73.8,56.8,152.5,EXH primary 4 (345 mm),333.4,CV boot R +30
+F8_-M8_,impact,B,73.8,56.8,141.8,EXH primary 4 (345 mm),333.4,CV boot R +30
+CT_-M8_,bracing-support,C,73.9,56.9,67.1,INT filter F1 above plenum (right),323.8,CV boot R +30
+M1_-CL_,bracing-support,C,75.5,58.5,-35,EXH R2 tail (side bay - outboard),100.1,CV boot R -30
+CL_-PB_,non-primary,C,75.5,58.5,-21.2,EXH R2 tail (side bay - outboard),-29.1,CV boot R -30
+CT-M8,bracing-support,C,83.2,66.2,47.2,INT plenum hull (6.0 L net; runners 200-230),212.1,chain belt
+M1-M8,hoop,A,85.9,68.9,137,EXH primary 1 (345 mm),238.7,chain belt
+M8-M3,hoop,A,87,70,129.9,EXH primary 1 (345 mm),238.7,chain belt
+F8-M8,impact,B,87,70,119,EXH primary 1 (345 mm),238.7,chain belt
+M3_-MB_,hoop,A,129.5,112.5,116.3,INT filter F1 above plenum (right),494.7,CV boot R +30
+M3-MB,hoop,A,133.4,116.4,138.7,INT plenum hull (6.0 L net; runners 200-230),362.8,chain belt
+DHa-DHb,non-primary,N,160.4,143.4,154.1,EXH R2 muffler 125x300,28.1,chain belt
+DLb-DHb,carrier,C,163.2,146.2,150.9,EXH R2 muffler 125x300,24.3,diff (DVT-DIFF-A-1)
+DHb-PH_,non-primary,N,166.4,149.4,23.4,EXH R2 muffler 125x300,99.7,CV boot R -30
+DLa-DHa,carrier,C,179,162,287.5,INT plenum hull (6.0 L net; runners 200-230),14.1,diff (DVT-DIFF-A-1)
+PH-DHa,non-primary,N,183.5,166.5,290.6,INT plenum hull (6.0 L net; runners 200-230),0.7,chain belt
+PH_-PT_,non-primary,N,193.4,176.4,8.5,EXH R2 muffler 125x300,102,CV boot R +30
+PM_-PH_,non-primary,N,197.3,180.3,23.4,EXH R2 muffler 125x300,40.5,CV boot R +30
+DLa-DLb,non-primary,N,198.5,181.5,274.4,EXH R2 tail (side bay - outboard),27.7,chain belt
+DLb-PB0_,non-primary,N,204.3,187.3,230.8,EXH R2 tail (side bay - outboard),98.2,diff (DVT-DIFF-A-1)
+FL2-M1,impact,B,207.1,190.1,171.5,EXH primary 1 (345 mm),318.9,chain belt
+F8-M1,impact,B,207.1,190.1,154.7,EXH primary 1 (345 mm),318.9,chain belt
+FL2_-M1_,impact,B,218.6,201.6,101.7,EXH collector + tail to slip joint,353.3,CV boot R -30
+F8_-M1_,impact,B,218.6,201.6,101.7,EXH collector + tail to slip joint,353.3,CV boot R -30
+PB0-DLa,non-primary,N,220.4,203.4,358.8,EXH R2 tail (side bay - outboard),0,chain belt
+PB_-PM_,non-primary,N,224.2,207.2,92.9,EXH R2 muffler 125x300,32.3,CV boot R -30
+PH-PT,non-primary,N,244.7,227.7,127.3,INT plenum hull (6.0 L net; runners 200-230),104.7,CV boot L +30
+PM-PH,non-primary,N,246.4,229.4,300.1,INT plenum hull (6.0 L net; runners 200-230),46.1,CV boot L +30
+PB-PM,non-primary,N,252.2,235.2,378.6,INT plenum hull (6.0 L net; runners 200-230),38.9,CV boot L -30
+PB0_-PB_,non-primary,N,257.2,240.2,175.5,EXH R2 muffler 125x300,41.2,CV boot R -30
+PB0-PB,non-primary,N,259.1,242.1,452.4,INT plenum hull (6.0 L net; runners 200-230),46.8,CV boot L -30
+MB-CT,bracing,B,268.9,251.9,42.1,INT plenum hull (6.0 L net; runners 200-230),380.8,chain belt
+MB_-CT_,bracing,B,269.6,252.6,20.2,INT filter F1 above plenum (right),483.1,CV boot R +30
+FL1-FL2,impact,B,350.5,333.5,223.9,EXH primary 1 (345 mm),515.3,chain belt
+FL1_-FL2_,impact,B,353,336,244.5,EXH primary 4 (345 mm),594.3,CV boot R -30
+F1-FL1,impact,B,454.5,437.5,339.9,EXH primary 1 (345 mm),651,chain belt
+F1_-FL1_,impact,B,469.9,452.9,353.8,EXH primary 4 (345 mm),733.7,chain belt
+MB-MT,hoop,A,528.3,511.3,273.8,INT duct spigot to remote filter (runner 230),780.6,chain belt
+MB_-MT_,hoop,A,529.6,512.6,198.2,INT filter F1 above plenum (right),828.6,chain belt
+MT-MT_,hoop,A,654,637,301,INT filter F1 above plenum (right),901.4,chain belt
+F8-FB,hoop,A,916.9,899.9,949.9,EXH primary 1 (345 mm),1237.9,chain belt
+F8_-FB_,hoop,A,919.9,902.9,950.6,EXH primary 4 (345 mm),1272.7,chain belt
+FB-FT,hoop,A,920.8,903.8,996.7,EXH primary 1 (345 mm),1274.4,chain belt
+FB_-FT_,hoop,A,921.6,904.6,998.1,EXH primary 4 (345 mm),1290,chain belt
+FT-FT_,hoop,A,923.1,906.1,1004.1,EXH primary 3 (345 mm),1282.2,chain belt
+BT-FB,bracing,B,924.2,907.2,996.7,EXH primary 1 (345 mm),1274.4,chain belt
+BT_-FB_,bracing,B,927.2,910.2,998.5,EXH primary 4 (345 mm),1308.2,chain belt
+F1_-F8_,hoop,A,935.7,918.7,944.2,EXH primary 4 (345 mm),1272.7,chain belt
+F1-F8,hoop,A,937.4,920.4,942.3,EXH primary 1 (345 mm),1237.9,chain belt
+BT_-F8_,FBHS,C,938.9,921.9,953.7,EXH primary 4 (345 mm),1275.9,chain belt
+PL_-F8_,FBHS,C,938.9,921.9,953.7,EXH primary 4 (345 mm),1275.9,chain belt
+BT-F8,FBHS,C,940.6,923.6,953,EXH primary 1 (345 mm),1241.1,chain belt
+PL-F8,FBHS,C,940.6,923.6,953,EXH primary 1 (345 mm),1241.1,chain belt
+PU_-F8_,non-primary,N,942.1,925.1,956.9,EXH primary 4 (345 mm),1279,chain belt
+PU-F8,non-primary,N,943.8,926.8,956.2,EXH primary 1 (345 mm),1244.2,chain belt
+PL-F1,FBHS,C,1011.7,994.7,956.2,EXH primary 1 (345 mm),1269.6,chain belt
+PL_-F1_,FBHS,C,1014.4,997.4,959.7,EXH primary 3 (345 mm),1303.6,chain belt
+PX-F1,stiffness,N,1014.9,997.9,959.4,EXH primary 1 (345 mm),1272.7,chain belt
+BF-F1,stiffness,N,1014.9,997.9,959.4,EXH primary 1 (345 mm),1272.7,chain belt
+PX-F1_,stiffness,N,1017.6,1000.6,962.9,EXH primary 3 (345 mm),1306.8,chain belt
+BF-F1_,stiffness,N,1017.6,1000.6,962.9,EXH primary 3 (345 mm),1306.8,chain belt
+PL-PX,stiffness,N,1191.6,1174.6,1126.8,EXH primary 3 (345 mm),1450.1,chain belt
+PL_-PX,stiffness,N,1191.6,1174.6,1126.8,EXH primary 3 (345 mm),1450.1,chain belt
+PL_-PU_,non-primary,N,1237.7,1220.7,1241.2,EXH primary 4 (345 mm),1563.6,chain belt
+BX-PU_,stiffness,N,1237.7,1220.7,1241.2,EXH primary 4 (345 mm),1563.6,chain belt
+PL-PU,non-primary,N,1238.4,1221.4,1240.5,EXH primary 1 (345 mm),1535.4,chain belt
+BX-PU,stiffness,N,1238.4,1221.4,1240.5,EXH primary 1 (345 mm),1535.4,chain belt
+BB-BF,stiffness,N,1350.7,1333.7,1312.7,EXH primary 3 (345 mm),1626.8,chain belt
+BB_-BF,stiffness,N,1350.7,1333.7,1312.7,EXH primary 3 (345 mm),1626.8,chain belt
+BB_-PL_,FBHS,C,1353.1,1336.1,1316.1,EXH primary 3 (345 mm),1651.3,chain belt
+BT_-PL_,FBHS,C,1353.1,1336.1,1316.1,EXH primary 3 (345 mm),1651.3,chain belt
+BB-PL,FBHS,C,1357.7,1340.7,1313.4,EXH primary 1 (345 mm),1623.9,chain belt
+BT-PL,FBHS,C,1357.7,1340.7,1313.4,EXH primary 1 (345 mm),1623.9,chain belt
+BT-BX,stiffness,N,1433,1416,1462.2,EXH primary 2 (345 mm),1752.2,chain belt
+BT_-BX,stiffness,N,1433,1416,1462.2,EXH primary 2 (345 mm),1752.2,chain belt
+BT-BT_,bulkhead,B,1624.1,1607.1,1668.7,EXH primary 4 (345 mm),1952.3,chain belt
+BB-BT,bulkhead,B,1626.9,1609.9,1653.2,EXH primary 1 (345 mm),1948.9,chain belt
+BB_-BT_,bulkhead,B,1628.5,1611.5,1654.1,EXH primary 4 (345 mm),1970.3,chain belt
+BB-BT_,stiffness,C,1630.8,1613.8,1655.3,EXH primary 1 (345 mm),1953,chain belt
+BB-BB_,bulkhead,B,1664.2,1647.2,1652.6,EXH primary 3 (345 mm),1955.3,chain belt

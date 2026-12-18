@@ -1,0 +1,4 @@
+% e039 (front actuation F05B, seed only): PUSHROD, out-of-plane limit 8 deg, transmission >= 60 deg, other rows as F05A65; start = the F05A65 best point (lead's choice "Re-solve at 7-8 deg")
+clear PR_PULL H11_HPF PR_MIS; Z39 = load('C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\cadpack\actuation\hp_F04G_R05B.mat'); H11_HPR = Z39.hpRear; S39 = load('C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\pullrod\F05A65_seed.mat');
+PR_PULL = false; PR_HP0 = S39.pr_hpS; PR_MU = 60; PR_MIS = 8; PR_NEXTRA = 3; LABEL = 'F05B'; cd('C:\Users\yoges\Documents\FSAE_SimSuite');
+try, run('C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\pullrod\pr_seed.m'); catch err, fprintf('ERROR %s\n', err.message); for kk = 1:numel(err.stack), fprintf('  %s line %d\n', err.stack(kk).name, err.stack(kk).line); end, end

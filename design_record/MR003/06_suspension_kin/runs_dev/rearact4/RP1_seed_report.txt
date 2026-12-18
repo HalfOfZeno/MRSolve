@@ -1,0 +1,39 @@
+RP1 rear pullrod: hosts {"pivot":["PB","DLa","DLb","CL"],"damper":["PB","DLa","DLb","CL","CU"]} | box [1300 1850;60 330;60 300] | rows {"saddle":10,"Lmax":45,"centre":18,"travelMin":54.2,"forks":false}
+
+start (A) damper forward, low, longitudinal: worst row 134.92, 16 violated | MR -0.181 trans 75.3
+SEED (A) damper forward, low, longitudinal: worst row 14.156, 31 violated | MR 0.748 prog 1.292 travel 40.0 | trans 30.1 | oop rod 22.2 damper 10.6 | rod load ratio 12.97 (R05B 2.12; opposite sign = tension) | ears [2.967 38.21] on PB-DLa / PB-DLa | arms axial [8.563 49.97]
+  points: rod outer [1492.3 421.002 235.203] | pivot [1703.98 204.41 165.229] axis [-0.2906 -0.8857 0.362] | rocker rod pt [1716.12 194.428 174.197] damper pt [1593.19 166.802 122.336] | damper chassis [1436.81 222.891 219.948]
+     (c) pushrod to tube CL-PB                                  +14.156
+     tube clearance (old rule, real tubes)                      +14.156
+     (a) axle to tube PB-DLa                                    +14.156
+     pushrod rod-end misalignment                               +14.156
+     (c) damper body to tube CL-PB                              +14.156
+     pushrod angle >= 25                                        +14.156
+     pushrod point within 30 of the arm plane                   +14.156
+     usable travel >= 51.2                                      +14.156
+     lever cap (damper)                                         +14.156
+     rocker planar                                              +14.156
+     (c) pushrod to tube PB-PM                                  +14.156
+     lever >= 30 (pushrod)                                      +14.064
+     keep-out clouds / boxes / half shafts                      +12.390
+     host window pivot (rule B)                                 +12.220
+  CG: rocker dZ -141, damper dZ -86, rod dZ -51 mm -> car CG Z -0.51 mm (316.35 kg)
+
+start (B) damper up the lower post PB-PM: worst row 204.82, 16 violated | MR -0.273 trans 75.8
+SEED (B) damper up the lower post PB-PM: worst row 15.415, 24 violated | MR 0.736 prog 1.288 travel 56.9 | trans 29.3 | oop rod 3.8 damper 12.2 | rod load ratio 12.20 (R05B 2.12; opposite sign = tension) | ears [34.57 16.85] on PB-PM / PB-DLa | arms axial [32.05 1.69]
+  points: rod outer [1446.21 507.388 246.437] | pivot [1730.27 221.461 174.648] axis [-0.7322 -0.6577 -0.1771] | rocker rod pt [1699.07 206.031 179.971] damper pt [1766.37 208.011 65.8429] | damper chassis [1637.44 290.64 124.929]
+     (c) rocker body to tube PB-DLa                             +15.415
+     host window damper eye                                     +15.415
+     lever cap (damper)                                         +15.410
+     lever >= 30 (pushrod)                                      +15.410
+     pushrod angle >= 25                                        +15.410
+     pushrod point within 30 of the arm plane                   +15.410
+     tube clearance (old rule, real tubes)                      +15.410
+     (c) pushrod to tube CL-PB                                  +15.410
+     ride length                                                +15.410
+     rocker planar                                              +15.134
+     (c) pushrod to tube PB-PM                                  +14.676
+     (c) damper body to tube DLb-PB_ (mirror image)             +13.685
+     (c) rocker body to tube DLb-PB_ (mirror image)             +13.324
+     host window pivot (rule B)                                 +11.747
+  CG: rocker dZ -132, damper dZ -161, rod dZ -42 mm -> car CG Z -0.67 mm (316.35 kg)

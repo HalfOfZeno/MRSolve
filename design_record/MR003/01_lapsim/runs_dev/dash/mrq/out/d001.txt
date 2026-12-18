@@ -1,0 +1,95 @@
+26.1.0.3251617 (R2026a) Update 2
+C:\Users\yoges\Documents\FSAE_SimSuite
+ShowFigureWindows=1 desktop=0
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash\_ref\aero_zip\aero_map_MR003_revA_full_FW90_FLRH.csv
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash\_ref\aero_zip\aero_map_MR003_revA_full_FW90_FHRH.csv
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash\_ref\aero_zip\aero_map_MR003_revA_wings_FW100_FLRH.csv
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash\_ref\aero_zip\aero_map_MR003_revA_full_FW110_FLRH.csv
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash\_ref\aero_zip\aero_map_MR003_revA_full_FW120_FHRM.csv
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash\_ref\aero_zip\aero_map_MR003_revA_full_FW100_FHRM.csv
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash\_ref\aero_zip\aero_map_MR003_revA_wings_FW120_FHRH.csv
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash\_ref\aero_zip\aero_map_MR003_revA_full_FW120_FHRH.csv
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash\_ref\aero_zip\aero_map_MR003_revA_front_FW110_FHRN.csv
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash\_ref\aero_zip\aero_map_MR003_revA_wings_FW115_FMRM.csv
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash\_ref\aero_zip\aero_map_MR003_revA_wings_FW110_FLRM.csv
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash\_ref\aero_zip\aero_map_MR003_revA_wings_FW110_FLRH.csv
+n files 94
+    {'I5'}    {'LC5'}    {'car5'}    {'ko5'}    {'mounts0'}    {'aeroO'}
+
+    {'cloud'}    {'ie'}    {'rearKO'}
+
+    {'name'}    {'kind'}    {'P'}    {'r'}    {'clr'}    {'rides'}    {'status'}    {'clrHeat'}    {'clrFuel'}
+
+ 1 | INT runner 1 (max 230 mm)                        | intake  | P [36 3] | r 22.5 | clr 15 | engine | deliver | heat NaN fuel NaN
+ 2 | INT runner 2 (max 230 mm)                        | intake  | P [36 3] | r 22.5 | clr 15 | engine | deliver | heat NaN fuel NaN
+ 3 | INT runner 3 (max 230 mm)                        | intake  | P [36 3] | r 22.5 | clr 15 | engine | deliver | heat NaN fuel NaN
+ 4 | INT runner 4 (max 230 mm)                        | intake  | P [36 3] | r 22.5 | clr 15 | engine | deliver | heat NaN fuel NaN
+ 5 | INT 20.0 mm throat + nozzle (runner 200)         | intake  | P [7 3] | r 32 | clr 15 | engine | deliver | heat NaN fuel NaN
+ 6 | INT throttle body 48 + linkage (runner 200)      | intake  | P [8 3] | r 45 | clr 15 | engine | deliver | heat NaN fuel NaN
+ 7 | INT duct spigot to remote filter (runner 200)    | intake  | P [5 3] | r 40 | clr 15 | engine | deliver | heat NaN fuel NaN
+ 8 | INT 20.0 mm throat + nozzle (runner 230)         | intake  | P [7 3] | r 32 | clr 15 | engine | deliver | heat NaN fuel NaN
+ 9 | INT throttle body 48 + linkage (runner 230)      | intake  | P [8 3] | r 45 | clr 15 | engine | deliver | heat NaN fuel NaN
+10 | INT duct spigot to remote filter (runner 230)    | intake  | P [5 3] | r 40 | clr 15 | engine | deliver | heat NaN fuel NaN
+11 | EXH primary 1 (345 mm)                           | exhaust | P [37 3] | r 20 | clr 15 | engine | deliver | heat 25 fuel 50
+12 | EXH primary 2 (345 mm)                           | exhaust | P [37 3] | r 20 | clr 15 | engine | deliver | heat 25 fuel 50
+13 | EXH primary 3 (345 mm)                           | exhaust | P [37 3] | r 20 | clr 15 | engine | deliver | heat 25 fuel 50
+14 | EXH primary 4 (345 mm)                           | exhaust | P [37 3] | r 20 | clr 15 | engine | deliver | heat 25 fuel 50
+15 | EXH secondary 1-4                                | exhaust | P [10 3] | r 23 | clr 15 | engine | deliver | heat 25 fuel 50
+16 | EXH secondary 2-3                                | exhaust | P [9 3] | r 23 | clr 15 | engine | deliver | heat 25 fuel 50
+17 | EXH R2 muffler 125x300                           | exhaust | P [31 3] | r 63 | clr 15 | frame | deliver | heat 25 fuel 50
+18 | EXH R2 outlet                                    | exhaust | P [7 3] | r 26 | clr 15 | frame | deliver | heat NaN fuel 50
+19 | INT plenum hull (6.0 L net; runners 200-230)     | intake  | P [9385 3] | r 0 | clr 15 | engine | deliver | heat NaN fuel NaN
+20 | EXH collector R2a (to slip joint)                | exhaust | P [22 3] | r 26 | clr 15 | engine | deliver | heat 25 fuel 50
+21 | EXH R2a tail (M1-M8-CU bay)                      | exhaust | P [65 3] | r 26 | clr 15 | frame | deliver | heat 25 fuel 50
+22 | INT filter F1 behind the main hoop (right)       | intake  | P [14 3] | r 55 | clr 15 | engine | deliver | heat NaN fuel NaN
+       22360           3
+
+   1.0e+03 *
+
+    1.0713   -0.2304    0.0787
+
+   1.0e+03 *
+
+    1.5598    0.2284    0.6374
+
+    {'P0'}    {'PG'}    {'ur'}    {'vr'}
+
+        9385           3
+
+   1.0e+03 *
+
+    1.3492   -0.1780    0.5901
+
+   1.0e+03 *
+
+    1.5468    0.2020    0.7993
+
+    {'T'}
+
+T: table [12 12]
+I5: struct [1 1]
+    {'S12'}    {'v'}    {'S'}    {'B'}    {'hpR'}    {'hpF'}    {'cloud'}    {'ie'}    {'src'}    {'rearKO'}
+
+LC5: struct [1 6]
+    {'name'}    {'kind'}    {'V_mps'}    {'ax'}    {'ay'}    {'corners'}    {'FxAtWheelCentre'}    {'staticFz'}
+
+car5: struct [1 1]
+  Columns 1 through 12
+
+    {'meta'}    {'model'}    {'geometry'}    {'mass'}    {'setup'}    {'tires'}    {'aero'}    {'powertrain'}    {'brakes'}    {'steering'}    {'chassis'}    {'design'}
+
+  Columns 13 through 16
+
+    {'structure'}    {'ref'}    {'sim'}    {'driver'}
+
+ko5: struct [1 1]
+    {'cloud'}    {'ie'}    {'rearKO'}
+
+mounts0: struct [1 1]
+    {'G'}    {'HX'}
+
+aeroO: struct [1 1]
+    {'FW'}    {'RW'}    {'c'}    {'CL'}    {'cop'}    {'LD'}
+
+
+[mrq d001: 3.8 s, finished 18-Nov-2026 13:33:22]

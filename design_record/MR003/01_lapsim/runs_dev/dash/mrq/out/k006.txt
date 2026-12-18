@@ -1,0 +1,25 @@
+--- members vs roof top (centre-line minus tube r), X 1290..2061.5, |Y|<=485 ---
+DLb-PB_R       gap   13.50  at X  1705.0 Y  -200.2 Z  123.9 (r 0.62)
+PB_L-DLa       gap   13.92  at X  1729.3 Y    64.0 Z   68.7 (r 0.62)
+DLa-DLb        gap   13.92  at X  1729.3 Y    64.0 Z   68.7 (r 0.62)
+CL_L-PB_L      gap   51.25  at X  1689.3 Y   255.0 Z  159.8 (r 0.62)
+CL_R-PB_R      gap   51.25  at X  1689.3 Y  -255.0 Z  159.8 (r 0.62)
+PB_L-PM_L      gap   51.25  at X  1689.3 Y   255.0 Z  159.8 (r 0.62)
+PB_R-PM_R      gap   51.25  at X  1689.3 Y  -255.0 Z  159.8 (r 0.62)
+M1_L-CL_L      gap   70.94  at X  1290.7 Y   286.0 Z  123.7 (r 0.62)
+M1_R-CL_R      gap   70.94  at X  1290.7 Y  -286.0 Z  123.7 (r 0.62)
+CL_L-CU_L      gap  122.95  at X  1414.5 Y   255.0 Z  193.6 (r 0.62)
+CL_R-CU_R      gap  122.95  at X  1414.5 Y  -255.0 Z  193.6 (r 0.62)
+M1_L-CU_L      gap  128.50  at X  1290.1 Y   283.2 Z  181.7 (r 0.62)
+M1_R-CU_R      gap  128.50  at X  1290.1 Y  -283.2 Z  181.7 (r 0.62)
+CU_L-PM_L      gap  233.87  at X  1721.8 Y   255.0 Z  348.8 (r 0.62)
+CU_R-PM_R      gap  233.87  at X  1721.8 Y  -255.0 Z  348.8 (r 0.62)
+PM_L-PT_L      gap  233.87  at X  1721.8 Y   255.0 Z  348.8 (r 0.62)
+PM_R-PT_R      gap  233.87  at X  1721.8 Y  -255.0 Z  348.8 (r 0.62)
+PM_L-DHa       gap  233.87  at X  1721.8 Y   255.0 Z  348.8 (r 0.62)
+DHb-PM_R       gap  233.87  at X  1721.8 Y  -255.0 Z  348.8 (r 0.62)
+CT_L-CU_L      gap  246.36  at X  1386.6 Y   255.0 Z  314.3 (r 0.62)
+members in region: 28 ; <15 mm: 3 ; <0: 0
+centre underside at 1745: 46.258 ; end: 119.328 ; mid k: 107.269 end 210.106; outer k 95.323 end 225.778
+
+[mrq k006: 30.3 s, finished 19-Nov-2026 11:13:23]

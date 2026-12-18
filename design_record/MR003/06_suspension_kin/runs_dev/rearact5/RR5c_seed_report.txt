@@ -1,0 +1,37 @@
+RR5c: rows {"saddle":10,"Lmax":45,"centre":18,"travelMin":51.2,"forks":false} | rear-face plate BP-PM t 4.0 offset 17.88, rear normal [0.9835 -0.06394 -0.1691], 14 pseudo-lines per side
+
+start 1 RR5 (v1 plate) best: worst row 22.02, 22 violated | MR 1.017
+SEED 1: worst row 7.560, 27 violated | MR 1.311 prog 1.226 travel 43.6 | trans 53.9 | oop rod 15.6 damper 3.4 | ears [12.25 9.542] on CU-PM / BRIDGE BP-PM b+70 (assign 2) | arms axial [41.34 9.78] | pivot load ratio 2.65
+  points: p1 [1686.39 273.47 317.603] p2 [1725.21 327.466 305.705] | axis [0.5747 0.7992 -0.1761] | RP [1718.71 348.279 336.023] RD [1786.24 253.982 307.648] | eye [1732.29 266.627 144.831] | rod outer [1550 531.002 186.917]
+     tube clearance (old rule, real tubes)                      +7.560
+     host window pivot (rule B)                                 +7.560
+     bearing span <= 60                                         +7.560
+     pushrod rod-end misalignment                               +7.560
+     host window damper eye                                     +7.560
+     (c) damper body to tube CL-PB                              +7.560
+     (c) damper body to tube PB-DLa                             +7.560
+     keep-out clouds / boxes / half shafts                      +7.560
+     (a) axle to tube BRIDGE BP-PM b+70                         +7.560
+     usable travel >= travelMin                                 +7.560
+     ride length                                                +7.560
+     rocker planar                                              +7.560
+     arms centred between the bearings                          +7.560
+     (c) rocker body to tube DHb-PM_ (mirror image)             +6.971
+
+start 2 RR5b best: worst row 7.77, 21 violated | MR 0.812
+SEED 2: worst row 5.184, 19 violated | MR 0.712 prog 1.295 travel 60.0 | trans 48.4 | oop rod 13.2 damper 13.2 | ears [22.57 17.98] on CU-PM / BRIDGE BP-PM b+50 (assign 2) | arms axial [23.18 23.17] | pivot load ratio 3.21
+  points: p1 [1690.24 289.814 326.995] p2 [1712.83 303.607 302.615] | axis [0.6278 0.3833 -0.6775] | RP [1750.58 339.892 350.471] RD [1790.69 238.271 330.147] | eye [1702.14 211.858 182.269] | rod outer [1550 531.002 186.917]
+     rocker planar                                              +5.184
+     keep-out clouds / boxes / half shafts                      +5.183
+     host window pivot (rule B)                                 +5.177
+     arms centred between the bearings                          +5.176
+     tube clearance (old rule, real tubes)                      +5.176
+     (c) damper body to tube PB-PM                              +5.176
+     lever cap (damper)                                         +5.176
+     host window damper eye                                     +5.176
+     ride length                                                +5.176
+     pushrod rod-end misalignment                               +5.176
+     (a) axle to tube BRIDGE BP-PM b+50                         +5.176
+     damper rod-end misalignment                                +5.176
+     (c) pushrod to tube BRIDGE BP-PM b+70                      +5.176
+     (a) axle to tube BRIDGE BP-PM b+60                         +4.204

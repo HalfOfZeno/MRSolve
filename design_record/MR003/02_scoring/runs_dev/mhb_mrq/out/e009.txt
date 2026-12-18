@@ -1,0 +1,14 @@
+replacement 1: 1 hit(s)
+replacement 2: 1 hit(s)
+replacement 3: 1 hit(s)
+replacement 4: 1 hit(s)
+replacement 5: 1 hit(s)
+r6.3b sizes: 2 rows PU-RK / RK-RK_ N -> C
+check: PU-RK in FR 25.4x1.2446, RK-RK_ 25.4x1.2446
+ERROR Unable to perform assignment with 0 elements on the right-hand side.
+  mhbTabs63b line 57
+  run line 100
+  mrq_server line 32
+  run line 100
+
+[mrq e009: 0.8 s, finished 20-Nov-2026 10:35:58]

@@ -1,0 +1,128 @@
+md 26434 -> 26981 chars
+239 lines
+| FH frame bolt high | 178.90 | 164.50 | 1684.00 | 418.00 | hole D8.4 (M8), lug R16 |
+| FL frame bolt low | 188.70 | -155.50 | 1693.80 | 98.00 | hole D8.4 (M8), lug R16; on the line EL to node DLa, 46 mm short of the node |
+| B bore centre | 117.30 | 0.67 | 1622.40 | 254.17 | bore D100 H7, ring outer R66 |
+| ECC clamp hole 1 | 117.30 | 56.67 | 1622.40 | 310.17 | D6.6 on PCD 112 |
+| ECC clamp hole 2 | 117.30 | -55.33 | 1622.40 | 198.17 | D6.6 on PCD 112 |
+
+Construction in the sketch: four strips 32 mm wide (centre lines EC-FH, FH-EL, EL-FL, EL-B) with full-radius ends, a ring R66 about B, discs R17 at EL and R20 at EC; the two small pockets between the strips and the ring next to E ...
+
+| # | u | v | X | Z | # | u | v | X | Z |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 187.0 | 178.3 | 1692.1 | 431.8 | 31 | 196.3 | -169.6 | 1701.4 | 83.9 |
+| 2 | 190.1 | 175.9 | 1695.2 | 429.4 | 32 | 192.2 | -171.1 | 1697.3 | 82.4 |
+| 3 | 192.8 | 172.4 | 1697.9 | 425.9 | 33 | 187.7 | -171.5 | 1692.8 | 82.0 |
+| 4 | 194.5 | 168.2 | 1699.6 | 421.7 | 34 | 183.4 | -170.6 | 1688.5 | 82.9 |
+| 5 | 194.9 | 163.8 | 1700.0 | 417.3 | 35 | 179.4 | -168.5 | 1684.5 | 85.0 |
+| 6 | 194.1 | 159.4 | 1699.2 | 412.9 | 36 | 178.5 | -167.8 | 1683.6 | 85.7 |
+| 7 | 192.1 | 155.4 | 1697.2 | 408.9 | 37 | -5.8 | -16.0 | 1499.3 | 237.5 |
+| 8 | 189.7 | 152.7 | 1694.8 | 406.2 | 38 | -8.5 | -14.7 | 1496.6 | 238.8 |
+| 9 | 89.4 | 60.4 | 1594.5 | 313.9 | 39 | -13.0 | -10.9 | 1492.1 | 242.6 |
+| 10 | 105.8 | 65.7 | 1610.9 | 319.2 | 40 | -16.0 | -5.8 | 1489.1 | 247.7 |
+| 11 | 124.2 | 66.3 | 1629.3 | 319.8 | 41 | -17.0 | 0.0 | 1488.1 | 253.5 |
+| 12 | 142.0 | 61.9 | 1647.1 | 315.4 | 42 | -16.0 | 5.8 | 1489.1 | 259.3 |
+| 13 | 157.9 | 52.7 | 1663.0 | 306.2 | 43 | -13.0 | 10.9 | 1492.1 | 264.4 |
+| 14 | 170.7 | 39.5 | 1675.8 | 293.0 | 44 | -8.5 | 14.7 | 1496.6 | 268.2 |
+| 15 | 179.3 | 23.2 | 1684.4 | 276.7 | 45 | -6.7 | 15.5 | 1498.4 | 269.0 |
+| 16 | 183.1 | 5.3 | 1688.2 | 258.8 | 46 | 152.2 | 161.7 | 1657.3 | 415.2 |
+| 17 | 181.9 | -13.1 | 1687.0 | 240.4 | 47 | 23.1 | 237.9 | 1528.2 | 491.4 |
+| 18 | 175.6 | -30.3 | 1680.7 | 223.2 | 48 | 17.5 | 238.0 | 1522.6 | 491.5 |
+| 19 | 164.8 | -45.2 | 1669.9 | 208.3 | 49 | 11.0 | 240.4 | 1516.1 | 493.9 |
+| 20 | 150.3 | -56.5 | 1655.4 | 197.0 | 50 | 5.7 | 244.8 | 1510.8 | 498.3 |
+| 21 | 133.3 | -63.4 | 1638.4 | 190.1 | 51 | 2.2 | 250.9 | 1507.3 | 504.4 |
+| 22 | 115.0 | -65.3 | 1620.1 | 188.2 | 52 | 1.0 | 257.7 | 1506.1 | 511.2 |
+| 23 | 102.3 | -63.6 | 1607.4 | 189.9 | 53 | 2.2 | 264.5 | 1507.3 | 518.0 |
+| 24 | 198.9 | -143.2 | 1704.0 | 110.3 | 54 | 5.7 | 270.6 | 1510.8 | 524.1 |
+| 25 | 201.9 | -146.4 | 1707.0 | 107.1 | 55 | 11.0 | 275.0 | 1516.1 | 528.5 |
+| 26 | 203.9 | -150.4 | 1709.0 | 103.1 | 56 | 17.5 | 277.4 | 1522.6 | 530.9 |
+| 27 | 204.7 | -154.8 | 1709.8 | 98.7 | 57 | 24.5 | 277.4 | 1529.6 | 530.9 |
+| 28 | 204.3 | -159.2 | 1709.4 | 94.3 | 58 | 31.0 | 275.0 | 1536.1 | 528.5 |
+| 29 | 202.6 | -163.4 | 1707.7 | 90.1 | 59 | 36.3 | 270.6 | 1541.4 | 524.1 |
+| 30 | 199.9 | -166.9 | 1705.0 | 86.6 | 60 | 39.4 | 265.4 | 1544.5 | 518.9 |
+
+### Checks
+
+| Check | Demand | Capacity / allowable | Util. | Governing case |
+|---|---|---|---|---|
+| Strip top EC-FH: Euler buckling out of plane, pinned, L = 183 mm, I = 32 x 8^3 / 12 (Shigley Eq. 4-43) | Nc = 3873 N x 2.0 | Pcr = 28739 N | 0.27 | Bump 3.0 g vertical (one wheel) - RR (design) |
+| Strip top EC-FH: compression + lap eccentricity 6 mm, amplified by 1 / (1 - N/Pcr) | 94 MPa | 437 MPa | 0.21 | same |
+| Strip diagonal FH-EL: Euler buckling out of plane, pinned, L = 243 mm, I = 32 x 8^3 / 12 (Shigley Eq. 4-43) | Nc = 4183 N x 2.0 | Pcr = 16358 N | 0.51 | Max traction (lap sim peak) (ggv) |
+| Strip diagonal FH-EL: compression + lap eccentricity 6 mm, amplified by 1 / (1 - N/Pcr) | 115 MPa | 335 MPa | 0.34 | same |
+| Strip bottom EL-FL: Euler buckling out of plane, pinned, L = 245 mm, I = 32 x 8^3 / 12 (Shigley Eq. 4-43) | Nc = 5807 N x 2.0 | Pcr = 16160 N | 0.72 | Max traction (lap sim peak) (ggv) |
+| Strip bottom EL-FL: compression + lap eccentricity 6 mm, amplified by 1 / (1 - N/Pcr) | 182 MPa | 335 MPa | 0.54 | same |
+| Strips: axial stress N / (32 x 8), tension or compression, all cases | | | max 0.07 | |
+| EL lug, bearing on the D14 spigot, F / (d t) | 8909 N -> 80 MPa | 335 MPa | 0.24 | chain pull: left bearing reaction, statics (FE leg resultant at ELa is 7870 N) |
+| EL lug, tear-out 2 planes x (17 - 7) x 8 and net section (34 - 14) x 8 (Shigley Sec. 8-12) | 56 / 56 MPa | 193 / 335 MPa | 0.29 / 0.17 | same force, conservative: the chain pull actually bears toward the solid plate |
+| EL lug end distance a = 10 mm against EN 1993-1-8 Table 3.9 (a >= F gamma / (2 t fy) + 2 d0 / 3) for loads toward the lug end | needs 9.9 mm | 10.0 mm | 0.99 | Bump 3.0 g vertical (one wheel) - RR (rare, 4065 N) |
+| EC lug (R20, a = 13 mm), same rule; bearing 34 MPa | needs 9.9 mm | 13.0 mm | 0.76 | 3778 N rare |
+| FH / FL lug in the plate: bearing, tear-out, net section | 91 / 31 / 31 MPa | 335 / 193 / 335 MPa | 0.27 / 0.16 / 0.09 | Max traction (lap sim peak), 5807 N at FL (FH 4948 N) |
+| Ring round the bore: left bearing reaction over 2 x 16 x 8 mm2; contact pressure on D100 x 8 | 35 MPa; 11.1 MPa | 335 MPa | 0.10 | max traction |
+
+Bearing reactions (statics, chain plane Y 115.8, plate mid-planes Y 79.9 / -122.0): left 8909 N, right -1345 N for the 7564 N chain pull. The line of action of the chain pull (upper strand -2.6 deg from horizontal) passes within  ...
+
+## 4. Engine bolts, spacers, and the right-side offset
+
+Rear through-bolts: **2 x M10 x 240, class 10.9, ISO 4014** (shank 195 mm), head on the left, hardened washers, all-metal prevailing-torque nut (positive locking and class >= 8.8 as required for critical fasteners, FS Rules T 10: ...
+
+A spacer under a clamped bolt carries the in-plane force V of the plate as a cantilever of length arm = spacer + half plate. The joint stays fully closed while M = V x arm <= Fi x (D^2 + d^2) / (8 D) = 144 N m (kern of the D28/D1 ...
+
+| Joint | Spacer (mm) | Arm (mm) | Recurring V (N) | M (N m) | No-gap margin | Rare V (N) | M (N m) | No-gap margin | Edge-rocking margin | Governing cases |
+|---|---|---|---|---|---|---|---|---|---|---|
+| left upper (EC) | 0.0 | 4.0 | 1324 | 5.3 | 27.22 | 3498 | 14.0 | 10.30 | 30.70 | Max traction (lap sim peak) / Bump 3.0 g vertical (one wheel) - RL |
+| left lower (ELa) | 9.6 | 13.6 | 8909 | 121.2 | 1.19 | 4065 | 55.3 | 2.61 | 7.77 | Max traction (lap sim peak) / Bump 3.0 g vertical (one wheel) - RR |
+| right upper (ED) | 44.9 | 48.9 | 369 | 18.0 | 7.99 | 3778 | 184.7 | 0.78 | 2.33 | Combined braking + lateral (friction ellipse, 45 deg) / Bump 3.0 g vertical (one wheel) - RR |
+| right lower (ELb) | 53.3 | 57.3 | 1973 | 113.1 | 1.27 | 4095 | 234.7 | 0.61 | 1.83 | Max traction (lap sim peak) / Bump 3.0 g vertical (one wheel) - RL |
+
+- Left lower joint: the recurring force is the left bearing reaction (8909 N); it exceeds the friction capacity (0.15 x Fi = 5416 N), so the bolt shank is **fitted** (SP-LL bore D10 H7, spigot D14 in the plate): bolt shear 113 MP ...
+- Right joints: closed in every recurring case (margin 1.27 at the lower bolt); in the 3 g bump cases they open on one edge (margins 0.78 / 0.61 on no-gap, 2.33 / 1.83 on edge rocking). Spacer stress there: preload + bending = 17 ...
+- Out-of-plane forces from the FE legs (the right legs run diagonally in Y): max 1018 N, small against the preload.
+
+**Spacers or joggle (right plate):**
+
+| Option | In-plane stiffness of the offset (kN/mm) | Peak stress, rare 4095 N (MPa) | Verdict |
+|---|---|---|---|
+| D28 7075 spacer on the clamped bolt, arm 57.3 mm | 34 (3 E I / L^3) | 179 incl. preload | chosen: about 0.15 kg for both spacers |
+| 45 deg joggle of 53.3 mm in the 8 mm 7075 strip | 5.5 | 320 | 6 x softer; a 53 mm joggle cannot be cold-formed in 7075-T6 plate |
+| the same joggle in 4 mm steel | 1.9 | 1279 | fails |
+
+For scale: the 32 x 8 strip itself is 75 kN/mm axially, so the right side is softer than the stand-in link in the FE (12 mm steel rod, about 103 kN/mm). The engine cloud clears the spacers by 17.9 mm (right upper), 3.5 mm (right  ...
+
+## 5. Eccentric carriers and chain tension
+
+Both rear engine bolts are on each plate, so plates and engine form one rigid unit and the chain pull closes inside it: shims between plate and frame cannot change the centre distance. The adjustment therefore has to move the bea ...
+
+- Sprockets: countershaft 13T centre (1458.0, 115.8, 357.96), pitch radius 33.17 mm; **driven sprocket 52T on the diff axis at Y = 115.8** (confirmed by `ko5.rearKO`: sprocket disc and chain belt both at Y 115.8, belt half-width  ...
+- **The model centre distance 198.86 mm is not a whole chain: it needs 60.76 pitches.** 60 links need C = 191.87 mm new and 197.39 mm at 1 % elongation; 62 links need 210.08 mm.
+- Bore centre B = (1622.40, 254.17) in X, Z, on the sprocket centre line at C = 194.4 mm (4.46 mm forward of the model diff centre). Eccentricity 4.0 mm, slots give 120 deg of rotation (angle from the centre line 30 to 150 deg):  ...
+- Clamp: 2 x M6 class 8.8 through the arc slots and the plate, with lock nuts, 10.9 N m (Fi = 9045 N). Friction torque 2 x Fi x 0.15 x 56 mm = 152 N m against the bearing reaction x e = 36 N m: factor 4.3. Set both eccentrics to  ...
+- Flange outboard on both sides (Y 83.9 to 88.9 left, -131.0 to -126.0 right).
+
+## 6. Frame tabs on the posts
+
+Four 4 mm S355 tabs welded to the posts DLa-DHa / DLb-DHb, on the engine-side face of each plate (left tabs Y 71.9 to 75.9, right tabs Y -118.0 to -114.0), one M8 class 10.9 bolt each with a lock nut, 36 N m (Fi = 22784 N). The p ...
+
+| Check | Demand | Allowable | Util. |
+|---|---|---|---|
+| M8 shank in single shear (5807 N, Max traction (lap sim peak)) | 115 MPa | 362 MPa | 0.32 |
+| Tab bearing / tear-out (a = 9.8) / net section | 181 / 74 / 74 MPa | 237 / 137 / 237 MPa | 0.77 / 0.54 / 0.31 |
+| Tab lug end distance, EN 1993-1-8 Table 3.9 | needs 8.7 mm | 9.8 mm | 0.88 |
+CSV 239 lines
+PART,POINT_NAME,x,y,z,note                                                                                            
+CP-L,EC_IN,1526.10,75.90,511.20,"engine upper bolt, plate hole D14 H7 for the bush/spacer spigot; engine-side face"   
+CP-L,EC_OUT,1526.10,83.90,511.20,"outboard face"                                                                      
+CP-L,EL_IN,1505.10,75.90,253.50,"engine lower bolt, plate hole D14 H7; engine-side face"                              
+CP-L,OUT011,1629.30,75.90,319.81,"outline vertex on the engine-side face; u=124.20 v=66.31 from EL"                   
+CP-L,OUT012,1647.12,75.90,315.37,"outline vertex on the engine-side face; u=142.02 v=61.87 from EL"                   
+CP-L,OUT013,1663.03,75.90,306.18,"outline vertex on the engine-side face; u=157.93 v=52.68 from EL"                   
+CP-L,OUT059,1541.42,75.90,524.06,"outline vertex on the engine-side face; u=36.32 v=270.56 from EL"                   
+CP-L,OUT060,1544.48,75.90,518.93,"outline vertex on the engine-side face; u=39.38 v=265.43 from EL"                   
+ECC-L,DIFF_C_NEW,1618.60,83.90,252.93,"diff axis with a new 60-link chain (eccentric at 130 deg)"                     
+REF,SPROCKET_FRONT,1458.02,115.80,357.96,"countershaft sprocket centre, 13T pitch radius 33.17"                       
+REF,SPROCKET_REAR,1626.17,115.80,251.79,"driven sprocket centre (model), 52T pitch radius 131.46, chain plane Y 115.8"
+CP-L,ECC_CLAMP_1,1622.40,75.90,310.17,"eccentric clamp hole D6.6 on PCD 112, engine-side face"                        
+CP-L,ECC_CLAMP_2,1622.40,75.90,198.17,"eccentric clamp hole D6.6 on PCD 112, engine-side face"                        
+CP-R,ECC_CLAMP_1,1622.40,-118.00,310.17,"eccentric clamp hole D6.6 on PCD 112, engine-side face"                      
+CP-R,ECC_CLAMP_2,1622.40,-118.00,198.17,"eccentric clamp hole D6.6 on PCD 112, engine-side face"                      
+
+[mrq p016: 0.1 s, finished 19-Nov-2026 11:50:24]

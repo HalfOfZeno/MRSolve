@@ -1,0 +1,52 @@
+rear feasSeed from the reference corner: worst row 22.018 -> 14.100000 in 7 s (exit 1, 18 rows violated)
+  scaled search from the reference corner: worst row 22.018 -> 14.100000 in 7 s (exit 1, 18 rows violated)
+  scaled search from the feasSeed result: worst row 14.100 -> 14.100000 in 1 s (exit 1, 18 rows violated)
+  start 1 (+-15 %): worst row 248.982 -> 14.100000 in 20 s (exit 1, 24 rows violated)
+  start 2 (+-15 %): worst row 123.825 -> 10.876279 in 28 s (exit -2, 32 rows violated)
+  start 3 (+-15 %): worst row 69.558 -> 7.560277 in 37 s (exit -2, 27 rows violated)
+  start 4 (+-30 %): worst row 1000.000 -> 1000.000000 in 1 s (exit 1, 31 rows violated)
+  start 5 (+-30 %): worst row 1000.000 -> 1000.000000 in 1 s (exit 1, 25 rows violated)
+  start 6 (+-30 %): worst row 328.080 -> 37.215409 in 36 s (exit -2, 33 rows violated)
+rear seed (start 3): 379 rows, 27 violated, worst 7.56028
+       7.5603  tube clearance (old rule, real tubes)
+       7.5602  host window pivot (rule B)
+       7.5601  bearing span <= 60
+       7.5601  pushrod rod-end misalignment
+       7.5601  host window damper eye
+       7.5601  (c) damper body to tube CL-PB
+       7.5601  (c) damper body to tube PB-DLa
+       7.5601  keep-out clouds / boxes / half shafts
+       7.5601  (a) axle to tube BRIDGE BP-PM b+70
+       7.5601  usable travel >= travelMin
+       7.5601  ride length
+       7.5601  rocker planar
+       7.5601  arms centred between the bearings
+       6.9706  (c) rocker body to tube DHb-PM_ (mirror image)
+       6.4328  (c) damper body to tube BRIDGE BP-PM b+20
+rear seed done: worst row 7.560277, 136 s
+rear feasSeed from the reference corner: worst row 7.771 -> 5.184237 in 22 s (exit -2, 19 rows violated)
+  scaled search from the reference corner: worst row 7.771 -> 5.681377 in 19 s (exit -2, 23 rows violated)
+  scaled search from the feasSeed result: worst row 5.184 -> 6.045329 in 12 s (exit -2, 19 rows violated)
+  start 1 (+-15 %): worst row 171.272 -> 38.277407 in 20 s (exit -2, 35 rows violated)
+  start 2 (+-15 %): worst row 140.145 -> 10.157934 in 27 s (exit -2, 22 rows violated)
+  start 3 (+-15 %): worst row 119.960 -> 7.642877 in 37 s (exit -2, 26 rows violated)
+  start 4 (+-30 %): worst row 1000.000 -> 1000.000000 in 1 s (exit 1, 27 rows violated)
+  start 5 (+-30 %): worst row 179.222 -> 41.437393 in 12 s (exit -2, 21 rows violated)
+  start 6 (+-30 %): worst row 258.022 -> 40.207569 in 41 s (exit -2, 24 rows violated)
+rear seed (start 0): 379 rows, 19 violated, worst 5.18424
+       5.1842  rocker planar
+       5.1826  keep-out clouds / boxes / half shafts
+       5.1771  host window pivot (rule B)
+       5.1762  arms centred between the bearings
+       5.1762  tube clearance (old rule, real tubes)
+       5.1762  (c) damper body to tube PB-PM
+       5.1762  lever cap (damper)
+       5.1762  host window damper eye
+       5.1762  ride length
+       5.1762  pushrod rod-end misalignment
+       5.1762  (a) axle to tube BRIDGE BP-PM b+50
+       5.1762  damper rod-end misalignment
+       5.1762  (c) pushrod to tube BRIDGE BP-PM b+70
+       4.2043  (a) axle to tube BRIDGE BP-PM b+60
+       3.2921  (c) damper body to tube BRIDGE BP-PM b+10
+rear seed done: worst row 5.184237, 189 s

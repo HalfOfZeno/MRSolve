@@ -1,0 +1,47 @@
+Q fields: LC X E nodeMass ok cases kind info residualRel lab role allow util butil table R massTube chain_N utilEnd utilTip gtable nGusset gussetMass nFail nGussetMembers
+Q.R fields: memberMass_kg mass_kg ok elForce tension bending torque residual residualRel caseNames A I D t L alive isEngine Lb | size elForce [139 12 14]
+cases: 14; kind: design ggv
+M8_-EA n mount LNKB | engine front right stub
+M8-EB n mount LNKB | engine front left stub
+DHa-EC n plate LNK | carrier plate L (stand-in)
+DLa-ELa n plate LNK | carrier plate L (stand-in)
+DHa-ELa n plate LNK | carrier plate L diagonal (stand-in)
+DHb-ED n plate LNK | carrier plate R (stand-in)
+DLb-ELb n plate LNK | carrier plate R (stand-in)
+DHb-ELb n plate LNK | carrier plate R diagonal (stand-in)
+EA-EB n engine ENG | crankcase (rigid stand-in)
+EA-EC n engine ENG | crankcase (rigid stand-in)
+EA-ED n engine ENG | crankcase (rigid stand-in)
+EA-ELa n engine ENG | crankcase (rigid stand-in)
+EA-ELb n engine ENG | crankcase (rigid stand-in)
+EB-EC n engine ENG | crankcase (rigid stand-in)
+EB-ED n engine ENG | crankcase (rigid stand-in)
+EB-ELa n engine ENG | crankcase (rigid stand-in)
+EB-ELb n engine ENG | crankcase (rigid stand-in)
+EC-ED n engine ENG | crankcase (rigid stand-in)
+EC-ELa n engine ENG | crankcase (rigid stand-in)
+EC-ELb n engine ENG | crankcase (rigid stand-in)
+ED-ELa n engine ENG | crankcase (rigid stand-in)
+ED-ELb n engine ENG | crankcase (rigid stand-in)
+ELa-ELb n engine ENG | crankcase (rigid stand-in)
+ME_-EA n plate LNK | front boss gusset to the MH leg (stand-in)
+ME-EB n plate LNK | front boss gusset to the MH leg (stand-in)
+RK-RK_ n mount C | steering rack host lateral (rack clamps)
+HR-HR_ n mount C | r6.3 head restraint tube
+member vars: a b mirror cls tube note
+Mb fields: nodes members tubes topology loads views plates hosts pick info foot family bay allNodes centreNames rackX
+F fields: names X id E lab cls tube D t A I J L structural M warn
+EA [1200.29 -185.7 371.298]; EB [1207.57 176.3 377.817]; EC [1526.13 75.8 511.232]; ED [1526.13 -73.2 511.232]; ELa [1505.1 66.3 253.5]; ELb [1505.1 -64.7 253.5]; ME [1218.09 304.199 300]; ME_ [1218.09 -304.199 300]; M8 [1218.09 304.199 386]; M8_ [1218.09 -304.199 386]; 
+IN fields: nodes members tubes topology loads views plates hosts pick info foot family bay allNodes centreNames rackX | S fields: 
+r62 fields: name Ms Me o R Rn I car hot tubeKg gq
+I fields: S12 v S B hpR hpF cloud ie src rearKO
+S fields: v engineShift enginePose engine L tubeR sisLoZ ruleset driver sw bh pedalEnv pedalEnvMC pedalEnvPedal fh mh mhX post engineCAD harness usisZ diff rearWheelY frameX chain halfShaft
+    com: [1.3163e+03 0 267.5942]
+    box: [3×2 double]
+    spr: [1.4580e+03 115.8000 357.9570]
+
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\frame2\bfeStrength.m
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\frame2\r6Size2.m
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\mhbStrength.m
+
+[mrq e001: 2.1 s, finished 20-Nov-2026 10:27:16]

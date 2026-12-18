@@ -1,0 +1,26 @@
+front feasSeed from the reference corner: worst row 104.657 -> 19.097428 in 106 s (exit -2, 19 rows violated)
+  scaled search from the reference corner: worst row 104.657 -> 23.212250 in 182 s (exit -2, 17 rows violated)
+  scaled search from the feasSeed result: worst row 19.097 -> 25.095261 in 64 s (exit -2, 18 rows violated)
+  start 1 (+-15 %): worst row 153.731 -> 39.803460 in 73 s (exit -2, 27 rows violated)
+  start 2 (+-15 %): worst row 132.613 -> 23.046815 in 313 s (exit -2, 17 rows violated)
+  start 3 (+-15 %): worst row 61.669 -> 23.210720 in 161 s (exit -2, 16 rows violated)
+  start 4 (+-30 %): worst row 140.096 -> 24.177921 in 126 s (exit -2, 18 rows violated)
+  start 5 (+-30 %): worst row 1000.000 -> 1000.000000 in 2 s (exit 1, 34 rows violated)
+  start 6 (+-30 %): worst row 94.294 -> 19.677257 in 117 s (exit -2, 21 rows violated)
+front seed (start 0): 268 rows, 19 violated, worst 19.09743
+      19.0974  host window damper eye
+      19.0966  ride length
+      19.0966  rocker planar
+      19.0966  host window pivot (rule B)
+      19.0966  keep-out clouds / boxes / half shafts
+      19.0966  (c) rocker body to tube BT-PL
+      19.0966  pushrod rod-end misalignment
+      19.0966  damper rod-end misalignment
+      19.0966  (c) rocker body to tube BB-PL
+      19.0934  (a) axle to tube BT-PL
+      15.6541  usable travel >= 50
+      15.6541  droop >= 20
+       8.1169  (c) damper body to tube BB-PL
+       7.9104  tube clearance (old rule, real tubes)
+       6.6871  (a) axle to tube BB-PL
+front seed done: worst row 19.097428, 1145 s

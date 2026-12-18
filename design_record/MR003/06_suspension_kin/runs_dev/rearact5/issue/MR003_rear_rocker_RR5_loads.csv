@@ -1,0 +1,19 @@
+# MR003 rear actuation RR5 (21 Nov 2026), lead-accepted point = queue job e128 (runs/_dev/rearact5/RR5p_seed.mat). Midnight Racing, FS 2027 v1.0.
+# ACCEPTED DEVIATIONS (lead, 21 Nov): usable travel 50.86 mm (limit 51.2); rod / damper out of plane 8.34 / 8.30 deg (limit 8); load line 18.34 mm from the bearing mid-point (limit 18); ~0.34 mm short on the remaining active rows (tab windows 23, axle to PB-PM 17.1, pickup clevis 28, rear-ear lever 45, keep-out / ride-length / body clearances).
+# MR 1.016, progression 1.108, min transmission 41.6 deg, pivot load ratio 2.978, bearing span 44.1 mm (HK1516 pair, raw s0 2.14), axis (unit, ear1 -> ear2) [-0.83275 -0.27275 0.4818].
+# rear rocker (left) per case, N: pivot = |RBCP_L|, damper eye = |RDCP_L| (FE pickups); pushrod = pivot x pushrodLoadRatio / pivotLoadRatio (2.088 / 2.978 = 0.701, kinematic ratio at ride); ears = pivot x (0.5 +- e / 2 hs), e 18.34, hs 22.04
+case_no,case,kind,factor,pivot_raw,damper_raw,pushrod_raw,ear_near_raw,ear_far_raw,pivot_design,damper_design,pushrod_design,ear_near_design
+1,"Max lateral (lap sim peak, left turn)",ggv,1.50,2545.8,873.9,1785.2,2332.4,213.4,3818.7,1310.9,2677.8,3498.5
+2,"Max lateral (lap sim peak, right turn)",ggv,1.50,6143.1,2035.8,4307.7,5628.1,515.0,9214.7,3053.8,6461.6,8442.2
+3,"Max braking (lap sim peak)",ggv,1.50,3026.8,1040.7,2122.5,2773.1,253.8,4540.2,1561.1,3183.7,4159.6
+4,"Max traction (lap sim peak)",ggv,1.50,3411.7,1160.3,2392.3,3125.6,286.0,5117.5,1740.4,3588.5,4688.5
+5,"Combined braking + lateral (friction ellipse, 45 deg)",ggv,1.50,1734.9,598.4,1216.5,1589.4,145.4,2602.3,897.6,1824.8,2384.1
+6,"Combined braking + lateral (friction ellipse, 45 deg) (right turn)",ggv,1.50,4965.3,1681.7,3481.8,4549.1,416.3,7448.0,2522.5,5222.7,6823.6
+7,"Bump 3.0 g vertical (one wheel) - FL",design,1.15,2358.2,809.5,1653.6,2160.5,197.7,2711.9,931.0,1901.7,2484.6
+8,"Bump 3.0 g vertical (one wheel) - FR",design,1.15,2358.2,809.5,1653.6,2160.5,197.7,2711.9,931.0,1901.7,2484.6
+9,"Bump 3.0 g vertical (one wheel) - RL",design,1.15,7335.4,2393.9,5143.8,6720.5,615.0,8435.8,2753.0,5915.4,7728.5
+10,"Bump 3.0 g vertical (one wheel) - RR",design,1.15,2358.2,809.5,1653.6,2160.5,197.7,2711.9,931.0,1901.7,2484.6
+11,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FL",design,1.15,2358.2,809.5,1653.6,2160.5,197.7,2711.9,931.0,1901.7,2484.6
+12,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FR",design,1.15,2358.2,809.5,1653.6,2160.5,197.7,2711.9,931.0,1901.7,2484.6
+13,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RL",design,1.15,7557.9,2466.6,5299.8,6924.3,633.6,8691.6,2836.5,6094.8,7963.0
+14,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RR",design,1.15,2358.2,809.5,1653.6,2160.5,197.7,2711.9,931.0,1901.7,2484.6

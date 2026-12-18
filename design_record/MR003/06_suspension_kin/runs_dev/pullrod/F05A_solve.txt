@@ -1,0 +1,2 @@
+F05A start: 3 rows violated, worst 2.32
+seed: worst row 0.08237 (start 0) in 1482 s

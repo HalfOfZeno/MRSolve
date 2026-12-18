@@ -1,0 +1,31 @@
+% ---- R06A probe (18 Nov 2026): rear ACTUATION only on the R05A corner, new row = rocker pivot load ratio cap (hosts10) ----
+addpath(fullfile(root, 'runs', '_dev', 'hosts10'), '-begin');
+H10 = fullfile(root, 'runs', '_dev', 'hosts10');
+J5 = jsondecode(fileread(fullfile(root, 'runs', '20261117T145619_1b67a2', 'run.json'))); s5 = J5.stages; if iscell(s5), s5 = [s5{:}]; end
+k5 = find(strcmp({s5.name}, 'corners'), 1); Q5 = load(fullfile(root, s5(k5).outputsPath)); hpR05A = Q5.out.hp.rear;
+cs(strcmp(cs(:, 1), 'geometry.hpRear'), 2) = {hpR05A}; cc.actuationExtra.rear.toeArmMin = 127;
+fs = fopen(fullfile(H10, 'R06A_probe.txt'), 'w'); fprintf(fs, 'evaluateActuationR: %s\n', which('evaluateActuationR'));
+caps = [inf 3.0 2.8 2.6 2.4 2.2 2.0 1.8 1.6 1.4 1.2]; out = cell(numel(caps), 1);
+show = @(d) sprintf('pivot ratio %.2f (ride %.2f), rod %.2f, damper %.2f, MR %.3f, progression %.3f, travel %.1f (droop %.1f, bump %.1f), sweep %.1f, mu %.1f, axial off %.1f', d.pivotLoadRatio, d.pivotLoadRatioRide, d.pushrodLoadRatio, d.damperLoadRatio, d.motionRatio, d.progression, d.usableTravel, d.droop, d.bump, d.rockerSweep, d.transmissionAngleMin_deg, d.rockerAxialOffset);
+pts6 = @(c) sprintf('PO %s RP %s RD %s P1 %s P2 %s DC %s', mat2str(round(c.pushrod.outer, 1)), mat2str(round(c.rocker.pushrod, 1)), mat2str(round(c.rocker.damper, 1)), mat2str(round(c.rocker.p1, 1)), mat2str(round(c.rocker.p2, 1)), mat2str(round(c.damper.chassis, 1)));
+for kc = 1:numel(caps)
+    try
+        cc.actuationExtra.rear.pivotLoadRatioMax = caps(kc);
+        car0 = Lq.out.optimize.car; for kk = 1:size(cs, 1), car0 = setNested(car0, cs{kk, 1}, cs{kk, 2}); end
+        [CC0, ~] = cornerConstraintsWindow(S, Lq.out.optimize.window, car0, cc); fn = fieldnames(CC0); for kk = 1:numel(fn), car0.chassis.(fn{kk}) = CC0.(fn{kk}); end
+        rpR = rankedParams(car0, 'rear'); cR = hpToCorner(car0.geometry.hpRear, rpR, 'rear'); t0 = tic;
+        [d0, g0] = evaluateActuationR(cR, rpR);
+        if kc == 1
+            fprintf(fs, 'R05A as solved (no cap; rp has the field: %d): worst row %.4f (%d rows); %s\n   %s\n', isfield(rpR, 'pivotLoadRatioMax'), max(g0), numel(g0), show(d0), pts6(cR));
+            [dc0, gc0] = evaluateCornerR(cR, rpR); fprintf(fs, '   corner rows: worst %.4f\n', max(gc0)); out{kc} = struct('cap', inf, 'c', cR, 'd', d0, 'g', g0, 'gm', max(g0));
+        else
+            [cR2, gm, iS] = feasSeed(cR, rpR, 'rear', 'actuation', 30000); [d2, g2] = evaluateActuationR(cR2, rpR);
+            fprintf(fs, 'cap %.1f (rp %.1f): worst row %.3f -> %.5f in %.0f s (exit %d, rows violated %s); %s\n   %s\n', caps(kc), rpR.pivotLoadRatioMax, iS.g0max, gm, toc(t0), iS.exitflag, mat2str(iS.rowsViolated), show(d2), pts6(cR2));
+            out{kc} = struct('cap', caps(kc), 'c', cR2, 'd', d2, 'g', g2, 'gm', gm, 'hp', cornerToHp(cR2, car0.geometry.hpRear));
+        end
+    catch e
+        fprintf(fs, 'cap %.1f ERROR %s\n', caps(kc), getReport(e, 'extended', 'hyperlinks', 'off'));
+    end
+    save(fullfile(H10, 'R06A_probe.mat'), 'out', 'caps', 'hpR05A');
+end
+fprintf(fs, 'done\n'); fclose(fs);

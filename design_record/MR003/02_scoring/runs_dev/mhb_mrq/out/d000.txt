@@ -1,0 +1,26 @@
+\runs\_dev\frame2\r6_search2_job.m:4: % pts = 8.8e-3 (min(K,1000) - 749) + 5.3e-3 max(K - 1000, 0) - 1.27 (tube + gussets at one per hot end).
+\runs\_dev\frame2\r6_search2_job.m:14: pts = 8.8e-3 * (min(K, 1000) - 749) + 5.3e-3 * max(K - 1000, 0) - 1.27 * (o.tube_kg + o.gusset_kg);
+\runs\_dev\frame2\r6_search_job.m:3: % pts = 8.8e-3 (min(K,1000) - 749) + 5.3e-3 max(K - 1000, 0) - 1.27 (tube + gussets at one per hot end). Plate stand-ins are not tube mass.
+\runs\_dev\frame2\r6_search_job.m:13: pts = 8.8e-3 * (min(K, 1000) - 749) + 5.3e-3 * max(K - 1000, 0) - 1.27 * (o.tube_kg + o.gusset_kg);
+\runs\_dev\frame2\strength_subset_job.m:4: % Objective: pts = 8.8e-3 (min(K,1000) - 749) + 5.3e-3 max(K - 1000, 0) - 1.27 (tube + gussets at one per hot end).
+\runs\_dev\frame2\strength_subset_job.m:18: pts = 8.8e-3 * (min(K, 1000) - 749) + 5.3e-3 * max(K - 1000, 0) - 1.27 * (mt + mg);
+\runs\_dev\frame2\strength_subset_job_Sy305.m:5: % Objective: pts = 8.8e-3 (min(K,1000) - 749) + 5.3e-3 max(K - 1000, 0) - 1.27 (tube + gussets at one per hot end).
+\runs\_dev\frame2\strength_subset_job_Sy305.m:19: pts = 8.8e-3 * (min(K, 1000) - 749) + 5.3e-3 * max(K - 1000, 0) - 1.27 * (mt + mg);
+\runs\_dev\frame2\subset_search_job.m:3: % topX is required (BX hosts the front damper bracket, F04F). Hard floor K >= 749 (member logic r1 section 5).
+\runs\_dev\frame2\subset_search_job.m:13: K = Rk.K; pts = 8.8e-3*(min(K,1000)-749) + 5.3e-3*max(K-1000,0) - 1.27*Rk.mass;
+\runs\_dev\frame\r3Pass.m:3: % with the best dK / dm (N m/deg per kg) until K >= Kt. Every pool member is screened first: its own tubes must clear
+\runs\_dev\frame\r3Pass.m:37: P.pool = cur; P.reached = K >= Kt;
+\runs\_dev\mrq\done\c002.m:22: pts = 8.8e-3 * (min(K, 1000) - 749) + 5.3e-3 * max(K - 1000, 0) - 1.27 * (ov.tube_kg + ov.gusset_kg);
+\runs\_dev\mrq\done\c004.m:20: pts = 8.8e-3 * (min(K, 1000) - 749) + 5.3e-3 * max(K - 1000, 0) - 1.27 * (ov.tube_kg + ov.gusset_kg);
+\docs\MR005_Handoff.md:297: - Removal is admissible only if the view test still passes and K stays ≥ Kmin.
+\docs\MR005_Handoff.md:1283: is declared once | min mass − ppk⁻¹·value(K) s.t. ratios ≤ 1, local pickup stiffness, K ≥ Kmin = 3 × (Kf + Kr) | **zero stuck**; triangulation checks pass; T 3.2.1 classes |
+frame2: bfeExportSkeleton.m bfeGussetCredit.m bfeModelR3.m bfeSetTube.m bfeSizeLoop.m bfeSizeLoopG.m bfeSplit.m bfeStrength.m frameFE.m mrx.m mrxInit.m r6Final.m r6Model.m r6Model2.m r6Size.m r6Size2.m r6_final_job.m r6_search2_job.m r6_search_job.m strength_E1_job.m strength_subset_job.m strength_subset_job_Sy305.m subset_search_job.m
+frame2 mat: frame_I_R05A.mat ie_revG_plenum.mat r4_candidate.mat r5_candidate.mat r6_baseline_for_mass_study.mat r6_final.mat r6_final_clear.mat r6_final_work.mat r6_inputs.mat r6_mount_variants.mat r6_mount_variants_pinned.mat r6_search1_conservative_256sets.mat r6_search2.mat r6_search2_partial.mat r6_search_partial.mat r6p1_candidate_a.mat r6p1_final.mat r6p1_followups.mat r6p2_final.mat r6p2_work.mat screen_uz386.mat size_T1.mat strength_E1.mat strength_T3.mat strength_pool_inputs.mat strength_subset_search.mat strength_subset_search_Sy305.mat subset_search_uz386.mat tail_revE.mat tail_revF.mat winner_W1.mat
+    {'FBHS'}    {'bracing'}    {'bracing-support'}    {'bulkhead'}    {'hoop'}    {'impact'}    {'mount'}    {'non-primary'}    {'stiffness'}    {'strength'}
+
+F1-F7 y hoop H | F7-F8 y hoop H | F8-FB y hoop H | FB-FT y hoop H | FT-FT_ n hoop H | M1-ME y hoop H | ME-M8 y hoop H | M8-M3 y hoop H | M3-MB y hoop H | MB-MT y hoop H | MT-MT_ n hoop H | M3-M3_ n hoop H | BB-BT y bulkhead B | BB-BB_ n bulkhead B | BT-BT_ n bulkhead B | BT-FB y bracing B | F8-M8 y impact B | F1-FL1 y impact B | FL1-FL2 y impact B | FL2-M1 y impact B | F8-M1 y impact B | BB-PL y FBHS C | PL-F1 y FBHS C | BT-F8 y FBHS C | BT-PL y FBHS C | PL-F8 y FBHS C | PL-PU y non-primary N | PU-RK y non-primary N | PL-F7 y non-primary N | MB-CT y bracing B | CT-M8 y bracing-support C | M8-CU y bracing-support C | M1-CL y bracing-support C | CL-CU y bracing-support C | M1-CU y bracing-support C | CT-CU y bracing-support C | CU-PM y non-primary C | CL-PB y non-primary C | PB-PM y non-primary B | PM-PT y non-primary B | PB-DLa n non-primary B | DLa-DLb n non-primary C | DLb-PB_ n non-primary C | PM-DHa n non-primary C | DHa-DHb n non-primary C | DHb-PM_ n non-primary C | DLa-DHa n non-primary B | DLb-DHb n non-primary B | BT-BX y stiffness N | BX-PU_ y stiffness B | PL-PX y stiffness C | PX-F1_ y stiffness C | F1-F1_ n strength N | F7-HX y strength N | HX-F1_ y strength N | M8_-EA n mount LNKB | M8-EB n mount LNKB | RK-RK_ n mount N | 
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\hosts\_merged\test_steerSense.m.merged17nov
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\ie2\h002_band_sensitivity.csv
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\ie2\h002_engine_param_sensitivity.csv
+
+[mrq d000: 3.4 s, finished 20-Nov-2026 08:50:26]

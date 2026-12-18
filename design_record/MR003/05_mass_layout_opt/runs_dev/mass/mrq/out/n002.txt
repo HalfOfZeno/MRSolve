@@ -1,0 +1,43 @@
+r6_inputs: I5 LC5 aeroO car5 ko5 mounts0
+msBuild == Mbase: 1
+V2a H30 r6Size2: fail 0 tube 29.603 gus 1.16 hot 29 K 1090.8 zm 6 | m005: tube 29.603 gus 1.16 (29) K 1090.8
+V2b rows removed 2
+V2b noFloorXbb r6Size2: fail 0 tube 29.752 gus 1.04 hot 26 K 897.2 zm 6 | m005: tube 29.752 gus 1.04 (26) K 897.2
+V2c S12.7x0.711 oneRung: ok 1 fail 0 tube 29.017 (indep 29.017) hot 37 K 980.0 (R.K 980.0) buck 0.32 | m005: tube 29.017 37 ends K 980.0
+   suite sizer on the sized model: fail 0 tube 29.017 passes 1 hot 39 (fixed point = same tube kg)
+REF stock oneRung: ok 1 tube 30.079 hot 31 m2 32.559 K 1091.6 pts2 -38.655
+RM PL-PU    non- N my: ok 0 dkg2 +0.405 dK  -141.5 dpts2 -1.439 | f0 v100 z6 b0.26 p3
+RM PU-RK    non- N my: ok 1 dkg2 +0.109 dK  -106.7 dpts2 -0.757 | f0 v000 z6 b0.20 p3
+RM RK-F8    non- N my: ok 1 dkg2 -0.219 dK  -107.9 dpts2 -0.352 | f0 v000 z6 b0.21 p3
+RM PL-F7    non- N my: ok 0 dkg2 -0.278 dK    -4.5 dpts2 +0.329 | f0 v000 z6 b0.21 p4
+RM CU-PM    non- C my: ok 1 dkg2 +0.135 dK   -13.4 dpts2 -0.242 | f0 v000 z6 b0.21 p3
+RM CL-PB    non- C my: ok 1 dkg2 -0.066 dK   -26.2 dpts2 -0.056 | f0 v000 z6 b0.21 p3
+RM PB-PM    non- C my: ok 1 dkg2 +1.648 dK   +66.5 dpts2 -1.740 | f0 v000 z6 b0.21 p3
+RM PM-PT    non- C my: ok 0 dkg2 -0.475 dK    -3.7 dpts2 +0.583 | f0 v000 z10 b0.21 p3
+RM PB-DLa   non- N mn: ok 0 dkg2 +1.039 dK   +21.5 dpts2 -1.205 | f2 v000 z6 b0.21 p4
+RM DLa-DLb  non- N mn: ok 1 dkg2 +1.016 dK   +38.9 dpts2 -1.084 | f0 v000 z6 b0.21 p3
+RM DLb-PB_  non- N mn: ok 0 dkg2 +0.996 dK   +34.7 dpts2 -1.081 | f2 v000 z6 b0.21 p3
+RM PM-DHa   non- N mn: ok 0 dkg2 +0.959 dK   +18.5 dpts2 -1.120 | f1 v000 z6 b0.21 p4
+RM DHa-DHb  non- N mn: ok 1 dkg2 +0.230 dK    +1.2 dpts2 -0.286 | f0 v000 z6 b0.21 p3
+RM DHb-PM_  non- N mn: ok 0 dkg2 +0.451 dK   +25.3 dpts2 -0.439 | f1 v000 z6 b0.21 p3
+RM BT-BX    stif N my: ok 0 dkg2 +0.677 dK  -143.4 dpts2 -1.801 | f0 v100 z6 b0.20 p3
+RM BX-PU_   stif N my: ok 0 dkg2 +0.707 dK  -149.0 dpts2 -1.888 | f0 v000 z6 b0.21 p4
+RM PL-PX    stif N my: ok 0 dkg2 +3.483 dK  +138.9 dpts2 -3.687 | f4 v300 z6 b0.13 p4
+RM PX-F1_   stif N my: ok 0 dkg2 +1.435 dK   +77.8 dpts2 -1.411 | f2 v300 z6 b0.13 p3
+RM BB-BF    stif N my: ok 1 dkg2 -0.314 dK  -208.8 dpts2 -1.118 | f0 v000 z6 b0.25 p3
+RM BF-F1_   stif N my: ok 1 dkg2 -0.332 dK  -209.3 dpts2 -1.099 | f0 v000 z6 b0.24 p3
+RM BB-BT_   stif C mn: ok 1 dkg2 -0.361 dK  -152.1 dpts2 -0.559 | f0 v000 z6 b0.21 p3
+RM F1-F1_   stre N mn: ok 1 dkg2 +0.165 dK    -1.2 dpts2 -0.216 | f0 v000 z6 b0.19 p3
+RM F7-HX    stre N my: ok 0 dkg2 +0.398 dK    -3.1 dpts2 -0.522 | f0 v000 z6 b0.33 p4
+RM HX-F1_   stre N my: ok 1 dkg2 +0.318 dK    -2.6 dpts2 -0.418 | f0 v000 z6 b0.33 p3
+RM M8_-EA   moun C mn: ok 1 dkg2 -0.010 dK   -10.6 dpts2 -0.044 | f0 v000 z6 b0.21 p3
+RM M8-EB    moun C mn: ok 1 dkg2 -0.015 dK   -12.6 dpts2 -0.047 | f0 v000 z6 b0.21 p3
+RM PT-CU    stre N my: ok 1 dkg2 -0.180 dK    -3.7 dpts2 +0.209 | f0 v000 z6 b0.21 p3
+RM RK-RK_   moun N mn: ok 1 dkg2 -0.156 dK   -15.6 dpts2 +0.115 | f0 v000 z6 b0.21 p3
+reclass rows 2 (cls bracing-support)
+RECLASS M1-CL, CL-CU -> non-rule N: ok 1 f 0 tube 29.835 hot 37 dkg2 +0.236 dK -6.1 dpts2 -0.332 v 000 sized N N 
+RM rule-class M1-CL: ok 0 f 0 v 001 z 6 dkg2 +0.778 dK -9.4 dpts2 -1.037 p3 
+RM rule-class CL-CU: ok 0 f 0 v 001 z 6 dkg2 +0.169 dK -27.9 dpts2 -0.362 p3 
+RM rule-class M8-CU: ok 0 f 0 v 001 z 6 dkg2 +0.279 dK -4.3 dpts2 -0.377 p3 
+
+[mrq n002: 215.7 s, finished 18-Nov-2026 17:59:39]

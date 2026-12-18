@@ -1,0 +1,79 @@
+RR4: ear host {"saddle":10,"Lmax":45,"centre":18,"travelMin":51.2,"forks":false,"axisTube":["CU","PM"],"axisTol":3}
+rear feasSeed from the reference corner: worst row 45.819 -> 24.248194 in 21 s (exit -2, 29 rows violated)
+  scaled search from the reference corner: worst row 45.819 -> 27.846086 in 34 s (exit -2, 28 rows violated)
+  scaled search from the feasSeed result: worst row 24.248 -> 27.571205 in 40 s (exit -2, 31 rows violated)
+  start 1 (+-15 %): worst row 1000.000 -> 1000.000000 in 1 s (exit 1, 35 rows violated)
+  start 2 (+-15 %): worst row 116.441 -> 15.461013 in 53 s (exit -2, 24 rows violated)
+  start 3 (+-15 %): worst row 136.634 -> 10.497465 in 87 s (exit -2, 22 rows violated)
+  start 4 (+-30 %): worst row 220.152 -> 97.810061 in 28 s (exit -2, 32 rows violated)
+  start 5 (+-30 %): worst row 189.690 -> 10.059065 in 79 s (exit -2, 21 rows violated)
+  start 6 (+-30 %): worst row 329.985 -> 44.166578 in 49 s (exit -2, 27 rows violated)
+rear seed (start 5): 244 rows, 21 violated, worst 10.05906
+      10.0591  (c) rocker body to tube DHb-PM_ (mirror image)
+      10.0591  lever cap (damper)
+      10.0591  bearing span >= 30
+      10.0591  (c) damper body to tube PB-DLa
+      10.0591  keep-out clouds / boxes / half shafts
+      10.0591  (d) i/e EXH R2 muffler 125x300 (mirror image)
+      10.0591  ear p2 inside the host tube span (15 mm from the nodes)
+      10.0591  host window pivot (rule B)
+      10.0591  host window damper eye
+      10.0591  ride length
+      10.0591  pushrod rod-end misalignment
+      10.0591  rocker planar
+      10.0591  rocker axis parallel to the host tube
+       9.8364  (c) damper body to tube CL-PB
+       7.0852  (c) damper body to tube DLb-PB_ (mirror image)
+rear seed done: worst row 10.059065, 393 s
+rear feasSeed from the reference corner: worst row 37.860 -> 19.932805 in 10 s (exit -2, 24 rows violated)
+  scaled search from the reference corner: worst row 37.860 -> 10.247259 in 39 s (exit -2, 21 rows violated)
+  scaled search from the feasSeed result: worst row 19.933 -> 11.584100 in 33 s (exit -2, 20 rows violated)
+  start 1 (+-15 %): worst row 193.546 -> 12.797815 in 57 s (exit -2, 21 rows violated)
+  start 2 (+-15 %): worst row 1000.000 -> 1000.000000 in 1 s (exit 1, 25 rows violated)
+  start 3 (+-15 %): worst row 183.828 -> 19.786550 in 28 s (exit -2, 25 rows violated)
+  start 4 (+-30 %): worst row 1000.000 -> 1000.000000 in 1 s (exit 1, 40 rows violated)
+  start 5 (+-30 %): worst row 181.716 -> 9.834070 in 77 s (exit -2, 19 rows violated)
+  start 6 (+-30 %): worst row 328.451 -> 21.428423 in 155 s (exit -2, 31 rows violated)
+rear seed (start 5): 244 rows, 19 violated, worst 9.83407
+       9.8341  keep-out clouds / boxes / half shafts
+       9.8268  lever cap (damper)
+       9.8268  rocker axis parallel to the host tube
+       9.8268  pushrod rod-end misalignment
+       9.8268  (c) rocker body to tube PB-PM
+       9.8268  (c) rocker body to tube PM-DHa
+       9.8266  host window damper eye
+       9.8246  host window pivot (rule B)
+       9.6923  (c) rocker body to tube DHb-PM_ (mirror image)
+       8.6486  ride length
+       8.3647  damper rod-end misalignment
+       8.3190  (c) damper body to tube PM-DHa
+       6.5074  (c) damper body to tube DHb-PM_ (mirror image)
+       3.8798  tube clearance (old rule, real tubes)
+       3.8798  (c) damper body to tube PB-PM
+rear seed done: worst row 9.834070, 402 s
+rear feasSeed from the reference corner: worst row 122.790 -> 10.628850 in 75 s (exit -2, 21 rows violated)
+  scaled search from the reference corner: worst row 122.790 -> 45.723161 in 11 s (exit -2, 14 rows violated)
+  scaled search from the feasSeed result: worst row 10.629 -> 10.628355 in 3 s (exit -2, 21 rows violated)
+  start 1 (+-15 %): worst row 194.943 -> 11.873858 in 69 s (exit -2, 26 rows violated)
+  start 2 (+-15 %): worst row 1000.000 -> 1000.000000 in 1 s (exit 1, 26 rows violated)
+  start 3 (+-15 %): worst row 105.291 -> 33.693448 in 22 s (exit -2, 28 rows violated)
+  start 4 (+-30 %): worst row 1000.000 -> 1000.000000 in 1 s (exit 1, 35 rows violated)
+  start 5 (+-30 %): worst row 179.771 -> 12.049027 in 45 s (exit 2, 20 rows violated)
+  start 6 (+-30 %): worst row 333.628 -> 72.117453 in 10 s (exit 2, 27 rows violated)
+rear seed (start -2): 244 rows, 21 violated, worst 10.62836
+      10.6284  rocker planar
+      10.6284  (c) damper body to tube PB-DLa
+      10.6284  pushrod rod-end misalignment
+      10.6284  (c) rocker body to tube DHb-PM_ (mirror image)
+      10.6284  ride length
+      10.6284  ear p2 inside the host tube span (15 mm from the nodes)
+      10.6284  host window pivot (rule B)
+      10.6284  bearing span >= 30
+      10.6284  rocker axis parallel to the host tube
+      10.6284  (d) i/e EXH R2 muffler 125x300 (mirror image)
+      10.6283  lever cap (damper)
+      10.6283  host window damper eye
+      10.4744  (c) damper body to tube CL-PB
+       9.6973  keep-out clouds / boxes / half shafts
+       8.1872  tube clearance (old rule, real tubes)
+rear seed done: worst row 10.628355, 237 s

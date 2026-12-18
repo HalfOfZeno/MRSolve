@@ -1,0 +1,43 @@
+BX-PU elements found: 1
+BX-PU in r6.3d FE: 31.75 x 2.1082 | FE end nodes [-383.9465 0 413.3675] -> [-188.6503 195.775 329.4826] | skeleton BX [-383.9465 0 413.3675] PU_L [-188.6503 195.775 329.4826]
+F05C pivot [-234.0204 202.1389 348.0882] axis [-0.5597 -0.1315 -0.8182] eye [-385.8899 48.95653 413.7188] RD [-333.2019 217.652 376.7752]
+(1) bearings at +-30: ear forces max 1113 / 3004 N
+    FE nodes ear 1 +-30 foot 40: h 30.7 | host 0.23 | bolt 0.06 bearing 0.10 tear 0.09 net 0.07 weld 0.13 root 0.14
+    FE nodes ear 1 +-30 foot 50: h 30.7 | host 0.21 | bolt 0.06 bearing 0.10 tear 0.09 net 0.07 weld 0.09 root 0.10
+    FE nodes ear 1 +-30 foot 60: h 30.7 | host 0.20 | bolt 0.06 bearing 0.10 tear 0.09 net 0.07 weld 0.07 root 0.08
+    FE nodes ear 2 +-30 foot 40: h 33.2 | host 0.83 | bolt 0.16 bearing 0.27 tear 0.26 net 0.18 weld 0.85 root 0.73
+    FE nodes ear 2 +-30 foot 50: h 33.2 | host 0.58 | bolt 0.16 bearing 0.27 tear 0.26 net 0.18 weld 0.56 root 0.49
+    FE nodes ear 2 +-30 foot 60: h 33.2 | host 0.50 | bolt 0.16 bearing 0.27 tear 0.26 net 0.18 weld 0.40 root 0.36
+    skeleton ear 1 +-30 foot 40: h 30.7 | host 0.23 | bolt 0.06 bearing 0.10 tear 0.09 net 0.07 weld 0.13 root 0.14
+    skeleton ear 1 +-30 foot 50: h 30.7 | host 0.21 | bolt 0.06 bearing 0.10 tear 0.09 net 0.07 weld 0.09 root 0.10
+    skeleton ear 1 +-30 foot 60: h 30.7 | host 0.20 | bolt 0.06 bearing 0.10 tear 0.09 net 0.07 weld 0.07 root 0.08
+    skeleton ear 2 +-30 foot 40: h 33.2 | host 0.83 | bolt 0.16 bearing 0.27 tear 0.26 net 0.18 weld 0.85 root 0.73
+    skeleton ear 2 +-30 foot 50: h 33.2 | host 0.58 | bolt 0.16 bearing 0.27 tear 0.26 net 0.18 weld 0.56 root 0.49
+    skeleton ear 2 +-30 foot 60: h 33.2 | host 0.50 | bolt 0.16 bearing 0.27 tear 0.26 net 0.18 weld 0.40 root 0.36
+(1) bearings at +-31: ear forces max 1087 / 2952 N
+    FE nodes ear 1 +-31 foot 40: h 31.3 | host 0.23 | bolt 0.06 bearing 0.10 tear 0.09 net 0.06 weld 0.14 root 0.15
+    FE nodes ear 1 +-31 foot 50: h 31.3 | host 0.21 | bolt 0.06 bearing 0.10 tear 0.09 net 0.06 weld 0.10 root 0.11
+    FE nodes ear 1 +-31 foot 60: h 31.3 | host 0.20 | bolt 0.06 bearing 0.10 tear 0.09 net 0.06 weld 0.08 root 0.08
+    FE nodes ear 2 +-31 foot 40: h 33.9 | host 0.83 | bolt 0.15 bearing 0.27 tear 0.25 net 0.18 weld 0.85 root 0.72
+    FE nodes ear 2 +-31 foot 50: h 33.9 | host 0.57 | bolt 0.15 bearing 0.27 tear 0.25 net 0.18 weld 0.56 root 0.49
+    FE nodes ear 2 +-31 foot 60: h 33.9 | host 0.49 | bolt 0.15 bearing 0.27 tear 0.25 net 0.18 weld 0.40 root 0.36
+    skeleton ear 1 +-31 foot 40: h 31.3 | host 0.23 | bolt 0.06 bearing 0.10 tear 0.09 net 0.06 weld 0.14 root 0.15
+    skeleton ear 1 +-31 foot 50: h 31.3 | host 0.21 | bolt 0.06 bearing 0.10 tear 0.09 net 0.06 weld 0.10 root 0.11
+    skeleton ear 1 +-31 foot 60: h 31.3 | host 0.20 | bolt 0.06 bearing 0.10 tear 0.09 net 0.06 weld 0.08 root 0.08
+    skeleton ear 2 +-31 foot 40: h 33.9 | host 0.83 | bolt 0.15 bearing 0.27 tear 0.25 net 0.18 weld 0.85 root 0.72
+    skeleton ear 2 +-31 foot 50: h 33.9 | host 0.57 | bolt 0.15 bearing 0.27 tear 0.25 net 0.18 weld 0.56 root 0.49
+    skeleton ear 2 +-31 foot 60: h 33.9 | host 0.49 | bolt 0.15 bearing 0.27 tear 0.25 net 0.18 weld 0.40 root 0.36
+(2) FDCP eye [-385.8899 48.95653 413.7188], foot 31.8 mm from BX, h 21.44, axis [0.4372 0.05996 0.8974] (cloud: [0.4372 0.06 0.8974], h 21.44); design max 3729 N, axial share max 0.021
+    t 3 w 24 foot 30: bolt 0.10 bearing 0.17 tear 0.42 net 0.20 weld 0.64 root 0.56 host 0.62
+    t 3 w 24 foot 40: bolt 0.10 bearing 0.17 tear 0.42 net 0.20 weld 0.38 root 0.34 host 0.36
+    t 3 w 24 foot 50: bolt 0.10 bearing 0.17 tear 0.42 net 0.20 weld 0.25 root 0.24 host 0.25
+r6.3b sizes: 2 rows PU-RK / RK-RK_ N -> C
+check: PU-RK in FR 25.4x1.2446, RK-RK_ 25.4x1.2446
+FLRAI A0    td 0.0: t 4 M8 e/D 2.0 | 0.25 0.33 0.31 0.21 0.77 0.73 | host 1.02 [F7-F8 1.01 / F1-F7 1.02] | rod-end tilt 3.8 deg (limit 14) | thrust 821 N (9 %) | dbl  0.000 kg | tear-out 1.08 / net 0.51 -> e/D 2.0; weld 1.04 / root 1.04 -> t 4; 
+FLRAI A0    td 2.0: t 3 M8 e/D 2.0 | 0.25 0.44 0.41 0.29 0.87 0.85 | host 0.43 [F7-F8 0.42 / F1-F7 0.43] | rod-end tilt 3.8 deg (limit 14) | thrust 821 N (9 %) | dbl F1-F7+F7-F8 0.196 kg | tear-out 1.08 / net 0.51 -> e/D 2.0; 
+FLRAI A1    td 0.0: t 3 M8 e/D 1.5 | 0.23 0.40 0.98 0.46 0.41 0.95 | host 0.84 [F7-F8 0.84 / F7-F8 0.83] | rod-end tilt 26.3 deg (limit 14) | thrust 4102 N (43 %) | dbl  0.000 kg | weld 1.17 / root 2.52 -> foot 30; weld 0.90 / root 1.98 -> foot 40; weld 0.64 / root 1.46 -> foot 50; weld 0.50 / root 1.15 -> foot 60; 
+copy MR003_tabs_r6p3d_fix.step: 1 
+copy MR003_tabs_r6p3d_fix_rh.step: 1 
+copy MR003_tabs_r6p3d_fix.csv: 1 
+
+[mrq e055: 24.4 s, finished 21-Nov-2026 10:39:51]

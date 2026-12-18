@@ -1,0 +1,46 @@
+INT runner 1 (nom 200 mm)                     intake   runner_nom     engine info      r=22.5 n=17 clrF=15 heat=NaN fuel=NaN
+INT runner 2 (nom 200 mm)                     intake   runner_nom     engine info      r=22.5 n=17 clrF=15 heat=NaN fuel=NaN
+INT runner 3 (nom 200 mm)                     intake   runner_nom     engine info      r=22.5 n=17 clrF=15 heat=NaN fuel=NaN
+INT runner 4 (nom 200 mm)                     intake   runner_nom     engine info      r=22.5 n=17 clrF=15 heat=NaN fuel=NaN
+INT runner 1 (max 230 mm)                     intake   runner_max     engine deliver   r=22.5 n=17 clrF=15 heat=NaN fuel=NaN
+INT runner 2 (max 230 mm)                     intake   runner_max     engine deliver   r=22.5 n=17 clrF=15 heat=NaN fuel=NaN
+INT runner 3 (max 230 mm)                     intake   runner_max     engine deliver   r=22.5 n=17 clrF=15 heat=NaN fuel=NaN
+INT runner 4 (max 230 mm)                     intake   runner_max     engine deliver   r=22.5 n=17 clrF=15 heat=NaN fuel=NaN
+INT 20.0 mm throat + nozzle (runner 200)      intake   stack_runner 200 engine deliver   r=32 n=2 clrF=15 heat=NaN fuel=NaN
+INT throttle body 48 + linkage (runner 200)   intake   stack_runner 200 engine deliver   r=45 n=2 clrF=15 heat=NaN fuel=NaN
+INT duct spigot to remote filter (runner 200) intake   stack_runner 200 engine deliver   r=40 n=2 clrF=15 heat=NaN fuel=NaN
+INT 20.0 mm throat + nozzle (runner 230)      intake   stack_runner 230 engine deliver   r=32 n=2 clrF=15 heat=NaN fuel=NaN
+INT throttle body 48 + linkage (runner 230)   intake   stack_runner 230 engine deliver   r=45 n=2 clrF=15 heat=NaN fuel=NaN
+INT duct spigot to remote filter (runner 230) intake   stack_runner 230 engine deliver   r=40 n=2 clrF=15 heat=NaN fuel=NaN
+EXH primary 1 (345 mm)                        exhaust  primary        engine deliver   r=20 n=4 clrF=15 heat=25 fuel=50
+EXH primary 2 (345 mm)                        exhaust  primary        engine deliver   r=20 n=4 clrF=15 heat=25 fuel=50
+EXH primary 3 (345 mm)                        exhaust  primary        engine deliver   r=20 n=4 clrF=15 heat=25 fuel=50
+EXH primary 4 (345 mm)                        exhaust  primary        engine deliver   r=20 n=4 clrF=15 heat=25 fuel=50
+EXH secondary 1-4                             exhaust  secondary      engine deliver   r=23 n=2 clrF=15 heat=25 fuel=50
+EXH secondary 2-3                             exhaust  secondary      engine deliver   r=23 n=2 clrF=15 heat=25 fuel=50
+EXH R2 muffler 125x300                        exhaust  R2             frame  deliver   r=63 n=2 clrF=15 heat=25 fuel=50
+EXH R2 outlet                                 exhaust  R2             frame  deliver   r=26 n=2 clrF=15 heat=NaN fuel=50
+EXH R1s tail (shield floor)                   exhaust  R1s            frame  alt       r=26 n=3 clrF=15 heat=25 fuel=50
+EXH R1s muffler transverse                    exhaust  R1s            frame  alt       r=63 n=2 clrF=15 heat=25 fuel=50
+INT plenum hull (6.0 L net; runners 200-230)  intake   hull           engine deliver   r=0 n=16 clrF=15 heat=NaN fuel=NaN
+EXH collector R2a (to slip joint)             exhaust  tail_engine    engine deliver   r=26 n=3 clrF=15 heat=25 fuel=50
+EXH R2a tail (M1-M8-CU bay)                   exhaust  R2             frame  deliver   r=26 n=6 clrF=15 heat=25 fuel=50
+INT filter F1 behind the main hoop (right)    intake   filter_F1      engine deliver   r=55 n=2 clrF=15 heat=NaN fuel=NaN
+   204    13
+
+    {'C0'}    {'Pf'}    {'xb'}
+
+C0: double [6 3]
+Pf: double [6 3]
+xb: double [1 8]
+ko5 1 clr=15 heat=NaN fuel=NaN class(status)=char
+ko5 5 clr=15 heat=NaN fuel=NaN class(status)=char
+ko5 17 clr=15 heat=25 fuel=50 class(status)=char
+ko5 18 clr=15 heat=NaN fuel=50 class(status)=char
+ko5 21 clr=15 heat=25 fuel=50 class(status)=char
+     1     3
+
+       22360           3
+
+
+[mrq k002: 18.1 s, finished 19-Nov-2026 11:08:29]

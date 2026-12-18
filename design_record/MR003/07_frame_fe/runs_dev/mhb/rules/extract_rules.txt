@@ -1,0 +1,343 @@
+=== FS 2026 v1.1 lines 1061-1110
+T1 D EFINITIONS
+T 1.1 Chassis Definitions
+T 1.1.1 Chassis – the fabricated structural assembly that supports all functional vehicle systems. This
+assembly may be a single welded structure, multiple welded structures or a combination of
+composite and welded structures.
+T 1.1.2 Bodywork – the outermost surface of the chassis or any fairing parts and covers.
+T 1.1.3 Cockpit – the volume which accommodates the driver which is defined by the top of the
+vehicle, the floor closeout, the inner side of the bodywork, the front bulkhead and the firewall.
+T 1.1.4 Chassis member – a minimum representative single piece of uncut, continuous tubing or
+equivalent structure.
+T 1.1.5 Front bulkhead – a planar structure that defines the forward plane of the chassis and provides
+protection for the driver’s feet (in front view, together with the AIP, covers the driver’s feet).
+T 1.1.6 Front bulkhead support – a structure that defines the side of the chassis from the front
+bulkhead back to the top of the upper side impact structure and the bottom of the front hoop.
+T 1.1.7 Front hoop – a roll bar located above the driver’s legs, in proximity to the steering wheel.
+T 1.1.8 Impact Attenuator (IA) – a deformable, energy absorbing device located forward of the front
+bulkhead.
+T 1.1.9 Main hoop – a roll bar located alongside or just behind the driver’s torso.
+T 1.1.10 Monocoque – a chassis made of composite material.
+T 1.1.11 Node-to-node triangulation – an arrangement of chassis members projected onto a plane,
+where a co-planar load applied in any direction, at any node, results in only tensile or
+compressive forces in the chassis members as shown in figure 1.
+T 1.1.12 Primary structure – the primary structure is comprised of the following components:
+• Main hoop
+• Front hoop
+• Roll hoop braces and supports
+• Impact structures as mentioned under T 3.15
+• Anti Intrusion Plate
+Formula Student Rules 2026 Version: 1.1 22 of 135
+T 1 Definitions
+Figure 1: Node-to-node triangulation of chassis members (left correct and right incorrect).
+=== FS 2026 v1.1 lines 1371-1450
+T 3.1 General Requirements
+T 3.1.1 Among other requirements, the vehicle’s structure must include:
+• Two roll hoops that are braced
+• A front bulkhead with support system and IA
+• Side impact structures
+T 3.2 Minimum Material Requirements
+T 3.2.1 Table 4 shows the minimum requirements for the members of the primary structure if made
+from steel tubing.
+Item or application Minimum Minimum cross Minimum area
+wall thickness sectional area moment of inertia
+Main and front hoops, 2.0 mm 173 mm2 11 320 mm4
+shoulder harness mounting bar
+Impact structures, 1.2 mm 119 mm2 8509 mm4
+front bulkhead,
+roll hoop bracing,
+driver’s restraint
+harness attachment
+(except as noted above)
+Front bulkhead support, 1.2 mm 91 mm2 6695 mm4
+main hoop bracing supports
+Table 4: Minimum Material Requirements
+T 3.2.2 Steel tubing has to be made from unalloyed carbon steel with a maximum content of
+0.3 % carbon, 1.7 % manganese and 0.6 % of any other element. All other steel grades are
+considered alternative materials and require additional testing and documentation, see T 3.4.
+T 3.2.3 Except for inspection holes, any holes drilled in any part which is a member of the primary
+structure must be considered in the SES.
+Formula Student Rules 2026 Version: 1.1 28 of 135
+T 3 General Chassis Design
+T 3.2.4 The steel properties used for the calculations in the SES must be the following, or what is
+written in the material property documentation, whichever is lower:
+Non-welded strength for continuous material calculations:
+• Young’s Modulus (E) = 200 GPa
+• Yield Strength (Sy ) = 305 MPa
+• Ultimate Strength (Su ) = 365 MPa
+Welded strength for discontinuous material such as joint calculations:
+• Yield Strength (Sy ) = 180 MPa
+• Ultimate Strength (Su ) = 300 MPa
+T 3.2.5 Any tubing with a wall thickness less than 1.2 mm or a minimum area moment of inertia less
+than 6695 mm4 is considered non-structural and will be ignored when assessing compliance
+to any rule regarding the vehicle structure.
+T 3.2.6 If a member of the primary structure (except for the roll hoops) is a bent tube or made from
+multiple tubes an additional tube must support it. This support tube must:
+• Have its attachment point at the position along the bend tube where it deviates farthest
+from a straight line connecting both ends.
+• Be of the same dimension as the supported tube(s).
+• Terminate at a node of the primary structure.
+• Be angled no more than 30◦ from the plane of the supported tube(s).
+T 3.2.7 Any welded seams shape must not be mechanically altered in any way.
+T 3.2.8 Where bonded joints are applicable and governed by the rules, a 50 % reduction must be
+applied to all nominal and tested adhesive values. Bonded joints in the primary structure
+must be documented in the SES.
+T 3.3 Critical Component Mounting
+T 3.3.1 Components, see T 9.3.5, CV 5.2.1 and EV 5.5.9, themselves and their mountings must be
+able to withstand the following accelerations:
+• 40 g in the longitudinal direction (forward/aft)
+• 40 g in the lateral direction (left/right)
+• 20 g in the vertical direction (up/down)
+=== FS 2026 v1.1 lines 1597-1730
+T 3.7 Structural Documentation
+T 3.7.1 All teams must submit a Structural Equivalency Spreadsheet (SES), Structural Equivalency
+3D Model (SE3D) and [EV ONLY ] Accumulator Structural Equivalency Spreadsheet (ASES).
+T 3.7.2 The SES and [EV ONLY ] ASES can be downloaded from the competition website.
+T 3.7.3 The SE3D must contain a three dimensional CAD model of the chassis including all members
+of the primary structure and their mechanical attachment details.
+• [M ONOCOQUE ONLY] The SE3D must include the inner, outer skin and core thick-
+nesses.
+• [M ONOCOQUE ONLY] If the actual EI of a structure is used in the SES, this must be
+highlighted and included as a measurable instance.
+• [EV ONLY ] The TSACs and their attachment must be included.
+• [CV ONLY ] The air intake system, the fuel tank and filler neck must be included.
+T 3.7.4 Vehicles must be fabricated in accordance with the materials and processes described in the
+SES.
+T 3.7.5 Teams must bring a copy of the approved SES to Technical Inspection.
+Formula Student Rules 2026 Version: 1.1 32 of 135
+T 3 General Chassis Design
+T 3.8 Roll Hoops
+T 3.8.1 Both roll hoops must be securely integrated to the primary structure using node-to-node
+triangulation or equivalent joining methods.
+T 3.8.2 The minimum radius of any bend, measured at the tube centerline, must be at least three
+times the tube outside diameter. Bends must be smooth and continuous with no evidence of
+crimping or wall failure. The minimum area moment of inertia, see T 3.2, must be maintained
+in all areas, including the bends of the manufactured tubes.
+T 3.8.3 In a plane perpendicular to the longitudinal axis of the vehicle and through the lower
+endpoints of the roll hoop, no part of the primary structure may lie below 30 mm of the
+endpoints of the roll hoop.
+T 3.8.4 Roll hoops attached to a composite primary structure must be mechanically attached at the
+top and bottom of both sides of that structure and at intermediate locations if needed to show
+equivalency. The lower roll hoop tubing attachment points must be within 50 mm of the
+endpoints of the roll hoop.
+T 3.8.5 Mounting plates welded to the roll hoops must be at least 2 mm thick steel or 3 mm thick
+aluminium, dependent of the roll hoop material.
+T 3.8.6 Both roll hoops must have one 4.5 mm inspection hole in a non-critical straight location and
+its surface at this point must be unobstructed for at least 180◦ .
+T 3.9 Main Hoop
+T 3.9.1 The main hoop must be constructed of a single piece of uncut, continuous, closed section
+steel tubing.
+T 3.9.2 In side view the portion of the main hoop which is above its upper attachment point to the
+side impact structure must be inclined less than 10◦ from vertical.
+T 3.9.3 In side view any bends in the main hoop above its upper attachment point to the primary
+structure must be braced to a node of the main hoop bracing support structure with tubing
+meeting the requirements of main hoop bracing.
+T 3.9.4 In side view any portion lower than the upper attachment point to the side impact structure
+must be inclined either forward or not more than 10◦ rearward.
+T 3.10 Front Hoop
+T 3.10.1 The front hoop must be constructed of a continuous and closed section.
+T 3.10.2 If the front hoop is made from more than one piece it must be supported by node-to-node
+triangulation or an equivalent construction.
+T 3.10.3 In side view, no part of the front hoop can be inclined more than 20◦ from vertical.
+T 3.10.4 If the front hoop is a welded construction made from multiple aluminium profiles, the
+equivalent yield strength must be considered in the as-welded condition unless the team
+demonstrates and shows proof that it has been properly solution heat treated and artificially
+Formula Student Rules 2026 Version: 1.1 33 of 135
+T 3 General Chassis Design
+aged. The team must supply sufficient documentation proving the appropriate heat treatment
+process was performed.
+T 3.10.5 The front hoop requires six attachment points, two on each side connecting to the front
+bulkhead support structures and two connecting to the front hoop bracing, and must therefore
+show equivalency to 180 kN, as follows from T 3.16.1 and T 3.12.4.
+T 3.10.6 Fully laminating the front hoop to the monocoque is acceptable. Fully laminating means that
+the hoop has to be encapsulated with laminate around its whole circumference, see figure 5.
+Equivalence to T 3.8.4 must be shown in the SES. The laminate encapsulating the front hoop
+must overlap by at least 25 mm on each side. It must have the same lay-up as the laminate
+that it is connecting to.
+Figure 5: Front hoop laminating requirements
+T 3.11 Main Hoop Bracing
+T 3.11.1 The main hoop must be supported to the front or the rear by bracing tubes on each side of
+the main hoop.
+T 3.11.2 In side view the main hoop and the main hoop braces must not lie on the same side of a
+vertical line coincident with the top of the main hoop.
+T 3.11.3 The main hoop braces must be attached to the main hoop no lower than 160 mm below the
+top-most surface of the main hoop. The included angle formed by the main hoop and the
+main hoop braces must be at least 30◦ .
+T 3.11.4 The main hoop braces must be straight.
+T 3.11.5 The lower ends of the main hoop braces must be supported back to the upper attachment
+point of the main hoop to the side impact structure and to the lower attachment point of the
+main hoop to the side impact structure by a node-to-node triangulated structure or equivalent
+composite structure.
+T 3.11.6 If any item which extends outside of the primary structure is attached to the main hoop
+braces, additional bracing is required to prevent bending loads in a rollover situation.
+T 3.12 Front Hoop Bracing
+T 3.12.1 The front hoop bracing attaches on each side of the front hoop as well as the structure forward
+of the driver’s feet. A minimum of two tubes without any bends must be straight on a line in
+Formula Student Rules 2026 Version: 1.1 34 of 135
+=== FS 2026 v1.1 lines 1816-1832
+T 3.15 Impact Structures
+T 3.15.1 The side impact structure must consist of at least three steel tubes, see T 3.2, on each side of
+the cockpit, see figure 7.
+• The upper member must connect the main hoop and the front hoop.
+• The upper member must be at a height between 240 mm and 320 mm above the lowest
+inside chassis point between the front and main hoop.
+• The lower member must connect the bottom of the main hoop and the bottom of the
+front hoop.
+• The diagonal member must triangulate the upper and lower member between the roll
+hoops node-to-node.
+T 3.15.2 Other impact structures, see CV 1.3.2, EV 4.4.2 and EV 5.5.2, must be fully triangulated
+structures and consist of at least three steel tubes, see T 3.2, on each side and rearward of the
+component that needs to be protected.
+• If the component projects outwards from the roll hoops to the side, the front of the
+component must also be protected.
+• The upper member must not be higher than 320 mm above the lowest inside chassis
+=== FS 2026 v1.1 lines 1893-1932
+T 3.16 Bolted Primary Structure Attachments
+T 3.16.1 If two parts of the primary structure are bolted together, each attachment point between the
+two parts must be able to carry a load of 30 kN in any direction.
+T 3.16.2 Data obtained from the laminate perimeter shear strength test must be used to prove that
+adequate shear area is provided.
+T 3.16.3 Each attachment point requires a minimum of two 8 mm metric grade 8.8 critical fasteners,
+see T 10.1, and steel backing plates with a minimum thickness of 2 mm.
+T 3.16.4 For the attachment of front hoop bracing, main hoop bracing and main hoop bracing support
+to the primary structure the use of one 10 mm metric grade 8.8 bolt is sufficient, if the bolt is
+on the centerline of the tube, see figure 9.
+Formula Student Rules 2026 Version: 1.1 37 of 135
+T 3 General Chassis Design
+Figure 9: Bolted roll hoop bracing support
+T 3.16.5 When using bolted joints within the primary structure, no crushing of the laminate core
+material is allowed.
+T 3.16.6 For the AIP to front bulkhead attachment, and if two panels or plates of the primary structure
+are bolted together, for each 200 mm of reference perimeter a minimum of one 8 mm metric
+grade 8.8 bolt(s) must be used, rounded up to the next integer. The bolts must be evenly
+distributed over the circumference using good engineering practices. The reference perimeter
+is the outside perimeter of the attached part at the connection. The bolts are considered
+critical fasteners, must comply with T 10 and require steel backing plates with a minimum
+thickness of 2 mm.
+T 3.16.7 For each bolt and its corresponding insert of T 3.16.6 an exception in favor of blind inserts
+may be given, if physical testing is documented in the SES and/or ASES. Each bolt and
+its corresponding insert must withstand a force of 15 kN in both the axial pull-out and the
+=== FS 2026 v1.1 lines 2470-2500
+T 5.5 Shoulder Harness
+T 5.5.1 The shoulder harness must be mounted behind the driver to a structure that meets the
+requirements of the primary structure. However, it cannot be mounted to the main hoop
+bracing or attendant structure without additional bracing to prevent loads being transferred
+into the main hoop bracing.
+T 5.5.2 If the harness is mounted to a tube that is not straight, the joints between this tube and the
+structure to which it is mounted must be reinforced in side view by triangulation tubes to
+prevent torsional rotation of the harness mounting tube. Supporting calculations are required.
+Formula Student Rules 2026 Version: 1.1 47 of 135
+T 5 Driver Restraint System
+Analysis method: Use 7 kN load per attachment and the range of angles in T 5.5.5, calculate
+that the bent shoulder harness bar triangulation stresses are less than as welded yield strength
+T 3.2.4 for combined bending and shear and does not fail in column buckling. If the team
+chooses not to perform the strength analysis T 3.2.6 will apply.
+T 5.5.3 The strength of any shoulder harness bar and bracing tubes must be proven in the relevant
+tab of the team’s SES submission.
+T 5.5.4 The shoulder harness mounting points must be between 180 mm and 230 mm apart, measured
+center to center.
+T 5.5.5 From the driver’s shoulders rearwards to the mounting point or structural guide, the shoulder
+harness must be between 10◦ above the horizontal and 20◦ below the horizontal as in
+figure 13.
+10° max.
+=== FS 2026 v1.1 lines 2888-2960
+T 10 FASTENERS
+T 10.1 Critical Fasteners
+T 10.1.1 Critical fasteners are defined as bolts, nuts, and other fasteners utilized in the primary
+structure, the (autonomous) steering, (autonomous) brake, driver’s harness, suspension
+systems and those specifically designated as critical fasteners in the respective rule.
+Formula Student Rules 2026 Version: 1.1 54 of 135
+T 10 Fasteners
+T 10.1.2 All threaded critical fasteners must be steel, at least 4 mm metric grade 8.8 (unmodified
+OEM parts 3 mm metric grade 8.8), equivalent size or of that specified in the referencing
+rule, whichever is larger. The strength classification of critical fasteners must be identifiable.
+T 10.1.3 All threaded critical fasteners must be of the type hexagon bolts (ISO 4017, ISO 4014 or
+an equivalent standard.) or socket head cap screws (ISO 4762, DIN 7984, ISO 7379 or an
+equivalent standard.) including their fine-pitch thread versions.
+T 10.1.4 Any bolted joint in the primary structure and mounting of the TSAC to the chassis using
+either tabs or brackets, must have an edge distance ratio “e/D” of 1.5 or greater. “D” equals
+the hole diameter and “e” equals the distance from the hole centerline to the nearest free
+edge of the tab or bracket. Any tabs attaching suspension members to the primary structure
+are not required to meet this rule.
+T 10.1.5 For steering and suspension systems, alternative fasteners are allowed if equivalency to
+T 10.1.2 and T 10.1.3 can be shown.
+T 10.2 Securing Fasteners
+T 10.2.1 All critical fasteners must be secured from unintentional loosening by the use of positive
+locking mechanisms.
+T 10.2.2 The following methods are accepted as positive locking mechanisms:
+• Correctly installed safety wiring.
+• Cotter pins.
+• Nylon lock nuts (ISO 7040, ISO 10512, EN 1663 or an equivalent standard) for
+locations where no temperature rating above 80 ◦ C is required.
+• Prevailing torque lock nuts (DIN 980, ISO 7042 or an equivalent standard, and jet nuts
+or K-nuts).
+• Locking plates.
+• Tab washers.
+Any locking mechanism based on pre-tensioning or an adhesive is not considered a positive
+locking mechanism.
+T 10.2.3 Snap or retaining rings according to DIN 471, DIN 472, or equivalent standard are allowed
+in unmodified OEM applications or for securing bearings or springs or brake disc floaters
+given that they do not bear any loads under normal driving conditions. The groove must be in
+pristine condition and manufactured according to the standard of the snap or retaining ring.
+T 10.2.4 A minimum of two full threads must project from any lock nut.
+T 10.2.5 All spherical rod ends and spherical bearings on the steering or suspension system must be
+in double shear or captured by having a screw/bolt head or washer with an outer diameter
+that is larger than the spherical bearing housing inner diameter.
+T 10.2.6 Adjustable tie-rod ends must be constrained with a jam nut to prevent loosening.
+Formula Student Rules 2026 Version: 1.1 55 of 135
+T 11 Electrical Components
+T 10.2.7 Other positive locking mechanisms than specified can only be accepted for brake disc floaters,
+given they are unmodified OEM applications and installed according to the manufacturer’s
+specifications.
+T 11 E LECTRICAL C OMPONENTS
+=== FSAE 2027 V1 F.5.9 / F.5.12
+F.5.9 Main Hoop Braces
+F.5.9.1 Main Hoop Braces must be constructed of closed section steel tubing meeting F.3.2.1.h
+F.5.9.2 The Main Hoop must be supported by two Braces extending in the forward or rearward
+direction, one on each of the left and right sides of the Main Hoop
+F.5.9.3 In the side view of the vehicle:
+If the Main Hoop: then the Main Hoop Braces:
+a. Leans forward Must be forward of the Main Hoop
+b. Leans rearward Must be rearward of the Main Hoop
+c. Is vertical May be either forward or rearward of the Main Hoop
+F.5.9.4 The Main Hoop Braces must be attached 160 mm or less below the top most surface of the
+Main Hoop
+The Main Hoop Braces should be attached as near as possible to the top of the Main Hoop
+F.5.9.5 The included angle formed by the Main Hoop and the Main Hoop Braces must be 30° or more
+F.5.9.6 The Main Hoop Braces must be straight, without any bends
+F.5.9.7 The Main Hoop Braces must be:
+a. Securely integrated into the Frame
+b. Capable of transmitting all loads from the Main Hoop into the Major Structure of the
+Chassis without failing
+F.5.12 Mechanically Attached Roll Hoop Bracing
+F.5.12.1 When Roll Hoop Bracing is mechanically attached:
+a. The threaded fasteners used to secure non permanent joints are Critical Fasteners, see
+T.8.2. Additional requirements apply in F.5.12.5 and F.5.12.7
+b. Spherical rod ends are not permitted
+c. The attachment holes in the lugs, the attached bracing and the sleeves and tubes must
+be a close fit with the pin or bolt
+d. Any mounting lug must have a distance from the edge of the hole to the nearest free
+edge (E) that is minimum 1.5 times the hole diameter (d)
+F.5.12.2 Any non permanent joint at the end(s) must be a Double Lug Joint or a Sleeved Butt Joint
+Figure – Double Lug Joint
+Formula SAE® Rules 2027 © 2026 SAE International Page 36 of 147
+Version 1.0 1 Sept 2026
+F.5.12.3 For Double Lug Joints, each lug must:
+a. Be minimum 4.5 mm (0.177 in) thickness steel
+b. Measure 25 mm minimum perpendicular to the axis of the bracing
+c. Be as short as practical along the axis of the bracing
+F.5.12.4 All Double Lug Joints, whether fitted parallel or perpendicular to the axis of the tube, must
+include a cap of minimum 4.5 mm (0.177 in) thickness steel
+F.5.12.5 In a Double Lug Joint the pin or bolt and nut must be 10 mm Metric Grade 9.8 or 3/8 in SAE
+Grade 8 minimum diameter and grade. See F.5.12.1 above
+Figure – Sleeved Butt Joint
+F.5.12.6 For Sleeved Butt Joints, the sleeve must:
+a. Have a minimum length of 75 mm; 37.5 mm to each side of the joint
+b. Be external to the base tubes, with a close fit around the base tubes.
+c. Have a wall thickness of 2.0 mm or more
+F.5.12.7 In a Sleeved Butt Joint, the bolts and nuts must be 6 mm Metric Grade 9.8 or 1/4 in SAE
+Grade 8 minimum diameter and grade. See F.5.12.1 above
+F.5.13 Other Bracing Requirements
+F.5.13.1 Where the braces are not welded to steel Frame Members, the braces must be securely
+attached to the Frame using 8 mm or 5/16” minimum diameter Critical Fasteners, see T.8.2
+F.5.13.2 Mounting plates welded to Roll Hoop Bracing must be 2.0 mm (0.080 in) minimum thickness

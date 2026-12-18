@@ -1,0 +1,70 @@
+mhbFrameFE 12704 -> 12932 chars
+mhbTorsion 6173 -> 6431 chars
+mhbStrength 7333 -> 7417 chars
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\mhbFrameFE.m
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\mhbTorsion.m
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\mhbStrength.m
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\mhbRelease.m
+struct
+  1×6 <a href="matlab:helpPopup('struct')" style="font-weight:bold">struct</a> array with fields:
+
+    name
+    kind
+    V_mps
+    ax
+    ay
+    corners
+    FxAtWheelCentre
+    staticFz
+
+baseline regression: max |utilG - stored| 0, max |util - stored| 0, status equal 1, nFail 0
+K 777.23 (stored 777.23), engine out 653.67 (stored 653.67), zero modes 6 / 6, warn 3
+cases (14):
+   1 ggv      Max lateral (lap sim peak, left turn)
+   2 ggv      Max lateral (lap sim peak, right turn)
+   3 ggv      Max braking (lap sim peak)
+   4 ggv      Max traction (lap sim peak)
+   5 ggv      Combined braking + lateral (friction ellipse, 45 deg)
+   6 ggv      Combined braking + lateral (friction ellipse, 45 deg) (right turn)
+   7 design   Bump 3.0 g vertical (one wheel) - FL
+   8 design   Bump 3.0 g vertical (one wheel) - FR
+   9 design   Bump 3.0 g vertical (one wheel) - RL
+  10 design   Bump 3.0 g vertical (one wheel) - RR
+  11 design   Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FL
+  12 design   Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FR
+  13 design   Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RL
+  14 design   Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RR
+    {'MB-CT'}    {'MB_-CT_'}
+
+    25    43
+    26    44
+
+   1.0e+03 *
+
+    1.2181    0.1753    1.1789
+    1.3866    0.2550    0.9034
+
+      <strong>member</strong>       <strong>tube</strong>      <strong>L</strong>      <strong>util</strong>       <strong>utilG</strong>     <strong>hotEnds</strong>    <strong>status</strong>
+    <strong>___________</strong>    <strong>_____</strong>    <strong>___</strong>    <strong>_______</strong>    <strong>_______</strong>    <strong>_______</strong>    <strong>______</strong>
+
+    {'M8-M3'  }    {'H'}    279    0.46769     0.2889       0       {'ok'}
+    {'M8_-M3_'}    {'H'}    279    0.45974    0.29284       0       {'ok'}
+    {'M3-MB'  }    {'H'}    530    0.16506    0.12349       0       {'ok'}
+    {'M3_-MB_'}    {'H'}    530    0.16636    0.12558       0       {'ok'}
+    {'MB-MT'  }    {'H'}    130    0.11849      0.107       0       {'ok'}
+    {'MB_-MT_'}    {'H'}    130    0.12207    0.11128       0       {'ok'}
+    {'MB-CT'  }    {'B'}    333    0.17266    0.11196       0       {'ok'}
+    {'MB_-CT_'}    {'B'}    333    0.17722    0.11737       0       {'ok'}
+    {'CT-M8'  }    {'C'}    546    0.20033    0.17513       0       {'ok'}
+    {'CT_-M8_'}    {'C'}    546    0.18497    0.16132       0       {'ok'}
+    {'CT-CU'  }    {'C'}    589    0.28977    0.25892       0       {'ok'}
+    {'CT_-CU_'}    {'C'}    589    0.29182    0.25756       0       {'ok'}
+
+      <strong>member</strong>       <strong>tube</strong>      <strong>L</strong>     <strong>Lb</strong>      <strong>util</strong>                 <strong>utilCase</strong>               <strong>buckling</strong>                   <strong>bucklingCase</strong>                  <strong>Nmax_N</strong>    <strong>Mmax_Nm</strong>
+    <strong>___________</strong>    <strong>_____</strong>    <strong>___</strong>    <strong>___</strong>    <strong>_______</strong>    <strong>______________________________</strong>    <strong>_________</strong>    <strong>________________________________________</strong>    <strong>______</strong>    <strong>_______</strong>
+
+    {'MB_-CT_'}    {'B'}    333    333    0.17722    {'Max braking (lap sim peak)'}    0.0014273    {'Bump 3.0 g vertical (one wheel) - RR'}    288.13     31.23 
+    {'MB-CT'  }    {'B'}    333    333    0.17266    {'Max braking (lap sim peak)'}     0.001439    {'Bump 3.0 g vertical (one wheel) - RL'}    278.75    30.273 
+
+
+[mrq a005: 24.2 s, finished 20-Nov-2026 01:30:23]

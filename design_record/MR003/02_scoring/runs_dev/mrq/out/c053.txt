@@ -1,0 +1,48 @@
+  Columns 1 through 13
+
+    {'LC'}    {'X'}    {'E'}    {'nodeMass'}    {'ok'}    {'cases'}    {'kind'}    {'info'}    {'residualRel'}    {'lab'}    {'role'}    {'allow'}    {'util'}
+
+  Columns 14 through 24
+
+    {'butil'}    {'table'}    {'R'}    {'massTube'}    {'chain_N'}    {'utilEnd'}    {'utilTip'}    {'gtable'}    {'nGusset'}    {'gussetMass'}    {'nFail'}
+
+  Column 25
+
+    {'nGussetMembers'}
+
+33 lines
+G 1: function Q = bfeGussetCredit(Q, opts)
+G 2: %BFEGUSSETCREDIT Gusset credit on a frame2/bfeStrength result (17 Nov 2026, MR003 strength pass; SHADOW).
+G 3: % The freeze plan puts a gusset at every hot member end (skeleton CSV GUSSET rows; weld spec section 5: 1.6 mm sheet, leg
+G 4: % <= 80 mm, EN 1993-1-9 Table 8.4 detail 1). A gusseted end is checked at the gusset TIP instead of the node: the bending
+G 5: % moment there is the linear run between the two end moments (frameFE end forces), the axial and torsion stresses are
+G 6: % unchanged. Members shorter than two legs are checked at mid-length. Two gussets per hot end (two bending planes) are
+G 7: % counted for mass: 0.5 * leg^2 * t * rho each.
+G 8: %   Q.utilEnd(e, end, case)  stress utilisation at each end;  Q.utilTip(e, case)  with gussets at both ends
+G 9: %   Q.gtable: member, tube, L, util (no gussets), utilG (gusseted), hotEnds, status (ok | gusset | FAIL)
+G10: if nargin < 2, opts = struct(); end
+G11: g = gf(opts, 'leg', 80); tg = gf(opts, 't', 1.6); rho = 7.85e-6; R = Q.R; nE = size(R.elForce, 1); nC = size(R.elForce, 3);
+G12: al = Q.allow; isD = strcmp(Q.kind, 'design'); allow = al.Sy ./ (al.SFr + (al.SFd - al.SFr) * isD);
+G13: D = R.D; Ar = R.A; I = pi / 64 * (D.^4 - (D - 2 * R.t).^4); Lel = R.L;
+G14: utilEnd = zeros(nE, 2, nC); utilTip = zeros(nE, nC);
+G15: for c = 1:nC
+G16:     f = R.elForce(:, :, c); m1 = [-f(:, 5), -f(:, 6)]; m2 = [f(:, 11), f(:, 12)];
+G17:     sa = abs(f(:, 7)) ./ Ar; tq = abs(f(:, 10)) .* (D / 2) ./ (2 * I);
+G18:     vm = @(M) sqrt((sa + M .* (D / 2) ./ I).^2 + 3 * tq.^2) / allow(c);
+G19:     utilEnd(:, 1, c) = vm(vecnorm(m1, 2, 2)); utilEnd(:, 2, c) = vm(vecnorm(m2, 2, 2));
+G20:     x = min(g, Lel / 2) ./ Lel; ma = m1 + (m2 - m1) .* x; mb = m1 + (m2 - m1) .* (1 - x);
+G21:     utilTip(:, c) = vm(max(vecnorm(ma, 2, 2), vecnorm(mb, 2, 2)));
+G22: end
+G23: eng = strcmp(Q.role, 'engine'); utilEnd(eng, :, :) = 0; utilTip(eng, :) = 0;
+G24: u0 = max(max(utilEnd, [], 3), [], 2); uG = max(utilTip, [], 2); hot = sum(max(utilEnd, [], 3) > 1, 2);
+G25: st = repmat({'ok'}, nE, 1); st(u0 > 1 & uG <= 1) = {'gusset'}; st(uG > 1) = {'FAIL'};
+G26: tb = Q.table.tube; [~, ia] = ismember(Q.lab, Q.table.member); tube = tb(ia);
+G27: Q.utilEnd = utilEnd; Q.utilTip = utilTip;
+G28: Q.gtable = table(Q.lab, tube, round(Lel), u0, uG, hot, st, 'VariableNames', {'member', 'tube', 'L', 'util', 'utilG', 'hotEnds', 'status'});
+G29: Q.nGusset = 2 * sum(hot(~eng)); Q.gussetMass = Q.nGusset * 0.5 * g^2 * tg * rho;
+G30: Q.nFail = nnz(uG > 1); Q.nGussetMembers = nnz(u0 > 1 & uG <= 1);
+G31: end
+G32: function v = gf(s, f, d), if isfield(s, f), v = s.(f); else, v = d; end, end
+G33: 
+
+[mrq c053: 0.2 s, finished 19-Nov-2026 14:13:00]

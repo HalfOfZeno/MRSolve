@@ -1,0 +1,20 @@
+hpRear.bellcrank fields: pivot, axisDir, pushrodArmPoint0, damperArmPoint0, halfSpan
+  pivot          [1726.201 292.3079 316.5637]
+  axisDir        [0.8698553 0.2745062 -0.4098757]
+  pushrodArmPoint0 [1740.794 343.288 324.3363]
+  damperArmPoint0 [1790.554 214.8331 339.0599]
+moved +24.5 mm along the axis: pivot -> pivot now [1747.513 299.0328 306.5216]
+
+r6.3e (e057, RBCP as r6.3d): tubes 29.934 + gussets 1.60 (20 hot) = 31.534 kg | K 925.3 / 839.6 | FAIL 0 | worst 0.953 (F1_-FL1_) | buckling 0.238
+  hosts: PB-PM 0.458 | PB_-PM_ 0.436 | CU-PM 0.626 | CU_-PM_ 0.576 | PM-DHa 0.476 | DHb-PM_ 0.346 | PB-DLa 0.479 | DLb-PB_ 0.498 | CL-PB 0.632 | CL_-PB_ 0.625 | DLa-DHb 0.182
+  hot ends: F7-F8@F7 1.07 (gusset); F7-F8@F8 1.17 (gusset); F7_-F8_@F7_ 1.09 (gusset); F7_-F8_@F8_ 1.18 (gusset); F1-FL1@F1 1.05 (gusset); F1_-FL1_@F1_ 1.07 (gusset); PL-PU@PL 1.20 (gusset); PL-PU@PU 1.43 (gusset); PL_-PU_@PL_ 1.20 (gusset); PL_-PU_@PU_ 1.43 (gusset); M1_-CL_@CL_ 1.01 (gusset); CL-PB@CL 1.06 (gusset); CL-PB@PB 1.08 (gusset); CL_-PB_@CL_ 1.11 (gusset); CL_-PB_@PB_ 1.08 (gusset); DLb-PB_@PB_ 1.44 (gusset); PL-PX@PL 1.02 (gusset); PL-PX@PX 1.17 (gusset); PL_-PX@PL_ 1.02 (gusset); PL_-PX@PX 1.16 (gusset)
+
+r6.3e FINAL (RBCP pair +24.5 mm): tubes 29.934 + gussets 2.00 (25 hot) = 31.934 kg | K 925.3 / 839.6 | FAIL 0 | worst 0.959 (F1_-FL1_) | buckling 0.239
+  hosts: PB-PM 0.671 | PB_-PM_ 0.612 | CU-PM 0.721 | CU_-PM_ 0.657 | PM-DHa 0.678 | DHb-PM_ 0.536 | PB-DLa 0.448 | DLb-PB_ 0.482 | CL-PB 0.715 | CL_-PB_ 0.713 | DLa-DHb 0.188
+  hot ends: F7-F8@F7 1.07 (gusset); F7-F8@F8 1.17 (gusset); F7_-F8_@F7_ 1.09 (gusset); F7_-F8_@F8_ 1.18 (gusset); F1-FL1@F1 1.06 (gusset); F1_-FL1_@F1_ 1.08 (gusset); PL-PU@PL 1.20 (gusset); PL-PU@PU 1.43 (gusset); PL_-PU_@PL_ 1.20 (gusset); PL_-PU_@PU_ 1.44 (gusset); CL_-CU_@CL_ 1.01 (gusset); CU-PM@PM 1.08 (gusset); CL-PB@CL 1.07 (gusset); CL-PB@PB 1.22 (gusset); CL_-PB_@CL_ 1.13 (gusset); CL_-PB_@PB_ 1.23 (gusset); PB-PM@PM 1.32 (gusset); PB_-PM_@PM_ 1.24 (gusset); DLb-PB_@PB_ 1.49 (gusset); PM-DHa@PM 1.26 (gusset); DHb-PM_@PM_ 1.06 (gusset); PL-PX@PL 1.02 (gusset); PL-PX@PX 1.17 (gusset); PL_-PX@PL_ 1.02 (gusset); PL_-PX@PX 1.16 (gusset)
+
+pass rules r6.3e FINAL: {"FAIL0":true,"allHotGusseted":true,"K_ge_r63d":true}
+saved r6p3e_final.mat (FINAL); frame mass 31.934 kg
+transfer copies refreshed
+
+[mrq e062: 9.3 s, finished 21-Nov-2026 11:26:17]

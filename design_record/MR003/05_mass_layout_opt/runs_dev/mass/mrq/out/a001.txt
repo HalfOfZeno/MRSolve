@@ -1,0 +1,12 @@
+pid 22916, cores 6, 26.1.0.3251617 (R2026a) Update 2
+MRQ ERROR: Error using aeroMapSelect (line 52)
+No M|M map at the nominal clearance 90 mm to take the hole delta from.
+
+Error in mrq_server (line 33)
+        mrqTxt = evalc('try, eval(mrqCode); catch mrqE, fprintf(''MRQ ERROR: %s\n'', getReport(mrqE, ''extended'', ''hyperlinks'', ''off'')); end');
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in run (line 100)
+evalin('caller', strcat(scriptStem, ';'));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[mrq a001: 46.9 s, finished 20-Nov-2026 01:13:43]

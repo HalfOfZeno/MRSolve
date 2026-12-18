@@ -1,0 +1,190 @@
+    {'name'}    {'Ms'}    {'Me'}    {'o'}    {'R'}    {'Rn'}    {'I'}    {'car'}    {'hot'}    {'tubeKg'}    {'gq'}
+
+  Columns 1 through 12
+
+    {'nodes'}    {'members'}    {'tubes'}    {'topology'}    {'loads'}    {'views'}    {'plates'}    {'hosts'}    {'pick'}    {'info'}    {'foot'}    {'family'}
+
+  Columns 13 through 16
+
+    {'bay'}    {'allNodes'}    {'centreNames'}    {'rackX'}
+
+       <strong>a</strong>          <strong>b</strong>       <strong>mirror</strong>            <strong>cls</strong>              <strong>tube</strong>                                    <strong>note</strong>                              
+    <strong>_______</strong>    <strong>_______</strong>    <strong>______</strong>    <strong>___________________</strong>    <strong>________</strong>    <strong>________________________________________________________________</strong>
+
+    {'F1' }    {'F7' }    {'y'}     {'hoop'           }    {'H'   }    {'front hoop (T 3.10.1)'                                       }
+    {'F7' }    {'F8' }    {'y'}     {'hoop'           }    {'H'   }    {'front hoop (T 3.10.1)'                                       }
+    {'F8' }    {'FB' }    {'y'}     {'hoop'           }    {'H'   }    {'front hoop (T 3.10.1)'                                       }
+    {'FB' }    {'FT' }    {'y'}     {'hoop'           }    {'H'   }    {'front hoop (T 3.10.1)'                                       }
+    {'FT' }    {'FT_'}    {'n'}     {'hoop'           }    {'H'   }    {'front hoop top'                                              }
+    {'M1' }    {'ME' }    {'y'}     {'hoop'           }    {'H'   }    {'main hoop (T 3.9.1, one piece)'                              }
+    {'ME' }    {'M8' }    {'y'}     {'hoop'           }    {'H'   }    {'main hoop (T 3.9.1, one piece)'                              }
+    {'M8' }    {'M3' }    {'y'}     {'hoop'           }    {'H'   }    {'main hoop (T 3.9.1, one piece)'                              }
+    {'M3' }    {'MB' }    {'y'}     {'hoop'           }    {'H'   }    {'main hoop (T 3.9.1, one piece)'                              }
+    {'MB' }    {'MT' }    {'y'}     {'hoop'           }    {'H'   }    {'main hoop (T 3.9.1, one piece)'                              }
+    {'MT' }    {'MT_'}    {'n'}     {'hoop'           }    {'H'   }    {'main hoop top'                                               }
+    {'M3' }    {'M3_'}    {'n'}     {'hoop'           }    {'H'   }    {'shoulder-harness bar (T 5.5)'                                }
+    {'BB' }    {'BT' }    {'y'}     {'bulkhead'       }    {'B'   }    {'T 3.13'                                                      }
+    {'BB' }    {'BB_'}    {'n'}     {'bulkhead'       }    {'B'   }    {0×0 char                                                      }
+    {'BT' }    {'BT_'}    {'n'}     {'bulkhead'       }    {'B'   }    {0×0 char                                                      }
+    {'BT' }    {'FB' }    {'y'}     {'bracing'        }    {'B'   }    {'FH bracing (T 3.12.1-2)'                                     }
+    {'F8' }    {'M8' }    {'y'}     {'impact'         }    {'B'   }    {'upper SIS (T 3.15.1)'                                        }
+    {'F1' }    {'FL1'}    {'y'}     {'impact'         }    {'B'   }    {'lower SIS (one member F1 -> M1)'                             }
+    {'FL1'}    {'FL2'}    {'y'}     {'impact'         }    {'B'   }    {0×0 char                                                      }
+    {'FL2'}    {'M1' }    {'y'}     {'impact'         }    {'B'   }    {0×0 char                                                      }
+    {'F8' }    {'M1' }    {'y'}     {'impact'         }    {'B'   }    {'SIS diagonal (r2 #5)'                                        }
+    {'BB' }    {'PL' }    {'y'}     {'FBHS'           }    {'C'   }    {'lower FBHS (T 3.14.1)'                                       }
+    {'PL' }    {'F1' }    {'y'}     {'FBHS'           }    {'C'   }    {0×0 char                                                      }
+    {'BT' }    {'F8' }    {'y'}     {'FBHS'           }    {'C'   }    {'upper FBHS, straight to the USIS node (D19)'                 }
+    {'BT' }    {'PL' }    {'y'}     {'FBHS'           }    {'C'   }    {'FBHS diagonal, bay 1'                                        }
+    {'PL' }    {'F8' }    {'y'}     {'FBHS'           }    {'C'   }    {'FBHS diagonal, bay 2 (D19)'                                  }
+    {'PL' }    {'PU' }    {'y'}     {'non-primary'    }    {'N'   }    {'FUFAI post'                                                  }
+    {'PU' }    {'RK' }    {'y'}     {'non-primary'    }    {'N'   }    {'FUFAI rail (D19)'                                            }
+    {'PL' }    {'F7' }    {'y'}     {'non-primary'    }    {'N'   }    {'FLRAI node tie (D19)'                                        }
+    {'MB' }    {'CT' }    {'y'}     {'bracing'        }    {'B'   }    {'MH brace (T 3.11.1-4)'                                       }
+    {'CT' }    {'M8' }    {'y'}     {'bracing-support'}    {'C'   }    {'rear rule core (T 3.11.5)'                                   }
+    {'M8' }    {'CU' }    {'y'}     {'bracing-support'}    {'C'   }    {'rear rule core'                                              }
+    {'M1' }    {'CL' }    {'y'}     {'bracing-support'}    {'C'   }    {'rear rule core (below the exhaust window)'                   }
+    {'CL' }    {'CU' }    {'y'}     {'bracing-support'}    {'C'   }    {'cage front post'                                             }
+    {'M1' }    {'CU' }    {'y'}     {'bracing-support'}    {'C'   }    {'rear rule core (above the exhaust window)'                   }
+    {'CT' }    {'CU' }    {'y'}     {'bracing-support'}    {'C'   }    {'cage front post, upper (brace-foot support)'                 }
+    {'CU' }    {'PM' }    {'y'}     {'non-primary'    }    {'C'   }    {'upper cage rail [C floor: surface envelope T 1.1.18]'        }
+    {'CL' }    {'PB' }    {'y'}     {'non-primary'    }    {'C'   }    {'lower cage rail [C floor: surface envelope T 1.1.18]'        }
+    {'PB' }    {'PM' }    {'y'}     {'non-primary'    }    {'B'   }    {'rear post [C floor: surface envelope T 1.1.18]'              }
+    {'PM' }    {'PT' }    {'y'}     {'non-primary'    }    {'B'   }    {'rear post (wing pylons) [C floor: surface envelope T 1.1.18]'}
+    {'PB' }    {'DLa'}    {'n'}     {'non-primary'    }    {'B'   }    {'diff low lateral, from RLRAI under the sprocket'             }
+    {'DLa'}    {'DLb'}    {'n'}     {'non-primary'    }    {'C'   }    {0×0 char                                                      }
+    {'DLb'}    {'PB_'}    {'n'}     {'non-primary'    }    {'C'   }    {0×0 char                                                      }
+    {'PM' }    {'DHa'}    {'n'}     {'non-primary'    }    {'C'   }    {'diff high lateral, from RURAI over the sprocket'             }
+    {'DHa'}    {'DHb'}    {'n'}     {'non-primary'    }    {'C'   }    {0×0 char                                                      }
+    {'DHb'}    {'PM_'}    {'n'}     {'non-primary'    }    {'C'   }    {0×0 char                                                      }
+    {'DLa'}    {'DHa'}    {'n'}     {'non-primary'    }    {'B'   }    {'diff carrier, left'                                          }
+    {'DLb'}    {'DHb'}    {'n'}     {'non-primary'    }    {'B'   }    {'diff carrier, right'                                         }
+    {'BT' }    {'BX' }    {'y'}     {'stiffness'      }    {'N'   }    {'top X, bulkhead bay, landing on FUFAI (pool)'                }
+    {'BX' }    {'PU_'}    {'y'}     {'stiffness'      }    {'B'   }    {0×0 char                                                      }
+    {'PL' }    {'PX' }    {'y'}     {'stiffness'      }    {'C'   }    {'front floor X through FLFAI (pool)'                          }
+    {'PX' }    {'F1_'}    {'y'}     {'stiffness'      }    {'C'   }    {0×0 char                                                      }
+    {'F1' }    {'F1_'}    {'n'}     {'strength'       }    {'N'   }    {'FH base lateral (pool)'                                      }
+    {'F7' }    {'HX' }    {'y'}     {'strength'       }    {'N'   }    {'FH-plane X, upper half'                                      }
+    {'HX' }    {'F1_'}    {'y'}     {'strength'       }    {'N'   }    {'FH-plane X, lower half'                                      }
+    {'M8_'}    {'EA' }    {'n'}     {'mount'          }    {'LNKB'}    {'engine front right stub'                                     }
+    {'M8' }    {'EB' }    {'n'}     {'mount'          }    {'LNKB'}    {'engine front left stub'                                      }
+    {'DHa'}    {'EC' }    {'n'}     {'plate'          }    {'LNK' }    {'carrier plate L (stand-in)'                                  }
+    {'DLa'}    {'ELa'}    {'n'}     {'plate'          }    {'LNK' }    {'carrier plate L (stand-in)'                                  }
+    {'DHa'}    {'ELa'}    {'n'}     {'plate'          }    {'LNK' }    {'carrier plate L diagonal (stand-in)'                         }
+    {'DHb'}    {'ED' }    {'n'}     {'plate'          }    {'LNK' }    {'carrier plate R (stand-in)'                                  }
+    {'DLb'}    {'ELb'}    {'n'}     {'plate'          }    {'LNK' }    {'carrier plate R (stand-in)'                                  }
+    {'DHb'}    {'ELb'}    {'n'}     {'plate'          }    {'LNK' }    {'carrier plate R diagonal (stand-in)'                         }
+    {'EA' }    {'EB' }    {'n'}     {'engine'         }    {'ENG' }    {'crankcase (rigid stand-in)'                                  }
+    {'EA' }    {'EC' }    {'n'}     {'engine'         }    {'ENG' }    {'crankcase (rigid stand-in)'                                  }
+    {'EA' }    {'ED' }    {'n'}     {'engine'         }    {'ENG' }    {'crankcase (rigid stand-in)'                                  }
+    {'EA' }    {'ELa'}    {'n'}     {'engine'         }    {'ENG' }    {'crankcase (rigid stand-in)'                                  }
+    {'EA' }    {'ELb'}    {'n'}     {'engine'         }    {'ENG' }    {'crankcase (rigid stand-in)'                                  }
+    {'EB' }    {'EC' }    {'n'}     {'engine'         }    {'ENG' }    {'crankcase (rigid stand-in)'                                  }
+    {'EB' }    {'ED' }    {'n'}     {'engine'         }    {'ENG' }    {'crankcase (rigid stand-in)'                                  }
+    {'EB' }    {'ELa'}    {'n'}     {'engine'         }    {'ENG' }    {'crankcase (rigid stand-in)'                                  }
+    {'EB' }    {'ELb'}    {'n'}     {'engine'         }    {'ENG' }    {'crankcase (rigid stand-in)'                                  }
+    {'EC' }    {'ED' }    {'n'}     {'engine'         }    {'ENG' }    {'crankcase (rigid stand-in)'                                  }
+    {'EC' }    {'ELa'}    {'n'}     {'engine'         }    {'ENG' }    {'crankcase (rigid stand-in)'                                  }
+    {'EC' }    {'ELb'}    {'n'}     {'engine'         }    {'ENG' }    {'crankcase (rigid stand-in)'                                  }
+    {'ED' }    {'ELa'}    {'n'}     {'engine'         }    {'ENG' }    {'crankcase (rigid stand-in)'                                  }
+    {'ED' }    {'ELb'}    {'n'}     {'engine'         }    {'ENG' }    {'crankcase (rigid stand-in)'                                  }
+    {'ELa'}    {'ELb'}    {'n'}     {'engine'         }    {'ENG' }    {'crankcase (rigid stand-in)'                                  }
+    {'ME_'}    {'EA' }    {'n'}     {'plate'          }    {'LNK' }    {'front boss gusset to the MH leg (stand-in)'                  }
+    {'ME' }    {'EB' }    {'n'}     {'plate'          }    {'LNK' }    {'front boss gusset to the MH leg (stand-in)'                  }
+    {'RK' }    {'RK_'}    {'n'}     {'mount'          }    {'N'   }    {'steering rack host lateral (rack clamps)'                    }
+
+       A: [31.7500 2.1082]
+       B: [31.7500 1.2446]
+       C: [25.4000 1.2446]
+       N: [19.0500 0.8890]
+     PLT: [20 1]
+     ENG: [80 6]
+     LNK: [12 6]
+       H: [30 2]
+    LNKB: [12.4000 6.2000]
+
+     <strong>name</strong>         <strong>x</strong>         <strong>y</strong>         <strong>z</strong>       <strong>centre</strong>
+    <strong>_______</strong>    <strong>_______</strong>    <strong>______</strong>    <strong>______</strong>    <strong>______</strong>
+
+    {'BB' }     -567.6     184.1       174    false 
+    {'BT' }     -567.6     184.1    492.25    false 
+    {'F1' }     144.72    194.68      82.7    false 
+    {'F8' }     144.72    194.68       386    false 
+    {'FB' }     144.72    194.68     672.5    false 
+    {'FT' }     144.72    44.675       704    false 
+    {'F7' }     144.72    194.68    201.76    false 
+    {'PL' }    -203.46    195.78    177.77    false 
+    {'PU' }    -188.65    195.78    329.48    false 
+    {'M1' }     1218.1     304.2      82.7    false 
+    {'M8' }     1218.1     304.2       386    false 
+    {'M3' }     1218.1     304.2    664.59    false 
+    {'MB' }     1218.1    175.26    1178.9    false 
+    {'MT' }     1218.1       150    1306.6    false 
+    {'FL1'}        800    261.54      82.7    false 
+    {'FL2'}        960    277.86      82.7    false 
+    {'CL' }     1414.5       255    193.61    false 
+    {'CU' }     1386.6       255     314.3    false 
+    {'PB' }     1689.3       255    159.82    false 
+    {'PM' }     1721.8       255     348.8    false 
+    {'PT' }       1720       255     722.9    false 
+    {'CT' }     1386.6       255    903.42    false 
+    {'DLa'}     1729.3        64      68.7    true  
+    {'DLb'}     1729.3      -116      68.7    true  
+    {'DHa'}     1721.8        64       421    true  
+    {'DHb'}     1721.8      -116       421    true  
+    {'PX' }     -28.88         0     130.1    true  
+    {'BF' }    -221.38         0    129.62    true  
+    {'BX' }    -383.95         0    413.37    true  
+    {'EA' }     1200.3    -185.7     371.3    true  
+    {'EB' }     1207.6     176.3    377.82    true  
+    {'EC' }     1526.1      75.8    511.23    true  
+    {'ED' }     1526.1     -73.2    511.23    true  
+    {'HX' }     144.72         0    142.23    true  
+    {'ELa'}     1505.1      66.3     253.5    true  
+    {'ELb'}     1505.1     -64.7     253.5    true  
+    {'ME' }     1218.1     304.2       300    false 
+    {'RK' }    -125.97    195.57    340.11    false 
+
+    {'fail'}    {'nGusset'}    {'gusset_kg'}    {'tube_kg'}    {'plate_m'}    {'worst'}    {'Q'}    {'passes'}
+
+  Columns 1 through 13
+
+    {'LC'}    {'X'}    {'E'}    {'nodeMass'}    {'ok'}    {'cases'}    {'kind'}    {'info'}    {'residualRel'}    {'lab'}    {'role'}    {'allow'}    {'util'}
+
+  Columns 14 through 24
+
+    {'butil'}    {'table'}    {'R'}    {'massTube'}    {'chain_N'}    {'utilEnd'}    {'utilTip'}    {'gtable'}    {'nGusset'}    {'gussetMass'}    {'nFail'}
+
+  Column 25
+
+    {'nGussetMembers'}
+
+  Columns 1 through 11
+
+    {'plateAeq'}    {'K'}    {'massTube'}    {'massPlate'}    {'mass'}    {'zeroModes'}    {'warn'}    {'split'}    {'members'}    {'nMembers'}    {'massByTube'}
+
+  Columns 12 through 17
+
+    {'topology'}    {'info'}    {'views'}    {'viewFree'}    {'pickupTest'}    {'F'}
+
+  777.2344
+
+  653.6655
+
+    {'S12'}    {'v'}    {'S'}    {'B'}    {'hpR'}    {'hpF'}    {'cloud'}    {'ie'}    {'src'}    {'rearKO'}
+
+which: C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\frame\bfeR3Solve.m | C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\frame2\r6Size2.m | C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\frame2\bfeStrength.m | C:\Users\yoges\Documents\FSAE_SimSuite\structure\bfe\bfeStrengthScreen.m | C:\Users\yoges\Documents\FSAE_SimSuite\structure\bfe\bfeSolveStatic.m
+r6_inputs: I5 LC5 aeroO car5 ko5 mounts0
+export_inputs: Me SR carN meta r62
+    front: {'PL'  'PU'  'F7'  'F8'}
+     rear: {'CL'  'CU'  'PB'  'PM'}
+
+    {'PX'}    {'BF'}    {'BX'}    {'FX'}    {'DLa'}    {'DLb'}    {'DHa'}    {'DHb'}    {'EA'}    {'EB'}    {'EC'}    {'ED'}    {'HX'}    {'ELa'}    {'ELb'}
+
+5G Toolbox; AUTOSAR Blockset; Aerospace Blockset; Aerospace Toolbox; Antenna Toolbox; Audio Toolbox; Automated Driving Toolbox; Bioinformatics Toolbox; Bluetooth Toolbox; C2000 Microcontroller Blockset; Communications Toolbox; Computer Vision Toolbox; Control System Toolbox; Curve Fitting Toolbox; DDS Blockset; DSP HDL Toolbox; DSP System Toolbox; Data Acquisition Toolbox; Database Toolbox; Datafeed Toolbox; Deep Learning HDL Toolbox; Deep Learning Toolbox; Econometrics Toolbox; Embedded Coder; Financial Instruments Toolbox; Financial Toolbox; Fixed-Point Designer; Fuzzy Logic Toolbox; GPU Coder; Global Optimization Toolbox; HDL Coder; HDL Verifier; Image Acquisition Toolbox; Image Processing Toolbox; Industrial Communication Toolbox; Instrument Control Toolbox; LTE Toolbox; Lidar Toolbox; MATLAB; MATLAB Coder; MATLAB Compiler; MATLAB Compiler SDK; MATLAB Report Generator; MATLAB Test; Mapping Toolbox; Medical Imaging Toolbox; Mixed-Signal Blockset; Model Predictive Control Toolbox; Model-Based Calibration Toolbox; Motor Control Blockset; Navigation Toolbox; Optimization Toolbox; Parallel Computing Toolbox; Partial Differential Equation Toolbox; Phased Array System Toolbox; Powertrain Blockset; Predictive Maintenance Toolbox; RF Blockset; RF PCB Toolbox; RF Toolbox; ROS Toolbox; Radar Toolbox; Raspberry Pi Blockset; Reinforcement Learning Toolbox; Requirements Toolbox; Risk Management Toolbox; Robotics System Toolbox; Robust Control Toolbox; STM32 Microcontroller Blockset; Satellite Communications Toolbox; Sensor Fusion and Tracking Toolbox; SerDes Toolbox; Signal Integrity Toolbox; Signal Processing Toolbox; SimBiology; SimEvents; Simscape; Simscape Battery; Simscape Driveline; Simscape Electrical; Simscape Fluids; Simscape Multibody; Simulink; Simulink 3D Animation; Simulink Check; Simulink Code Inspector; Simulink Coder; Simulink Compiler; Simulink Control Design; Simulink Coverage; Simulink Design Optimization; Simulink Design Verifier; Simulink Desktop Real-Time; Simulink FMU Builder; Simulink Fault Analyzer; Simulink PLC Coder; Simulink Real-Time; Simulink Report Generator; Simulink Test; SoC Blockset; Spreadsheet Link; Stateflow; Statistics and Machine Learning Toolbox; Symbolic Math Toolbox; System Composer; System Identification Toolbox; Text Analytics Toolbox; UAV Toolbox; Vehicle Dynamics Blockset; Vehicle Network Toolbox; Vision HDL Toolbox; WLAN Toolbox; Wavelet Toolbox; Wireless HDL Toolbox; Wireless Network Toolbox; Wireless Testbench; 
+C:\Users\yoges\AppData\Local\Microsoft\WindowsApps\python.exe
+
+E:\MiKTeX\miktex\bin\x64\pdftotext.exe
+
+
+[mrq a001: 13.1 s, finished 20-Nov-2026 01:26:03]

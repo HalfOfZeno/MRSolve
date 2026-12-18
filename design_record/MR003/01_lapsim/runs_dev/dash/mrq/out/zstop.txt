@@ -1,0 +1,3 @@
+stop requested, pid 11612
+
+[mrq zstop: 0.2 s, finished 19-Nov-2026 14:18:49]

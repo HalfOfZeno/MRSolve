@@ -1,0 +1,27 @@
+AUDIT of the item-6 rows (base car row -> item-6 row; status):
+  Chassis frame 31.91 -> 31.93 r6.3e [REPLACED]
+  Engine + gearbox 58.00 -> 58.00 [kept; r2: -0.30 oil filter moved out]
+  Driver 75.00 [kept]
+  Fuel + tank 8.00 -> 6.202 = tank r1 2.00 + fuel 4.21 [REPLACED; r2: tank dry 2.669 incl. pump]
+  Seat, pedals, controls, steering 10.00 -> 9.77 = pedal box 4.105 + steering r1 2.289 + lower column 0.832 + seat shell 2.549 [REPLACED, not added: steering r1 is INSIDE this row]
+    (flaw found: the seat shell was given the OLD row CG (507, 0, 191); the brep CG is (863, 0, 326) -> corrected here)
+  Front wing 2.36 -> 2.70 [REPLACED]  Rear wing 4.10 -> 5.58 (incl. S1 2.34) [REPLACED]
+  Undertray, sidepods, bodywork 12.85 (+0.6 A) -> r1 12.46 (agent 15.01 - seat shell 2.55; floor 3.42, closures 3.94 incl. ducts / windows, Al / SS panels 3.53 incl. firewalls, mounts 0.78, fasteners 0.79) [REPLACED]
+  Radiator + cooling 11.20 -> A r1 12.41 (cores, fan, shrouds / necks / filler / frame 1.07, hoses + water 3.30) [REPLACED]; possible overlap: shrouds (rad row) vs ducts (bodywork closures) - agent to confirm
+  Electrics + battery 5.00 @ Z 120 -> LV electrical 4.025 @ Z 450 [REPLACED]; LV battery 1.194 NOT present anywhere -> MISSING (added here)
+  Exhaust 4.00, Differential 8.00, Half shafts 0.60 [kept]
+  Brake hydraulics, pedal box 2.00 -> brake lines 0.739 [REPLACED; masters in the pedal box]
+  Suspension links 8.00 -> 9.99 (+ rockers r1 0.39 + wishbone nodes 1.6) [ADDED on the allowance]
+  Misc allowance 18.00 -> 11.67 (fluids 2.278, harness mounts 0.549, shifter 1.936, fuel system 1.564 MOVED OUT into own rows) [RE-ALLOCATED, not double]
+    possible overlap left inside misc: "fasteners, looms" vs bodywork fasteners 0.79 / mounts 0.78 and harness mounts 0.549 - flagged, not removed
+  Shifter 1.936: NEW row taken out of the misc allowance (not on top of a placeholder); LV tray 0.33 [ADDED, radiator agent r1]
+
+(a') misc 11.673 -> 9.554 kg [A, remaining allowance unchanged otherwise]; radiator row 12.410 -> 11.879 kg
+variant,mass_kg,CG_X,CG_Y,CG_Z,front_share,capped,uncapped,FSG,t_accel,t_skid,t_AX,t_endu_lap
+item-6 r1 (e093),316.35,894.6,4.3,319.3,0.4229,568.371,589.6029,401.1982,3.856,4.809,69.686,67.348
+(a) reconciled base (+ LV battery, seat shell CG),317.55,897.6,3.6,319.7,0.4209,567.057,587.5419,399.6184,3.858,4.812,69.746,67.423
+(a') (a) - overlaps (misc -2.119, rad duct -0.531) [A],314.90,895.1,3.4,321.0,0.4225,569.147,590.8863,402.1314,3.851,4.807,69.657,67.314
+(b) (a') + systems r2 rows,315.99,896.3,4.0,320.4,0.4217,568.320,589.5060,401.0949,3.854,4.809,69.692,67.360
+(c) (b) + low-CG layout rows,315.99,897.9,3.8,318.8,0.4207,568.851,590.5439,401.8995,3.854,4.807,69.655,67.325
+
+deltas (capped / uncapped / FSG): (a) - r1 [-1.314 -2.061 -1.58] | (a') - (a) [2.09 3.344 2.513] | (b) - (a') [systems r2 rows alone] [-0.8273 -1.38 -1.037] | (c) - (b) [low-CG rows] [0.5315 1.038 0.8046] | (c) - (a') [r2 + low-CG] [-0.2958 -0.3424 -0.2319]

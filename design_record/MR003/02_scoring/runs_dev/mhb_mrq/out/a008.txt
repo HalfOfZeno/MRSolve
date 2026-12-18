@@ -1,0 +1,105 @@
+r6.2 torsion strain-energy shares: F8-FB 0.014 (bending 0.32)  F8_-FB_ 0.014 (bending 0.32)  FB-FT 0.023 (bending 1.00)  FB_-FT_ 0.023 (bending 1.00)  FT-FT_ 0.001 (bending 0.79)  BT-FB 0.060 (bending 0.88)  BT_-FB_ 0.060 (bending 0.88)  
+   front hoop above F8 + FH braces: 0.195 of the total
+
+FB5 arc in 6 chords, FB on the arc at z 672.5                      FB [144.72 136.64 672.5]  K 866.4 (+89.2, +11.47 %)  engine out 727.6 (+74.0, +11.31 %)  FAIL 0  gusset members 21  hot ends 29  worst utilG 0.913
+   BT-FB         B     end util  0.474  utilG  0.388  ok       buckling  0.030  N   1286  M   98.4
+   BT_-FB_       B     end util  0.473  utilG  0.385  ok       buckling  0.032  N   1253  M   97.8
+   F8-FA         H     end util  0.560  utilG  0.399  ok       buckling  0.001  N    523  M  115.9
+   F8_-FA_       H     end util  0.569  utilG  0.408  ok       buckling  0.001  N    507  M  117.2
+   FA-FA1        H     end util  0.279  utilG  0.267  ok       buckling  0.000  N    561  M   47.7
+   FA1-FA2       H     end util  0.294  utilG  0.284  ok       buckling  0.000  N    605  M   61.6
+   FA2-FB        H     end util  0.335  utilG  0.317  ok       buckling  0.000  N    595  M   72.3
+   FB-FA3        H     end util  0.579  utilG  0.520  ok       buckling  0.000  N    378  M  148.7
+   FA3-FA4       H     end util  0.472  utilG  0.412  ok       buckling  0.000  N    419  M  119.3
+   FA4-FT        H     end util  0.360  utilG  0.302  ok       buckling  0.000  N    439  M   85.1
+   FA_-FA1_      H     end util  0.289  utilG  0.276  ok       buckling  0.000  N    543  M   46.4
+   FA2_-FB_      H     end util  0.331  utilG  0.323  ok       buckling  0.000  N    574  M   71.4
+   FB_-FA3_      H     end util  0.576  utilG  0.517  ok       buckling  0.000  N    375  M  146.5
+   FA4_-FT_      H     end util  0.358  utilG  0.300  ok       buckling  0.000  N    439  M   82.4
+   FT-FT_        H     end util  0.248  utilG  0.196  ok       buckling  0.000  N    442  M   55.9
+   BT-BT_        B     end util  0.456  utilG  0.320  ok       buckling  0.000  N   3131  M   96.8
+   BT-F8         C     end util  0.421  utilG  0.396  ok       buckling  0.095  N   3973  M   30.1
+   BT_-F8_       C     end util  0.443  utilG  0.415  ok       buckling  0.087  N   3955  M   28.3
+   BT-BX         N     end util  1.109  utilG  0.752  gusset   buckling  0.102  N   4455  M   32.5
+   BT_-BX        N     end util  1.118  utilG  0.757  gusset   buckling  0.102  N   4461  M   32.4
+   F7-F8         H     end util  1.141  utilG  0.444  gusset   buckling  0.000  N   1612  M  243.2
+   F7_-F8_       H     end util  1.154  utilG  0.453  gusset   buckling  0.000  N   1630  M  245.5
+   F8-M8         B     end util  0.689  utilG  0.602  ok       buckling  0.100  N   1850  M  115.1
+   F8_-M8_       B     end util  0.708  utilG  0.615  ok       buckling  0.102  N   1872  M  114.4
+   PL-F8         C     end util  0.663  utilG  0.533  ok       buckling  0.040  N   2598  M   67.0
+   PL_-F8_       C     end util  0.638  utilG  0.560  ok       buckling  0.040  N   2621  M   64.1
+   F1-FL1        B     end util  1.001  utilG  0.887  gusset   buckling  0.193  N   3547  M  151.9
+   F1_-FL1_      B     end util  1.031  utilG  0.913  gusset   buckling  0.189  N   3486  M  157.7
+   status change F1-FL1: ok -> gusset (utilG 0.875 -> 0.887, end util 0.989 -> 1.001)
+   strain-energy share of the front hoop above F8 + FH braces: 0.201
+   FH brace BT-FB: length 736.3, plan angle to X -3.81 deg, FB below FH top surface 46.5 mm
+
+FB6 arc in 6 chords, FB at the T 3.12.2 limit z 669.0              FB [144.72 140.98 669]  K 855.9 (+78.7, +10.12 %)  engine out 719.0 (+65.3, +9.99 %)  FAIL 0  gusset members 20  hot ends 28  worst utilG 0.912
+   BT-FB         B     end util  0.475  utilG  0.387  ok       buckling  0.029  N   1245  M   98.8
+   BT_-FB_       B     end util  0.474  utilG  0.384  ok       buckling  0.031  N   1210  M   98.3
+   F8-FA         H     end util  0.559  utilG  0.400  ok       buckling  0.001  N    511  M  115.6
+   F8_-FA_       H     end util  0.568  utilG  0.409  ok       buckling  0.001  N    495  M  116.9
+   FA-FA1        H     end util  0.281  utilG  0.269  ok       buckling  0.000  N    546  M   47.2
+   FA1-FA2       H     end util  0.292  utilG  0.284  ok       buckling  0.000  N    590  M   60.9
+   FA2-FB        H     end util  0.336  utilG  0.318  ok       buckling  0.000  N    585  M   71.9
+   FB-FA3        H     end util  0.579  utilG  0.519  ok       buckling  0.000  N    371  M  147.9
+   FA3-FA4       H     end util  0.471  utilG  0.410  ok       buckling  0.000  N    416  M  118.7
+   FA4-FT        H     end util  0.357  utilG  0.298  ok       buckling  0.000  N    439  M   84.2
+   FA_-FA1_      H     end util  0.291  utilG  0.278  ok       buckling  0.000  N    528  M   45.9
+   FA2_-FB_      H     end util  0.330  utilG  0.321  ok       buckling  0.000  N    564  M   71.0
+   FB_-FA3_      H     end util  0.576  utilG  0.516  ok       buckling  0.000  N    368  M  145.7
+   FA4_-FT_      H     end util  0.355  utilG  0.296  ok       buckling  0.000  N    438  M   81.5
+   FT-FT_        H     end util  0.244  utilG  0.196  ok       buckling  0.000  N    442  M   54.8
+   BT-BT_        B     end util  0.467  utilG  0.325  ok       buckling  0.000  N   3132  M   99.3
+   BT-F8         C     end util  0.417  utilG  0.394  ok       buckling  0.094  N   3963  M   29.7
+   BT_-F8_       C     end util  0.439  utilG  0.412  ok       buckling  0.087  N   3945  M   27.9
+   BT-BX         N     end util  1.117  utilG  0.756  gusset   buckling  0.102  N   4454  M   32.6
+   BT_-BX        N     end util  1.127  utilG  0.761  gusset   buckling  0.102  N   4461  M   32.7
+   F7-F8         H     end util  1.139  utilG  0.444  gusset   buckling  0.000  N   1610  M  242.6
+   F7_-F8_       H     end util  1.152  utilG  0.453  gusset   buckling  0.000  N   1627  M  245.0
+   F8-M8         B     end util  0.689  utilG  0.602  ok       buckling  0.100  N   1850  M  115.2
+   F8_-M8_       B     end util  0.709  utilG  0.616  ok       buckling  0.103  N   1889  M  114.5
+   PL-F8         C     end util  0.662  utilG  0.534  ok       buckling  0.040  N   2610  M   66.9
+   PL_-F8_       C     end util  0.636  utilG  0.561  ok       buckling  0.041  N   2632  M   64.0
+   F1-FL1        B     end util  0.999  utilG  0.885  ok       buckling  0.192  N   3532  M  151.8
+   F1_-FL1_      B     end util  1.029  utilG  0.912  gusset   buckling  0.189  N   3472  M  157.5
+   strain-energy share of the front hoop above F8 + FH braces: 0.202
+   FH brace BT-FB: length 735.2, plan angle to X -3.46 deg, FB below FH top surface 50.0 mm
+
+FB7 arc in 6 chords, FB higher: z 690 (29 mm below the top surface) FB [144.72 107.95 690]  K 943.5 (+166.2, +21.39 %)  engine out 790.7 (+137.0, +20.96 %)  FAIL 0  gusset members 21  hot ends 27  worst utilG 0.923
+   BT-FB         B     end util  0.451  utilG  0.375  ok       buckling  0.038  N   1568  M   91.4
+   BT_-FB_       B     end util  0.453  utilG  0.375  ok       buckling  0.040  N   1542  M   90.4
+   F8-FA         H     end util  0.567  utilG  0.392  ok       buckling  0.001  N    602  M  118.5
+   F8_-FA_       H     end util  0.575  utilG  0.401  ok       buckling  0.001  N    582  M  119.8
+   FA-FA1        H     end util  0.264  utilG  0.252  ok       buckling  0.000  N    656  M   52.1
+   FA1-FA2       H     end util  0.304  utilG  0.287  ok       buckling  0.000  N    700  M   65.0
+   FA2-FB        H     end util  0.328  utilG  0.324  ok       buckling  0.000  N    669  M   72.8
+   FB-FA3        H     end util  0.559  utilG  0.511  ok       buckling  0.000  N    414  M  147.0
+   FA3-FA4       H     end util  0.467  utilG  0.419  ok       buckling  0.000  N    432  M  119.6
+   FA4-FT        H     end util  0.374  utilG  0.327  ok       buckling  0.000  N    441  M   90.0
+   FA_-FA1_      H     end util  0.273  utilG  0.261  ok       buckling  0.000  N    633  M   50.7
+   FA2_-FB_      H     end util  0.333  utilG  0.329  ok       buckling  0.000  N    667  M   72.0
+   FB_-FA3_      H     end util  0.557  utilG  0.509  ok       buckling  0.000  N    413  M  143.8
+   FA4_-FT_      H     end util  0.373  utilG  0.326  ok       buckling  0.000  N    441  M   86.6
+   FT-FT_        H     end util  0.282  utilG  0.197  ok       buckling  0.000  N    442  M   63.9
+   BT-BT_        B     end util  0.399  utilG  0.286  ok       buckling  0.000  N   3131  M   78.8
+   BT-F8         C     end util  0.445  utilG  0.415  ok       buckling  0.099  N   4025  M   32.8
+   BT_-F8_       C     end util  0.467  utilG  0.433  ok       buckling  0.092  N   4004  M   31.0
+   BT-BX         N     end util  1.054  utilG  0.727  gusset   buckling  0.102  N   4455  M   32.4
+   BT_-BX        N     end util  1.063  utilG  0.732  gusset   buckling  0.102  N   4461  M   32.4
+   F7-F8         H     end util  1.152  utilG  0.449  gusset   buckling  0.000  N   1628  M  246.3
+   F7_-F8_       H     end util  1.166  utilG  0.458  gusset   buckling  0.000  N   1645  M  248.6
+   F8-M8         B     end util  0.687  utilG  0.602  ok       buckling  0.101  N   1850  M  114.4
+   F8_-M8_       B     end util  0.701  utilG  0.609  ok       buckling  0.099  N   1819  M  113.8
+   PL-F8         C     end util  0.677  utilG  0.528  ok       buckling  0.039  N   2531  M   68.2
+   PL_-F8_       C     end util  0.652  utilG  0.556  ok       buckling  0.039  N   2554  M   65.3
+   F1-FL1        B     end util  1.011  utilG  0.897  gusset   buckling  0.198  N   3641  M  153.2
+   F1_-FL1_      B     end util  1.042  utilG  0.923  gusset   buckling  0.194  N   3580  M  159.0
+   status change F1-FL1: ok -> gusset (utilG 0.875 -> 0.897, end util 0.989 -> 1.011)
+   strain-energy share of the front hoop above F8 + FH braces: 0.192
+   FH brace BT-FB: length 743.2, plan angle to X -6.10 deg, FB below FH top surface 29.0 mm
+FB5 frame + MH braces welded: K 866.4, engine out 727.6
+FB5 frame + MH braces hinge: K 860.2, engine out 720.1
+FB5 frame + MH braces ball: K 831.9, engine out 685.7
+
+[mrq a008: 20.0 s, finished 20-Nov-2026 01:48:21]

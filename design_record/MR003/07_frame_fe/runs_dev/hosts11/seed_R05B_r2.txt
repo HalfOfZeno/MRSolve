@@ -1,0 +1,6 @@
+rear feasSeed from the reference corner: worst row 27.511 -> 0.000000 in 29 s (exit 1, 0 rows violated)
+rear seed (start 0): 208 rows, 0 violated, worst 0.00000
+       0.0000  host window damper eye
+       0.0000  transmission angle
+       0.0000  poses valid
+rear seed done: worst row 0.000000, 29 s

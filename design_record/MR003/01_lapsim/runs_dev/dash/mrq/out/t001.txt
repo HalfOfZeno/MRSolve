@@ -1,0 +1,109 @@
+C:\Users\yoges\Documents\FSAE_SimSuite\proposals\bfe\bfeBuild.m
+C:\Users\yoges\Documents\FSAE_SimSuite\structure\bfe\bfeBuild.m  % Shadowed
+[Warning: Column headers from the file were modified to make them valid MATLAB identifiers before creating variable names for the table. The original column headers are
+saved in the VariableDescriptions property.
+Set 'VariableNamingRule' to 'preserve' to use the original column headers as table variable names.] 
+Elapsed time is 25.082894 seconds.
+        pass: 1
+     message: 'frame r6.2 imported: 101 elements, 14 load cases; sizing record: 0 failing members, worst utilG 0.902, K 777 / 654 N m/deg (engine in / out)'
+     metrics: [1×1 struct]
+    warnings: {1×0 cell}
+frame r6.2 imported: 101 elements, 14 load cases; sizing record: 0 failing members, worst utilG 0.902, K 777 / 654 N m/deg (engine in / out)
+                  specId: 'MR003A'
+                   frame: 'r6.2'
+               nElements: 101
+                 tube_kg: 29.2381
+              K_NmPerDeg: 777.2344
+    K_engineOut_NmPerDeg: 653.6655
+          failingMembers: 0
+              worstUtilG: 0.9019
+             nGussetRows: 23
+                nTabRows: 28
+                                                 <strong>check</strong>                                                    <strong>value</strong>        <strong>unit</strong>      <strong>ok</strong>  
+    <strong>________________________________________________________________________________________________</strong>    <strong>__________</strong>    <strong>______</strong>    <strong>_____</strong>
+    {'node coordinates: export model against the strength result, 101 elements'                    }             0    {'mm'}    true 
+    {'export model rebuilt here against the member list file (101 rows): largest length difference'}             0    {'mm'}    true 
+    {'tube mass: frame record against the skeleton META row tube_kg (2 decimals)'                  }    -0.0019411    {'kg'}    true 
+    <strong>name</strong>     <strong>OD_mm</strong>    <strong>wall_mm</strong>    <strong>nElements</strong>    <strong>length_m</strong>    <strong>mass_kg</strong>
+    <strong>_____</strong>    <strong>_____</strong>    <strong>_______</strong>    <strong>_________</strong>    <strong>________</strong>    <strong>_______</strong>
+    {'H'}       30         2        21         4.9685     6.8617 
+    {'B'}    31.75    1.2446        29         12.944      12.12 
+    {'C'}     25.4    1.2446        37         12.078      8.955 
+    {'N'}    19.05     0.889        14         3.2683     1.3013 
+           <strong>name</strong>            <strong>OD_mm</strong>    <strong>wall_mm</strong>    <strong>nElements</strong>    <strong>length_m</strong>    <strong>mass_kg</strong>
+    <strong>___________________</strong>    <strong>_____</strong>    <strong>_______</strong>    <strong>_________</strong>    <strong>________</strong>    <strong>_______</strong>
+    {'hoop'           }     NaN       NaN         21         4.9685      6.8617
+    {'bulkhead'       }     NaN       NaN          4         1.3729      1.2855
+    {'bracing'        }     NaN       NaN          4         2.1349       1.999
+    {'impact'         }     NaN       NaN         10         6.5573      6.1397
+    {'FBHS'           }     NaN       NaN         10          4.665      3.4587
+    {'non-primary'    }     NaN       NaN         22         5.3012      3.9424
+    {'bracing-support'}     NaN       NaN         12         3.9409      2.9219
+    {'stiffness'      }     NaN       NaN          8         2.1848       1.546
+    {'strength'       }     NaN       NaN          5         1.2036     0.47925
+    {'mount'          }     NaN       NaN          5        0.92997     0.60383
+sum el mass 29.2381
+max utilG 0.9019 (F1_-FL1_, status gusset); o.worst 0.9019; max util among status ok 0.9945 (M1_-CL_); n ok 77, n gusset 24, other 0
+       <strong>Var1</strong>        <strong>Var2</strong>      <strong>Var3</strong>      <strong>Var4</strong>      <strong>Var5</strong>       <strong>Var6</strong>        <strong>Var7</strong>      <strong>Var8</strong>             <strong>Var9</strong>       
+    <strong>___________</strong>    <strong>_____</strong>    <strong>______</strong>    <strong>_______</strong>    <strong>____</strong>    <strong>__________</strong>    <strong>______</strong>    <strong>_______</strong>    <strong>__________________</strong>
+    {'PL_-PU_'}    {'N'}    2.9383    0.40099     2      {'gusset'}    2.9383    0.40099     2.4452     2.9383
+    {'PL-PU'  }    {'N'}    2.9309     0.4002     2      {'gusset'}    2.9309     0.4002     2.4442     2.9309
+    {'M8_-EA' }    {'B'}    1.9065    0.37075     2      {'gusset'}    1.9065    0.37075     1.9065     1.6153
+    {'M8-EB'  }    {'B'}     1.883    0.40567     2      {'gusset'}     1.883    0.40567     1.7629      1.883
+    {'ME_-EA' }    {'C'}    1.4434       0.42     2      {'gusset'}    1.4434       0.42     1.4434     1.2586
+    {'DLb-PB_'}    {'C'}    1.3956     0.5083     1      {'gusset'}    1.3956     0.5083    0.87959     1.3956
+    {'CL_-PB_'}    {'C'}    1.3023    0.68619     2      {'gusset'}    1.3023    0.68619     1.3023      1.238
+    {'PB-PM'  }    {'B'}    1.2968     0.7072     1      {'gusset'}    1.2968     0.7072    0.71411     1.2968
+    {'CL-PB'  }    {'C'}    1.2946    0.65424     2      {'gusset'}    1.2946    0.65424     1.2946     1.2656
+    {'ME-EB'  }    {'C'}    1.2945    0.41494     2      {'gusset'}    1.2945    0.41494     1.2945     1.2557
+    {'PB_-PM_'}    {'B'}    1.2302    0.69306     1      {'gusset'}    1.2302    0.69306    0.68337     1.2302
+    {'BT_-BX' }    {'N'}    1.2053    0.79714     1      {'gusset'}    1.2053    0.79714    0.97431     1.2053
+    {'BT-BX'  }    {'N'}    1.1958    0.79181     1      {'gusset'}    1.1958    0.79181    0.97656     1.1958
+    {'F7_-F8_'}    {'H'}    1.1437    0.45612     2      {'gusset'}    1.1437    0.45612       1.07     1.1437
+utilG == max caseTip for all: 1 ; util == max caseUtil: 1
+       <strong>tag</strong>         <strong>n</strong> 
+    <strong>__________</strong>    <strong>___</strong>
+    {'META'  }     20
+    {'PARAM' }     24
+    {'POINT' }    129
+    {'LINK'  }     44
+    {'HOOP'  }      2
+    {'MEMBER'}     81
+    {'TAB'   }     28
+    {'GUSSET'}     23
+    18
+tabs.md | MR003 frame r6.2: suspension / actuation / steering pickup tabs (19 Nov 2026) |  | 8 x 3
+tabs.md | 1. Loads |  | 14 x 6
+tabs.md | 2. Tab design basis (unchanged from r6.1) |  | 8 x 3
+tabs.md | 3. Result (left side) |  | 14 x 16
+tabs.md | 4. What failed first and how it was fixed |  | 10 x 3
+tabs.md | 5. Inside-tube check and open items | 5.1 Are the rocker pivots and damper eyes still inside tubes? No. | 8 x 4
+tabs.md | 6. Axes the exporter does not have (filled through opts.tabAxis) |  | 4 x 3
+engine_diff_mounts.md | 1. How the stand-ins were turned into parts |  | 5 x 3
+engine_diff_mounts.md | 2. Part list and mass |  | 10 x 5
+engine_diff_mounts.md | 3. Carrier plates CP-L / CP-R |  | 7 x 6
+engine_diff_mounts.md | 3. Carrier plates CP-L / CP-R |  | 30 x 10
+engine_diff_mounts.md | 3. Carrier plates CP-L / CP-R | Checks | 13 x 5
+engine_diff_mounts.md | 4. Engine bolts, spacers, and the right-side offset |  | 4 x 11
+engine_diff_mounts.md | 4. Engine bolts, spacers, and the right-side offset |  | 3 x 4
+engine_diff_mounts.md | 6. Frame tabs on the posts |  | 5 x 4
+engine_diff_mounts.md | 7. Front tabs FT-R / FT-L |  | 11 x 3
+engine_diff_mounts.md | 7. Front tabs FT-R / FT-L | Checks | 12 x 3
+engine_diff_mounts.md | 8. Clearances (minimum distances, CAD clouds of the suite, keep-out radii subtracted) |  | 4 x 7
+    {'r6.2 FINAL: fail 0, sizer tube 29.026 kg, export tubes (with boss struts) 29.238 kg, 33.26 m, gusset ends 28 (2.24 kg), total 31.478 kg, K 777.2 (engine out 653.7), worst 0.902, passes 1'}
+    {'  clearance: min engine -1.2, IE 2.1, rear 1.2; not worse than r6.1: 1 '                                                                                                                   }
+    28    42
+   392     9
+   237     6
+    {'pickup'}    {'side'}    {'kind'}    {'foot_node'}    {'host_tube'}    {'host_OD_mm'}    {'host_wall_mm'}    {'foot_type'}
+out bytes 1076651
+MRQ ERROR: Error using . (line 236)
+Unrecognized table variable name 'case'.
+Error in mrq_server (line 33)
+        mrqTxt = evalc('try, eval(mrqCode); catch mrqE, fprintf(''MRQ ERROR: %s\n'', getReport(mrqE, ''extended'', ''hyperlinks'', ''off'')); end');
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in run (line 100)
+evalin('caller', strcat(scriptStem, ';'));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[mrq t001: 49.7 s, finished 20-Nov-2026 01:23:08]

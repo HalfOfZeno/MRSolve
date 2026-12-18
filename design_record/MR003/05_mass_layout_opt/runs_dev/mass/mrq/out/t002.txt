@@ -1,0 +1,63 @@
+struct
+     1     6
+
+    {'name'}    {'kind'}    {'V_mps'}    {'ax'}    {'ay'}    {'corners'}    {'FxAtWheelCentre'}    {'staticFz'}
+
+ 1 name=Max lateral (lap sim peak, left turn) | kind=ggv | V_mps=30 | ax=0 | ay=17.643 | FxAtWheelCentre=0 | staticFz=[606.502 606.502 966.817 966.817] | 
+ 2 name=Max braking (lap sim peak) | kind=ggv | V_mps=30 | ax=-25.581 | ay=0 | FxAtWheelCentre=0 | staticFz=[606.502 606.502 966.817 966.817] | 
+ 3 name=Max traction (lap sim peak) | kind=ggv | V_mps=10 | ax=12.117 | ay=0 | FxAtWheelCentre=1 | staticFz=[606.502 606.502 966.817 966.817] | 
+ 4 name=Combined braking + lateral (friction ellipse, 45 deg) | kind=ggv | V_mps=30 | ax=-18.089 | ay=12.475 | FxAtWheelCentre=0 | staticFz=[606.502 606.502 966.817 966.817] | 
+ 5 name=Bump 3.0 g vertical (one wheel) | kind=design | V_mps=0 | ax=0 | ay=0 | FxAtWheelCentre=0 | staticFz=[606.502 606.502 966.817 966.817] | 
+ 6 name=Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) | kind=design | V_mps=0 | ax=0 | ay=0 | FxAtWheelCentre=0 | staticFz=[606.502 606.502 966.817 966.817] | 
+            bumpG: 3
+    curbVerticalG: 3
+     curbLateralG: 2
+        ggvMargin: 1
+
+     2
+
+            name: '4130 normalised'
+           E_MPa: 205000
+       yield_MPa: 435
+    density_kgm3: 7850
+
+    {'Max lateral (lap sim peak, left turn)'                              }
+    {'Max lateral (lap sim peak, right turn)'                             }
+    {'Max braking (lap sim peak)'                                         }
+    {'Max traction (lap sim peak)'                                        }
+    {'Combined braking + lateral (friction ellipse, 45 deg)'              }
+    {'Combined braking + lateral (friction ellipse, 45 deg) (right turn)' }
+    {'Bump 3.0 g vertical (one wheel) - FL'                               }
+    {'Bump 3.0 g vertical (one wheel) - FR'                               }
+    {'Bump 3.0 g vertical (one wheel) - RL'                               }
+    {'Bump 3.0 g vertical (one wheel) - RR'                               }
+    {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FL'}
+    {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FR'}
+    {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RL'}
+    {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RR'}
+
+    {'ggv'   }
+    {'ggv'   }
+    {'ggv'   }
+    {'ggv'   }
+    {'ggv'   }
+    {'ggv'   }
+    {'design'}
+    {'design'}
+    {'design'}
+    {'design'}
+    {'design'}
+    {'design'}
+    {'design'}
+    {'design'}
+
+     Sy: 305
+    SFr: 1.5000
+    SFd: 1.1500
+
+    pickups: [392×3 table]
+    chain_N: 7.5638e+03
+      cases: [1×8 struct]
+
+
+[mrq t002: 3.1 s, finished 19-Nov-2026 14:00:15]

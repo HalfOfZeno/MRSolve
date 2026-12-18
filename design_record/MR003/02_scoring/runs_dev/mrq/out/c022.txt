@@ -1,0 +1,5 @@
+patched lines 17 23 25 29
+r6 baseline, patched sizer: fail 0, tube 30.079 kg, gussets 2.48 kg (31 ends), total 32.559, K 1091.6 (was tube 30.398, 25 ends, K 1106.6)
+r6.1, patched sizer: fail 0, tube 28.364 kg, gussets 1.68 kg, total 30.044, tubes changed 0
+
+[mrq c022: 8.7 s, finished 19-Nov-2026 10:54:26]

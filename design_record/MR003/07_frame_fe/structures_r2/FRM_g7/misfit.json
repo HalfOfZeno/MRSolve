@@ -1,0 +1,170 @@
+[
+ {
+  "solid": 0,
+  "tube": "BB_L-PL_L",
+  "shift_max": 0.33,
+  "shift_min": 0.0,
+  "vol": 2618,
+  "centre": [
+   -203.9,
+   221.9,
+   186.3
+  ]
+ },
+ {
+  "solid": 1,
+  "tube": "BB_L-PL_L",
+  "shift_max": 0.32,
+  "shift_min": 0.13,
+  "vol": 2902,
+  "centre": [
+   -204.0,
+   220.7,
+   169.1
+  ]
+ },
+ {
+  "solid": 2,
+  "tube": "BB_R-PL_R",
+  "shift_max": 0.33,
+  "shift_min": 0.0,
+  "vol": 2618,
+  "centre": [
+   -203.9,
+   -221.9,
+   186.3
+  ]
+ },
+ {
+  "solid": 3,
+  "tube": "BB_R-PL_R",
+  "shift_max": 0.32,
+  "shift_min": 0.13,
+  "vol": 2902,
+  "centre": [
+   -204.0,
+   -220.7,
+   169.1
+  ]
+ },
+ {
+  "solid": 9,
+  "tube": "PU_L-RK_L",
+  "shift_max": 0.55,
+  "shift_min": 0.53,
+  "vol": 1656,
+  "centre": [
+   -187.7,
+   221.0,
+   320.6
+  ]
+ },
+ {
+  "solid": 11,
+  "tube": "PU_R-RK_R",
+  "shift_max": 0.55,
+  "shift_min": 0.53,
+  "vol": 1656,
+  "centre": [
+   -187.7,
+   -221.0,
+   320.6
+  ]
+ },
+ {
+  "solid": 36,
+  "tube": "PU_L-RK_L",
+  "shift_max": 0.77,
+  "shift_min": 0.0,
+  "vol": 18265,
+  "centre": [
+   -202.2,
+   186.1,
+   360.3
+  ]
+ },
+ {
+  "solid": 38,
+  "tube": "PU_R-RK_R",
+  "shift_max": 0.77,
+  "shift_min": 0.0,
+  "vol": 18265,
+  "centre": [
+   -202.2,
+   -186.1,
+   360.3
+  ]
+ },
+ {
+  "solid": 54,
+  "tube": "BT_L-PL_L",
+  "shift_max": 0.51,
+  "shift_min": 0.0,
+  "vol": 4674,
+  "centre": [
+   -212.3,
+   197.1,
+   182.9
+  ]
+ },
+ {
+  "solid": 55,
+  "tube": "BB_L-PL_L",
+  "shift_max": 0.54,
+  "shift_min": 0.0,
+  "vol": 654,
+  "centre": [
+   -223.4,
+   199.7,
+   181.9
+  ]
+ },
+ {
+  "solid": 57,
+  "tube": "BT_R-PL_R",
+  "shift_max": 0.51,
+  "shift_min": 0.0,
+  "vol": 4685,
+  "centre": [
+   -212.3,
+   -197.1,
+   183.0
+  ]
+ },
+ {
+  "solid": 58,
+  "tube": "BB_R-PL_R",
+  "shift_max": 0.54,
+  "shift_min": 0.0,
+  "vol": 654,
+  "centre": [
+   -223.4,
+   -199.7,
+   181.9
+  ]
+ },
+ {
+  "solid": 64,
+  "tube": "PU_L-RK_L",
+  "shift_max": 1.48,
+  "shift_min": 0.0,
+  "vol": 4090,
+  "centre": [
+   -183.8,
+   199.0,
+   330.2
+  ]
+ },
+ {
+  "solid": 67,
+  "tube": "PU_R-RK_R",
+  "shift_max": 1.48,
+  "shift_min": 0.0,
+  "vol": 4090,
+  "centre": [
+   -183.8,
+   -199.0,
+   330.2
+  ]
+ }
+]

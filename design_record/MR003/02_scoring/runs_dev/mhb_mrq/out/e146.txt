@@ -1,0 +1,10 @@
+car (d2): capped 572.537 uncapped 604.060 FSG 412.415
+lap traces: 22 laps, max |lap - scored| 0 s (27 s)
+F: MR at ride 0.888 (range 0.857-0.889 over -25..+32.7) | camber gain -0.299 deg/10 mm | bump steer RMS (|z|<=30) 0.321 deg | RC 52.1 mm at ride
+R: MR at ride 1.016 (range 0.982-1.114 over -25..+32.7) | camber gain -0.384 deg/10 mm | bump steer RMS (|z|<=30) 0.031 deg | RC 48.0 mm at ride
+steer: wheel angles at full rack 24.54 / 23.51 deg
+mass: 27 components 315.71 kg (with driver if listed); CG x 896.4 z 320.3 mm
+aero map grid: hF [-10 50] ... size ClA [16 16]
+d2data DONE
+
+[mrq e146: 31.7 s, finished 22-Nov-2026 13:32:07]

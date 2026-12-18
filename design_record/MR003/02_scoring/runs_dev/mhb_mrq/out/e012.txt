@@ -1,0 +1,127 @@
+[Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('cbr600rr_torque_unrestricted', 'C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\cbr600rr_torque_unrestricted.m', 56)" style="font-weight:bold">cbr600rr_torque_unrestricted</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\cbr600rr_torque_unrestricted.m',56,0)">line 56</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('engine_torque_restricted', 'C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\engine_torque_restricted.m', 83)" style="font-weight:bold">engine_torque_restricted</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\engine_torque_restricted.m',83,0)">line 83</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('build_vehicle', 'C:\Users\yoges\Documents\FSAE_SimSuite\car\build_vehicle.m', 87)" style="font-weight:bold">build_vehicle</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\car\build_vehicle.m',87,0)">line 87</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('loadCases', 'C:\Users\yoges\Documents\FSAE_SimSuite\structure\loadCases.m', 28)" style="font-weight:bold">loadCases</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\structure\loadCases.m',28,0)">line 28</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('mhbLight2', 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\mhbLight2.m', 10)" style="font-weight:bold">mhbLight2</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\mhbLight2.m',10,0)">line 10</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('run', 'E:\MATLAB\R2026a\toolbox\matlab\lang\run.m', 100)" style="font-weight:bold">run</a> (<a href="matlab: opentoline('E:\MATLAB\R2026a\toolbox\matlab\lang\run.m',100,0)">line 100</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('mrq_server', 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\mrq\mrq_server.m', 32)" style="font-weight:bold">mrq_server</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\mrq\mrq_server.m',32,0)">line 32</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('run', 'E:\MATLAB\R2026a\toolbox\matlab\lang\run.m', 100)" style="font-weight:bold">run</a> (<a href="matlab: opentoline('E:\MATLAB\R2026a\toolbox\matlab\lang\run.m',100,0)">line 100</a>)] 
+[Warning: ep.redline_rpm (15300) exceeds the dyno curve's max RPM (14400): the top of the operating range this simulation actually uses is a CLAMPED extrapolation, not
+measured data (this warning fires once per MATLAB session).] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('cbr600rr_torque_unrestricted', 'C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\cbr600rr_torque_unrestricted.m', 68)" style="font-weight:bold">cbr600rr_torque_unrestricted</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\cbr600rr_torque_unrestricted.m',68,0)">line 68</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('engine_torque_restricted', 'C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\engine_torque_restricted.m', 83)" style="font-weight:bold">engine_torque_restricted</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\engine_torque_restricted.m',83,0)">line 83</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('build_vehicle', 'C:\Users\yoges\Documents\FSAE_SimSuite\car\build_vehicle.m', 87)" style="font-weight:bold">build_vehicle</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\car\build_vehicle.m',87,0)">line 87</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('loadCases', 'C:\Users\yoges\Documents\FSAE_SimSuite\structure\loadCases.m', 28)" style="font-weight:bold">loadCases</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\structure\loadCases.m',28,0)">line 28</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('mhbLight2', 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\mhbLight2.m', 10)" style="font-weight:bold">mhbLight2</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\mhbLight2.m',10,0)">line 10</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('run', 'E:\MATLAB\R2026a\toolbox\matlab\lang\run.m', 100)" style="font-weight:bold">run</a> (<a href="matlab: opentoline('E:\MATLAB\R2026a\toolbox\matlab\lang\run.m',100,0)">line 100</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('mrq_server', 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\mrq\mrq_server.m', 32)" style="font-weight:bold">mrq_server</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\mrq\mrq_server.m',32,0)">line 32</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('run', 'E:\MATLAB\R2026a\toolbox\matlab\lang\run.m', 100)" style="font-weight:bold">run</a> (<a href="matlab: opentoline('E:\MATLAB\R2026a\toolbox\matlab\lang\run.m',100,0)">line 100</a>)] 
+[Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('tireValidity', 'C:\Users\yoges\Documents\FSAE_SimSuite\tires\tireValidity.m', 25)" style="font-weight:bold">tireValidity</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\tires\tireValidity.m',25,0)">line 25</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('tireForces', 'C:\Users\yoges\Documents\FSAE_SimSuite\tires\tireForces.m', 33)" style="font-weight:bold">tireForces</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\tires\tireForces.m',33,0)">line 33</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('tire_peak_forces', 'C:\Users\yoges\Documents\FSAE_SimSuite\tires\tire_peak_forces.m', 35)" style="font-weight:bold">tire_peak_forces</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\tires\tire_peak_forces.m',35,0)">line 35</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('solve_ay_limit/feasible', 'C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\solve_ay_limit.m', 97)" style="font-weight:bold">solve_ay_limit/feasible</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\solve_ay_limit.m',97,0)">line 97</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('solve_ay_limit', 'C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\solve_ay_limit.m', 74)" style="font-weight:bold">solve_ay_limit</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\solve_ay_limit.m',74,0)">line 74</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('build_ggv', 'C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\build_ggv.m', 77)" style="font-weight:bold">build_ggv</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\build_ggv.m',77,0)">line 77</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('loadCases', 'C:\Users\yoges\Documents\FSAE_SimSuite\structure\loadCases.m', 30)" style="font-weight:bold">loadCases</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\structure\loadCases.m',30,0)">line 30</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('mhbLight2', 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\mhbLight2.m', 10)" style="font-weight:bold">mhbLight2</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\mhbLight2.m',10,0)">line 10</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('run', 'E:\MATLAB\R2026a\toolbox\matlab\lang\run.m', 100)" style="font-weight:bold">run</a> (<a href="matlab: opentoline('E:\MATLAB\R2026a\toolbox\matlab\lang\run.m',100,0)">line 100</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('mrq_server', 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\mrq\mrq_server.m', 32)" style="font-weight:bold">mrq_server</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\mrq\mrq_server.m',32,0)">line 32</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('run', 'E:\MATLAB\R2026a\toolbox\matlab\lang\run.m', 100)" style="font-weight:bold">run</a> (<a href="matlab: opentoline('E:\MATLAB\R2026a\toolbox\matlab\lang\run.m',100,0)">line 100</a>)] 
+loadCases(car5) reproduces LC5: max |ay diff| 0, max corner diff 0 N
+ggv: ay at 30 m/s 17.64 m/s2 (R 51 m); v where v^2/ay = 30 m: 21.99 m/s, ay there 16.11 m/s2
+case 1: V 22.0 ax 0.00 ay 16.11 | RR corner [0 2360 2003] (was [0 2483 2393])
+case 4: V 22.0 ax -15.29 ay 11.39 | RR corner [1235 1726 1326] (was [1388 1795 1609])
+current loads, r6.3b                                       tubes 29.789 + gussets 2.00 (25 hot) = 31.789 kg | K 947.1 / 794.2 | FAIL 0 buck 0 | worst 0.923 / 0.245
+REVISED loads, r6.3b sizes                                 tubes 29.789 + gussets 1.36 (17 hot) = 31.149 kg | K 947.1 / 794.2 | FAIL 0 buck 0 | worst 0.848 / 0.245
+REVISED loads, re-sized from the class floors (r6Size2)    tubes 29.108 + gussets 2.80 (35 hot) = 31.908 kg | K 901.5 / 762.6 | FAIL 0 buck 0 | worst 0.972 / 0.242
+REVISED loads, lightest found (re-size + step-down)        tubes 29.789 + gussets 1.36 (17 hot) = 31.149 kg | K 947.1 / 794.2 | FAIL 0 buck 0 | worst 0.848 / 0.245
+  size changes against r6.3b: 
+  [1] gusset trade accepted CL-CU C->B: -0.192 kg, K +2.0, hot 25->22
+  [1] gusset trade accepted CL-PB C->B: -0.212 kg, K +13.9, hot 22->18
+  [1] gusset trade accepted DHb-PM_ C->B: -0.049 kg, K +3.1, hot 18->17
+[1] after the gusset trade                                 tubes 29.976 + gussets 1.36 (17 hot) = 31.336 kg | K 966.1 / 827.2 | FAIL 0 buck 0 | worst 0.922 / 0.245
+  [2] gusset trade accepted CL-CU C->B: -0.192 kg, K +2.0, hot 17->14
+  [2] gusset trade accepted CL-PB C->B: -0.212 kg, K +13.9, hot 14->10
+  [2] gusset trade accepted DHb-PM_ C->B: -0.049 kg, K +3.1, hot 10->9
+[2] after the gusset trade                                 tubes 29.976 + gussets 0.72 (9 hot) = 30.696 kg | K 966.1 / 827.2 | FAIL 0 buck 0 | worst 0.848 / 0.245
+time so far 63 s
+  SUBSET [1] (none)                               total 31.336 kg | K 966.1 / 827.2 | fail 0 
+  SUBSET [1] PL-F7                                total 31.378 kg | K 960.4 / 822.4 | fail 0 
+  SUBSET [1] RK-RK_                               total 31.366 kg | K 965.8 / 827.0 | fail 0 
+  SUBSET [1] PL-F7+RK-RK_                         total 31.248 kg | K 960.2 / 822.2 | fail 0 
+  SUBSET [1] F1-F1_                               total 31.481 kg | K 967.7 / 828.7 | fail 0 
+  SUBSET [1] PL-F7+F1-F1_                         total 31.363 kg | K 961.7 / 823.4 | fail 0 
+  SUBSET [1] RK-RK_+F1-F1_                        total 31.351 kg | K 967.5 / 828.5 | fail 0 
+  SUBSET [1] PL-F7+RK-RK_+F1-F1_                  total 31.233 kg | K 961.4 / 823.3 | fail 0 
+  SUBSET [1] FH X                                 total 31.465 kg | K 960.7 / 822.6 | fail 0 
+  SUBSET [1] PL-F7+FH X                           total 31.187 kg | K 955.9 / 818.6 | fail 0 
+  SUBSET [1] RK-RK_+FH X                          total 31.335 kg | K 960.5 / 822.5 | fail 0 
+  SUBSET [1] PL-F7+RK-RK_+FH X                    total 31.057 kg | K 955.7 / 818.4 | fail 0 
+  SUBSET [1] F1-F1_+FH X                          total 33.245 kg | K 1040.1 / 890.9 | fail 4 
+  SUBSET [1] PL-F7+F1-F1_+FH X                    total 32.967 kg | K 1036.8 / 888.1 | fail 4 
+  SUBSET [1] RK-RK_+F1-F1_+FH X                   total 33.115 kg | K 1040.0 / 890.8 | fail 4 
+  SUBSET [1] PL-F7+RK-RK_+F1-F1_+FH X             total 32.837 kg | K 1036.6 / 888.0 | fail 4 
+  SUBSET [1] DHa-DHb                              total 32.242 kg | K 955.4 / 802.8 | fail 0 
+  SUBSET [1] PL-F7+DHa-DHb                        total 32.284 kg | K 949.8 / 798.1 | fail 0 
+  SUBSET [1] RK-RK_+DHa-DHb                       total 32.192 kg | K 955.1 / 802.7 | fail 0 
+  SUBSET [1] PL-F7+RK-RK_+DHa-DHb                 total 32.154 kg | K 949.5 / 797.9 | fail 0 
+  SUBSET [1] F1-F1_+DHa-DHb                       total 32.967 kg | K 953.6 / 801.4 | fail 0 
+  SUBSET [1] PL-F7+F1-F1_+DHa-DHb                 total 32.109 kg | K 951.0 / 799.2 | fail 0 
+  SUBSET [1] RK-RK_+F1-F1_+DHa-DHb                total 32.837 kg | K 953.4 / 801.2 | fail 0 
+  SUBSET [1] PL-F7+RK-RK_+F1-F1_+DHa-DHb          total 32.139 kg | K 950.8 / 799.0 | fail 0 
+  SUBSET [1] FH X+DHa-DHb                         total 32.372 kg | K 950.2 / 798.3 | fail 0 
+  SUBSET [1] PL-F7+FH X+DHa-DHb                   total 32.094 kg | K 945.5 / 794.4 | fail 0 
+  SUBSET [1] RK-RK_+FH X+DHa-DHb                  total 32.242 kg | K 950.0 / 798.2 | fail 0 
+  SUBSET [1] PL-F7+RK-RK_+FH X+DHa-DHb            total 32.044 kg | K 945.3 / 794.2 | fail 0 
+  SUBSET [1] F1-F1_+FH X+DHa-DHb                  total 34.071 kg | K 1029.1 / 864.1 | fail 4 
+  SUBSET [1] PL-F7+F1-F1_+FH X+DHa-DHb            total 33.793 kg | K 1025.8 / 861.3 | fail 4 
+  SUBSET [1] RK-RK_+F1-F1_+FH X+DHa-DHb           total 33.941 kg | K 1029.0 / 864.0 | fail 4 
+  SUBSET [1] PL-F7+RK-RK_+F1-F1_+FH X+DHa-DHb     total 33.663 kg | K 1025.7 / 861.2 | fail 4 
+[1] lightest with K >= 749: [1] PL-F7+RK-RK_+FH X, 31.057 kg, K 955.7
+[1] lightest with K >= 777: [1] PL-F7+RK-RK_+FH X, 31.057 kg, K 955.7
+[1] lightest with K >= 850: [1] PL-F7+RK-RK_+FH X, 31.057 kg, K 955.7
+[1] lightest with K >= 900: [1] PL-F7+RK-RK_+FH X, 31.057 kg, K 955.7
+  SUBSET [2] (none)                               total 30.696 kg | K 966.1 / 827.2 | fail 0 
+  SUBSET [2] PL-F7                                total 30.418 kg | K 960.4 / 822.4 | fail 0 
+  SUBSET [2] RK-RK_                               total 30.566 kg | K 965.8 / 827.0 | fail 0 
+  SUBSET [2] PL-F7+RK-RK_                         total 30.288 kg | K 960.2 / 822.2 | fail 0 
+  SUBSET [2] F1-F1_                               total 31.001 kg | K 967.7 / 828.7 | fail 0 
+  SUBSET [2] PL-F7+F1-F1_                         total 30.723 kg | K 961.7 / 823.4 | fail 0 
+  SUBSET [2] RK-RK_+F1-F1_                        total 30.871 kg | K 967.5 / 828.5 | fail 0 
+  SUBSET [2] PL-F7+RK-RK_+F1-F1_                  total 30.593 kg | K 961.4 / 823.3 | fail 0 
+  SUBSET [2] FH X                                 total 30.745 kg | K 960.7 / 822.6 | fail 0 
+  SUBSET [2] PL-F7+FH X                           total 30.547 kg | K 955.9 / 818.6 | fail 0 
+  SUBSET [2] RK-RK_+FH X                          total 30.775 kg | K 960.5 / 822.5 | fail 0 
+  SUBSET [2] PL-F7+RK-RK_+FH X                    total 30.577 kg | K 955.7 / 818.4 | fail 0 
+  SUBSET [2] F1-F1_+FH X                          total 32.766 kg | K 1034.1 / 885.7 | fail 4 
+  SUBSET [2] PL-F7+F1-F1_+FH X                    total 32.489 kg | K 1030.0 / 882.2 | fail 4 
+  SUBSET [2] RK-RK_+F1-F1_+FH X                   total 32.636 kg | K 1034.0 / 885.6 | fail 4 
+  SUBSET [2] PL-F7+RK-RK_+F1-F1_+FH X             total 32.359 kg | K 1029.9 / 882.1 | fail 4 
+  SUBSET [2] DHa-DHb                              total 31.442 kg | K 955.4 / 802.8 | fail 0 
+  SUBSET [2] PL-F7+DHa-DHb                        total 31.164 kg | K 949.8 / 798.1 | fail 0 
+  SUBSET [2] RK-RK_+DHa-DHb                       total 31.312 kg | K 955.1 / 802.7 | fail 0 
+  SUBSET [2] PL-F7+RK-RK_+DHa-DHb                 total 31.034 kg | K 949.5 / 797.9 | fail 0 
+  SUBSET [2] F1-F1_+DHa-DHb                       total 31.927 kg | K 953.6 / 801.4 | fail 0 
+  SUBSET [2] PL-F7+F1-F1_+DHa-DHb                 total 31.469 kg | K 951.0 / 799.2 | fail 0 
+  SUBSET [2] RK-RK_+F1-F1_+DHa-DHb                total 31.797 kg | K 953.4 / 801.2 | fail 0 
+  SUBSET [2] PL-F7+RK-RK_+F1-F1_+DHa-DHb          total 31.339 kg | K 950.8 / 799.0 | fail 0 
+  SUBSET [2] FH X+DHa-DHb                         total 31.412 kg | K 950.2 / 798.3 | fail 0 
+  SUBSET [2] PL-F7+FH X+DHa-DHb                   total 31.294 kg | K 945.5 / 794.4 | fail 0 
+  SUBSET [2] RK-RK_+FH X+DHa-DHb                  total 31.442 kg | K 950.0 / 798.2 | fail 0 
+  SUBSET [2] PL-F7+RK-RK_+FH X+DHa-DHb            total 31.324 kg | K 945.3 / 794.2 | fail 0 
+  SUBSET [2] F1-F1_+FH X+DHa-DHb                  total 33.513 kg | K 1023.2 / 859.0 | fail 4 
+  SUBSET [2] PL-F7+F1-F1_+FH X+DHa-DHb            total 33.235 kg | K 1019.1 / 855.6 | fail 4 
+  SUBSET [2] RK-RK_+F1-F1_+FH X+DHa-DHb           total 33.383 kg | K 1023.0 / 858.9 | fail 4 
+  SUBSET [2] PL-F7+RK-RK_+F1-F1_+FH X+DHa-DHb     total 33.105 kg | K 1018.9 / 855.5 | fail 4 
+[2] lightest with K >= 749: [2] PL-F7+RK-RK_, 30.288 kg, K 960.2
+[2] lightest with K >= 777: [2] PL-F7+RK-RK_, 30.288 kg, K 960.2
+[2] lightest with K >= 850: [2] PL-F7+RK-RK_, 30.288 kg, K 960.2
+[2] lightest with K >= 900: [2] PL-F7+RK-RK_, 30.288 kg, K 960.2
+time 154 s
+180 MPa everywhere, r6.3b re-sized by r6Size2 (current loads) tubes 33.674 + gussets 5.12 (64 hot) = 38.794 kg | K 1055.8 / 895.6 | FAIL 2 buck 0 | worst 1.145 / 0.124
+180 MPa everywhere, r6.3b re-sized by r6Size2 (REVISED loads) tubes 32.137 + gussets 4.32 (54 hot) = 36.457 kg | K 1031.7 / 879.2 | FAIL 2 buck 0 | worst 1.102 / 0.122
+total time 165 s
+
+[mrq e012: 166.0 s, finished 20-Nov-2026 10:42:09]

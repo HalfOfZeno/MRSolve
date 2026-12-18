@@ -1,0 +1,28 @@
+# Ohlins TTX25 MkII FSAE, delivered valving C12/R12 (Project file "_TTX25 MkII Dyno N vs mmps.pdf", page 2). Digitised BY EYE from the plot (+-15 % [S, digitised]).
+# LS sweep: low-speed clicks from fully closed (C = R), high speed at 4.3 turns from fully open. HS sweep: LS at 0 clicks, HS turns from fully open (0 = open).
+# Force in N, magnitude; 'pos' = upper branch, 'neg' = lower branch of the plot (the PDF does not label which branch is compression).
+sweep,setting,branch,F25,F50,F100,F150,F200,F250
+LS,0,pos,370,460,560,615,660,690
+LS,2,pos,150,300,460,560,615,660
+LS,4,pos,60,190,370,500,570,630
+LS,6,pos,40,100,260,390,490,570
+LS,10,pos,25,50,130,230,330,440
+LS,15,pos,15,35,80,140,210,300
+LS,25,pos,10,25,50,80,110,140
+LS,0,neg,310,380,470,530,580,610
+LS,2,neg,100,240,380,460,520,570
+LS,4,neg,50,140,280,380,460,510
+LS,6,neg,30,80,190,300,390,460
+LS,10,neg,20,40,100,170,250,330
+LS,15,neg,12,25,60,100,150,190
+LS,25,neg,8,15,35,55,75,100
+HS,4.3,pos,370,460,560,615,660,690
+HS,3,pos,340,390,440,480,520,550
+HS,2,pos,250,280,310,340,370,400
+HS,1,pos,140,160,190,205,220,240
+HS,0,pos,50,60,70,80,90,100
+HS,4.3,neg,310,380,470,530,580,610
+HS,3,neg,280,310,340,370,390,410
+HS,2,neg,190,210,230,250,265,280
+HS,1,neg,110,125,140,150,160,170
+HS,0,neg,40,50,60,70,75,80

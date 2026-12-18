@@ -1,0 +1,25 @@
+front feasSeed from the reference corner: worst row 2.315 -> 0.082372 in 163 s (exit 2, 12 rows violated)
+  scaled search from the reference corner: worst row 2.315 -> 2.801234 in 107 s (exit -2, 13 rows violated)
+  scaled search from the feasSeed result: worst row 0.082 -> 2.798790 in 34 s (exit -2, 14 rows violated)
+  start 1 (+-15 %): worst row 84.143 -> 27.331361 in 100 s (exit -2, 16 rows violated)
+  start 2 (+-15 %): worst row 65.917 -> 5.250438 in 78 s (exit -2, 18 rows violated)
+  start 3 (+-15 %): worst row 1000.000 -> 1000.000000 in 2 s (exit 1, 21 rows violated)
+  start 4 (+-15 %): worst row 36.262 -> 3.129295 in 152 s (exit -2, 17 rows violated)
+  start 5 (+-30 %): worst row 74.533 -> 3.739333 in 263 s (exit -2, 18 rows violated)
+  start 6 (+-30 %): worst row 166.060 -> 17.607715 in 224 s (exit -2, 21 rows violated)
+  start 7 (+-30 %): worst row 191.069 -> 3.084199 in 186 s (exit -2, 15 rows violated)
+  start 8 (+-30 %): worst row 296.011 -> 9.971833 in 172 s (exit -2, 18 rows violated)
+front seed (start 0): 178 rows, 12 violated, worst 0.08237
+       0.0824  rocker planar
+       0.0824  (a) axle to tube BX-PU
+       0.0824  damper rod-end misalignment
+       0.0824  motion ratio >= lo
+       0.0824  transmission angle
+       0.0824  host window pivot (rule B)
+       0.0824  host window damper eye
+       0.0824  (b) eye to tube BX-PU
+       0.0824  lever cap (damper)
+       0.0824  bearing span <= 60
+       0.0824  ride length
+       0.0728  progression >= 1
+front seed done: worst row 0.082372, 1481 s

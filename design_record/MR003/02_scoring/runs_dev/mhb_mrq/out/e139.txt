@@ -1,0 +1,6 @@
+wheelRateFront_Npmm: (d2) 53.19 -> (d2b) 51.80
+wheelRateRear_Npmm: (d2) 41.05 -> (d2b) 45.23
+(d2) [572.537 604.06 412.415] | (d2b) [572.525 605.045 413.19] | delta [-0.012 0.985 0.775] (capped / uncapped / FSG) | times d2b [3.878 4.766 69.117 66.841] (52 s)
+d2b DONE
+
+[mrq e139: 53.8 s, finished 22-Nov-2026 14:33:32]

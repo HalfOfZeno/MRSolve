@@ -1,0 +1,85 @@
+rule,requirement (paraphrased),MR003 r6.3e value,margin,status,note / action
+T 2.2.1,Static ground clearance >= 30 mm (frame),lowest tube underside z 52.8 (DLa-DHa) at design ride height,+22.8,PASS,frame only; floor / undertray: aero (concept)
+T 2.5.1,">= 50 mm usable travel, >= 25 mm jounce",RR5 50.86 mm; F05C with packers at 25 mm wheel travel (corner solves),-,PASS,from the issued corner solves
+T 2.5.2,Suspension mounting points visible,CAD / covers,-,OPEN,inspection item
+T 2.6.1-2.6.4,"Wheel retention, lug bolts, 5 mm radial to rim",uprights / hubs not designed,-,OPEN,uprights r1 placeholder
+T 2.8.3,Positive steering stops on the rack,NARRco rack (vendor) not measured,-,OPEN,rack measurement
+T 2.8.6,Wheel <= 250 mm behind the FH rear surface,adopted X 290: 80.7 mm; with the 30 mm hub spacer: 108.8 mm,+141 min,PASS,r3b: wheel X 290 adopted; spacer for small drivers
+T 2.8.8,Wheel top not above the FH top surface,X 290: top z 708.4; with spacer 698.1 (vs 719.0),+10.6 / +20.9,PASS,D220 outer; tilt from MR003_steering_wheel_r1 (top toward the driver)
+T 2.8.9,Rack attached to primary structure; stationary parts inside the rollover envelope,"rack clamps on RS-RK stubs 25.4x1.245, PU-RK, PL-PU 25.4x1.245 (FBHS class 1.2/91/6695: A 94.5, I 6909) ending at PL","A +3.8 %, I +3.2 %",PASS-C,declared front-bulkhead-support members (T 1.1.12): confirm the reading with an FS rules question
+T 2.9.1/2.9.2,Wheelbase >= 1525; track ratio >= 75 %,1550; 96.8 %,+25 mm,PASS,
+T 2.1.3/2.1.4,Keep-outs ahead/behind tyres,FW r4 true static >= 80 (>= 75); IE H2 tail 28.4 mm (on r6.3d),-,PASS-C,aero / IE are concept-level; H2 re-check on r6.3e open (IE stream)
+T 3.1.1,"Two braced hoops, bulkhead + support + IA, SIS",all present as tubes; IA / AIP parts not in the data,-,PASS-C,IA / AIP: T 3.17 rows
+T 3.2.1 (hoops),Hoops + harness bar 2.0 / 173 / 11320,"30 x 2.0: A 175.9, I 17329","wall 0.0 %, A +1.7 %",PASS-C,ZERO wall margin: any negative wall tolerance fails; measure every length
+T 3.2.1 (impact class),"Bulkhead, bracing, SIS, harness attach 1.2 / 119 / 8509","31.75 x 1.245: A 119.31, I 13902 on 18 primary members",A +0.26 %,PASS-C,"HIGH RISK: area < 119 below wall 1.242 mm; or buy 31.75 x 1.5 (+19 % A, ~+1.8 kg)"
+T 3.2.1 (support class),FBHS / MH bracing supports 1.2 / 91 / 6695,"25.4 x 1.245: A 94.5, I 6909",I +3.2 %,PASS-C,I < 6695 below wall 1.200 mm
+T 3.2.2,"Unalloyed carbon steel C <= 0.3 %, Mn <= 1.7 %, other <= 0.6 %",mill certificates not in the data,-,OPEN,HIGH RISK: 0.049 in wall often stocked as 4130 -> T 3.4 alternative-material route
+T 3.2.3,Holes in primary members in the SES,"hole schedule not in the data (harness, firewall, inspection)",-,OPEN,SES
+T 3.2.4,SES steel properties 305 / 365 non-welded; 180 / 300 welded,frame FE on 305 /1.5 /1.15 with gusset credit; 21 members exceed 1.0 if the 180 basis is applied everywhere,-,OPEN,weld basis 305 assumed; T 3.2.4 180 MPa open
+T 3.2.5,Wall < 1.2 or I < 6695 = non-structural,"9 members 19.05 x 0.889 (BX braces, HX truss, F1-F1, PL-F7): none in a rule position",-,PASS,
+T 3.2.6,Bent / multi-tube primary member supported,"BB-PL-F1 kinked 16 deg at PL, supports BT-PL / PL-F8 (<= 30 deg); lower SIS one uncut tube F1-M1",-,PASS-C,build the lower SIS as one 1079 mm tube per side
+T 3.7.1-3.7.5,"SES + SE3D submitted, approved SES at inspection","FS SES (competition website) not yet filled; SE3D = SolidWorks frame r6.3e (being built) + intake, fuel tank, filler neck (CV)",-,OPEN,evidence table in this pack; A 5.7 SESA is monocoque-only
+T 3.8.1,Hoops integrated by node-to-node triangulation,"side-view primary frame rank 19, 0 mechanisms (r2 audit; r6.3e adds members only)",-,PASS,
+T 3.8.2,Bend CLR >= 3 x OD (90 mm),FH R150/R150; MH R100/R150/R150/R100,+10 mm min,PASS,bend section sample at inspection
+T 3.8.3,No primary structure > 30 mm below hoop ends,hoop feet z 82.7 = lowest primary level in the hoop planes,-,PASS,
+T 3.8.5,Mounting plates on hoops >= 2 mm steel,pickup tabs 3 mm; shoulder tabs 3 mm 4130; HR tabs 3 mm,+1 mm,PASS,make the five FH gussets 2.0 mm (+0.05 kg) to avoid a debate
+T 3.8.6,4.5 mm inspection hole per hoop,not in the data,-,OPEN,add to the hoop drawings
+T 3.8.7,Items outside the envelope on the MH / braces need bracing,"RW on S1 necks on PM (not on the MH or braces); harness bar, HR tube inside",-,PASS,keep wing loads off the MH braces
+T 3.9.1-3.9.4,MH one piece; < 10 deg; braced bends,one polyline 2702.8 mm; 0.0 deg; planar,10 deg,PASS,
+T 3.10.1-3.10.3,"FH closed, <= 20 deg","one tube, 0.0 deg",20 deg,PASS,
+T 3.11.1-3.11.2,"MH braces each side, opposite side of the top",MB-CT rearward,-,PASS,
+T 3.11.3 (height),Braces attach <= 160 below the MH top,142.7 mm,+17.3,PASS,
+T 3.11.3 (angle),Included angle >= 30 deg,30.50 deg true (31.45 side view),+0.50 deg,PASS-C,MARGINAL: CT built 3.4 mm forward fails; move CT_L/R 10 mm rearward (-> 31.96 deg) or jig CT to +0/-1
+T 3.11.4-3.11.5,Braces straight; foot triangulated to M8 / M1,"CT-M8, CT-CU-M1 with M8-CU",-,PASS,
+T 3.12.1,"FH braced forward, 2 straight tubes >= 100 apart at the hoop","BT-FB each side, 216 mm apart at the hoop",+116,PASS,
+T 3.12.2,FH brace <= 50 mm below the FH top,"FB on the R150 bend (0.0 mm off the centreline): centreline 29.1, lower edge 44.4 below the top surface",+5.6 (edge),PASS,r6.2 FAIL closed (FB moved onto the bend in r6.3)
+T 3.12.4,Extra braces if FH leans back > 10 deg,0 deg,-,PASS,
+T 3.14.1,Bulkhead support: upper / lower / diagonal per side,"BT-F8 (0 mm from top / USIS node), BB-PL-F1, BT-PL + PL-F8",50 / 50,PASS,
+T 3.15.1 (layout),"SIS: upper hoop-to-hoop, lower base-to-base, diagonal",F8-M8; F1-M1 (one tube); F8-M1,-,PASS,
+T 3.15.1 (height),Upper SIS completely 240-320 above the lowest inside point,floor on top of the lower tubes: 271.6-303.3; at tube centre: 287.4-319.2; under-slung: 303.3-335.1,+16.7 / +0.8 / -15.1,PASS-C,PASS only if the floor closeout sits on top of (or at the centre of) the lower SIS tubes; an under-slung closeout FAILS by 15.1 mm
+T 3.15.2 / CV 1.3.2,Intake < 350 mm needs a rear impact structure,lowest intake part z 526,+176,PASS,
+T 3.16.1-3.16.5,Bolted primary joints 30 kN; 1 x M10 8.8 on axis for bracing,"removable MH braces: double-lug, one M10 10.9 per end, worst check 0.97 at 30 kN (r6.3 design)",+3 %,PASS-C,tight: include in the SES; backing plates n/a (lug joint)
+T 3.17.2,"IA 100x200x200 ahead of the bulkhead, <= 350 above ground",bulkhead face spans z 158.1-508.1,+91.9,PASS-C,standard IA part not in the data
+T 3.17.3/3.17.7,AIP 1.5 mm steel welded; standard IA without diagonal only if bulkhead <= 400 x 350,399.95 x 350.00,0.05 / 0.00 mm,PASS-C,ZERO margin: jig the bulkhead 349 +0/-1 (skeleton META) or add the diagonal / AIP test
+T 3.19.4,FW mount failure <= 25 kN (standard IA),F1 arms (aero concept),-,OPEN,aero stream
+T 3.20.1,"Pedals, MCs behind the bulkhead rear plane and 25 mm behind the AIP",pedal box is a CONCEPT placeholder,-,OPEN,pedal box concept
+T 4.1.1,Cockpit opening template passes to below the USIS,"inner USIS 357.6 wide at the FH, 576.6 at the MH; length 1043 between hoops",+3.8 / side,PASS-C,indicative: Figure 11 dimensions from the 2026 figure (no 2027 change listed); wheel removed
+T 4.2.1,Internal cross-section template to 100 mm behind the rearmost pedal (x -99.7),"FH inner +-179.7; stop plane +-178.3 (BT-F8), +-182.7 (PL-F8); column at z 586 leaves 475 mm below it",+3.3 / side,PASS-C,indicative; adjustable pedals at the most forward position; rack and U2/U3 are ahead of the stop plane
+T 4.2.3,Feet and legs inside the primary structure (side + front view),side: 282 mm below the BT-FB silhouette ahead of the FH (95M); front: leg outer |Y| ~156 vs 178.8 inner,+282 / +23,PASS-C,feet at |Y| 100 assumed (pedal box concept)
+T 4.3.1 (Percy),Helmet >= 50 mm from FH-MH top line and MH top - brace foot line,Percy placed 25 mm from the rearmost adjustable-HR pad position PA (face X 1116): 65.2 / 253.9,+15.2,PASS,r3b: PA is the rearmost HR position
+T 4.3.1 (team drivers),"Same, for all team drivers",95M ANSUR 88.9 / 258.5; tallest 1930 mm 68.7 / 238.9; 5F 94.7 / 403.3,+18.7 (tallest),PASS-C,model drivers; check each real driver in the seat buck
+T 4.3.2-4.3.4,"Percy template, 915 mm hip to pedal, 25 mm from HR",links 490.0 / 280.0; hip to pedal face 921.35,+6.35,PASS-C,pedals at their frontmost position must keep >= 915
+T 4.4.1,Shoulder guard under neck-height side members,none alongside the neck (MH braces run rearward),-,PASS,
+T 4.5.2,Bolted harness brackets 2 x M8 8.8,tabs welded; harness eye bolts 7/16-20 gr 8 double shear (shoulder),-,PASS-C,applies to bolted brackets only
+T 4.5.3 (shoulder),Shoulder attachments support 13 kN,"r3b tabs (holes Z 673): lug a/c 10.0 / 10.0 (req 9.9 / 6.1, EN 1993-1-8); bearing 192 MPa; weld 3 mm fillet 2 x 30 mm per plate 152 MPa (worst strap angle +10) vs 180; bar torsion 162 N m -> 70 MPa; bar local collapse 18.3 kN",weld +15 %,PASS,4130 Sy 460 assumed: confirm with the cert
+T 4.5.3/4.5.4 (lap + anti-sub),"13 kN lap, 6.5 kN anti-sub; 19.5 kN if < 100 mm apart","tabs 30 mm apart -> 19.5 kN on the plain 31.75x1.245 lower SIS at FL1: local collapse 13.5 kN (fixed) / 6.8 kN (T 4.5.5 fixture, simply supported); elastic 2.7 GPa",-31 %,FAIL,"FIX: 2 mm 4130 full-wrap sleeve 250 mm at FL1 (+0.42 kg/side): 246 MPa elastic (fixed), 40 kN collapse. STEP in this pack"
+T 4.5.5,Tabs < 1.6 mm steel need a physical test,tabs 3 mm 4130,+1.4 mm,PASS,calculation route (SES)
+T 4.6.1,Seat lowest point not below the upper face of the lower SIS,12.8 mm for seat shell + padding,+12.8,PASS-C,foam seat must keep its lowest point above z 98.6
+T 4.6.2,Touchable surfaces < 60 C (8 mm insulation / 25 mm gap / 0.4 mm shield),engine cam cover 40.4 mm from the Percy back line,-,OPEN,seat + firewall + insulation must fit in 40 mm
+T 4.7.1-4.7.4,"Floor closeout bulkhead -> firewall, non-brittle, gaps <= 3",BA1 floor (Nomex sandwich) is the aero floor,-,OPEN,"define the closeout (see T 3.15.1 condition); Nomex sandwich ""non-brittle"" needs a ruling"
+T 4.8.1-4.8.6,Firewall to fuel / oil / LV battery covering the tallest driver,firewall reference r1 exists (X 790-1225),-,OPEN,coverage vs the tallest driver to check in CAD
+T 4.9.1,Controls operable inside the SIS outer planes,hands on the wheel |Y| <= 110; other controls not in the data,-,PASS-C,
+T 4.10.1,Visibility 100 deg each side; forward,95M eye looks 11.9 deg down over the FH top; nothing above the USIS beside the head,-,PASS-C,"cockpit surround (bodywork, concept) must stay below the eye line"
+T 4.11.1,Egress < 5 s with the wheel connected,"knee-to-rim at X 290: 95M 43, tallest 51; 5F with spacer 30 mm",-,OPEN,physical test (seat buck sheet); remove the hub spacer for big drivers
+T 5.1.3,Upright (<= 30 deg) vs reclined,Percy torso 29.01 deg -> upright,0.99 deg,PASS-C,"seat back must be built <= 29 deg, else the lap window becomes 60-80 deg"
+T 5.2.1-5.2.2,"Harness SFI 16.1/16.5/16.6 or FIA 8853/2016, labels",purchase item,-,OPEN,
+T 5.3.1,Belts on primary structure meeting T 3.2,shoulder: 30x2 bar (hoop class); lap/anti-sub: lower SIS 31.75x1.245 (harness class),-,PASS,
+T 5.3.2,Attachment points on the driver side of the firewall,shoulder holes 40 mm ahead of FIREWALL_UPPER_MH; lap tabs clear of FIREWALL_POCKET_FL1 (13 mm),-,PASS,systems r3
+T 5.3.3,Approved SES; belts not over the seat sides; seat holes grommeted,seat not designed (foam),-,OPEN,
+T 5.4.3,Lap belt pivots freely (shouldered / eye bolt),tab bolts modelled; bolt type not specified,-,OPEN,specify shoulder bolts
+T 5.4.4,Lap belt 45-65 deg (upright),"hip-centre convention, lap on the forward tab (792.5, +-241.4): Percy/95M 51.9, tallest 52.8, 5F 49.9 (seat +80 / -60)",+4.9 min,PASS-C,belt-segment reading gives 39-42 deg: get the measurement convention confirmed; lap on the FORWARD tab
+T 5.5.1-5.5.2,"Shoulder harness behind the driver on primary structure, straight bar",M3-M3 30x2 straight between the MH legs,-,PASS,
+T 5.5.3,Bar strength in the SES tab,section meets Table 2; SES tab to fill,-,OPEN,SES
+T 5.5.4,Shoulder mounts 180-230 apart,205 mm,+25 / -25,PASS,
+T 5.5.5,Shoulder belt +10 / -20 deg,r3b holes Z 673: Percy +8.0 (centre) / -16.9 (tangent); 95M -13.0; tallest -18.1; 5F -1.6 (seat +80),+1.9 (tallest),PASS-C,5F keeps the +80 mm foam seat raise; the tallest driver is 1.9 deg from -20
+T 5.6.1,"Anti-sub option 2: at / near the lap anchors, driver sits on the belts","aft tab (806.6, +-267.9), 30 mm from the lap tab",-,PASS,then T 4.5.4 19.5 kN applies (row above)
+T 5.7.1-5.7.2,"HR 150x150, 40 mm SFI 45.2 / FIA list 17 pad, <= 25 mm from each helmet, contact >= 50 from edges","r3b fore-aft adjustable HR: pad 180 x 200 x 40; PA (face X 1116, centre Z 909): 95M 20.4, tallest 10.5 mm; PB (X 990, Z 819): 5F 19.8 mm; contact 85.6-114.4 mm from the edges",+4.6 min,PASS,index pins; set per driver (seat-buck sheet)
+T 5.7.3,HR + mount withstand 890 N rearward anywhere,"r3b rails 25.4x1.245 4130 on the MH legs at Z 870: worst 132 MPa (PA, low, pad corner); M6 8.8 index pins 20 MPa",U 0.43 (305) / 0.73 (180),PASS,"clear of firewall 26.5 mm, belts 35 mm, MH 44 mm"
+T 5.8.1,12 mm padding where the helmet can touch,inspection / purchase,-,OPEN,
+T 5.9.1-5.9.2,Shield moving steering parts between the FH and 100 mm behind the pedals,column + U-joint U1 (x -41.8) lie in that zone; rack / rockers ahead of it,-,OPEN,add a removable column / U-joint cover
+T 6.1.2,Two hydraulic circuits,dual Tilton 78 MCs 0.70 / 15/16 in,-,PASS,
+T 6.1.10,Pedal + mount 2 kN; mounted to primary structure,pedal box concept,-,OPEN,pedal box concept
+T 7.3.1,Sump above the MH low point -> lowest triangulated member line,DLa-DLb triangulated by DLa-DHb (r6.3e): line z 59.9 at the box rear; engine box z 78.0,+10.3 (box proxy),PASS-C,check with the real sump surface
+T 7.3.2-7.3.3,"Chain scatter shield 2 mm steel / 3 mm 6061-T6, 3 x chain width, M6 8.8",native recipe MR003_DT_chain_guard_r1 exists; not checked here,-,OPEN,
+T 10.1.5,Chassis fasteners not below the envelope,lowest pickup bolt 4.7 mm above (pickups unchanged since r6.2),+4.7,PASS-C,marginal
+T 13.2,Jacking points / push bar,not in the data,-,OPEN,

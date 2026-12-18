@@ -1,0 +1,33 @@
+members 77 hoops 2
+    {'M3_L-M3_R'}    {'M3_L'}    {'M3_R'}    {[     2]}    {[1]}
+    {'BB_L-BT_L'}    {'BB_L'}    {'BT_L'}    {[1.2450]}    {[1]}
+    {'BB_R-BT_R'}    {'BB_R'}    {'BT_R'}    {[1.2450]}    {[1]}
+
+    {'Front Hoop'}    {'F1_L:0;FH_CORNER_L:150;FH_CORNER_R:150;F1_R:0'                              }
+    {'Main Hoop' }    {'M1_L:0;MH_TAPER_L:100;MH_CORNER_L:150;MH_CORNER_R:150;MH_TAPER_R:100;M1_R:0'}
+
+classes: FBHS,bracing,bracing-support,bulkhead,engine,hoop,impact,mount,non-primary,plate,stiffness,strength
+--- min tube-member margin per capsule (mm, after 15+3.2 / 15+4.0) ---
+INT plenum hull (6.0 L net; runners 200-230)       22.1  CT-CU        cls=bracing-support tube=C (n members nearest to it: 8)
+EXH R2a tail (M1-M8-CU bay)                         6.9  M8_-CU_      cls=bracing-support tube=C (n members nearest to it: 15)
+EXH primary 1 (345 mm)                            118.9  F8-M8        cls=impact tube=B (n members nearest to it: 29)
+INT runner 1 (max 230 mm)                          52.1  M3-M3_       cls=hoop tube=H (n members nearest to it: 2)
+INT filter F1 behind the main hoop (right)         46.7  MB_-CT_      cls=bracing tube=B (n members nearest to it: 4)
+EXH R2 muffler 125x300                              2.1  PM_-PT_      cls=non-primary tube=B (n members nearest to it: 4)
+EXH collector R2a (to slip joint)                 426.3  PB-DLa       cls=non-primary tube=B (n members nearest to it: 1)
+EXH primary 4 (345 mm)                            244.3  FL1_-FL2_    cls=impact tube=B (n members nearest to it: 17)
+INT duct spigot to remote filter (runner 230)     272.9  MB-MT        cls=hoop tube=H (n members nearest to it: 1)
+EXH primary 3 (345 mm)                            946.3  F7_-HX       cls=strength tube=N (n members nearest to it: 11)
+EXH primary 2 (345 mm)                           1485.9  BT-BX        cls=stiffness tube=N (n members nearest to it: 2)
+overall tube min 2.1 ; Rc.ieMinMargin -33.4
+all-class min -33.4
+EXH R2 muffler 125x300: rearmost X 2003.0 (axis 1940.0 + r 63.0) highest Z 543.0
+EXH R2 outlet: rearmost X 2021.0 (axis 1995.0 + r 26.0) highest Z 508.0
+EXH R2a tail (M1-M8-CU bay): rearmost X 1666.0 (axis 1640.0 + r 26.0) highest Z 506.0
+outlet: behind rear axle 471.0 vs 450 -> margin -21.0 ; height 508.0 vs 600 -> margin 92.0
+leg [1721.75 -293.875 348.797] -> [1490 -515.056 364.76]
+dz -30 : axis-axis dist 134.81 ; surface gap 62.31 (r63 + leg 9.5)
+dz +0 : axis-axis dist 126.46 ; surface gap 53.96 (r63 + leg 9.5)
+dz +30 : axis-axis dist 116.13 ; surface gap 43.63 (r63 + leg 9.5)
+
+[mrq k004: 54.6 s, finished 19-Nov-2026 11:10:56]

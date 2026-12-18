@@ -1,0 +1,6 @@
+front feasSeed from the reference corner: worst row 26.553 -> 0.000000 in 34 s (exit 1, 0 rows violated)
+front seed (start 0): 152 rows, 0 violated, worst 0.00000
+       0.0000  bearing span <= 60
+       0.0000  (a) axle to tube BX-PU
+       0.0000  transmission angle
+front seed done: worst row 0.000000, 34 s

@@ -1,0 +1,42 @@
+pr_setup: 26 tubes (incl. 4 FUFAI plate pseudo-tubes), 40 keep-out clouds, 2 boxes; keepOutClearance 17; footwell rows 41
+
+F05C seed job, min transmission 60 deg, out-of-plane limit 8 deg, pullrod 0
+
+F05C START (hand / previous point): 9 of 178 rows violated (worst 0.003661: bearing span <= 60)
+   bearing span <= 60                                 +0.0037
+   transmission angle                                 +0.0037
+   host window pivot (rule B)                         +0.0037
+   host window damper eye                             +0.0037
+   progression >= 1                                   +0.0037
+   damper rod-end misalignment                        +0.0037
+   ride length                                        +0.0037
+   rocker planar                                      +0.0037
+   lever cap (damper)                                 +0.0037
+  MR 0.896 | progression 0.996 | levers rod 47.8 / damper 100.0 mm (ratio 2.09) | min transmission 59.6 deg (tangent 30.4) | out of plane rod 3.1 / damper 8.0 deg
+  pivot load ratio 1.39 (ride 1.32) | rod +2.30 / damper 1.12 x wheel load | usable travel 51.8
+  footwell / keep-out clouds + boxes row -1.00 (negative = clear by that much beyond the 25 mm margin)
+  FUFAI plate rows: worst -8.64 ((c) rocker body to tube FUFAI plate +)
+  rod point 57.3 mm from the lower ball joint; leg bending (scaled from the CAD agent's F04G 235 N m) 229 N m -> 333 MPa on 25.4 x 1.651 | 4130 Fty 517: 0.97 at 1.5, 0.74 at 1.15 | welded floor 180 (FS T 3.2.4): 1.85 unfactored
+  points: rod outer [-70.8668 529.98 192.374] | p1 [-217.307 206.183 372.719] | p2 [-250.862 198.282 323.606] | rocker rod pt [-265.895 228.913 372.588] | rocker damper pt [-333.293 217.685 376.797] | damper eye [-385.888 48.9498 413.703]
+
+seed: worst row 0.00197 (start 0) in 626 s -> false feasible
+
+F05C SEED: 10 of 178 rows violated (worst 0.00197: bearing span <= 60)
+   bearing span <= 60                                 +0.0020
+   transmission angle                                 +0.0020
+   host window damper eye                             +0.0020
+   host window pivot (rule B)                         +0.0020
+   progression >= 1                                   +0.0020
+   motion ratio >= lo                                 +0.0020
+   damper rod-end misalignment                        +0.0020
+   ride length                                        +0.0020
+   rocker planar                                      +0.0020
+   lever cap (damper)                                 +0.0020
+  MR 0.888 | progression 0.998 | levers rod 48.3 / damper 100.0 mm (ratio 2.07) | min transmission 59.8 deg (tangent 30.2) | out of plane rod 3.1 / damper 8.0 deg
+  pivot load ratio 1.39 (ride 1.31) | rod +2.30 / damper 1.13 x wheel load | usable travel 52.0
+  footwell / keep-out clouds + boxes row -1.00 (negative = clear by that much beyond the 25 mm margin)
+  FUFAI plate rows: worst -8.64 ((c) rocker body to tube FUFAI plate +)
+  rod point 57.3 mm from the lower ball joint; leg bending (scaled from the CAD agent's F04G 235 N m) 229 N m -> 333 MPa on 25.4 x 1.651 | 4130 Fty 517: 0.97 at 1.5, 0.74 at 1.15 | welded floor 180 (FS T 3.2.4): 1.85 unfactored
+  points: rod outer [-70.8329 529.947 192.352] | p1 [-217.228 206.084 372.634] | p2 [-250.813 198.194 323.542] | rocker rod pt [-266.235 228.993 372.716] | rocker damper pt [-333.202 217.652 376.775] | damper eye [-385.89 48.9565 413.719]
+
+[mrq e046: 642.2 s, finished 20-Nov-2026 19:10:46]

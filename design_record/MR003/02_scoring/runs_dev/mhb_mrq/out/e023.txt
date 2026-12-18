@@ -1,0 +1,16 @@
+aeroO.RW: ["PT",[1752.7,255,722.9],"PM",[1753.2533913571567,255,348.79714654123637]]
+PM [1721.75 255 348.797] PT [1720 255 722.9] -> PW [1721.51 255 399.797] (51 mm higher in Z)
+PM-PW     util 0.661 (before, as PM-PT / neighbour: 0.607) ok hot 0
+PW-PT     util 0.532 (before, as PM-PT / neighbour: 0.607) ok hot 0
+PM_-PW_   util 0.662 (before, as PM-PT / neighbour: 0.608) ok hot 0
+PW_-PT_   util 0.533 (before, as PM-PT / neighbour: NaN) ok hot 0
+PB-PM     util 0.629 (before, as PM-PT / neighbour: 0.660) gusset hot 1
+CU-PM     util 0.609 (before, as PM-PT / neighbour: 0.623) ok hot 0
+PM-DHa    util 0.493 (before, as PM-PT / neighbour: 0.493) ok hot 0
+DHb-PM_   util 0.365 (before, as PM-PT / neighbour: 0.365) ok hot 0
+PB_-PM_   util 0.611 (before, as PM-PT / neighbour: 0.638) gusset hot 1
+CU_-PM_   util 0.574 (before, as PM-PT / neighbour: 0.586) ok hot 0
+PM-PT before 0.607 ok
+frame: FAIL 0, worst 0.919, hot ends 24 (before 24)
+
+[mrq e023: 1.6 s, finished 20-Nov-2026 13:25:02]

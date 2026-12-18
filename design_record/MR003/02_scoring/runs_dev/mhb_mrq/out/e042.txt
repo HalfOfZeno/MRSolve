@@ -1,0 +1,13 @@
+aeroMountLoads: C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\amr\aeroMountLoads.m
+V1 hot ends (23): F7-F8@F7 1.05; F7-F8@F8 1.14; F7_-F8_@F7_ 1.07; F7_-F8_@F8_ 1.15; F1-FL1@F1 1.03; F1_-FL1_@F1_ 1.05; PL-PU@PL 1.15; PL-PU@PU 1.50; PL_-PU_@PL_ 1.15; PL_-PU_@PU_ 1.51; M1_-CL_@CL_ 1.02; CL-PB@CL 1.05; CL-PB@PB 1.10; CL_-PB_@CL_ 1.09; CL_-PB_@PB_ 1.11; PB-DLa@PB 1.03; DLb-PB_@PB_ 1.51; BX-PU_@PU_ 1.10; BX-PU@PU 1.10; PL-PX@PL 1.03; PL-PX@PX 1.13; PL_-PX@PL_ 1.02; PL_-PX@PX 1.12
+MRQ ERROR: Error using rmfield (line 55)
+A field named 'PT_' doesn't exist.
+
+Error in mrq_server (line 32)
+        mrqTxt = evalc('try, eval(mrqCode); catch mrqE, fprintf(''MRQ ERROR: %s\n'', getReport(mrqE, ''extended'', ''hyperlinks'', ''off'')); end');
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in run (line 100)
+evalin('caller', strcat(scriptStem, ';'));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[mrq e042: 2.2 s, finished 20-Nov-2026 18:49:15]

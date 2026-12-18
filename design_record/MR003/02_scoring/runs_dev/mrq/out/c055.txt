@@ -1,0 +1,25 @@
+META,gusset_kg,2.24 as sized and scored (28 overstressed member ends; a pair of 80 x 1.6 plates per end; 0.080 kg per pair); the 23 GUSSET rows below are the locations: a gusset between two members serves both of their ends at that node
+META,total_kg,31.48 (tubes 29.24 + gussets 2.24 as sized and scored)
+    3631  \1_frame\MR003_frame_r6p2_members.csv
+   22707  \1_frame\MR003_frame_r6p2_skeleton.csv
+     588  \1_frame\score_MR003A_r6p2_both.txt
+   60757  \2_tabs\pickup_loads_by_case.csv
+   21558  \2_tabs\tabs.csv
+   25973  \2_tabs\tabs.md
+  122499  \3_engine_diff\carrier_plate_left.png
+  107645  \3_engine_diff\carrier_plate_right.png
+   26981  \3_engine_diff\engine_diff_mounts.md
+   22281  \3_engine_diff\engine_diff_points.csv
+   84143  \3_engine_diff\front_tab_left.png
+   76510  \3_engine_diff\front_tab_right.png
+   19565  \4_actuation\actuation_F04G_R05B.md
+    1180  \4_actuation\actuation_points_F04G_R05B.csv
+   15127  \5_intake_exhaust_aero\MR003_aero_reference_r6p1.csv
+   20760  \5_intake_exhaust_aero\MR003_diffuser_r2_rear.png
+   70135  \5_intake_exhaust_aero\MR003_diffuser_r2_side.png
+   51097  \5_intake_exhaust_aero\MR003_ie_capsules_revG.csv
+  111349  \5_intake_exhaust_aero\MR003_ie_revG_side.png
+   95404  \5_intake_exhaust_aero\MR003_ie_revG_top.png
+   10496  \5_intake_exhaust_aero\ie_aero_reference.md
+
+[mrq c055: 0.2 s, finished 19-Nov-2026 14:14:07]

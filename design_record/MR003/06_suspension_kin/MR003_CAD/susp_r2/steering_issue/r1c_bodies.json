@@ -1,0 +1,912 @@
+{
+ "STR_wheel_QR_r1b_part00": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 153.21,
+  "valid": true,
+  "bbox": [
+   251.6,
+   328.4,
+   -104.0,
+   104.0,
+   506.2,
+   703.8
+  ]
+ },
+ "STR_wheel_QR_r1b_part01": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 97.43,
+  "valid": true,
+  "bbox": [
+   250.5,
+   329.5,
+   51.4,
+   110.0,
+   524.7,
+   685.3
+  ]
+ },
+ "STR_wheel_QR_r1b_part02": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 97.43,
+  "valid": true,
+  "bbox": [
+   250.5,
+   329.5,
+   -110.0,
+   -51.4,
+   524.7,
+   685.3
+  ]
+ },
+ "STR_wheel_QR_r1b_part03": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 17.19,
+  "valid": true,
+  "bbox": [
+   308.3,
+   331.1,
+   -70.7,
+   70.7,
+   665.0,
+   708.8
+  ]
+ },
+ "STR_wheel_QR_r1b_part04": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 17.19,
+  "valid": true,
+  "bbox": [
+   248.9,
+   271.7,
+   -70.7,
+   70.7,
+   501.2,
+   545.0
+  ]
+ },
+ "STR_wheel_QR_r1b_part05": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 45.2,
+  "valid": true,
+  "bbox": [
+   297.6,
+   327.7,
+   -35.0,
+   35.0,
+   611.7,
+   658.5
+  ]
+ },
+ "STR_wheel_QR_r1b_part06": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 1.02,
+  "valid": true,
+  "bbox": [
+   277.1,
+   289.7,
+   41.5,
+   53.5,
+   557.8,
+   572.2
+  ]
+ },
+ "STR_wheel_QR_r1b_part07": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 2.01,
+  "valid": true,
+  "bbox": [
+   261.4,
+   276.3,
+   39.5,
+   55.5,
+   561.1,
+   579.5
+  ]
+ },
+ "STR_wheel_QR_r1b_part08": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 1.02,
+  "valid": true,
+  "bbox": [
+   269.8,
+   282.3,
+   35.4,
+   47.4,
+   537.6,
+   552.0
+  ]
+ },
+ "STR_wheel_QR_r1b_part09": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 2.01,
+  "valid": true,
+  "bbox": [
+   254.1,
+   268.9,
+   33.4,
+   49.4,
+   540.9,
+   559.3
+  ]
+ },
+ "STR_wheel_QR_r1b_part10": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 1.02,
+  "valid": true,
+  "bbox": [
+   277.1,
+   289.7,
+   -53.5,
+   -41.5,
+   557.8,
+   572.2
+  ]
+ },
+ "STR_wheel_QR_r1b_part11": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 2.01,
+  "valid": true,
+  "bbox": [
+   261.4,
+   276.3,
+   -55.5,
+   -39.5,
+   561.1,
+   579.5
+  ]
+ },
+ "STR_wheel_QR_r1b_part12": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 1.02,
+  "valid": true,
+  "bbox": [
+   269.8,
+   282.3,
+   -47.4,
+   -35.4,
+   537.6,
+   552.0
+  ]
+ },
+ "STR_wheel_QR_r1b_part13": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 2.01,
+  "valid": true,
+  "bbox": [
+   254.1,
+   268.9,
+   -49.4,
+   -33.4,
+   540.9,
+   559.3
+  ]
+ },
+ "STR_wheel_QR_r1b_part14": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 3.78,
+  "valid": true,
+  "bbox": [
+   277.6,
+   306.0,
+   44.0,
+   60.0,
+   631.4,
+   667.3
+  ]
+ },
+ "STR_wheel_QR_r1b_part15": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 3.78,
+  "valid": true,
+  "bbox": [
+   277.6,
+   306.0,
+   -60.0,
+   -44.0,
+   631.4,
+   667.3
+  ]
+ },
+ "STR_wheel_QR_r1b_part16": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 1.01,
+  "valid": true,
+  "bbox": [
+   273.6,
+   291.2,
+   47.0,
+   57.0,
+   639.8,
+   670.2
+  ]
+ },
+ "STR_wheel_QR_r1b_part17": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 1.01,
+  "valid": true,
+  "bbox": [
+   273.6,
+   291.2,
+   -57.0,
+   -47.0,
+   639.8,
+   670.2
+  ]
+ },
+ "STR_wheel_QR_r1b_part18": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 9.12,
+  "valid": true,
+  "bbox": [
+   254.5,
+   287.8,
+   47.0,
+   100.0,
+   584.0,
+   660.8
+  ]
+ },
+ "STR_wheel_QR_r1b_part19": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 9.12,
+  "valid": true,
+  "bbox": [
+   254.5,
+   287.8,
+   -100.0,
+   -47.0,
+   584.0,
+   660.8
+  ]
+ },
+ "STR_wheel_QR_r1b_part20": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 0.1,
+  "valid": true,
+  "bbox": [
+   272.7,
+   282.2,
+   47.5,
+   56.5,
+   640.6,
+   646.7
+  ]
+ },
+ "STR_wheel_QR_r1b_part21": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 0.1,
+  "valid": true,
+  "bbox": [
+   272.7,
+   282.2,
+   -56.5,
+   -47.5,
+   640.6,
+   646.7
+  ]
+ },
+ "STR_wheel_QR_r1b_part22": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 1.08,
+  "valid": true,
+  "bbox": [
+   280.4,
+   291.1,
+   64.0,
+   76.8,
+   639.1,
+   652.8
+  ]
+ },
+ "STR_wheel_QR_r1b_part23": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 1.08,
+  "valid": true,
+  "bbox": [
+   280.4,
+   291.1,
+   -76.8,
+   -64.0,
+   639.1,
+   652.8
+  ]
+ },
+ "STR_wheel_QR_r1b_part24": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 2.36,
+  "valid": true,
+  "bbox": [
+   286.3,
+   302.6,
+   64.0,
+   76.8,
+   633.3,
+   652.2
+  ]
+ },
+ "STR_wheel_QR_r1b_part25": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 2.36,
+  "valid": true,
+  "bbox": [
+   286.3,
+   302.6,
+   -76.8,
+   -64.0,
+   633.3,
+   652.2
+  ]
+ },
+ "STR_wheel_QR_r1b_part26": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 0.92,
+  "valid": true,
+  "bbox": [
+   285.4,
+   308.9,
+   -5.0,
+   5.0,
+   621.1,
+   636.1
+  ]
+ },
+ "STR_wheel_QR_r1b_part27": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 0.92,
+  "valid": true,
+  "bbox": [
+   272.4,
+   295.8,
+   -27.0,
+   -17.0,
+   585.3,
+   600.3
+  ]
+ },
+ "STR_wheel_QR_r1b_part28": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 0.92,
+  "valid": true,
+  "bbox": [
+   272.4,
+   295.8,
+   17.0,
+   27.0,
+   585.3,
+   600.3
+  ]
+ },
+ "STR_wheel_QR_r1b_part29": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 0.26,
+  "valid": true,
+  "bbox": [
+   280.9,
+   302.0,
+   -2.0,
+   2.0,
+   599.0,
+   610.0
+  ]
+ },
+ "STR_wheel_QR_r1b_part30": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 55.26,
+  "valid": true,
+  "bbox": [
+   239.5,
+   298.0,
+   -31.5,
+   31.5,
+   576.4,
+   639.7
+  ]
+ },
+ "STR_wheel_QR_r1b_part31": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 2.62,
+  "valid": true,
+  "bbox": [
+   257.8,
+   276.6,
+   -24.0,
+   24.0,
+   590.3,
+   636.3
+  ]
+ },
+ "STR_wheel_QR_r1b_part32": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 1.13,
+  "valid": true,
+  "bbox": [
+   254.4,
+   272.8,
+   -24.0,
+   24.0,
+   591.7,
+   637.5
+  ]
+ },
+ "STR_wheel_QR_r1b_part33": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 1.13,
+  "valid": true,
+  "bbox": [
+   251.1,
+   269.5,
+   -24.0,
+   24.0,
+   592.9,
+   638.7
+  ]
+ },
+ "STR_wheel_QR_r1b_part34": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 1.13,
+  "valid": true,
+  "bbox": [
+   247.7,
+   266.1,
+   -24.0,
+   24.0,
+   594.1,
+   640.0
+  ]
+ },
+ "STR_wheel_QR_r1b_part35": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 1.13,
+  "valid": true,
+  "bbox": [
+   244.3,
+   262.7,
+   -24.0,
+   24.0,
+   595.4,
+   641.2
+  ]
+ },
+ "STR_wheel_QR_r1b_part36": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 1.13,
+  "valid": true,
+  "bbox": [
+   240.9,
+   259.3,
+   -24.0,
+   24.0,
+   596.6,
+   642.4
+  ]
+ },
+ "STR_wheel_QR_r1b_part37": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 2.08,
+  "valid": true,
+  "bbox": [
+   238.1,
+   255.9,
+   -24.0,
+   24.0,
+   597.8,
+   643.5
+  ]
+ },
+ "STR_wheel_QR_r1b_part38": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 0.23,
+  "valid": true,
+  "bbox": [
+   240.2,
+   256.7,
+   -23.4,
+   23.4,
+   598.1,
+   642.2
+  ]
+ },
+ "STR_wheel_QR_r1b_part39": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 0.23,
+  "valid": true,
+  "bbox": [
+   243.6,
+   260.0,
+   -23.4,
+   23.4,
+   596.8,
+   641.0
+  ]
+ },
+ "STR_wheel_QR_r1b_part40": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 0.23,
+  "valid": true,
+  "bbox": [
+   246.9,
+   263.4,
+   -23.4,
+   23.4,
+   595.6,
+   639.7
+  ]
+ },
+ "STR_wheel_QR_r1b_part41": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 0.23,
+  "valid": true,
+  "bbox": [
+   250.3,
+   266.8,
+   -23.4,
+   23.4,
+   594.4,
+   638.5
+  ]
+ },
+ "STR_wheel_QR_r1b_part42": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 0.23,
+  "valid": true,
+  "bbox": [
+   253.7,
+   270.2,
+   -23.4,
+   23.4,
+   593.1,
+   637.3
+  ]
+ },
+ "STR_wheel_QR_r1b_part43": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 0.23,
+  "valid": true,
+  "bbox": [
+   257.1,
+   273.6,
+   -23.4,
+   23.4,
+   591.9,
+   636.1
+  ]
+ },
+ "STR_wheel_QR_r1b_part44": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 1.31,
+  "valid": true,
+  "bbox": [
+   274.9,
+   285.9,
+   -9.9,
+   9.9,
+   598.4,
+   618.6
+  ]
+ },
+ "STR_wheel_QR_r1b_part45": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 6.66,
+  "valid": true,
+  "bbox": [
+   250.4,
+   281.2,
+   -9.9,
+   9.9,
+   600.1,
+   627.4
+  ]
+ },
+ "STR_wheel_QR_r1b_part46": {
+  "mat": "wheel/QR (r1b, shifted +50 X)",
+  "vol_cm3": 0.2,
+  "valid": true,
+  "bbox": [
+   249.0,
+   255.8,
+   -8.6,
+   8.6,
+   610.4,
+   626.9
+  ]
+ },
+ "STR_column_upper_25x2p5_4130": {
+  "mat": "4130 25 x 2.5",
+  "vol_cm3": 23.89,
+  "valid": true,
+  "bbox": [
+   116.4,
+   252.0,
+   -12.5,
+   12.5,
+   608.6,
+   678.4
+  ]
+ },
+ "STR_bearing_6005_A": {
+  "mat": "6005-2RS",
+  "vol_cm3": 14.93,
+  "valid": true,
+  "bbox": [
+   204.9,
+   232.3,
+   -23.5,
+   23.5,
+   606.9,
+   655.1
+  ]
+ },
+ "STR_bearing_6005_B": {
+  "mat": "6005-2RS",
+  "vol_cm3": 14.93,
+  "valid": true,
+  "bbox": [
+   156.0,
+   183.4,
+   -23.5,
+   23.5,
+   624.6,
+   672.9
+  ]
+ },
+ "STR_B1c_housing_6061": {
+  "mat": "6061 housing, bores 47 H7",
+  "vol_cm3": 64.41,
+  "valid": true,
+  "bbox": [
+   151.3,
+   237.9,
+   -29.0,
+   29.0,
+   600.3,
+   679.1
+  ]
+ },
+ "STR_B1c_strut_L_19x1p245_4130": {
+  "mat": "4130 19.05 x 1.245",
+  "vol_cm3": 6.35,
+  "valid": true,
+  "bbox": [
+   136.8,
+   203.9,
+   27.0,
+   103.0,
+   638.8,
+   698.4
+  ]
+ },
+ "STR_B1c_ear_L_6061": {
+  "mat": "6061 ear on the housing",
+  "vol_cm3": 5.28,
+  "valid": true,
+  "bbox": [
+   184.0,
+   208.0,
+   24.0,
+   34.0,
+   636.2,
+   658.2
+  ]
+ },
+ "STR_B1c_FBtab_L_3mm_4130": {
+  "mat": "4130 3 mm tab on the FB node",
+  "vol_cm3": 2.03,
+  "valid": true,
+  "bbox": [
+   131.7,
+   157.7,
+   92.6,
+   95.6,
+   676.9,
+   702.9
+  ]
+ },
+ "STR_B1c_strut_R_19x1p245_4130": {
+  "mat": "4130 19.05 x 1.245",
+  "vol_cm3": 6.35,
+  "valid": true,
+  "bbox": [
+   136.8,
+   203.9,
+   -103.0,
+   -27.0,
+   638.8,
+   698.4
+  ]
+ },
+ "STR_B1c_ear_R_6061": {
+  "mat": "6061 ear on the housing",
+  "vol_cm3": 5.28,
+  "valid": true,
+  "bbox": [
+   184.0,
+   208.0,
+   -34.0,
+   -24.0,
+   636.2,
+   658.2
+  ]
+ },
+ "STR_B1c_FBtab_R_3mm_4130": {
+  "mat": "4130 3 mm tab on the FB node",
+  "vol_cm3": 2.03,
+  "valid": true,
+  "bbox": [
+   131.7,
+   157.7,
+   -95.6,
+   -92.6,
+   676.9,
+   702.9
+  ]
+ },
+ "STR_U1_single_28deg": {
+  "mat": "steel U-joint 3/4 DD, 28.0 deg",
+  "vol_cm3": 61.23,
+  "valid": true,
+  "bbox": [
+   69.6,
+   132.8,
+   -19.0,
+   19.0,
+   646.7,
+   693.0
+  ]
+ },
+ "STR_U2_double_cardan_54deg": {
+  "mat": "steel double Cardan 3/4 DD, 54.0 deg (27 + 27)",
+  "vol_cm3": 141.78,
+  "valid": true,
+  "bbox": [
+   -119.8,
+   -25.7,
+   -22.0,
+   22.0,
+   595.6,
+   677.8
+  ]
+ },
+ "STR_U3_single_28deg": {
+  "mat": "steel U-joint 3/4 DD, 28.0 deg",
+  "vol_cm3": 61.23,
+  "valid": true,
+  "bbox": [
+   -159.7,
+   -110.8,
+   -19.0,
+   19.0,
+   502.0,
+   563.6
+  ]
+ },
+ "STR_shaft_U1U2_19p05": {
+  "mat": "steel 19.05 DD shaft",
+  "vol_cm3": 29.09,
+  "valid": true,
+  "bbox": [
+   -30.1,
+   73.6,
+   -9.5,
+   9.5,
+   646.6,
+   679.7
+  ]
+ },
+ "STR_shaft_U2U3_19p05": {
+  "mat": "steel 19.05 DD shaft",
+  "vol_cm3": 16.54,
+  "valid": true,
+  "bbox": [
+   -136.0,
+   -91.9,
+   -9.5,
+   9.5,
+   550.3,
+   610.4
+  ]
+ },
+ "STR_shaft_lower_19p05": {
+  "mat": "steel 19.05 DD shaft to the pinion coupling",
+  "vol_cm3": 34.3,
+  "valid": true,
+  "bbox": [
+   -150.2,
+   -131.2,
+   -9.5,
+   9.5,
+   381.7,
+   502.0
+  ]
+ },
+ "STR_tierod_L_tube_15p875x0p889_4130": {
+  "mat": "4130 15.875 x 0.889",
+  "vol_cm3": 14.04,
+  "valid": true,
+  "bbox": [
+   -129.0,
+   -98.5,
+   181.9,
+   517.7,
+   304.1,
+   345.4
+  ]
+ },
+ "STR_tierod_L_rodend_in": {
+  "mat": "rod end AM-M8T inner",
+  "vol_cm3": 5.32,
+  "valid": true,
+  "bbox": [
+   -133.7,
+   -111.7,
+   133.8,
+   183.0,
+   304.2,
+   320.1
+  ]
+ },
+ "STR_tierod_L_rodend_out": {
+  "mat": "rod end AM-M8T outer",
+  "vol_cm3": 5.41,
+  "valid": true,
+  "bbox": [
+   -115.8,
+   -93.8,
+   516.5,
+   565.8,
+   332.5,
+   351.3
+  ]
+ },
+ "STR_tierod_R_tube_15p875x0p889_4130": {
+  "mat": "4130 15.875 x 0.889",
+  "vol_cm3": 14.04,
+  "valid": true,
+  "bbox": [
+   -129.0,
+   -98.5,
+   -517.7,
+   -181.9,
+   304.1,
+   345.4
+  ]
+ },
+ "STR_tierod_R_rodend_in": {
+  "mat": "rod end AM-M8T inner",
+  "vol_cm3": 5.32,
+  "valid": true,
+  "bbox": [
+   -133.7,
+   -111.7,
+   -183.0,
+   -133.8,
+   304.2,
+   320.1
+  ]
+ },
+ "STR_tierod_R_rodend_out": {
+  "mat": "rod end AM-M8T outer",
+  "vol_cm3": 5.41,
+  "valid": true,
+  "bbox": [
+   -115.8,
+   -93.8,
+   -565.8,
+   -516.5,
+   332.5,
+   351.3
+  ]
+ },
+ "STR_cover_T591_5052_1p5": {
+  "mat": "5052 1.5 mm cover (concept), split top/bottom",
+  "vol_cm3": 114.28,
+  "valid": true,
+  "bbox": [
+   -174.7,
+   120.0,
+   -34.0,
+   34.0,
+   490.0,
+   709.5
+  ]
+ }
+}

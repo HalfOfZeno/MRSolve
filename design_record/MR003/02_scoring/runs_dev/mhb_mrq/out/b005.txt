@@ -1,0 +1,91 @@
+extra-case model: 78 nodes, 141 elements, warnings 3
+lap belt direction [-0.5224 0 0.8527] (58.5 deg above horizontal, forward); shoulder belt direction [-0.9955 0 -0.0949] (5.4 deg below horizontal seen from the bar)
+
+H1 lap belts 13 kN each at FL1 / FL1_ (T 4.5.3)
+   displacement at the load point 42.01 mm; reactions sum [13582 0 -22171] N; worst element buckling (element length, K 0.8, SF 1) 0.947 (BT-F8)
+   member       tube   vm_MPa   vm/305   vm/365       N_N      M_Nm     T_Nm
+   FL2-M1       B        1943     6.37     5.32     19431    1558.2     22.9
+   FL2_-M1_     B        1943     6.37     5.32     19430    1558.1     23.3
+   FL1-FL2      B        1825     5.99     5.00     19431    1455.3     22.9
+   FL1_-FL2_    B        1825     5.98     5.00     19430    1455.2     23.3
+   F1-FL1       B        1765     5.79     4.84     12608    1453.0      0.6
+   F1_-FL1_     B        1765     5.79     4.84     12606    1452.8      0.7
+   F1-F7        H         770     2.53     2.11     -9346     828.4      1.6
+   F1_-F7_      H         770     2.52     2.11     -9344     828.3      1.6
+
+H2 lap + anti-submarine at one point 19.5 kN each at FL1 / FL1_ (T 4.5.4)
+   displacement at the load point 63.02 mm; reactions sum [20373 0 -33256] N; worst element buckling (element length, K 0.8, SF 1) 1.420 (BT-F8)
+   member       tube   vm_MPa   vm/305   vm/365       N_N      M_Nm     T_Nm
+   FL2-M1       B        2914     9.56     7.98     29146    2337.3     34.4
+   FL2_-M1_     B        2914     9.56     7.98     29145    2337.2     34.9
+   FL1-FL2      B        2738     8.98     7.50     29146    2183.0     34.4
+   FL1_-FL2_    B        2738     8.98     7.50     29145    2182.7     34.9
+   F1-FL1       B        2648     8.68     7.26     18912    2179.5      1.0
+   F1_-FL1_     B        2648     8.68     7.25     18909    2179.3      1.1
+   F1-F7        H        1155     3.79     3.16    -14019    1242.5      2.5
+   F1_-F7_      H        1155     3.79     3.16    -14015    1242.4      2.4
+
+H3 anti-submarine 6.5 kN each at y +-50 on FL1-FL1_, vertical (T 4.5.3, T 5.6.1 first set-up)
+   displacement at the load point 34.67 mm; reactions sum [0 0 -13000] N; worst element buckling (element length, K 0.8, SF 1) 0.589 (BT_-F8_)
+   member       tube   vm_MPa   vm/305   vm/365       N_N      M_Nm     T_Nm
+   AS-AS_       B        1205     3.95     3.30      -271    1052.9      0.0
+   FL1_-AS_     B        1205     3.95     3.30      -271    1052.9      0.0
+   FL1-AS       B        1205     3.95     3.30      -271    1052.9      0.0
+   FL2-M1       B        1145     3.76     3.14     11249     908.2    179.0
+   FL2_-M1_     B        1145     3.75     3.14     11248     908.0    178.6
+   F1-FL1       B        1101     3.61     3.02     11276     873.3    141.8
+   F1_-FL1_     B        1101     3.61     3.02     11276     873.1    141.9
+   FL1-FL2      B        1070     3.51     2.93     11249     841.6    179.0
+
+H4 shoulder belts 13 kN each at y +-102.5 on M3-M3_ (T 4.5.3)
+   displacement at the load point 31.23 mm; reactions sum [25883 0 2467] N; worst element buckling (element length, K 0.8, SF 1) 0.658 (F8-M8)
+   member       tube   vm_MPa   vm/305   vm/365       N_N      M_Nm     T_Nm
+   M3_-SH_      H        1412     4.63     3.87      1875    1619.0      0.6
+   SH-SH_       H        1412     4.63     3.87      1875    1619.0      0.6
+   M3-SH        H        1412     4.63     3.87      1875    1618.7      0.6
+   M8_-M3_      H        1393     4.57     3.82     -2777    1543.2    450.9
+   M8-M3        H        1392     4.56     3.81     -2779    1541.0    454.2
+   M3-HR        H        1115     3.65     3.05     -1805    1258.2    245.2
+   M3_-HR_      H        1114     3.65     3.05     -1772    1257.0    247.3
+   ME-M8        H         795     2.61     2.18    -11936     835.2    112.3
+
+H5 head restraint 890 N rearward at the tube centre (T 5.7.3)
+   displacement at the load point 2.27 mm; reactions sum [-890 0 0] N; worst element buckling (element length, K 0.8, SF 1) 0.018 (CT-CU)
+   member       tube   vm_MPa   vm/305   vm/365       N_N      M_Nm     T_Nm
+   HR-HRC       C         134     0.44     0.37        99      72.3      0.0
+   HR_-HRC      C         134     0.44     0.37        99      72.3      0.0
+   MB_-CT_      B          45     0.15     0.12      -361      36.6      2.8
+   MB-CT        B          45     0.15     0.12      -364      36.5      2.8
+   HR-MB        H          44     0.15     0.12       264      48.8     10.7
+   HR_-MB_      H          44     0.15     0.12       262      48.8     10.7
+   M3-HR        H          40     0.13     0.11       288      40.3     23.3
+   M3_-HR_      H          40     0.13     0.11       286      40.3     23.2
+
+H6 head restraint 890 N rearward 75 mm above the tube centre (pad edge; T 5.7.3)
+   displacement at the load point 2.35 mm; reactions sum [-890 0 0] N; worst element buckling (element length, K 0.8, SF 1) 0.022 (CT-CU)
+   member       tube   vm_MPa   vm/305   vm/365       N_N      M_Nm     T_Nm
+   HR-HRC       C         143     0.47     0.39       127      71.3     33.4
+   HR_-HRC      C         143     0.47     0.39       127      71.3     33.4
+   HR-MB        H          57     0.19     0.16       358      63.0      7.1
+   HR_-MB_      H          57     0.19     0.16       355      63.0      7.2
+   MB_-CT_      B          48     0.16     0.13      -465      38.2      4.2
+   MB-CT        B          48     0.16     0.13      -468      38.1      4.2
+   CT-CU        C          44     0.14     0.12     -1348      15.8      5.3
+   CT_-CU_      C          44     0.14     0.12     -1341      15.7      5.2
+
+H7 head restraint 890 N rearward at y +75, z +75 (pad corner; T 5.7.3)
+   displacement at the load point 2.38 mm; reactions sum [-890 0 0] N; worst element buckling (element length, K 0.8, SF 1) 0.025 (CT-CU)
+   member       tube   vm_MPa   vm/305   vm/365       N_N      M_Nm     T_Nm
+   HR-HRC       C         201     0.66     0.55       126     104.6     32.9
+   HR_-HRC      C          89     0.29     0.24       126      37.9     33.8
+   HR-MB        H          70     0.23     0.19       358      78.5      9.3
+   MB-CT        B          62     0.20     0.17      -497      50.3      5.7
+   CT-CU        C          48     0.16     0.13     -1527      17.1      5.1
+   M8-M3        H          46     0.15     0.13       359      50.9      4.1
+   HR_-MB_      H          43     0.14     0.12       354      47.5      5.0
+   ME-M8        H          40     0.13     0.11      1069      39.6      3.5
+H 30 x 2: A 175.9 mm2, I 17329 mm4, Z 1155 mm3, Zp 1571 mm3, Mp(305) 479 N m, Mp(365) 573 N m
+B 31.75 x 1.2446: A 119.3 mm2, I 13898 mm4, Z 875 mm3, Zp 1159 mm3, Mp(305) 353 N m, Mp(365) 423 N m
+C 25.4 x 1.2446: A 94.4 mm2, I 6907 mm4, Z 544 mm3, Zp 727 mm3, Mp(305) 222 N m, Mp(365) 265 N m
+
+[mrq b005: 0.7 s, finished 20-Nov-2026 02:20:14]

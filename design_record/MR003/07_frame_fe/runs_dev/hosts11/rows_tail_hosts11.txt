@@ -1,0 +1,12 @@
+
+function d = segSegD(p1, q1, P2, Q2)
+% exact distance from the segment p1 -> q1 (1 x 3) to each segment P2(k, :) -> Q2(k, :) (m x 3): m x 1
+% (closest points of two segments, Ericson, Real-Time Collision Detection 5.1.9; hosts11, 19 Nov 2026)
+d1 = q1 - p1; D2 = Q2 - P2; R = p1 - P2; a = max(d1 * d1.', eps); e = max(sum(D2.^2, 2), eps);
+f = sum(D2 .* R, 2); cq = R * d1.'; b = D2 * d1.'; den = a * e - b.^2;
+s = zeros(size(e)); ok = den > 1e-9; s(ok) = min(max((b(ok) .* f(ok) - cq(ok) .* e(ok)) ./ den(ok), 0), 1);
+t = (b .* s + f) ./ e;
+lt = t < 0; s(lt) = min(max(-cq(lt) / a, 0), 1); t(lt) = 0;
+gt = t > 1; s(gt) = min(max((b(gt) - cq(gt)) / a, 0), 1); t(gt) = 1;
+d = vecnorm((p1 + s .* d1) - (P2 + t .* D2), 2, 2);
+end

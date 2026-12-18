@@ -1,0 +1,136 @@
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\frame2\frameFE.m
+   9: %   R.ok          false when the structure is a mechanism (singular stiffness)
+  10: %   R.elForce     elements x 12 x cases: local end forces (N, N mm) - [N1 Vy1 Vz1 T1 My1 Mz1, N2 ...]
+  11: %   R.tension     elements x cases: axial force, tension + (N)
+  12: %   R.bending     elements x cases: max end bending moment magnitude (N mm); R.torque (N mm)
+  13: %   R.K_NmPerDeg  torsional stiffness (front pickups twisted against the rear pickups, as frameTorsionFE)
+  25: alive = isfinite(D) & isfinite(t) & D > 0;
+  26: d = D - 2 * t; A = pi / 4 * (D.^2 - d.^2); I = pi / 64 * (D.^4 - d.^4); J = 2 * I; I = I * getfield_or(opts, 'Iscale', 1); J = 2 * I;   % frame2 shadow (17 Nov): truss-mode screen (bending / torsion stiffness scaled; stresses use the true section)
+  27: Lel = vecnorm(X(E(:, 2), :) - X(E(:, 1), :), 2, 2);
+  55: if ~R.ok
+  56:     R.K_NmPerDeg = NaN; R.tension = []; R.bending = []; R.torque = []; R.elForce = []; R.debugK = K; R.debugFree = free;
+  57:     R.alive = alive; R.isEngine = isEng; R.A = A; R.I = I; R.D = D; R.t = t; R.L = Lel; R.residual = []; return
+  66: % ---- load cases ----
+  67: nC = numel(LC); R.elForce = zeros(nE, 12, nC); R.tension = zeros(nE, nC); R.bending = zeros(nE, nC); R.torque = zeros(nE, nC);
+  68: R.residual = zeros(nC, 1); R.residualRel = zeros(nC, 1); R.caseNames = {LC.name};
+  77:         fl = ke{e} * (Tr{e} * u(dofs));
+  78:         R.elForce(e, :, c) = fl'; R.tension(e, c) = fl(7);
+  79:         R.bending(e, c) = max(hypot(fl(5), fl(6)), hypot(fl(11), fl(12))); R.torque(e, c) = abs(fl(10));
+  80:     end
+ 196: k = zeros(12);
+ 197: % Timoshenko bending terms (shear deformation, thin round tube kappa = 0.5): identical to Euler-Bernoulli for long
+ 198: % members, and they keep the very short stubs between nearby joints (a lateral landing near a hoop-bend vertex) from
+   208
+
+C:\Users\yoges\Documents\FSAE_SimSuite\structure\frameLoadCasesFE.m
+   5: % (structure/cornerMemberForces.m), applied at the tab feet with the tab-offset moment, plus the chain pull between the
+  12: %   info .pickups table (case, pickup, |F|), .chain_N
+  26: LC = struct('name', {}, 'F', {}, 'kind', {}); rows = cell(0, 3); chainN = 0;
+  30:     % plus a 1 N chain tension. structure/frameFatigueSpectrum.m combines them sample by sample along the lap.
+  43: % single asymmetric members (engine mounts A-D, the rear damper bridge, the chain side) and the asymmetric masses do not
+  81:         % chain pull under traction: diff carriers pulled toward the engine sprocket, the engine pulled back
+  82:         if strcmp(c.kind, 'ggv') && c.ax > 0 && isfield(FM.loadNode, 'DIFF_L')
+  83:             dl = car.powertrain.driveline; z = dl.rearSprocketTeeth; pch = dl.chainPitch_mm;
+  86:             Tc = Tw / (pdR / 2 / 1000); chainN = max(chainN, Tc);
+  87:             F = addChain(FM, F, Tc, car);
+  97: info.chain_N = chainN; info.cases = LCs;
+ 111: function F = addChain(FM, F, Tc, car)
+ 112: % chain tension Tc (N) on the TIGHT (top) strand under drive (4 Nov 2026 review: the old version pulled along the
+ 119: dl = car.powertrain.driveline; pch = dl.chainPitch_mm;
+ 121: CF = [FM.V.SPR_X FM.V.SPR_Y FM.V.SPR_Z]; CR = [FM.V.DIFF_X FM.V.SPR_Y FM.V.DIFF_Z];   % rear sprocket on the diff axis, in the chain plane
+ 130: if isfield(FM.loadNode, 'DIFFU_L'), cn = {'DIFF_L', 'DIFF_R', 'DIFFU_L', 'DIFFU_R'}; else, cn = {'DIFF_L', 'DIFF_R'}; end
+ 143: % 1 N per corner and axis at the ride pose, on the chassis pickups (with the tab moments), + a 1 N chain tension
+ 166: F = zeros(nN, 6); if isfield(FM.loadNode, 'DIFF_L'), F = addChain(FM, F, 1, car); end
+ 167: LC(end + 1) = struct('name', 'unit chain tension', 'F', F, 'kind', 'unit'); names{end + 1} = 'unit chain tension';
+    {'Max lateral (lap sim peak, left turn)'                              }
+    {'Max lateral (lap sim peak, right turn)'                             }
+    {'Max braking (lap sim peak)'                                         }
+    {'Max traction (lap sim peak)'                                        }
+    {'Combined braking + lateral (friction ellipse, 45 deg)'              }
+    {'Combined braking + lateral (friction ellipse, 45 deg) (right turn)' }
+    {'Bump 3.0 g vertical (one wheel) - FL'                               }
+    {'Bump 3.0 g vertical (one wheel) - FR'                               }
+    {'Bump 3.0 g vertical (one wheel) - RL'                               }
+    {'Bump 3.0 g vertical (one wheel) - RR'                               }
+    {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FL'}
+    {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FR'}
+    {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RL'}
+    {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RR'}
+
+    {'name'}    {'kind'}    {'V_mps'}    {'ax'}    {'ay'}    {'corners'}    {'FxAtWheelCentre'}    {'staticFz'}
+
+                                     <strong>name</strong>                                        <strong>kind</strong>       <strong>V_mps</strong>      <strong>ax</strong>         <strong>ay</strong>        <strong>corners</strong>      <strong>FxAtWheelCentre</strong>                 <strong>staticFz</strong>              
+    <strong>______________________________________________________________________</strong>    <strong>__________</strong>    <strong>_____</strong>    <strong>_______</strong>    <strong>_______</strong>    <strong>__________</strong>    <strong>_______________</strong>    <strong>___________________________________</strong>
+
+    {'Max lateral (lap sim peak, left turn)'                             }    {'ggv'   }     30            0     17.643    1×1 struct         false         606.5     606.5    966.82    966.82
+    {'Max lateral (lap sim peak, right turn)'                            }    {'ggv'   }     30            0    -17.643    1×1 struct         false         606.5     606.5    966.82    966.82
+    {'Max braking (lap sim peak)'                                        }    {'ggv'   }     30      -25.581          0    1×1 struct         false         606.5     606.5    966.82    966.82
+    {'Max traction (lap sim peak)'                                       }    {'ggv'   }     10       12.117          0    1×1 struct         true          606.5     606.5    966.82    966.82
+    {'Combined braking + lateral (friction ellipse, 45 deg)'             }    {'ggv'   }     30      -18.089     12.475    1×1 struct         false         606.5     606.5    966.82    966.82
+    {'Combined braking + lateral (friction ellipse, 45 deg) (right turn)'}    {'ggv'   }     30      -18.089    -12.475    1×1 struct         false         606.5     606.5    966.82    966.82
+    {'Bump 3.0 g vertical (one wheel)'                                   }    {'design'}      0            0          0    1×1 struct         false         606.5     606.5    966.82    966.82
+    {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel)'    }    {'design'}      0            0          0    1×1 struct         false         606.5     606.5    966.82    966.82
+
+    layout: 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_cache\layoutMass\e8e790e6a9b4bdf1.mat'
+      rear: 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_cache\corners\686cd4484665301e.mat'
+     front: 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_cache\corners\ebc3ead3230ff69f.mat'
+
+diff (DVT-DIFF-A-1)    r=0  X 1526.2..1732.8  Y -161.7..155.5  Z 152.0..351.5
+driven sprocket        r=5  X 1498.2..1754.2  Y 115.8..115.8  Z 123.9..379.7
+chain belt             r=8  X 1421.1..1762.2  Y 115.8..115.8  Z 115.8..394.9
+half shaft L -30       r=15  X 1550.0..1611.6  Y 236.3..605.0  Z 225.8..246.8
+CV boot L -30          r=45  X 1613.2..1626.2  Y 149.0..226.6  Z 247.4..251.8
+half shaft L +0        r=15  X 1550.0..1611.6  Y 236.3..605.0  Z 252.6..255.8
+CV boot L +0           r=45  X 1613.2..1626.2  Y 149.0..226.6  Z 251.8..252.5
+half shaft L +30       r=15  X 1550.0..1611.6  Y 236.3..605.0  Z 258.3..285.8
+CV boot L +30          r=45  X 1613.2..1626.2  Y 149.0..226.6  Z 251.8..257.6
+half shaft R -30       r=15  X 1550.0..1610.2  Y -605.0..-277.7  Z 225.8..246.4
+CV boot R -30          r=45  X 1612.0..1626.2  Y -268.0..-191.0  Z 247.0..251.8
+half shaft R +0        r=15  X 1550.0..1610.2  Y -605.0..-277.7  Z 252.6..255.8
+CV boot R +0           r=45  X 1612.0..1626.2  Y -268.0..-191.0  Z 251.8..252.5
+half shaft R +30       r=15  X 1550.0..1610.2  Y -605.0..-277.7  Z 258.9..285.8
+CV boot R +30          r=45  X 1612.0..1626.2  Y -268.0..-191.0  Z 251.8..258.1
+cloud X 1071.3..-230.4 Y 78.7..1559.8 Z 228.4..637.4
+    {'name'}    {'kind'}    {'P'}    {'r'}    {'clr'}    {'rides'}    {'status'}    {'clrHeat'}    {'clrFuel'}
+
+. 0
+.. 0
+CBR600RR_2006.SLDASM 12708048
+CBR600RR_2006.STEP 21852697
+CBR600RR_2006.stp 21304105
+DVT-DIFF-A-1.STEP 3649559
+EngineMounting.SLDPRT 45148
+EngineMounting.STEP 26744
+FSAE_WH01_V0.1.stp 570140
+FSAE_WH02_V0.1.stp 30346
+FSAE_WH03_V0.1.stp 559262
+_claude_view 0
+ia[1].SLDPRT 130252
+~$CBR600RR_2006.SLDASM 6
+     G: [4×3 double]
+    HX: [144.7189 0 142.2279]
+
+    7.4182
+
+    0.8400
+
+   28.3635
+
+  Columns 1 through 7
+
+    {'bfeExportSkeleto…'}    {'bfeGussetCredit.m'}    {'bfeModelR3.m'}    {'bfeSetTube.m'}    {'bfeSizeLoop.m'}    {'bfeSizeLoopG.m'}    {'bfeSplit.m'}
+
+  Columns 8 through 16
+
+    {'bfeStrength.m'}    {'frameFE.m'}    {'mrx.m'}    {'mrxInit.m'}    {'r6Final.m'}    {'r6Model.m'}    {'r6Model2.m'}    {'r6Size.m'}    {'r6Size2.m'}
+
+  Columns 17 through 22
+
+    {'r6_final_job.m'}    {'r6_search2_job.m'}    {'r6_search_job.m'}    {'strength_E1_job.m'}    {'strength_subset_…'}    {'strength_subset_…'}
+
+  Column 23
+
+    {'subset_search_jo…'}
+
+
+[mrq p002: 1.0 s, finished 19-Nov-2026 11:07:06]

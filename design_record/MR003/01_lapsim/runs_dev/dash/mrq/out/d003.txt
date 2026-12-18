@@ -1,0 +1,73 @@
+root C:\Users\yoges\Documents\FSAE_SimSuite: 1375 files
+xFWlow             x2   aero\aeroMapFamily.m
+T 8\.2             x15  aero\designAero.m
+CV 1\.3            x1   chassis\ieEnvelopes.m
+T 1\.1\.18         x1   chassis\ieEnvelopes.m
+swan               x2   proposals\bfe\drawR3a.m
+CV 1\.3            x11  rules\checkFrameRules.m
+T 1\.1\.18         x4   rules\checkFrameRules.m
+surfaceEnvelope\(  x2   rules\checkFrameRules.m
+CV 1\.3            x1   rules\surfaceEnvelope.m
+T 1\.1\.18         x3   rules\surfaceEnvelope.m
+surfaceEnvelope\(  x3   rules\surfaceEnvelope.m
+aeroO              x1   runs\_dev\frame2\mrxInit.m
+CV 1\.3            x1   runs\_dev\frame2\r6Final.m
+T 1\.1\.18         x2   runs\_dev\frame2\r6Final.m
+aeroO              x3   runs\_dev\frame2\r6_search2_job.m
+CV 1\.3            x1   runs\_dev\hosts\f1Search.m
+aeroO              x1   runs\_dev\mass\mrq\done\m001.m
+aeroO              x2   runs\_dev\mass\mrq\done\m002.m
+aeroO              x7   runs\_dev\mex\mexAuditFrameBench.m
+aeroO              x3   runs\_dev\mex\prof_frame_job.m
+aeroO              x1   runs\_dev\mrq\done\c002.m
+xFWlow             x1   tests\aero\test_aeroMapFamily.m
+CV 1\.3            x2   tests\chassis\test_buildTolerance.m
+CV 1\.3            x1   tests\results\s6_lmopt10_job.m
+T 1\.1\.18         x1   tests\results\s6_lmopt12_job.m
+T 1\.1\.18         x1   tests\results\s6_lmopt13_job.m
+T 1\.1\.18         x1   tests\results\s6_lmopt14_job.m
+T 1\.1\.18         x2   tests\results\s6_lmopt15_job.m
+CV 1\.3            x1   tests\results\s6_margin_check_job.m
+T 8\.2             x4   Claude outputs\FS aero ranges and novel concepts.md
+CV 1\.3            x2   docs\MR005_Handoff.md
+CV 1\.3            x2   docs\refactor\STATUS.md
+T 1\.1\.18         x1   docs\refactor\STATUS.md
+CV 1\.3            x3   proposals\ie_revB\MR003_intake_exhaust_envelopes_revB.md
+aeroO              x1   runs\_dev\mass\mrq\out\m001.txt
+T 1\.1\.18         x4   runs\_dev\mass\mrq\out\m001.txt
+CV 1\.3            x2   tests\results\commit_msg_s6c.txt
+CV 1\.3            x2   tests\results\commitmsg_margin.txt
+CV 1\.3            x2   tests\results\commitmsg_reva.txt
+T 1\.1\.18         x3   tests\results\commitmsg_reva.txt
+CV 1\.3            x2   tests\results\commitmsg_tol.txt
+CV 1\.3            x1   tests\results\s7b_rear_run_7bd130.txt
+T 1\.1\.18         x1   tests\results\s7b_rear_run_7bd130.txt
+CV 1\.3            x1   tests\results\s7f_front_run_7bd130.txt
+T 1\.1\.18         x1   tests\results\s7f_front_run_7bd130.txt
+-346               x2   tests\results\_tb\heissing.txt
+CV 1\.3            x2   Claude outputs\pick\20261116T195207_7bd130_rules.csv
+T 1\.1\.18         x1   Claude outputs\pick\20261116T195207_7bd130_rules.csv
+CV 1\.3            x2   Claude outputs\pick\20261116T195207_7bd130_rulesAsDrawn.csv
+T 1\.1\.18         x1   Claude outputs\pick\20261116T195207_7bd130_rulesAsDrawn.csv
+CV 1\.3            x2   Claude outputs\pick\solve_L04A_rules.csv
+T 1\.1\.18         x1   Claude outputs\pick\solve_L04A_rules.csv
+CV 1\.3            x2   Claude outputs\pick\solve_L04B_rules.csv
+T 1\.1\.18         x1   Claude outputs\pick\solve_L04B_rules.csv
+CV 1\.3            x2   Claude outputs\pick\solve_L04B_rulesAsDrawn.csv
+T 1\.1\.18         x1   Claude outputs\pick\solve_L04B_rulesAsDrawn.csv
+CV 1\.3            x1   data\car\MR003\MR003_intake_exhaust_envelopes_revA.csv
+-346               x3   data\tracks\optimumlap\fsaem2012_endurance.csv
+-346               x3   data\tracks\optimumlap\zmax_autocross_other.csv
+CV 1\.3            x1   runs\_dev\lmopt14_rules.csv
+T 1\.1\.18         x1   runs\_dev\lmopt14_rules.csv
+CV 1\.3            x2   runs\_dev\lmopt15_rules.csv
+T 1\.1\.18         x1   runs\_dev\lmopt15_rules.csv
+CV 1\.3            x1   runs\20261116T043541_8398bd\run.json
+T 1\.1\.18         x1   runs\20261116T043541_8398bd\run.json
+CV 1\.3            x1   runs\20261116T211240_4d443d\run.json
+T 1\.1\.18         x1   runs\20261116T211240_4d443d\run.json
+CV 1\.3            x1   runs\20261116T211240_7b1195\run.json
+T 1\.1\.18         x1   runs\20261116T211240_7b1195\run.json
+root C:\Users\yoges\OneDrive\FSAE_2026\ReferenceComponents\_claude_view: 3 files
+
+[mrq d003: 21.6 s, finished 18-Nov-2026 13:35:48]

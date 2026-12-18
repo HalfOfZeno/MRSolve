@@ -1,0 +1,81 @@
+LC5 class struct size [1 6]
+    {'name'}    {'kind'}    {'V_mps'}    {'ax'}    {'ay'}    {'corners'}    {'FxAtWheelCentre'}    {'staticFz'}
+
+1: {"name":"Max lateral (lap sim peak, left turn)","kind":"ggv","V_mps":30,"ax":0,"ay":17.642968897639935,"corners":{"FL":[0,400.92870869273605,403.78121151346522],"FR":[0,1780.6211427767394,1793.2897961365397],"RL":[0,995.034249441558,959.06320774068854],"RR":[0,2482.5447242914706,2392.7993513539263]},"FxAtWheelCentre":false,"staticFz":[606.50234569586314,606.50234569586314,966.81714767644678,966.81714767644678]}
+2: {"name":"Max braking (lap sim peak)","kind":"ggv","V_mps":30,"ax":-25.581014677450867,"ay":0,"corners":{"FL":[2757.9493681990848,0,1910.4259052641523],"FR":[2757.9493681990848,0,1910.4259052641523],"RL":[1344.7121050197341,0,864.04087810815747],"RR":[1344.7121050197341,0,864.04087810815747]},"FxAtWheelCentre":false,"staticFz":[606.50234569586314,606.50234569586314,966.81714767644678,966.81714767644678]}
+3: {"name":"Max traction (lap sim peak)","kind":"ggv","V_mps":10,"ax":12.117415554137768,"ay":0,"corners":{"FL":[0,0,276.59008708572929],"FR":[0,0,276.59008708572929],"RL":[-1943.3808461384078,0,1430.1902162865806],"RR":[-1943.3808461384078,0,1430.1902162865806]},"FxAtWheelCentre":true,"staticFz":[606.50234569586314,606.50234569586314,966.81714767644678,966.81714767644678]}
+4: {"name":"Combined braking + lateral (friction ellipse, 45 deg)","kind":"ggv","V_mps":30,"ax":-18.088508948058109,"ay":12.475462947784544,"corners":{"FL":[1377.6042567228972,544.84545588304138,1181.551708648416],"FR":[2522.7251441225576,997.74323758753019,2163.7057158773714],"RL":[513.24472303697007,663.654714845675,594.741098242931],"RR":[1388.4653733692121,1795.3649595927038,1608.935043975901]},"FxAtWheelCentre":false,"staticFz":[606.50234569586314,606.50234569586314,966.81714767644678,966.81714767644678]}
+5: {"name":"Bump 3.0 g vertical (one wheel)","kind":"design","V_mps":0,"ax":0,"ay":0,"corners":{"FL":[0,0,1819.5070370875894],"FR":[0,0,1819.5070370875894],"RL":[0,0,2900.45144302934],"RR":[0,0,2900.45144302934]},"FxAtWheelCentre":false,"staticFz":[606.50234569586314,606.50234569586314,966.81714767644678,966.81714767644678]}
+6: {"name":"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel)","kind":"design","V_mps":0,"ax":0,"ay":0,"corners":{"FL":[0,-1213.0046913917263,1819.5070370875894],"FR":[0,-1213.0046913917263,1819.5070370875894],"RL":[0,-1933.6342953528936,2900.45144302934],"RR":[0,-1933.6342953528936,2900.45144302934]},"FxAtWheelCentre":false,"staticFz":[606.50234569586314,606.50234569586314,966.81714767644678,966.81714767644678]}
+aeroO: {"FW":["BT",[-564.4,220,493.3],"BB",[-564.4,220,183.3]],"RW":["PT",[1752.7,255,722.9],"PM",[1753.2533913571567,255,348.79714654123637]],"c":[-532,154,1808,908],"CL":5.26,"cop":0.57604562737642584,"LD":3.5}
+r6_inputs vars: I5 LC5 car5 ko5 mounts0 aeroO
+bfeStrength:7: % Allowables (opt/optimizeFrameMembers): welded yield 180 MPa (FS T 3.2.4); SF 1.5 on recurring lap-sim cases, 1.15 on
+bfeStrength:67: Q.ok = R.ok; Q.cases = {LC.name}; Q.kind = {LC.kind}; Q.info = info; Q.residualRel = R.residualRel; Q.lab = lab; Q.role = role;
+bfeStrength:69: Sy = getf(opts, 'Sy', 180); SFr = getf(opts, 'SFr', 1.5); SFd = getf(opts, 'SFd', 1.15); SFb = 2.0; Kb = 0.8; Em = 200e3; Q.allow = struct('Sy', Sy, 'SFr', SFr, 'SFd', SFd);
+bfeStrength:70: D = R.D; Ar = R.A; I = pi / 64 * (D.^4 - (D - 2 * R.t).^4); isD = strcmp(Q.kind, 'design'); allow = Sy ./ (SFr + (SFd - SFr) * isD);   % 1 x cases
+bfeStrength:72: vm = sqrt((abs(sa) + sb).^2 + 3 * tq.^2); Q.util = vm ./ allow;
+bfeStrength:73: Pcr = pi^2 * Em * I ./ (Kb * R.Lb).^2; Q.butil = max(-R.tension, 0) * SFb ./ Pcr;
+car fields: meta model geometry mass setup tires aero powertrain brakes steering chassis design structure ref sim driver
+loadCases: C:\Users\yoges\Documents\FSAE_SimSuite\structure\loadCases.m
+function LC = loadCases(car, opts)
+%LOADCASES The design load cases of the suspension, from the car's OWN
+% physics (14 Oct 2026): the lap sim's peak lateral, braking and traction
+% accelerations over car.structure.speeds_mps (build_ggv), a combined
+% braking-and-turning case on the friction ellipse, and the classical
+% design cases - a vertical bump and a curb strike (car.structure.
+% loadFactors). Each case gives the contact-patch force on every tyre
+% (Fx Fy Fz in the car frame: X rearward, Y left, Z up) with the load
+% transfer the car actually has (vd/four_corner_loads.m), the aero
+% downforce at that speed, and the lateral / longitudinal force split by
+% the weight distribution, the brake bias and the tyre loads.
+%
+%   LC = loadCases(car)          struct array, one per case:
+%     .name, .kind ('ggv' | 'design'), .V_mps, .ax, .ay (m/s^2),
+%     .corners: struct FL/FR/RL/RR each [Fx Fy Fz] (N, force ON the tyre
+%       from the road), .FxAtWheelCentre (true for the driven rear under
+%       traction: the drive torque comes through the half shaft, the
+%       upright sees Fx at the wheel centre, as in computeAntiGeometry)
+%     .staticFz: the static corner loads [FL FR RL RR] (for the travel)
+%   LC = loadCases(car, opts)    opts.veh / opts.ggv to reuse, opts.V
+% The lateral cases are a LEFT turn (ay > 0: right wheels outside) and
+% the braking / traction cases are straight-line; suspensionStructure
+% evaluates each corner as BOTH the inner and the outer wheel by mirroring.
+if nargin < 2 || isempty(opts), opts = struct(); end
+st = getfield_or(car, 'structure', structureDefaults());
+lf = st.loadFactors;
+car = carDerive(car);
+veh = getfield_or(opts, 'veh', []); if isempty(veh), veh = build_vehicle(car); end
+Vs = getfield_or(opts, 'V', st.speeds_mps);
+ggv = getfield_or(opts, 'ggv', []); if isempty(ggv), ggv = build_ggv(veh, Vs); end
+m = veh.mass_total; g = 9.81; w = veh.weight_dist_front; bias = veh.brake_bias_front;
+[~, iAy] = max(ggv.ay_max); [~, iBr] = min(ggv.ax_brake_max); [~, iAc] = max(ggv.ax_accel_max);
+ayMax = lf.ggvMargin * ggv.ay_max(iAy); axBrk = lf.ggvMargin * ggv.ax_brake_max(iBr); axAcc = lf.ggvMargin * ggv.ax_accel_max(iAc);
+staticFz = [veh.Fz_front_static / 2, veh.Fz_front_static / 2, veh.Fz_rear_static / 2, veh.Fz_rear_static / 2];
+C = {};
+C{end+1} = caseAt('Max lateral (lap sim peak, left turn)', 'ggv', Vs(iAy), 0, ayMax);
+C{end+1} = caseAt('Max braking (lap sim peak)', 'ggv', Vs(iBr), axBrk, 0);
+C{end+1} = caseAt('Max traction (lap sim peak)', 'ggv', Vs(iAc), axAcc, 0);
+C{end+1} = caseAt('Combined braking + lateral (friction ellipse, 45 deg)', 'ggv', Vs(iAy), axBrk / sqrt(2), ayMax / sqrt(2));
+% design cases on one wheel: the suspension sees the full multiplier on the corner's static load
+% 4 Nov 2026 (MR004): a factor may be [front rear] (structure/kerbStrikeLoads.m derives them per axle from the transient)
+ax2 = @(v) v([1 1 end end]);
+C{end+1} = designCase(sprintf('Bump %s g vertical (one wheel)', fmtG(lf.bumpG)), {0, 0, ax2(lf.bumpG)}, staticFz);
+C{end+1} = designCase(sprintf('Curb strike %s g vertical + %s g lateral inboard (one wheel)', fmtG(lf.curbVerticalG), fmtG(lf.curbLateralG)), ...
+    {0, -ax2(lf.curbLateralG), ax2(lf.curbVerticalG)}, staticFz);
+LC = [C{:}];
+
+    function c = caseAt(name, kind, V, ax, ay)
+        Fdown = aero_forces(V, veh.aero, ax);
+        [FL, FR, RL, RR] = four_corner_loads(veh, ax, ay, Fdown);
+        Fz = [FL FR RL RR];
+        % lateral: axle totals by the static weight split (yaw balance), per wheel by load
+        FyF = m * ay * w; FyR = m * ay * (1 - w);
+        Fy = [FyF * FL / max(FL + FR, eps), FyF * FR / max(FL + FR, eps), FyR * RL / max(RL + RR, eps), FyR * RR / max(RL + RR, eps)];
+        % longitudinal: the ground force on the tyre; braking (ax < 0) points rearward (+X), by the brake bias and the load;
+        % traction (ax > 0) at the driven rear, points forward (-X)
+        Fx = zeros(1, 4); atWC = false;
+        if ax < 0
+            FxF = -m * ax * bias; FxR = -m * ax * (1 - bias);
+            Fx = [FxF * FL / max(FL + FR, eps), FxF * FR / max(FL + FR, eps), FxR * RL / max(RL + RR, eps), FxR * RR / max(RL + RR, eps)];
+
+[mrq e007: 0.2 s, finished 20-Nov-2026 10:32:58]

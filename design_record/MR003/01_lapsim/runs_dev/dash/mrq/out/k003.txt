@@ -1,0 +1,30 @@
+muffler z range 480..480; outlet P1 [1940 -355 480] Pend [1995 -370 482]; tail last [1640 -355 480] (was [1640 -355 450]); tail n-10 [1575.25 -354.75 391.875]
+hull vertices 52
+  Columns 1 through 11
+
+    {'plateAeq'}    {'K'}    {'massTube'}    {'massPlate'}    {'mass'}    {'zeroModes'}    {'warn'}    {'split'}    {'members'}    {'nMembers'}    {'massByTube'}
+
+  Columns 12 through 20
+
+    {'topology'}    {'info'}    {'views'}    {'viewFree'}    {'pickupTest'}    {'clear'}    {'rearMinMargin'}    {'engineMinMargin'}    {'ieMinMargin'}
+
+  Columns 21 through 24
+
+    {'filterName'}    {'filterMargin'}    {'filterMember'}    {'F'}
+
+table
+   122     9
+
+    {'member'}    {'cls'}    {'tube'}    {'engine_mm'}    {'engineMargin_mm'}    {'ieMargin_mm'}    {'ieCapsule'}    {'rearMargin_mm'}    {'rearObject'}
+
+      <strong>member</strong>         <strong>cls</strong>         <strong>tube</strong>      <strong>engine_mm</strong>    <strong>engineMargin_mm</strong>    <strong>ieMargin_mm</strong>                       <strong>ieCapsule</strong>                        <strong>rearMargin_mm</strong>          <strong>rearObject</strong>       
+    <strong>__________</strong>    <strong>__________</strong>    <strong>_______</strong>    <strong>_________</strong>    <strong>_______________</strong>    <strong>___________</strong>    <strong>________________________________________________</strong>    <strong>_____________</strong>    <strong>_______________________</strong>
+
+    {'ED-ELa'}    {'engine'}    {'ENG'}      -39.8           -56.8            51.8        {'INT plenum hull (6.0 L net; runners 200-230)'}        -12.5        {'driven sprocket'    }
+    {'EC-ELa'}    {'engine'}    {'ENG'}      -39.5           -56.5            51.8        {'INT plenum hull (6.0 L net; runners 200-230)'}        -20.7        {'chain belt'         }
+    {'EA-EC' }    {'engine'}    {'ENG'}      -38.7           -55.7             8.4        {'EXH primary 4 (345 mm)'                      }         57.9        {'chain belt'         }
+    {'EA-ELb'}    {'engine'}    {'ENG'}      -38.7           -55.7            17.8        {'EXH primary 4 (345 mm)'                      }         14.1        {'diff (DVT-DIFF-A-1)'}
+    {'EB-ED' }    {'engine'}    {'ENG'}      -38.7           -55.7            -8.9        {'EXH primary 1 (345 mm)'                      }         44.2        {'chain belt'         }
+
+
+[mrq k003: 8.5 s, finished 19-Nov-2026 11:09:13]

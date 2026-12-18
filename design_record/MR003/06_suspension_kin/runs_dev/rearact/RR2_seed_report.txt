@@ -1,0 +1,53 @@
+RR2: ear host {"saddle":10,"Lmax":45,"centre":3,"travelMin":51.2}
+rear feasSeed from the reference corner: worst row 3.181 -> 2.669793 in 31 s (exit -2, 15 rows violated)
+  scaled search from the reference corner: worst row 3.181 -> 2.669793 in 29 s (exit -2, 15 rows violated)
+  scaled search from the feasSeed result: worst row 2.670 -> 2.669793 in 1 s (exit 2, 15 rows violated)
+  start 1 (+-15 %): worst row 149.540 -> 8.030000 in 48 s (exit 1, 16 rows violated)
+  start 2 (+-15 %): worst row 130.229 -> 67.577522 in 23 s (exit 2, 20 rows violated)
+  start 3 (+-15 %): worst row 148.071 -> 118.993253 in 17 s (exit 2, 14 rows violated)
+  start 4 (+-30 %): worst row 212.553 -> 101.123839 in 27 s (exit -2, 23 rows violated)
+  start 5 (+-30 %): worst row 196.208 -> 17.529422 in 42 s (exit 2, 19 rows violated)
+  start 6 (+-30 %): worst row 231.073 -> 42.016594 in 69 s (exit -2, 25 rows violated)
+rear seed (start -1): 239 rows, 15 violated, worst 2.66979
+       2.6698  ears clear of the rocker forks
+       2.6698  (e) pickup clevis to the rocker axle >= 28
+       2.6698  (a) axle to tube PB-PM
+       2.6698  (c) rocker body to tube DHb-PM_ (mirror image)
+       2.6698  lever cap (damper)
+       2.6698  ride length
+       2.6562  host window pivot (rule B)
+       2.6562  bearing span <= 60
+       2.6549  keep-out clouds / boxes / half shafts
+       2.5873  clevis spacing pivot
+       2.5076  arms centred between the bearings
+       2.1253  tube clearance (old rule, real tubes)
+       2.1253  (c) damper body to tube PB-PM
+       2.0784  ear host (p2): lever to a tube within the saddle <= Lmax
+       0.2861  (a) axle to tube CU-PM
+rear seed done: worst row 2.669793, 288 s
+rear feasSeed from the reference corner: worst row 122.790 -> 2.682288 in 114 s (exit -2, 16 rows violated)
+  scaled search from the reference corner: worst row 122.790 -> 24.181525 in 28 s (exit -2, 10 rows violated)
+  scaled search from the feasSeed result: worst row 2.682 -> 2.603645 in 49 s (exit -2, 18 rows violated)
+  start 1 (+-15 %): worst row 149.699 -> 12.305689 in 41 s (exit -2, 19 rows violated)
+  start 2 (+-15 %): worst row 129.999 -> 77.494917 in 23 s (exit -2, 18 rows violated)
+  start 3 (+-15 %): worst row 147.963 -> 118.086850 in 16 s (exit 2, 12 rows violated)
+  start 4 (+-30 %): worst row 212.794 -> 73.140236 in 36 s (exit -2, 26 rows violated)
+  start 5 (+-30 %): worst row 194.704 -> 9.212027 in 40 s (exit -2, 26 rows violated)
+  start 6 (+-30 %): worst row 229.521 -> 34.002422 in 120 s (exit -2, 26 rows violated)
+rear seed (start -2): 239 rows, 18 violated, worst 2.60365
+       2.6036  lever cap (damper)
+       2.6036  (c) rocker body to tube DHb-PM_ (mirror image)
+       2.6036  (e) pickup clevis to the rocker axle >= 28
+       2.6036  (a) axle to tube PB-PM
+       2.6036  arms centred between the bearings
+       2.6036  host window pivot (rule B)
+       2.6036  keep-out clouds / boxes / half shafts
+       2.6036  ears clear of the rocker forks
+       2.4990  clevis spacing pivot
+       2.4979  bearing span <= 60
+       2.3301  (c) damper body to tube PB-DLa
+       2.2940  ride length
+       2.1950  ear host (p2): lever to a tube within the saddle <= Lmax
+       1.5235  damper rod-end misalignment
+       0.6318  tube clearance (old rule, real tubes)
+rear seed done: worst row 2.603645, 468 s

@@ -1,0 +1,46 @@
+{
+ "shift": -21.0,
+ "clearance": {
+  "rocker-frame tubes (PB-PM, PM nodes...)": [
+   9.58,
+   30.3
+  ],
+  "rocker-ear tabs moved (RBE1/RBE2, excl. hub faces)": [
+   2.01,
+   15.87
+  ],
+  "rocker-other tabs": [
+   3.56,
+   32.7
+  ],
+  "rocker-damper": [
+   0.05,
+   27.89
+  ],
+  "rocker-pushrod (excl. own clevis)": [
+   0.12,
+   30.3
+  ],
+  "rocker-ARB rear r01a (excl. own pickup rod end)": [
+   0.01,
+   -3.36
+  ],
+  "rocker-H2a": [
+   39.18,
+   -25.0
+  ],
+  "ear tabs moved - frame tubes (static, info)": [
+   1.05,
+   0.0
+  ],
+  "ear tabs moved - H2a": [
+   102.5,
+   0.0
+  ],
+  "hub (r 20.5) - frame tubes": [
+   8.44,
+   0.0
+  ]
+ },
+ "mass_g": 339.48425045702805
+}

@@ -1,0 +1,99 @@
+--- lever 1: roll-hoop tube (cls hoop -> tube H; plate stand-ins keep A) ---
+rows using tube A in Mbase by class: hoop plate 
+H 25.4x2.413                       ok 1 fail  0 K  1064.4 tube  29.538 gus  1.32 (23 m, 33 ends) mass  30.858 pts  -36.640 | d kg -0.541 dK   -42.2 dpts +0.463 | views 000 zm 6 pk 3 worst 0.923 pass 2
+      <strong>member</strong>       <strong>tube</strong>      <strong>L</strong>      <strong>util</strong>      <strong>utilG</strong>     <strong>hotEnds</strong>      <strong>status</strong>  
+    <strong>___________</strong>    <strong>_____</strong>    <strong>___</strong>    <strong>______</strong>    <strong>_______</strong>    <strong>_______</strong>    <strong>__________</strong>
+
+    {'F1-F7'  }    {'H'}    119    1.0846    0.49032       1       {'gusset'}
+    {'F1_-F7_'}    {'H'}    119    1.0949    0.49406       1       {'gusset'}
+    {'F7-F8'  }    {'H'}    184    1.3415     0.4835       2       {'gusset'}
+    {'F7_-F8_'}    {'H'}    184    1.3609    0.49423       2       {'gusset'}
+
+H 25x2.5                           ok 1 fail  0 K  1062.6 tube  29.634 gus  1.32 (23 m, 33 ends) mass  30.954 pts  -36.770 | d kg -0.445 dK   -44.0 dpts +0.332 | views 000 zm 6 pk 3 worst 0.926 pass 2
+      <strong>member</strong>       <strong>tube</strong>      <strong>L</strong>      <strong>util</strong>      <strong>utilG</strong>     <strong>hotEnds</strong>      <strong>status</strong>  
+    <strong>___________</strong>    <strong>_____</strong>    <strong>___</strong>    <strong>______</strong>    <strong>_______</strong>    <strong>_______</strong>    <strong>__________</strong>
+
+    {'F1-F7'  }    {'H'}    119    1.0912    0.49157       1       {'gusset'}
+    {'F1_-F7_'}    {'H'}    119    1.1016    0.49533       1       {'gusset'}
+    {'F7-F8'  }    {'H'}    184    1.3533    0.48513       2       {'gusset'}
+    {'F7_-F8_'}    {'H'}    184    1.3728    0.49586       2       {'gusset'}
+
+H 26.9x2.3                         ok 1 fail  0 K  1074.4 tube  29.674 gus  1.28 (22 m, 32 ends) mass  30.954 pts  -36.709 | d kg -0.444 dK   -32.2 dpts +0.394 | views 000 zm 6 pk 3 worst 0.907 pass 2
+      <strong>member</strong>       <strong>tube</strong>      <strong>L</strong>      <strong>util</strong>      <strong>utilG</strong>     <strong>hotEnds</strong>      <strong>status</strong>  
+    <strong>___________</strong>    <strong>_____</strong>    <strong>___</strong>    <strong>______</strong>    <strong>_______</strong>    <strong>_______</strong>    <strong>__________</strong>
+
+    {'F1-F7'  }    {'H'}    119    1.0131     0.4654       1       {'gusset'}
+    {'F1_-F7_'}    {'H'}    119    1.0224    0.46888       1       {'gusset'}
+    {'F7-F8'  }    {'H'}    184    1.2349    0.45775       2       {'gusset'}
+    {'F7_-F8_'}    {'H'}    184    1.2528    0.46814       2       {'gusset'}
+
+H 28.575x2.108                     ok 1 fail  0 K  1083.0 tube  29.578 gus  1.20 (20 m, 30 ends) mass  30.778 pts  -36.440 | d kg -0.620 dK   -23.6 dpts +0.663 | views 000 zm 6 pk 3 worst 0.893 pass 2
+      <strong>member</strong>       <strong>tube</strong>      <strong>L</strong>      <strong>util</strong>      <strong>utilG</strong>     <strong>hotEnds</strong>      <strong>status</strong>  
+    <strong>___________</strong>    <strong>_____</strong>    <strong>___</strong>    <strong>______</strong>    <strong>_______</strong>    <strong>_______</strong>    <strong>__________</strong>
+
+    {'F7-F8'  }    {'H'}    184    1.1642    0.44165       2       {'gusset'}
+    {'F7_-F8_'}    {'H'}    184     1.181    0.45185       2       {'gusset'}
+
+H 30x2.0                           ok 1 fail  0 K  1090.8 tube  29.603 gus  1.16 (19 m, 29 ends) mass  30.763 pts  -36.379 | d kg -0.635 dK   -15.8 dpts +0.723 | views 000 zm 6 pk 3 worst 0.881 pass 2
+      <strong>member</strong>       <strong>tube</strong>      <strong>L</strong>      <strong>util</strong>      <strong>utilG</strong>     <strong>hotEnds</strong>      <strong>status</strong>  
+    <strong>___________</strong>    <strong>_____</strong>    <strong>___</strong>    <strong>______</strong>    <strong>_______</strong>    <strong>_______</strong>    <strong>__________</strong>
+
+    {'F7-F8'  }    {'H'}    184    1.0983    0.42495       2       {'gusset'}
+    {'F7_-F8_'}    {'H'}    184    1.1142    0.43491       2       {'gusset'}
+
+--- lever 3: a size below N for the non-rule members that start at N ---
+S 15.875x0.889                     ok 0 fail  0 K  1024.9 tube  29.841 gus  1.36 (21 m, 34 ends) mass  31.201 pts  -37.285 | d kg -0.197 dK   -81.7 dpts -0.183 | views 300 zm 6 pk 3 worst 0.984 pass 3
+    A 4.97m B 10.07m C 14.23m S 6.72m
+S 15.875x0.889 oneRung             ok 1 fail  0 K  1014.0 tube  29.611 gus  1.36 (21 m, 34 ends) mass  30.971 pts  -37.050 | d kg -0.428 dK   -92.6 dpts +0.052 | views 000 zm 6 pk 3 worst 0.984 pass 3
+    A 4.97m B 10.07m C 13.56m N 0.67m S 6.72m
+S 12.7x0.889                       ok 0 fail  0 K  1029.1 tube  29.573 gus  1.40 (21 m, 35 ends) mass  30.973 pts  -36.973 | d kg -0.425 dK   -77.6 dpts +0.129 | views 200 zm 6 pk 3 worst 0.888 pass 3
+    A 4.97m B 10.07m C 14.54m N 0.38m S 6.04m
+S 12.7x0.889 oneRung               ok 1 fail  0 K   995.7 tube  29.238 gus  1.48 (21 m, 37 ends) mass  30.718 pts  -36.841 | d kg -0.680 dK  -110.9 dpts +0.261 | views 000 zm 6 pk 3 worst 0.893 pass 3
+    A 4.97m B 10.07m C 13.56m N 1.35m S 6.04m
+S 16x1.0                           ok 0 fail  0 K  1039.4 tube  29.917 gus  1.28 (20 m, 32 ends) mass  31.197 pts  -37.203 | d kg -0.201 dK   -67.2 dpts -0.101 | views 300 zm 6 pk 3 worst 0.909 pass 3
+    A 4.97m B 10.07m C 13.69m S 7.26m
+S 16x1.0 oneRung                   ok 1 fail  0 K  1032.0 tube  29.873 gus  1.32 (21 m, 33 ends) mass  31.193 pts  -37.237 | d kg -0.205 dK   -74.6 dpts -0.135 | views 000 zm 6 pk 3 worst 0.909 pass 3
+    A 4.97m B 10.07m C 13.56m N 0.13m S 7.26m
+S 12.7x0.711                       ok 0 fail  0 K  1010.9 tube  29.352 gus  1.40 (21 m, 35 ends) mass  30.752 pts  -36.789 | d kg -0.646 dK   -95.8 dpts +0.313 | views 200 zm 6 pk 3 worst 0.899 pass 3
+    A 4.97m B 10.07m C 14.54m N 0.76m S 5.65m
+S 12.7x0.711 oneRung               ok 1 fail  0 K   980.0 tube  29.017 gus  1.48 (21 m, 37 ends) mass  30.497 pts  -36.699 | d kg -0.901 dK  -126.6 dpts +0.403 | views 000 zm 6 pk 3 worst 0.899 pass 3
+    A 4.97m B 10.07m C 13.56m N 1.74m S 5.65m
+S2 12.7 + S 15.875 oneRung         ok 1 fail  0 K   974.5 tube  29.203 gus  1.48 (21 m, 37 ends) mass  30.683 pts  -36.982 | d kg -0.716 dK  -132.1 dpts +0.120 | views 000 zm 6 pk 3 worst 0.898 pass 4
+    A 4.97m B 10.07m C 13.56m N 0.84m S 0.51m S2 6.04m
+rich ladder (8 sizes) oneRung      ok 1 fail  0 K   969.4 tube  29.050 gus  1.56 (23 m, 39 ends) mass  30.610 pts  -36.936 | d kg -0.788 dK  -137.3 dpts +0.166 | views 000 zm 6 pk 3 worst 0.936 pass 6
+    A 4.97m B 10.07m C 12.82m N 0.84m Q 0.75m S 0.51m S2 6.04m
+--- lever 5: builder options toggled one at a time (reference sel PTCU+F1x) ---
+opt +PMEC                          ok 1 fail  0 K  1149.8 tube  30.647 gus  1.04 (17 m, 26 ends) mass  31.687 pts  -37.239 | d kg +0.288 dK   +43.2 dpts -0.137 | views 000 zm 6 pk 3 worst 0.863 pass 2
+opt +PTEC                          ok 1 fail  0 K  1117.5 tube  30.669 gus  1.00 (17 m, 25 ends) mass  31.669 pts  -37.387 | d kg +0.270 dK   +10.9 dpts -0.285 | views 000 zm 6 pk 3 worst 0.858 pass 2
+opt +RFR                           ok 1 fail  0 K  1118.7 tube  30.517 gus  1.04 (18 m, 26 ends) mass  31.557 pts  -37.240 | d kg +0.159 dK   +12.1 dpts -0.137 | views 000 zm 6 pk 3 worst 0.858 pass 2
+opt +CEEC                          ok 1 fail  0 K  1115.6 tube  30.491 gus  0.96 (16 m, 24 ends) mass  31.451 pts  -37.122 | d kg +0.053 dK    +8.9 dpts -0.020 | views 000 zm 6 pk 3 worst 0.848 pass 2
+opt +BXFT                          ok 1 fail  0 K  1181.1 tube  30.880 gus  1.00 (17 m, 25 ends) mass  31.880 pts  -37.319 | d kg +0.482 dK   +74.5 dpts -0.217 | views 000 zm 6 pk 3 worst 0.859 pass 2
+opt +cockpitFloorX                 ok 1 fail  0 K  1141.3 tube  31.149 gus  1.12 (20 m, 28 ends) mass  32.269 pts  -38.024 | d kg +0.870 dK   +34.7 dpts -0.922 | views 000 zm 6 pk 3 worst 0.838 pass 2
+opt +noFloorXbb                    ok 1 fail  0 K   897.2 tube  29.752 gus  1.04 (18 m, 26 ends) mass  30.792 pts  -37.802 | d kg -0.607 dK  -209.5 dpts -0.700 | views 000 zm 6 pk 3 worst 0.868 pass 2
+opt +noBhDiag                      ok 1 fail  0 K   953.2 tube  30.037 gus  1.00 (17 m, 25 ends) mass  31.037 pts  -37.620 | d kg -0.361 dK  -153.4 dpts -0.518 | views 000 zm 6 pk 3 worst 0.863 pass 2
+opt -PTCU                          ok 1 fail  0 K  1102.9 tube  29.979 gus  1.12 (20 m, 28 ends) mass  31.099 pts  -36.741 | d kg -0.300 dK    -3.8 dpts +0.361 | views 000 zm 6 pk 3 worst 0.971 pass 2
+opt -F1x                           ok 1 fail  0 K  1105.6 tube  30.243 gus  1.28 (24 m, 32 ends) mass  31.523 pts  -37.267 | d kg +0.125 dK    -1.1 dpts -0.164 | views 000 zm 6 pk 3 worst 0.886 pass 2
+opt +CLDLr (extra)                 ok 1 fail  0 K  1139.7 tube  30.544 gus  1.00 (16 m, 25 ends) mass  31.544 pts  -37.112 | d kg +0.146 dK   +33.1 dpts -0.010 | views 000 zm 6 pk 3 worst 0.855 pass 2
+opt +CUDHr (extra)                 ok 1 fail  0 K  1112.8 tube  30.549 gus  1.08 (18 m, 27 ends) mass  31.629 pts  -37.362 | d kg +0.231 dK    +6.1 dpts -0.260 | views 000 zm 6 pk 3 worst 0.859 pass 2
+opt +RFR+CEEC                      ok 1 fail  0 K  1128.4 tube  30.610 gus  0.92 (16 m, 23 ends) mass  31.530 pts  -37.154 | d kg +0.131 dK   +21.7 dpts -0.052 | views 000 zm 6 pk 3 worst 0.847 pass 2
+--- lever 6: gussets versus upsizing ---
+no gusset credit where a rung exists ok 0 fail  0 K  1247.2 tube  32.033 gus  0.00 ( 0 m,  0 ends) mass  32.033 pts  -37.163 | d kg +0.635 dK  +140.5 dpts -0.061 | views 200 zm 6 pk 3 worst 0.842 pass 4
+    A 6.41m B 11.87m C 11.65m N 6.06m
+    <strong>member</strong>    <strong>tube</strong>    <strong>L</strong>    <strong>util</strong>    <strong>utilG</strong>    <strong>hotEnds</strong>    <strong>status</strong>
+    <strong>______</strong>    <strong>____</strong>    <strong>_</strong>    <strong>____</strong>    <strong>_____</strong>    <strong>_______</strong>    <strong>______</strong>
+
+
+--- lever 7: r6Final additions waived ---
+waive rack lateral RK-RK_          ok 1 fail  0 K  1094.0 tube  30.243 gus  1.00 (17 m, 25 ends) mass  31.243 pts  -36.971 | d kg -0.156 dK   -12.6 dpts +0.131 | views 000 zm 6 pk 3 worst 0.855 pass 2
+waive rear C floor                 ok 1 fail  0 K  1109.7 tube  30.093 gus  0.96 (18 m, 24 ends) mass  31.053 pts  -36.647 | d kg -0.345 dK    +3.1 dpts +0.455 | views 000 zm 6 pk 3 worst 0.858 pass 2
+    CU-PM base N sized N
+    CL-PB base N sized B
+    PB-PM base N sized B
+    PM-PT base N sized N
+waive both                         ok 1 fail  0 K  1097.0 tube  29.937 gus  0.96 (18 m, 24 ends) mass  30.897 pts  -36.516 | d kg -0.501 dK    -9.6 dpts +0.586 | views 000 zm 6 pk 3 worst 0.855 pass 2
+--- lever 8 (sensitivity only): bump 2.5 g ---
+bump case "Bump 3.0 g vertical (one wheel)": Fz/staticFz = [3 3 3 3]; curb "Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel)": Fz/static [3 3 3 3] Fy/static [-2 -2 -2 -2]
+bump 2.5 g (curb unchanged)        ok 1 fail  0 K  1089.1 tube  30.325 gus  1.04 (18 m, 26 ends) mass  31.365 pts  -37.152 | d kg -0.034 dK   -17.5 dpts -0.050 | views 000 zm 6 pk 3 worst 0.949 pass 2
+bump 2.5 g + curb 2.5 g vertical   ok 1 fail  0 K  1089.1 tube  30.325 gus  1.04 (18 m, 26 ends) mass  31.365 pts  -37.152 | d kg -0.034 dK   -17.5 dpts -0.050 | views 000 zm 6 pk 3 worst 0.949 pass 2
+
+[mrq m005: 31.9 s, finished 18-Nov-2026 13:41:45]

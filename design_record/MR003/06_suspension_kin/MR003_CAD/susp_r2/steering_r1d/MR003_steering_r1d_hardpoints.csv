@@ -1,0 +1,9 @@
+"# MR003 steering r1d (22 Nov 2026): r1c + TRO moved on the upright (lead-accepted option a), rack NOT moved, positive rack stops +-27.0 mm. Car frame X rearward, Y left, Z up, mm. _rh: Y_sw = -Y."
+point,x,y,z,note
+TRI_L,-122.72,144.75,309.1408,"inner tie-rod point (NARRco clevis pin) - unchanged from r1c"
+TRI_R,-122.72,-144.75,309.1408,
+TRO_L,-86.8191,553.3337,345.3277,"outer tie-rod point (upright r2 steering arm) = r1c + (18.0, -1.5, 5.0)"
+TRO_R,-86.8191,-553.3337,345.3277,
+RACK_AXIS_CENTRE,-122.72,0,309.1408,"unchanged from r1c (rack +3.2512 X / +1.0742 Z from r6.3e as issued)"
+RACK_STOP,27.0,,,"positive rack travel stops +-27.0 mm from centre (T 2.8.3); handwheel +-95.6 deg at 101.65 mm/rev"
+TIE_ROD_LENGTH,411.751,,,"centre to centre at ride (r1c 411.657)"

@@ -1,0 +1,9 @@
+run 20261118T131432_45fe47 done
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash\snapshots\ie_1_layout.png
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash\snapshots\ie_2_frame_margins.png
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash\snapshots\aero_1_ride_height_map.png
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash\snapshots\aero_2_scored_configurations.png
+C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash\snapshots\aero_3_side_sketch.png
+status []
+
+[mrq d008: 87.9 s, finished 18-Nov-2026 17:15:58]

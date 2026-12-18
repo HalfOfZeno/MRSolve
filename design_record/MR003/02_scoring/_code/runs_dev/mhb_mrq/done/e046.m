@@ -1,0 +1,4 @@
+% e046 (front actuation F05C, seed only): as F05B (out of plane <= 8, transmission >= 60, progression >= 1, lever cap 100, span <= 60, keep-outs) with the motion-ratio floor at 0.89 (lead: "MR >= 0.89, solve"); start = the F05B best point
+clear PR_PULL H11_HPF PR_MIS PR_MRLO; Z46 = load('C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\cadpack\actuation\hp_F04G_R05B.mat'); H11_HPR = Z46.hpRear; S46 = load('C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\pullrod\F05B_seed.mat');
+PR_PULL = false; PR_HP0 = S46.pr_hpS; PR_MU = 60; PR_MIS = 8; PR_MRLO = 0.89; PR_NEXTRA = 2; LABEL = 'F05C'; cd('C:\Users\yoges\Documents\FSAE_SimSuite');
+try, run('C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\pullrod\pr_seed.m'); catch err, fprintf('ERROR %s\n', err.message); for kk = 1:numel(err.stack), fprintf('  %s line %d\n', err.stack(kk).name, err.stack(kk).line); end, end

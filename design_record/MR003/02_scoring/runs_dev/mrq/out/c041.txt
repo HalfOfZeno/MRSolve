@@ -1,0 +1,51 @@
+  Columns 1 through 12
+
+    {'meta'}    {'model'}    {'geometry'}    {'mass'}    {'setup'}    {'tires'}    {'aero'}    {'powertrain'}    {'brakes'}    {'steering'}    {'chassis'}    {'design'}
+
+  Columns 13 through 16
+
+    {'structure'}    {'ref'}    {'sim'}    {'driver'}
+
+meta: name iteration suiteVersion hardpointSet ledgerFile spec source specHash
+geometry: hpFront hpRear wheelbase_m trackFront_m trackRear_m wheelbaseBallJoint_mm wheelRadius_m tireSectionWidth_m overallWidthAllowance_m overallWidth_m rimRadius_m rimInnerRadius_m uprightAxialMin_mm uprightRadiusMin_mm
+mass: car_kg driver_kg total_kg frontFraction cgHeight_m unsprungPerCorner_kg unsprungCgHeight_m Izz_kgm2 Ixx_kgm2 Iyy_kgm2 wheelInertia_kgm2 useComponents components fromComponents
+setup: springRateFront_Npmm springRateRear_Npmm arbFront_NmPerDeg arbRear_NmPerDeg arbArm_mm arbBarLength_mm arbMotionRatio staticCamberFront_deg staticCamberRear_deg staticToeFront_deg staticToeRear_deg brakeBiasFront rideHeightCompressionFrac designWheelTravel_mm damper springCatalog_lbin
+tires: model name Fz0 R0 pCy1 pDy1 pDy2 pDy3 pEy1 pEy2 pKy1 pKy2 pKy3 pHy1 pHy2 pHy3 pVy1 pVy2 pVy3 pVy4 pCx1 pDx1 pDx2 pEx1 pEx2 pEx3 pKx1 pKx2 pKx3 pHx1 pVx1 rBx1 rBx2 rCx1 rBy1 rBy2 rCy1 qDz1 qDz2 qBz1
+aero: CL CD A CoP_front_frac rho_air pitch_sensitivity_CL_per_g pitch_sensitivity_CD_per_g rideHeightFront_mm rideHeightRear_mm map rearWing cfdFactor cfdFactorUncertainty
+powertrain: engine driveline driveLayout rearDriveBias rearDriveInboard
+brakes: caliper pedalForceMax_N pedalRatio MCBore_in padMu rotorDiam_in rotorEffRadiusFrac MCLayout balanceBarFront frontInboard rearInboard
+steering: rackModel rackTravel_mm steerOuterDegPerG rackMmPerTurn wheelDiameter_mm wheelCentre_mm pinion_mm efficiency freePlay_deg stiffness_NmPerDeg rackXRange_mm rackAheadOfFrontHoop tieRodAngleMax_deg
+chassis: frontHoopX_mm mainHoopX_mm sideHalfWidth_mm sideWallDepth_mm lowerSISHeight_mm cvMaxAngle_deg torsionalStiffness_NmPerDeg massPerStiffness_kgPerNmDeg sisHeight_mm pickupStandoff_mm sideHalfWidthRear_mm actuationBoxFront_mm frontHoopHalfWidth_mm mainHoopHalfWidth_mm rearPostX_mm sisBand_mm hoopBaseBand_mm halfShaftZ_mm mainHoopLean_deg frontBulkheadX_mm stations cornerBoxFront_mm hoopCouplingFront actuationKeepOutFront cornerBoxRear_mm hoopCouplingRear toeLinkPostRear actuationKeepOutRear actuationBoxRear_mm
+design: apexAngleRange_deg maxPivotInclination_deg kingpinLengthMin_mm maxHeaveCamber_deg minGroundClearance_mm rcMigrationTol_mm tyreClearance_mm travelDesign_mm rideFreqTarget_Hz rollGradientTarget_degPerG rearBumpSteerFirst fundamentals wheelRateTarget_Npmm
+structure: loadFactors safetyFactor bucklingK material catalogue speeds_mps compliance
+ref: latAccel_g wheelVelocity_mmps
+sim: V_grid_mps n_loops mesh_m kinThetaVec_deg racingLine
+driver: skill previewTime_s steerRateMax_degps reactionDelay_s skillUncertainty
+
+=== chassis\frameStations.m (155 lines)
+  14: %   v.dMH   Main Hoop base shift relative to the driver (+ rearward)
+  16: %   v.dzH   driver (hip) height shift, mm (+ up): the whole Percy posture moves
+  18: %   v.gE    extra engine-to-seat-back gap, mm >= 0 (engine, gearbox and the
+  32: d = getfield_or(v, 'dxD', 0); dFH = getfield_or(v, 'dFH', 0); dMH = getfield_or(v, 'dMH', 0); lean = getfield_or(v, 'lean', B.mh.lean);
+  33: gE = getfield_or(v, 'gE', 0); dz = getfield_or(v, 'dzH', 0); L = getfield_or(v, 'L', B.L0); dd = getfield_or(v, 'dd', B.diff.x - B.L0);
+  35: S.v = struct('dxD', d, 'dzH', dz, 'dFH', dFH, 'dMH', dMH, 'lean', lean, 'gE', gE, 'L', L, 'dd', dd, 'dzE', dzE, 'thE', thE, 'dzd', dzd);
+  38: S.engineShift = d + gE;
+  39: pv = [B.engine.spr(1) + d + gE, B.engine.spr(3)];               % countershaft (pitch pivot), after the X shift
+  44: c0 = poseXZ([B.engine.com(1) + d + gE, B.engine.com(3)]); S.engine.com([1 3]) = c0;
+  45: [bx_, bz_] = meshgrid(B.engine.box(1, :) + d + gE, B.engine.box(3, :)); bxz = poseXZ([bx_(:), bz_(:)]);
+  56: % pedal box (4 Nov 2026, team floor-mount 3-pedal box, car/carMR003.m brakes.pedalBox_mm): pads at the Percy toe point,
+  73: S.mh = B.mh; S.mh.x = B.mh.x + d + dMH; S.mh.lean = lean;
+ 115: % (posed above: X shift d + gE, pitch thE about the countershaft, height dzE)
+missing C:\Users\yoges\Documents\FSAE_SimSuite\chassis\optimizeFrameLayout.m
+
+=== rules\checkFrameRules.m (486 lines)
+  14: %                     MR002E and MR003_REF Percy sketches), lean 0, braceAngle 0; 16 Nov 2026: skid (mm above the
+  27: %   opts.seatShell    mm the seat's lowest point sits below the Percy hip-circle bottom (default 0), FS T 4.6.1
+  54: rows = add(rows, 'Helmet to FH-top / MH-top line', cite('FS T 4.3.1.a', 'F.5.6.4.a'), c1, 50, '>=', mH, 'gate', 'top surfaces of the hoops; Percy head circle R150');
+  97: % upper common tangent of the Percy shoulder circle (D200, FS T 4.3.2 template) and the bar - not shoulder centre to bar
+ 136:             S.pedalEnv(1, 1) - max(S.bh.x + r, S.bh.x - r + 25), 0, '>=', 0, 'gate', 'team pedal box 240 x 330 x 230 + 20 mm envelope, pads at the Percy toe');
+ 138:         rows = add(rows, 'Pedal box + master cylinders (envelope) behind the front-bulkhead structure', 'F.8.6.3 / FS T 3.20.1', S.pedalEnv(1, 1) - (S.bh.x + r), 25, '>=', 0, 'gate', 'team pedal box 240 x 330 x 230 + 20 mm envelo
+ 142: rows = add(rows, 'Percy hip centre to pedal face (toe point until the pedal box)', 'FS T 4.3.4', norm(toe - S.driver.hip), 915, 'info', 0, 'info', 'gate once the pedal-box face is known');
+missing C:\Users\yoges\Documents\FSAE_SimSuite\chassis\layoutEnvelope.m
+
+[mrq c041: 5.0 s, finished 19-Nov-2026 13:00:43]

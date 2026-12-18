@@ -1,0 +1,15 @@
+    {'CAND'}    {'GR'}    {'Gn'}    {'I5b'}    {'SET'}    {'dh'}    {'r0'}    {'ra'}    {'rb'}    {'CANDN'}    {'ENUM'}    {'clearBase'}
+
+struct
+     1     6
+
+    {'name'}    {'var'}    {'I'}    {'M0'}    {'so'}    {'r'}    {'clear'}    {'log'}
+
+1: name=D-H30 (BB_-BF-F1 kept) | var=D | I<struct [1 1]> | M0<struct [1 1]> | so<struct [1 1]> | r<struct [1 1]> | clear<struct [1 1]> | log<cell [1 14]> | 
+2: name=N-H30 (BB_-BF-F1 kept) | var=N | I<struct [1 1]> | M0<struct [1 1]> | so<struct [1 1]> | r<struct [1 1]> | clear<struct [1 1]> | log<cell [1 14]> | 
+3: name=D-stock (BB-BF-F1_ kept) | var=D | I<struct [1 1]> | M0<struct [1 1]> | so<struct [1 1]> | r<struct [1 1]> | clear<struct [1 1]> | log<cell [1 14]> | 
+4: name=N-stock (BB-BF-F1_ kept) | var=N | I<struct [1 1]> | M0<struct [1 1]> | so<struct [1 1]> | r<struct [1 1]> | clear<struct [1 1]> | log<cell [1 14]> | 
+5: name=D-H30 min-mass (no floor X, no RK-F8) | var=D | I<struct [1 1]> | M0<struct [1 1]> | so<struct [1 1]> | r<struct [1 1]> | clear<struct [1 1]> | log<cell [1 12]> | 
+6: name=N-H30 min-mass (no floor X, no RK-F8) | var=N | I<struct [1 1]> | M0<struct [1 1]> | so<struct [1 1]> | r<struct [1 1]> | clear<struct [1 1]> | log<cell [1 12]> | 
+
+[mrq c011: 4.7 s, finished 18-Nov-2026 18:33:08]

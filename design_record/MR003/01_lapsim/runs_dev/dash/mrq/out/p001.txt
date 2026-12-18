@@ -1,0 +1,293 @@
+pid 14028, ShowFigureWindows 1, version 26.1.0.3251617 (R2026a) Update 2
+62 runs
+20261119T090739_5108be derive    MR002G   gateFailed | corners:gateFailed 
+20261119T083730_964ef8 derive    MR002G   gateFailed | corners:gateFailed 
+20261119T082614_95bf14 derive    MR002G   gateFailed | corners:gateFailed 
+20261118T090547_2b23c7 derive    MR002G   gateFailed | corners:gateFailed 
+20261118T085754_f600d8 derive    MR002G   gateFailed | corners:gateFailed 
+20261117T145619_1b67a2 derive    MR002G   gateFailed | corners:gateFailed 
+20261117T141729_5aca80 derive    MR002G   gateFailed | corners:gateFailed 
+20261117T141155_cef7b0 derive    MR002G   running    | 
+20261117T133906_ee6002 derive    MR002G   gateFailed | corners:gateFailed 
+20261117T122803_e5ad34 derive    MR002G   gateFailed | corners:gateFailed 
+20261117T094722_9bcb42 derive    MR002G   gateFailed | corners:gateFailed 
+20261117T094516_000a66 derive    MR002G   gateFailed | corners:gateFailed 
+20261117T094515_de0b54 derive    MR002G   gateFailed | corners:gateFailed 
+20261117T094515_a98f3c derive    MR002G   gateFailed | corners:gateFailed 
+20261117T092651_93df28 derive    MR002G   running    | 
+20261117T092651_80f93c derive    MR002G   failed     | corners:failed 
+20261117T084536_2c0b45 derive    MR002G   gateFailed | corners:gateFailed 
+20261117T084536_99f82e derive    MR002G   gateFailed | corners:gateFailed 
+20261117T084536_7506b0 derive    MR002G   gateFailed | corners:gateFailed 
+20261117T084536_68f0fc derive    MR002G   running    | 
+20261117T081551_83d983 derive    MR002G   running    | 
+20261117T080909_7c31b2 derive    MR002G   failed     | corners:failed 
+20261117T080410_90985b derive    MR002G   failed     | corners:failed 
+20261117T074153_80442f derive    MR002G   gateFailed | corners:gateFailed 
+20261117T044836_737526 derive    MR002G   failed     | corners:failed 
+20261117T044836_8d2b84 derive    MR002G   running    | 
+20261117T001344_351310 derive    MR002G   gateFailed | corners:gateFailed 
+20261116T231639_f7a19e derive    MR002G   gateFailed | corners:gateFailed 
+20261116T223158_9ca398 derive    MR002G   gateFailed | layoutMass:gateFailed 
+20261116T222818_f067f2 derive    MR002G   gateFailed | corners:gateFailed 
+20261116T211240_4d443d derive    MR002G   gateFailed | corners:gateFailed 
+20261116T211240_7b1195 derive    MR002G   gateFailed | corners:gateFailed 
+20261116T203404_929316 derive    MR002G   gateFailed | layoutMass:gateFailed 
+20261116T195207_7bd130 derive    MR002G   gateFailed | layoutMass:gateFailed 
+20261116T194915_aab417 derive    MR002G   gateFailed | corners:gateFailed 
+20261116T194008_78206a derive    MR002G   gateFailed | layoutMass:gateFailed 
+20261116T190033_41483d derive    MR002G   gateFailed | corners:gateFailed 
+20261116T185418_4b975e derive    MR002G   running    | 
+20261116T184728_44fd59 derive    MR002G   gateFailed | layoutMass:gateFailed 
+20261116T183347_7f4230 derive    MR002G   running    | 
+20261116T183333_6c456d derive    MR002G   failed     | corners:failed 
+20261116T183231_8f5287 derive    MR002G   failed     | corners:failed 
+20261116T183209_60c1bb derive    MR002G   gateFailed | layoutMass:gateFailed 
+20261116T175511_48454f derive    MR002G   done       | layoutMass:done 
+20261116T043541_8398bd derive    MR002G   gateFailed | layoutMass:gateFailed 
+20261116T001737_07ae30 derive    MR002G   done       | layoutMass:done 
+20261115T235008_6e0ddc derive    MR002G   done       | layoutMass:done 
+20261115T231502_dd83d9 derive    MR002G   done       | layoutMass:done 
+20261115T224721_d23138 derive    MR002G   gateFailed | layoutMass:gateFailed 
+20261115T223046_793c89 derive    MR002G   running    | 
+20261115T221044_a2aa20 derive    MR002G   done       | layoutMass:done 
+20261115T214935_cf45ca derive    MR002G   done       | layoutMass:done 
+20261115T212839_33737a derive    MR002G   gateFailed | layoutMass:gateFailed 
+20261115T205332_f2fb9f derive    MR002G   done       | layoutMass:done 
+20261115T204218_62c50c derive    MR002G   done       | layoutMass:done 
+20261115T184508_d76775 derive    MR002G   done       | layoutMass:done 
+20261115T180617_0a9c3f evaluate  MR002G   done       | sensitivities:done 
+20261115T142247_aadc05 evaluate  MR002G   gateFailed | monteCarlo:gateFailed 
+20261115T122640_8aa8f6 evaluate  MR002G   gateFailed | monteCarlo:gateFailed 
+20261115T110026_ca4a53 evaluate  MR002G   gateFailed | monteCarlo:gateFailed 
+20261115T095121_c1a381 evaluate  MR002G   done       | monteCarlo:done 
+20261115T084227_db6442 derive    MR002F   done       | score:done 
+ M app/MRSolve.m
+ M solveline/solvelineStages.m
+ M solveline/stageViews.m
+?? "Claude outputs/"
+?? app/pages/pageAero.m
+?? app/pages/pageIntakeExhaust.m
+?? data/car/MR003/MR003_aero_geometry_revA.csv
+?? data/car/MR003/MR003_ie_capsules_revD.csv
+?? proposals/
+?? reports/ranking/ranking_v2c.mat
+?? runs/20261116T043541_8398bd/
+?? runs/20261116T175511_48454f/
+?? runs/20261116T183209_60c1bb/
+?? runs/20261116T183231_8f5287/
+?? runs/20261116T183333_6c456d/
+?? runs/20261116T183347_7f4230/
+?? runs/20261116T184728_44fd59/
+?? runs/20261116T185418_4b975e/
+?? runs/20261116T190033_41483d/
+?? runs/20261116T194008_78206a/
+?? runs/20261116T194915_aab417/
+?? runs/20261116T195207_7bd130/
+?? runs/20261116T203404_929316/
+?? runs/20261116T211240_4d443d/
+?? runs/20261116T211240_7b1195/
+?? runs/20261116T222818_f067f2/
+?? runs/20261116T223158_9ca398/
+?? runs/20261116T231639_f7a19e/
+?? runs/20261117T001344_351310/
+?? runs/20261117T044836_737526/
+?? runs/20261117T044836_8d2b84/
+?? runs/20261117T074153_80442f/
+?? runs/20261117T080410_90985b/
+?? runs/20261117T080909_7c31b2/
+?? runs/20261117T081551_83d983/
+?? runs/20261117T084536_2c0b45/
+?? runs/20261117T084536_68f0fc/
+?? runs/20261117T084536_7506b0/
+?? runs/20261117T084536_99f82e/
+?? runs/20261117T092651_80f93c/
+?? runs/20261117T092651_93df28/
+?? runs/20261117T094515_a98f3c/
+?? runs/20261117T094515_de0b54/
+?? runs/20261117T094516_000a66/
+?? runs/20261117T094722_9bcb42/
+?? runs/20261117T122803_e5ad34/
+?? runs/20261117T133906_ee6002/
+?? runs/20261117T141155_cef7b0/
+?? runs/20261117T141729_5aca80/
+?? runs/20261117T145619_1b67a2/
+?? runs/20261118T085754_f600d8/
+?? runs/20261118T090547_2b23c7/
+?? runs/20261119T082614_95bf14/
+?? runs/20261119T083730_964ef8/
+?? runs/20261119T090739_5108be/
+?? solveline/stages/stageAeroPackage.m
+?? solveline/stages/stageIntakeExhaust.m
+?? solveline/views/viewAeroPackage.m
+?? solveline/views/viewIntakeExhaust.m
+?? viz/app/vizAeroConfigs.m
+?? viz/app/vizAeroMap.m
+?? viz/app/vizAeroSide.m
+?? viz/app/vizIeLayout.m
+?? viz/app/vizIeMargins.m
+
+    {'name'}    {'Ms'}    {'Me'}    {'o'}    {'R'}    {'Rn'}    {'I'}    {'car'}    {'hot'}    {'tubeKg'}    {'gq'}
+
+name     char [1 4]
+Ms       struct [1 1]
+Me       struct [1 1]
+o        struct [1 1]
+R        struct [1 1]
+Rn       struct [1 1]
+I        struct [1 1]
+car      struct [1 1]
+hot      double [1 1]
+tubeKg   double [1 1]
+gq       logical [126 1]
+--- Ms
+          nodes: [38×5 table]
+        members: [81×6 table]
+          tubes: [1×1 struct]
+       topology: 'r3 (CT brace, 1.25 family, bay D19)'
+          loads: [1×1 struct]
+          views: [1×1 struct]
+         plates: [1×1 struct]
+          hosts: [1×1 struct]
+           pick: [1×1 struct]
+           info: [1×1 struct]
+           foot: 'CT'
+         family: '1.25'
+            bay: 'D19'
+       allNodes: [1×1 struct]
+    centreNames: {'PX'  'BF'  'BX'  'FX'  'DLa'  'DLb'  'DHa'  'DHb'  'EA'  'EB'  'EC'  'ED'  'HX'  'ELa'  'ELb'}
+          rackX: -125.9712
+
+--- Ms.members head
+      <strong>a</strong>          <strong>b</strong>       <strong>mirror</strong>      <strong>cls</strong>       <strong>tube</strong>                    <strong>note</strong>               
+    <strong>______</strong>    <strong>_______</strong>    <strong>______</strong>    <strong>________</strong>    <strong>_____</strong>    <strong>__________________________________</strong>
+
+    {'F1'}    {'F7' }    {'y'}     {'hoop'}    {'H'}    {'front hoop (T 3.10.1)'         }
+    {'F7'}    {'F8' }    {'y'}     {'hoop'}    {'H'}    {'front hoop (T 3.10.1)'         }
+    {'F8'}    {'FB' }    {'y'}     {'hoop'}    {'H'}    {'front hoop (T 3.10.1)'         }
+    {'FB'}    {'FT' }    {'y'}     {'hoop'}    {'H'}    {'front hoop (T 3.10.1)'         }
+    {'FT'}    {'FT_'}    {'n'}     {'hoop'}    {'H'}    {'front hoop top'                }
+    {'M1'}    {'ME' }    {'y'}     {'hoop'}    {'H'}    {'main hoop (T 3.9.1, one piece)'}
+    {'ME'}    {'M8' }    {'y'}     {'hoop'}    {'H'}    {'main hoop (T 3.9.1, one piece)'}
+    {'M8'}    {'M3' }    {'y'}     {'hoop'}    {'H'}    {'main hoop (T 3.9.1, one piece)'}
+
+       A: [31.7500 2.1082]
+       B: [31.7500 1.2446]
+       C: [25.4000 1.2446]
+       N: [19.0500 0.8890]
+     PLT: [20 1]
+     ENG: [80 6]
+     LNK: [12 6]
+       H: [30 2]
+    LNKB: [12.4000 6.2000]
+
+--- o
+         fail: 0
+      nGusset: 22
+    gusset_kg: 2.5600
+      tube_kg: 29.0263
+      plate_m: 6.7134
+        worst: 0.9019
+            Q: [1×1 struct]
+       passes: 1
+
+--- o.Q
+                LC: [1×14 struct]
+                 X: [62×3 double]
+                 E: [126×2 double]
+          nodeMass: [62×1 double]
+                ok: 1
+             cases: {1×14 cell}
+              kind: {'ggv'  'ggv'  'ggv'  'ggv'  'ggv'  'ggv'  'design'  'design'  'design'  'design'  'design'  'design'  'design'  'design'}
+              info: [1×1 struct]
+       residualRel: [14×1 double]
+               lab: {126×1 cell}
+              role: {126×1 cell}
+             allow: [1×1 struct]
+              util: [126×14 double]
+             butil: [126×14 double]
+             table: [126×10 table]
+                 R: [1×1 struct]
+          massTube: 83.7922
+           chain_N: 7.5638e+03
+           utilEnd: [126×2×14 double]
+           utilTip: [126×14 double]
+            gtable: [126×7 table]
+           nGusset: 72
+        gussetMass: 2.8938
+             nFail: 0
+    nGussetMembers: 24
+
+--- gtable
+      <strong>member</strong>       <strong>tube</strong>      <strong>L</strong>      <strong>util</strong>       <strong>utilG</strong>     <strong>hotEnds</strong>      <strong>status</strong>  
+    <strong>___________</strong>    <strong>_____</strong>    <strong>___</strong>    <strong>_______</strong>    <strong>_______</strong>    <strong>_______</strong>    <strong>__________</strong>
+
+    {'F1-F7'  }    {'H'}    119    0.93895    0.44826       0       {'ok'    }
+    {'F1_-F7_'}    {'H'}    119    0.94939    0.45102       0       {'ok'    }
+    {'F7-F8'  }    {'H'}    184     1.1299    0.44716       2       {'gusset'}
+    {'F7_-F8_'}    {'H'}    184     1.1437    0.45612       2       {'gusset'}
+    {'F8-FB'  }    {'H'}    287    0.55589    0.40493       0       {'ok'    }
+    {'F8_-FB_'}    {'H'}    287     0.5637    0.41349       0       {'ok'    }
+    {'FB-FT'  }    {'H'}    153    0.56431    0.36135       0       {'ok'    }
+    {'FB_-FT_'}    {'H'}    153    0.56976     0.3648       0       {'ok'    }
+
+--- R
+      plateAeq: []
+             K: 777.2344
+      massTube: 83.7922
+     massPlate: 0
+          mass: 83.7922
+     zeroModes: 6
+          warn: {3×1 cell}
+         split: [0.2912 0.5001 0.2087]
+       members: [122×8 table]
+      nMembers: 122
+    massByTube: [7×3 table]
+      topology: 'r3 (CT brace, 1.25 family, bay D19)'
+          info: [1×1 struct]
+         views: [1×1 struct]
+      viewFree: [1×1 struct]
+    pickupTest: [8×6 table]
+             F: [1×1 struct]
+
+--- Rn
+      plateAeq: []
+             K: 653.6655
+      massTube: 30.6802
+     massPlate: 0
+          mass: 30.6802
+     zeroModes: 6
+          warn: {0×1 cell}
+         split: [0.2503 0.4904 0.2593]
+       members: [107×8 table]
+      nMembers: 107
+    massByTube: [6×3 table]
+      topology: 'r3 (CT brace, 1.25 family, bay D19)'
+          info: [1×1 struct]
+         views: [1×1 struct]
+      viewFree: [1×1 struct]
+    pickupTest: [8×6 table]
+             F: [1×1 struct]
+
+--- I
+       S12: [1×1 struct]
+         v: [1×1 struct]
+         S: [1×1 struct]
+         B: [1×1 struct]
+       hpR: [1×1 struct]
+       hpF: [1×1 struct]
+     cloud: [22360×3 double]
+        ie: [1×22 struct]
+       src: [1×1 struct]
+    rearKO: [1×15 struct]
+
+hot 28 tubeKg 29.2381
+   126     1
+
+Me struct [1 1]
+SR struct [1 1]
+carN struct [1 1]
+meta struct [1 1]
+r62 struct [1 1]
+
+[mrq p001: 11.0 s, finished 20-Nov-2026 01:12:10]

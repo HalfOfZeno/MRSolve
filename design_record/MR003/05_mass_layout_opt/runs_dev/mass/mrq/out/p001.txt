@@ -1,0 +1,244 @@
+  Name          Size                Bytes  Class      Attributes
+
+  I5            1x1               1127639  struct               
+  LC5           1x6                  9965  struct               
+  aeroO         1x1                  1812  struct               
+  ans           1x38                   76  char                 
+  car5          1x1                636674  struct               
+  ko5           1x1               1074021  struct               
+  mounts0       1x1                   379  struct               
+  mrqAge        1x1                     8  double               
+  mrqAlive      1x1                     1  logical              
+  mrqBeat       1x1                     8  uint64               
+  mrqCode       1x1033               2066  char                 
+  mrqDone       1x62                  124  char                 
+  mrqF          1x67                  134  char                 
+  mrqHb         1x71                  142  char                 
+  mrqI          1x1                   964  struct               
+  mrqIdle       1x1                     8  uint64               
+  mrqIn         1x60                  120  char                 
+  mrqK          1x1                     8  double               
+  mrqL          1x1                   956  struct               
+  mrqN          1x1                     8  double               
+  mrqNm         1x4                     8  char                 
+  mrqOut        1x61                  122  char                 
+  mrqPid        1x1                     8  double               
+  mrqQ          1x57                  114  char                 
+  mrqStop       1x1                     1  logical              
+  mrqT          1x1                     8  uint64               
+  mrqW          1x42                   84  char                 
+  r61           1x1               2637282  struct               
+
+    {'Ms'}    {'o'}    {'R'}    {'Rn'}    {'Rc'}    {'I'}    {'name'}
+
+    {'fail'}    {'nGusset'}    {'gusset_kg'}    {'tube_kg'}    {'plate_m'}    {'worst'}    {'Q'}    {'passes'}
+
+  Columns 1 through 13
+
+    {'LC'}    {'X'}    {'E'}    {'nodeMass'}    {'ok'}    {'cases'}    {'kind'}    {'info'}    {'residualRel'}    {'lab'}    {'role'}    {'allow'}    {'util'}
+
+  Columns 14 through 24
+
+    {'butil'}    {'table'}    {'R'}    {'massTube'}    {'chain_N'}    {'utilEnd'}    {'utilTip'}    {'gtable'}    {'nGusset'}    {'gussetMass'}    {'nFail'}
+
+  Column 25
+
+    {'nGussetMembers'}
+
+  Columns 1 through 11
+
+    {'memberMass_kg'}    {'mass_kg'}    {'ok'}    {'elForce'}    {'tension'}    {'bending'}    {'torque'}    {'residual'}    {'residualRel'}    {'caseNames'}    {'A'}
+
+  Columns 12 through 18
+
+    {'I'}    {'D'}    {'t'}    {'L'}    {'alive'}    {'isEngine'}    {'Lb'}
+
+memberMass_kg: double [122 1]
+mass_kg: double [1 1]
+ok: logical [1 1]
+elForce: double [126 12 14]
+tension: double [126 14]
+bending: double [126 14]
+torque: double [126 14]
+residual: double [14 1]
+residualRel: double [14 1]
+caseNames: cell [1 14]
+A: double [126 1]
+I: double [126 1]
+D: double [126 1]
+t: double [126 1]
+L: double [126 1]
+alive: logical [126 1]
+isEngine: logical [126 1]
+Lb: double [126 1]
+  Columns 1 through 6
+
+    {'Max lateral (lap…'}    {'Max lateral (lap…'}    {'Max braking (lap…'}    {'Max traction (la…'}    {'Combined braking…'}    {'Combined braking…'}
+
+  Columns 7 through 12
+
+    {'Bump 3.0 g verti…'}    {'Bump 3.0 g verti…'}    {'Bump 3.0 g verti…'}    {'Bump 3.0 g verti…'}    {'Curb strike 3.0 …'}    {'Curb strike 3.0 …'}
+
+  Columns 13 through 14
+
+    {'Curb strike 3.0 …'}    {'Curb strike 3.0 …'}
+
+  Columns 1 through 13
+
+    {'ggv'}    {'ggv'}    {'ggv'}    {'ggv'}    {'ggv'}    {'ggv'}    {'design'}    {'design'}    {'design'}    {'design'}    {'design'}    {'design'}    {'design'}
+
+  Column 14
+
+    {'design'}
+
+     Sy: 305
+    SFr: 1.5000
+    SFd: 1.1500
+
+    pickups: [392×3 table]
+    chain_N: 7.5638e+03
+      cases: [1×8 struct]
+
+       <strong>a</strong>          <strong>b</strong>       <strong>mirror</strong>          <strong>cls</strong>           <strong>tube</strong>                             <strong>note</strong>                        
+    <strong>_______</strong>    <strong>_______</strong>    <strong>______</strong>    <strong>_______________</strong>    <strong>_______</strong>    <strong>___________________________________________________</strong>
+
+    {'PB' }    {'DLa'}    {'n'}     {'non-primary'}    {'B'  }    {'diff low lateral, from RLRAI under the sprocket'}
+    {'DLa'}    {'DLb'}    {'n'}     {'non-primary'}    {'C'  }    {0×0 char                                         }
+    {'DLb'}    {'PB_'}    {'n'}     {'non-primary'}    {'C'  }    {0×0 char                                         }
+    {'PM' }    {'DHa'}    {'n'}     {'non-primary'}    {'C'  }    {'diff high lateral, from RURAI over the sprocket'}
+    {'DHa'}    {'DHb'}    {'n'}     {'non-primary'}    {'C'  }    {0×0 char                                         }
+    {'DHb'}    {'PM_'}    {'n'}     {'non-primary'}    {'C'  }    {0×0 char                                         }
+    {'DLa'}    {'DHa'}    {'n'}     {'plate'      }    {'A'  }    {'diff carrier, left'                             }
+    {'DLb'}    {'DHb'}    {'n'}     {'plate'      }    {'A'  }    {'diff carrier, right'                            }
+    {'M8_'}    {'EA' }    {'n'}     {'mount'      }    {'B'  }    {'engine front right stub'                        }
+    {'M8' }    {'EB' }    {'n'}     {'mount'      }    {'B'  }    {'engine front left stub'                         }
+    {'DHa'}    {'EC' }    {'n'}     {'plate'      }    {'LNK'}    {'carrier plate L (stand-in)'                     }
+    {'DLa'}    {'ELa'}    {'n'}     {'plate'      }    {'LNK'}    {'carrier plate L (stand-in)'                     }
+    {'DHa'}    {'ELa'}    {'n'}     {'plate'      }    {'LNK'}    {'carrier plate L diagonal (stand-in)'            }
+    {'DHb'}    {'ED' }    {'n'}     {'plate'      }    {'LNK'}    {'carrier plate R (stand-in)'                     }
+    {'DLb'}    {'ELb'}    {'n'}     {'plate'      }    {'LNK'}    {'carrier plate R (stand-in)'                     }
+    {'DHb'}    {'ELb'}    {'n'}     {'plate'      }    {'LNK'}    {'carrier plate R diagonal (stand-in)'            }
+    {'EA' }    {'EB' }    {'n'}     {'engine'     }    {'ENG'}    {'crankcase (rigid stand-in)'                     }
+    {'EA' }    {'EC' }    {'n'}     {'engine'     }    {'ENG'}    {'crankcase (rigid stand-in)'                     }
+    {'EA' }    {'ED' }    {'n'}     {'engine'     }    {'ENG'}    {'crankcase (rigid stand-in)'                     }
+    {'EA' }    {'ELa'}    {'n'}     {'engine'     }    {'ENG'}    {'crankcase (rigid stand-in)'                     }
+    {'EA' }    {'ELb'}    {'n'}     {'engine'     }    {'ENG'}    {'crankcase (rigid stand-in)'                     }
+    {'EB' }    {'EC' }    {'n'}     {'engine'     }    {'ENG'}    {'crankcase (rigid stand-in)'                     }
+    {'EB' }    {'ED' }    {'n'}     {'engine'     }    {'ENG'}    {'crankcase (rigid stand-in)'                     }
+    {'EB' }    {'ELa'}    {'n'}     {'engine'     }    {'ENG'}    {'crankcase (rigid stand-in)'                     }
+    {'EB' }    {'ELb'}    {'n'}     {'engine'     }    {'ENG'}    {'crankcase (rigid stand-in)'                     }
+    {'EC' }    {'ED' }    {'n'}     {'engine'     }    {'ENG'}    {'crankcase (rigid stand-in)'                     }
+    {'EC' }    {'ELa'}    {'n'}     {'engine'     }    {'ENG'}    {'crankcase (rigid stand-in)'                     }
+    {'EC' }    {'ELb'}    {'n'}     {'engine'     }    {'ENG'}    {'crankcase (rigid stand-in)'                     }
+    {'ED' }    {'ELa'}    {'n'}     {'engine'     }    {'ENG'}    {'crankcase (rigid stand-in)'                     }
+    {'ED' }    {'ELb'}    {'n'}     {'engine'     }    {'ENG'}    {'crankcase (rigid stand-in)'                     }
+    {'ELa'}    {'ELb'}    {'n'}     {'engine'     }    {'ENG'}    {'crankcase (rigid stand-in)'                     }
+    {'ME_'}    {'EA' }    {'n'}     {'plate'      }    {'C'  }    {'front boss gusset to the MH leg (stand-in)'     }
+    {'ME' }    {'EB' }    {'n'}     {'plate'      }    {'C'  }    {'front boss gusset to the MH leg (stand-in)'     }
+
+EA [1200.3 -185.7 371.3]
+EB [1207.6 176.3 377.8]
+EC [1526.1 75.8 511.2]
+ED [1526.1 -73.2 511.2]
+ELa [1505.1 66.3 253.5]
+ELb [1505.1 -64.7 253.5]
+DLa [1729.3 64 68.7]
+DHa [1721.8 64 421]
+DLb [1729.3 -116 68.7]
+DHb [1721.8 -116 421]
+M8 [1218.1 304.2 386]
+ME [1218.1 304.2 300]
+PB [1689.3 255 159.8]
+PM [1721.8 255 348.8]
+       <strong>member</strong>         <strong>tube</strong>       <strong>L</strong>     <strong>Lb</strong>       <strong>util</strong>                                      <strong>utilCase</strong>                                     <strong>buckling</strong>                                  <strong>bucklingCase</strong>                                  <strong>Nmax_N</strong>    <strong>Mmax_Nm</strong>
+    <strong>_____________</strong>    <strong>_______</strong>    <strong>___</strong>    <strong>___</strong>    <strong>_________</strong>    <strong>_______________________________________________________________________</strong>    <strong>__________</strong>    <strong>_______________________________________________________________________</strong>    <strong>______</strong>    <strong>_______</strong>
+
+    {'DLb-PB_'  }    {'C'  }    171    171       1.5169    {'Bump 3.0 g vertical (one wheel) - RR'                               }             0    {'Max lateral (lap sim peak, left turn)'                              }    3201.9    200.31 
+    {'PB-DLa'   }    {'B'  }    215    215      0.99124    {'Bump 3.0 g vertical (one wheel) - RL'                               }             0    {'Max lateral (lap sim peak, left turn)'                              }    3573.4    203.92 
+    {'DLa-DLb'  }    {'C'  }    180    180      0.98248    {'Bump 3.0 g vertical (one wheel) - RR'                               }             0    {'Max lateral (lap sim peak, left turn)'                              }    2778.6    127.56 
+    {'M8-EB'    }    {'B'  }    129    129       0.9521    {'Combined braking + lateral (friction ellipse, 45 deg)'              }     0.0012547    {'Max lateral (lap sim peak, left turn)'                              }    2281.8    183.38 
+    {'M8_-EA'   }    {'B'  }    121    121       0.9518    {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RR'}      0.001061    {'Max lateral (lap sim peak, right turn)'                             }      2488    202.44 
+    {'DHa-DHb'  }    {'C'  }    180    180      0.93224    {'Bump 3.0 g vertical (one wheel) - RL'                               }     0.0065605    {'Bump 3.0 g vertical (one wheel) - RL'                               }    2156.7    122.05 
+    {'DHb-PM_'  }    {'C'  }    157    157      0.72557    {'Bump 3.0 g vertical (one wheel) - RR'                               }     0.0069187    {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RR'}    3003.7    86.829 
+    {'ME-EB'    }    {'C'  }    150    150      0.70038    {'Combined braking + lateral (friction ellipse, 45 deg)'              }     0.0083842    {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RL'}    3964.8    66.648 
+    {'DHa-EC'   }    {'LNK'}    216    216      0.68202    {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RL'}       0.10361    {'Bump 3.0 g vertical (one wheel) - RL'                               }    3493.9    27.224 
+    {'DHb-ED'   }    {'LNK'}    220    220      0.67712    {'Max lateral (lap sim peak, right turn)'                             }       0.11904    {'Bump 3.0 g vertical (one wheel) - RR'                               }    3873.2    27.314 
+    {'ME_-EA'   }    {'C'  }    139    139      0.67059    {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RR'}     0.0078333    {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RR'}    4291.4    71.186 
+    {'PM-DHa'   }    {'C'  }    204    204      0.52843    {'Bump 3.0 g vertical (one wheel) - RL'                               }      0.012434    {'Bump 3.0 g vertical (one wheel) - RL'                               }    3176.5    57.414 
+    {'DLb-DHb'  }    {'A'  }    352    352      0.51968    {'Bump 3.0 g vertical (one wheel) - RR'                               }     0.0071539    {'Bump 3.0 g vertical (one wheel) - RR'                               }    1925.4    174.76 
+    {'DLa-DHa'  }    {'A'  }    352    352      0.48303    {'Bump 3.0 g vertical (one wheel) - RL'                               }     0.0057157    {'Bump 3.0 g vertical (one wheel) - RL'                               }    2576.2    164.15 
+    {'DLa-ELa'  }    {'LNK'}    291    291      0.47942    {'Bump 3.0 g vertical (one wheel) - RR'                               }       0.31223    {'Max traction (lap sim peak)'                                        }    5806.9     18.29 
+    {'DHb-ELb'  }    {'LNK'}    279    279      0.43442    {'Max lateral (lap sim peak, right turn)'                             }       0.14248    {'Bump 3.0 g vertical (one wheel) - RL'                               }      3552    13.362 
+    {'DLb-ELb'  }    {'LNK'}    295    295      0.43388    {'Bump 3.0 g vertical (one wheel) - RR'                               }       0.13502    {'Bump 3.0 g vertical (one wheel) - RL'                               }    2435.4    18.411 
+    {'DHa-ELa'  }    {'LNK'}    274    274      0.40115    {'Max lateral (lap sim peak, right turn)'                             }       0.19988    {'Max traction (lap sim peak)'                                        }    4183.4     13.43 
+    {'ELa-ELb'  }    {'ENG'}    131    131     0.026888    {'Max traction (lap sim peak)'                                        }    4.7925e-06    {'Bump 3.0 g vertical (one wheel) - RL'                               }    413.89    134.32 
+    {'EB-ELa'   }    {'ENG'}    341    341      0.02527    {'Max traction (lap sim peak)'                                        }    0.00030678    {'Max traction (lap sim peak)'                                        }    3916.9    71.741 
+    {'EC-ED'    }    {'ENG'}    149    149     0.021102    {'Bump 3.0 g vertical (one wheel) - RL'                               }    6.2187e-06    {'Bump 3.0 g vertical (one wheel) - RR'                               }    415.14     127.3 
+    {'EA-EB'    }    {'ENG'}    362    362     0.020248    {'Combined braking + lateral (friction ellipse, 45 deg)'              }    7.9972e-05    {'Max traction (lap sim peak)'                                        }    2358.1    82.121 
+    {'EA-ELa'   }    {'ENG'}    413    413     0.018656    {'Max traction (lap sim peak)'                                        }    0.00030654    {'Max traction (lap sim peak)'                                        }    2667.8    50.332 
+    {'EB-EC'    }    {'ENG'}    360    360     0.016213    {'Max braking (lap sim peak)'                                         }    8.8631e-05    {'Max braking (lap sim peak)'                                         }    1015.3    61.562 
+    {'EA-ELb'   }    {'ENG'}    348    348      0.01512    {'Max traction (lap sim peak)'                                        }    5.4055e-05    {'Combined braking + lateral (friction ellipse, 45 deg)'              }    659.76     71.97 
+    {'EA-ED'    }    {'ENG'}    372    372     0.014595    {'Max braking (lap sim peak)'                                         }    9.4607e-05    {'Max braking (lap sim peak)'                                         }      1013    53.685 
+    {'EB-ELb'   }    {'ENG'}    403    403     0.013008    {'Bump 3.0 g vertical (one wheel) - RL'                               }    0.00022606    {'Bump 3.0 g vertical (one wheel) - RL'                               }    2067.4     46.56 
+    {'EB-ED'    }    {'ENG'}    426    426     0.012232    {'Max braking (lap sim peak)'                                         }    0.00023906    {'Bump 3.0 g vertical (one wheel) - RR'                               }    1951.8    52.619 
+    {'EC-ELa'   }    {'ENG'}    259    259     0.011202    {'Max traction (lap sim peak)'                                        }     5.951e-06    {'Bump 3.0 g vertical (one wheel) - RR'                               }    686.52     44.82 
+    {'EA-EC'    }    {'ENG'}    441    441     0.011017    {'Max braking (lap sim peak)'                                         }    0.00022086    {'Bump 3.0 g vertical (one wheel) - RL'                               }    1686.1    45.926 
+    {'ED-ELa'   }    {'ENG'}    294    294    0.0081804    {'Bump 3.0 g vertical (one wheel) - RL'                               }    7.9983e-05    {'Bump 3.0 g vertical (one wheel) - RL'                               }    1373.1     27.93 
+    {'EC-ELb'   }    {'ENG'}    294    294    0.0080277    {'Bump 3.0 g vertical (one wheel) - RR'                               }    7.7912e-05    {'Bump 3.0 g vertical (one wheel) - RR'                               }    1333.3    27.593 
+    {'ED-ELb'   }    {'ENG'}    259    259    0.0077021    {'Bump 3.0 g vertical (one wheel) - RL'                               }    1.8671e-05    {'Max traction (lap sim peak)'                                        }    413.39    43.257 
+    {'ENGINE-EA'}    {'ENG'}    242    242            0    {'Max lateral (lap sim peak, left turn)'                              }             0    {'Max lateral (lap sim peak, left turn)'                              }    753.14    43.601 
+    {'ENGINE-EB'}    {'ENG'}    235    235            0    {'Max lateral (lap sim peak, left turn)'                              }             0    {'Max lateral (lap sim peak, left turn)'                              }    730.42     40.85 
+    {'ENGINE-EC'}    {'ENG'}    330    330            0    {'Max lateral (lap sim peak, left turn)'                              }             0    {'Max lateral (lap sim peak, left turn)'                              }    755.24    12.021 
+    {'ENGINE-ED'}    {'ENG'}    330    330            0    {'Max lateral (lap sim peak, left turn)'                              }             0    {'Max lateral (lap sim peak, left turn)'                              }    769.32    8.6011 
+
+      A: [31.7500 2.1082]
+      B: [31.7500 1.2446]
+      C: [25.4000 1.2446]
+      N: [19.0500 0.8890]
+    PLT: [20 1]
+    ENG: [80 6]
+    LNK: [12 6]
+      H: [30 2]
+
+    {'cloud'}    {'ie'}    {'rearKO'}
+
+       22360           3
+
+  1×15 <a href="matlab:helpPopup('struct')" style="font-weight:bold">struct</a> array with fields:
+
+    name
+    P
+    r
+
+             <strong>name</strong>                     <strong>P</strong>           <strong>r</strong> 
+    <strong>_______________________</strong>    <strong>_______________</strong>    <strong>__</strong>
+
+    {'diff (DVT-DIFF-A-1)'}    {9100×3 double}     0
+    {'driven sprocket'    }    {1530×3 double}     5
+    {'chain belt'         }    { 310×3 double}     8
+    {'half shaft L -30'   }    {  39×3 double}    15
+    {'CV boot L -30'      }    {   9×3 double}    45
+    {'half shaft L +0'    }    {  39×3 double}    15
+    {'CV boot L +0'       }    {   9×3 double}    45
+    {'half shaft L +30'   }    {  39×3 double}    15
+    {'CV boot L +30'      }    {   9×3 double}    45
+    {'half shaft R -30'   }    {  35×3 double}    15
+    {'CV boot R -30'      }    {   9×3 double}    45
+    {'half shaft R +0'    }    {  35×3 double}    15
+    {'CV boot R +0'       }    {   9×3 double}    45
+    {'half shaft R +30'   }    {  35×3 double}    15
+    {'CV boot R +30'      }    {   9×3 double}    45
+
+    com: [1.3163e+03 0 267.5942]
+    box: [3×2 double]
+    spr: [1.4580e+03 115.8000 357.9570]
+
+       x: 1.6262e+03
+       y: -25.6000
+       z: 251.7903
+    half: 150
+
+    {'S12'}    {'v'}    {'S'}    {'B'}    {'hpR'}    {'hpF'}    {'cloud'}    {'ie'}    {'src'}    {'rearKO'}
+
+
+[mrq p001: 2.5 s, finished 19-Nov-2026 11:05:58]

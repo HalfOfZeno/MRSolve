@@ -1,0 +1,134 @@
+C:\Users\yoges\Documents\FSAE_SimSuite\scoring\fsScoreCar.m
+235 lines
+ 1: function S = fsScoreCar(car, ctx, fidelity, opts)
+ 2: %FSSCORECAR The one FS 2027 dynamic-event scorer of MRSolve: points of a car against a sealed scoring context.
+ 3: %
+ 4: %   S = fsScoreCar(car, ctx, fidelity)
+ 5: %   S = fsScoreCar(car, ctx, fidelity, opts)
+ 6: %
+ 7: % NO HIDDEN INPUTS: fsScoreCar reads no file, keeps no persistent state, reads no environment variable. Everything comes
+ 8: % from car, ctx and opts. (Functions it calls keep their own caches - see MRSolve Step 1 NOTES: carDerive's kinematics
+ 9: % cache, engine_torque_cached, the engine dyno CSV named by the car.)
+10: %
+11: % INPUTS
+12: %   car       car struct (car/carDefault.m layout). car.derived is ignored (re-derived). The scoring conventions of
+13: %             ctx.scoringCar are applied on a copy (fsApplyScoringConventions): aero config, compliance model, scoring
+14: %             redline, launch / traction control removed. The car's own anti-roll bars are NOT used: the bars are a setup
+15: %             choice the scorer makes (see fidelity).
+16: %   ctx       sealed scoring context (FS2027_ctx_v2) from buildScoringContext, or loaded from data/scoring/<name>.mat.
+17: %             Its hash is recomputed and must equal ctx.hash (opts.verifyCtx). Default context buildScoringContext():
+18: %             FS Alpe Adria 2026 CV-class winners, per-course Tmin on real tier-A + generated courses, FSAA Pmax.
+19: %   fidelity  'legacy'   the frozen MR005-F chain (tests/baseline/legacy_chain/mr005fScore.m): two bar searches on the same calibrated
+20: %                        QSS - 'coarse' (bestArbMMM at the calibration speed(s) ctx.Vc, coarse MMM grid flag) and
+21: %                        'fine' (bestArbMMM at ctx.barSearch.legacyFineV_mps = 15 m/s) - each followed by ayCalibration
+22: %                        at ctx.Vc and the event times; the branch with the HIGHER uncapped dynamic total is returned
+23: %                        ("max of two bar searches"; kept ONLY here). Reproduces tests/baseline/MR002F_score.mat
+24: %                        against the 'legacy-FSG26-scaled' context.
+25: %             'qss'      one deterministic bar solve: bestArbMMM over ctx.barSearch.box_NmPerDeg at the calibration
+26: %                        speed(s) ctx.Vc (min and max of ctx.Vc), fine MMM grid flag; ayCalibration at ctx.Vc; event
+27: %                        times. With the default trim-solve MMM (car.sim.mmdGrid false) this equals the legacy
+28: %                        'coarse' branch exactly.
+29: %             'qss-fine' / '7dof'  not implemented yet (error fsScoreCar:notImplemented).
+30: %   opts      struct, all optional (unknown fields are an error):
+ 18: %             FS Alpe Adria 2026 CV-class winners, per-course Tmin on real tier-A + generated courses, FSAA Pmax.
+ 22: %                        at ctx.Vc and the event times; the branch with the HIGHER uncapped dynamic total is returned
+ 34: %             .efficiency  'auto' (default: score D 9.4 when ctx.efficiency.EFmin is finite) | true (error if it is
+ 40: % are the context's (ctx.Pmax.dynamic / .efficiency: the event handbook's, FSAA 2026 [75 75 100 325] / 100; legacy
+ 51: %   .courses         .autocross / .endurance per course: .slug, .kind, .weight, .t_s, .Tmin_s, .pointsUncapped,
+ 52: %                    .pointsCapped, .stretchTmin_s, .stretchPointsUncapped (ctx.tracks order)
+ 53: %   .pointsUncapped  .total, .perEvent (1 x 4): FS 2027 D 9.1.1 formula, NOT capped at Pmax below Tmin (an optimiser
+ 54: %                    still sees gains past the benchmark); floored at Pmin above Tmax. .efficiency (NaN when not scored)
+ 55: %   .pointsCapped    .perEvent (A 1.2.8 cap; perCourse: each course capped, then weighted), .total = their sum (the
+ 56: %                    dynamic-event competition prediction), .Pmax; .efficiency (capped at ctx.Pmax.efficiency) or NaN,
+ 57: %                    .efficiencyNote, .totalWithEfficiency
+ 58: %   .stretch         same points against ctx.stretch (FSG 2026 EV-class winners): .name, .Tmin, .Pmax,
+ 59: %                    .pointsUncapped (.total, .perEvent), .pointsCapped (.total, .perEvent)
+ 60: %   .efficiency      [] or .EF_s2kg, .EFmin_s2kg, .fuel_kg, .laps, .enduranceTotal_s (per course in perCourse mode)
+ 67: %   .warnings        cellstr of flags raised by the scorer (bound-active bars, Efficiency not scored, overrides)
+134: % ---------------------------------------------------------------- points (dynamic events + Efficiency)
+136: if ~isequal(o.efficiency, false) && isfinite(ctx.efficiency.EFmin)
+143: R = fsScoreTimes(tm, ctx, o.efficiency);
+144: eff = R.efficiency;
+145: if isnan(eff.uncapped), warn{end + 1} = ['Efficiency not scored: ' eff.note]; end
+164: S.pointsUncapped = struct('total', R.totalUncapped, 'perEvent', R.perEventUncapped, 'efficiency', eff.uncapped);
+165: S.pointsCapped = struct('total', R.totalCapped, 'perEvent', R.perEventCapped, 'Pmax', R.Pmax, 'efficiency', eff.capped, ...
+166: 'efficiencyNote', eff.note, 'totalWithEfficiency', R.totalCapped + eff.capped);
+167: S.stretch = struct('name', R.stretch.name, 'Tmin', R.stretch.Tmin, 'Pmax', R.stretch.Pmax, ...
+168: 'pointsUncapped', struct('total', R.stretch.totalUncapped, 'perEvent', R.stretch.perEventUncapped), ...
+  Columns 1 through 11
+
+    {'version'}    {'name'}    {'TminSource'}    {'scoringMode'}    {'eventNames'}    {'Tmin'}    {'courseTmin'}    {'Pmax'}    {'timeBasis'}    {'stretch'}    {'Vc'}
+
+  Columns 12 through 21
+
+    {'tracks'}    {'courses'}    {'realWeight'}    {'transfer'}    {'rules'}    {'efficiency'}    {'barSearch'}    {'scoringCar'}    {'provenance'}    {'hash'}
+
+ctx.version = FS2027_ctx_v2
+ctx.name = FS2027_ctx_v2c
+ctx.TminSource = FSAA26-CV
+ctx.scoringMode = perCourse
+ctx.Tmin = [3.831 5.044 NaN NaN]
+ctx.courseTmin: autocross, endurance
+ctx.Pmax: dynamic, efficiency, static, source
+   (1) dynamic = [75 75 100 325]
+   (1) efficiency = 100
+   (1) source = FS Alpe Adria 2026 event handbook maxima (data/scoring/FSAA26_CV_Pmax.csv)
+ctx.stretch: name, TminSource, scoringMode, Tmin, courseTmin, Pmax, PmaxSource
+   (1) name = FSG 2026 EV-class winners (FSG26_EV_Tmin.csv, reference-car transfer): stretch benchmark
+   (1) TminSource = FSG26-EV
+   (1) scoringMode = perCourse
+   (1) Tmin = [3.369 4.678 NaN NaN]
+   (1) Pmax = [50 50 100 250]
+   (1) PmaxSource = FS 2027 Table 1 (FSG applies the FS rules it publishes; the FSG 2026 handbook maxima were not checked)
+ctx.Vc = [8.7 10.8 11.9 12.9 14.4 16.4 20.4]
+ctx.tracks: autocross, endurance
+ctx.courses: autocross, endurance
+ctx.realWeight = 0.5
+ctx.transfer: method, formulaEND, formulaAX, formulaFixed, refCar, enduranceDistance_m, vRefPoolEND_mps, main, stretch, axSpeedRatioEvidence, diagnostics
+   (1) method = reference-car speed transfer (scoring/fsTminTransfer.m)
+   (1) formulaEND = Tmin(X) = L(X) / vWin(X), vWin(X) = vAnchor * vRef(X) / vRefPool, vRefPool = sum_i poolWeight_i vRef(X_i) (real END pool)
+   (1) formulaAX = vWin,AX(X) = vAnchor * axSpeedRatio * vRef(X) / vRefPool (vRefPool of the real END pool)
+   (1) formulaFixed = Acceleration / Skidpad: Tmin = winner time (fixed D 4 / D 5 layouts)
+   (1) enduranceDistance_m = 22000
+   (1) vRefPoolEND_mps = 16.5530697753222
+ctx.rules: ruleset, clause, TmaxFactor, PminFraction, Table1Pmax, Table1EfficiencyPmax, PmaxNote, capClause
+   (1) ruleset = Formula Student Rules 2027
+   (1) clause = D 9.1.1, Table 1, Table 9
+   (1) TmaxFactor = [1.7 1.35 1.4 1.5]
+   (1) PminFraction = [0.05 0.05 0.1 0.1]
+   (1) Table1Pmax = [50 50 100 250]
+   (1) Table1EfficiencyPmax = 75
+   (1) PmaxNote = the scored maxima are ctx.Pmax (event handbook); Table 1 kept for reference / the legacy context
+   (1) capClause = A 1.2.8: official event score capped at Pmax (pointsCapped); pointsUncapped keeps the formula below Tmin
+ctx.efficiency: clause, EFmaxFactor, fuelType, fuelCorrection, raceDistance_m, EFmin, note
+   (1) clause = D 9.4
+   (1) EFmaxFactor = 2
+   (1) fuelType = 98RON gasoline
+   (1) fuelCorrection = 1
+   (1) raceDistance_m = 22000
+   (1) EFmin = NaN
+   (1) note = EFmin not supplied (opts.efficiencyFile): Efficiency (D 9.4) is not scored.
+ctx.barSearch: box_NmPerDeg, boxSource, legacyFineV_mps, legacyFineNote, V_mps
+   (1) box_NmPerDeg = [0 700;0 500]
+   (1) boxSource = carRegistry setup.arbFront_NmPerDeg / setup.arbRear_NmPerDeg
+   (1) legacyFineV_mps = 15
+   (1) legacyFineNote = bestArbMMM default speed: the 'fine' branch of mr005fScore (fidelity legacy only)
+   (1) V_mps = 12.9
+ctx.scoringCar: aeroConfig, complianceModel, redline_rpm, removeDriverControl, note, aeroCop
+   (1) aeroConfig = full
+   (1) complianceModel = rigid
+   (1) redline_rpm = 14400
+   (1) note = mr005Score conventions except the aero balance: full aero at the car's own CoP (L-S5-aeroCop), rigid links, 14400 rpm scoring redline, no launch / traction control
+   (1) aeroCop = car
+ctx.provenance: builtBy, builtAt, matlab, root, sources, Tmin, VcOverride, Vc, generatedTracks, barBoxStage1i, barBoxMatchesStage1i
+   (1) builtBy = buildScoringContext
+   (1) builtAt = 2026-11-15 23:21:17
+   (1) matlab = 26.1.0.3251617 (R2026a) Update 2
+   (1) root = C:\Users\yoges\Documents\FSAE_SimSuite
+   (1) VcOverride = MR002G QSS laps on every ctx course, time-weighted cornering speeds (|lat g| > half max), percentiles [5 20 35 50 65 80 95] pooled AX 100 : END 250 (tests/results/s6_vc_job.m, 16 Nov 2026); bar search at the median 12.9 m/s
+   (1) Vc = stage 1i: 90 % time-weighted cornering speed of the MR002E full-aero bench Endurance lap (|lat g| > half its max), dev_mr003_stage1i.m lines 20-27
+   (1) generatedTracks = stage 1i: pointsContext robust.n = 6 rule courses per event (trackEnsemble seed 1000 + k), calibrated to the MR002E full-aero bench car, dev_mr003_stage1i.m line 19
+   (1) barBoxStage1i = [0 700;0 500]
+ctx.hash = 34b7499049819456
+
+[mrq c032: 2.4 s, finished 19-Nov-2026 11:31:06]

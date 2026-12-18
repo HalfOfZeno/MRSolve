@@ -1,0 +1,10 @@
+aeroO: {"FW":["BT",[-564.4,220,493.3],"BB",[-564.4,220,183.3]],"RW":["PT",[1752.7,255,722.9],"PM",[1753.2533913571567,255,348.79714654123637]],"c":[-532,154,1808,908],"CL":5.26,"cop":0.57604562737642584,"LD":3.5}
+
+=== V0 r6.3b issued (tracked aeroMountLoads): elements 137; PT present 1
+ERROR Undefined function 'bfeGussetCredit' for input arguments of type 'struct'.
+  MR003_aero_mounts_FE_job_r0 line 61
+  run line 100
+  mrq_server line 32
+  run line 100
+
+[mrq e040: 9.4 s, finished 20-Nov-2026 18:47:08]

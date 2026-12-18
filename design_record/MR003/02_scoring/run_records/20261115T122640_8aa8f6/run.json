@@ -1,0 +1,519 @@
+{
+  "schema": "MRSolve.run/1",
+  "runId": "20261115T122640_8aa8f6",
+  "solveline": "evaluate",
+  "status": "gateFailed",
+  "created": "2026-11-15T12:26:40.731Z",
+  "started": "2026-11-15T12:26:40.731Z",
+  "finished": "2026-11-15T12:53:42.994Z",
+  "wall_s": 1622.8661,
+  "attempt": 1,
+  "attempts": [],
+  "spec": {
+    "kind": "name",
+    "id": "MR002G",
+    "hash": "384dcc00a51eac4b",
+    "file": "car/specs/MR002G.m",
+    "header": {
+      "id": "MR002G",
+      "parent": "",
+      "reason": "",
+      "status": ""
+    }
+  },
+  "ctx": {
+    "name": "FS2027_ctx_v2",
+    "hash": "d27a56708b74ac21"
+  },
+  "codeVersion": {
+    "gitRev": "11dba22ad31d254223c6eb054933ec263c82a32d",
+    "dirty": true,
+    "dirtyFiles": [
+      "?? \"Claude outputs/\""
+    ],
+    "gitError": "",
+    "codeRoot": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite"
+  },
+  "machine": {
+    "host": "yogiwindows",
+    "computer": "PCWIN64",
+    "matlab": "26.1.0.3251617 (R2026a) Update 2",
+    "release": "2026a",
+    "numCores": 6,
+    "maxCompThreads": 6,
+    "pid": 14604,
+    "physicalMemory_GB": 15.882068634033203,
+    "pool": {
+      "type": "none",
+      "numWorkers": 0
+    }
+  },
+  "job": {
+    "jobId": "",
+    "workerId": "",
+    "attempt": 0
+  },
+  "opts": {
+    "stages": [
+      "monteCarlo"
+    ],
+    "stageOpts": {
+      "monteCarlo": {
+        "extraFactors": {
+          "name": "tyre grip (muY scale)",
+          "path": "muY",
+          "mode": "tirePhysical",
+          "dist": "truncnormal",
+          "mean": 1,
+          "sd": 0.06,
+          "lo": 0.9,
+          "hi": 1.08,
+          "source": "tires/tirePhysicalBox.m muY box [0.85 1.08] x prior, run on [0.90 1.08] (balance cliff below, reported apart) (JUDGEMENT: no TTC data; asphalt vs belt, temperature, pressure, batch); prior = most likely; sd 0.06 puts the lower edge at -2.5 sd, the upper at +1.3 sd"
+        },
+        "fsOpts": {
+          "barBox": [
+            [
+              612.5,
+              612.501
+            ],
+            [
+              250,
+              250.001
+            ]
+          ]
+        }
+      }
+    },
+    "root": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite",
+    "codeRoot": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite",
+    "registry": "solvelineStages",
+    "cache": "use",
+    "stopOnGateFail": true,
+    "requireGit": false,
+    "specDir": "car\\specs",
+    "cancelFile": "",
+    "pool": false
+  },
+  "stages": [
+    {
+      "name": "spec",
+      "label": "Spec (validate, hash)",
+      "planNo": "0",
+      "step": 5,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "car",
+      "label": "Car (buildCar)",
+      "planNo": "1",
+      "step": 5,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "context",
+      "label": "Context (FS 2027 ctx)",
+      "planNo": "2",
+      "step": 5,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "rules",
+      "label": "FS 2027 rules",
+      "planNo": "E",
+      "step": 13,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "clearance",
+      "label": "Clearance report",
+      "planNo": "E",
+      "step": 13,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "structure",
+      "label": "Structure (designBasis checks)",
+      "planNo": "E",
+      "step": 13,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "monteCarlo",
+      "label": "Monte Carlo (uncertainty -> P10/P50/P90)",
+      "planNo": "E",
+      "step": 5,
+      "implemented": true,
+      "selected": true,
+      "status": "gateFailed",
+      "started": "2026-11-15T12:26:41.262Z",
+      "finished": "2026-11-15T12:53:42.980Z",
+      "wall_s": 1621.6944551,
+      "inputsHash": "991df6e3f3c2c7f2",
+      "codeHash": "a9f3cb3086c7d23f",
+      "codeFiles": 374,
+      "cacheKey": "d7ea571030c9f512",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "runs/_cache/monteCarlo/d7ea571030c9f512.mat",
+      "gate": {
+        "pass": false,
+        "message": "capped P10 / P50 / P90 = 505.3 / 557.2 / 573.5 pts (nominal NaN); surrogate LOO max |err| 18.29 pts uncapped",
+        "metrics": {
+          "P10": 505.3333732210445,
+          "P50": 557.23146142212818,
+          "P90": 573.46074878384593,
+          "nominal": null,
+          "looMaxErr_pts": 18.294029891988203,
+          "nDesign": 25,
+          "nSamples": 20000
+        }
+      },
+      "summary": {
+        "specId": "MR002G",
+        "ctx": {
+          "name": "FS2027_ctx_v2",
+          "hash": "d27a56708b74ac21"
+        },
+        "fidelity": "qss",
+        "design": "face-centred central composite, 4 factors, 25 points",
+        "factors": [
+          {
+            "name": "CFD downforce factor",
+            "path": "aero.cfdFactor",
+            "mode": "set",
+            "dist": "truncnormal",
+            "mean": 0.8,
+            "sd": 0.1,
+            "lo": 0.6,
+            "hi": 1
+          },
+          {
+            "name": "CdA factor",
+            "path": "aero.CD",
+            "mode": "scale",
+            "dist": "truncnormal",
+            "mean": 1,
+            "sd": 0.075,
+            "lo": 0.85,
+            "hi": 1.15
+          },
+          {
+            "name": "driver skill",
+            "path": "driver.skill",
+            "mode": "set",
+            "dist": "truncnormal",
+            "mean": 0.95,
+            "sd": 0.025,
+            "lo": 0.9,
+            "hi": 1
+          },
+          {
+            "name": "tyre grip (muY scale)",
+            "path": "muY",
+            "mode": "tirePhysical",
+            "dist": "truncnormal",
+            "mean": 1,
+            "sd": 0.06,
+            "lo": 0.9,
+            "hi": 1.08
+          }
+        ],
+        "stats": {
+          "uncapped": {
+            "mean": 574.10001474137232,
+            "sd": 47.979277375895776,
+            "P10": 508.62014057455661,
+            "P50": 576.94257481876616,
+            "P90": 635.41696920726849,
+            "nominal": null,
+            "nominalSurrogate": 582.97768472800931
+          },
+          "capped": {
+            "mean": 547.37342363145012,
+            "sd": 28.343274486026754,
+            "P10": 505.3333732210445,
+            "P50": 557.23146142212818,
+            "P90": 573.46074878384593,
+            "nominal": null,
+            "nominalSurrogate": 561.09937902947763
+          },
+          "cappedWithEff": {
+            "mean": 547.37342363145012,
+            "sd": 28.343274486026754,
+            "P10": 505.3333732210445,
+            "P50": 557.23146142212818,
+            "P90": 573.46074878384593,
+            "nominal": null,
+            "nominalSurrogate": 561.09937902947763
+          },
+          "perEventCapped": {
+            "names": [
+              "Acceleration",
+              "Skidpad",
+              "Autocross",
+              "Endurance"
+            ],
+            "P10": [
+              70.01752369309429,
+              75,
+              85.55183138760728,
+              274.34696116837017
+            ],
+            "P50": [
+              72.56554689431924,
+              75,
+              98.962643188514846,
+              310.59925244952149
+            ],
+            "P90": [
+              73.807622218069511,
+              75,
+              99.999999999999972,
+              325
+            ],
+            "mean": [
+              72.223901962567453,
+              74.781811668785281,
+              95.390563749463283,
+              304.97714625063247
+            ]
+          }
+        },
+        "varianceShare": [
+          0.050576381215624105,
+          0.00027824382127975613,
+          0.21286694476882109,
+          0.73627843019427508
+        ],
+        "looMaxErr_pts": 18.294029891988203,
+        "timing_s": 1614.7534755
+      },
+      "warnings": [
+        "extra factor (not car data): tyre grip (muY scale) tires/tirePhysicalBox.m muY box [0.85 1.08] x prior, run on [0.90 1.08] (balance cliff below, reported apart) (JUDGEMENT: no TTC data; asphalt vs belt, temperature, pressure, batch); prior = most likely; sd 0.06 puts the lower edge at -2.5 sd, the upper at +1.3 sd",
+        "anti-roll bars on a box bound at 25 of 25 design points (decision D4)",
+        "factors sampled independently (no published evidence on correlated CFD lift / drag errors)"
+      ],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 1,
+        "message": "capped P10/P50/P90 505.3 / 557.2 / 573.5 pts",
+        "time": "2026-11-15T12:53:42.702Z"
+      }
+    },
+    {
+      "name": "sensitivities",
+      "label": "Sensitivities dP/dm",
+      "planNo": "E",
+      "step": 13,
+      "implemented": false,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    }
+  ],
+  "warnings": [
+    "spec header not read: specHeader(name) is not on the path yet (Step 3); parent / reason / status left empty"
+  ],
+  "error": {
+    "identifier": "",
+    "message": "",
+    "stage": "",
+    "report": ""
+  }
+}

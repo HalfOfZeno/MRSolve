@@ -1,0 +1,19 @@
+front feasSeed from the reference corner: worst row 2.315 -> 0.035789 in 125 s (exit -2, 11 rows violated)
+  scaled search from the reference corner: worst row 2.315 -> 1.062057 in 648 s (exit -2, 14 rows violated)
+  scaled search from the feasSeed result: worst row 0.036 -> 1.062816 in 558 s (exit -2, 14 rows violated)
+  start 1 (+-15 %): worst row 84.204 -> 1.061394 in 970 s (exit 2, 13 rows violated)
+  start 2 (+-30 %): worst row 159.563 -> 13.084302 in 69 s (exit -2, 19 rows violated)
+  start 3 (+-30 %): worst row 125.904 -> 2.214816 in 126 s (exit -2, 18 rows violated)
+front seed (start 0): 178 rows, 11 violated, worst 0.03579
+       0.0358  bearing span <= 60
+       0.0358  pushrod rod-end misalignment
+       0.0358  ride length
+       0.0358  transmission angle
+       0.0358  progression >= 1
+       0.0358  host window pivot (rule B)
+       0.0358  host window damper eye
+       0.0358  lever cap (damper)
+       0.0358  motion ratio >= lo
+       0.0358  damper rod-end misalignment
+       0.0358  rocker planar
+front seed done: worst row 0.035789, 2496 s

@@ -1,0 +1,27 @@
+held points, max move mm: F upper 0 lower 0 tie 0 | R upper 5.68e-14 lower 0 tie 0
+F pivot [-217.1 178.6 333.2] -> [-233.4 198 339.8] | eye [-395.6 45.6 424.2] -> [-387.3 53.9 421.9]
+R pivot [1715.7 269.9 316] -> [1726.2 292.3 316.6] | eye [1687.8 219.9 154] -> [1720.2 228 174.4]
+host node distances mm: F pivot-PU 46.0, F eye-BX 54.6, R pivot-PM 49.5, R eye-PB 43.5 (R eye-PM 176.5)
+
+1 r6.1 members, new actuation points     fail 0  tube 28.364 kg  gusset ends 24 (links excluded; 24 with)  gussets 1.92 kg  total 30.284  K 826.2 (engine out 658.5)  worst 0.868
+   resized: 
+   gusset pairs: F7-F8(2) F7_-F8_(2) PL-PU(2) PL_-PU_(2) M1-CL(1) CL-CU(1) CL-PB(1) CL_-PB_(1) PB-PM(1) PB_-PM_(1) DLb-PB_(1) DHb-PM_(1) BT-BX(1) BT_-BX(1) BX-PU_(1) BX-PU(1) PL-PX(2) PL_-PX(2) 
+   top utilG: F1_-FL1_ 0.87  PL-PX 0.85  PL_-PX 0.84  F1-FL1 0.84  BT_-BX 0.80  BT-BX 0.79  
+
+2 + carrier posts as real tubes          fail 0  tube 28.644 kg  gusset ends 27 (links excluded; 27 with)  gussets 2.16 kg  total 30.804  K 820.3 (engine out 639.7)  worst 0.868
+   resized: 
+   gusset pairs: F7-F8(2) F7_-F8_(2) PL-PU(2) PL_-PU_(2) M1-CL(1) CL-CU(1) CL-PB(2) CL_-PB_(2) PB-PM(1) PB_-PM_(1) DLb-PB_(1) PM-DHa(1) DHb-PM_(1) BT-BX(1) BT_-BX(1) BX-PU_(1) BX-PU(1) PL-PX(2) PL_-PX(2) 
+   top utilG: F1_-FL1_ 0.87  PL-PX 0.85  PL_-PX 0.84  F1-FL1 0.84  BT_-BX 0.80  BT-BX 0.79  
+
+3 + front bosses pinned (r6.2)           fail 0  tube 28.647 kg  gusset ends 30 (links excluded; 38 with)  gussets 2.40 kg  total 31.047  K 773.8 (engine out 639.6)  worst 0.901
+   resized: 
+   gusset pairs: F7-F8(2) F7_-F8_(2) F1_-FL1_(1) PL-PU(2) PL_-PU_(2) M1-CL(1) CL-CU(1) CL_-CU_(1) CL-PB(2) CL_-PB_(2) PB-PM(1) PB_-PM_(1) PB-DLa(1) DLb-PB_(1) PM-DHa(1) DHb-PM_(1) BT-BX(1) BT_-BX(1) BX-PU_(1) BX-PU(1) PL-PX(2) PL_-PX(2) M8_-EA(2) M8-EB(2) ME_-EA(2) ME-EB(2) 
+   top utilG: F1_-FL1_ 0.90  F1-FL1 0.87  PL-PX 0.85  PL_-PX 0.84  BT_-BX 0.80  BT-BX 0.79  
+
+clearance r6.1: min engine -1.2, IE 2.1, rear 1.2 | r6.2: min engine -1.2, IE 2.1, rear 1.2 | not worse than r6.1: 1 
+   negative margins r6.2: CT-CU(C) -1.2; CT_-CU_(C) -0.6; M8-CU(C) -0.1; CL-CU(C) -0.1; M1-CU(C) -0.1; CU-PM(C) -0.1; 
+tab_geom: AX HP
+tab_design: R RACK mat
+tab_loads: TL
+
+[mrq c045: 14.4 s, finished 19-Nov-2026 13:48:59]

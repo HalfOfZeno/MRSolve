@@ -1,0 +1,22 @@
+car (d2) = (d1) + FW r4 hole L (28 deg) via BA1 parts swap, FW +0.60 kg [A], 22-Nov-2026 12:00:38
+car (d1) [571.069 594.342 404.828] | car (d2) [572.43 604.489 412.722] | delta [1.36 10.147 7.894] (capped / uncapped / FSG)
+static ClA CdA CoP (map 35/45): d1 [7.3032 1.8857 0.3612] | d2 [7.8902 2.1339 0.4404]
+times accel skid AX endu-lap: d1 [3.852 4.799 69.511 67.213] | d2 [3.88 4.764 69.135 66.872]
+per event capped d2 [72.43 75 100 325]
+mass total d2 315.71 kg (component sum)
+
+ggv case fields: name kind V_mps ax ay corners FxAtWheelCentre staticFz
+dClA front +0.837 rear -0.250 m2 | top-speed estimate 36.5 m/s [C: 0.9 x 67.9 kW against d2 CdA, no rolling resistance = upper bound]
+added per-wheel load at vTop: front +328 N, rear -98 N (applied to every ggv case)
+
+point | X | CAD/map-ref Z | true static Z | T 2.2.1 static >= 30 | dynamic min (d1 loads) | dynamic min (d2 loads)
+FW r4 main low point (|Y|<223.5) | -831.7 | 65.0 | 80.4 | true | 26.1 | 18.2
+FW skirt LE (X -941, |Y| 730-743.5) | -941.0 | 49.0 | 65.1 | true | 8.2 | -0.2
+FW skirt mid (X -642.5) | -642.5 | 43.8 | 57.9 | true | 8.3 | 1.2
+FW skirt TE (X -344) | -344.0 | 38.6 | 50.8 | true | 8.3 | 2.7
+floor front | -101.5 | 34.3 | 45.0 | true | 6.3 | 2.2
+skid blocks | 400.0 | 32.0 | 39.4 | true | 6.4 | 2.6
+floor rear fences | 1400.0 | 44.0 | 45.0 | true | 8.2 | 8.7
+frame DLa-DLb | 1500.0 | 52.8 | 53.1 | true | 15.9 | 16.9
+sump plate | 1316.0 | 70.5 | 72.0 | true | 35.5 | 35.7
+T 2.1.4 (ahead of the front tyres, not outboard of them, true static >= 75; lead target 80): FW r4 main low point true static 80.4 -> true; endplates / skirts sit at |Y| >= 730, outboard of the tyre outer face 720.25

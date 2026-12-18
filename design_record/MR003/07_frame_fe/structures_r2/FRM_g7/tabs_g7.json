@@ -1,0 +1,192 @@
+{
+ "moved_nodes": [
+  "BB_L",
+  "BB_R",
+  "BT_L",
+  "BT_R",
+  "FWA_L",
+  "FWA_R",
+  "FWS_L",
+  "FWS_R",
+  "PINION_AXIS_AT_RACK",
+  "PINION_BOSS_TOP",
+  "QR_BOSS_FRONT",
+  "RACK_AXIS_CENTRE",
+  "RACK_CLAMP_L",
+  "RACK_CLAMP_R",
+  "RBCDA_L",
+  "RBCDA_R",
+  "RBCPR_L",
+  "RBCPR_R",
+  "RBCP_L",
+  "RBCP_R",
+  "RDCP_L",
+  "RDCP_R",
+  "RK_L",
+  "RK_R",
+  "RPRO_L",
+  "RPRO_R",
+  "RS_L",
+  "RS_R",
+  "SW_BOT",
+  "SW_TOP",
+  "TRI_L",
+  "TRI_R",
+  "TRO_L",
+  "TRO_R",
+  "U1",
+  "U2",
+  "U3",
+  "WHEEL_CENTRE"
+ ],
+ "moved_tubes": [
+  "BB_L-BT_L",
+  "BB_R-BT_R",
+  "BB_L-BB_R",
+  "BT_L-BT_R",
+  "BT_L-FB_L",
+  "BT_R-FB_R",
+  "BB_L-PL_L",
+  "BB_R-PL_R",
+  "BT_L-F8_L",
+  "BT_R-F8_R",
+  "BT_L-PL_L",
+  "BT_R-PL_R",
+  "PU_L-RK_L",
+  "PU_R-RK_R",
+  "BT_L-BX",
+  "BT_R-BX",
+  "RK_L-RS_L",
+  "RS_R-RK_R"
+ ],
+ "relanded": [
+  {
+   "solid": 0,
+   "tube": "BB_L-PL_L",
+   "d_mm": 0.329,
+   "mode": "re-land",
+   "vol_before": 2617.8,
+   "vol_after": 2645.0
+  },
+  {
+   "solid": 1,
+   "tube": "BB_L-PL_L",
+   "d_mm": 0.166,
+   "mode": "re-land",
+   "vol_before": 2901.6,
+   "vol_after": 2918.1
+  },
+  {
+   "solid": 2,
+   "tube": "BB_R-PL_R",
+   "d_mm": 0.315,
+   "mode": "re-land",
+   "vol_before": 2617.8,
+   "vol_after": 2643.9
+  },
+  {
+   "solid": 3,
+   "tube": "BB_R-PL_R",
+   "d_mm": 0.166,
+   "mode": "re-land",
+   "vol_before": 2901.6,
+   "vol_after": 2918.1
+  },
+  {
+   "solid": 9,
+   "tube": "PU_L-RK_L",
+   "d_mm": 0.534,
+   "mode": "re-land",
+   "vol_before": 1656.0,
+   "vol_after": 1674.7
+  },
+  {
+   "solid": 11,
+   "tube": "PU_R-RK_R",
+   "d_mm": 0.534,
+   "mode": "re-land",
+   "vol_before": 1656.0,
+   "vol_after": 1674.7
+  },
+  {
+   "solid": 36,
+   "tube": "PU_L-RK_L",
+   "d_mm": 0.527,
+   "mode": "re-land",
+   "vol_before": 18264.6,
+   "vol_after": 18307.9
+  },
+  {
+   "solid": 38,
+   "tube": "PU_R-RK_R",
+   "d_mm": 0.527,
+   "mode": "re-land",
+   "vol_before": 18264.6,
+   "vol_after": 18307.9
+  },
+  {
+   "solid": 54,
+   "tube": "BB_L-PL_L",
+   "d_mm": 0.158,
+   "mode": "re-land",
+   "vol_before": 4673.7,
+   "vol_after": 4759.3
+  },
+  {
+   "solid": 55,
+   "tube": "BB_L-PL_L",
+   "d_mm": 0.526,
+   "mode": "re-land",
+   "vol_before": 654.4,
+   "vol_after": 4684.8
+  },
+  {
+   "solid": 58,
+   "tube": "BB_R-PL_R",
+   "d_mm": 0.154,
+   "mode": "re-land",
+   "vol_before": 654.3,
+   "vol_after": 675.6
+  },
+  {
+   "solid": 64,
+   "tube": "PU_L-RK_L",
+   "d_mm": 1.479,
+   "mode": "re-land",
+   "vol_before": 4090.1,
+   "vol_after": 4090.1
+  }
+ ],
+ "cp_tabs": [
+  [
+   "FH",
+   "L",
+   21.9,
+   5289.0,
+   1.67
+  ],
+  [
+   "FH",
+   "R",
+   21.9,
+   5012.0,
+   1.67
+  ],
+  [
+   "FL",
+   "L",
+   18.9,
+   3871.0,
+   1.67
+  ],
+  [
+   "FL",
+   "R",
+   18.9,
+   3383.0,
+   1.67
+  ]
+ ],
+ "n_solids": 82,
+ "mass_kg": 3.310299536006171
+}

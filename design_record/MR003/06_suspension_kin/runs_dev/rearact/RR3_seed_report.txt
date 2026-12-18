@@ -1,0 +1,49 @@
+RR3: ear host {"saddle":10,"Lmax":45,"centre":18,"travelMin":51.2,"forks":false}
+rear feasSeed from the reference corner: worst row 3.181 -> 0.161802 in 84 s (exit -2, 15 rows violated)
+  scaled search from the reference corner: worst row 3.181 -> 0.219911 in 38 s (exit -2, 13 rows violated)
+  scaled search from the feasSeed result: worst row 0.162 -> 0.825589 in 21 s (exit -2, 13 rows violated)
+  start 1 (+-15 %): worst row 160.322 -> 19.558805 in 36 s (exit 2, 19 rows violated)
+  start 2 (+-15 %): worst row 122.957 -> 20.169301 in 49 s (exit 2, 23 rows violated)
+  start 3 (+-15 %): worst row 141.638 -> 2.871632 in 118 s (exit -2, 17 rows violated)
+  start 4 (+-30 %): worst row 192.694 -> 153.471926 in 15 s (exit -2, 26 rows violated)
+  start 5 (+-30 %): worst row 183.664 -> 7.705389 in 95 s (exit -2, 18 rows violated)
+  start 6 (+-30 %): worst row 234.454 -> 78.016812 in 19 s (exit -2, 24 rows violated)
+rear seed (start 0): 239 rows, 15 violated, worst 0.16180
+       0.1618  (c) damper body to tube PB-DLa
+       0.1618  damper rod-end misalignment
+       0.1618  arms centred between the bearings
+       0.1617  pushrod rod-end misalignment
+       0.1617  keep-out clouds / boxes / half shafts
+       0.1617  lever cap (damper)
+       0.1617  ride length
+       0.1617  host window pivot (rule B)
+       0.1617  (a) axle to tube PB-PM
+       0.1617  (e) pickup clevis to the rocker axle >= 28
+       0.1617  (c) rocker body to tube DHb-PM_ (mirror image)
+       0.1617  transmission angle
+       0.1613  host window damper eye
+       0.0384  progression >= 1
+       0.0095  usable travel >= 51.2
+rear seed done: worst row 0.161802, 475 s
+rear feasSeed from the reference corner: worst row 122.790 -> 0.439777 in 34 s (exit -2, 11 rows violated)
+  scaled search from the reference corner: worst row 122.790 -> 24.181642 in 13 s (exit -2, 10 rows violated)
+  scaled search from the feasSeed result: worst row 0.440 -> 5.666488 in 5 s (exit -2, 9 rows violated)
+  start 1 (+-15 %): worst row 157.981 -> 13.757226 in 28 s (exit -2, 17 rows violated)
+  start 2 (+-15 %): worst row 124.942 -> 10.442802 in 21 s (exit -2, 18 rows violated)
+  start 3 (+-15 %): worst row 143.474 -> 29.797862 in 28 s (exit -2, 25 rows violated)
+  start 4 (+-30 %): worst row 197.365 -> 88.250696 in 28 s (exit -2, 26 rows violated)
+  start 5 (+-30 %): worst row 184.932 -> 40.767412 in 11 s (exit -2, 27 rows violated)
+  start 6 (+-30 %): worst row 228.923 -> 87.124869 in 7 s (exit 2, 24 rows violated)
+rear seed (start 0): 239 rows, 11 violated, worst 0.43978
+       0.4398  (a) axle to tube PB-PM
+       0.4397  host window pivot (rule B)
+       0.4395  arms centred between the bearings
+       0.4333  pushrod rod-end misalignment
+       0.4323  keep-out clouds / boxes / half shafts
+       0.4166  (c) rocker body to tube DHb-PM_ (mirror image)
+       0.4018  (e) pickup clevis to the rocker axle >= 28
+       0.1287  motion ratio >= lo
+       0.0064  host window damper eye
+       0.0021  tube clearance (old rule, real tubes)
+       0.0021  (c) damper body to tube PB-PM
+rear seed done: worst row 0.439777, 175 s

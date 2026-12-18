@@ -1,0 +1,4 @@
+C:\MR003_CAD\details\topo\MR003_CP-L_topo_body_r1_rh.step
+C:\MR003_CAD\details\topo\MR003_CP-L_topo_r1.SLDPRT
+7075-T6 (SN)
+CLOSE

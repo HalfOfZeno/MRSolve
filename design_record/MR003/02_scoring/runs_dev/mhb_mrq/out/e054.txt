@@ -1,0 +1,5 @@
+copied C:\MR003_CAD\MR003_frame_r6p3d_skeleton.csv
+copied C:\MR003_CAD\MR003_F05C_rocker_ears_r6p3d_rh.step
+copied C:\MR003_CAD\MR003_F05C_rocker_ears_r6p3d.step
+
+[mrq e054: 0.0 s, finished 20-Nov-2026 19:50:35]

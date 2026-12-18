@@ -1,0 +1,2 @@
+toe arm >= 127: worst row 111.619 -> 0.0000 in 6 s; arm 127.0, toe-link ratio 0.36, bump steer 0.140, rc -1.5, cv 11.5 / 11.1; tie outer [1674.7 507.5 186.1] inner [1684.7 273.4 163.8]; host PB
+chosen toe arm 127

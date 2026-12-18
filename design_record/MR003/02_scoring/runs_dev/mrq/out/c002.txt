@@ -1,0 +1,73 @@
+A6  all six, chain closed            fail 0  K  1157.2  tube 30.398 kg  gussets 0.84 kg (15)  worst 0.866  pts  -36.631  chain     0 N  zero modes 6  (9 s)
+      PB-DLa     N -> C   215 mm
+      BX-PU_     N -> B   289 mm
+      BX-PU      N -> B   289 mm
+      PL-PX      N -> B   267 mm
+      PL_-PX     N -> B   267 mm
+      PX-F1_     N -> B   265 mm
+      PX-F1      N -> B   265 mm
+      gusseted: PL-PU, PL_-PU_, CL-CU, CL_-CU_, CL-PB, CL_-PB_, PB-PM, PB_-PM_, PB-DLa, DLb-PB_, DHb-PM_, BX-PU_, BX-PU, M8_-EA, M8-EB
+A6c all six, chain via frame         fail 0  K  1157.2  tube 30.398 kg  gussets 0.84 kg (15)  worst 0.866  pts  -36.631  chain  7564 N  zero modes 6  (2 s)
+      PB-DLa     N -> C   215 mm
+      BX-PU_     N -> B   289 mm
+      BX-PU      N -> B   289 mm
+      PL-PX      N -> B   267 mm
+      PL_-PX     N -> B   267 mm
+      PX-F1_     N -> B   265 mm
+      PX-F1      N -> B   265 mm
+      gusseted: PL-PU, PL_-PU_, CL-CU, CL_-CU_, CL-PB, CL_-PB_, PB-PM, PB_-PM_, PB-DLa, DLb-PB_, DHb-PM_, BX-PU_, BX-PU, M8_-EA, M8-EB
+BU  front + rear upper               fail 0  K  1091.1  tube 31.134 kg  gussets 1.08 kg (19)  worst 0.889  pts  -38.220  chain  7564 N  zero modes 6  (3 s)
+      CL-PB      C -> A   277 mm
+      CL_-PB_    C -> A   277 mm
+      PB-DLa     N -> C   215 mm
+      DLa-DLb    N -> B   180 mm
+      DLb-PB_    N -> A   171 mm
+      BX-PU_     N -> B   289 mm
+      BX-PU      N -> B   289 mm
+      PL-PX      N -> B   267 mm
+      PL_-PX     N -> B   267 mm
+      PX-F1_     N -> B   265 mm
+      PX-F1      N -> B   265 mm
+      gusseted: PL-PU, PL_-PU_, M8-CU, M1-CL, CL-CU, CL_-CU_, CL-PB, CL_-PB_, PB-PM, PB_-PM_, PB-DLa, DLa-DLb, DLb-PB_, PM-DHa, DHb-PM_, BX-PU_, BX-PU, M8_-EA, M8-EB, ME-EB
+BUp front + rear upper, pinned link  fail 0  K  1046.0  tube 31.243 kg  gussets 1.08 kg (19)  worst 0.873  pts  -38.597  chain  7564 N  zero modes 6  (3 s)
+      CL-PB      C -> A   277 mm
+      CL_-PB_    C -> A   277 mm
+      PB-DLa     N -> B   215 mm
+      DLa-DLb    N -> A   180 mm
+      DLb-PB_    N -> B   171 mm
+      DHa-DHb    N -> C   180 mm
+      BX-PU_     N -> B   289 mm
+      BX-PU      N -> B   289 mm
+      PL-PX      N -> B   267 mm
+      PL_-PX     N -> B   267 mm
+      PX-F1_     N -> B   265 mm
+      PX-F1      N -> B   265 mm
+      gusseted: PL-PU, PL_-PU_, M8-CU, M8_-CU_, M1-CL, CL-CU, CL_-CU_, CL-PB, CL_-PB_, PB-PM, PB_-PM_, PB-DLa, DLa-DLb, DLb-PB_, PM-DHa, DHb-PM_, BX-PU_, BX-PU, M8-EB, DHa-EC, DHb-ED, ME-EB
+CL  front + rear lower               fail 0  K  1090.1  tube 30.398 kg  gussets 0.88 kg (15)  worst 0.864  pts  -37.038  chain  7564 N  zero modes 6  (1 s)
+      PB-DLa     N -> C   215 mm
+      BX-PU_     N -> B   289 mm
+      BX-PU      N -> B   289 mm
+      PL-PX      N -> B   267 mm
+      PL_-PX     N -> B   267 mm
+      PX-F1_     N -> B   265 mm
+      PX-F1      N -> B   265 mm
+      gusseted: PL-PU, PL_-PU_, CL-CU, CL_-CU_, CL-PB, CL_-PB_, PB-PM, PB_-PM_, PB-DLa, DLb-PB_, DHb-PM_, BX-PU_, BX-PU, M8_-EA, M8-EB
+RR  rear upper + lower only          fail 0  K  1081.8  tube 31.905 kg  gussets 0.88 kg (16)  worst 0.838  pts  -38.994  chain     0 N  zero modes 6  (3 s)
+      F1-FL1     B -> A   659 mm
+      F1_-FL1_   B -> A   659 mm
+      CL-PB      C -> A   277 mm
+      CL_-PB_    C -> A   277 mm
+      PB-DLa     N -> B   215 mm
+      DLb-PB_    N -> B   171 mm
+      PM-DHa     N -> A   204 mm
+      DHb-PM_    N -> B   157 mm
+      BX-PU_     N -> B   289 mm
+      BX-PU      N -> B   289 mm
+      PL-PX      N -> B   267 mm
+      PL_-PX     N -> B   267 mm
+      PX-F1_     N -> B   265 mm
+      PX-F1      N -> B   265 mm
+      gusseted: PL-PU, PL_-PU_, M8-CU, M8_-CU_, CL-CU, CL_-CU_, PB-PM, PB_-PM_, PB-DLa, DLa-DLb, DLb-PB_, PM-DHa, DHa-DHb, DHb-PM_, BX-PU_, BX-PU
+R06A solve file: 17 lines, cap 2.8 present 0, done 0
+
+[mrq c002: 24.7 s, finished 18-Nov-2026 13:21:54]

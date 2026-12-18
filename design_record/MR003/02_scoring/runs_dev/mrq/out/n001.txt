@@ -1,0 +1,101 @@
+mass 310.15 kg
+  Columns 1 through 12
+
+    {'meta'}    {'model'}    {'geometry'}    {'mass'}    {'setup'}    {'tires'}    {'aero'}    {'powertrain'}    {'brakes'}    {'steering'}    {'chassis'}    {'design'}
+
+  Columns 13 through 16
+
+    {'structure'}    {'ref'}    {'sim'}    {'driver'}
+
+         springRateFront_Npmm: 43.7818
+          springRateRear_Npmm: 43.7818
+            arbFront_NmPerDeg: 691.0744
+             arbRear_NmPerDeg: 213.5107
+                    arbArm_mm: 100
+              arbBarLength_mm: 500
+               arbMotionRatio: 1
+        staticCamberFront_deg: -3.0312
+         staticCamberRear_deg: -1.5815
+           staticToeFront_deg: 0
+            staticToeRear_deg: 0
+               brakeBiasFront: 0.6722
+    rideHeightCompressionFrac: 0.3500
+         designWheelTravel_mm: [-25 25]
+                       damper: [1×1 struct]
+           springCatalog_lbin: [250 300 350 400 450 500 550 600 650 700 750]
+
+  Columns 1 through 11
+
+    {'version'}    {'name'}    {'TminSource'}    {'scoringMode'}    {'eventNames'}    {'Tmin'}    {'courseTmin'}    {'Pmax'}    {'timeBasis'}    {'stretch'}    {'Vc'}
+
+  Columns 12 through 21
+
+    {'tracks'}    {'courses'}    {'realWeight'}    {'transfer'}    {'rules'}    {'efficiency'}    {'barSearch'}    {'scoringCar'}    {'provenance'}    {'hash'}
+
+             aeroConfig: 'full'
+        complianceModel: 'rigid'
+            redline_rpm: 14400
+    removeDriverControl: 1
+                   note: 'mr005Score conventions except the aero balance: full aero at the car's own CoP (L-S5-aeroCop), rigid links, 14400 rpm scoring redline, no launch / traction control'
+                aeroCop: 'car'
+
+Unrecognized field name "transient".
+                            CL: 5.4474
+                            CD: 2.1064
+                             A: 1
+                CoP_front_frac: 0.4096
+                       rho_air: 1.2250
+    pitch_sensitivity_CL_per_g: 0
+    pitch_sensitivity_CD_per_g: 0
+            rideHeightFront_mm: 35
+             rideHeightRear_mm: 45
+                           map: [1×1 struct]
+                      rearWing: [1×1 struct]
+                     cfdFactor: 0.8000
+          cfdFactorUncertainty: [1×1 struct]
+                          maps: [1×1 struct]
+
+   135
+
+[Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('cbr600rr_torque_unrestricted', 'C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\cbr600rr_torque_unrestricted.m', 56)" style="font-weight:bold">cbr600rr_torque_unrestricted</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\cbr600rr_torque_unrestricted.m',56,0)">line 56</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('engine_torque_restricted', 'C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\engine_torque_restricted.m', 83)" style="font-weight:bold">engine_torque_restricted</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\engine_torque_restricted.m',83,0)">line 83</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('build_vehicle', 'C:\Users\yoges\Documents\FSAE_SimSuite\car\build_vehicle.m', 87)" style="font-weight:bold">build_vehicle</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\car\build_vehicle.m',87,0)">line 87</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('mrq_server', 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mrq\mrq_server.m', 33)" style="font-weight:bold">mrq_server</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mrq\mrq_server.m',33,0)">line 33</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('run', 'E:\MATLAB\R2026a\toolbox\matlab\lang\run.m', 100)" style="font-weight:bold">run</a> (<a href="matlab: opentoline('E:\MATLAB\R2026a\toolbox\matlab\lang\run.m',100,0)">line 100</a>)] 
+[Warning: ep.redline_rpm (15300) exceeds the dyno curve's max RPM (14400): the top of the operating range this simulation actually uses is a CLAMPED extrapolation, not
+measured data (this warning fires once per MATLAB session).] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('cbr600rr_torque_unrestricted', 'C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\cbr600rr_torque_unrestricted.m', 68)" style="font-weight:bold">cbr600rr_torque_unrestricted</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\cbr600rr_torque_unrestricted.m',68,0)">line 68</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('engine_torque_restricted', 'C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\engine_torque_restricted.m', 83)" style="font-weight:bold">engine_torque_restricted</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\engine_torque_restricted.m',83,0)">line 83</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('build_vehicle', 'C:\Users\yoges\Documents\FSAE_SimSuite\car\build_vehicle.m', 87)" style="font-weight:bold">build_vehicle</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\car\build_vehicle.m',87,0)">line 87</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('mrq_server', 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mrq\mrq_server.m', 33)" style="font-weight:bold">mrq_server</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mrq\mrq_server.m',33,0)">line 33</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('run', 'E:\MATLAB\R2026a\toolbox\matlab\lang\run.m', 100)" style="font-weight:bold">run</a> (<a href="matlab: opentoline('E:\MATLAB\R2026a\toolbox\matlab\lang\run.m',100,0)">line 100</a>)] 
+m 320.76 ms 264.15 mu [13.63 13.63 14.68 14.68] Ixx 24.4 Iyy 81.1 Izz 125.4 L 1.550 a 0.952 b 0.598 tF 1.250 tR 1.210 h 0.307 hs 0.318
+kw at static [N/m] [35460 35460 41047 41047]  MR F 0.900 R 0.968  springs 43.7818 43.7818 N/mm ARB 691.074 213.511 Nm/deg
+cs wheel (+-0.05 m/s secant) [4684 4684 5103 5103]  kt [135000 135000 135000 135000] ct [300 300 300 300]
+compToeFy [-0.0009196 -0.0009196 -3.928e-05 -3.928e-05] deg/N compCamFy [0.0001247 0.0001247 0.0001444 0.0001444]  antiDive 0.198 antiSquat 0.251 antiLift 0.575  CLA 4.358 CDA 2.106 CoP 0.410  travelMax [0.043 0.0227 0.037 0.0208]
+toeStatic [0 0]  sigmaY 0.300 sigmaX 0.150  lsd Sd 0.429 Sc 0.429 Tpre 0.0
+         primary_reduction: 2.1111
+               gear_ratios: [2.6667 1.9375 1.6111 1.4091 1.2609 1.1667]
+               final_drive: 4
+      driveline_efficiency: 0.9200
+                   n_gears: 6
+        crank_inertia_kgm2: 0.0060
+             shiftCutInQSS: 1
+               shift_cut_s: 0.0500
+                 diff_type: 'lsd'
+    diff_torque_bias_ratio: 2.5000
+                       lsd: [1×1 struct]
+          cutKeepsFriction: 0
+        frontSprocketTeeth: 13
+         rearSprocketTeeth: 52
+             chainPitch_mm: 15.8750
+      chainCentreTarget_mm: 198.8598
+
+C:\Users\yoges\Documents\FSAE_SimSuite\scoring\fsScoreCar.m
+C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\transient\transientBuildModel.m
+C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\transient\steadyStateCore.m
+C:\Users\yoges\Documents\FSAE_SimSuite\car\carCompliance.m
+C:\Users\yoges\Documents\FSAE_SimSuite\aero\aero_converged.m
+
+[mrq n001: 98.5 s, finished 20-Nov-2026 01:24:24]

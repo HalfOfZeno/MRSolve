@@ -1,0 +1,4 @@
+F ceiling: 1.5 bar, no CR loss, steady flow +10 kg | 73.6 Nm @ 9500, 74.5 kW @ 9750 | MAIN capped 572.99 uncapped 600.12 [78.5 95.5 103 323.2] | FSG capped 408.84 uncapped 408.84 [35.4 42.8 95.9 234.7] | times [3.766 4.806 69.381 67.151] | 372 s
+F +0 kg                      | 73.6 Nm @ 9500, 74.5 kW @ 9750 | MAIN capped 575.00 uncapped 615.11 [79.6 98.1 105.9 331.5] | FSG capped 420.22 uncapped 420.22 [36 44.4 98.8 241] | times [3.746 4.778 68.936 66.677] | 253 s
+D +0 kg                      | 69.6 Nm @ 9500, 70.4 kW @ 9750 | MAIN capped 575.00 uncapped 609.97 [77.3 98.1 105.2 329.3] | FSG capped 416.52 uncapped 416.52 [34.6 44.4 98.2 239.3] | times [3.787 4.778 69.032 66.803] | 238 s
+A +0 kg                      | 65.0 Nm @ 9750, 67.7 kW @ 10000 | MAIN capped 575.00 uncapped 606.48 [75.8 98.1 104.8 327.8] | FSG capped 414.00 uncapped 414.00 [33.7 44.4 97.7 238.2] | times [3.816 4.778 69.101 66.888] | 244 s

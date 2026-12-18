@@ -1,0 +1,397 @@
+{
+  "schema": "MRSolve.run/1",
+  "runId": "20261119T220345_e826f7",
+  "solveline": "import",
+  "status": "done",
+  "created": "2026-11-19T22:03:46.882Z",
+  "started": "2026-11-19T22:03:46.882Z",
+  "finished": "2026-11-19T22:04:10.203Z",
+  "wall_s": 24.5814321,
+  "attempt": 1,
+  "attempts": [],
+  "spec": {
+    "kind": "struct",
+    "id": "MR003A",
+    "hash": "2ccc779bbc869993",
+    "file": "",
+    "header": {
+      "id": "MR003A",
+      "parent": "",
+      "reason": "",
+      "status": ""
+    }
+  },
+  "ctx": {
+    "name": "FS2027_ctx_v2c",
+    "hash": ""
+  },
+  "codeVersion": {
+    "gitRev": "67f13623968df904603c7ce7174a85be093c1646",
+    "dirty": true,
+    "dirtyFiles": [
+      "M app/MRSolve.m",
+      " M solveline/solvelineStages.m",
+      " M solveline/stageViews.m",
+      "?? \"Claude outputs/\"",
+      "?? app/pages/pageAero.m",
+      "?? app/pages/pageIntakeExhaust.m",
+      "?? data/car/MR003/MR003_aero_geometry_revA.csv",
+      "?? data/car/MR003/MR003_ie_capsules_revD.csv",
+      "?? proposals/",
+      "?? reports/ranking/ranking_v2c.mat",
+      "?? solveline/stages/stageAeroPackage.m",
+      "?? solveline/stages/stageIntakeExhaust.m",
+      "?? solveline/views/viewAeroPackage.m",
+      "?? solveline/views/viewIntakeExhaust.m",
+      "?? viz/app/vizAeroConfigs.m",
+      "?? viz/app/vizAeroMap.m",
+      "?? viz/app/vizAeroSide.m",
+      "?? viz/app/vizIeLayout.m",
+      "?? viz/app/vizIeMargins.m"
+    ],
+    "gitError": "",
+    "codeRoot": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite"
+  },
+  "machine": {
+    "host": "yogiwindows",
+    "computer": "PCWIN64",
+    "matlab": "26.1.0.3251617 (R2026a) Update 2",
+    "release": "2026a",
+    "numCores": 6,
+    "maxCompThreads": 6,
+    "pid": 8696,
+    "physicalMemory_GB": 15.882068634033203,
+    "pool": {
+      "type": "none",
+      "numWorkers": 0
+    }
+  },
+  "job": {
+    "jobId": "",
+    "workerId": "",
+    "attempt": 0
+  },
+  "opts": {
+    "stages": [
+      "layoutMass",
+      "score",
+      "aeroPackage",
+      "intakeExhaust"
+    ],
+    "stageOpts": {
+      "layoutMass": {
+        "layoutRun": "20261116T223158_9ca398"
+      },
+      "aeroPackage": {
+        "skeletonFile": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\runs\\_dev\\cadpack\\frame\\MR003_frame_r6p2_skeleton.csv"
+      },
+      "intakeExhaust": {
+        "skeletonFile": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\runs\\_dev\\cadpack\\frame\\MR003_frame_r6p2_skeleton.csv",
+        "clearFile": ""
+      }
+    },
+    "root": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite",
+    "codeRoot": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite",
+    "registry": "importStages",
+    "cache": "use",
+    "stopOnGateFail": true,
+    "requireGit": false,
+    "specDir": "car\\specs",
+    "cancelFile": "",
+    "pool": false
+  },
+  "stages": [
+    {
+      "name": "layoutMass",
+      "label": "Layout + mass (IMPORT: output of a finished layout run, re-published)",
+      "planNo": "3",
+      "step": 16,
+      "implemented": true,
+      "selected": true,
+      "status": "done",
+      "started": "2026-11-19T22:03:48.390Z",
+      "finished": "2026-11-19T22:03:51.560Z",
+      "wall_s": 3.1016774,
+      "inputsHash": "f243af371ac4d156",
+      "codeHash": "7d0e0ba9fab23919",
+      "codeFiles": 1,
+      "cacheKey": "fa54580ed998cff0",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "runs/_cache/layoutMass/fa54580ed998cff0.mat",
+      "gate": {
+        "pass": true,
+        "message": "IMPORT of the layoutMass output of run 20261116T223158_9ca398 (spec MR002G, stage gateFailed); that run's own gate: FAIL: 3 frame-rule / packaging row(s) fail with the build tolerance; half shafts inside the CV limits",
+        "metrics": {}
+      },
+      "summary": {
+        "imported": true,
+        "fromRun": "20261116T223158_9ca398",
+        "fromSpec": "MR002G",
+        "fromStatus": "gateFailed",
+        "fromGateMessage": "3 frame-rule / packaging row(s) fail with the build tolerance; half shafts inside the CV limits"
+      },
+      "warnings": [
+        "the imported layout run 20261116T223158_9ca398 failed its own gate: 3 frame-rule / packaging row(s) fail with the build tolerance; half shafts inside the CV limits"
+      ],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 1,
+        "message": "done",
+        "time": "2026-11-19T22:03:49.846Z"
+      }
+    },
+    {
+      "name": "score",
+      "label": "Score (IMPORT: text record of a finished scorer run)",
+      "planNo": "8",
+      "step": 16,
+      "implemented": true,
+      "selected": true,
+      "status": "done",
+      "started": "2026-11-19T22:03:51.600Z",
+      "finished": "2026-11-19T22:03:52.793Z",
+      "wall_s": 1.178787,
+      "inputsHash": "19eb2490e78b9cc7",
+      "codeHash": "c9c6375c5b9efa19",
+      "codeFiles": 1,
+      "cacheKey": "6fd5f9c3167789d6",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "runs/_cache/score/6fd5f9c3167789d6.mat",
+      "gate": {
+        "pass": true,
+        "message": "IMPORT of the score record runs/_dev/cadpack/score_MR003A_r6p2_both.txt: 574.96 capped / 604.69 uncapped (qss, imported record; Tmin FSAA26-CV); headline: MR003A final: F04G + R05B, frame r6.2 (31.48 kg, K 777), aero rev A FW90 M/M, car mass 310.15 kg with driver",
+        "metrics": {}
+      },
+      "summary": {
+        "fidelity": "qss, imported record",
+        "ctx": {
+          "name": "FS2027_ctx_v2c",
+          "hash": ""
+        },
+        "pointsUncapped": {
+          "total": 604.69
+        },
+        "pointsCapped": {
+          "total": 574.96
+        },
+        "imported": true,
+        "fromFile": "runs/_dev/cadpack/score_MR003A_r6p2_both.txt"
+      },
+      "warnings": [
+        "IMPORTED text record (runs/_dev/cadpack/score_MR003A_r6p2_both.txt): per-course results, bar box, calibration scale and efficiency are not in it"
+      ],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 1,
+        "message": "done",
+        "time": "2026-11-19T22:03:52.578Z"
+      }
+    },
+    {
+      "name": "aeroPackage",
+      "label": "Aero package (map family, scored configurations)",
+      "planNo": "E",
+      "step": 16,
+      "implemented": true,
+      "selected": true,
+      "status": "done",
+      "started": "2026-11-19T22:03:52.814Z",
+      "finished": "2026-11-19T22:04:07.983Z",
+      "wall_s": 15.1522265,
+      "inputsHash": "28b2fa47e14aa8ef",
+      "codeHash": "f4ff6b6b602c4f08",
+      "codeFiles": 3,
+      "cacheKey": "9c0f57ebc5e7c116",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "runs/_cache/aeroPackage/9c0f57ebc5e7c116.mat",
+      "gate": {
+        "pass": true,
+        "message": "no gate",
+        "metrics": {}
+      },
+      "summary": {
+        "specId": "MR003A",
+        "nMaps": 93,
+        "bestScored": "revA full FW90 FH RM",
+        "bestUncapped": 586.49441513178181,
+        "bestCapped": 565.21780755452153
+      },
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 1,
+        "message": "93 maps",
+        "time": "2026-11-19T22:04:07.020Z"
+      }
+    },
+    {
+      "name": "intakeExhaust",
+      "label": "Intake + exhaust intent (capsules vs frame, rules)",
+      "planNo": "E",
+      "step": 16,
+      "implemented": true,
+      "selected": true,
+      "status": "done",
+      "started": "2026-11-19T22:04:08.004Z",
+      "finished": "2026-11-19T22:04:10.169Z",
+      "wall_s": 2.1464628,
+      "inputsHash": "0f6842cca8de6ed1",
+      "codeHash": "a0e32bbab9ee2b0e",
+      "codeFiles": 1,
+      "cacheKey": "685ec58557333f33",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "runs/_cache/intakeExhaust/685ec58557333f33.mat",
+      "gate": {
+        "pass": true,
+        "message": "tightest frame margin +2.1 mm (EXH R2 muffler 125x300 to PM_R-PT_R); intake inside the surface envelope: 1; lowest intake part Z 523 mm",
+        "metrics": {
+          "minMargin_mm": 2.1331795540951219,
+          "envelopeOk": true,
+          "lowestIntakeZ_mm": 523.45910950882353
+        }
+      },
+      "summary": {
+        "specId": "MR003A",
+        "nItems": 22,
+        "minMargin_mm": 2.1331795540951219,
+        "plenumGross_L": 7.8823220122054449,
+        "crossCheckMaxDiff_mm": null
+      },
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 1,
+        "message": "done",
+        "time": "2026-11-19T22:04:09.316Z"
+      }
+    },
+    {
+      "name": "frameStructure",
+      "label": "Frame structure record (IMPORT: members, load cases, tabs, mounts)",
+      "planNo": "E",
+      "step": 16,
+      "implemented": true,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "cornersPack",
+      "label": "Corners pack record (IMPORT: hardpoints, actuation, clearances)",
+      "planNo": "E",
+      "step": 16,
+      "implemented": true,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "cadPackage",
+      "label": "CAD package manifest (IMPORT: files, flags)",
+      "planNo": "X",
+      "step": 16,
+      "implemented": true,
+      "selected": false,
+      "status": "skipped",
+      "started": "",
+      "finished": "",
+      "wall_s": null,
+      "inputsHash": "",
+      "codeHash": "",
+      "codeFiles": 0,
+      "cacheKey": "",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "",
+      "gate": {
+        "pass": [],
+        "message": "",
+        "metrics": {}
+      },
+      "summary": {},
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    }
+  ],
+  "warnings": [],
+  "error": {
+    "identifier": "",
+    "message": "",
+    "stage": "",
+    "report": ""
+  }
+}

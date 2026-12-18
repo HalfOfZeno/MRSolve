@@ -1,0 +1,12 @@
+r6.3b sizes: 2 rows PU-RK / RK-RK_ N -> C
+check: PU-RK in FR 25.4x1.2446, RK-RK_ 25.4x1.2446
+MRQ ERROR: Unable to perform assignment with 0 elements on the right-hand side.
+
+Error in mrq_server (line 32)
+        mrqTxt = evalc('try, eval(mrqCode); catch mrqE, fprintf(''MRQ ERROR: %s\n'', getReport(mrqE, ''extended'', ''hyperlinks'', ''off'')); end');
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in run (line 100)
+evalin('caller', strcat(scriptStem, ';'));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[mrq e008: 1.0 s, finished 20-Nov-2026 10:34:52]

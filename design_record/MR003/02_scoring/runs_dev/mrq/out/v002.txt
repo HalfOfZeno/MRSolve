@@ -1,0 +1,75 @@
+gap between the plates (MM-5 stack, 14 deg, as tabs.py r6.2): 14.114 mm
+FLFAI new axis [-0.0681 -0.0216 0.9974] (r6.2 [0.9976 0.0119 0.0684]); arm +-4.26 deg for +-25 mm at the ball joint (lever 336.8); rod end out of the plate plane: new max 3.73 deg, r6.2 axis max 28.72 deg (at ride 28.72)
+FLRAI new axis [-0.0681 -0.0216 0.9974] (r6.2 [0.9976 0.0119 0.0684]); arm +-4.26 deg for +-25 mm at the ball joint (lever 336.8); rod end out of the plate plane: new max 3.82 deg, r6.2 axis max 26.28 deg (at ride 26.28)
+FUFAI new axis [-0.0772 -0.1216 0.9896] (r6.2 [0.9966 0.0194 0.0801]); arm +-4.61 deg for +-25 mm at the ball joint (lever 311.3); rod end out of the plate plane: new max 4.01 deg, r6.2 axis max 29.46 deg (at ride 29.46)
+FURAI new axis [-0.0772 -0.1216 0.9896] (r6.2 [0.9966 0.0194 0.0801]); arm +-4.61 deg for +-25 mm at the ball joint (lever 311.3); rod end out of the plate plane: new max 4.09 deg, r6.2 axis max 27.30 deg (at ride 27.30)
+RLFAI new axis [0.1219 -0.0493 0.9913] (r6.2 [0.9925 -0.0000 -0.1221]); arm +-5.66 deg for +-25 mm at the ball joint (lever 253.3); rod end out of the plate plane: new max 5.43 deg, r6.2 axis max 16.40 deg (at ride 16.40)
+RLRAI new axis [0.1219 -0.0493 0.9913] (r6.2 [0.9925 -0.0000 -0.1221]); arm +-5.66 deg for +-25 mm at the ball joint (lever 253.3); rod end out of the plate plane: new max 4.42 deg, r6.2 axis max 38.61 deg (at ride 38.61)
+RUFAI new axis [-0.1008 -0.1763 0.9792] (r6.2 [0.9947 0.0000 0.1024]); arm +-6.39 deg for +-25 mm at the ball joint (lever 224.7); rod end out of the plate plane: new max 5.75 deg, r6.2 axis max 25.68 deg (at ride 25.68)
+RURAI new axis [-0.1008 -0.1763 0.9792] (r6.2 [0.9947 0.0000 0.1024]); arm +-6.39 deg for +-25 mm at the ball joint (lever 224.7); rod end out of the plate plane: new max 4.47 deg, r6.2 axis max 45.53 deg (at ride 45.53)
+
+=== FLFAI: design 14514 N; stand-off from the r6.2 foot point (on PL-F1, 0.0 mm from node PL) [0.000 1.000 0.000] is 1.2 deg out of the new plate plane; in-plane n [-0.001 1.000 0.022], s [-0.998 0.000 -0.068]
+FLFAI FINAL t 3 M8 e/D 2.0 w 32 | start [0.38 0.66 1.63 0.77 2.17 2.00] host 5.22 | final [0.38 0.66 0.62 0.43 0.52 0.53] host 3.36 | thrust max 854 N = 6 % of the design load (r6.2 6823 N = 47 %); at the governing case 5 % | pass 1 good 0 | radial stand-off to the governing host 15.0 (in window 0) | tear-out 1.63 / net 0.77 -> e/D 2.0; weld 1.36 / root 1.28 -> foot 40; host wall 4.10 -> foot 50; host wall 3.68 -> foot 60; 
+   r6.2: host PL-F1 transverse t 5 w 32 foot 25.4 [0.33 0.35 0.33 0.23 0.55 0.72] host 1.26 rod end 1.17
+   plate +1: host PL-F8   25.4x1.2446 longitudinal (axis to tube 63 deg) lever h 14.9 foot 60 | bolt 0.38 bearing 0.66 tear-out 0.62 net 0.43 weld 0.47 root 0.45 host 3.27 | Pn 6433 Ps 3335 Pa 427 | faces inner/outer on BT-PL (15.9) / BT-PL (17.0) | foot map (mm along s): PL-F8 -30..-2; BT-PL -1..18; BB-PL 19..30; 
+            info: host with fy0 305: 1.93 | foot 4 D0 = 102 mm: host 2.48 | pair as RHS-type branch (beta 0.79, eta 2.36; assumption): 1.98
+   plate -1: host PL-F1   25.4x1.2446 longitudinal (axis to tube 71 deg) lever h 18.4 foot 60 | bolt 0.38 bearing 0.66 tear-out 0.62 net 0.43 weld 0.52 root 0.53 host 3.36 | Pn 6433 Ps 3335 Pa 427 | faces inner/outer on PL-F1 (17.3) / PL-F1 (20.0) | foot map (mm along s): PL-F1 -30..1; BB-PL 2..30; 
+            info: host with fy0 305: 1.98 | foot 4 D0 = 102 mm: host 2.52 | pair as RHS-type branch (beta 0.79, eta 2.36; assumption): 2.03
+
+=== FLRAI: design 9637 N; stand-off from the r6.2 foot point (on F7-F8, 0.0 mm from node F7) [0.057 0.998 0.000] is 1.5 deg out of the new plate plane; in-plane n [0.055 0.998 0.025], s [-0.996 0.056 -0.067]
+FLRAI FINAL t 4 M8 e/D 2.0 w 32 | start [0.25 0.44 1.08 0.51 1.51 1.46] host 1.49 | final [0.25 0.33 0.31 0.21 0.77 0.73] host 1.02 | thrust max 821 N = 9 % of the design load (r6.2 4102 N = 43 %); at the governing case 9 % | pass 1 good 0 | radial stand-off to the governing host 18.0 (in window 1) | tear-out 1.08 / net 0.51 -> e/D 2.0; weld 1.04 / root 1.04 -> t 4; 
+   r6.2: host F7-F8 longitudinal t 3 w 24 foot 50 [0.23 0.40 0.98 0.46 0.42 0.86] host 0.89 rod end 0.78
+   plate +1: host F7-F8   30x2 transverse   (axis to tube  4 deg) lever h 17.8 foot 30 | bolt 0.25 bearing 0.33 tear-out 0.31 net 0.21 weld 0.76 root 0.71 host 1.01 | Pn 4191 Ps 2343 Pa 410 | faces inner/outer on F7-F8 (17.9) / F7-F8 (17.8) | foot map (mm along s): F1_-F7_ -30..-30; F7_-HX -29..-16; F7-F8 -15..13; PL-F7 14..30; 
+            info: host with fy0 305: 0.59 | foot 4 D0 = 30 mm: host 1.01 | pair as RHS-type branch (beta 0.74, eta 1.00; assumption): 0.83
+   plate -1: host F1-F7   30x2 transverse   (axis to tube  4 deg) lever h 18.3 foot 30 | bolt 0.25 bearing 0.33 tear-out 0.31 net 0.21 weld 0.77 root 0.73 host 1.02 | Pn 4191 Ps 2343 Pa 410 | faces inner/outer on F1-F7 (18.2) / F1-F7 (18.3) | foot map (mm along s): F1_-F7_ -30..-28; F7_-HX -27..-15; F1-F7 -14..15; - 16..30; 
+            info: host with fy0 305: 0.60 | foot 4 D0 = 30 mm: host 1.02 | pair as RHS-type branch (beta 0.74, eta 1.00; assumption): 0.84
+
+=== FUFAI: design 5509 N; stand-off from the r6.2 foot point (on PU-RK, 0.0 mm from node PU) [0.000 1.000 0.000] is 7.0 deg out of the new plate plane; in-plane n [-0.009 0.993 0.121], s [-0.997 0.000 -0.078]
+FUFAI FINAL t 4 M8 e/D 1.5 w 24 | start [0.14 0.25 0.62 0.29 1.33 1.30] host 3.71 | final [0.14 0.19 0.46 0.22 0.99 0.92] host 2.98 | thrust max 568 N = 10 % of the design load (r6.2 2709 N = 49 %); at the governing case 10 % | pass 1 good 0 | radial stand-off to the governing host 18.2 (in window 1) | weld 1.33 / root 1.30 -> foot 30; weld 1.33 / root 1.30 -> foot 40; weld 1.33 / root 1.30 -> foot 50; weld 1.33 / root 1.30 -> foot 60; weld 1.33 / root 1.30 -> t 4; 
+   r6.2: host PU-RK transverse t 4 w 24 foot 19.05 [0.12 0.16 0.40 0.19 0.65 0.99] host 1.58 rod end 0.44
+   plate +1: host PU-RK   19.05x0.889 longitudinal (axis to tube 85 deg) lever h 19.8 foot 60 | bolt 0.14 bearing 0.19 tear-out 0.46 net 0.22 weld 0.16 root 0.17 host 2.23 | Pn 2409 Ps 1308 Pa 284 | faces inner/outer on PU-RK (18.7) / PU-RK (21.8) | foot map (mm along s): PU-RK -30..1; PL_-PU_ 2..7; BX-PU 8..30; 
+            info: host with fy0 305: 1.32 | foot 4 D0 = 76 mm: host 1.93 | pair as RHS-type branch (beta 1.00, eta 3.15; assumption): 0.93
+   plate -1: host PL-PU   19.05x0.889 transverse   (axis to tube 12 deg) lever h 19.6 foot 19.05 | bolt 0.14 bearing 0.19 tear-out 0.46 net 0.22 weld 0.99 root 0.92 host 2.98 | Pn 2409 Ps 1308 Pa 284 | faces inner/outer on PL-PU (19.3) / PL-PU (20.0) | foot map (mm along s): - -30..-8; PL-PU -7..11; PL_-PU_ 12..20; - 21..30; 
+            info: host with fy0 305: 1.76 | foot 4 D0 = 19 mm: host 2.98 | pair as RHS-type branch (beta 1.00, eta 1.00; assumption): 1.76
+
+=== FURAI: design 4137 N; stand-off from the r6.2 foot point (on F7-F8, 29.6 mm from node F8) [0.057 0.998 0.000] is 7.2 deg out of the new plate plane; in-plane n [0.047 0.991 0.125], s [-0.996 0.056 -0.071]
+FURAI FINAL t 3 M8 e/D 1.5 w 24 | start [0.11 0.19 0.46 0.22 0.79 0.84] host 0.76 | final [0.11 0.19 0.46 0.22 0.79 0.84] host 0.76 | thrust max 503 N = 12 % of the design load (r6.2 1898 N = 46 %); at the governing case 12 % | pass 1 good 1 | radial stand-off to the governing host 20.4 (in window 1) | 
+   r6.2: host F7-F8 longitudinal t 3 w 24 foot 30 [0.10 0.17 0.41 0.19 0.45 0.88] host 0.47 rod end 0.33
+   plate +1: host F7-F8   30x2 transverse   (axis to tube  8 deg) lever h 19.5 foot 24 | bolt 0.11 bearing 0.19 tear-out 0.46 net 0.22 weld 0.73 root 0.75 host 0.70 | Pn 1743 Ps 1085 Pa 251 | faces inner/outer on F7-F8 (19.7) / F7-F8 (19.3) | foot map (mm along s): F8-M1 -30..-24; F7_-F8_ -23..-16; F7-F8 -15..14; - 15..20; PL-F8 21..30; 
+            info: host with fy0 305: 0.42 | foot 4 D0 = 24 mm: host 0.70 | pair as RHS-type branch (beta 0.67, eta 0.80; assumption): 0.47
+   plate -1: host F7-F8   30x2 transverse   (axis to tube  8 deg) lever h 21.7 foot 24 | bolt 0.11 bearing 0.19 tear-out 0.46 net 0.22 weld 0.79 root 0.84 host 0.76 | Pn 1743 Ps 1085 Pa 251 | faces inner/outer on F7-F8 (21.5) / F7-F8 (21.9) | foot map (mm along s): F7_-F8_ -30..-15; F7-F8 -14..15; - 16..30; 
+            info: host with fy0 305: 0.45 | foot 4 D0 = 24 mm: host 0.76 | pair as RHS-type branch (beta 0.67, eta 0.80; assumption): 0.49
+
+=== RLFAI: design 4277 N; stand-off from the r6.2 foot point (on CL-PB, 0.0 mm from node CL) [0.000 1.000 0.000] is 2.8 deg out of the new plate plane; in-plane n [0.006 0.999 0.049], s [-0.993 -0.000 0.122]
+RLFAI FINAL t 3 M8 e/D 1.5 w 24 | start [0.11 0.19 0.48 0.23 0.49 0.48] host 1.48 | final [0.11 0.19 0.48 0.23 0.13 0.14] host 1.02 | thrust max 674 N = 16 % of the design load (r6.2 1034 N = 24 %); at the governing case 5 % | pass 1 good 0 | radial stand-off to the governing host 20.3 (in window 1) | host wall 1.48 -> foot 30; host wall 1.36 -> foot 40; host wall 1.21 -> foot 50; host wall 1.11 -> foot 60; 
+   r6.2: host CL-PB transverse t 3 w 24 foot 24 [0.11 0.19 0.47 0.22 0.35 0.60] host 0.42 rod end 0.35
+   plate +1: host CL-PB   25.4x1.2446 longitudinal (axis to tube 90 deg) lever h 22.3 foot 60 | bolt 0.11 bearing 0.19 tear-out 0.48 net 0.23 weld 0.13 root 0.14 host 1.02 | Pn 2073 Ps 517 Pa 337 | faces inner/outer on CL-CU (20.1) / CL-CU (20.2) | foot map (mm along s): CL-PB -30..-6; CL-CU -5..16; M1_-CL_ 17..30; 
+            info: host with fy0 305: 0.60 | foot 4 D0 = 102 mm: host 0.78 | pair as RHS-type branch (beta 0.79, eta 2.36; assumption): 0.62
+   plate -1: host M1-CL   25.4x1.2446 longitudinal (axis to tube 54 deg) lever h 21.9 foot 60 | bolt 0.11 bearing 0.19 tear-out 0.48 net 0.23 weld 0.13 root 0.14 host 1.02 | Pn 2073 Ps 517 Pa 337 | faces inner/outer on M1-CL (21.1) / M1-CL (22.9) | foot map (mm along s): CL-PB -30..-5; M1-CL -4..30; 
+            info: host with fy0 305: 0.60 | foot 4 D0 = 102 mm: host 0.78 | pair as RHS-type branch (beta 0.79, eta 2.36; assumption): 0.62
+
+=== RLRAI: design 5992 N; stand-off from the r6.2 foot point (on CL-PB, 0.0 mm from node PB) [0.000 1.000 0.000] is 2.8 deg out of the new plate plane; in-plane n [0.006 0.999 0.049], s [-0.993 0.000 0.122]
+RLRAI FINAL t 3 M8 e/D 1.5 w 24 | start [0.16 0.27 0.67 0.32 1.30 1.11] host 2.48 | final [0.16 0.27 0.67 0.32 0.59 0.51] host 1.43 | thrust max 795 N = 13 % of the design load (r6.2 3448 N = 58 %); at the governing case 2 % | pass 1 good 0 | radial stand-off to the governing host 20.3 (in window 1) | weld 1.30 / root 1.11 -> foot 30; host wall 2.16 -> foot 40; host wall 1.82 -> foot 50; host wall 1.60 -> foot 60; 
+   r6.2: host CL-PB transverse t 4 w 24 foot 24 [0.13 0.17 0.41 0.19 0.40 0.91] host 0.46 rod end 0.48
+   plate +1: host PB-PM   31.75x1.2446 transverse   (axis to tube  4 deg) lever h 16.7 foot 31.75 | bolt 0.16 bearing 0.27 tear-out 0.67 net 0.32 weld 0.59 root 0.51 host 0.96 | Pn 2450 Ps 1724 Pa 397 | faces inner/outer on PB-PM (16.8) / PB-PM (16.6) | foot map (mm along s): DLa-DHa -30..-23; DLb-PB_ -22..-17; PB-PM -16..11; CL-PB 12..30; 
+            info: host with fy0 305: 0.57 | foot 4 D0 = 32 mm: host 0.96 | pair as RHS-type branch (beta 0.63, eta 1.00; assumption): 1.60
+   plate -1: host CL-PB   25.4x1.2446 longitudinal (axis to tube 90 deg) lever h 25.3 foot 60 | bolt 0.16 bearing 0.27 tear-out 0.67 net 0.32 weld 0.27 root 0.29 host 1.43 | Pn 2450 Ps 1724 Pa 397 | faces inner/outer on CL-PB (23.7) / CL-PB (28.0) | foot map (mm along s): DLa-DHa -30..-26; PB-DLa -25..-10; DLb-PB_ -9..-5; - -4..-1; CL-PB 0..30; 
+            info: host with fy0 305: 0.85 | foot 4 D0 = 102 mm: host 1.03 | pair as RHS-type branch (beta 0.79, eta 2.36; assumption): 0.87
+
+=== RUFAI: design 1832 N; stand-off from the r6.2 foot point (on CU-PM, 0.0 mm from node CU) [0.000 1.000 0.000] is 10.2 deg out of the new plate plane; in-plane n [-0.018 0.984 0.175], s [-0.995 0.000 -0.102]
+RUFAI FINAL t 3 M8 e/D 1.5 w 24 | start [0.05 0.08 0.21 0.10 0.37 0.46] host 0.71 | final [0.05 0.08 0.21 0.10 0.37 0.46] host 0.71 | thrust max 283 N = 15 % of the design load (r6.2 794 N = 43 %); at the governing case 1 % | pass 1 good 1 | radial stand-off to the governing host 24.8 (in window 0) | 
+   r6.2: host CU-PM transverse t 3 w 24 foot 24 [0.04 0.08 0.19 0.09 0.35 0.66] host 0.40 rod end 0.15
+   plate +1: host M8-CU   25.4x1.2446 longitudinal (axis to tube 66 deg) lever h 24.6 foot 24 | bolt 0.05 bearing 0.08 tear-out 0.21 net 0.10 weld 0.33 root 0.40 host 0.71 | Pn 825 Ps 397 Pa 142 | faces inner/outer on M8-CU (24.7) / M8-CU (24.6) | foot map (mm along s): CU-PM -30..-5; CT-CU -4..-2; M8-CU -1..30; 
+            info: host with fy0 305: 0.42 | foot 4 D0 = 102 mm: host 0.33 | pair as RHS-type branch (beta 0.79, eta 0.94; assumption): 0.43
+   plate -1: host CL-CU   25.4x1.2446 transverse   (axis to tube 12 deg) lever h 28.2 foot 24 | bolt 0.05 bearing 0.08 tear-out 0.21 net 0.10 weld 0.37 root 0.46 host 0.58 | Pn 825 Ps 397 Pa 142 | faces inner/outer on CL-CU (27.9) / CL-CU (28.5) | foot map (mm along s): - -30..-27; CL_-CU_ -26..-15; CL-CU -14..1; M1-CU 2..30; 
+            info: host with fy0 305: 0.34 | foot 4 D0 = 24 mm: host 0.58 | pair as RHS-type branch (beta 0.79, eta 0.94; assumption): 0.45
+
+=== RURAI: design 3734 N; stand-off from the r6.2 foot point (on PB-PM, 0.0 mm from node PM) [0.000 1.000 0.000] is 10.2 deg out of the new plate plane; in-plane n [-0.018 0.984 0.175], s [-0.995 0.000 -0.102]
+RURAI FINAL t 3 M8 e/D 1.5 w 24 | start [0.10 0.17 0.42 0.20 0.96 0.87] host 1.57 | final [0.10 0.17 0.42 0.20 0.64 0.59] host 1.04 | thrust max 243 N = 7 % of the design load (r6.2 2665 N = 71 %); at the governing case 4 % | pass 1 good 0 | radial stand-off to the governing host 23.0 (in window 1) | host wall 1.57 -> foot 30; 
+   r6.2: host PB-PM longitudinal t 3 w 24 foot 40 [0.07 0.12 0.29 0.14 0.35 0.95] host 0.79 rod end 0.30
+   plate +1: host PM-PT   31.75x1.2446 transverse   (axis to tube 12 deg) lever h 21.8 foot 30 | bolt 0.10 bearing 0.17 tear-out 0.42 net 0.20 weld 0.57 root 0.52 host 0.92 | Pn 1305 Ps 1332 Pa 122 | faces inner/outer on PM-PT (22.1) / PM-PT (21.6) | foot map (mm along s): - -30..-17; PM-PT -16..9; CU-PM 10..30; 
+            info: host with fy0 305: 0.54 | foot 4 D0 = 30 mm: host 0.92 | pair as RHS-type branch (beta 0.63, eta 0.94; assumption): 1.10
+   plate -1: host PB-PM   31.75x1.2446 transverse   (axis to tube 19 deg) lever h 25.3 foot 30 | bolt 0.10 bearing 0.17 tear-out 0.42 net 0.20 weld 0.64 root 0.59 host 1.04 | Pn 1305 Ps 1332 Pa 122 | faces inner/outer on PB-PM (24.9) / PB-PM (25.7) | foot map (mm along s): - -30..-14; DLa-DHa -13..-13; PB-PM -12..20; DLb-DHb 21..21; PB_-PM_ 22..30; 
+            info: host with fy0 305: 0.61 | foot 4 D0 = 30 mm: host 1.04 | pair as RHS-type branch (beta 0.63, eta 0.94; assumption): 1.17
+
+[mrq v002: 3.4 s, finished 20-Nov-2026 08:51:23]

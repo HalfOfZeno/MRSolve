@@ -1,0 +1,83 @@
+% =====================================================================================================================
+% REAL-FRAME rows (19 Nov 2026, solves F04G / R05B; shadow runs/_dev/hosts11). rp.realFrame = mr003RealFrame(axle, ...):
+%  .T [ax ay az bx by bz r] = every tube element of frame r6.1 near this axle on BOTH sides, plus the mirror image of
+%  every tube without a mirror twin (the left corner is solved and mirrored, so it must clear the right side's tubes too);
+%  .hm = the host model on the real nodes with the real radii (rLo = rHi): with it the EXISTING host rows above
+%  (hostWindowG rule B for the rocker, the eye rule for the damper, clevis spacing, mirror damper, motion-ratio band,
+%  rod-end misalignment) and the existing tube row tc are evaluated on the real frame instead of the r3 node model.
+% Why: the old tube row exempted EVERY tube within r + 30 mm of the pivot or the eye as a host, and hostWindowG only
+% looks at the best tube of the host node, so F04F / R05A put the front pivot 6 mm inside BX-PU, the rear pivot on the
+% surface of the PB-PM post and the rear damper eye inside PB-DLa (cadpack/tabs/tabs.md section 5).
+% Row formulas (g <= 0 feasible; dist = Euclidean distance to the tube's axis SEGMENT, r_k = tube radius, mm):
+%  (a) rocker pivot AXLE, one row per tube k (hosts included):
+%        g = r_k + tabLo - dist(segment [p1 - e u, p2 + e u], tube k)
+%      e = 12 mm (bolt head / nut beyond each ear), tabLo = 17.1 (tab minimum: rod-end head R 11.1 + 6 mm weld toe).
+%      The other side of the window ("something to weld to") is the existing row hostWindowG 'pivot' on the real tubes:
+%      rho(pivot mid-point, host tube axis) in [r + 17.1, r + 23], bracket foot within [-2 mm, 1 OD] of the host node,
+%      satisfied by at least ONE tube of the host node that exists on both sides of the car.
+%  (b) damper eye bolt centre, one row per tube k:   g = r_k + tabLo - dist(eye, tube k)
+%      other side = the existing row hostWindowG 'damper' on the real tubes (r + 23; r + 40 on the BX bracket; the host
+%      tube behind the eye).
+%  (c) part bodies against the tube SURFACES at droop, ride and bump; one row per tube k and part (max over the poses
+%      and the samples):
+%        every tube that is NOT the part's host:   g = cl + r_part + r_k - dist(sample, tube k),  cl = rp.keepOutClearance
+%        (15 + 2). "Host" = only the ONE tube the part's bracket is welded to (the tube hostWindowG picked for the pivot /
+%        for the eye), no longer every tube within r + 30 mm.
+%          rocker  r 20: each arm from its foot on the pivot axis to the arm point, sampled from one body radius (20 mm)
+%                  off the axis outward - inside that radius the body is the hub on the axle, which row (a) governs (a
+%                  bracket within 23 mm of its host and within 1 OD of a node could never keep 20 + 17 mm to the node's
+%                  other tubes AT the pivot; 17.1 mm at the axle is the tab rule the wishbone pickups use)
+%          damper  r 25: 8 samples at 0.15 .. 0.85 of rocker point -> eye (the body / spring between the eye ends, as
+%                  the keep-out rows above)
+%          pushrod r 8:  9 samples at 0.1 .. 0.9 of outer -> rocker point (it has no host; its rocker end is the rocker's)
+%        the ONE host tube: the EXISTING host rule, unchanged (rp.hostClearance hc = 5 mm = 2 build + 3 swing):
+%          rocker  g = hc + 8 + r_k - dist(arm point, tube k)            (the two arm points, rod-end radius 8)
+%          damper  g = hc + 25 + r_k - dist(sample, tube k)              (5 samples at 0.25 .. 0.75 of the damper)
+%  (d) intake / exhaust capsules rev G at droop, ride and bump, one row per capsule j:
+%        g = clr_j + r_part + r_j - dist(sample, capsule centreline j),  clr_j = 15 + 2 (+ 25 heat for exhaust parts)
+%      samples: the rocker arms from the axis (r 20), the damper (r 25) and the pushrod (r 8) as in (c).
+%  (e) clevis spacing on the whole axle (r3), one row:   g = sepMin - min over the pickups of dist(pickup bolt centre, segment [p1, p2])
+%      pickups = RF.hm.share (the wishbone pickups on the host nodes and the rear toe-link inner), sepMin = 28 mm (2 ear radii
+%      at e/D 1.5 on M8 + 2 x 2 mm, the existing clevis-spacing value). The existing row measures to the two ear points p1, p2
+%      only, so the hub between the ears could pass closer to a wishbone tab than either ear.
+% =====================================================================================================================
+gRF = zeros(0, 1);
+if isstruct(RF)
+    Tq = RF.T; rT = Tq(:, 7); nT = size(Tq, 1); tabLo = RF.hm.tab(1); ext = getfield_or(RF, 'axleExt', 12);
+    rRk = getfield_or(RF, 'rockerR', 20); dbRf = getfield_or(rp, 'damperBodyR', 25); prRf = getfield_or(rp, 'pushrodR', 8);
+    hcF = getfield_or(rp, 'hostClearance', 5); eyeF = c.damper.chassis;
+    dAx = segSegD(c.rocker.p1 - ext * u, c.rocker.p2 + ext * u, Tq(:, 1:3), Tq(:, 4:6)); gAx = rT + tabLo - dAx;       % (a)
+    dEy = segDistM(eyeF, Tq).'; gEy = rT + tabLo - dEy;                                                                % (b)
+    hP = false(nT, 1); hD = false(nT, 1);                               % the ONE host tube of the rocker / of the damper
+    if iPv.tube(1) > 0, hP(RF.hm.tubes(iPv.tube(1)).iT) = true; end
+    if iDm.tube(1) > 0, hD(RF.hm.tubes(iDm.tube(1)).iT) = true; end
+    dhs = getfield_or(RF, 'damperHostSpan', [0.25 0.75 5]);   % damper against its own host: the existing rule's samples
+    gRk = -inf(nT, 1); gDb = -inf(nT, 1); gPr = -inf(nT, 1); ieK = RF.ie; gIE = -inf(numel(ieK), 1); sA = linspace(0, 1, 5).';
+    for kk = unique([1, i0, numel(z)])
+        if ~pose.valid(kk), continue, end
+        RPk = pose.RP(kk, :); RDk = pose.RD(kk, :); POk = pose.PO(kk, :);
+        fP = c.rocker.p1 + ((RPk - c.rocker.p1) * u.') * u; fD = c.rocker.p1 + ((RDk - c.rocker.p1) * u.') * u;   % arm feet on the axis
+        LP = norm(RPk - fP); LD = norm(RDk - fD);
+        Qr = [fP + (rRk + sA * max(LP - rRk, 0)) .* ((RPk - fP) / LP); fD + (rRk + sA * max(LD - rRk, 0)) .* ((RDk - fD) / LD)];
+        Qd = RDk + linspace(0.15, 0.85, 8).' .* (eyeF - RDk); Qp = POk + linspace(0.1, 0.9, 9).' .* (RPk - POk);
+        Qdh = RDk + linspace(dhs(1), dhs(2), dhs(3)).' .* (eyeF - RDk);
+        gk = cl + rRk + rT - min(segDistM(Qr, Tq), [], 1).'; gh = hcF + prRf + rT - min(segDistM([RPk; RDk], Tq), [], 1).';
+        gk(hP) = gh(hP); gRk = max(gRk, gk);                                                                           % (c) rocker
+        gk = cl + dbRf + rT - min(segDistM(Qd, Tq), [], 1).'; gh = hcF + dbRf + rT - min(segDistM(Qdh, Tq), [], 1).';
+        gk(hD) = gh(hD); gDb = max(gDb, gk);                                                                           % (c) damper
+        gPr = max(gPr, cl + prRf + rT - min(segDistM(Qp, Tq), [], 1).');                                               % (c) pushrod
+        if ~isempty(ieK)                                                                                               % (d)
+            Qa = [fP + sA .* (RPk - fP); fD + sA .* (RDk - fD); Qd; Qp]; qa = [repmat(rRk, 10, 1); repmat(dbRf, 8, 1); repmat(prRf, 9, 1)];
+            for jq = 1:numel(ieK)
+                if ieK(jq).cloud, Dj = cloudDist(ieK(jq).name, ieK(jq).A, Qa); else, Dj = min(segDistM(Qa, [ieK(jq).A, ieK(jq).B]), [], 2); end
+                gIE(jq) = max(gIE(jq), max(ieK(jq).clr + qa + ieK(jq).r - Dj));
+            end
+        end
+    end
+    dSp = inf; shF = RF.hm.share; axv = c.rocker.p2 - c.rocker.p1;                                                    % (e)
+    for js = 1:numel(shF), Rs = ptA(c, shF(js).src); ts = min(max(((Rs - c.rocker.p1) * axv.') / (axv * axv.'), 0), 1); dSp = min(dSp, norm(Rs - (c.rocker.p1 + ts * axv))); end
+    gSp = RF.hm.sepMin - dSp; d.rfPickupToAxle = dSp;
+    gRF = [gAx; gEy; gRk; gDb; gPr; gIE; gSp];
+    d.rfAxleToTube = min(dAx - rT); d.rfEyeToTube = min(dEy - rT);      % bolt axis / eye centre to the nearest tube SURFACE
+    d.rfRockerG = max(gRk); d.rfDamperG = max(gDb); d.rfPushrodG = max(gPr); d.rfIEG = max([gIE; -1e3]);
+end

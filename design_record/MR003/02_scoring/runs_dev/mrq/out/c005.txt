@@ -1,0 +1,37 @@
+r6 final: K 1106.6 (engine out 905.6, tubes only 849.5); tube 30.398 kg; gussets 1.00 kg, 17 members, 25 hot ends; worst 0.858; views {"FBHS":0,"SIS":0,"MHBS":0}
+   gusset DLb-PB_    N   util 3.11 -> 0.84, hot ends 2
+   gusset PL_-PU_    N   util 2.67 -> 0.38, hot ends 2
+   gusset PL-PU      N   util 2.63 -> 0.38, hot ends 2
+   gusset PB_-PM_    C   util 1.82 -> 0.77, hot ends 2
+   gusset DLa-DLb    N   util 1.74 -> 0.46, hot ends 2
+   gusset PB-PM      C   util 1.65 -> 0.62, hot ends 2
+   gusset DHb-PM_    N   util 1.60 -> 0.41, hot ends 2
+   gusset PB-DLa     C   util 1.55 -> 0.71, hot ends 1
+   gusset DHa-DHb    N   util 1.53 -> 0.31, hot ends 2
+   gusset CL-PB      C   util 1.25 -> 0.73, hot ends 1
+   gusset CL_-PB_    C   util 1.23 -> 0.79, hot ends 1
+   gusset M8-EB      C   util 1.12 -> 0.54, hot ends 1
+   gusset CL_-CU_    C   util 1.11 -> 0.51, hot ends 1
+   gusset CL-CU      C   util 1.11 -> 0.46, hot ends 1
+   gusset M8_-EA     C   util 1.07 -> 0.48, hot ends 1
+   gusset BX-PU_     B   util 1.06 -> 0.59, hot ends 1
+   gusset BX-PU      B   util 1.06 -> 0.59, hot ends 1
+clearance minima (tubes, stubs excluded): engine -1.2 (CT-CU), IE +5.3 (PM_-PT_ vs EXH R2 muffler 125x300), rear +3.2 (CL_-PB_ vs CV boot R -30)
+engine-margin shortfalls: CT-CU -1.2, CT_-CU_ -0.6, M8-CU -0.1, CL-CU -0.1, M1-CU -0.1, CU-PM -0.1
+                 file: 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\frame2\MR003_frame_r6_skeleton.csv'
+               points: 130
+              members: 86
+                hoops: 2
+                 tabs: 28
+                links: 44
+              gussets: 29
+    maxTabFootDist_mm: 60.8992
+
+  A: 21 members   4.97 m  7.657 kg
+  B: 24 members  11.71 m 10.963 kg
+  C: 34 members  11.92 m  8.837 kg
+  N: 27 members   7.39 m  2.942 kg
+pickup test fails: FURAI@F8 6 deg, RLFAI@CL 14 deg, RUFAI@CU 16 deg
+R06A solve file: 17 lines, cap 2.8 present 0, done 0
+
+[mrq c005: 2.8 s, finished 18-Nov-2026 13:24:28]

@@ -1,0 +1,4 @@
+PB-PM rows 1: B -> A
+r6.3e + PB-PM 31.75 x 2.108 (OPTION): tubes 30.166 + gussets 1.52 (19 hot) = 31.686 kg (r6.3e 31.534) | K 927.6 / 839.8 (r6.3e 925.3 / 839.6) | FAIL 0 | worst 0.953 | PB-PM 0.336 / 0.327
+
+[mrq e061: 2.8 s, finished 21-Nov-2026 11:12:32]

@@ -1,0 +1,47 @@
+  Columns 1 through 13
+
+    {'ok'}    {'fail'}    {'K'}    {'tube_kg'}    {'gusset_kg'}    {'mass'}    {'pts'}    {'nG'}    {'hot'}    {'worst'}    {'views'}    {'zeroModes'}    {'pickFail'}
+
+  Columns 14 through 25
+
+    {'nWarn'}    {'passes'}    {'resid'}    {'err'}    {'Ms'}    {'gt'}    {'tubeCount'}    {'buck'}    {'mass1'}    {'mass2'}    {'pts1'}    {'pts2'}
+
+  Columns 1 through 12
+
+    {'nodes'}    {'members'}    {'tubes'}    {'topology'}    {'loads'}    {'views'}    {'plates'}    {'hosts'}    {'pick'}    {'info'}    {'foot'}    {'family'}
+
+  Columns 13 through 16
+
+    {'bay'}    {'allNodes'}    {'centreNames'}    {'rackX'}
+
+    {'ladder'}    {'oneRung'}
+
+  r.ok <logical [1 1]>
+  r.fail = 0
+  r.K = 1120.1
+  r.tube_kg = 30.065
+  r.gusset_kg = 0.56
+  r.mass = 30.625
+  r.pts = -36.049
+  r.nG = 11
+  r.hot = 14
+  r.worst = 0.86204
+  r.views <double [1 3]>
+  r.zeroModes = 6
+  r.pickFail = 3
+  r.nWarn = 3
+  r.passes = 2
+  r.resid = 3.2457e-13
+  r.err <char [0 0]>
+  r.Ms <struct [1 1]>
+  r.gt <struct [131 1]>
+  r.tubeCount <char [1 33]>
+  r.buck = 0.23991
+  r.mass1 = 30.625
+  r.mass2 = 31.185
+  r.pts1 = -36.049
+  r.pts2 = -36.76
+suite re-check of (a): fail 0, tube 30.065 kg, hot ends 14, K 1120.1, views {"FBHS":0,"SIS":0,"MHBS":0}, sizer changed 0 tubes, worst 0.862
+clearance: engine shortfalls M8-EB -30.8, M8_-EA -21.6, CT-CU -1.2, CT_-CU_ -0.6, M8-CU -0.1, CL-CU -0.1, M1-CU -0.1, CU-PM -0.1 | min IE +2.1 | min rear +1.2
+
+[mrq c012: 24.6 s, finished 18-Nov-2026 18:34:15]

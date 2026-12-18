@@ -1,0 +1,62 @@
+mass 315.7 kg, front 0.422, CG z 320 | unsprung 56.6 kg | sprung corner F 52.4 R 77.1 kg
+MR (wheel -> damper) F05C 0.888 RR5 1.016 | springs 65.7 / 43.8 N/mm (375 / 250 lb/in) | wheel rates 51.8 / 45.2 N/mm | ride (with tyre 135 N/mm) 37.4 / 33.9 N/mm | f 4.25 / 3.34 Hz
+     <strong>axle</strong>      <strong>branch</strong>    <strong>m_sprung_corner_kg</strong>    <strong>ride_rate_Npmm</strong>      <strong>MR</strong>       <strong>c_crit_wheel_Nspm</strong>    <strong>cLS_target_Nmmps</strong>    <strong>cHS_target_Nmmps</strong>    <strong>LS_clicks_exact</strong>    <strong>LS_clicks</strong>    <strong>zeta_LS_at_click</strong>    <strong>HS_turns_exact</strong>    <strong>HS_turns</strong>    <strong>zeta_HS_at_setting</strong>
+    <strong>_______</strong>    <strong>______</strong>    <strong>__________________</strong>    <strong>______________</strong>    <strong>_______</strong>    <strong>_________________</strong>    <strong>________________</strong>    <strong>________________</strong>    <strong>_______________</strong>    <strong>_________</strong>    <strong>________________</strong>    <strong>______________</strong>    <strong>________</strong>    <strong>__________________</strong>
+
+    "front"    "pos"           52.417              37.437        0.88814         2801.7               2.3975              1.2431             4.0063             4            0.67571              0.4            0.5            0.34938      
+    "front"    "neg"           52.417              37.437        0.88814         2801.7               2.3975              1.2431             3.6025             4            0.56309              3.3            3.5            0.35446      
+    "rear"     "pos"           77.135              33.879         1.0164         3233.1               2.1125              1.0954             4.7188             5            0.63906                0              0            0.41788      
+    "rear"     "neg"           77.135              33.879         1.0164         3233.1               2.1125              1.0954             3.8875             4            0.63906              2.5            2.5            0.35228      
+
+       <strong>event</strong>       <strong>from</strong>    <strong>GroupCount</strong>    <strong>mean_rpm_before</strong>    <strong>min_rpm_before</strong>    <strong>max_rpm_before</strong>
+    <strong>___________</strong>    <strong>____</strong>    <strong>__________</strong>    <strong>_______________</strong>    <strong>______________</strong>    <strong>______________</strong>
+
+    "accel"         1           1             14373             14373             14373     
+    "accel"         2           1             14102             14102             14102     
+    "accel"         3           1             13657             13657             13657     
+    "autocross"     1          93             14215             14007             14395     
+    "autocross"     2          24             14030             13974             14110     
+    "autocross"     3           7             13617             13598             13638     
+    "endurance"     1         118             14210             14005             14395     
+    "endurance"     2          43             14033             13979             14109     
+    "endurance"     3          14             13626             13596             13658     
+    "endurance"     4           1             13524             13524             13524     
+
+           <strong>course</strong>             <strong>weight</strong>     <strong>lap_m</strong>     <strong>lap_s</strong>     <strong>fuel_per_lap_kg</strong>    <strong>laps_22km</strong>    <strong>fuel_22km_kg</strong>    <strong>time_22km_s</strong>    <strong>fuel_22km_L</strong>
+    <strong>_____________________</strong>    <strong>________</strong>    <strong>______</strong>    <strong>______</strong>    <strong>_______________</strong>    <strong>_________</strong>    <strong>____________</strong>    <strong>___________</strong>    <strong>___________</strong>
+
+    "fsg2023_layout"          0.16667    1222.4    77.784        0.15708           18           2.8275         1400.1         3.7953   
+    "fsaea2011_endurance"    0.083333    788.38    52.311       0.096295           28           2.6963         1464.7         3.6191   
+    "fsaem2014_endurance"    0.083333      1070    60.506        0.13867           21            2.912         1270.6         3.9088   
+    "fsaen2012_endurance"    0.083333    1169.8    66.034        0.13409           19           2.5476         1254.6         3.4196   
+    "fsg2010_endurance"      0.083333     797.3    48.848       0.099154           28           2.7763         1367.7         3.7266   
+    "stage1i_gen1"           0.083333    1003.5    69.484        0.13826           22           3.0418         1528.7         4.0829   
+    "stage1i_gen2"           0.083333    998.86    68.615        0.14234           22           3.1315         1509.5         4.2034   
+    "stage1i_gen3"           0.083333    1019.6    70.201        0.13109           22            2.884         1544.4         3.8711   
+    "stage1i_gen4"           0.083333    1018.5     72.37        0.13749           22           3.0247         1592.1           4.06   
+    "stage1i_gen5"           0.083333    1021.1    71.069        0.13702           22           3.0145         1563.5         4.0463   
+    "stage1i_gen6"           0.083333    1026.8    67.562        0.14027           21           2.9456         1418.8         3.9538   
+
+endurance fuel (weighted courses): 2.89 kg = 3.87 L at 0.745 kg/L [fuelModelSI, UNCALIBRATED; BSFC field 400 g/kWh] | race time 1443 s
+    <strong>EFmin_over_EFteam</strong>    <strong>EFmin_s2kg</strong>    <strong>EF_team_s2kg</strong>    <strong>efficiency_points_of_100</strong>
+    <strong>_________________</strong>    <strong>__________</strong>    <strong>____________</strong>    <strong>________________________</strong>
+
+           0.5           3.0041e+06     6.0082e+06                   0         
+           0.6           3.6049e+06     6.0082e+06              11.111         
+           0.7           4.2057e+06     6.0082e+06              32.653         
+           0.8           4.8066e+06     6.0082e+06               56.25         
+           0.9           5.4074e+06     6.0082e+06              79.012         
+             1           6.0082e+06     6.0082e+06                 100         
+
+     <strong>event</strong>     <strong>final_drive</strong>     <strong>wing_holes</strong>      <strong>t_base_s</strong>    <strong>t_setup_s</strong>       <strong>dt_s</strong>        <strong>d_uncapped_pts</strong>    <strong>arbF_Nmdeg</strong>    <strong>arbR_Nmdeg</strong>
+    <strong>_______</strong>    <strong>___________</strong>    <strong>_____________</strong>    <strong>________</strong>    <strong>_________</strong>    <strong>___________</strong>    <strong>______________</strong>    <strong>__________</strong>    <strong>__________</strong>
+
+    "accel"      "13/52"      "FW L / RW H"     3.8778       3.877      -0.00077271       0.04035          262.5          500    
+    "skid"       "13/46"      "FW H / RW M"     4.7673      4.7583       -0.0090136       0.84346          262.5          500    
+    "AX"         "13/52"      "FW H / RW M"     69.148       69.07        -0.077666       0.51666          262.5          500    
+    "EN"         "13/50"      "FW M / RW M"     66.881      66.815        -0.065345        1.1502          262.5          500    
+
+best single final drive: uncapped 13/52 (604.060), capped 13/52 (572.537) | base 13/52 604.060 / 572.537
+perf_setup DONE
+
+[mrq e141: 30.4 s, finished 22-Nov-2026 14:34:03]

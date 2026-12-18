@@ -1,0 +1,15 @@
+# SolidWorks right-handed copy: Y_sw = -Y_car
+point,x,y_sw,z,note
+TRI_L,-122.72,-144.75,309.1408,"inner tie-rod point (NARRco clevis pin), variant144"
+TRI_R,-122.72,144.75,309.1408,
+TRO_L,-104.8191,-554.8337,340.3277,"outer tie-rod point (upright steering arm), variant144"
+TRO_R,-104.8191,554.8337,340.3277,
+RACK_AXIS_CENTRE,-122.72,0,309.1408,rack axis centre; rack shifted +3.2512 X / +1.0742 Z from r6.3e as issued; RK/RS frame nodes follow (FE re-run: 0 FAIL)
+PINION_AXIS_AT_RACK,-140.7188,0,309.1408,pinion axis 18.0 mm ahead of the rack axis (vendor solid) after the shift
+PINION_SHAFT_TOP,-140.7188,0,351.6742,pinion coupling top after the shift
+U3,-140.7188,0,530.0000,single U-joint 28.0 deg; lower shaft vertical and coaxial with the pinion (variant144 rack shift)
+U2,-77.3212,0,649.2335,double Cardan 54.0 deg (27 + 27)
+U1,100.0000,0,674.1543,single U-joint 28.0 deg
+WHEEL_CENTRE,290.0,0,605.0,"steering-wheel centre (r1c, lead 22 Nov: X 290), rim plane tilted 20 deg (top rearward), D220"
+FB_L,144.7189,-108.068,689.946,B1c strut anchor (frame node)
+FB_R,144.7189,108.068,689.946,

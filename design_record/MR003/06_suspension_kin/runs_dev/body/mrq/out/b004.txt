@@ -1,0 +1,56 @@
+hpFront side L corner front
+  upper.ballJoint0 = [-22.4385 535.804 380.832]
+  upper.axisPoint = [-20.9657 226.743 342.966]
+  upper.axisDir = [0.996595 0.0194243 0.0801372]
+  upper.legSpread = 336.515
+  upper.legPoints = [-188.65 223.475 329.483;146.719 230.012 356.45]
+  lower.ballJoint0 = [-23.8375 562.403 197.379]
+  lower.axisPoint = [-28.4367 225.562 189.763]
+  lower.axisDir = [0.99759 0.0118982 0.0683545]
+  lower.legSpread = 350.893
+  lower.legPoints = [-203.46 223.475 177.771;146.587 227.65 201.756]
+  tie.outer0 = [-112.915 548.756 337.893]
+  tie.inner0 = [-125.971 143.78 308.067]
+  tie.rackAxisDir = [0 1 0]
+  wheel.center0 = [0 625 255.832]
+  wheel.staticRadius = 255.832
+  wheel.width = 239
+  wheel.staticCamber0 = -3.03119
+  wheel.rimRadius = 165.1
+  pushrod.attachedTo (char [1 5])
+  pushrod.inboardOnArm = [-70.6837 528.122 189.772]
+  bellcrank.pivot = [-233.408 197.978 339.796]
+  bellcrank.axisDir = [-0.485966 -0.261368 -0.833981]
+  bellcrank.pushrodArmPoint0 = [-258.864 211.034 378.952]
+  bellcrank.damperArmPoint0 = [-317.635 207.124 356.654]
+  bellcrank.halfSpan = 29.9997
+  damper.chassisPoint = [-387.305 53.8503 421.852]
+hpRear side L corner rear
+  upper.ballJoint0 = [1490 515.056 364.76]
+  upper.axisPoint = [1554.17 293.875 331.55]
+  upper.axisDir = [0.994746 2.75481e-10 0.102375]
+  upper.legSpread = 336.936
+  upper.legPoints = [1386.59 293.875 314.303;1721.75 293.875 348.797]
+  lower.ballJoint0 = [1490 541.002 196.917]
+  lower.axisPoint = [1551.87 287.975 176.713]
+  lower.axisDir = [0.992523 -1.18663e-11 -0.122057]
+  lower.legSpread = 276.827
+  lower.legPoints = [1414.49 287.975 193.607;1689.25 287.975 159.818]
+  tie.outer0 = [1618.41 540.367 219.92]
+  tie.inner0 = [1668.39 253 198.296]
+  tie.rackAxisDir = [0 1 0]
+  wheel.center0 = [1550 605 255.832]
+  wheel.staticRadius = 255.832
+  wheel.width = 239
+  wheel.staticCamber0 = -1.58152
+  wheel.rimRadius = 165.1
+  pushrod.attachedTo (char [1 5])
+  pushrod.inboardOnArm = [1550 525.394 186.941]
+  bellcrank.pivot = [1726.2 292.308 316.564]
+  bellcrank.axisDir = [0.869855 0.274506 -0.409876]
+  bellcrank.pushrodArmPoint0 = [1740.79 343.288 324.336]
+  bellcrank.damperArmPoint0 = [1790.55 214.833 339.06]
+  bellcrank.halfSpan = 26.181
+  damper.chassisPoint = [1720.17 228.029 174.409]
+
+[mrq b004: 0.1 s, finished 21-Nov-2026 00:48:37]

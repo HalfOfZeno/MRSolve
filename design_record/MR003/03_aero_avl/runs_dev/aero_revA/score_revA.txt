@@ -1,0 +1,15 @@
+mass row Front wing {"name":"Front wing","mass_kg":5,"x_mm":-350,"y_mm":0,"z_mm":150,"Ixx_kgm2":0.6,"Iyy_kgm2":0.1,"Izz_kgm2":0.6,"sprung":true,"corner":"","tag":"PLACEHOLDER"}
+mass row Rear wing {"name":"Rear wing","mass_kg":8,"x_mm":1900,"y_mm":0,"z_mm":850,"Ixx_kgm2":1,"Iyy_kgm2":0.2,"Izz_kgm2":1,"sprung":true,"corner":"","tag":"PLACEHOLDER"}
+mass row Undertray, sidepods, bodywork {"name":"Undertray, sidepods, bodywork","mass_kg":12,"x_mm":628.58939086953092,"y_mm":0,"z_mm":100,"Ixx_kgm2":3,"Iyy_kgm2":5,"Izz_kgm2":4,"sprung":true,"corner":"","tag":"PLACEHOLDER"}
+placeholder (ClA 5.447 x 0.8, CdA 2.106)     uncapped 574.76 capped 557.30 bars [700 187.5] 47 s
+revA full FW90 FM RM                         uncapped 584.96 capped 565.35 bars [700 125] 43 s
+revA full FW100 FM RM                        uncapped 583.88 capped 564.99 bars [700 125] 42 s
+revA full FW110 FM RM                        uncapped 583.13 capped 564.76 bars [700 125] 51 s
+revA full FW120 FM RM                        uncapped 582.63 capped 564.36 bars [700 187.5] 52 s
+revA full FW90 FH RM                         uncapped 586.49 capped 565.22 bars [700 125] 50 s
+revA full FW90 FL RM                         uncapped 579.87 capped 562.27 bars [700 250] 36 s
+revA full FW90 FM RL                         uncapped 578.67 capped 559.87 bars [700 125] 44 s
+revA full FW90 FM RH                         uncapped 583.03 capped 563.89 bars [700 125] 53 s
+revA full FW90 FH RL                         uncapped 577.29 capped 557.45 bars [700 125] 55 s
+revA full FW90 FL RL                         uncapped 575.56 capped 558.12 bars [700 125] 48 s
+revA full FW90 FH RH                         uncapped 582.94 capped 562.44 bars [700 125] 38 s

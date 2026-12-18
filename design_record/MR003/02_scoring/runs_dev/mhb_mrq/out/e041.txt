@@ -1,0 +1,182 @@
+bfeGussetCredit: C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\frame2\bfeGussetCredit.m | mhbStrength: C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\mhbStrength.m | aeroMountLoads: C:\Users\yoges\Documents\FSAE_SimSuite\structure\aeroMountLoads.m
+aeroO: {"FW":["BT",[-564.4,220,493.3],"BB",[-564.4,220,183.3]],"RW":["PT",[1752.7,255,722.9],"PM",[1753.2533913571567,255,348.79714654123637]],"c":[-532,154,1808,908],"CL":5.26,"cop":0.57604562737642584,"LD":3.5}
+
+=== V0 r6.3b issued (tracked aeroMountLoads): elements 137; PT present 1
+V0 r6.3b issued (tracked aeroMountLoads): FAIL 0 | worst U 0.918 | hot ends 24 | K 922.7 / 830.7 N m/deg (engine in / out) | non-hoop tube kg 22.682
+  PM-PT     U 0.607 ok hot 0
+  PM_-PT_   U 0.608 ok hot 0
+  PB-PM     U 0.660 gusset hot 1
+  PB_-PM_   U 0.638 gusset hot 1
+  CU-PM     U 0.623 ok hot 0
+  CU_-PM_   U 0.586 ok hot 0
+  PM-DHa    U 0.493 ok hot 0
+  DHb-PM_   U 0.365 ok hot 0
+  CT-CU     U 0.275 ok hot 0
+  CT_-CU_   U 0.286 ok hot 0
+  CL-CU     U 0.471 ok hot 0
+  CL_-CU_   U 0.500 ok hot 0
+  M8-CU     U 0.558 ok hot 0
+  M8_-CU_   U 0.474 ok hot 0
+  M1-CU     U 0.298 ok hot 0
+  M1_-CU_   U 0.272 ok hot 0
+  DHa-DHb   U 0.579 ok hot 0
+  DLa-DHa   U 0.273 ok hot 0
+  DLb-DHb   U 0.278 ok hot 0
+  BB-BT     U 0.109 ok hot 0
+  BB_-BT_   U 0.111 ok hot 0
+  BB-BB_    U 0.190 ok hot 0
+  BT-BT_    U 0.228 ok hot 0
+  BB-PL     U 0.514 ok hot 0
+  BB_-PL_   U 0.522 ok hot 0
+  BT-PL     U 0.230 ok hot 0
+  BT_-PL_   U 0.231 ok hot 0
+  BT-F8     U 0.446 ok hot 0
+  BT_-F8_   U 0.461 ok hot 0
+  BT-FB     U 0.341 ok hot 0
+  BT_-FB_   U 0.339 ok hot 0
+  BT-BX     U 0.594 ok hot 0
+  load case 1 at PM   [2285 -1404 1373 23733 -47887 -71263]
+  load case 1 at PM_  [3219 2148 3819 -49033 -133975 113026]
+  load case 1 at CU   [-465 -995 -226 -8796 0 18089]
+  load case 1 at CU_  [303 -645 243 -9443 0 11780]
+  load case 1 at BB   [303 0 -418 -14991 4156 -10890]
+  load case 1 at BB_  [303 0 -418 14991 4156 10890]
+  load case 1 at BT   [-65 0 -418 -14991 1267 2324]
+  load case 1 at BT_  [-65 0 -418 14991 1267 -2324]
+  load case 1 at PT   [-352 0 -308 0 10071 0]
+  load case 1 at PT_  [-352 0 -308 0 10071 0]
+aeroMountLoads now: C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\amr\aeroMountLoads.m
+
+=== V1 r6.3b, corrected aeroMountLoads, rev B CPs: elements 137; PT present 1
+V1 r6.3b, corrected aeroMountLoads, rev B CPs: FAIL 0 | worst U 0.929 | hot ends 23 | K 922.7 / 830.7 N m/deg (engine in / out) | non-hoop tube kg 22.682
+  PM-PT     U 0.574 ok hot 0
+  PM_-PT_   U 0.574 ok hot 0
+  PB-PM     U 0.457 ok hot 0
+  PB_-PM_   U 0.442 ok hot 0
+  CU-PM     U 0.591 ok hot 0
+  CU_-PM_   U 0.541 ok hot 0
+  PM-DHa    U 0.493 ok hot 0
+  DHb-PM_   U 0.365 ok hot 0
+  CT-CU     U 0.244 ok hot 0
+  CT_-CU_   U 0.262 ok hot 0
+  CL-CU     U 0.471 ok hot 0
+  CL_-CU_   U 0.500 ok hot 0
+  M8-CU     U 0.510 ok hot 0
+  M8_-CU_   U 0.422 ok hot 0
+  M1-CU     U 0.371 ok hot 0
+  M1_-CU_   U 0.309 ok hot 0
+  DHa-DHb   U 0.635 ok hot 0
+  DLa-DHa   U 0.273 ok hot 0
+  DLb-DHb   U 0.278 ok hot 0
+  BB-BT     U 0.110 ok hot 0
+  BB_-BT_   U 0.111 ok hot 0
+  BB-BB_    U 0.192 ok hot 0
+  BT-BT_    U 0.226 ok hot 0
+  BB-PL     U 0.514 ok hot 0
+  BB_-PL_   U 0.520 ok hot 0
+  BT-PL     U 0.233 ok hot 0
+  BT_-PL_   U 0.234 ok hot 0
+  BT-F8     U 0.446 ok hot 0
+  BT_-F8_   U 0.461 ok hot 0
+  BT-FB     U 0.341 ok hot 0
+  BT_-FB_   U 0.337 ok hot 0
+  BT-BX     U 0.592 ok hot 0
+  load case 1 at PM   [1637 -1404 1372 23733 -47857 -71263]
+  load case 1 at PM_  [2571 2148 3818 -49033 -133945 113026]
+  load case 1 at CU   [-465 -995 -226 -8796 0 18089]
+  load case 1 at CU_  [303 -645 243 -9443 0 11780]
+  load case 1 at BB   [276 0 -418 -14991 3902 -9912]
+  load case 1 at BB_  [276 0 -418 14991 3902 9912]
+  load case 1 at BT   [-37 0 -418 -14991 1295 1346]
+  load case 1 at BT_  [-37 0 -418 14991 1295 -1346]
+  load case 1 at PT   [296 0 -307 0 10039 0]
+  load case 1 at PT_  [296 0 -307 0 10039 0]
+
+=== V2 S1 swan neck on PM + F1 arms on BB: elements 135; PT present 0
+V2 S1 swan neck on PM + F1 arms on BB: FAIL 0 | worst U 0.931 | hot ends 24 | K 922.7 / 830.7 N m/deg (engine in / out) | non-hoop tube kg 21.981
+  PB-PM     U 0.457 ok hot 0
+  PB_-PM_   U 0.436 ok hot 0
+  CU-PM     U 0.611 ok hot 0
+  CU_-PM_   U 0.556 ok hot 0
+  PM-DHa    U 0.507 gusset hot 1
+  DHb-PM_   U 0.373 ok hot 0
+  CT-CU     U 0.240 ok hot 0
+  CT_-CU_   U 0.259 ok hot 0
+  CL-CU     U 0.486 ok hot 0
+  CL_-CU_   U 0.516 ok hot 0
+  M8-CU     U 0.517 ok hot 0
+  M8_-CU_   U 0.427 ok hot 0
+  M1-CU     U 0.383 ok hot 0
+  M1_-CU_   U 0.318 ok hot 0
+  DHa-DHb   U 0.643 ok hot 0
+  DLa-DHa   U 0.276 ok hot 0
+  DLb-DHb   U 0.282 ok hot 0
+  BB-BT     U 0.144 ok hot 0
+  BB_-BT_   U 0.143 ok hot 0
+  BB-BB_    U 0.216 ok hot 0
+  BT-BT_    U 0.228 ok hot 0
+  BB-PL     U 0.514 ok hot 0
+  BB_-PL_   U 0.520 ok hot 0
+  BT-PL     U 0.224 ok hot 0
+  BT_-PL_   U 0.226 ok hot 0
+  BT-F8     U 0.449 ok hot 0
+  BT_-F8_   U 0.465 ok hot 0
+  BT-FB     U 0.341 ok hot 0
+  BT_-FB_   U 0.334 ok hot 0
+  BT-BX     U 0.588 ok hot 0
+  load case 1 at PM   [1933 -1404 1065 23733 72479 -71263]
+  load case 1 at PM_  [2867 2148 3511 -49033 -13609 113026]
+  load case 1 at CU   [-465 -995 -226 -8796 0 18089]
+  load case 1 at CU_  [303 -645 243 -9443 0 11780]
+  load case 1 at BB   [239 0 -835 -5846 -6732 -1670]
+  load case 1 at BB_  [239 0 -835 5846 -6732 1670]
+  load case 1 at BT   [0 0 0 0 0 0]
+  load case 1 at BT_  [0 0 0 0 0 0]
+
+=== V3 S2 swan neck on PM + CU, F1 arms on BB: elements 135; PT present 0
+V3 S2 swan neck on PM + CU, F1 arms on BB: FAIL 0 | worst U 0.932 | hot ends 25 | K 922.7 / 830.7 N m/deg (engine in / out) | non-hoop tube kg 21.981
+  PB-PM     U 0.461 ok hot 0
+  PB_-PM_   U 0.459 ok hot 0
+  CU-PM     U 0.640 gusset hot 1
+  CU_-PM_   U 0.598 ok hot 0
+  PM-DHa    U 0.507 gusset hot 1
+  DHb-PM_   U 0.373 ok hot 0
+  CT-CU     U 0.244 ok hot 0
+  CT_-CU_   U 0.259 ok hot 0
+  CL-CU     U 0.486 ok hot 0
+  CL_-CU_   U 0.516 ok hot 0
+  M8-CU     U 0.516 ok hot 0
+  M8_-CU_   U 0.426 ok hot 0
+  M1-CU     U 0.382 ok hot 0
+  M1_-CU_   U 0.324 ok hot 0
+  DHa-DHb   U 0.622 ok hot 0
+  DLa-DHa   U 0.276 ok hot 0
+  DLb-DHb   U 0.282 ok hot 0
+  BB-BT     U 0.144 ok hot 0
+  BB_-BT_   U 0.143 ok hot 0
+  BB-BB_    U 0.216 ok hot 0
+  BT-BT_    U 0.228 ok hot 0
+  BB-PL     U 0.514 ok hot 0
+  BB_-PL_   U 0.520 ok hot 0
+  BT-PL     U 0.224 ok hot 0
+  BT_-PL_   U 0.226 ok hot 0
+  BT-F8     U 0.449 ok hot 0
+  BT_-F8_   U 0.465 ok hot 0
+  BT-FB     U 0.340 ok hot 0
+  BT_-FB_   U 0.334 ok hot 0
+  BT-BX     U 0.588 ok hot 0
+  load case 1 at PM   [1953 -1404 680 23733 -46509 -71263]
+  load case 1 at PM_  [2887 2148 3125 -49033 -132598 113026]
+  load case 1 at CU   [-485 -995 160 -8796 -11020 18089]
+  load case 1 at CU_  [283 -645 629 -9443 -11020 11780]
+  load case 1 at BB   [239 0 -835 -5846 -6732 -1670]
+  load case 1 at BB_  [239 0 -835 5846 -6732 1670]
+  load case 1 at BT   [0 0 0 0 0 0]
+  load case 1 at BT_  [0 0 0 0 0 0]
+
+V0 r6.3b issued (tracked aeroMountLoads) | FAIL 0 | worst 0.918 | hot 24 | K 922.7 / 830.7 | tube kg 22.682
+V1 r6.3b, corrected aeroMountLoads, rev B CPs | FAIL 0 | worst 0.929 | hot 23 | K 922.7 / 830.7 | tube kg 22.682
+V2 S1 swan neck on PM + F1 arms on BB | FAIL 0 | worst 0.931 | hot 24 | K 922.7 / 830.7 | tube kg 21.981
+V3 S2 swan neck on PM + CU, F1 arms on BB | FAIL 0 | worst 0.932 | hot 25 | K 922.7 / 830.7 | tube kg 21.981
+
+[mrq e041: 7.3 s, finished 20-Nov-2026 18:47:59]

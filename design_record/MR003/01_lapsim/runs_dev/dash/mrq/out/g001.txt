@@ -1,0 +1,66 @@
+C:\Users\yoges\Documents\FSAE_SimSuite
+stageIntakeExhaust.m -> exists_dir=1 exists_file=0
+stageAeroPackage.m -> exists_dir=1 exists_file=0
+viewIntakeExhaust.m -> exists_dir=1 exists_file=0
+viewAeroPackage.m -> exists_dir=1 exists_file=0
+pageIntakeExhaust.m -> exists_dir=1 exists_file=0
+pageAero.m -> exists_dir=1 exists_file=0
+vizIeLayout.m -> exists_dir=1 exists_file=0
+vizIeMargins.m -> exists_dir=1 exists_file=0
+vizAeroMap.m -> exists_dir=1 exists_file=0
+vizAeroConfigs.m -> exists_dir=1 exists_file=0
+vizAeroSide.m -> exists_dir=1 exists_file=0
+MR003_aero_geometry_revA.csv -> exists_dir=1 exists_file=0
+app\MRSolve.m crlf=0
+solveline\stageViews.m crlf=0
+solveline\solvelineStages.m crlf=0
+?? "Claude outputs/"
+?? data/car/MR003/MR003_ie_capsules_revD.csv
+?? proposals/
+?? reports/ranking/ranking_v2c.mat
+?? runs/20261116T043541_8398bd/
+?? runs/20261116T175511_48454f/
+?? runs/20261116T183209_60c1bb/
+?? runs/20261116T183231_8f5287/
+?? runs/20261116T183333_6c456d/
+?? runs/20261116T183347_7f4230/
+?? runs/20261116T184728_44fd59/
+?? runs/20261116T185418_4b975e/
+?? runs/20261116T190033_41483d/
+?? runs/20261116T194008_78206a/
+?? runs/20261116T194915_aab417/
+?? runs/20261116T195207_7bd130/
+?? runs/20261116T203404_929316/
+?? runs/20261116T211240_4d443d/
+?? runs/20261116T211240_7b1195/
+?? runs/20261116T222818_f067f2/
+?? runs/20261116T223158_9ca398/
+?? runs/20261116T231639_f7a19e/
+?? runs/20261117T001344_351310/
+?? runs/20261117T044836_737526/
+?? runs/20261117T044836_8d2b84/
+?? runs/20261117T074153_80442f/
+?? runs/20261117T080410_90985b/
+?? runs/20261117T080909_7c31b2/
+?? runs/20261117T081551_83d983/
+?? runs/20261117T084536_2c0b45/
+?? runs/20261117T084536_68f0fc/
+?? runs/20261117T084536_7506b0/
+?? runs/20261117T084536_99f82e/
+?? runs/20261117T092651_80f93c/
+?? runs/20261117T092651_93df28/
+?? runs/20261117T094515_a98f3c/
+?? runs/20261117T094515_de0b54/
+?? runs/20261117T094516_000a66/
+?? runs/20261117T094722_9bcb42/
+?? runs/20261117T122803_e5ad34/
+?? runs/20261117T133906_ee6002/
+?? runs/20261117T141155_cef7b0/
+?? runs/20261117T141729_5aca80/
+?? runs/20261117T145619_1b67a2/
+?? runs/20261118T085754_f600d8/
+?? runs/20261118T090547_2b23c7/
+
+BAD=0
+
+[mrq g001: 2.2 s, finished 19-Nov-2026 10:51:07]

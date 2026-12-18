@@ -1,0 +1,28 @@
+name,mass_kg,x_mm,y_mm,z_mm,Ixx_kgm2,Iyy_kgm2,Izz_kgm2,sprung,tag
+"Chassis frame (steel spaceframe)",31.93,800.03122421363,0,384,6,12,8,1,CAD
+"Engine + gearbox (CBR600RR, dry)",57.7,1316.25110522516,0,267.594249541506,3,4,2.5,1,CAD
+"Driver",75,670.178781739062,0,435.366644878942,3,4,1.5,1,CAD
+"Fuel + tank (full)",6.871,943.184791151215,64.8423955756076,142.765056032601,0.1,0.1,0.1,1,PLACEHOLDER
+"Seat, pedals, controls, steering",9.8201,141.089010295211,-9.71984093848332,368.267837394731,0.3,0.5,0.5,1,REAL
+"Front wing",3.3,-600,0,160,0.6,0.1,0.6,1,PLACEHOLDER
+"Rear wing",5.58,1766,0,817,1,0.2,1,1,PLACEHOLDER
+"Undertray, sidepods, bodywork",12.46,653.390048154093,-4.81861958266453,211.557784911718,3,5,4,1,PLACEHOLDER
+"Radiator + cooling",11.769,737.952927181579,110.990568442518,211.700739230181,0.1,0.1,0.1,1,REAL
+"Electrics: LV electrical r3 (no ECU / BSPD) [S systems r3]",2.771,924.7,-149.1,507.3,0.05,0.05,0.05,1,REAL
+"Exhaust",4,1468.01685152195,0,200.1953125,0.05,0.1,0.1,1,REAL
+"Differential, sprockets, mounts",8,1626.16881063424,0,251.790277952224,0.1,0.1,0.1,1,CAD
+"Half shafts (inboard halves; outboard halves in the wheel assemblies)",0.6,1588.08440531712,0,229,0,0.1,0.1,1,REAL
+"Brake hydraulics, pedal box",0.7393,403.8,-71.8,188.8,0,0,0,1,REAL
+"Suspension links, rockers, dampers (sprung share)",9.99,750,0,270,0.5,1,1,1,REAL
+"Misc: fasteners, looms, ballast allowance",9.5539,1299.609375,0,150.234375,0.5,1,1,1,REAL
+"Wheel assembly FL (wheel, tyre, upright, hub, brake)",13.6254566765795,0,625,255.832,0.08,0.360438789457328,0.08,0,MODEL
+"Wheel assembly FR",13.6254566765795,0,-625,255.832,0.08,0.360438789457328,0.08,0,MODEL
+"Wheel assembly RL",14.6802413921489,1550,605,255.832,0.08,0.361239716490571,0.08,0,MODEL
+"Wheel assembly RR",14.6802413921489,1550,-605,255.832,0.08,0.361239716490571,0.08,0,MODEL
+"Fluids + coolant header (swirl pot) [S systems r3]",1.791,1241.9,132.1,395.5,0.5,1,1,1,REAL
+"Harness mounts [S systems r3]",0.479,890.4,0,248.5,0.5,1,1,1,REAL
+"Pneumatic shifter [S systems r3]",1.948,1315.7,89.8,559.5,0.5,1,1,1,REAL
+"Fuel system (pump, lines) [S systems r0]",0.96,1084.3,62,389.5,0.5,1,1,1,REAL
+"LV tray + isolators + ECU 0.88 + BSPD 0.15 [bodywork r1 lv group]",1.36,1078,-420,83,0.1,0.1,0.1,1,REAL
+"LV battery BSLi [S packaging r0]",1.194,941.6,-181.3,140.9,0.3,0.5,0.5,1,REAL
+"Remote oil filter [S systems r2]",1.287,1329.1,111.3,215.3,3,4,2.5,1,CAD

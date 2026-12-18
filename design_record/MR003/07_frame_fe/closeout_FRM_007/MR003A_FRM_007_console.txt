@@ -1,0 +1,66 @@
+validation:
+  cantilever 1 el, axis-aligned, Euler-Bernoulli: defl err +6.66e-16, twist/react err +0.00e+00, axial err +0.00e+00
+  cantilever 1 el, axis-aligned, Timoshenko: defl err -1.33e-15, twist/react err +0.00e+00, axial err +0.00e+00
+  cantilever 1 el, skewed 3-D, Euler-Bernoulli: defl err -1.63e-14, twist/react err +1.11e-15, axial err +3.55e-15
+  cantilever 1 el, skewed 3-D, Timoshenko: defl err +2.07e-14, twist/react err -5.55e-16, axial err +5.77e-15
+  cantilever 4 el, axis-aligned, Euler-Bernoulli: defl err -7.88e-15, twist/react err +0.00e+00, axial err +0.00e+00
+  cantilever 4 el, axis-aligned, Timoshenko: defl err +3.64e-14, twist/react err +0.00e+00, axial err +0.00e+00
+  cantilever 4 el, skewed 3-D, Euler-Bernoulli: defl err +5.62e-14, twist/react err +4.88e-15, axial err +1.18e-14
+  cantilever 4 el, skewed 3-D, Timoshenko: defl err +6.66e-16, twist/react err +4.66e-15, axial err -1.77e-14
+  propped cantilever (ball release at the prop), midspan load: defl err +2.22e-16, twist/react err +0.00e+00, axial err +nan
+model: {'n_nodes': 73, 'n_el': 136, 'n_el_mrs': 136, 'matched': 136, 'unmatched': [], 'skipped_tabface': ['M8_L-EB_TAB_STUB', 'ME_L-EB_TAB_STRUT', 'ME_R-EA_TAB_STRUT', 'M8_R-EA_TAB_STUB'], 'hoops': [('Front Hoop', 'bent (R from the HOOP row)', 19), ('Main Hoop', 'chained straight through its nodes (sharp polyline)', 13)], 'max_node_dev_mm': 0.042840651572240346}
+torsion: {
+"MRS_EB": {
+"K_in": 925.571089639613,
+"K_out": 839.7777952885257,
+"Kpair_in": 925.8347363589182,
+"Kpair_out": 840.0066925839019
+},
+"TASK_EB": {
+"K_in": 951.2950222130254,
+"K_out": 863.5978443909606,
+"Kpair_in": 951.5657973628263,
+"Kpair_out": 863.8330827340411
+},
+"TASK_TIMO": {
+"K_in": 934.7958116649893,
+"K_out": 850.9045154679234,
+"Kpair_in": 935.0638708300903,
+"Kpair_out": 851.1377803632986
+}
+}
+torsion MRS: {'K_in': 925.3488557704206, 'K_out': 839.5679001376556, 'Kpair_in': 925.6124303711211, 'Kpair_out': 839.7967314974654, 'split_in': [0.4005458656962753, 0.41268614997916764, 0.1867679843245571], 'split_out': [0.3684782047145495, 0.40647768403747897, 0.22504411124797144], 'zero_in': 7.0}
+udiff {'in_max_abs': np.float64(0.0015466013781173515), 'in_max_u': np.float64(7.5403706828600185), 'out_max_abs': np.float64(0.002512550885766629), 'out_max_u': np.float64(10.208117687940119)}
+static agreement {'max_abs_dU_tip': 0.00024192130842737303, 'mean_abs_dU_tip': 8.103581245561403e-05, 'n': 110, 'resid_max': 7.0375847371906275e-09}
+F1R-FL1R {'case': 'Combined braking + lateral (friction ellipse, 45 deg)', 'kind': 'ggv', 'allow': 203.33333333333334, 'U_tip': 0.9591351447994343, 'U_tip_task': 0.9579792602607133, 'U_tip_noPhantom': 0.9702229214341492, 'U_end': [1.078314603770169, 0.28037771422048996], 'U_mrs': 0.959371722365709, 'U_end_mrs': [1.0785806085812957, 0.2804618729208168], 'N': -3806.3229315031494, 'N_mrs': -3806.3366168063367, 'sigma_ax': -31.901813952562105, 'sigma_b_node': 187.16180030840638, 'tau_t': 5.319703105956251, 'sigma_vm_node': 219.25730276660104, 'M_a': 163896.09548051294, 'M_b': 21330.815501041878, 'M_a_mrs': 163888.30243264476, 'M_b_mrs': 21330.930726715058, 'T': 9316.84314582463, 'L': np.float64(658.683541263519), 'Lb': 1078.9399851826101, 'U_shear_node': 1.080590146316941}
+  F1_R-FL1_R     U_tip 0.9591 (MRS 0.9594) node 1.078 Combined braking + lateral (friction ellipse, 45 d
+  F1_L-FL1_L     U_tip 0.9429 (MRS 0.9431) node 1.059 Combined braking + lateral (friction ellipse, 45 d
+  PL_L-PX        U_tip 0.8553 (MRS 0.8555) node 1.166 Max braking (lap sim peak)
+  PL_R-PX        U_tip 0.8480 (MRS 0.8482) node 1.156 Max braking (lap sim peak)
+  PL_R-F1_R      U_tip 0.7497 (MRS 0.7498) node 0.901 Combined braking + lateral (friction ellipse, 45 d
+  PL_L-F1_L      U_tip 0.7449 (MRS 0.7451) node 0.891 Combined braking + lateral (friction ellipse, 45 d
+  CU_L-PM_L      U_tip 0.7212 (MRS 0.7214) node 1.080 Max lateral (lap sim peak, left turn)
+  PX-F1_L        U_tip 0.7187 (MRS 0.7189) node 0.853 Combined braking + lateral (friction ellipse, 45 d
+  sens {'variant': 'baseline (MRSolve BCs, E 200 / G 76.9, Euler-Bernoulli)', 'K_in': np.float64(925.571089639613), 'K_out': np.float64(839.7777952885257)}
+  sens {'variant': 'E 205 / G 80 GPa (4130 datasheet)', 'K_in': np.float64(951.2950222130254), 'K_out': np.float64(863.5978443909606)}
+  sens {'variant': 'E 205 / G 80 + Timoshenko shear (Cowper kappa)', 'K_in': np.float64(934.7958116649893), 'K_out': np.float64(850.9045154679234)}
+  sens {'variant': 'engine stand-in 10x softer (E_eng / 10)', 'K_in': np.float64(920.929280589644), 'K_out': np.float64(839.7777952885257)}
+  sens {'variant': 'engine stand-in 10x stiffer', 'K_in': np.float64(926.0779133778062), 'K_out': np.float64(839.7777952885257)}
+  sens {'variant': 'front engine bosses welded (no pin releases)', 'K_in': np.float64(974.0520376893302), 'K_out': np.float64(839.7777952885257)}
+  sens {'variant': 'removable main-hoop braces: MB-CT ball-jointed both ends', 'K_in': np.float64(873.821979516154), 'K_out': np.float64(798.9774837146997)}
+over at 180: 21 [('F1_R-FL1_R', 1.6252012175768193), ('F1_L-FL1_L', 1.5976930844346109), ('PL_L-PX', 1.449180872420973), ('PL_R-PX', 1.4368115465863942), ('PL_R-F1_R', 1.2702481181968737), ('PL_L-F1_L', 1.2622287908429919), ('CU_L-PM_L', 1.2220988186209192), ('PX-F1_L', 1.217858128211155), ('PX-F1_R', 1.2140133890797449), ('CL_L-PB_L', 1.210541556894731), ('CL_R-PB_R', 1.2073458951136395), ('F1_L-F1_R', 1.1705464867761077)]
+hot node ends 17 fail tip 0 gov count {'Combined braking + lateral (friction ellipse, 45 deg) (right turn)': 31, 'Combined braking + lateral (friction ellipse, 45 deg)': 39, 'Max braking (lap sim peak)': 14, 'Bump 3.0 g vertical (one wheel) - RR': 9, 'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RR': 2, 'Max lateral (lap sim peak, right turn)': 4, 'Max lateral (lap sim peak, left turn)': 2, 'Bump 3.0 g vertical (one wheel) - RL': 6, 'Max traction (lap sim peak)': 2, 'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RL': 1}
+energy top [('F8_L-M1_L', 'impact', 0.0796966125059333), ('F8_R-M1_R', 'impact', 0.07962664542912483), ('BT_R-FB_R', 'bracing', 0.05410939538032141), ('BT_L-FB_L', 'bracing', 0.05403088710764329), ('F1_R-FL1_R', 'impact', 0.041551827637963334), ('BT_R-F8_R', 'FBHS', 0.041392205299450785), ('BT_L-F8_L', 'FBHS', 0.041306745664020574), ('F1_L-FL1_L', 'impact', 0.04109141385571216)]
+energy top out [('F8_L-M1_L', 'impact', 0.06562309913345002), ('F8_R-M1_R', 'impact', 0.06530405352889816), ('BT_L-FB_L', 'bracing', 0.05582269167159186), ('BT_R-FB_R', 'bracing', 0.05580351790198266), ('F1_L-FL1_L', 'impact', 0.044687511820655945), ('F1_R-FL1_R', 'impact', 0.0443293747224645), ('BT_L-F8_L', 'FBHS', 0.042749588064209317), ('BT_R-F8_R', 'FBHS', 0.04272370611349577)]
+phantom 53.109093431097335 total 313.09174905303814
+  noPh F1_R-FL1_R     U_tip 0.9702
+  noPh F1_L-FL1_L     U_tip 0.9443
+  noPh PL_L-PX        U_tip 0.8567
+  noPh PL_R-PX        U_tip 0.8476
+  noPh PL_R-F1_R      U_tip 0.7533
+  noPh PL_L-F1_L      U_tip 0.7448
+  buck F1_L-F1_R      0.2385 MRS 0.23850638650889622
+  buck F1_L-FL1_L     0.2110 MRS 0.21101540093784465
+  buck F1_R-FL1_R     0.2067 MRS 0.20674729082210547
+  buck FL1_L-FL2_L    0.1980 MRS 0.19805193917650457
+  buck FL1_R-FL2_R    0.1934 MRS 0.19346656384336813

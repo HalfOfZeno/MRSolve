@@ -1,0 +1,5 @@
+mass instance launch 0, dash instance launch 0
+'wmic' is not recognized as an internal or external command,
+operable program or batch file.
+
+[mrq c007: 0.8 s, finished 18-Nov-2026 13:28:05]

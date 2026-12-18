@@ -1,0 +1,11 @@
+car (d1) saved: [571.069 594.342 404.828] | FW h 65, front +10, RW = r3 parts.rw.M unless stated
+variant | static ClA CdA CoP (map 35/45, before the +10 shift) | capped uncapped FSG | vs car (d1) | times accel skid AX endu-lap
+r3 parts (car d1 as saved) | [7.3032 1.8857 0.3612] | [571.069 594.342 404.828] | [0 0 0] | [3.852 4.799 69.511 67.213]
+r4 fw.M, RW r3 M, +0.6 kg | [8.0038 2.2471 0.4483] | [572.02 605.691 413.736] | [0.95 11.349 8.907] | [3.888 4.761 69.076 66.818]
+r4 fw.M, RW r3 M, mass as r3 | [8.0038 2.2471 0.4483] | [572.177 606.545 414.354] | [1.108 12.203 9.526] | [3.885 4.759 69.053 66.8]
+r4 fw.L, RW r3 M, +0.6 kg | [7.8902 2.1339 0.4404] | [572.43 604.489 412.722] | [1.36 10.147 7.894] | [3.88 4.764 69.135 66.872]
+r4 fw.H, RW r3 M, +0.6 kg | [8.0676 2.3137 0.4534] | [571.732 605.667 413.725] | [0.663 11.324 8.897] | [3.893 4.758 69.07 66.82]
+r4 fw.M noskirt, RW r3 M, +0.6 kg | [7.8751 2.1881 0.4332] | [572.243 603.772 412.238] | [1.174 9.429 7.41] | [3.883 4.767 69.146 66.883]
+r4 fw.M + RW H, +0.6 kg | [7.8549 2.1957 0.4642] | [572.151 603.641 412.051] | [1.082 9.299 7.223] | [3.885 4.762 69.159 66.909]
+family select front: No M|M map at the nominal clearance 65 mm to take the hole delta from.
+r4 FAMILY route (aeroMapSelect h 65 M|M; undertray / body = rev B constants, NOT BA1): static [6.7966 2.0958 0.5654] | [565.668 590.204 401.499] | vs car (d1) [-5.402 -4.139 -3.33]

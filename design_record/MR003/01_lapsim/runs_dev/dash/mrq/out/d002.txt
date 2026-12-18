@@ -1,0 +1,116 @@
+     FW: {'BT'  [-564.4000 220 493.3000]  'BB'  [-564.4000 220 183.3000]}
+     RW: {'PT'  [1.7527e+03 255 722.9000]  'PM'  [1.7533e+03 255 348.7971]}
+      c: [-532 154 1808 908]
+     CL: 5.2600
+    cop: 0.5760
+     LD: 3.5000
+
+--- I5 fields
+    {'S12'}    {'v'}    {'S'}    {'B'}    {'hpR'}    {'hpF'}    {'cloud'}    {'ie'}    {'src'}    {'rearKO'}
+
+                v: [1×1 struct]
+      engineShift: -68.9795
+       enginePose: [1×1 struct]
+           engine: [1×1 struct]
+                L: 1550
+            tubeR: 15.8750
+           sisLoZ: 82.7000
+          ruleset: 'FS2027'
+           driver: [1×1 struct]
+               sw: [1×1 struct]
+               bh: [1×1 struct]
+         pedalEnv: [3×2 double]
+       pedalEnvMC: [3×2 double]
+    pedalEnvPedal: [3×2 double]
+               fh: [1×1 struct]
+               mh: [1×1 struct]
+              mhX: @(z)S.mh.x+(z-B.mh.baseZ)*tand(lean)
+             post: [1×1 struct]
+        engineCAD: 1
+          harness: [1.2181e+03 664.5852]
+            usisZ: 356.4500
+             diff: [1×1 struct]
+       rearWheelY: 605
+           frameX: [-567.5962 1720]
+            chain: [1×1 struct]
+        halfShaft: [1×1 struct]
+
+mh:           x: 1.2181e+03
+          y: 304.1986
+      baseZ: 82.7000
+     zTaper: 664.5852
+      yBend: 171.7000
+      zBend: 1.1931e+03
+          r: 150
+     braceZ: 1.1789e+03
+       lean: 0
+    topSurf: [1.2181e+03 1.3225e+03]
+    braceAt: [1.2181e+03 1.1789e+03]
+      topWs: 1.2239e+03
+
+post:       dx: 170
+       y: 255
+    zTop: 722.9000
+       x: 1720
+
+--- I5.src
+    layout: 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_cache\layoutMass\e8e790e6a9b4bdf1.mat'
+      rear: 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_cache\corners\686cd4484665301e.mat'
+     front: 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_cache\corners\ebc3ead3230ff69f.mat'
+
+--- rearKO
+struct
+     1    15
+
+  1×15 <a href="matlab:helpPopup('struct')" style="font-weight:bold">struct</a> array with fields:
+
+    name
+    P
+    r
+
+                        <strong>aero</strong>                        <strong>uncapped</strong>    <strong>capped</strong>    <strong>barF</strong>    <strong>barR</strong>     <strong>accel</strong>    <strong>skidpad</strong>    <strong>autocross</strong>    <strong>endurance</strong>    <strong>efficiency</strong>     <strong>sec</strong>         <strong>err</strong>    
+    <strong>____________________________________________</strong>    <strong>________</strong>    <strong>______</strong>    <strong>____</strong>    <strong>_____</strong>    <strong>_____</strong>    <strong>_______</strong>    <strong>_________</strong>    <strong>_________</strong>    <strong>__________</strong>    <strong>______</strong>    <strong>__________</strong>
+
+    {'placeholder (ClA 5.447 x 0.8, CdA 2.106)'}     574.76      557.3    700     187.5     NaN       NaN         NaN          NaN          NaN        47.181    {0×0 char}
+    {'revA full FW90 FM RM'                    }     584.96     565.35    700       125     NaN       NaN         NaN          NaN          NaN        42.784    {0×0 char}
+    {'revA full FW100 FM RM'                   }     583.88     564.99    700       125     NaN       NaN         NaN          NaN          NaN        42.242    {0×0 char}
+    {'revA full FW110 FM RM'                   }     583.13     564.76    700       125     NaN       NaN         NaN          NaN          NaN        50.674    {0×0 char}
+    {'revA full FW120 FM RM'                   }     582.63     564.36    700     187.5     NaN       NaN         NaN          NaN          NaN        52.421    {0×0 char}
+    {'revA full FW90 FH RM'                    }     586.49     565.22    700       125     NaN       NaN         NaN          NaN          NaN        49.515    {0×0 char}
+    {'revA full FW90 FL RM'                    }     579.87     562.27    700       250     NaN       NaN         NaN          NaN          NaN        36.168    {0×0 char}
+    {'revA full FW90 FM RL'                    }     578.67     559.87    700       125     NaN       NaN         NaN          NaN          NaN        44.199    {0×0 char}
+    {'revA full FW90 FM RH'                    }     583.03     563.89    700       125     NaN       NaN         NaN          NaN          NaN        53.337    {0×0 char}
+    {'revA full FW90 FH RL'                    }     577.29     557.45    700       125     NaN       NaN         NaN          NaN          NaN        54.946    {0×0 char}
+    {'revA full FW90 FL RL'                    }     575.56     558.12    700       125     NaN       NaN         NaN          NaN          NaN        47.812    {0×0 char}
+    {'revA full FW90 FH RH'                    }     582.94     562.44    700       125     NaN       NaN         NaN          NaN          NaN        38.012    {0×0 char}
+
+    0.8176         0    0.5757
+
+   -0.5757         0    0.8176
+
+     1     3
+
+plenum PCA extents [382.09 175.08 126.29]
+plenum hull volume 7.882 L
+                            CL: 5.4474
+                            CD: 2.1064
+                             A: 1
+                CoP_front_frac: 0.4096
+                       rho_air: 1.2250
+    pitch_sensitivity_CL_per_g: 0
+    pitch_sensitivity_CD_per_g: 0
+            rideHeightFront_mm: 35
+             rideHeightRear_mm: 45
+                           map: [1×1 struct]
+                      rearWing: [1×1 struct]
+                     cfdFactor: 0.8000
+          cfdFactorUncertainty: [1×1 struct]
+
+{"name":"Front wing","mass_kg":5,"x_mm":-350,"y_mm":0,"z_mm":150,"Ixx_kgm2":0.6,"Iyy_kgm2":0.1,"Izz_kgm2":0.6,"sprung":true,"corner":"","tag":"PLACEHOLDER"}
+{"name":"Rear wing","mass_kg":8,"x_mm":1900,"y_mm":0,"z_mm":850,"Ixx_kgm2":1,"Iyy_kgm2":0.2,"Izz_kgm2":1,"sprung":true,"corner":"","tag":"PLACEHOLDER"}
+{"name":"Undertray, sidepods, bodywork","mass_kg":12,"x_mm":628.58939086953092,"y_mm":0,"z_mm":100,"Ixx_kgm2":3,"Iyy_kgm2":5,"Izz_kgm2":4,"sprung":true,"corner":"","tag":"PLACEHOLDER"}
+{"name":"Exhaust","mass_kg":4,"x_mm":1468.016851521948,"y_mm":0,"z_mm":200.1953125,"Ixx_kgm2":0.05,"Iyy_kgm2":0.1,"Izz_kgm2":0.1,"sprung":true,"corner":"","tag":"REAL"}
+    {'.'}    {'..'}
+
+
+[mrq d002: 0.7 s, finished 18-Nov-2026 13:34:57]

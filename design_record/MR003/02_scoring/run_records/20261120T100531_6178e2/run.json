@@ -1,0 +1,574 @@
+{
+  "schema": "MRSolve.run/1",
+  "runId": "20261120T100531_6178e2",
+  "solveline": "import2",
+  "status": "done",
+  "created": "2026-11-20T10:05:31.378Z",
+  "started": "2026-11-20T10:05:31.378Z",
+  "finished": "2026-11-20T10:05:52.087Z",
+  "wall_s": 20.7357625,
+  "attempt": 1,
+  "attempts": [],
+  "spec": {
+    "kind": "struct",
+    "id": "MR003A",
+    "hash": "2ccc779bbc869993",
+    "file": "",
+    "header": {
+      "id": "MR003A",
+      "parent": "",
+      "reason": "",
+      "status": ""
+    }
+  },
+  "ctx": {
+    "name": "FS2027_ctx_v2c",
+    "hash": "34b7499049819456"
+  },
+  "codeVersion": {
+    "gitRev": "67f13623968df904603c7ce7174a85be093c1646",
+    "dirty": true,
+    "dirtyFiles": [
+      "M app/MRSolve.m",
+      " M solveline/solvelineStages.m",
+      " M solveline/stageViews.m",
+      "?? \"Claude outputs/\"",
+      "?? app/pages/pageAero.m",
+      "?? app/pages/pageCorners.m",
+      "?? app/pages/pageExport.m",
+      "?? app/pages/pageIntakeExhaust.m",
+      "?? app/pages/pageStructure.m",
+      "?? data/car/MR003/MR003_aero_geometry_revA.csv",
+      "?? data/car/MR003/MR003_ie_capsules_revD.csv",
+      "?? proposals/",
+      "?? reports/ranking/ranking_v2c.mat",
+      "?? solveline/importStages.m",
+      "?? solveline/slMdRead.m",
+      "?? solveline/slSkeletonRead.m",
+      "?? solveline/stages/stageAeroPackage.m",
+      "?? solveline/stages/stageCadPackage.m",
+      "?? solveline/stages/stageCornersPack.m",
+      "?? solveline/stages/stageFrameStructure.m",
+      "?? solveline/stages/stageImportLayoutMass.m",
+      "?? solveline/stages/stageImportScore.m",
+      "?? solveline/stages/stageIntakeExhaust.m",
+      "?? solveline/views/viewAeroPackage.m",
+      "?? solveline/views/viewCadPackage.m",
+      "?? solveline/views/viewCornersPack.m",
+      "?? solveline/views/viewFrameStructure.m",
+      "?? solveline/views/viewIntakeExhaust.m",
+      "?? tests/app/appPagesFixture.m",
+      "?? tests/app/test_import_stages.m",
+      "?? tests/app/test_page_corners.m",
+      "?? tests/app/test_page_export.m",
+      "?? tests/app/test_page_structure.m",
+      "?? viz/app/vizAeroConfigs.m",
+      "?? viz/app/vizAeroMap.m",
+      "?? viz/app/vizAeroSide.m",
+      "?? viz/app/vizIeLayout.m",
+      "?? viz/app/vizIeMargins.m"
+    ],
+    "gitError": "",
+    "codeRoot": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite"
+  },
+  "machine": {
+    "host": "yogiwindows",
+    "computer": "PCWIN64",
+    "matlab": "26.1.0.3251617 (R2026a) Update 2",
+    "release": "2026a",
+    "numCores": 6,
+    "maxCompThreads": 6,
+    "pid": 20724,
+    "physicalMemory_GB": 15.882068634033203,
+    "pool": {
+      "type": "none",
+      "numWorkers": 0
+    }
+  },
+  "job": {
+    "jobId": "",
+    "workerId": "",
+    "attempt": 0
+  },
+  "opts": {
+    "stages": [],
+    "stageOpts": {
+      "layoutMass": {
+        "layoutRun": "20261116T223158_9ca398"
+      },
+      "score": {
+        "tracesFile": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\runs\\_dev\\dash2\\lap\\MR003A_traces_dash.mat",
+        "car": "RB_r6p3b"
+      },
+      "lapTraces": {
+        "tracesFile": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\runs\\_dev\\dash2\\lap\\MR003A_traces_dash.mat",
+        "car": "RB_r6p3b"
+      },
+      "frameStructure": {
+        "frameFile": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\runs\\_dev\\frame2\\r6p3b_final.mat",
+        "skeletonFile": "C:\\Users\\yoges\\OneDrive\\FSAE_2026\\ReferenceComponents\\_claude_view\\MR003_SW_macros\\MR003_frame_r6p3b_skeleton.csv",
+        "membersFile": "",
+        "tabsFile": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\runs\\_dev\\cadpack\\tabs_r6p3b\\tabs.csv",
+        "pickupLoadsFile": "",
+        "tabsDocFile": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\runs\\_dev\\cadpack\\tabs_r6p3b\\tabs.md",
+        "scoreFile": "",
+        "consoleFile": ""
+      },
+      "aeroPackage": {
+        "skeletonFile": "C:\\Users\\yoges\\OneDrive\\FSAE_2026\\ReferenceComponents\\_claude_view\\MR003_SW_macros\\MR003_frame_r6p3b_skeleton.csv"
+      },
+      "intakeExhaust": {
+        "skeletonFile": "C:\\Users\\yoges\\OneDrive\\FSAE_2026\\ReferenceComponents\\_claude_view\\MR003_SW_macros\\MR003_frame_r6p3b_skeleton.csv",
+        "clearFile": "",
+        "ieFile": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\runs\\_dev\\dash2\\mr003a_ie_revH_inputs.mat"
+      },
+      "cornersPack": {
+        "skeletonFile": "C:\\Users\\yoges\\OneDrive\\FSAE_2026\\ReferenceComponents\\_claude_view\\MR003_SW_macros\\MR003_frame_r6p3b_skeleton.csv"
+      },
+      "cadPackage": {
+        "packageDir": "C:\\Users\\yoges\\OneDrive\\FSAE_2026\\ReferenceComponents\\_claude_view\\MR003_CAD_package"
+      }
+    },
+    "root": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite",
+    "codeRoot": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite",
+    "registry": "importStages",
+    "cache": "use",
+    "stopOnGateFail": true,
+    "requireGit": false,
+    "specDir": "car\\specs",
+    "cancelFile": "",
+    "pool": false
+  },
+  "stages": [
+    {
+      "name": "layoutMass",
+      "label": "Layout + mass (IMPORT: output of a finished layout run, re-published)",
+      "planNo": "3",
+      "step": 16,
+      "implemented": true,
+      "selected": true,
+      "status": "cached",
+      "started": "2026-11-20T10:05:32.349Z",
+      "finished": "2026-11-20T10:05:32.526Z",
+      "wall_s": 0.1607325,
+      "inputsHash": "f243af371ac4d156",
+      "codeHash": "7d0e0ba9fab23919",
+      "codeFiles": 1,
+      "cacheKey": "fa54580ed998cff0",
+      "cacheHit": true,
+      "cachedFrom": "20261119T220345_e826f7",
+      "outputsPath": "runs/_cache/layoutMass/fa54580ed998cff0.mat",
+      "gate": {
+        "pass": true,
+        "message": "IMPORT of the layoutMass output of run 20261116T223158_9ca398 (spec MR002G, stage gateFailed); that run's own gate: FAIL: 3 frame-rule / packaging row(s) fail with the build tolerance; half shafts inside the CV limits",
+        "metrics": {}
+      },
+      "summary": {
+        "imported": true,
+        "fromRun": "20261116T223158_9ca398",
+        "fromSpec": "MR002G",
+        "fromStatus": "gateFailed",
+        "fromGateMessage": "3 frame-rule / packaging row(s) fail with the build tolerance; half shafts inside the CV limits"
+      },
+      "warnings": [
+        "the imported layout run 20261116T223158_9ca398 failed its own gate: 3 frame-rule / packaging row(s) fail with the build tolerance; half shafts inside the CV limits"
+      ],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 0,
+        "message": "",
+        "time": ""
+      }
+    },
+    {
+      "name": "score",
+      "label": "Score (IMPORT: the whole fsScoreCar result of a re-scored car, from its trace file)",
+      "planNo": "8",
+      "step": 16,
+      "implemented": true,
+      "selected": true,
+      "status": "done",
+      "started": "2026-11-20T10:05:32.546Z",
+      "finished": "2026-11-20T10:05:32.987Z",
+      "wall_s": 0.4260887,
+      "inputsHash": "6ff932a551fef447",
+      "codeHash": "45fbfa0f78b9d572",
+      "codeFiles": 1,
+      "cacheKey": "3789bf7a5634ea53",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "runs/_cache/score/3789bf7a5634ea53.mat",
+      "gate": {
+        "pass": true,
+        "message": "IMPORT of the fsScoreCar result of car RB_r6p3b (aero rev B RB, frame r6.3b (31.91 kg, K 923): NEW score): 575.00 capped / 605.794 uncapped, stretch 413.571; times [3.824 4.779 69.095 66.895]; bars [700 125]",
+        "metrics": {}
+      },
+      "summary": {
+        "fidelity": "qss, imported",
+        "ctx": {
+          "name": "FS2027_ctx_v2c",
+          "hash": "34b7499049819456"
+        },
+        "pointsUncapped": {
+          "total": 605.79373640075153
+        },
+        "pointsCapped": {
+          "total": 575
+        },
+        "imported": true,
+        "fromFile": "runs/_dev/dash2/lap/MR003A_traces_dash.mat",
+        "car": "RB_r6p3b"
+      },
+      "warnings": [
+        "Efficiency not scored: EFmin not supplied (opts.efficiencyFile): Efficiency (D 9.4) is not scored.",
+        "bound-active score (D4): front bar 700 N m/deg sits on its box bound [0 700]"
+      ],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 1,
+        "message": "done",
+        "time": "2026-11-20T10:05:32.812Z"
+      }
+    },
+    {
+      "name": "aeroPackage",
+      "label": "Aero package (map family, scored configurations)",
+      "planNo": "E",
+      "step": 16,
+      "implemented": true,
+      "selected": true,
+      "status": "done",
+      "started": "2026-11-20T10:05:33.010Z",
+      "finished": "2026-11-20T10:05:41.014Z",
+      "wall_s": 7.9869822,
+      "inputsHash": "108908e0649865ce",
+      "codeHash": "f4ff6b6b602c4f08",
+      "codeFiles": 3,
+      "cacheKey": "69e2e479505d4e30",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "runs/_cache/aeroPackage/69e2e479505d4e30.mat",
+      "gate": {
+        "pass": true,
+        "message": "no gate",
+        "metrics": {}
+      },
+      "summary": {
+        "specId": "MR003A",
+        "nMaps": 93,
+        "bestScored": "revA full FW90 FH RM",
+        "bestUncapped": 586.49441513178181,
+        "bestCapped": 565.21780755452153
+      },
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 1,
+        "message": "93 maps",
+        "time": "2026-11-20T10:05:40.328Z"
+      }
+    },
+    {
+      "name": "intakeExhaust",
+      "label": "Intake + exhaust intent (capsules vs frame, rules)",
+      "planNo": "E",
+      "step": 16,
+      "implemented": true,
+      "selected": true,
+      "status": "done",
+      "started": "2026-11-20T10:05:41.036Z",
+      "finished": "2026-11-20T10:05:43.404Z",
+      "wall_s": 2.3520386,
+      "inputsHash": "69bf0f00ac1672ee",
+      "codeHash": "a0e32bbab9ee2b0e",
+      "codeFiles": 1,
+      "cacheKey": "6ee5165602d76578",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "runs/_cache/intakeExhaust/6ee5165602d76578.mat",
+      "gate": {
+        "pass": true,
+        "message": "tightest frame margin +2.1 mm (EXH R2 muffler 125x300 to PM_R-PT_R); intake inside the surface envelope: 1; lowest intake part Z 523 mm",
+        "metrics": {
+          "minMargin_mm": 2.1314800935766982,
+          "envelopeOk": true,
+          "lowestIntakeZ_mm": 523.46
+        }
+      },
+      "summary": {
+        "specId": "MR003A",
+        "nItems": 22,
+        "minMargin_mm": 2.1314800935766982,
+        "plenumGross_L": 7.8823220122054449,
+        "crossCheckMaxDiff_mm": null
+      },
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 1,
+        "message": "done",
+        "time": "2026-11-20T10:05:42.141Z"
+      }
+    },
+    {
+      "name": "frameStructure",
+      "label": "Frame structure record (IMPORT: members, load cases, tabs, mounts)",
+      "planNo": "E",
+      "step": 16,
+      "implemented": true,
+      "selected": true,
+      "status": "done",
+      "started": "2026-11-20T10:05:43.581Z",
+      "finished": "2026-11-20T10:05:45.778Z",
+      "wall_s": 2.1635697,
+      "inputsHash": "fc8e054b224edc5d",
+      "codeHash": "5996ebcf3f5fb88a",
+      "codeFiles": 4,
+      "cacheKey": "3ccc97e9ad678ad2",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "runs/_cache/frameStructure/3ccc97e9ad678ad2.mat",
+      "gate": {
+        "pass": true,
+        "message": "frame r6.3b (issued 20 Nov 2026) imported: 113 elements, 14 load cases; sizing record: 0 failing members, worst utilG 0.918, K 923 / 831 N m/deg (engine in / out)",
+        "metrics": {
+          "nElements": 113,
+          "crossChecks": 2
+        }
+      },
+      "summary": {
+        "specId": "MR003A",
+        "frame": "r6.3b (issued 20 Nov 2026)",
+        "nElements": 113,
+        "tube_kg": 29.991519426135717,
+        "K_NmPerDeg": 922.69221583950321,
+        "K_engineOut_NmPerDeg": 830.7349530369703,
+        "failingMembers": 0,
+        "worstUtilG": 0.91791827060023579,
+        "nGussetRows": 22,
+        "nTabRows": 28
+      },
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 1,
+        "message": "done",
+        "time": "2026-11-20T10:05:45.184Z"
+      }
+    },
+    {
+      "name": "cornersPack",
+      "label": "Corners pack record (IMPORT: hardpoints, actuation, clearances)",
+      "planNo": "E",
+      "step": 16,
+      "implemented": true,
+      "selected": true,
+      "status": "done",
+      "started": "2026-11-20T10:05:45.795Z",
+      "finished": "2026-11-20T10:05:47.020Z",
+      "wall_s": 1.2076893,
+      "inputsHash": "081b7d2abd6e35b4",
+      "codeHash": "0d1df39f37c22d73",
+      "codeFiles": 3,
+      "cacheKey": "bd7201bc6f60920c",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "runs/_cache/cornersPack/bd7201bc6f60920c.mat",
+      "gate": {
+        "pass": true,
+        "message": "corners imported: front F04G: feasible 1 on 153 rows (worst 5e-09, (a) axle to tube BX-PU); rear R05B: feasible 1 on 209 rows (worst 7e-08, (a) axle to tube PB-PM)",
+        "metrics": {
+          "nAxles": 2
+        }
+      },
+      "summary": {
+        "specId": "MR003A",
+        "corners": "F04G + R05B",
+        "frontMotionRatio": 0.89999999957536825,
+        "rearMotionRatio": 0.96826320702599555,
+        "frontFeasible": true,
+        "rearFeasible": true,
+        "frontRun": "20261119T082614_95bf14",
+        "rearRun": "20261119T090739_5108be"
+      },
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 1,
+        "message": "done",
+        "time": "2026-11-20T10:05:46.631Z"
+      }
+    },
+    {
+      "name": "cadPackage",
+      "label": "CAD package manifest (IMPORT: files, flags)",
+      "planNo": "X",
+      "step": 16,
+      "implemented": true,
+      "selected": true,
+      "status": "done",
+      "started": "2026-11-20T10:05:47.037Z",
+      "finished": "2026-11-20T10:05:49.029Z",
+      "wall_s": 1.9763497,
+      "inputsHash": "2ea26a8dd4bc9cea",
+      "codeHash": "5ebe0df3b05cbc87",
+      "codeFiles": 3,
+      "cacheKey": "35c9c90394141f5c",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "runs/_cache/cadPackage/35c9c90394141f5c.mat",
+      "gate": {
+        "pass": true,
+        "message": "CAD package: 22 files, 1.0 MB; index 0_README_index.md; 24 flag items; 21 of 21 compared files equal their working copy",
+        "metrics": {
+          "nFiles": 22,
+          "bytes": 977461,
+          "nWithSource": 21,
+          "nSameAsSource": 21,
+          "nDifferent": 0
+        }
+      },
+      "summary": {
+        "specId": "MR003A",
+        "nFiles": 22,
+        "bytes": 977461,
+        "nFlagItems": 24,
+        "nNumberedFlags": 16,
+        "nDifferentFromSource": 0,
+        "index": "0_README_index.md"
+      },
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 1,
+        "message": "22 files",
+        "time": "2026-11-20T10:05:48.857Z"
+      }
+    },
+    {
+      "name": "lapTraces",
+      "label": "Lap traces (IMPORT: the scorer's laps with telemetry)",
+      "planNo": "8",
+      "step": 16,
+      "implemented": true,
+      "selected": true,
+      "status": "done",
+      "started": "2026-11-20T10:05:49.048Z",
+      "finished": "2026-11-20T10:05:49.853Z",
+      "wall_s": 0.7871248,
+      "inputsHash": "6ff932a551fef447",
+      "codeHash": "84ee675635d1cfb6",
+      "codeFiles": 1,
+      "cacheKey": "1bf52fc3e6fd2989",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "runs/_cache/lapTraces/1bf52fc3e6fd2989.mat",
+      "gate": {
+        "pass": true,
+        "message": "IMPORT of 22 laps of car RB_r6p3b (aero rev B RB, frame r6.3b (31.91 kg, K 923): NEW score): 22 laps; largest difference to the scored lap times 0 s",
+        "metrics": {
+          "nLaps": 22
+        }
+      },
+      "summary": {
+        "car": "RB_r6p3b",
+        "nLaps": 22,
+        "file": "runs/_dev/dash2/lap/MR003A_traces_dash.mat",
+        "check": "22 laps; largest difference to the scored lap times 0 s"
+      },
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 1,
+        "message": "done",
+        "time": "2026-11-20T10:05:49.323Z"
+      }
+    },
+    {
+      "name": "designRecords",
+      "label": "Design records (IMPORT: notes and lists, word for word)",
+      "planNo": "X",
+      "step": 16,
+      "implemented": true,
+      "selected": true,
+      "status": "done",
+      "started": "2026-11-20T10:05:49.877Z",
+      "finished": "2026-11-20T10:05:52.066Z",
+      "wall_s": 2.1694995,
+      "inputsHash": "42553a6ed078ba4a",
+      "codeHash": "831ed82768b70f94",
+      "codeFiles": 2,
+      "cacheKey": "160b1817e832588c",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "runs/_cache/designRecords/160b1817e832588c.mat",
+      "gate": {
+        "pass": true,
+        "message": "14 design records imported word for word: 35 tables, 185 list items",
+        "metrics": {
+          "nRecords": 14
+        }
+      },
+      "summary": {
+        "nRecords": 14,
+        "topics": [
+          "frame r6.3b: tabs, engine mounts, front actuation, light-weighting",
+          "frame r6.3b: light-weighting study",
+          "frame r6.3b: issued FE members (U static / buckling, max of pinned and rigid bosses)",
+          "frame r6.3b: overstressed member ends (gusset rows)",
+          "tabs r6.3b",
+          "aero rev B",
+          "intake / exhaust rev H",
+          "cockpit: footwell and template",
+          "cockpit: footwell keep-out",
+          "cockpit: steering column route",
+          "corners CAD",
+          "corners CAD parts list",
+          "more parts CAD (drivetrain, attenuator, intake / exhaust, aero)",
+          "more parts list"
+        ]
+      },
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 1,
+        "message": "done",
+        "time": "2026-11-20T10:05:51.577Z"
+      }
+    }
+  ],
+  "warnings": [],
+  "error": {
+    "identifier": "",
+    "message": "",
+    "stage": "",
+    "report": ""
+  }
+}

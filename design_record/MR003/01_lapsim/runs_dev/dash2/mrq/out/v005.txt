@@ -1,0 +1,231 @@
+stageViews: repo 24 lines, shadow 27 lines; repo lines missing from the shadow: 1
+    'intakeExhaust', {{@viewIntakeExhaust, 1}});       % 18 Nov 2026: capsules vs frame and rules (Intake & exhaust page)
+which MRSolve: C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash2\code\MRSolve.m
+which stageViews: C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash2\code\stageViews.m
+which solvelineStages: C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash2\code\solvelineStages.m
+pageStructure        file / solver calls: 0
+pageCorners          file / solver calls: 0
+pageExport           file / solver calls: 0
+viewFrameStructure   file / solver calls: 0
+viewCornersPack      file / solver calls: 0
+viewCadPackage       file / solver calls: 0
+Running test_import_stages
+...
+Done test_import_stages
+__________
+
+test_import_stages: passed 3 failed 0 incomplete 0 (10 s)
+Running test_page_export
+..
+================================================================================
+Error occurred in test_page_export/testViewAndPage and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:hg:uitable:BadColumnWidthValue'
+    --------------
+    Error Details:
+    --------------
+    Error setting property 'ColumnWidth' of class '<a href="matlab:doc matlab.ui.control.Table">Table</a>':
+    'ColumnWidth' must be an array containing 'fit', 'auto', positive numbers, or positive integers paired with 'x'. You can specify 'ColumnWidth' as a cell array
+    containing any combination of values, or as a string array when all elements are of the same type.
+    Error in pageExport/fillFlags (line 72)
+            ui.flags.ColumnWidth = {35, '1.2x', '4x', '1x', '1x'};
+    Error in pageExport/render (line 60)
+            fillFlags(); fillFiles(); fillIndex(); drawSkeleton();
+    Error in test_page_export>testViewAndPage (line 63)
+    P = pageExport(f); P.render(store, 'A', '');
+================================================================================
+.
+================================================================================
+Error occurred in test_page_export/testRunBMarksChangedFiles and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:hg:uitable:BadColumnWidthValue'
+    --------------
+    Error Details:
+    --------------
+    Error setting property 'ColumnWidth' of class '<a href="matlab:doc matlab.ui.control.Table">Table</a>':
+    'ColumnWidth' must be an array containing 'fit', 'auto', positive numbers, or positive integers paired with 'x'. You can specify 'ColumnWidth' as a cell array
+    containing any combination of values, or as a string array when all elements are of the same type.
+    Error in pageExport/fillFlags (line 72)
+            ui.flags.ColumnWidth = {35, '1.2x', '4x', '1x', '1x'};
+    Error in pageExport/render (line 60)
+            fillFlags(); fillFiles(); fillIndex(); drawSkeleton();
+    Error in test_page_export>testRunBMarksChangedFiles (line 79)
+    P = pageExport(f); P.render(store, 'A', 'B');
+================================================================================
+..
+Done test_page_export
+__________
+
+Failure Summary:
+
+     Name                                        Failed  Incomplete  Reason(s)
+    ===========================================================================
+     test_page_export/testViewAndPage              X         X       Errored.
+    ---------------------------------------------------------------------------
+     test_page_export/testRunBMarksChangedFiles    X         X       Errored.
+test_page_export: passed 3 failed 2 incomplete 2 (3 s)
+  NOT PASSED test_page_export/testViewAndPage
+Error occurred in test_page_export/testViewAndPage and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:hg:uitable:BadColumnWidthValue'
+    --------------
+    Error Details:
+    --------------
+    Error setting property 'ColumnWidth' of class '<a href="matlab:doc matlab.ui.control.Table">Table</a>':
+    'ColumnWidth' must be an array containing 'fit', 'auto', positive numbers, or positive integers paired with 'x'. You can specify 'ColumnWidth' as a cell array
+    containing any combination of values, or as a string array when all elements are of the same type.
+    Error in pageExport/fillFlags (line 72)
+            ui.flags.ColumnWidth = {35, '1.2x', '4x', '1x', '1x'};
+    Error in pageExport/render (line 60)
+            fillFlags(); fillFiles(); fillIndex(); drawSkeleton();
+    Error in test_page_export>testViewAndPage (line 63)
+    P = pageExport(f); P.render(store, 'A', '');
+  NOT PASSED test_page_export/testRunBMarksChangedFiles
+Error occurred in test_page_export/testRunBMarksChangedFiles and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:hg:uitable:BadColumnWidthValue'
+    --------------
+    Error Details:
+    --------------
+    Error setting property 'ColumnWidth' of class '<a href="matlab:doc matlab.ui.control.Table">Table</a>':
+    'ColumnWidth' must be an array containing 'fit', 'auto', positive numbers, or positive integers paired with 'x'. You can specify 'ColumnWidth' as a cell array
+    containing any combination of values, or as a string array when all elements are of the same type.
+    Error in pageExport/fillFlags (line 72)
+            ui.flags.ColumnWidth = {35, '1.2x', '4x', '1x', '1x'};
+    Error in pageExport/render (line 60)
+            fillFlags(); fillFiles(); fillIndex(); drawSkeleton();
+    Error in test_page_export>testRunBMarksChangedFiles (line 79)
+    P = pageExport(f); P.render(store, 'A', 'B');
+Running test_page_corners
+.
+================================================================================
+Error occurred in test_page_corners/testPageDraws and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:matrix:unableToUseTypeAsIndex'
+    --------------
+    Error Details:
+    --------------
+    Unable to use a value of type matlab.ui.control.UIAxes as an index.
+    Error in pageCorners/drawAct (line 151)
+            h = bar(ax, M); C = [0.20 0.45 0.75; 0.85 0.45 0.15; 0.55 0.70 0.88; 0.95 0.72 0.50];
+    Error in pageCorners/render (line 78)
+            draw3(); fillPoints(); fillSides(); drawAct(); drawShaft(); fillRecord();
+    Error in test_page_corners>testPageDraws (line 37)
+    P = pageCorners(f); P.render(store, 'A', '');
+================================================================================
+.
+================================================================================
+Error occurred in test_page_corners/testRunBBesideRunA and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:matrix:unableToUseTypeAsIndex'
+    --------------
+    Error Details:
+    --------------
+    Unable to use a value of type matlab.ui.control.UIAxes as an index.
+    Error in pageCorners/drawAct (line 151)
+            h = bar(ax, M); C = [0.20 0.45 0.75; 0.85 0.45 0.15; 0.55 0.70 0.88; 0.95 0.72 0.50];
+    Error in pageCorners/render (line 78)
+            draw3(); fillPoints(); fillSides(); drawAct(); drawShaft(); fillRecord();
+    Error in test_page_corners>testRunBBesideRunA (line 56)
+    P = pageCorners(f); P.render(store, 'A', 'B');
+================================================================================
+..
+================================================================================
+Error occurred in test_page_corners/testRealCornerRecord and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:matrix:unableToUseTypeAsIndex'
+    --------------
+    Error Details:
+    --------------
+    Unable to use a value of type matlab.ui.control.UIAxes as an index.
+    Error in pageCorners/drawAct (line 151)
+            h = bar(ax, M); C = [0.20 0.45 0.75; 0.85 0.45 0.15; 0.55 0.70 0.88; 0.95 0.72 0.50];
+    Error in pageCorners/render (line 78)
+            draw3(); fillPoints(); fillSides(); drawAct(); drawShaft(); fillRecord();
+    Error in test_page_corners>testRealCornerRecord (line 86)
+    P = pageCorners(f); P.render(store, 'A', '');
+================================================================================
+.
+Done test_page_corners
+__________
+
+Failure Summary:
+
+     Name                                    Failed  Incomplete  Reason(s)
+    =======================================================================
+     test_page_corners/testPageDraws           X         X       Errored.
+    -----------------------------------------------------------------------
+     test_page_corners/testRunBBesideRunA      X         X       Errored.
+    -----------------------------------------------------------------------
+     test_page_corners/testRealCornerRecord    X         X       Errored.
+test_page_corners: passed 2 failed 3 incomplete 3 (7 s)
+  NOT PASSED test_page_corners/testPageDraws
+Error occurred in test_page_corners/testPageDraws and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:matrix:unableToUseTypeAsIndex'
+    --------------
+    Error Details:
+    --------------
+    Unable to use a value of type matlab.ui.control.UIAxes as an index.
+    Error in pageCorners/drawAct (line 151)
+            h = bar(ax, M); C = [0.20 0.45 0.75; 0.85 0.45 0.15; 0.55 0.70 0.88; 0.95 0.72 0.50];
+    Error in pageCorners/render (line 78)
+            draw3(); fillPoints(); fillSides(); drawAct(); drawShaft(); fillRecord();
+    Error in test_page_corners>testPageDraws (line 37)
+    P = pageCorners(f); P.render(store, 'A', '');
+  NOT PASSED test_page_corners/testRunBBesideRunA
+Error occurred in test_page_corners/testRunBBesideRunA and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:matrix:unableToUseTypeAsIndex'
+    --------------
+    Error Details:
+    --------------
+    Unable to use a value of type matlab.ui.control.UIAxes as an index.
+    Error in pageCorners/drawAct (line 151)
+            h = bar(ax, M); C = [0.20 0.45 0.75; 0.85 0.45 0.15; 0.55 0.70 0.88; 0.95 0.72 0.50];
+    Error in pageCorners/render (line 78)
+            draw3(); fillPoints(); fillSides(); drawAct(); drawShaft(); fillRecord();
+    Error in test_page_corners>testRunBBesideRunA (line 56)
+    P = pageCorners(f); P.render(store, 'A', 'B');
+  NOT PASSED test_page_corners/testRealCornerRecord
+Error occurred in test_page_corners/testRealCornerRecord and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:matrix:unableToUseTypeAsIndex'
+    --------------
+    Error Details:
+    --------------
+    Unable to use a value of type matlab.ui.control.UIAxes as an index.
+    Error in pageCorners/drawAct (line 151)
+            h = bar(ax, M); C = [0.20 0.45 0.75; 0.85 0.45 0.15; 0.55 0.70 0.88; 0.95 0.72 0.50];
+    Error in pageCorners/render (line 78)
+            draw3(); fillPoints(); fillSides(); drawAct(); drawShaft(); fillRecord();
+    Error in test_page_corners>testRealCornerRecord (line 86)
+    P = pageCorners(f); P.render(store, 'A', '');
+Running test_page_structure
+.......
+Done test_page_structure
+__________
+
+test_page_structure: passed 7 failed 0 incomplete 0 (21 s)
+
+[mrq v005: 84.4 s, finished 20-Nov-2026 02:07:35]

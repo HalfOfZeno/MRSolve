@@ -1,0 +1,33 @@
+   1.0e+03 *
+
+    1.9400   -0.3550    0.4800
+    1.9492   -0.3575    0.4803
+    1.9583   -0.3600    0.4807
+    1.9675   -0.3625    0.4810
+    1.9767   -0.3650    0.4813
+    1.9858   -0.3675    0.4817
+    1.9950   -0.3700    0.4820
+
+OLD: end X 1995.00 cons 2021.00 face 2001.90 ; u=[0.9642 -0.263 0.03506]
+NEW: n=2 end [1949 -357.455 480.327] u=[0.9642 -0.263 0.03506] cons 1975.00 face 1955.90 -> margins vs X 2000: cons 25.00 face 44.10 ; behind axle cons 425.00 face 405.90 (limit 450) ; highest Z 506.33 margin 93.67 (600); cut length 47.71 mm
+muffler item17: axis end X 1940.0 ; cap-conservative 2003.0 ; flat end face 1940.0 (u=(1,0,0))
+EXH R2 muffler 125x300: min tube margin 2.1 PM_-PT_ (non-primary)
+EXH R2 outlet: not nearest to any tube member
+EXH R2a tail (M1-M8-CU bay): min tube margin 6.9 M8_-CU_ (bracing-support)
+Rc2.ieMinMargin -33.4
+     <strong>member</strong>         <strong>cls</strong>         <strong>tube</strong>      <strong>engine_mm</strong>    <strong>engineMargin_mm</strong>    <strong>ieMargin_mm</strong>            <strong>ieCapsule</strong>             <strong>rearMargin_mm</strong>      <strong>rearObject</strong>  
+    <strong>_________</strong>    <strong>__________</strong>    <strong>_______</strong>    <strong>_________</strong>    <strong>_______________</strong>    <strong>___________</strong>    <strong>__________________________</strong>    <strong>_____________</strong>    <strong>______________</strong>
+
+    {'EA-EB'}    {'engine'}    {'ENG'}      -38.6           -55.6            -33.4       {'EXH primary 4 (345 mm)'}        150.4        {'chain belt'}
+
+      <strong>member</strong>         <strong>cls</strong>         <strong>tube</strong>      <strong>ieMargin_mm</strong>            <strong>ieCapsule</strong>         
+    <strong>__________</strong>    <strong>__________</strong>    <strong>_______</strong>    <strong>___________</strong>    <strong>__________________________</strong>
+
+    {'EA-EB' }    {'engine'}    {'ENG'}       -33.4       {'EXH primary 4 (345 mm)'}
+    {'EB-ED' }    {'engine'}    {'ENG'}        -8.9       {'EXH primary 1 (345 mm)'}
+    {'EB-ELb'}    {'engine'}    {'ENG'}        -7.6       {'EXH primary 1 (345 mm)'}
+    {'EB-ELa'}    {'engine'}    {'ENG'}        -7.6       {'EXH primary 1 (345 mm)'}
+    {'EB-EC' }    {'engine'}    {'ENG'}        -7.6       {'EXH primary 1 (345 mm)'}
+
+
+[mrq k008: 36.8 s, finished 19-Nov-2026 11:20:33]

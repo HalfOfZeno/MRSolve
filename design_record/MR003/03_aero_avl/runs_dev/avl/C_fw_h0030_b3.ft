@@ -1,0 +1,31 @@
+ ---------------------------------------------------------------
+ Vortex Lattice Output -- Total Forces
+
+ Configuration: C_fw_h0030                                                  
+     # Surfaces =   3
+     # Strips   =  52
+     # Vortices = 416
+
+  Sref = 0.57200       Cref = 0.40000       Bref =  1.4300    
+  Xref =  0.0000       Yref =  0.0000       Zref =  0.0000    
+
+ Standard axis orientation,  X fwd, Z down         
+
+ Run case:  -unnamed-                              
+
+  Alpha =   0.00000     pb/2V =  -0.00000     p'b/2V =  -0.00000
+  Beta  =   3.00000     qc/2V =   0.00000
+  Mach  =     0.000     rb/2V =  -0.00000     r'b/2V =  -0.00000
+
+  CXtot =  -0.00273     Cltot =  -0.00797     Cl'tot =  -0.00797
+  CYtot =  -0.02071     Cmtot =   0.07916
+  CZtot =   0.29961     Cntot =   0.00102     Cn'tot =   0.00102
+
+  CLtot =  -0.29961
+  CDtot =   0.00273
+  CDvis =   0.00000     CDind = 0.0027294
+  CLff  =  -0.29283     CDff  = 0.0038221    | Trefftz
+  CYff  =  -0.02093         e =    2.0079    | Plane  
+
+
+ ---------------------------------------------------------------

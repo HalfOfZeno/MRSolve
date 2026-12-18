@@ -1,0 +1,53 @@
+[Warning: Query RPM outside the dyno curve's range [2800, 14400] -- clamping to the nearest end rather than extrapolating (this warning fires once per MATLAB session).] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('cbr600rr_torque_unrestricted', 'C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\cbr600rr_torque_unrestricted.m', 56)" style="font-weight:bold">cbr600rr_torque_unrestricted</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\cbr600rr_torque_unrestricted.m',56,0)">line 56</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('engine_torque_restricted', 'C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\engine_torque_restricted.m', 83)" style="font-weight:bold">engine_torque_restricted</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\powertrain\engine\engine_torque_restricted.m',83,0)">line 83</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('transientBuildModel', 'C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\transient\transientBuildModel.m', 138)" style="font-weight:bold">transientBuildModel</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\transient\transientBuildModel.m',138,0)">line 138</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('yawMomentDiagram', 'C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\transient\yawMomentDiagram.m', 36)" style="font-weight:bold">yawMomentDiagram</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\transient\yawMomentDiagram.m',36,0)">line 36</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('bestArbMMM>minAy', 'C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\bestArbMMM.m', 50)" style="font-weight:bold">bestArbMMM>minAy</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\bestArbMMM.m',50,0)">line 50</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('bestArbMMM>@(u)minAy(c,aF(1)+u(1)*diff(aF),aR(1)+u(2)*diff(aR),V,co)', 'C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\bestArbMMM.m', 19)" style="font-weight:bold">bestArbMMM>@(u)minAy(c,aF(1)+u(1)*diff(aF),aR(1)+u(2)*diff(aR),V,co)</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\bestArbMMM.m',19,0)">line 19</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('bestArbMMM>@(i)f(G(i,:))', 'C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\bestArbMMM.m', 30)" style="font-weight:bold">bestArbMMM>@(i)f(G(i,:))</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\bestArbMMM.m',30,0)">line 30</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('bestArbMMM', 'C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\bestArbMMM.m', 30)" style="font-weight:bold">bestArbMMM</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\bestArbMMM.m',30,0)">line 30</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('fsScoreCar>solveBranch', 'C:\Users\yoges\Documents\FSAE_SimSuite\scoring\fsScoreCar.m', 217)" style="font-weight:bold">fsScoreCar>solveBranch</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\scoring\fsScoreCar.m',217,0)">line 217</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('fsScoreCar', 'C:\Users\yoges\Documents\FSAE_SimSuite\scoring\fsScoreCar.m', 127)" style="font-weight:bold">fsScoreCar</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\scoring\fsScoreCar.m',127,0)">line 127</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('d2score', 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\rad\d2score.m', 17)" style="font-weight:bold">d2score</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\rad\d2score.m',17,0)">line 17</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('run', 'E:\MATLAB\R2026a\toolbox\matlab\lang\run.m', 100)" style="font-weight:bold">run</a> (<a href="matlab: opentoline('E:\MATLAB\R2026a\toolbox\matlab\lang\run.m',100,0)">line 100</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('mrq_server', 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\mrq\mrq_server.m', 32)" style="font-weight:bold">mrq_server</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\mrq\mrq_server.m',32,0)">line 32</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('run', 'E:\MATLAB\R2026a\toolbox\matlab\lang\run.m', 100)" style="font-weight:bold">run</a> (<a href="matlab: opentoline('E:\MATLAB\R2026a\toolbox\matlab\lang\run.m',100,0)">line 100</a>)] 
+[Warning: Tyre model evaluated outside its validity envelope (Fz > 2500 N) - inputs were clamped. Shown once per session; see tire_params_mf52.m.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('tireValidity', 'C:\Users\yoges\Documents\FSAE_SimSuite\tires\tireValidity.m', 25)" style="font-weight:bold">tireValidity</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\tires\tireValidity.m',25,0)">line 25</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('tireForces', 'C:\Users\yoges\Documents\FSAE_SimSuite\tires\tireForces.m', 33)" style="font-weight:bold">tireForces</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\tires\tireForces.m',33,0)">line 33</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('tire_peak_forces', 'C:\Users\yoges\Documents\FSAE_SimSuite\tires\tire_peak_forces.m', 35)" style="font-weight:bold">tire_peak_forces</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\tires\tire_peak_forces.m',35,0)">line 35</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('solve_ay_limit', 'C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\solve_ay_limit.m', 70)" style="font-weight:bold">solve_ay_limit</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\solve_ay_limit.m',70,0)">line 70</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('build_ggv', 'C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\build_ggv.m', 77)" style="font-weight:bold">build_ggv</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\lapsim\build_ggv.m',77,0)">line 77</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('fsQssVehicle', 'C:\Users\yoges\Documents\FSAE_SimSuite\scoring\private\fsQssVehicle.m', 11)" style="font-weight:bold">fsQssVehicle</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\scoring\private\fsQssVehicle.m',11,0)">line 11</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('fsEventTimesQSS', 'C:\Users\yoges\Documents\FSAE_SimSuite\scoring\private\fsEventTimesQSS.m', 20)" style="font-weight:bold">fsEventTimesQSS</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\scoring\private\fsEventTimesQSS.m',20,0)">line 20</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('fsScoreCar>solveBranch', 'C:\Users\yoges\Documents\FSAE_SimSuite\scoring\fsScoreCar.m', 220)" style="font-weight:bold">fsScoreCar>solveBranch</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\scoring\fsScoreCar.m',220,0)">line 220</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('fsScoreCar', 'C:\Users\yoges\Documents\FSAE_SimSuite\scoring\fsScoreCar.m', 127)" style="font-weight:bold">fsScoreCar</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\scoring\fsScoreCar.m',127,0)">line 127</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('d2score', 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\rad\d2score.m', 17)" style="font-weight:bold">d2score</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\rad\d2score.m',17,0)">line 17</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('run', 'E:\MATLAB\R2026a\toolbox\matlab\lang\run.m', 100)" style="font-weight:bold">run</a> (<a href="matlab: opentoline('E:\MATLAB\R2026a\toolbox\matlab\lang\run.m',100,0)">line 100</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('mrq_server', 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\mrq\mrq_server.m', 32)" style="font-weight:bold">mrq_server</a> (<a href="matlab: opentoline('C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\mrq\mrq_server.m',32,0)">line 32</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('run', 'E:\MATLAB\R2026a\toolbox\matlab\lang\run.m', 100)" style="font-weight:bold">run</a> (<a href="matlab: opentoline('E:\MATLAB\R2026a\toolbox\matlab\lang\run.m',100,0)">line 100</a>)] 
+car (d2) = (d1) + FW r4 hole L (28 deg) via BA1 parts swap, FW +0.60 kg [A], 22-Nov-2026 12:00:38
+car (d1) [571.069 594.342 404.828] | car (d2) [572.43 604.489 412.722] | delta [1.36 10.147 7.894] (capped / uncapped / FSG)
+static ClA CdA CoP (map 35/45): d1 [7.3032 1.8857 0.3612] | d2 [7.8902 2.1339 0.4404]
+times accel skid AX endu-lap: d1 [3.852 4.799 69.511 67.213] | d2 [3.88 4.764 69.135 66.872]
+per event capped d2 [72.43 75 100 325]
+mass total d2 315.71 kg (component sum)
+
+ggv case fields: name kind V_mps ax ay corners FxAtWheelCentre staticFz
+dClA front +0.837 rear -0.250 m2 | top-speed estimate 36.5 m/s [C: 0.9 x 67.9 kW against d2 CdA, no rolling resistance = upper bound]
+added per-wheel load at vTop: front +328 N, rear -98 N (applied to every ggv case)
+
+point | X | CAD/map-ref Z | true static Z | T 2.2.1 static >= 30 | dynamic min (d1 loads) | dynamic min (d2 loads)
+FW r4 main low point (|Y|<223.5) | -831.7 | 65.0 | 80.4 | true | 26.1 | 18.2
+FW skirt LE (X -941, |Y| 730-743.5) | -941.0 | 49.0 | 65.1 | true | 8.2 | -0.2
+FW skirt mid (X -642.5) | -642.5 | 43.8 | 57.9 | true | 8.3 | 1.2
+FW skirt TE (X -344) | -344.0 | 38.6 | 50.8 | true | 8.3 | 2.7
+floor front | -101.5 | 34.3 | 45.0 | true | 6.3 | 2.2
+skid blocks | 400.0 | 32.0 | 39.4 | true | 6.4 | 2.6
+floor rear fences | 1400.0 | 44.0 | 45.0 | true | 8.2 | 8.7
+frame DLa-DLb | 1500.0 | 52.8 | 53.1 | true | 15.9 | 16.9
+sump plate | 1316.0 | 70.5 | 72.0 | true | 35.5 | 35.7
+T 2.1.4 (ahead of the front tyres, not outboard of them, true static >= 75; lead target 80): FW r4 main low point true static 80.4 -> true; endplates / skirts sit at |Y| >= 730, outboard of the tyre outer face 720.25
+
+[mrq e133: 228.3 s, finished 22-Nov-2026 12:00:40]

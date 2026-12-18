@@ -1,0 +1,29 @@
+car (d1) saved: capped 572.344 uncapped 597.7246 FSG 407.4844 | times [3.856 4.792 69.388 67.089]
+MC car: C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\mhb\rad\mass_r6p3e_r3_d1.mat
+held: tyre grip held at nominal (tires.gripUncertainty.active = false): held at nominal until the TTC data arrive (user, 15 Nov 2026)
+factor CFD downforce factor     aero.cfdFactor set    truncnormal mean 0.800 sd 0.100 on [0.600 1.000]
+factor CdA factor               aero.CD        scale  truncnormal mean 1.000 sd 0.075 on [0.850 1.150]
+factor driver skill             driver.skill   set    truncnormal mean 0.950 sd 0.025 on [0.900 1.000]
+TEST CdA factor 0.850 vs 1.150: uncapped 600.8872 vs 594.4676 (endurance lap 67.011 vs 67.173 s)
+  design  1 [0.6 0.85 0.9]: capped 515.731 uncapped 520.237 (36 s)
+  design  2 [1 0.85 0.9]: capped 556.407 uncapped 569.953 (71 s)
+  design  3 [0.8 1 0.9]: capped 534.391 uncapped 543.194 (104 s)
+  design  4 [0.6 1.15 0.9]: capped 510.466 uncapped 514.617 (140 s)
+  design  5 [1 1.15 0.9]: capped 550.358 uncapped 563.482 (174 s)
+  design  6 [0.8 0.85 0.95]: capped 574.185 uncapped 600.887 (209 s)
+  design  7 [0.6 1 0.95]: capped 553.370 uncapped 570.310 (242 s)
+  design  8 [0.8 1 0.95]: capped 572.344 uncapped 597.725 (280 s)
+  design  9 [1 1 0.95]: capped 573.797 uncapped 622.629 (313 s)
+  design 10 [0.8 1.15 0.95]: capped 570.135 uncapped 594.468 (345 s)
+  design 11 [0.6 0.85 1]: capped 574.769 uncapped 625.078 (382 s)
+  design 12 [1 0.85 1]: capped 575.000 uncapped 680.903 (416 s)
+  design 13 [0.8 1 1]: capped 573.695 uncapped 650.803 (451 s)
+  design 14 [0.6 1.15 1]: capped 572.280 uncapped 618.552 (487 s)
+  design 15 [1 1.15 1]: capped 572.577 uncapped 673.308 (518 s)
+
+MC (20000 samples, seed 1): uncapped mean 597.32 sd 26.42 P10 562.29 P50 597.51 P90 632.13 | capped mean 565.97 sd 11.00 P10 548.54 P50 572.17 P90 574.16
+per event capped P10 [72.95 75 95.43 304.5] | P50 [73.7 75 100 323.5] | P90 [74.43 75 100 325]
+surrogate leave-one-out max |error| 0.16 pts uncapped (gate 3) -> true
+variance share (capped, main effects): CFD downforce factor 0.19, CdA factor 0.01, driver skill 0.80
+
+[mrq e117: 631.3 s, finished 21-Nov-2026 21:47:56]

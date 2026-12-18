@@ -1,0 +1,17 @@
+FE on RR5b_seed.mat (seed worst row 7.774)
+RR5b points (left): pivot [1702.86 299.897 313.601] axis [0.6106 0.5546 -0.5654] halfSpan 23.12 | RP [1750.05 348.456 357.542] RD [1793.87 238.614 315.251] | eye [1725.48 225.308 158.235] | rod outer [1550 530.168 188.401]
+
+r6.3e FINAL (R05B centred): K 925.3 | FAIL 0 | worst 0.959 (F1_-FL1_) | buckling 0.239
+  hosts (U_STATIC, Sy 305): PB-PM 0.671 | PB_-PM_ 0.612 | CU-PM 0.721 | CU_-PM_ 0.657 | PM-DHa 0.678 | DHb-PM_ 0.536 | PM-PT NaN | PM_-PT_ NaN | PB-DLa 0.448 | DLb-PB_ 0.482 | CL-PB 0.715 | CL_-PB_ 0.713 | DLa-DHb 0.188
+  hot ends: F7-F8@F7 1.07 (gusset); F7-F8@F8 1.17 (gusset); F7_-F8_@F7_ 1.09 (gusset); F7_-F8_@F8_ 1.18 (gusset); F1-FL1@F1 1.06 (gusset); F1_-FL1_@F1_ 1.08 (gusset); PL-PU@PL 1.20 (gusset); PL-PU@PU 1.43 (gusset); PL_-PU_@PL_ 1.20 (gusset); PL_-PU_@PU_ 1.44 (gusset); CL_-CU_@CL_ 1.01 (gusset); CU-PM@PM 1.08 (gusset); CL-PB@CL 1.07 (gusset); CL-PB@PB 1.22 (gusset); CL_-PB_@CL_ 1.13 (gusset); CL_-PB_@PB_ 1.23 (gusset); PB-PM@PM 1.32 (gusset); PB_-PM_@PM_ 1.24 (gusset); DLb-PB_@PB_ 1.49 (gusset); PM-DHa@PM 1.26 (gusset); DHb-PM_@PM_ 1.06 (gusset); PL-PX@PL 1.02 (gusset); PL-PX@PX 1.17 (gusset); PL_-PX@PL_ 1.02 (gusset); PL_-PX@PX 1.16 (gusset)
+
+r6.3e + RR5b rear actuation: K 925.3 | FAIL 0 | worst 0.951 (F1_-FL1_) | buckling 0.238
+  hosts (U_STATIC, Sy 305): PB-PM 0.362 | PB_-PM_ 0.356 | CU-PM 0.598 | CU_-PM_ 0.548 | PM-DHa 0.384 | DHb-PM_ 0.271 | PM-PT NaN | PM_-PT_ NaN | PB-DLa 0.509 | DLb-PB_ 0.514 | CL-PB 0.631 | CL_-PB_ 0.655 | DLa-DHb 0.188
+  hot ends: F7-F8@F7 1.07 (gusset); F7-F8@F8 1.17 (gusset); F7_-F8_@F7_ 1.09 (gusset); F7_-F8_@F8_ 1.18 (gusset); F1-FL1@F1 1.05 (gusset); F1_-FL1_@F1_ 1.07 (gusset); PL-PU@PL 1.20 (gusset); PL-PU@PU 1.42 (gusset); PL_-PU_@PL_ 1.20 (gusset); PL_-PU_@PU_ 1.43 (gusset); M1-CL@CL 1.03 (gusset); M1_-CL_@CL_ 1.03 (gusset); CL_-CU_@CL_ 1.03 (gusset); CL-PB@CL 1.13 (gusset); CL-PB@PB 1.13 (gusset); CL_-PB_@CL_ 1.17 (gusset); CL_-PB_@PB_ 1.12 (gusset); PB-DLa@PB 1.02 (gusset); DLb-PB_@PB_ 1.44 (gusset); PL-PX@PL 1.02 (gusset); PL-PX@PX 1.17 (gusset); PL_-PX@PL_ 1.02 (gusset); PL_-PX@PX 1.16 (gusset)
+
+Q fields: LC, X, E, nodeMass, ok, cases, kind, info, residualRel, lab, role, allow, util, butil, table, R, massTube, chain_N, utilEnd, utilTip, gtable, nGusset, gussetMass, nFail, nGussetMembers
+  Q.info fields: pickups, chain_N, cases
+  Q.allow fields: Sy, SFr, SFd
+  Q.R fields: memberMass_kg, mass_kg, ok, elForce, tension, bending, torque, residual, residualRel, caseNames, A, I, D, t, L, alive, isEngine, Lb
+
+[mrq e119: 4.5 s, finished 21-Nov-2026 21:55:17]

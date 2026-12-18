@@ -1,0 +1,42 @@
+"# MR003 r6.3 removable main hoop braces: joint points, mm, car axes (origin front-axle centre on the ground, X rearward, Y left, Z up). Mirror: right side = left side with y -> -y (axis y component mirrored)."
+name,type,x,y,z,ax,ay,az,note
+JU_L,BOLT_CENTRE,1263.678,196.836,1104.363,-0.06135,0.96816,0.24272,M10 bolt centre on the brace axis; axis = bolt axis = lug plane normal
+JL_L,BOLT_CENTRE,1353.660,239.418,957.255,-0.06135,0.96816,0.24272,M10 bolt centre on the brace axis; axis = bolt axis = lug plane normal
+JU_L_STUB_END,POINT,1252.027,191.322,1123.411,0.50658,0.23973,-0.82819,end of the upper 30 x 2.0 stub (from MB)
+JL_L_STUB_END,POINT,1365.311,244.931,938.207,0.50658,0.23973,-0.82819,end of the lower 30 x 2.0 stub (from CT)
+LINK_L_TUBE_A,POINT,1275.329,202.349,1085.314,0.50658,0.23973,-0.82819,upper end of the link tube 30 x 2.0
+LINK_L_TUBE_B,POINT,1342.008,233.904,976.303,0.50658,0.23973,-0.82819,lower end of the link tube 30 x 2.0
+JU_L_TONGUE_NOSE,POINT,1274.316,201.870,1086.971,-0.06135,0.96816,0.24272,upper tongue nose (R21 about the bolt); tongue mid-plane contains the brace and hoop-leg axes
+JL_L_TONGUE_NOSE,POINT,1343.021,234.383,974.647,-0.06135,0.96816,0.24272,lower tongue nose (R21 about the bolt)
+MB_L,NODE,1218.086,175.260,1178.900,0.50658,0.23973,-0.82819,main hoop node (unchanged); direction = brace axis
+CT_L,NODE,1386.587,255.000,903.423,0.50658,0.23973,-0.82819,brace foot node (unchanged)
+JU_L_TONGUE_MID,PLANE,1263.678,196.836,1104.363,-0.06135,0.96816,0.24272,"plane through this point, normal = axis; tongue 8 mm about TONGUE_MID, fork plates 5 mm between IN and OUT"
+JU_L_FORK_IN_A,PLANE,1263.423,200.853,1105.370,-0.06135,0.96816,0.24272,"plane through this point, normal = axis; tongue 8 mm about TONGUE_MID, fork plates 5 mm between IN and OUT"
+JU_L_FORK_OUT_A,PLANE,1263.117,205.694,1106.583,-0.06135,0.96816,0.24272,"plane through this point, normal = axis; tongue 8 mm about TONGUE_MID, fork plates 5 mm between IN and OUT"
+JU_L_FORK_IN_B,PLANE,1263.933,192.818,1103.355,-0.06135,0.96816,0.24272,"plane through this point, normal = axis; tongue 8 mm about TONGUE_MID, fork plates 5 mm between IN and OUT"
+JU_L_FORK_OUT_B,PLANE,1264.239,187.977,1102.142,-0.06135,0.96816,0.24272,"plane through this point, normal = axis; tongue 8 mm about TONGUE_MID, fork plates 5 mm between IN and OUT"
+JL_L_TONGUE_MID,PLANE,1353.660,239.418,957.255,-0.06135,0.96816,0.24272,"plane through this point, normal = axis; tongue 8 mm about TONGUE_MID, fork plates 5 mm between IN and OUT"
+JL_L_FORK_IN_A,PLANE,1353.405,243.435,958.262,-0.06135,0.96816,0.24272,"plane through this point, normal = axis; tongue 8 mm about TONGUE_MID, fork plates 5 mm between IN and OUT"
+JL_L_FORK_OUT_A,PLANE,1353.098,248.276,959.476,-0.06135,0.96816,0.24272,"plane through this point, normal = axis; tongue 8 mm about TONGUE_MID, fork plates 5 mm between IN and OUT"
+JL_L_FORK_IN_B,PLANE,1353.914,235.400,956.248,-0.06135,0.96816,0.24272,"plane through this point, normal = axis; tongue 8 mm about TONGUE_MID, fork plates 5 mm between IN and OUT"
+JL_L_FORK_OUT_B,PLANE,1354.221,230.559,955.034,-0.06135,0.96816,0.24272,"plane through this point, normal = axis; tongue 8 mm about TONGUE_MID, fork plates 5 mm between IN and OUT"
+JU_R,BOLT_CENTRE,1263.678,-196.836,1104.363,-0.06135,-0.96816,0.24272,M10 bolt centre on the brace axis; axis = bolt axis = lug plane normal
+JL_R,BOLT_CENTRE,1353.660,-239.418,957.255,-0.06135,-0.96816,0.24272,M10 bolt centre on the brace axis; axis = bolt axis = lug plane normal
+JU_R_STUB_END,POINT,1252.027,-191.322,1123.411,0.50658,-0.23973,-0.82819,end of the upper 30 x 2.0 stub (from MB)
+JL_R_STUB_END,POINT,1365.311,-244.931,938.207,0.50658,-0.23973,-0.82819,end of the lower 30 x 2.0 stub (from CT)
+LINK_R_TUBE_A,POINT,1275.329,-202.349,1085.314,0.50658,-0.23973,-0.82819,upper end of the link tube 30 x 2.0
+LINK_R_TUBE_B,POINT,1342.008,-233.904,976.303,0.50658,-0.23973,-0.82819,lower end of the link tube 30 x 2.0
+JU_R_TONGUE_NOSE,POINT,1274.316,-201.870,1086.971,-0.06135,-0.96816,0.24272,upper tongue nose (R21 about the bolt); tongue mid-plane contains the brace and hoop-leg axes
+JL_R_TONGUE_NOSE,POINT,1343.021,-234.383,974.647,-0.06135,-0.96816,0.24272,lower tongue nose (R21 about the bolt)
+MB_R,NODE,1218.086,-175.260,1178.900,0.50658,-0.23973,-0.82819,main hoop node (unchanged); direction = brace axis
+CT_R,NODE,1386.587,-255.000,903.423,0.50658,-0.23973,-0.82819,brace foot node (unchanged)
+JU_R_TONGUE_MID,PLANE,1263.678,-196.836,1104.363,-0.06135,-0.96816,0.24272,"plane through this point, normal = axis; tongue 8 mm about TONGUE_MID, fork plates 5 mm between IN and OUT"
+JU_R_FORK_IN_A,PLANE,1263.423,-200.853,1105.370,-0.06135,-0.96816,0.24272,"plane through this point, normal = axis; tongue 8 mm about TONGUE_MID, fork plates 5 mm between IN and OUT"
+JU_R_FORK_OUT_A,PLANE,1263.117,-205.694,1106.583,-0.06135,-0.96816,0.24272,"plane through this point, normal = axis; tongue 8 mm about TONGUE_MID, fork plates 5 mm between IN and OUT"
+JU_R_FORK_IN_B,PLANE,1263.933,-192.818,1103.355,-0.06135,-0.96816,0.24272,"plane through this point, normal = axis; tongue 8 mm about TONGUE_MID, fork plates 5 mm between IN and OUT"
+JU_R_FORK_OUT_B,PLANE,1264.239,-187.977,1102.142,-0.06135,-0.96816,0.24272,"plane through this point, normal = axis; tongue 8 mm about TONGUE_MID, fork plates 5 mm between IN and OUT"
+JL_R_TONGUE_MID,PLANE,1353.660,-239.418,957.255,-0.06135,-0.96816,0.24272,"plane through this point, normal = axis; tongue 8 mm about TONGUE_MID, fork plates 5 mm between IN and OUT"
+JL_R_FORK_IN_A,PLANE,1353.405,-243.435,958.262,-0.06135,-0.96816,0.24272,"plane through this point, normal = axis; tongue 8 mm about TONGUE_MID, fork plates 5 mm between IN and OUT"
+JL_R_FORK_OUT_A,PLANE,1353.098,-248.276,959.476,-0.06135,-0.96816,0.24272,"plane through this point, normal = axis; tongue 8 mm about TONGUE_MID, fork plates 5 mm between IN and OUT"
+JL_R_FORK_IN_B,PLANE,1353.914,-235.400,956.248,-0.06135,-0.96816,0.24272,"plane through this point, normal = axis; tongue 8 mm about TONGUE_MID, fork plates 5 mm between IN and OUT"
+JL_R_FORK_OUT_B,PLANE,1354.221,-230.559,955.034,-0.06135,-0.96816,0.24272,"plane through this point, normal = axis; tongue 8 mm about TONGUE_MID, fork plates 5 mm between IN and OUT"

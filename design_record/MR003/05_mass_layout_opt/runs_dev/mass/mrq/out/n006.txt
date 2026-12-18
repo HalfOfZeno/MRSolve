@@ -1,0 +1,40 @@
+D-H30 (BB_-BF-F1 kept)         ok 1 f 0 tube 29.270 hot 19 m1 30.030 m2 30.790 K 1101.5 pts1 -35.391 pts2 -36.357 v 000 z 6 buck 0.24 pk 3
+   sweep+: PB-DLa C>B (m2 30.908>30.790, hot 21>19, K 1101)
+   clear ok 1 min eng -1.2 ie 2.1 rear 1.2 bad: 
+   suite sizer fixed point: fail 0 tube 29.270 passes 1 hot 19 | B 12.24m C 12.28m H 4.97m N 4.63m
+   vs baseline (hoops aside): PB-PM C>B; PM-PT C>B; PB-DLa C>B; DLa-DLb N>C; DLb-PB_ N>C; PM-DHa N>C; DHa-DHb N>C; DHb-PM_ N>C; PL-PX B>C; PX-F1_ B>C; BB_-BF new(N); BF-F1 new(N); M8_-EA C>B; M8-EB C>B; | removed: BB-BF BF-F1_ PT-CU
+   gussets: F7-F8(2) F7_-F8_(2) PL-PU(2) PL_-PU_(2) CL-PB(1) CL_-PB_(1) PB-PM(1) PB_-PM_(1) DLb-PB_(1) BX-PU_(1) BX-PU(1) PL-PX(2) PL_-PX(2)
+N-H30 (BB_-BF-F1 kept)         ok 1 f 0 tube 28.905 hot 19 m1 29.665 m2 30.425 K  959.9 pts1 -35.820 pts2 -36.785 v 000 z 6 buck 0.24 pk 3
+   sweep+: PB-DLa C>B (m2 30.820>30.782, hot 26>25, K 945) | DLa-DLb N>C (m2 30.782>30.684, hot 25>23, K 954) | DHa-DHb N>C (m2 30.684>30.425, hot 23>19, K 960)
+   clear ok 1 min eng -1.2 ie 2.1 rear 1.2 bad: 
+   suite sizer fixed point: fail 0 tube 28.905 passes 1 hot 19 | B 12.24m C 11.79m H 4.97m N 4.63m
+   vs baseline (hoops aside): PB-PM C>B; PM-PT C>B; PB-DLa C>B; DLa-DLb N>C; DLb-PB_ N>C; PM-DHa N>C; DHa-DHb N>C; DHb-PM_ N>C; PL-PX B>C; PX-F1_ B>C; BB_-BF new(N); BF-F1 new(N); M8_-EA C>B; M8-EB C>B; | removed: BB-BF BF-F1_ BB-BT_ PT-CU
+   gussets: F7-F8(2) F7_-F8_(2) PL-PU(2) PL_-PU_(2) CL-PB(1) CL_-PB_(1) PB-PM(1) PB_-PM_(1) DLb-PB_(1) BX-PU_(1) BX-PU(1) PL-PX(2) PL_-PX(2)
+D-stock (BB-BF-F1_ kept)       ok 1 f 0 tube 30.065 hot 14 m1 30.625 m2 31.185 K 1120.1 pts1 -36.049 pts2 -36.760 v 000 z 6 buck 0.24 pk 3
+   sweep+: PB-DLa C>B (m2 31.303>31.185, hot 16>14, K 1120)
+   clear ok 1 min eng -1.2 ie 2.1 rear 1.2 bad: 
+   suite sizer fixed point: fail 0 tube 30.065 passes 1 hot 14 | A 4.97m B 12.24m C 12.28m N 4.63m
+   vs baseline (hoops aside): PB-PM C>B; PM-PT C>B; PB-DLa C>B; DLa-DLb N>C; DLb-PB_ N>C; PM-DHa N>C; DHa-DHb N>C; DHb-PM_ N>C; PL-PX B>C; PX-F1_ B>C; M8_-EA C>B; M8-EB C>B; | removed: PT-CU
+   gussets: PL-PU(2) PL_-PU_(2) CL-PB(1) CL_-PB_(1) PB-PM(1) PB_-PM_(1) DLb-PB_(1) BX-PU_(1) BX-PU(1) PL-PX(1) PL_-PX(2)
+N-stock (BB-BF-F1_ kept)       ok 1 f 0 tube 29.701 hot 15 m1 30.301 m2 30.901 K  977.8 pts1 -36.468 pts2 -37.230 v 000 z 6 buck 0.24 pk 3
+   sweep+: PB-DLa C>B (m2 31.019>30.901, hot 17>15, K 978)
+   clear ok 1 min eng -1.2 ie 2.1 rear 1.2 bad: 
+   suite sizer fixed point: fail 0 tube 29.701 passes 1 hot 15 | A 4.97m B 12.24m C 11.79m N 4.63m
+   vs baseline (hoops aside): PB-PM C>B; PM-PT C>B; PB-DLa C>B; DLa-DLb N>C; DLb-PB_ N>C; PM-DHa N>C; DHa-DHb N>C; DHb-PM_ N>C; PL-PX B>C; PX-F1_ B>C; M8_-EA C>B; M8-EB C>B; | removed: BB-BT_ PT-CU
+   gussets: PL-PU(2) PL_-PU_(2) CL-PB(1) CL_-PB_(1) PB-PM(1) PB_-PM_(1) DLb-PB_(1) BX-PU_(1) BX-PU(1) PL-PX(2) PL_-PX(2)
+D-H30 min-mass (no floor X, no RK-F8) ok 1 f 0 tube 28.728 hot 21 m1 29.568 m2 30.408 K  871.5 pts1 -36.473 pts2 -37.540 v 000 z 6 buck 0.25 pk 3
+   sweep+: PB-PM C>B (m2 31.198>31.113, hot 40>38, K 822) | PM-PT C>B (m2 31.113>31.099, hot 38>36, K 822) | PM-DHa N>C (m2 31.099>31.095, hot 36>36, K 819) | DHb-PM_ N>C (m2 31.095>31.069, hot 36>35, K 827) | BX-PU_ C>B (m2 31.069>31.021, hot 35>33, K 828) | M8_-EA C>B (m2 31.021>30.965, hot 33>32, K 831) | M8-EB C>B (m2 30.965>30.910, hot 32>31, K 835) | PB-DLa N>C (m2 30.910>30.824, hot 31>29, K 845) | DLb-PB_ N>C (m2 30.824>30.802, hot 29>28, K 854) | DLa-DLb N>C (m2 30.802>30.784, hot 28>27, K 862) | DHa-DHb N>C (m2 30.784>30.526, hot 27>23, K 867) | PB-DLa C>B (m2 30.526>30.408, hot 23>21, K 871)
+   clear ok 1 min eng -1.2 ie 2.1 rear 1.2 bad: 
+   suite sizer fixed point: fail 0 tube 28.728 passes 1 hot 21 | B 12.24m C 12.28m H 4.97m N 3.27m
+   vs baseline (hoops aside): PB-PM C>B; PM-PT C>B; PB-DLa C>B; DLa-DLb N>C; DLb-PB_ N>C; PM-DHa N>C; DHa-DHb N>C; DHb-PM_ N>C; PL-PX B>C; PX-F1_ B>C; M8_-EA C>B; M8-EB C>B; | removed: RK-F8 BB-BF BF-F1_ PT-CU
+   gussets: F7-F8(2) F7_-F8_(2) PL-PU(2) PL_-PU_(2) CL-PB(1) CL_-PB_(1) PB-PM(1) PB_-PM_(1) DLb-PB_(1) BT-BX(1) BT_-BX(1) BX-PU_(1) BX-PU(1) PL-PX(2) PL_-PX(2)
+N-H30 min-mass (no floor X, no RK-F8) ok 1 f 0 tube 28.364 hot 21 m1 29.204 m2 30.044 K  826.2 pts1 -36.409 pts2 -37.476 v 000 z 6 buck 0.25 pk 3
+   sweep+: PB-PM C>B (m2 30.834>30.748, hot 40>38, K 779) | PM-PT C>B (m2 30.748>30.734, hot 38>36, K 779) | PM-DHa N>C (m2 30.734>30.730, hot 36>36, K 777) | DHb-PM_ N>C (m2 30.730>30.704, hot 36>35, K 784) | BX-PU_ C>B (m2 30.704>30.657, hot 35>33, K 785) | M8_-EA C>B (m2 30.657>30.600, hot 33>32, K 788) | M8-EB C>B (m2 30.600>30.545, hot 32>31, K 792) | PB-DLa N>C (m2 30.545>30.459, hot 31>29, K 801) | DLb-PB_ N>C (m2 30.459>30.438, hot 29>28, K 809) | DLa-DLb N>C (m2 30.438>30.420, hot 28>27, K 817) | DHa-DHb N>C (m2 30.420>30.162, hot 27>23, K 822) | PB-DLa C>B (m2 30.162>30.044, hot 23>21, K 826)
+   clear ok 1 min eng -1.2 ie 2.1 rear 1.2 bad: 
+   suite sizer fixed point: fail 0 tube 28.364 passes 1 hot 21 | B 12.24m C 11.79m H 4.97m N 3.27m
+   vs baseline (hoops aside): PB-PM C>B; PM-PT C>B; PB-DLa C>B; DLa-DLb N>C; DLb-PB_ N>C; PM-DHa N>C; DHa-DHb N>C; DHb-PM_ N>C; PL-PX B>C; PX-F1_ B>C; M8_-EA C>B; M8-EB C>B; | removed: RK-F8 BB-BF BF-F1_ BB-BT_ PT-CU
+   gussets: F7-F8(2) F7_-F8_(2) PL-PU(2) PL_-PU_(2) CL-PB(1) CL_-PB_(1) PB-PM(1) PB_-PM_(1) DLb-PB_(1) BT-BX(1) BT_-BX(1) BX-PU_(1) BX-PU(1) PL-PX(2) PL_-PX(2)
+560 s
+mass_results.mat: CAND CANDN ENUM GR Gn I5b SET clearBase dh r0 ra rb
+
+[mrq n006: 569.2 s, finished 18-Nov-2026 18:27:48]

@@ -1,0 +1,141 @@
+    {'.'}    {'..'}    {'0_README_index.md'}    {'1_frame'}    {'2_tabs'}    {'3_engine_diff'}    {'4_actuation'}    {'5_intake_exhaust…'}
+RUN 20261119T221317_041378 status done
+  layoutMass     cached     | IMPORT of the layoutMass output of run 20261116T223158_9ca398 (spec MR002G, stage gateFailed); that run's own gate: FAIL: 3 frame-rule / packaging row(s) fail with the build tolerance; half shafts inside the CV limits
+       warning: the imported layout run 20261116T223158_9ca398 failed its own gate: 3 frame-rule / packaging row(s) fail with the build tolerance; half shafts inside the CV limits
+  score          cached     | IMPORT of the score record runs/_dev/cadpack/score_MR003A_r6p2_both.txt: 574.96 capped / 604.69 uncapped (qss, imported record; Tmin FSAA26-CV); headline: MR003A final: F04G + R05B, frame r6.2 (31.48 kg, K 777), aero rev A FW90 M/M, car mass 310.15 kg with driver
+       warning: IMPORTED text record (runs/_dev/cadpack/score_MR003A_r6p2_both.txt): per-course results, bar box, calibration scale and efficiency are not in it
+  aeroPackage    cached     | no gate
+  intakeExhaust  cached     | tightest frame margin +2.1 mm (EXH R2 muffler 125x300 to PM_R-PT_R); intake inside the surface envelope: 1; lowest intake part Z 523 mm
+  frameStructure cached     | frame r6.2 imported: 101 elements, 14 load cases; sizing record: 0 failing members, worst utilG 0.902, K 777 / 654 N m/deg (engine in / out)
+  cornersPack    cached     | corners imported: front F04G: feasible 1 on 153 rows (worst 5e-09, (a) axle to tube BX-PU); rear R05B: feasible 1 on 209 rows (worst 7e-08, (a) axle to tube PB-PM)
+  cadPackage     done       | CAD package: 22 files, 1.0 MB; index 0_README_index.md; 24 flag items; 21 of 21 compared files equal their working copy
+which MRSolve: C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\dash2\code\MRSolve.m
+banner: 20261119T221317_041378  |  MR003A import  |  done  |  ctx FS2027_ctx_v2c ()  |  qss, imported record: 575.0 capped / 604.7 uncapped  |  code had uncommitted changes
+Runs           5.2 s | status "" | axes with content 0 of 0 | tables with rows 3 of 3 | note "Run 20261119T221317_041378: done, 7 of 7 selected stages finished."
+Corners        17.8 s | status "" | axes with content 3 of 3 | tables with rows 9 of 9 | note "MR003A | corners F04G + R05B | motion ratio 0.900 front / 0.968 rear | progression 1.050 / 1.050 | usable travel 52.1 / 51.3 mm"
+Mass           7.5 s | status "" | axes with content 1 of 1 | tables with rows 5 of 5 | note "MR002G | optimize | 3 rule / packaging rows fail with tolerance (1 as drawn) | half shaft up to 10.4 deg (limit 11) OK"
+Aero           12.0 s | status "" | axes with content 4 of 4 | tables with rows 1 of 1 | note "MR003A | 93 maps, runs/_dev/aero_revA/aero_map_MR003_revA_index.csv | lowOrder_isolatedElement_CFDequivalent | undertray is a PLACEHOLDER constant"
+IntakeExhaust  10.8 s | status "" | axes with content 3 of 3 | tables with rows 1 of 1 | note "MR003A | capsules runs/_dev/dash2/mr003a_ie_revG_inputs.mat | plenum runs/_dev/frame2/ie_revG_plenum.mat | frame runs/_dev/cadpack/frame/MR003_frame_r6p2_skeleton.csv"
+Lap            5.5 s | status "" | axes with content 1 of 2 | tables with rows 1 of 1 | note "MR003A | qss, imported record | ctx FS2027_ctx_v2c | Tmin FSAA26-CV | imported text record runs/_dev/cadpack/score_MR003A_r6p2_both.txt"
+Structure      11.5 s | status "" | axes with content 7 of 7 | tables with rows 11 of 11 | note "MR003A | frame r6.2 | 101 elements | tubes 29.24 kg | K 777 / 654 N m/deg (engine in / out) | 17 open flags"
+Robustness     4.2 s | status "" | axes with content 0 of 4 | tables with rows 0 of 1 | note "Stage monteCarlo: unknown-stage in run 20261119T221317_041378 (evaluate solveline)."
+Export         6.5 s | status "" | axes with content 1 of 1 | tables with rows 6 of 6 | note "MR003A | 22 files, 1.0 MB in C:/Users/yoges/OneDrive/FSAE_2026/ReferenceComponents/_claude_view/MR003_CAD_package | 16 numbered flags | 21 of 21 compared files equal their working copy"
+Structure.members: 101 x 21
+Structure.cases: 14 x 11
+Structure.massTable: 4 x 6
+Structure.kTable: 8 x 2
+Structure.gussets: 23 x 8
+Structure.flags: 38 x 5
+Structure.tabTable: 28 x 42
+Structure.loadTable: 392 x 9
+Structure.mounts: 237 x 6
+Structure.summary: 22 x 4
+Structure.docTable: 8 x 3
+                                              <strong>quantity</strong>                                                                                                                                                     <strong>A</strong>                                                                                                               <strong>unit</strong>                                 <strong>source</strong>                          
+    <strong>____________________________________________________________________________________________</strong>    <strong>________________________________________________________________________________________________________________________________________________________________________________________________________________</strong>    <strong>___________</strong>    <strong>_________________________________________________________</strong>
+    {'frame'                                                                                   }    {'r6.2'                                                                                                                                                                                                        }    {0×0 char }    {'runs/_dev/cadpack/frame/MR003_frame_r6p2_skeleton.csv'}
+    {'member set'                                                                              }    {'r6.1 member set (lightest legal) on the F04G + R05B actuation points; carrier posts DLa-DHa and DLb-DHb are tubes (B); boss struts ME-EB and ME_-EA are tubes (C); front engine boss joints analysed as pins'}    {0×0 char }    {'runs/_dev/cadpack/frame/MR003_frame_r6p2_skeleton.csv'}
+    {'frame elements (export model)'                                                           }    {'101'                                                                                                                                                                                                         }    {0×0 char }    {'r62.Me (the record's export model)'                   }
+    {'tube mass'                                                                               }    {'29.24'                                                                                                                                                                                                       }    {'kg'     }    {'runs/_dev/frame2/r6p2_final.mat'                      }
+    {'gussets as sized and scored (META gusset_kg)'                                            }    {'2.24'                                                                                                                                                                                                        }    {'kg'     }    {'runs/_dev/cadpack/frame/MR003_frame_r6p2_skeleton.csv'}
+    {'frame total (META total_kg)'                                                             }    {'31.48'                                                                                                                                                                                                       }    {'kg'     }    {'runs/_dev/cadpack/frame/MR003_frame_r6p2_skeleton.csv'}
+    {'overstressed member ends that get a gusset'                                              }    {'28'                                                                                                                                                                                                          }    {'ends'   }    {'runs/_dev/frame2/r6p2_final.mat'                      }
+    {'gusset location rows in the skeleton'                                                    }    {'23'                                                                                                                                                                                                          }    {'rows'   }    {'runs/_dev/cadpack/frame/MR003_frame_r6p2_skeleton.csv'}
+    {'torsional stiffness, engine in'                                                          }    {'777.2'                                                                                                                                                                                                       }    {'N m/deg'}    {'runs/_dev/frame2/r6p2_final.mat'                      }
+    {'torsional stiffness, engine out'                                                         }    {'653.7'                                                                                                                                                                                                       }    {'N m/deg'}    {'runs/_dev/frame2/r6p2_final.mat'                      }
+    {'failing members (sizing record)'                                                         }    {'0'                                                                                                                                                                                                           }    {0×0 char }    {'runs/_dev/frame2/r6p2_final.mat'                      }
+    {'worst static utilisation, gusset-credit column utilG (sizing record)'                    }    {'0.9019'                                                                                                                                                                                                      }    {0×0 char }    {'runs/_dev/frame2/r6p2_final.mat'                      }
+    {'largest utilG of the frame elements: F1_-FL1_'                                           }    {'0.9019'                                                                                                                                                                                                      }    {0×0 char }    {'runs/_dev/frame2/r6p2_final.mat'                      }
+    {'largest utilisation WITHOUT gusset credit among the elements that get no gusset: M1_-CL_'}    {'0.9945'                                                                                                                                                                                                      }    {0×0 char }    {'runs/_dev/frame2/r6p2_final.mat'                      }
+    {'largest buckling utilisation: F1-F1_'                                                    }    {'0.245'                                                                                                                                                                                                       }    {0×0 char }    {'runs/_dev/frame2/r6p2_final.mat'                      }
+    {'yield strength used'                                                                     }    {'305'                                                                                                                                                                                                         }    {'MPa'    }    {'runs/_dev/frame2/r6p2_final.mat'                      }
+    {'safety factor, recurring lap-sim cases (ggv)'                                            }    {'1.5'                                                                                                                                                                                                         }    {0×0 char }    {'runs/_dev/frame2/r6p2_final.mat'                      }
+    {'safety factor, rare design cases'                                                        }    {'1.15'                                                                                                                                                                                                        }    {0×0 char }    {'runs/_dev/frame2/r6p2_final.mat'                      }
+    {'chain pull in the load cases'                                                            }    {'7564'                                                                                                                                                                                                        }    {'N'      }    {'runs/_dev/frame2/r6p2_final.mat'                      }
+    {'load cases'                                                                              }    {'14'                                                                                                                                                                                                          }    {0×0 char }    {'runs/_dev/frame2/r6p2_final.mat'                      }
+    {'pickup tab rows (both sides)'                                                            }    {'28'                                                                                                                                                                                                          }    {'rows'   }    {'runs/_dev/cadpack/tabs_r6p2/tabs.csv'                 }
+    {'engine / diff mount points'                                                              }    {'237'                                                                                                                                                                                                         }    {'points' }    {'runs/_dev/cadpack/engine_diff/engine_diff_points.csv' }
+                            <strong>quantity</strong>                                       <strong>A</strong>          
+    <strong>_________________________________________________________</strong>    <strong>_____________________</strong>
+    {'torsional stiffness, engine in (N m/deg)'             }    {'777.2'            }
+    {'torsional stiffness, engine out (N m/deg)'            }    {'653.7'            }
+    {'zero-energy modes, engine in / out (6 = no mechanism)'}    {'6 / 6'            }
+    {'stored energy split, engine in'                       }    {'[0.291 0.5 0.209]'}
+    {'stored energy split, engine out'                      }    {'[0.25 0.49 0.259]'}
+    {'tube mass (kg)'                                       }    {'29.24'            }
+    {'gussets, META gusset_kg (kg)'                         }    {'2.24'             }
+    {'frame total, META total_kg (kg)'                      }    {'31.48'            }
+    <strong>no</strong>                                   <strong>load_case</strong>                                      <strong>kind</strong>       <strong>max_util_noGusset</strong>    <strong>at_element</strong>     <strong>max_at_gusset_tips</strong>    <strong>tip_element</strong>     <strong>max_buckling</strong>    <strong>buckling_element</strong>    <strong>elements_governed</strong>    <strong>FE_residual</strong>
+    <strong>__</strong>    <strong>_______________________________________________________________________</strong>    <strong>__________</strong>    <strong>_________________</strong>    <strong>___________</strong>    <strong>__________________</strong>    <strong>____________</strong>    <strong>____________</strong>    <strong>________________</strong>    <strong>_________________</strong>    <strong>___________</strong>
+     1    {'Max lateral (lap sim peak, left turn)'                              }    {'ggv'   }          1.873          {'PL_-PU_'}          0.693           {'PB_-PM_' }        0.11          {'F1_-FL1_'}              7            1.3791e-13 
+     2    {'Max lateral (lap sim peak, right turn)'                             }    {'ggv'   }           1.87          {'PL-PU'  }          0.707           {'PB-PM'   }       0.115          {'F1-FL1'  }              7            1.0164e-13 
+     3    {'Max braking (lap sim peak)'                                         }    {'ggv'   }          1.883          {'M8-EB'  }          0.847           {'PL-PX'   }       0.245          {'F1-F1_'  }             13            1.1925e-13 
+     4    {'Max traction (lap sim peak)'                                        }    {'ggv'   }          1.154          {'CL-PB'  }           0.64           {'CL_-PB_' }        0.04          {'FL2-M1'  }              6             3.841e-14 
+     5    {'Combined braking + lateral (friction ellipse, 45 deg)'              }    {'ggv'   }          2.938          {'PL_-PU_'}          0.902           {'F1_-FL1_'}       0.189          {'F1-F1_'  }             29             1.086e-13 
+     6    {'Combined braking + lateral (friction ellipse, 45 deg) (right turn)' }    {'ggv'   }          2.931          {'PL-PU'  }          0.875           {'F1-FL1'  }       0.188          {'F1-F1_'  }             22            2.5198e-13 
+     7    {'Bump 3.0 g vertical (one wheel) - FL'                               }    {'design'}          1.867          {'PL-PU'  }          0.453           {'BT_-BX'  }       0.104          {'F8-M8'   }              1            3.0663e-13 
+     8    {'Bump 3.0 g vertical (one wheel) - FR'                               }    {'design'}          1.864          {'PL_-PU_'}           0.46           {'BT-BX'   }       0.114          {'F8-M1'   }              3            2.3622e-13 
+     9    {'Bump 3.0 g vertical (one wheel) - RL'                               }    {'design'}          1.204          {'M8-EB'  }          0.654           {'CL-PB'   }       0.052          {'F8_-M8_' }              5            1.2528e-13 
+    10    {'Bump 3.0 g vertical (one wheel) - RR'                               }    {'design'}          1.396          {'DLb-PB_'}          0.686           {'CL_-PB_' }       0.057          {'F8_-M8_' }              6            1.0134e-13 
+    11    {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FL'}    {'design'}          1.384          {'PL-PU'  }          0.404           {'BT_-BX'  }       0.086          {'F8-M8'   }              0            3.3597e-13 
+    12    {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FR'}    {'design'}          1.382          {'PL_-PU_'}          0.411           {'BT-BX'   }        0.09          {'F8_-M8_' }              0            2.3908e-13 
+    13    {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RL'}    {'design'}          1.295          {'CL-PB'  }          0.638           {'CL-PB'   }       0.064          {'F8_-M8_' }              1            1.3131e-13 
+    14    {'Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RR'}    {'design'}          1.485          {'M8_-EA' }          0.666           {'CL_-PB_' }       0.062          {'F8-M8'   }              1            1.8913e-13 
+colour modes: Tube size | Class (rule role) | Static utilisation, gusset-credit column (utilG) | Static utilisation, no gusset credit | Buckling utilisation | Torsion strain-energy share (engine in)
+  colour size: 6 children, status ""
+  colour cls: 12 children, status ""
+  colour utilG: 8 children, status ""
+  colour util: 9 children, status ""
+  colour buck: 4 children, status ""
+  colour share: 7 children, status ""
+Corners.points: 56 x 6
+Corners.kin: 32 x 3
+Corners.act: 29 x 3
+Corners.moved: 10 x 8
+Corners.clear: 38 x 5
+Corners.gaps: 10 x 3
+Corners.recheck: 66 x 9
+Corners.summary: 26 x 4
+Corners.docTable: 9 x 3
+Export.flags: 24 x 5
+Export.files: 22 x 8
+Export.folders: 6 x 3
+Export.summary: 11 x 4
+Export.docTable: 7 x 2
+Export.skel: 8 x 3
+                               <strong>quantity</strong>                                                                         <strong>value</strong>                                                 <strong>unit</strong>                                                <strong>source</strong>                                         
+    <strong>_______________________________________________________________</strong>    <strong>________________________________________________________________________________________</strong>    <strong>__________</strong>    <strong>________________________________________________________________________________________</strong>
+    {'package folder'                                             }    {'C:/Users/yoges/OneDrive/FSAE_2026/ReferenceComponents/_claude_view/MR003_CAD_package'}    {0×0 char}    {'stage option packageDir'                                                             }
+    {'package index'                                              }    {'0_README_index.md'                                                                   }    {0×0 char}    {'C:/Users/yoges/OneDrive/FSAE_2026/ReferenceComponents/_claude_view/MR003_CAD_package'}
+    {'index title'                                                }    {'MR003 CAD package index r0 (Thu 19 Nov 2026, freeze day)'                            }    {0×0 char}    {'0_README_index.md'                                                                   }
+    {'files in the package'                                       }    {'22'                                                                                  }    {'files' }    {'C:/Users/yoges/OneDrive/FSAE_2026/ReferenceComponents/_claude_view/MR003_CAD_package'}
+    {'size of the package'                                        }    {'0.98'                                                                                }    {'MB'    }    {'C:/Users/yoges/OneDrive/FSAE_2026/ReferenceComponents/_claude_view/MR003_CAD_package'}
+    {'working-copy folder compared'                               }    {'runs/_dev/cadpack'                                                                   }    {0×0 char}    {'stage option sourceDir'                                                              }
+    {'package files with a working copy of the same name'         }    {'21'                                                                                  }    {'files' }    {'runs/_dev/cadpack'                                                                   }
+    {'of these, identical in content'                             }    {'21'                                                                                  }    {'files' }    {'runs/_dev/cadpack'                                                                   }
+    {'of these, DIFFERENT from the working copy'                  }    {'0'                                                                                   }    {'files' }    {'runs/_dev/cadpack'                                                                   }
+    {'list items in the index (flags, measurements, model limits)'}    {'24'                                                                                  }    {'items' }    {'0_README_index.md'                                                                   }
+    {'numbered flags in the index'                                }    {'16'                                                                                  }    {'flags' }    {'0_README_index.md'                                                                   }
+     <strong>no</strong>                               <strong>flag</strong>                          
+    <strong>_____</strong>    <strong>_______________________________________________________</strong>
+    {'1'}    {'Rocker brackets are not designed.'                  }
+    {'2'}    {'Front lower and upper front pickups (FLFAI, FUFAI):'}
+    {'3'}    {'Front engine bosses:'                               }
+    {'4'}    {'Tube 30 × 2.0:'                                     }
+    {'5'}    {'Bulkhead:'                                          }
+    {'6'}    {'Engine to frame:'                                   }
+                                                   <strong>check</strong>                                                    <strong>value</strong>      <strong>unit</strong>                 <strong>limit</strong>                  <strong>ok</strong>  
+    <strong>____________________________________________________________________________________________________</strong>    <strong>______</strong>    <strong>______</strong>    <strong>______________________________</strong>    <strong>_____</strong>
+    {'tightest intake margin to a frame tube: plenum hull (6.0 L net; runners 200-230) to CT_L-CU_L'   }      22.1    {'mm'}    {'>= 0 after 15 + 3.2'       }    true 
+    {'tightest exhaust margin to a frame tube: R2 muffler 125x300 to PM_R-PT_R'                        }      2.13    {'mm'}    {'>= 0 after 15 + 4.0'       }    true 
+    {'perpendicular depth inside the surface-envelope plane: throttle body 48 + linkage (runner 200)'  }    122.35    {'mm'}    {'>= 0 (T 1.1.18 / CV 1.3.1)'}    true 
+    {'perpendicular depth inside the surface-envelope plane: duct spigot to remote filter (runner 200)'}    114.41    {'mm'}    {'>= 0 (T 1.1.18 / CV 1.3.1)'}    true 
+    {'perpendicular depth inside the surface-envelope plane: plenum hull (6.0 L net; runners 200-230)' }    166.03    {'mm'}    {'>= 0 (T 1.1.18 / CV 1.3.1)'}    true 
+    {'perpendicular depth inside the surface-envelope plane: filter F1 behind the main hoop (right)'   }    127.08    {'mm'}    {'>= 0 (T 1.1.18 / CV 1.3.1)'}    true 
+    {'lowest intake part: runner 1 (max 230 mm)'                                                       }    523.46    {'mm'}    {'>= 350 (CV 1.3.2)'         }    true 
+    {'plenum hull rev G, box 170 x 380 x 122 mm, gross volume'                                         }      7.88    {'L' }    {'-'                         }    true 
+    {'restrictor throat (capsule name)'                                                                }        20    {'mm'}    {'-'                         }    true 
+    {'runner length, nominal (maximum 230; capsule names)'                                             }       200    {'mm'}    {'-'                         }    true 
+    {'exhaust primary length (capsule name)'                                                           }       345    {'mm'}    {'-'                         }    true 
+
+[mrq v010: 104.6 s, finished 20-Nov-2026 02:15:02]

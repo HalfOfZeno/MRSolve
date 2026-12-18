@@ -1,0 +1,241 @@
+--- wheelRateF_Npmm
+\aero\aeroPlatformReport.m:97: fNow = [sqrt(k.wheelRateF_Npmm * 1000 / msF), sqrt(k.wheelRateR_Npmm * 1000 / msR)] / (2 * pi);
+\aero\aeroPlatformReport.m:100: 'wheelRateNow_Npmm', [k.wheelRateF_Npmm, k.wheelRateR_Npmm], 'wheelRateRequired_Npmm', [kReqF, kReqR], ...
+\aero\aero_converged.m:21: hasMap = isfield(ap, 'map') && isstruct(ap.map) && getfield_or(ap.map, 'enabled', true) && isfield(veh, 'kin') && isfield(veh.kin, 'wheelRateF_Npmm');
+\aero\aero_converged.m:37: sF = 1 + veh.kin.wheelRateF_Npmm / kt; sR = 1 + veh.kin.wheelRateR_Npmm / kt;
+\car\carVehicleParams.m:47: 'wheelRateF_Npmm', d.wheelRateFront_Npmm, 'wheelRateR_Npmm', d.wheelRateRear_Npmm, ...
+\tires\camber_to_ground.m:30: if ~isfield(veh, 'kin') || ~isfield(veh.kin, 'travel') || ~isfield(veh.kin, 'wheelRateF_Npmm'), return, end
+\tires\heave_travel.m:18: travelF = (FdF + springF) / 2 ./ max(k.wheelRateF_Npmm, 1e-3);
+--- heave_travel(
+\aero\aero_converged.m:39: [tF, tR] = heave_travel(veh, ax, Fdown, cop);
+\aero\aero_converged.m:52: [tF, tR] = heave_travel(veh, ax, Fdown, cop);
+\tires\camber_to_ground.m:38: [travelF, travelR] = heave_travel(veh, ax, Fdown);
+\tires\heave_travel.m:1: function [travelF, travelR] = heave_travel(veh, ax, Fdown, cop)
+--- carCompliance(
+\car\carCompliance.m:1: function [cF, cR, src] = carCompliance(car)
+\car\carVehicleParams.m:37: [cF, cR] = carCompliance(car);   % derived from the structure by default (24 Oct 2026)
+\lapsim\transient\transientBuildModel.m:216: [cF, cR] = carCompliance(car);          % (24 Oct 2026) derived from the structure by default, car/carCompliance.m
+\opt\optimizeEverything.m:135: [cF0, cR0, cSrc] = carCompliance(car); R.compliance = struct('model', R0.compliance, 'source', cSrc, 'front', cF0, 'rear', cR0);
+--- transientBuildModel(
+\lapsim\transient\maneuverRoughRoad.m:27: M0 = transientBuildModel(c, veh);
+\lapsim\transient\maneuverSim.m:42: M = getfield_or(opts, 'M', []); if isempty(M), M = transientBuildModel(car, veh); end
+\lapsim\transient\maneuverSlalom.m:32: M = getfield_or(opts, 'M', []); if isempty(M), M = transientBuildModel(car, veh); M.useMex = transientMexOk(M); end
+\lapsim\transient\maneuverStepSteer.m:30: M = getfield_or(opts, 'M', []); if isempty(M), M = transientBuildModel(car, veh); M.useMex = transientMexOk(M); end
+\lapsim\transient\maneuverTrailBrake.m:38: M = getfield_or(opts, 'M', []); if isempty(M), M = transientBuildModel(car, veh); M.useMex = transientMexOk(M); end
+\lapsim\transient\stabilitySuite.m:30: M = getfield_or(opts, 'M', []); if isempty(M), M = transientBuildModel(car, veh); M.useMex = transientMexOk(M); end
+\lapsim\transient\steadyStateCompile.m:9: M = transientBuildModel(car, build_vehicle(car));
+\lapsim\transient\transientBuildModel.m:1: function M = transientBuildModel(car, veh)
+\lapsim\transient\transientCompile.m:12: M = transientBuildModel(car, veh);
+\lapsim\transient\transientLapSim.m:60: M = transientBuildModel(car, veh);
+\lapsim\transient\yawMomentDiagram.m:36: M = getfield_or(opts, 'M', []); if isempty(M), M = transientBuildModel(car, veh); M.useMex = transientMexOk(M); end
+\opt\optimizeCar.m:243: M = transientBuildModel(car, veh); M.useMex = transientMexOk(M);
+\opt\optimizeEverything.m:389: M = transientBuildModel(car, veh); M.useMex = transientMexOk(M);
+\opt\optimizeSetup.m:287: car = veh.car; M = transientBuildModel(car, veh); M.useMex = transientMexOk(M);
+\opt\optimizeSetup.m:317: M = transientBuildModel(car, veh); M.useMex = transientMexOk(M);
+\opt\transientGate.m:76: M = transientBuildModel(car, veh); M.useMex = transientMexOk(M);
+\opt\tuneDampers.m:72: M = transientBuildModel(c, veh); M.useMex = transientMexOk(M);
+\structure\kerbStrikeLoads.m:37: M0 = transientBuildModel(c2, veh);
+\sweep\sweepMetric.m:44: M = transientBuildModel(car, veh); M.useMex = transientMexOk(M);
+--- roll_gradient_deg_per_g
+\car\build_vehicle.m:55: 'roll_camber_coeff_rear', 'roll_gradient_deg_per_g', 'static_camber_front_deg', 'static_camber_rear_deg'};
+\car\carDerive.m:111: d.rollGradient_degPerG = pkg.roll_gradient_deg_per_g;
+\car\carVehicleParams.m:21: p.roll_gradient_deg_per_g = d.rollGradient_degPerG;
+\car\carVehicleParams.m:26: p.roll_gradient_deg_per_g = 1.0;
+\car\import_susp_sim_export.m:62: if isfield(pkg, 'roll_gradient_deg_per_g')
+\car\import_susp_sim_export.m:63: args = [args, {'roll_gradient_deg_per_g', pkg.roll_gradient_deg_per_g}];
+\car\import_susp_sim_export.m:67: '(damper extends in bump): LLTD_front and roll_gradient_deg_per_g were NOT imported.']);
+\kinematics\metrics\exportVehicleDynamicsForLTS.m:138: pkg.roll_gradient_deg_per_g = lt1.rollAngleDeg;
+\kinematics\metrics\exportVehicleDynamicsForLTS.m:146: 'roll_gradient_deg_per_g are NOT valid until the bellcrank/pushrod geometry is fixed (V.3.1.1 check fails).'], ...
+\kinematics\metrics\exportVehicleDynamicsForLTS.m:178: 'roll_gradient_deg_per_g','motionRatioValid'};
+\opt\rankingStudy.m:68: 'Roll gradient (deg/g)',              'roll_gradient_deg_per_g',    [0.6 1.6]
+\tires\camber_toward_turn.m:23: phi  = getfield_or(veh, 'roll_gradient_deg_per_g', 0) * abs(ay) / g;
+\vd\four_corner_loads.m:141: phi = getfield_or(veh, 'roll_gradient_deg_per_g', 0) .* abs(ay) ./ g;
+--- LMUY
+--- muScale
+--- gripScale
+--- ayScale
+\lapsim\ayCalibration.m:13: if isfield(car.sim, 'ayScale'), car.sim = rmfield(car.sim, 'ayScale'); end
+\lapsim\build_ggv.m:118: if isfield(cs, 'ayScale') && ~isempty(cs.ayScale)
+\lapsim\build_ggv.m:119: ks = cs.ayScale;
+\lapsim\build_ggv.m:123: ggv.ay_max = ggv.ay_max .* reshape(kv, size(ggv.ay_max)); ggv.ayScale = kv;
+\opt\perEventSetup.m:21: c0 = car; if isfield(c0.sim, 'ayScale'), c0.sim = rmfield(c0.sim, 'ayScale'); end
+\opt\perEventSetup.m:27: c.sim.ayScale = ayCalibration(c, Vcal, @mmdOneSided); Vs{e} = Vcal;
+\scoring\fsLapTraces.m:11: c.sim.ayScale = S.ayScale;
+\scoring\fsScoreCar.m:175: S.ayScale = B.ayScale;
+\scoring\fsScoreCar.m:219: t = tic; k = ayCalibration(c, ctx.Vc, @mmdOneSided); c.sim.ayScale = k; tc = toc(t);
+\scoring\fsScoreCar.m:227: B = struct('P', R.totalUncapped, 'per', R.perEventUncapped, 'T', T, 'times', times, 'bars', bars, 'ayScale', k, 'ev', ev, ...
+\scoring\private\fsApplyScoringConventions.m:16: if isfield(c.sim, 'ayScale'), c.sim = rmfield(c.sim, 'ayScale'); end
+\solveline\views\viewScore.m:45: V.setup = struct('bars', S.bars, 'barBox', S.barBox, 'barsBoundActive', S.barsBoundActive, 'ayScale', S.ayScale);
+--- tyreRate_Npmm
+\aero\aero_converged.m:36: kt = getfield_or(veh.kin, 'tyreRate_Npmm', Inf);
+\car\carVehicleParams.m:48: 'tyreRate_Npmm', getfield_or(car.tires, 'verticalRate_Npmm', Inf), ...   % (16 Nov 2026) ride height = suspension + tyre (aero_converged)
+--- antiDiveFront
+\car\applyKinOverride.m:49: if isfinite(ad(1)), d.antiDiveFront_pct = 100 * ad(1); end
+\car\carDerive.m:154: d.antiDiveFront_pct = computeAntiGeometry(hpF, pF0, vp, 'antiDiveFront');
+\car\carVehicleParams.m:45: 'antiDiveFront', d.antiDiveFront_pct / 100, 'antiSquatRear', d.antiSquatRear_pct / 100, ...
+\kinematics\metrics\computeAntiGeometry.m:30: case 'antiDiveFront'
+\kinematics\metrics\computeCornerDesignTargets.m:209: antiPct = computeAntiGeometry(opts.hp, sweep.pose{iRide}, vp, 'antiDiveFront');
+\lapsim\transient\transientBuildModel.m:79: M.antiDive = d.antiDiveFront_pct / 100;
+\opt\rankingStudyV2.m:73: b.antiDive = d.antiDiveFront_pct / 100; b.antiSquat = d.antiSquatRear_pct / 100;
+\report\designReport.m:70: 'Anti-dive / anti-squat [%]', d.antiDiveFront_pct, d.antiSquatRear_pct, sprintf('%g-%g / %g-%g', TF.anti_pct, TR.anti_pct)
+\tires\heave_travel.m:16: springF = -dFz .* (1 - k.antiDiveFront .* brk);
+ctx.Vc [8.7 10.8 11.9 12.9 14.4 16.4 20.4]  barSearch:
+       box_NmPerDeg: [2×2 double]
+          boxSource: 'carRegistry setup.arbFront_NmPerDeg / setup.arbRear_NmPerDeg'
+    legacyFineV_mps: 15
+     legacyFineNote: 'bestArbMMM default speed: the 'fine' branch of mr005fScore (fidelity legacy only)'
+              V_mps: 12.9000
+
+       dynamic: [75 75 100 325]
+    efficiency: 100
+        static: [1×1 struct]
+        source: 'FS Alpe Adria 2026 event handbook maxima (data/scoring/FSAA26_CV_Pmax.csv)'
+
+           name: 'FSG 2026 EV-class winners (FSG26_EV_Tmin.csv, reference-car transfer): stretch benchmark'
+     TminSource: 'FSG26-EV'
+    scoringMode: 'perCourse'
+           Tmin: [3.3690 4.6780 NaN NaN]
+     courseTmin: [1×1 struct]
+           Pmax: [50 50 100 250]
+     PmaxSource: 'FS 2027 Table 1 (FSG applies the FS rules it publishes; the FSG 2026 handbook maxima were not checked)'
+
+            clause: 'D 9.4'
+       EFmaxFactor: 2
+          fuelType: '98RON gasoline'
+    fuelCorrection: 1
+    raceDistance_m: 22000
+             EFmin: NaN
+              note: 'EFmin not supplied (opts.efficiencyFile): Efficiency (D 9.4) is not scored.'
+
+n AX tracks 9, END 11
+model name Fz0 R0 pCy1 pDy1 pDy2 pDy3 pEy1 pEy2 pKy1 pKy2 pKy3 pHy1 pHy2 pHy3 pVy1 pVy2 pVy3 pVy4 pCx1 pDx1 pDx2 pEx1 pEx2 pEx3 pKx1 pKx2 pKx3 pHx1 pVx1 rBx1 rBx2 rCx1 rBy1 rBy2 rCy1 qDz1 qDz2 qBz1 qCz1 sigma_y0 sigma_x0 ellipse_exp valid muy0 mux0 unc prior muyAssumed verticalRate_Npmm rollingResistanceCoeff thermal identity unloadedDiameter_mm treadWidth_mm rimWidth_in mass_kg gripUncertainty 
+                    model: 'derived'
+              linkTube_mm: [15.8750 1.2450]
+     rodEndStiffness_Npmm: 25000
+     pickupStiffness_Npmm: 15000
+    uprightStiffness_Npmm: 40000
+
+                  model: 'Ohlins TTX25 MkII (2015)'
+              valveSpec: 'C12/R12 (factory FSAE/QM delivery spec)'
+       valveSpecOptions: {'C11/R11'  'C12/R12'  'C13/R13'  'C21/R21'  'C22/R22'  'C23/R23'}
+         LSClickOptions: [0 2 4 6 10 15 25]
+          HSTurnOptions: [0 1 2 3 4.3000]
+     LSClicksFromClosed: 10
+        HSTurnsFromOpen: 2
+              stroke_mm: 57
+      lengthExtended_mm: 200
+    lengthCompressed_mm: 143
+               weight_g: 394
+           bearingId_mm: 8
+        bearingWidth_mm: 8
+           bearingOd_mm: 15
+           dynoDataPath: ''
+
+    rampDrive_deg: 45
+    rampCoast_deg: 60
+       preload_Nm: 35
+
+         V_grid_mps: [0 0.2500 0.5000 0.7500 1 1.2500 1.5000 1.7500 2 2.2500 2.5000 2.7500 3 3.2500 3.5000 3.7500 4 4.2500 4.5000 4.7500 5 5.2500 … ] (1×181 double)
+            n_loops: 3
+             mesh_m: 1
+    kinThetaVec_deg: [-25 -24.5000 -24 -23.5000 -23 -22.5000 -22 -21.5000 -21 -20.5000 -20 -19.5000 -19 -18.5000 -18 -17.5000 -17 -16.5000 -16 … ] (1×101 double)
+         racingLine: [1×1 struct]
+
+Unrecognized field name "control".
+LLTD_front 0.5228 rollGrad 0.3634  wheelRate F 35.46 R 41.05  rideFreq NaN
+key level levelIdx sweepFront sweepRear handoff motionRatioFront motionRatioRear motionRatioValid wheelRateFront_Npmm wheelRateRear_Npmm KphiFront_NmPerDeg KphiRear_NmPerDeg pctRollStiffnessFront LLTD_front LLTD_front_rigid chassisCompliance rollGradient_degPerG rcHeightFront_m rcHeightRear_m rollCamberCoeffFront rollCamberCoeffRear rollSteerFront_degPerDeg rollSteerRear_degPerDeg sprungCornerMassFront_kg sprungCornerMassRear_kg rideFreqFront_Hz rideFreqRear_Hz strokeFront strokeRear usableTravelFront_mm usableTravelRear_mm chassisSIS packagingFront packagingRear rollCurves antiDiveFront_pct antiSquatRear_pct antiLiftRear_pct travelCurves linkageFront linkageRear trailFront_mm trailRear_mm steerAtFullRack_deg steerAtHalfRack_deg steerToeLeftGrid_deg steerRackGrid_mm steerFullLockConverged maxSteerOuter_deg maxSteerInner_deg steerPerRackMm_degPerMm complianceFront complianceRear rollFactorFront rollFactorRear rules solveTime_s timestamp 
+       useRollCurves: 1
+               rollF: [0 0.3705 0.7409 1.1112 1.4812 1.8509 2.2202 2.5890 2.9573 3.3250 3.6919 4.0581 4.4234]
+        camberOuterF: [-3.0312 -2.7821 -2.5341 -2.2873 -2.0418 -1.7978 -1.5552 -1.3143 -1.0751 -0.8377 -0.6022 -0.3687 -0.1374]
+        camberInnerF: [-3.0312 -3.2813 -3.5322 -3.7840 -4.0364 -4.2895 -4.5429 -4.7968 -5.0509 -5.3052 -5.5595 -5.8137 -6.0679]
+           toeOuterF: [0 0.0707 0.1481 0.2322 0.3231 0.4207 0.5251 0.6364 0.7544 0.8794 1.0113 1.1501 1.2959]
+           toeInnerF: [0 -0.0640 -0.1213 -0.1719 -0.2158 -0.2531 -0.2837 -0.3076 -0.3248 -0.3354 -0.3393 -0.3365 -0.3269]
+         rcHeightF_m: [0.0521 0.0520 0.0516 0.0511 0.0503 0.0493 0.0481 0.0466 0.0450 0.0431 0.0410 0.0388 0.0363]
+               rollR: [0 0.3121 0.6242 0.9362 1.2480 1.5596 1.8708 2.1818 2.4923 2.8024 3.1119 3.4209 3.7293]
+        camberOuterR: [-1.5815 -1.3964 -1.2126 -1.0302 -0.8493 -0.6700 -0.4923 -0.3164 -0.1423 0.0298 0.1999 0.3680 0.5338]
+        camberInnerR: [-1.5815 -1.7679 -1.9554 -2.1440 -2.3336 -2.5242 -2.7155 -2.9076 -3.1004 -3.2937 -3.4876 -3.6819 -3.8765]
+           toeOuterR: [-2.5253e-14 0.0011 0.0041 0.0089 0.0155 0.0238 0.0339 0.0457 0.0592 0.0743 0.0909 0.1091 0.1288]
+           toeInnerR: [-2.5253e-14 7.9778e-04 0.0035 0.0082 0.0149 0.0236 0.0344 0.0472 0.0622 0.0793 0.0986 0.1200 0.1438]
+         rcHeightR_m: [0.0480 0.0478 0.0474 0.0466 0.0455 0.0441 0.0424 0.0405 0.0382 0.0356 0.0328 0.0296 0.0262]
+       antiDiveFront: 0.1975
+       antiSquatRear: 0.2509
+        antiLiftRear: 0.5746
+              travel: [1×1 struct]
+     wheelRateF_Npmm: 35.4602
+     wheelRateR_Npmm: 41.0467
+       tyreRate_Npmm: 135
+    compCamberPerFyF: 1.2468e-04
+    compCamberPerFyR: 1.4441e-04
+     rollFactorFront: 0.7769
+      rollFactorRear: 1.1288
+
+                  enabled: 1
+                    hF_mm: [0 2.5000 5 10 15 20 25 30 32.5000 35 37.5000 40 45 50 55 60]
+                    hR_mm: [15 20 25 30 35 40 42.5000 45 47.5000 50 55 60 65 70 75 80]
+                      ClA: [16×16 double]
+                      CdA: [16×16 double]
+                      CoP: [16×16 double]
+                   source: 'rev A preliminary 17 Nov 2026: FW + RW nonlinear strip VLM on 2-D viscous polars (lattice 10x30, AVL-checked); FW ground law (VLM region a, Zerihan peak ratio 0.75 at h/c 0.10); undertray NOT modelled (constants ClA 1.90 CdA 0.16 share 0.45); body CdA 0.50; no interference'
+                     runs: [256×5 table]
+                     hull: [4×2 double]
+                  gridded: 0
+                    ClA_F: [16×16 double]
+                    ClA_R: [16×16 double]
+                  zDrag_m: [16×16 double]
+               convention: 'cop'
+                   config: 'full'
+                  hFW0_mm: 90
+                   fwHole: 'M'
+                   rwHole: 'M'
+                     file: 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\aero_revA\aero_map_MR003_revA_full_FW90_FMRM.csv'
+                    basis: 'lowOrder_isolatedElement_CFDequivalent'
+    cfdFactor_recommended: 0.8000
+             cfdFactor_sd: 0.1000
+           yawFactor_5deg: 0.9700
+          yawFactor_10deg: 0.8800
+                 xFWlow_m: -0.6601
+                 xUTlow_m: -0.3300
+                  hUT0_mm: 32.9000
+                  rho_ref: 1.2250
+                    V_ref: 15
+
+         0    2.5000    5.0000   10.0000   15.0000   20.0000   25.0000   30.0000   32.5000   35.0000   37.5000   40.0000   45.0000   50.0000   55.0000   60.0000
+
+   15.0000   20.0000   25.0000   30.0000   35.0000   40.0000   42.5000   45.0000   47.5000   50.0000   55.0000   60.0000   65.0000   70.0000   75.0000   80.0000
+
+    6.2818    6.3305    6.3774    6.4220    6.4642    6.5037    6.5224    6.5402    6.5559    6.5705    6.5585    6.5436    6.5281    6.5120    6.4952    6.4778
+    6.2323    6.2839    6.3340    6.3824    6.4287    6.4726    6.4937    6.5141    6.5338    6.5513    6.5837    6.6013    6.5864    6.5710    6.5549    6.5382
+    6.1785    6.2324    6.2851    6.3365    6.3862    6.4340    6.4572    6.4798    6.5017    6.5230    6.5607    6.5954    6.6268    6.6295    6.6141    6.5980
+    6.0608    6.1184    6.1746    6.2302    6.2849    6.3385    6.3648    6.3907    6.4163    6.4414    6.4902    6.5341    6.5754    6.6141    6.6500    6.6826
+    5.9374    5.9954    6.0537    6.1111    6.1683    6.2251    6.2534    6.2814    6.3093    6.3369    6.3914    6.4445    6.4932    6.5400    6.5848    6.6272
+    5.8158    5.8719    5.9290    5.9869    6.0443    6.1020    6.1310    6.1599    6.1889    6.2178    6.2753    6.3323    6.3885    6.4409    6.4919    6.5414
+    5.7029    5.7552    5.8090    5.8641    5.9205    5.9769    6.0054    6.0341    6.0629    6.0919    6.1501    6.2085    6.2668    6.3250    6.3798    6.4337
+    5.6091    5.6551    5.7015    5.7511    5.8033    5.8571    5.8840    5.9113    5.9390    5.9669    6.0235    6.0809    6.1391    6.1977    6.2566    6.3126
+    5.5648    5.6105    5.6565    5.7029    5.7498    5.8010    5.8273    5.8535    5.8801    5.9071    5.9621    6.0182    6.0754    6.1334    6.1919    6.2495
+    5.5218    5.5662    5.6118    5.6578    5.7041    5.7507    5.7742    5.7992    5.8245    5.8503    5.9031    5.9574    6.0131    6.0698    6.1275    6.1860
+    5.4843    5.5256    5.5674    5.6130    5.6590    5.7053    5.7285    5.7519    5.7753    5.7983    5.8476    5.8995    5.9531    6.0081    6.0644    6.1217
+    5.4470    5.4880    5.5293    5.5709    5.6141    5.6601    5.6832    5.7063    5.7296    5.7529    5.7989    5.8454    5.8963    5.9491    6.0033    6.0590
+    5.3765    5.4156    5.4542    5.4952    5.5365    5.5780    5.5988    5.6198    5.6407    5.6619    5.7081    5.7537    5.7997    5.8459    5.8925    5.9423
+    5.3124    5.3511    5.3900    5.4271    5.4645    5.5021    5.5227    5.5433    5.5640    5.5848    5.6265    5.6685    5.7098    5.7542    5.8001    5.8463
+    5.2490    5.2873    5.3258    5.3644    5.4013    5.4384    5.4571    5.4757    5.4945    5.5132    5.5509    5.5912    5.6329    5.6740    5.7153    5.7569
+    5.1940    5.2291    5.2644    5.3004    5.3388    5.3755    5.3939    5.4124    5.4309    5.4495    5.4867    5.5242    5.5619    5.5997    5.6381    5.6791
+
+    0.5146    0.5176    0.5204    0.5229    0.5251    0.5269    0.5277    0.5284    0.5291    0.5296    0.5258    0.5217    0.5174    0.5130    0.5084    0.5038
+    0.5095    0.5129    0.5162    0.5192    0.5219    0.5243    0.5253    0.5263    0.5272    0.5281    0.5297    0.5295    0.5253    0.5211    0.5167    0.5123
+    0.5037    0.5076    0.5112    0.5146    0.5178    0.5207    0.5220    0.5233    0.5245    0.5256    0.5278    0.5296    0.5310    0.5290    0.5248    0.5205
+    0.4906    0.4951    0.4994    0.5035    0.5074    0.5111    0.5129    0.5146    0.5163    0.5179    0.5209    0.5238    0.5265    0.5288    0.5307    0.5323
+    0.4763    0.4810    0.4858    0.4903    0.4947    0.4990    0.5011    0.5031    0.5052    0.5071    0.5109    0.5145    0.5181    0.5215    0.5245    0.5273
+    0.4617    0.4664    0.4712    0.4760    0.4806    0.4852    0.4875    0.4897    0.4920    0.4942    0.4985    0.5027    0.5068    0.5109    0.5149    0.5186
+    0.4478    0.4522    0.4567    0.4613    0.4660    0.4706    0.4729    0.4752    0.4776    0.4799    0.4845    0.4891    0.4936    0.4980    0.5025    0.5069
+    0.4365    0.4400    0.4435    0.4475    0.4518    0.4563    0.4585    0.4607    0.4630    0.4652    0.4698    0.4745    0.4792    0.4838    0.4884    0.4932
+    0.4311    0.4346    0.4382    0.4417    0.4453    0.4495    0.4516    0.4537    0.4559    0.4581    0.4626    0.4671    0.4718    0.4764    0.4811    0.4859
+    0.4258    0.4292    0.4328    0.4363    0.4399    0.4434    0.4452    0.4472    0.4492    0.4512    0.4555    0.4599    0.4644    0.4690    0.4737    0.4784
+    0.4214    0.4243    0.4273    0.4309    0.4344    0.4380    0.4398    0.4415    0.4433    0.4450    0.4488    0.4530    0.4573    0.4617    0.4663    0.4709
+    0.4169    0.4199    0.4228    0.4258    0.4290    0.4325    0.4343    0.4361    0.4379    0.4397    0.4431    0.4465    0.4505    0.4547    0.4591    0.4636
+    0.4086    0.4113    0.4139    0.4168    0.4198    0.4227    0.4242    0.4257    0.4272    0.4287    0.4323    0.4357    0.4391    0.4425    0.4459    0.4497
+    0.4011    0.4038    0.4065    0.4089    0.4113    0.4137    0.4152    0.4167    0.4181    0.4196    0.4226    0.4256    0.4284    0.4316    0.4351    0.4385
+    0.3936    0.3963    0.3990    0.4017    0.4041    0.4065    0.4077    0.4089    0.4101    0.4113    0.4137    0.4165    0.4194    0.4223    0.4251    0.4279
+    0.3874    0.3896    0.3918    0.3941    0.3968    0.3992    0.4004    0.4016    0.4028    0.4040    0.4064    0.4088    0.4112    0.4136    0.4161    0.4189
+
+
+[mrq n002: 26.4 s, finished 20-Nov-2026 01:26:08]

@@ -1,0 +1,18 @@
+run 20261118T132222_4cce7d done, launch 7 s
+snapshots 99 s, status []
+ie_1_layout.png 264170
+ie_2_frame_margins.png 235567
+aero_1_ride_height_map.png 304778
+aero_2_scored_configurations.png 196740
+aero_3_side_sketch.png 219598
+pageIntakeExhaust: -
+pageAero: -
+vizIeLayout: -
+vizIeMargins: -
+vizAeroMap: -
+vizAeroConfigs: -
+vizAeroSide: -
+viewIntakeExhaust: -
+viewAeroPackage: -
+
+[mrq d010: 105.6 s, finished 18-Nov-2026 17:23:59]

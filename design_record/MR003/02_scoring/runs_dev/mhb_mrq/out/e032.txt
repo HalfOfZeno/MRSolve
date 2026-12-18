@@ -1,0 +1,5 @@
+solveTravelR: C:\Users\yoges\Documents\FSAE_SimSuite\opt\ranked\solveTravelR.m (18 lines)
+RAV hits 1 1
+shadow RAV written
+
+[mrq e032: 0.0 s, finished 20-Nov-2026 13:34:12]

@@ -1,0 +1,167 @@
+{
+  "schema": "MRSolve.run/1",
+  "runId": "20261118T131009_ef28a6",
+  "solveline": "intent",
+  "status": "done",
+  "created": "2026-11-18T13:10:09.711Z",
+  "started": "2026-11-18T13:10:09.711Z",
+  "finished": "2026-11-18T13:10:20.308Z",
+  "wall_s": 11.3301123,
+  "attempt": 1,
+  "attempts": [],
+  "spec": {
+    "kind": "struct",
+    "id": "MR003A",
+    "hash": "2ccc779bbc869993",
+    "file": "",
+    "header": {
+      "id": "MR003A",
+      "parent": "",
+      "reason": "",
+      "status": ""
+    }
+  },
+  "ctx": {
+    "name": "",
+    "hash": ""
+  },
+  "codeVersion": {
+    "gitRev": "67f13623968df904603c7ce7174a85be093c1646",
+    "dirty": true,
+    "dirtyFiles": [
+      "?? \"Claude outputs/\"",
+      "?? data/car/MR003/MR003_ie_capsules_revD.csv",
+      "?? proposals/",
+      "?? reports/ranking/ranking_v2c.mat"
+    ],
+    "gitError": "",
+    "codeRoot": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite"
+  },
+  "machine": {
+    "host": "yogiwindows",
+    "computer": "PCWIN64",
+    "matlab": "26.1.0.3251617 (R2026a) Update 2",
+    "release": "2026a",
+    "numCores": 6,
+    "maxCompThreads": 6,
+    "pid": 29152,
+    "physicalMemory_GB": 15.882068634033203,
+    "pool": {
+      "type": "none",
+      "numWorkers": 0
+    }
+  },
+  "job": {
+    "jobId": "",
+    "workerId": "",
+    "attempt": 0
+  },
+  "opts": {
+    "stages": [],
+    "stageOpts": {},
+    "root": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite\\runs\\_dev\\dash\\root",
+    "codeRoot": "C:\\Users\\yoges\\Documents\\FSAE_SimSuite",
+    "registry": "dashStages",
+    "cache": "use",
+    "stopOnGateFail": true,
+    "requireGit": false,
+    "specDir": "car\\specs",
+    "cancelFile": "",
+    "pool": false
+  },
+  "stages": [
+    {
+      "name": "aeroPackage",
+      "label": "Aero package (map family, scored configurations)",
+      "planNo": "E",
+      "step": 16,
+      "implemented": true,
+      "selected": true,
+      "status": "done",
+      "started": "2026-11-18T13:10:10.397Z",
+      "finished": "2026-11-18T13:10:19.468Z",
+      "wall_s": 9.038032,
+      "inputsHash": "9aa81c3813241016",
+      "codeHash": "71ba70fa0c2c68ac",
+      "codeFiles": 3,
+      "cacheKey": "44147ebf6c4ab394",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "runs/_cache/aeroPackage/44147ebf6c4ab394.mat",
+      "gate": {
+        "pass": true,
+        "message": "no gate",
+        "metrics": {}
+      },
+      "summary": {
+        "specId": "MR003A",
+        "nMaps": 93,
+        "bestScored": "revA full FW90 FH RM",
+        "bestUncapped": 586.49441513178181,
+        "bestCapped": 565.21780755452153
+      },
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 1,
+        "message": "93 maps",
+        "time": "2026-11-18T13:10:19.317Z"
+      }
+    },
+    {
+      "name": "intakeExhaust",
+      "label": "Intake + exhaust intent (capsules vs frame, rules)",
+      "planNo": "E",
+      "step": 16,
+      "implemented": true,
+      "selected": true,
+      "status": "done",
+      "started": "2026-11-18T13:10:19.482Z",
+      "finished": "2026-11-18T13:10:20.298Z",
+      "wall_s": 0.8097814,
+      "inputsHash": "3acc475d2c36d27f",
+      "codeHash": "350f4b651f4ba607",
+      "codeFiles": 1,
+      "cacheKey": "3c03df0e19f8f2ac",
+      "cacheHit": false,
+      "cachedFrom": "",
+      "outputsPath": "runs/_cache/intakeExhaust/3c03df0e19f8f2ac.mat",
+      "gate": {
+        "pass": true,
+        "message": "tightest frame margin +5.3 mm (EXH R2 muffler 125x300 to PM_R-PT_R); intake inside the surface envelope: 1; lowest intake part Z 523 mm",
+        "metrics": {
+          "minMargin_mm": 5.3081795540951227,
+          "envelopeOk": true,
+          "lowestIntakeZ_mm": 523.45910950882353
+        }
+      },
+      "summary": {
+        "specId": "MR003A",
+        "nItems": 22,
+        "minMargin_mm": 5.3081795540951227,
+        "plenumGross_L": 7.8823220122054449,
+        "crossCheckMaxDiff_mm": 0
+      },
+      "warnings": [],
+      "error": {
+        "identifier": "",
+        "message": ""
+      },
+      "progress": {
+        "fraction": 1,
+        "message": "done",
+        "time": "2026-11-18T13:10:20.220Z"
+      }
+    }
+  ],
+  "warnings": [],
+  "error": {
+    "identifier": "",
+    "message": "",
+    "stage": "",
+    "report": ""
+  }
+}

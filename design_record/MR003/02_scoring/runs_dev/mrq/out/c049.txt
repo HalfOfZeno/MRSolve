@@ -1,0 +1,32 @@
+\runs\_dev\mex\mrq\done\t009.m: 75 lines, 7522 chars; tabCheck( 2, tab_design 1, tabs.csv 0, r61 5, car5 2, load( 4
+     TD = 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\cadpack\tabs'; addpath(TD);
+     S1 = load('runs\_dev\frame2\r6p1_final.mat'); r61 = S1.r61; S2 = load('runs\_dev\frame2\r6_inputs.mat'); car5 = S2.car5;
+     load(fullfile(TD, 'tab_loads.mat'), 'TL'); load(fullfile(TD, 'tab_geom.mat'), 'AX', 'HP');
+     Ms = r61.Ms; Mx = Ms; Mx.members = Mx.members(~ismember(Mx.members.cls, {'plate', 'engine'}), :); FR = bfeBuild(Mx);
+\runs\_dev\mex\mrq\done\t010.m: 111 lines, 12973 chars; tabCheck( 5, tab_design 1, tabs.csv 2, r61 9, car5 3, load( 4
+     TD = 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\cadpack\tabs'; addpath(TD);
+     S1 = load('runs\_dev\frame2\r6p1_final.mat'); r61 = S1.r61; S2 = load('runs\_dev\frame2\r6_inputs.mat'); car5 = S2.car5;
+     load(fullfile(TD, 'tab_loads.mat'), 'TL'); load(fullfile(TD, 'tab_geom.mat'), 'AX', 'HP');
+     Ms = r61.Ms; Mx = Ms; Mx.members = Mx.members(~ismember(Mx.members.cls, {'plate', 'engine'}), :); FR = bfeBuild(Mx);
+\runs\_dev\mex\mrq\done\t011.m: 42 lines, 6022 chars; tabCheck( 0, tab_design 1, tabs.csv 3, r61 0, car5 0, load( 1
+     TD = 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\cadpack\tabs'; load(fullfile(TD, 'tab_design.mat'), 'R', 'RACK');
+     foot = struct('FLFAI', 'PL', 'FLRAI', 'F7', 'FUFAI', 'PU', 'FURAI', 'F8', 'RLFAI', 'CL', 'RLRAI', 'PB', 'RUFAI', 'CU', 'RURAI', 'PM', 'RTLI', 'PB', 'TRI', 'RK', 'FBCP', 'PU', 'RBCP', 'PM', 'FDCP', 'B ...
+     N = struct();
+     N.FLFAI = 'tabs saddle the lower rail at node PL (transverse foot over the full tube width); bolt centre 15.0 mm from the rail surface = BELOW the 17.1 window (18.2 from the PL-PU post whose 0.889 wa ...
+\runs\_dev\mex\mrq\done\t012.m: 12 lines, 1381 chars; tabCheck( 0, tab_design 0, tabs.csv 2, r61 0, car5 0, load( 0
+     TD = 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\cadpack\tabs'; f = fullfile(TD, 'tabs.md'); s = fileread(f);
+     a1 = 'Up to 47 % of the load is along the bolt (FLFAI 6.8 kN design, 4.5 kN raw).'; assert(contains(s, a1));
+     s = strrep(s, a1, 'In the governing case 25 % (RLFAI) to 71 % (RURAI) of the load is along the bolt; the largest is FLFAI with 6.8 kN design (4.5 kN raw).');
+     a2 = 'A full-width transverse foot is about 3.6 times stronger on the wall than a short longitudinal one'; assert(contains(s, a2));
+\runs\_dev\mex\mrq\done\t013.m: 7 lines, 762 chars; tabCheck( 0, tab_design 0, tabs.csv 2, r61 0, car5 0, load( 0
+     TD = 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\cadpack\tabs'; s = fileread(fullfile(TD, 'tabs.md'));
+     fprintf('md edits present: %d %d %d; md %d chars\n', contains(s, '71 % (RURAI)'), contains(s, 'roughly 3 to 4 times'), contains(s, 'STEP-derived outline'), strlength(s));
+     T = readtable(fullfile(TD, 'tabs.csv'), 'TextType', 'string', 'Delimiter', ','); disp(size(T));
+     disp(T(:, {'pickup', 'side', 'foot_node', 'tab_t_mm', 'F_design_N', 'u_host', 'ax', 'ay', 'az', 'x', 'y', 'z', 'status'}));
+\runs\_dev\cadpack\tabs\tabCheck.m: 46 lines, 3706 chars; tabCheck( 2, tab_design 0, tabs.csv 0, r61 0, car5 0, load( 0
+     function U = tabCheck(P, g)
+     %TABCHECK Strength checks of ONE pickup tab (one plate of a double-shear pair, or one rocker ear), 19 Nov 2026, MR003 r6.1.
+     %   U = tabCheck(P, g)
+     %   P  nCases x 3 force on THIS tab (N, car frame, already factored: design load)
+
+[mrq c049: 1.9 s, finished 19-Nov-2026 13:53:01]

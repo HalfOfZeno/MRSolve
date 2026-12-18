@@ -1,0 +1,11 @@
+component,CdA_m2,z_m,Cd,A_m2,basis
+"wheels front (2)",0.14499652,0.2615,0.58,0.249994,"rotating wheel Cd 0.58 x D x W (523 x 239 mm) x shielding 1.00"
+"wheels rear (2)",0.123247042,0.2615,0.58,0.249994,"rotating wheel Cd 0.58 x D x W x shielding 0.85 (behind the sidepods)"
+"body (nose, hatch, cockpit surround)",0.1308,0.391,0.4,0.327,"Cd 0.40 on the CAD frontal area 0.327 m^2 (open cockpit, blunt engine-bay base)"
+"sidepod L",0.01054,0.22,0.2,0.0527,"Cd 0.20 on frontal 0.122 less inlet 0.069 m^2"
+"sidepod R",0.01134,0.22,0.2,0.0567,"Cd 0.20 on frontal 0.126 less inlet 0.069 m^2"
+"driver helmet",0.027,0.916,0.45,0.06,"sphere-like Cd 0.45 on 0.060 m^2 above the cockpit rim"
+"main hoop + braces above the body",0.0636,1,1.2,0.053,"cylinders Cd 1.20 on 0.053 m^2 projected"
+"suspension links (exposed)",0.0896316950307297,0.267399340738841,1.2,0.0746930791922747,"13 links per side from car.geometry hardpoints, d 19.1 / 15.9 / 19.1 / 30.0 mm (arms / tie / pushrod / shaft), exposed |y| 326-506 (F) 300-486 (R) mm, Cd90 x sin^3"
+"engine bay / rear protrusions",0.03,0.55,1,0.03,"lumped CdA (ASSUMPTION)"
+"interference / excrescence",0.0315577628515365,0.40386504712439,0.05,0.63115525703073,"5 % of the components (Hoerner)"

@@ -1,0 +1,19 @@
+RR5d (FRONT face): rows {"saddle":10,"Lmax":45,"centre":18,"travelMin":51.2,"forks":false} | rear-face plate BP-PM t 4.0 offset 17.88, rear normal [0.9835 -0.06394 -0.1691], 14 pseudo-lines per side
+
+start 1 RR5 (v1 plate) best: worst row 17.37, 21 violated | MR 1.017
+SEED 1: worst row 6.101, 24 violated | MR -0.830 prog 1.118 travel 60.0 | trans 63.2 | oop rod 14.1 damper 9.0 | ears [11.79 51.1] on PB-PM / BRIDGE BP-PM b+70 (assign 2) | arms axial [18.55 5.289] | pivot load ratio 2.18
+  points: p1 [1739.49 284.195 357.366] p2 [1755.33 300.936 347.7] | axis [0.6339 0.6697 -0.3867] | RP [1759.43 284.36 310.052] RD [1800.65 232.6 322.282] | eye [1696.91 210.313 176.814] | rod outer [1549.84 526.641 192.174]
+     ear host B: lever to its host (tube / plate) <= Lmax       +6.101
+     rocker planar                                              +6.056
+     host window pivot (rule B)                                 +6.056
+     clevis spacing pivot                                       +6.056
+     (e) pickup clevis to the rocker axle >= 28                 +6.056
+     (a) axle to tube PB-PM                                     +6.056
+     (a) axle to tube DHb-PM_ (mirror image)                    +6.056
+     pushrod rod-end misalignment                               +6.056
+     host window damper eye                                     +6.055
+     tube clearance (old rule, real tubes)                      +6.055
+     (c) pushrod to tube BRIDGE BP-PM b+70                      +6.055
+     (c) rocker body to tube DHb-PM_ (mirror image)             +6.006
+     (c) damper body to tube PB-DLa                             +5.214
+     bearing span >= 30                                         +5.004

@@ -1,0 +1,29 @@
+car (d) [569.632 591.922 402.887] | wheel rate F 35.5 R 41.0 N/mm | RH1: front x1.5, rear x1.0, packers F 25 / R 25 mm (x5), raise F 10 R 0 | tyre 135 N/mm
+
+DYNAMIC CLEARANCE MODEL (rigid chassis, linear in X between the axles; X = 0 front axle, L = 1550): z_dyn(X) = z_static_ref(X) + raise(X) - drop(X)
+  raise(X) = 10 + (0 - 10) X / L; drop(X) = max over the 4 ggv lap-sim peak cases and both sides of [d_front + (d_rear - d_front) X / L]
+  X   -930: raise +16.0, drop 56.6 mm (case Max braking (lap sim peak): FL 34.2 FR 34.2 RL -3.3 RR -3.3)
+  X   -839: raise +15.4, drop 54.4 mm (case Max braking (lap sim peak): FL 34.2 FR 34.2 RL -3.3 RR -3.3)
+  X   -600: raise +13.9, drop 48.7 mm (case Max braking (lap sim peak): FL 34.2 FR 34.2 RL -3.3 RR -3.3)
+  X   -300: raise +11.9, drop 41.4 mm (case Max braking (lap sim peak): FL 34.2 FR 34.2 RL -3.3 RR -3.3)
+  X   -102: raise +10.7, drop 38.6 mm (case Combined braking + lateral (friction ellipse, 45 deg): FL 14.8 FR 37.5 RL -11.6 RR 20.2)
+  X      0: raise +10.0, drop 37.5 mm (case Combined braking + lateral (friction ellipse, 45 deg): FL 14.8 FR 37.5 RL -11.6 RR 20.2)
+  X    400: raise +7.4, drop 33.0 mm (case Combined braking + lateral (friction ellipse, 45 deg): FL 14.8 FR 37.5 RL -11.6 RR 20.2)
+  X   1400: raise +1.0, drop 36.8 mm (case Max lateral (lap sim peak, left turn): FL -5.6 FR 31.4 RL 0.1 RR 37.4)
+  X   1500: raise +0.3, drop 37.2 mm (case Max lateral (lap sim peak, left turn): FL -5.6 FR 31.4 RL 0.1 RR 37.4)
+  RH1 4-corner packers: dynamic min floor front 6.3 | skid blocks [A X] 6.4 | floor rear fences 8.2 | frame DLa-DLb 15.9 | sump plate 35.5 mm
+
+variant | h (map ref) | true static FW low | T 2.1.4 (>= 75) | FW dynamic min | static ClA/CdA/CoP (35/45) | capped uncapped FSG | vs car (d) | times
+RH1, FW h 50 | 50 | 65.4 | false | 11.0 | [7.3581 1.8863 0.3696] | [572.344 597.725 407.484] | [2.712 5.802 4.597] | [3.856 4.792 69.388 67.089]
+RH1, FW h 65 | 65 | 80.4 | true | 26.0 | [7.3032 1.8857 0.3612] | [571.069 594.342 404.828] | [1.437 2.42 1.941] | [3.852 4.799 69.511 67.213]
+RH1, FW h 80 | 80 | 95.4 | true | 41.0 | [7.1911 1.8518 0.3452] | [569.596 591.388 402.552] | [-0.035 -0.534 -0.335] | [3.847 4.808 69.612 67.312]
+RH1, FW h 85 | 85 | 100.4 | true | 46.0 | [7.1462 1.8359 0.3387] | [568.755 589.996 401.475] | [-0.877 -1.927 -1.412] | [3.845 4.811 69.654 67.365]
+RH1, FW h 80, FW ClA x1.304 (CoP 0.42): FW part ClA 0.997 -> 1.301 | static ClA 7.7943 CdA 2.1957 CoP 0.4200 | [572.384 601.314 410.309] | vs car (d) [2.752 9.392 7.422] | times [3.874 4.775 69.236 66.971]
+RH1, FW h 80, FW ClA x1.443 (CoP 0.45): FW part ClA 0.997 -> 1.439 | static ClA 8.0687 CdA 2.3786 CoP 0.4500 | [571.933 603.984 412.393] | vs car (d) [2.302 12.062 9.506] | times [3.889 4.762 69.129 66.886]
+RH1, FW h 65, FW ClA x1.228 (CoP 0.42): FW part ClA 0.997 -> 1.224 | static ClA 7.7806 CdA 2.1509 CoP 0.4200 | [572.493 601.991 410.806] | vs car (d) [2.861 10.069 7.919] | times [3.874 4.773 69.218 66.953]
+RH1, FW h 65, FW ClA x1.357 (CoP 0.45): FW part ClA 0.997 -> 1.353 | static ClA 8.0515 CdA 2.3225 CoP 0.4500 | [571.987 605.271 413.379] | vs car (d) [2.355 13.349 10.492] | times [3.888 4.76 69.089 66.843]
+FW part ClA rows (P3.fw.ClA, per th): [0.9713 0.9833 0.9911 1.012 1.027] | static FW-only contribution not separated here
+
+car (d1) = (d) + RH1 + FW h 80 saved: [569.596 591.388 402.552]
+
+[mrq e120: 285.1 s, finished 21-Nov-2026 22:00:03]

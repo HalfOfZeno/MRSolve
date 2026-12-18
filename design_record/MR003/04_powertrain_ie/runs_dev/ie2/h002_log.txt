@@ -1,0 +1,5 @@
+mass row: Engine + gearbox (CBR600RR, dry) 58.00 kg at [1316.25 0 267.594]
+mass row: Fuel + tank (full)             8.00 kg at [1468.48 0 150.156]
+mass row: Exhaust                        4.00 kg at [1468.02 0 200.195]
+BASE MR003A r6.2: uncapped 604.686 capped 574.957; events Acceleration/Skidpad/Autocross/Endurance = [75.919 97.66 104.44 326.66] (uncapped); times [3.814 4.783 69.149 66.953]; bars [700 125]; stretch capped 412.627 (342 s)
+full-throttle time per lap: AX 6.31 of 67.80 s, END 7.27 of 65.89 s; mean rpm at full throttle AX 11434 END 11682; launch rpm NaN; fields of a trace: s,V,rpm,gear,ax,long_g,lat_g,dt,t,lap_time,length,t_timing_start,timing_start_s,top_speed,throttle,brake,Fz_FL,Fz_FR,Fz_RL,Fz_RR,Fz_front,Fz_rear

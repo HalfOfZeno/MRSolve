@@ -1,0 +1,102 @@
+member,tube,L_mm,end_util,U_STATIC,status,hot_ends,U_BUCKLING,Nmax_N,Mmax_Nm,static_case,buckling_case,r62_U_STATIC,r62_U_BUCKLING,r62_status
+F1-F7,H,119,0.8883,0.4277,ok,0,0.0000,1628,196.0,Brake+lat (right turn),Bump - FR,0.4483,0.0000,ok
+F1_-F7_,H,119,0.8948,0.4299,ok,0,0.0000,1628,197.6,Brake+lat,Bump - FL,0.4510,0.0000,ok
+F7-F8,H,184,1.0302,0.3771,gusset,1,0.0001,1583,221.1,Brake+lat (right turn),Max lateral,0.4472,0.0001,gusset
+F7_-F8_,H,184,1.0380,0.3825,gusset,1,0.0001,1597,222.5,Brake+lat,Max lateral,0.4561,0.0001,gusset
+F8-FB,H,292,0.5539,0.3946,ok,0,0.0019,609,119.0,Brake+lat (right turn),Bump - FR,0.4049,0.0012,ok
+F8_-FB_,H,292,0.5632,0.4028,ok,0,0.0019,590,120.8,Brake+lat,Bump - FL,0.4135,0.0012,ok
+FB-FT,H,97,0.5687,0.3905,ok,0,0.0000,430,152.5,Brake+lat,Bump - FR,0.3614,0.0000,ok
+FB_-FT_,H,97,0.5712,0.3932,ok,0,0.0000,429,151.0,Brake+lat,Bump - FL,0.3648,0.0000,ok
+FT-FT_,H,89,0.2492,0.2095,ok,0,0.0000,454,55.6,Brake+lat,Bump - FR,0.1743,0.0000,ok
+M1-ME,H,217,0.3965,0.1771,ok,0,0.0026,1454,93.6,Max lateral,Brake+lat (right turn),0.2055,0.0027,ok
+M1_-ME_,H,217,0.4185,0.1739,ok,0,0.0026,1470,107.3,Max lateral,Brake+lat,0.2179,0.0027,ok
+ME-M8,H,86,0.4033,0.2864,ok,0,0.0003,964,108.6,Max lateral,Max braking,0.3342,0.0003,ok
+ME_-M8_,H,86,0.4423,0.2726,ok,0,0.0003,987,123.8,Max lateral,Max braking,0.3191,0.0003,ok
+M8-M3,H,279,0.4292,0.2710,ok,0,0.0016,553,99.7,Max braking,Bump - FL,0.2889,0.0017,ok
+M8_-M3_,H,279,0.4310,0.2788,ok,0,0.0017,599,99.0,Max traction,Bump - FR,0.2928,0.0019,ok
+M3-HR,H,259,0.1625,0.1188,ok,0,0.0006,254,38.0,Max braking,Bump - FL,,,new
+M3_-HR_,H,259,0.1646,0.1222,ok,0,0.0007,273,38.5,Max braking,Bump - FR,,,new
+HR-MB,H,271,0.1097,0.0713,ok,0,0.0006,227,25.3,Max braking,Bump - FL,,,new
+HR_-MB_,H,271,0.1029,0.0713,ok,0,0.0007,242,24.9,Max braking,Bump - FR,,,new
+MB-MT,H,130,0.0965,0.0853,ok,0,0.0001,121,27.2,Bump - RL,Bump - RL,0.1070,0.0001,ok
+MB_-MT_,H,130,0.0992,0.0882,ok,0,0.0001,126,28.0,Bump - RR,Bump - RR,0.1113,0.0001,ok
+MT-MT_,H,300,0.0768,0.0449,ok,0,0.0001,27,22.2,Bump - RR,Max braking,0.0539,0.0001,ok
+M3-M3_,H,608,0.2648,0.1985,ok,0,0.0076,559,64.5,Max lateral,Max braking,0.2111,0.0079,ok
+BB-BT,B,318,0.2053,0.1188,ok,0,0.0001,512,34.0,Brake+lat (right turn),Bump - RL,0.1253,0.0002,ok
+BB_-BT_,B,318,0.2060,0.1191,ok,0,0.0001,510,34.2,Brake+lat,Bump - RR,0.1263,0.0002,ok
+BB-BB_,B,368,0.2850,0.2009,ok,0,0.0000,291,49.1,Brake+lat,Max lateral,0.2007,0.0000,ok
+BT-BT_,B,368,0.5010,0.3487,ok,0,0.0000,3131,96.8,Brake+lat (right turn),Max lateral,0.3712,0.0000,ok
+BT-FB,B,736,0.4942,0.4035,ok,0,0.0288,1228,101.4,Max lateral,Bump - FL,0.4042,0.0159,ok
+BT_-FB_,B,736,0.4969,0.4035,ok,0,0.0301,1191,100.2,Max lateral,Bump - FR,0.4139,0.0166,ok
+F8-M8,B,1079,0.5056,0.4444,ok,0,0.1010,1860,81.0,Brake+lat,Max braking,0.6009,0.1044,ok
+F8_-M8_,B,1079,0.5337,0.4643,ok,0,0.1007,1853,84.4,Brake+lat,Bump - FR,0.6202,0.1100,ok
+F1-FL1,B,659,1.0091,0.8426,gusset,1,0.0829,4094,149.3,Brake+lat (right turn),Brake+lat (right turn),0.8754,0.1910,ok
+F1_-FL1_,B,659,1.0370,0.8646,gusset,1,0.0824,4069,154.4,Brake+lat,Brake+lat,0.9019,0.1878,gusset
+FL1-FL2,B,161,0.4146,0.3390,ok,0,0.0275,3343,63.0,Brake+lat (right turn),Brake+lat (right turn),0.3496,0.1748,ok
+FL1_-FL2_,B,161,0.4391,0.3369,ok,0,0.0270,3282,70.1,Brake+lat,Brake+lat,0.3513,0.1713,ok
+FL2-M1,B,259,0.3723,0.2625,ok,0,0.0260,3158,78.9,Bump - RL,Brake+lat (right turn),0.4014,0.1625,ok
+FL2_-M1_,B,259,0.3981,0.2806,ok,0,0.0255,3092,84.8,Bump - RR,Brake+lat,0.4248,0.1587,ok
+F8-M1,B,1121,0.4561,0.4226,ok,0,0.1139,4105,59.4,Max lateral,Bump - FR,0.5135,0.1139,ok
+F8_-M1_,B,1121,0.4642,0.4296,ok,0,0.0995,4065,61.4,Max lateral,Bump - FL,0.5318,0.0995,ok
+BB-PL,C,364,0.8101,0.5217,ok,0,0.0051,412,88.5,Brake+lat (right turn),Brake+lat,0.5295,0.0051,ok
+BB_-PL_,C,364,0.8174,0.5262,ok,0,0.0051,408,89.3,Brake+lat,Brake+lat (right turn),0.5364,0.0050,ok
+PL-F1,C,361,0.8506,0.7180,ok,0,0.1111,9082,46.0,Brake+lat (right turn),Max braking,0.7150,0.1113,ok
+PL_-F1_,C,361,0.8639,0.7260,ok,0,0.1108,9062,47.1,Brake+lat,Max braking,0.7238,0.1106,ok
+BT-F8,C,720,0.2987,0.2952,ok,0,0.0896,4045,20.7,Brake+lat (right turn),Bump - FR,0.3728,0.0774,ok
+BT_-F8_,C,720,0.3136,0.3076,ok,0,0.0823,4037,20.2,Brake+lat,Bump - FL,0.3913,0.0705,ok
+BT-PL,C,481,0.3535,0.2598,ok,0,0.0430,1978,33.3,Brake+lat (right turn),Max lateral,0.2632,0.0417,ok
+BT_-PL_,C,481,0.3540,0.2600,ok,0,0.0419,1928,33.4,Brake+lat,Max lateral,0.2636,0.0406,ok
+PL-F8,C,406,0.6071,0.5449,ok,0,0.0390,2524,52.4,Brake+lat (right turn),Brake+lat (right turn),0.5764,0.0421,ok
+PL_-F8_,C,406,0.6018,0.5449,ok,0,0.0393,2540,51.7,Brake+lat,Brake+lat,0.5823,0.0424,ok
+PL-PU,N,152,2.7624,0.3997,gusset,2,0.0057,1132,121.9,Brake+lat (right turn),Max braking,0.4002,0.0057,gusset
+PL_-PU_,N,152,2.7685,0.3990,gusset,2,0.0057,1123,122.2,Brake+lat,Max braking,0.4010,0.0057,gusset
+PU-RK,N,64,0.2125,0.1371,ok,0,0.0000,13,10.4,Bump - FL,Max lateral,0.1490,0.0000,ok
+PU_-RK_,N,64,0.2131,0.1370,ok,0,0.0000,13,10.5,Bump - FR,Max lateral,0.1494,0.0000,ok
+PL-F7,N,349,0.3573,0.2680,ok,0,0.0094,782,15.9,Brake+lat,Bump - FL,0.2841,0.0076,ok
+PL_-F7_,N,349,0.3474,0.2685,ok,0,0.0095,790,15.4,Brake+lat (right turn),Bump - FR,0.2838,0.0076,ok
+MB-CT,B,333,0.1627,0.1051,ok,0,0.0016,302,29.8,Max braking,Bump - RL,0.1120,0.0014,ok
+MB_-CT_,B,333,0.1663,0.1096,ok,0,0.0016,301,30.7,Max braking,Bump - RR,0.1174,0.0014,ok
+CT-M8,C,546,0.1596,0.1418,ok,0,0.0141,503,16.2,Brake+lat,Max braking,0.1751,0.0145,ok
+CT_-M8_,C,546,0.1453,0.1290,ok,0,0.0135,483,14.7,Brake+lat (right turn),Max braking,0.1613,0.0140,ok
+M8-CU,C,190,0.8160,0.4490,ok,0,0.0033,980,88.4,Max traction,Bump - FL,0.5150,0.0038,ok
+M8_-CU_,C,190,0.8512,0.4047,ok,0,0.0036,1065,90.7,Max traction,Bump - FR,0.4672,0.0041,ok
+M1-CL,C,231,1.0219,0.5438,gusset,1,0.0119,2381,99.2,Max traction,Max traction,0.5326,0.0119,gusset
+M1_-CL_,C,231,1.0038,0.5406,gusset,1,0.0098,1951,101.1,Max traction,Max traction,0.5346,0.0098,ok
+CL-CU,C,124,1.1013,0.4423,gusset,1,0.0034,2386,139.6,Max lateral,Bump - RL,0.4441,0.0035,gusset
+CL_-CU_,C,124,1.0939,0.4580,gusset,1,0.0038,2634,141.1,Max lateral,Bump - RR,0.4591,0.0038,gusset
+M1-CU,C,291,0.4446,0.2936,ok,0,0.0016,1953,43.1,Max traction,Max braking,0.2781,0.0016,ok
+M1_-CU_,C,291,0.4444,0.2899,ok,0,0.0033,2323,45.2,Max traction,Bump - RL,0.2765,0.0037,ok
+CT-CU,C,589,0.2709,0.2426,ok,0,0.0210,646,26.4,Max braking,Curb - RL,0.2589,0.0207,ok
+CT_-CU_,C,589,0.2714,0.2399,ok,0,0.0216,664,26.9,Max braking,Curb - RR,0.2576,0.0211,ok
+CU-PM,C,337,0.8564,0.5617,ok,0,0.0000,3224,89.9,Max lateral,Max lateral,0.5679,0.0000,ok
+CU_-PM_,C,337,0.8772,0.5821,ok,0,0.0045,3534,92.8,Max lateral,Curb - RL,0.5871,0.0046,ok
+CL-PB,C,277,1.2916,0.6433,gusset,2,0.0179,2490,174.1,Curb - RL,Bump - RL,0.6542,0.0183,gusset
+CL_-PB_,C,277,1.3010,0.6779,gusset,2,0.0199,2768,174.3,Curb - RR,Bump - RR,0.6862,0.0203,gusset
+PB-PM,B,192,1.2803,0.7059,gusset,1,0.0000,3903,201.0,Max lateral,Max lateral,0.7072,0.0000,gusset
+PB_-PM_,B,192,1.2134,0.6906,gusset,1,0.0000,3869,189.6,Max lateral,Max lateral,0.6931,0.0000,gusset
+PM-PT,B,374,0.7834,0.6067,ok,0,0.0023,345,137.1,Max braking,Max lateral,0.6069,0.0023,ok
+PM_-PT_,B,374,0.7851,0.6080,ok,0,0.0023,346,137.4,Max braking,Max lateral,0.6082,0.0023,ok
+PB-DLa,B,215,0.9100,0.4602,ok,0,0.0000,3088,188.6,Bump - RL,Max lateral,0.4591,0.0000,ok
+DLa-DLb,C,180,0.7283,0.3608,ok,0,0.0000,2547,92.1,Bump - RR,Max lateral,0.3581,0.0000,ok
+DLb-PB_,C,171,1.3914,0.5050,gusset,1,0.0001,2865,184.6,Bump - RR,Brake+lat,0.5083,0.0000,gusset
+PM-DHa,C,204,0.9630,0.5056,ok,0,0.0108,2761,122.8,Bump - RL,Bump - RL,0.5089,0.0108,ok
+DHa-DHb,C,180,0.7624,0.3163,ok,0,0.0064,2100,97.9,Bump - RL,Bump - RL,0.3194,0.0064,ok
+DHb-PM_,C,157,1.1402,0.4512,gusset,1,0.0059,2554,150.0,Bump - RR,Curb - RR,0.4557,0.0058,gusset
+DLa-DHa,B,352,0.5542,0.3285,ok,0,0.0086,2437,117.8,Bump - RL,Bump - RL,0.3289,0.0088,ok
+DLb-DHb,B,352,0.5876,0.3534,ok,0,0.0105,1813,123.1,Bump - RR,Bump - RR,0.3546,0.0107,ok
+BT-BX,N,272,1.1414,0.7665,gusset,1,0.1017,4453,33.4,Brake+lat,Max braking,0.7918,0.1017,gusset
+BT_-BX,N,272,1.1486,0.7707,gusset,1,0.1019,4459,33.7,Brake+lat (right turn),Max braking,0.7971,0.1019,gusset
+BX-PU_,B,289,1.0119,0.6083,gusset,1,0.0133,3425,168.8,Brake+lat,Max braking,0.6083,0.0133,gusset
+BX-PU,B,289,1.0111,0.6084,gusset,1,0.0134,3437,168.6,Brake+lat (right turn),Max braking,0.6083,0.0134,gusset
+PL-PX,C,267,1.1472,0.8484,gusset,1,0.0000,9972,69.1,Max braking,Max lateral,0.8473,0.0000,gusset
+PL_-PX,C,267,1.1372,0.8426,gusset,1,0.0000,9930,68.3,Max braking,Max lateral,0.8398,0.0000,gusset
+PX-F1_,C,265,0.7977,0.6833,ok,0,0.0000,9492,49.1,Brake+lat,Max lateral,0.6897,0.0000,ok
+PX-F1,C,265,0.8024,0.6911,ok,0,0.0000,9431,47.0,Brake+lat,Max lateral,0.6971,0.0000,ok
+F1-F1_,N,389,0.8168,0.6709,ok,0,0.2474,5275,19.0,Brake+lat,Max braking,0.6924,0.2450,ok
+F7-HX,N,204,0.6372,0.5044,ok,0,0.0370,2885,18.7,Brake+lat,Max braking,0.6043,0.0369,ok
+F7_-HX,N,204,0.6211,0.4937,ok,0,0.0364,2841,18.1,Brake+lat (right turn),Max braking,0.5883,0.0359,ok
+HX-F1_,N,204,0.6670,0.4745,ok,0,0.0386,3010,19.9,Brake+lat,Max braking,0.4806,0.0385,ok
+HX-F1,N,204,0.6512,0.4798,ok,0,0.0381,2971,19.3,Brake+lat (right turn),Max braking,0.4663,0.0375,ok
+RK-RK_,N,391,0.1552,0.1449,ok,0,0.0090,189,8.0,Brake+lat,Bump - FR,0.1453,0.0089,ok
+FL1-FL1_,B,523,0.8335,0.5943,ok,0,0.0016,128,148.0,Brake+lat,Curb - RL,,,new
+HR-HR_,C,482,0.1573,0.1065,ok,0,0.0016,73,20.7,Max lateral,Max traction,,,new

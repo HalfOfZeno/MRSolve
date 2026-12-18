@@ -1,0 +1,6 @@
+R0 reproduction (new builder, placeholders)                cap 575.000 unc 605.7937 FSG 413.5713 | dU +0.000 | static ClA 5.968 CdA 1.724 CoP 0.4528 | mass 310.58 | times [3.824 4.779 69.095 66.895] bars [700 125] (49 s)
+S1a body + cooling 25 kW (2 x 330x350x32, in 0.6, ex 0.45) cap 572.977 unc 599.5485 FSG 408.9256 | dU -6.245 | static ClA 5.968 CdA 1.933 CoP 0.4528 | mass 313.02 | times [3.848 4.786 69.244 67.088] bars [700 125] (67 s)
+S1b cooling 25 kW, inlet 0.35                              cap 572.884 unc 599.4154 FSG 408.8304 | dU -6.378 | static ClA 5.968 CdA 1.945 CoP 0.4528 | mass 313.02 | times [3.849 4.786 69.246 67.091] bars [700 125] (42 s)
+S1c cooling 25 kW, exit 0.60                               cap 572.869 unc 599.3933 FSG 408.8143 | dU -6.400 | static ClA 5.968 CdA 1.947 CoP 0.4528 | mass 313.02 | times [3.849 4.786 69.247 67.092] bars [700 125] (48 s)
+S1d cooling 20 kW (2 x 330x250)                            cap 574.011 unc 602.3043 FSG 411.0327 | dU -3.489 | static ClA 5.968 CdA 1.938 CoP 0.4528 | mass 311.29 | times [3.844 4.782 69.167 66.991] bars [700 125] (61 s)
+S1e cooling only, body placeholder                         cap 574.243 unc 601.3773 FSG 410.2266 | dU -4.416 | static ClA 5.968 CdA 1.770 CoP 0.4528 | mass 313.02 | times [3.834 4.785 69.213 67.043] bars [700 125] (48 s)

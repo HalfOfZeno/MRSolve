@@ -1,0 +1,19 @@
+revG vs r62.I.ie item  8: "INT 20.0 mm throat + nozzle (runner 230)" [7 3] r 32 clr 15 deliver | "INT 20.0 mm throat + nozzle (runner 230)" [7 3] r 32 clr 15 reserve | dmax 0.000
+revG vs r62.I.ie item  9: "INT throttle body 48 + linkage (runner 230)" [8 3] r 45 clr 15 deliver | "INT throttle body 48 + linkage (runner 230)" [8 3] r 45 clr 15 reserve | dmax 0.000
+revG vs r62.I.ie item 10: "INT duct spigot to remote filter (runner 230)" [5 3] r 40 clr 15 deliver | "INT duct spigot to remote filter (runner 230)" [5 3] r 40 clr 15 reserve | dmax 0.000
+revG vs r62.I.ie item 17: "EXH R2 muffler 125x300" [31 3] r 63 clr 15 deliver | "EXH R2 muffler 125x300" [31 3] r 63 clr 15 deliver | dmax 30.000
+revG vs r62.I.ie item 18: "EXH R2 outlet" [7 3] r 26 clr 15 deliver | "EXH R2 outlet" [2 3] r 26 clr 15 deliver | dmax NaN
+revG vs r62.I.ie item 19: "INT plenum hull (6.0 L net; runners 200-230)" [9385 3] r 0 clr 15 deliver | "INT plenum hull (6.0 L net; runners 200-230)" [9385 3] r 0 clr 15 deliver | dmax 39.243
+revG vs r62.I.ie item 21: "EXH R2a tail (M1-M8-CU bay)" [64 3] r 26 clr 15 deliver | "EXH R2a tail (M1-M8-CU bay)" [65 3] r 26 clr 15 deliver | dmax NaN
+r6_inputs vs r62.I.ie item 21: "EXH R2a tail (M1-M8-CU bay)" [64 3] r 26 clr 15 deliver | "EXH R2a tail (M1-M8-CU bay)" [65 3] r 26 clr 15 deliver | dmax NaN
+r62 plenum [9385 3]: min [1349.2 -153 590.1] max [1586.1 177 827] | PG [9385 3]: min [1349.2 -178 590.1] max [1546.8 202 799.3]
+revG.mat plenum: min [1349.2 -178 590.1] max [1546.8 202 799.3]
+S.bh differs
+S.mhX differs
+mh.topSurf r62 [1218.09 1322.5] | r6_inputs [1218.09 1322.5] ; post x zTop r62 1720 722.9 | r6_inputs 1720 722.9
+    layout: 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_cache\layoutMass\e8e790e6a9b4bdf1.mat'
+      rear: 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_cache\corners\686cd4484665301e.mat'
+     front: 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_cache\corners\ebc3ead3230ff69f.mat'
+19-Nov-2026 13:51:08
+
+[mrq v008: 0.3 s, finished 20-Nov-2026 02:11:07]

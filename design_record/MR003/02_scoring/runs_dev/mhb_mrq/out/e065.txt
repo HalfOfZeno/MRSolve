@@ -1,0 +1,9 @@
+pr_setup: 26 tubes (incl. 4 FUFAI plate pseudo-tubes), 40 keep-out clouds, 2 boxes; keepOutClearance 17; footwell rows 41
+st_setup: TRI [-125.9712 144.75 308.0666] TRO [-112.9153 548.7564 337.8929] | rackTravel 67.68 mm | track 1250.0 wheelbase 1550.0 | hairpin outer >= 21.77 deg | 22 tubes, 41 keep-outs
+ERROR Invalid data type. Argument must be numeric, char, or logical.
+  st_solve line 17
+  run line 100
+  mrq_server line 32
+  run line 100
+
+[mrq e065: 21.1 s, finished 21-Nov-2026 11:37:34]

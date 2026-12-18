@@ -1,0 +1,15 @@
+28-Sep-2026 13:24:04  .\archive\sprints_2026-11\tests\dev\out\kin_dashboard.png  127351  false
+15-Nov-2026 18:33:36  .\docs\refactor\dashboard_AUDIT.md  37441  false
+15-Nov-2026 18:33:36  .\docs\refactor\dashboard_DESIGN.md  40620  false
+14-Oct-2026 08:20:07  .\viz\app\vizKinematicsDashboard.m  5212  false
+4 matches
+67f1362 2026-11-17 Corner lock rows follow the steering arm (front steer)
+22e81c7 2026-11-17 STATUS: 17 Nov update (refactor order confirmed, MR003 naming, chats unified)
+1adaa0b 2026-11-17 Aero map interface live, rev C capsules by default, harness bar follows the stations
+b524724 2026-11-17 Rack tie-rod angle row, corner-only re-solves, upright radius floor
+caf8b99 2026-11-17 MR003 freeze tooling: strength screen, pickups-first frame r2, CAD skeleton export, corner envelopes, aero map family
+
+
+idle 18-Nov-2026 13:26:54 pid 14296 done 3
+
+[mrq c006: 4.4 s, finished 18-Nov-2026 13:26:56]

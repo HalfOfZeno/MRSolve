@@ -1,0 +1,222 @@
+Rc: struct [1 1]
+  Columns 1 through 11
+
+    {'plateAeq'}    {'K'}    {'massTube'}    {'massPlate'}    {'mass'}    {'zeroModes'}    {'warn'}    {'split'}    {'members'}    {'nMembers'}    {'massByTube'}
+
+  Columns 12 through 20
+
+    {'topology'}    {'info'}    {'views'}    {'viewFree'}    {'pickupTest'}    {'clear'}    {'rearMinMargin'}    {'engineMinMargin'}    {'ieMinMargin'}
+
+  Columns 21 through 24
+
+    {'filterName'}    {'filterMargin'}    {'filterMember'}    {'F'}
+
+el: double [1 1]
+table
+   131     9
+
+    {'member'}    {'cls'}    {'tube'}    {'engine_mm'}    {'engineMargin_mm'}    {'ieMargin_mm'}    {'ieCapsule'}    {'rearMargin_mm'}    {'rearObject'}
+
+      <strong>member</strong>               <strong>cls</strong>             <strong>tube</strong>      <strong>engine_mm</strong>    <strong>engineMargin_mm</strong>    <strong>ieMargin_mm</strong>                       <strong>ieCapsule</strong>                        <strong>rearMargin_mm</strong>          <strong>rearObject</strong>       
+    <strong>___________</strong>    <strong>___________________</strong>    <strong>_______</strong>    <strong>_________</strong>    <strong>_______________</strong>    <strong>___________</strong>    <strong>________________________________________________</strong>    <strong>_____________</strong>    <strong>_______________________</strong>
+
+    {'ED-ELa' }    {'engine'         }    {'ENG'}      -39.8           -56.8             51.8       {'INT plenum hull (6.0 L net; runners 200-230)'}        -12.5        {'driven sprocket'    }
+    {'EC-ELa' }    {'engine'         }    {'ENG'}      -39.5           -56.5             51.8       {'INT plenum hull (6.0 L net; runners 200-230)'}        -20.7        {'chain belt'         }
+    {'EA-EC'  }    {'engine'         }    {'ENG'}      -38.7           -55.7              8.4       {'EXH primary 4 (345 mm)'                      }         57.9        {'chain belt'         }
+    {'EA-ELb' }    {'engine'         }    {'ENG'}      -38.7           -55.7             17.8       {'EXH primary 4 (345 mm)'                      }         14.1        {'diff (DVT-DIFF-A-1)'}
+    {'EB-ED'  }    {'engine'         }    {'ENG'}      -38.7           -55.7             -8.9       {'EXH primary 1 (345 mm)'                      }         44.2        {'chain belt'         }
+    {'EA-EB'  }    {'engine'         }    {'ENG'}      -38.6           -55.6            -33.4       {'EXH primary 4 (345 mm)'                      }        150.4        {'chain belt'         }
+    {'EB-ELb' }    {'engine'         }    {'ENG'}      -38.6           -55.6             -7.6       {'EXH primary 1 (345 mm)'                      }         14.1        {'diff (DVT-DIFF-A-1)'}
+    {'EB-ELa' }    {'engine'         }    {'ENG'}      -38.4           -55.4             -7.6       {'EXH primary 1 (345 mm)'                      }        -35.4        {'chain belt'         }
+    {'EC-ELb' }    {'engine'         }    {'ENG'}      -38.4           -55.4             51.8       {'INT plenum hull (6.0 L net; runners 200-230)'}         13.9        {'diff (DVT-DIFF-A-1)'}
+    {'ED-ELb' }    {'engine'         }    {'ENG'}      -38.4           -55.4             51.8       {'INT plenum hull (6.0 L net; runners 200-230)'}         13.9        {'diff (DVT-DIFF-A-1)'}
+    {'EA-ED'  }    {'engine'         }    {'ENG'}        -38             -55             17.8       {'EXH primary 4 (345 mm)'                      }        158.4        {'chain belt'         }
+    {'EA-ELa' }    {'engine'         }    {'ENG'}        -38             -55             16.2       {'EXH primary 4 (345 mm)'                      }        -12.5        {'driven sprocket'    }
+    {'EB-EC'  }    {'engine'         }    {'ENG'}        -38             -55             -7.6       {'EXH primary 1 (345 mm)'                      }         13.2        {'chain belt'         }
+    {'ELa-ELb'}    {'engine'         }    {'ENG'}      -27.2           -44.2            177.1       {'EXH R2a tail (M1-M8-CU bay)'                 }        -12.5        {'driven sprocket'    }
+    {'EC-ED'  }    {'engine'         }    {'ENG'}      -26.1           -43.1             51.8       {'INT plenum hull (6.0 L net; runners 200-230)'}         60.6        {'chain belt'         }
+    {'DLa-ELa'}    {'plate'          }    {'A'  }      -15.1           -32.1            234.3       {'EXH collector R2a (to slip joint)'           }          8.8        {'diff (DVT-DIFF-A-1)'}
+    {'DHa-ELa'}    {'plate'          }    {'A'  }      -14.9           -31.9            234.3       {'EXH collector R2a (to slip joint)'           }          8.9        {'diff (DVT-DIFF-A-1)'}
+    {'DHa-EC' }    {'plate'          }    {'A'  }        -13             -30             75.9       {'INT plenum hull (6.0 L net; runners 200-230)'}         35.9        {'chain belt'         }
+    {'DLb-ELb'}    {'plate'          }    {'A'  }      -12.9           -29.9              201       {'EXH R2a tail (M1-M8-CU bay)'                 }         -1.7        {'diff (DVT-DIFF-A-1)'}
+    {'DHb-ELb'}    {'plate'          }    {'A'  }      -12.8           -29.8            142.9       {'EXH R2 muffler 125x300'                      }         -1.7        {'diff (DVT-DIFF-A-1)'}
+    {'DHb-ED' }    {'plate'          }    {'A'  }        -12             -29             75.9       {'INT plenum hull (6.0 L net; runners 200-230)'}        118.5        {'diff (DVT-DIFF-A-1)'}
+    {'M8-EB'  }    {'mount'          }    {'C'  }      -10.6           -27.6             19.7       {'EXH primary 1 (345 mm)'                      }          185        {'chain belt'         }
+    {'ME-EB'  }    {'plate'          }    {'C'  }      -10.6           -27.6             19.7       {'EXH primary 1 (345 mm)'                      }          185        {'chain belt'         }
+    {'ME_-EA' }    {'plate'          }    {'C'  }       -2.7           -19.7             13.6       {'EXH R2a tail (M1-M8-CU bay)'                 }        323.1        {'CV boot R +30'      }
+    {'M8_-EA' }    {'mount'          }    {'C'  }       -1.4           -18.4             45.1       {'EXH primary 4 (345 mm)'                      }        336.2        {'chain belt'         }
+    {'CT-CU'  }    {'bracing-support'}    {'C'  }       15.8            -1.2             22.1       {'INT plenum hull (6.0 L net; runners 200-230)'}        105.7        {'chain belt'         }
+    {'CT_-CU_'}    {'bracing-support'}    {'C'  }       16.4            -0.6             32.4       {'EXH R2a tail (M1-M8-CU bay)'                 }          158        {'CV boot R +30'      }
+    {'M8-CU'  }    {'bracing-support'}    {'C'  }       16.9            -0.1            136.7       {'EXH primary 1 (345 mm)'                      }        109.1        {'chain belt'         }
+    {'CL-CU'  }    {'bracing-support'}    {'C'  }       16.9            -0.1            216.3       {'EXH primary 1 (345 mm)'                      }        109.1        {'chain belt'         }
+    {'M1-CU'  }    {'bracing-support'}    {'C'  }       16.9            -0.1            172.2       {'EXH primary 1 (345 mm)'                      }        109.1        {'chain belt'         }
+    {'CU-PM'  }    {'non-primary'    }    {'C'  }       16.9            -0.1            216.3       {'EXH primary 1 (345 mm)'                      }          9.8        {'CV boot L +30'      }
+    {'M3-M3_' }    {'hoop'           }    {'A'  }         17               0             51.2       {'INT runner 1 (max 230 mm)'                   }        311.5        {'chain belt'         }
+    {'M8_-CU_'}    {'bracing-support'}    {'C'  }       17.2             0.2              6.9       {'EXH R2a tail (M1-M8-CU bay)'                 }          158        {'CV boot R +30'      }
+    {'CL_-CU_'}    {'bracing-support'}    {'C'  }       17.9             0.9             32.2       {'EXH R2a tail (M1-M8-CU bay)'                 }        130.2        {'CV boot R -30'      }
+    {'M1_-CU_'}    {'bracing-support'}    {'C'  }       17.9             0.9              6.9       {'EXH R2a tail (M1-M8-CU bay)'                 }          158        {'CV boot R +30'      }
+    {'CU_-PM_'}    {'non-primary'    }    {'C'  }       17.9             0.9             11.4       {'EXH R2a tail (M1-M8-CU bay)'                 }          5.3        {'CV boot R +30'      }
+    {'PT-CU'  }    {'strength'       }    {'N'  }       20.1             3.1             80.7       {'INT plenum hull (6.0 L net; runners 200-230)'}        104.7        {'chain belt'         }
+    {'PT_-CU_'}    {'strength'       }    {'N'  }       21.1             4.1             34.6       {'EXH R2a tail (M1-M8-CU bay)'                 }          139        {'CV boot R +30'      }
+    {'ME_-M8_'}    {'hoop'           }    {'A'  }       71.5            54.5             10.4       {'EXH R2a tail (M1-M8-CU bay)'                 }        319.9        {'CV boot R +30'      }
+    {'CL-PB'  }    {'non-primary'    }    {'C'  }       76.7            59.7            255.5       {'EXH primary 1 (345 mm)'                      }          7.9        {'CV boot L -30'      }
+    {'CL_-PB_'}    {'non-primary'    }    {'C'  }       77.5            60.5             82.4       {'EXH R2a tail (M1-M8-CU bay)'                 }          3.2        {'CV boot R -30'      }
+    {'M1_-CL_'}    {'bracing-support'}    {'C'  }       77.6            60.6             78.8       {'EXH R2a tail (M1-M8-CU bay)'                 }        130.3        {'CV boot R -30'      }
+    {'M1_-ME_'}    {'hoop'           }    {'A'  }       78.2            61.2              6.8       {'EXH R2a tail (M1-M8-CU bay)'                 }        317.7        {'CV boot R -30'      }
+    {'M8_-M3_'}    {'hoop'           }    {'A'  }       78.8            61.8             61.1       {'EXH R2a tail (M1-M8-CU bay)'                 }        337.9        {'CV boot R +30'      }
+    {'F8_-M8_'}    {'impact'         }    {'B'  }       78.8            61.8             61.1       {'EXH R2a tail (M1-M8-CU bay)'                 }        337.9        {'CV boot R +30'      }
+    {'M1-CL'  }    {'bracing-support'}    {'C'  }         81              64            190.6       {'EXH primary 1 (345 mm)'                      }          122        {'chain belt'         }
+    {'CT_-M8_'}    {'bracing-support'}    {'C'  }         82              65             63.6       {'INT plenum hull (6.0 L net; runners 200-230)'}          341        {'CV boot R +30'      }
+    {'ME-M8'  }    {'hoop'           }    {'A'  }       84.1            67.1            133.6       {'EXH primary 1 (345 mm)'                      }        236.1        {'chain belt'         }
+    {'M1-ME'  }    {'hoop'           }    {'A'  }       86.5            69.5              140       {'EXH primary 1 (345 mm)'                      }        241.2        {'chain belt'         }
+    {'M8-M3'  }    {'hoop'           }    {'A'  }       89.7            72.7            130.1       {'INT runner 1 (max 230 mm)'                   }        237.3        {'chain belt'         }
+    {'F8-M8'  }    {'impact'         }    {'B'  }       89.7            72.7            118.9       {'EXH primary 1 (345 mm)'                      }        237.3        {'chain belt'         }
+    {'CT-M8'  }    {'bracing-support'}    {'C'  }       92.9            75.9             40.3       {'INT plenum hull (6.0 L net; runners 200-230)'}        233.4        {'chain belt'         }
+    {'M3_-MB_'}    {'hoop'           }    {'A'  }      127.9           110.9             67.1       {'INT filter F1 behind the main hoop (right)'  }        489.3        {'CV boot R +30'      }
+    {'M3-MB'  }    {'hoop'           }    {'A'  }      131.6           114.6            121.3       {'INT plenum hull (6.0 L net; runners 200-230)'}        358.7        {'chain belt'         }
+    {'DHa-DHb'}    {'non-primary'    }    {'N'  }      154.7           137.7            149.2       {'EXH R2 muffler 125x300'                      }         43.5        {'chain belt'         }
+    {'DLb-DHb'}    {'plate'          }    {'A'  }      154.8           137.8            142.9       {'EXH R2 muffler 125x300'                      }         26.5        {'diff (DVT-DIFF-A-1)'}
+    {'DHb-PM_'}    {'non-primary'    }    {'N'  }      161.2           144.2             50.8       {'EXH R2 muffler 125x300'                      }         69.3        {'CV boot R +30'      }
+    {'DLa-DHa'}    {'plate'          }    {'A'  }      178.1           161.1            262.4       {'INT plenum hull (6.0 L net; runners 200-230)'}         10.9        {'diff (DVT-DIFF-A-1)'}
+    {'PM-DHa' }    {'non-primary'    }    {'N'  }      189.7           172.7            268.7       {'INT plenum hull (6.0 L net; runners 200-230)'}          5.1        {'chain belt'         }
+    {'PM_-PT_'}    {'non-primary'    }    {'C'  }      190.9           173.9              5.3       {'EXH R2 muffler 125x300'                      }         66.1        {'CV boot R +30'      }
+
+rearMinMargin:   -35.4407
+
+engineMinMargin:   -56.8083
+
+ieMinMargin:   -33.3615
+
+filterName: INT filter F1 behind the main hoop (right)
+filterMargin:    46.6996
+
+filterMember: MB_-CT_
+designAero:5: % that implies inside the aero envelope of car.rules.ruleset (FS 2027 T 8.2 by default, FSAE 2027 T.7).
+designAero:31: %     fig. 6.x; endplated, AR 2-3), inside the T.7.5-T.7.7 box.
+designAero:86: % --- 4. wing sizing inside T.7 -----------------------------------------------
+designAero:90: % FS 2027 T 8.2 (4 Nov 2026): devices below the tyre tops, rearward of the front tyres' leading edge, inside the outboard
+designAero:91: % tyre planes (T 8.2.2 a); between 700 and 1100 mm the rear wing may reach the OUTSIDE of the rear tyres (T 8.2.2 c), so
+designAero:92: % the FS rear wing spans the outer faces, not the inner (FSAE T.7.3.3 Rear Aero Zone): ~+35 % span; rear tyre top to
+designAero:93: % 700 mm: 150 mm inboard of the rear tyres' inner faces (T 8.2.2 b). Front wing: no explicit width limit ahead of the
+designAero:94: % leading edge in T 8.2.2 - the outer faces of the front tyres are kept (T 2.1 positioning may restrict further).
+designAero:96: box.frontMaxAhead_m = 0.700;  box.rearMaxBehind_m = 0.250;              % T 8.2.3
+designAero:97: box.rearMaxHeight_m = 1.100;  box.rearFullSpanMinHeight_m = 0.700;     % T 8.2.1 b, T 8.2.2 c
+designAero:98: box.frontOutboardMaxHeight_m = 0.350;                                   % T 8.2.1 a: ahead of the front tyres' leading edge
+designAero:99: box.otherMaxHeight_m = 2 * getfield_or(g, 'tireRadius_m', 0.2615);   % T 8.2.1 c: below the tyre tops (20.0 in OD)
+designAero:100: cite = struct('ahead', 'T 8.2.3', 'behind', 'T 8.2.3', 'rearH', 'T 8.2.1', 'frontH', 'T 8.2.1');
+designAero:102: box.frontWidth_m = g.trackFront_m + tw;            % T.7.6.1 outer faces of the front tyres
+designAero:103: box.rearWidth_m  = g.trackRear_m - tw;             % T.7.3.3 / T.7.6.3 inner faces of the rear tyres (Rear Aero Zone)
+designAero:104: box.frontMaxAhead_m = 0.700;                       % T.7.5.a ahead of the front tyres
+designAero:105: box.rearMaxBehind_m = 0.250;                       % T.7.5.b behind the rear tyres
+designAero:106: box.rearMaxHeight_m = 1.200;                       % T.7.7.1.a
+designAero:107: box.frontOutboardMaxHeight_m = 0.250;              % T.7.7.1.c outboard of the inner tyre planes, ahead of the axle
+designAero:108: box.otherMaxHeight_m = 0.500;                      % T.7.7.1.b
+designAero:109: cite = struct('ahead', 'T.7.5.a', 'behind', 'T.7.5.b', 'rearH', 'T.7.7.1.a', 'frontH', 'T.7.7.1.c');
+designAero:114: % what the T.7 box can physically deliver: a front wing of full chord ahead
+designAero:139: sprintf('Downforce knee: ClA = %.1f m^2 at L/D %.1f (points %.0f vs %.0f with no wings); T.7 box can deliver ~%.1f (front %.1f + rear %.1f + floor %.1f) -> TARGET ClA %.1f', D.kneeClA, LD(jmid), max(P(:, jmid)), P(1, jmid), D.achievableClA.total, maxFront, maxRear, maxFloor, cla)
+FSaero.md:94: | 1 | Passive multi-element FW + RW sized to the T 8.2 box, with bolt-adjustable flaps per event | +10% downforce ≈ −1% lap; package ≈ 40 points (Loughborough); +6 points for FST's new rear wing | Low to medium; composite layup and T 8.3 stiffness tests | T 8.1–8.3; legal in every setting per T 8.2.4; ±5 kg between configurations (IN 12.1.7) |
+FSaero.md:99: | 6 | Undertray: flat floor + ~13° diffuser, or full venturi | 12–14% (flat floor) to 36–48% (venturi) of downforce | Medium; pitch-sensitive; needs a stiff platform | T 2.2.1 (30 mm static), T 2.2.2 (no ground contact), T 8.2 |
+FSaero.md:103: | 10 | DRS on the rear flap | CD −23%; ≈ 0.15 s per lap, ≈ 3.3 s per endurance | Medium-high; endurance DNF risk | Legal by omission; T 8.2.4 and IN 12.1.3 in all positions; T 9 if pneumatic |
+
+function E = ieEnvelopes(S, opts)
+%IEENVELOPES Intake / exhaust intent keep-outs (MR003 rev A, 16 Nov 2026) in the car frame, posed with the engine.
+% Source: data/car/MR003/MR003_intake_exhaust_envelopes_revA.csv = the project file MR003/MR003_intake_exhaust_envelopes_revA.csv
+% from the intake / exhaust intent chat (the intent: MR003/MR003_intake_exhaust_envelopes_revA.md). Its engine anchors
+% (intake flange, exhaust ports) are PLACEHOLDERS (+-50 mm) until rev B measures them on the engine STEP. Replaces the
+% stopgap capsules of chassis/engineEnvelopes.m (kept for reproducing the 16 Nov runs: checkFrameRules opts.ieEnvelopes).
+% Frames (Y LEFT in both, as MRSolve; chain / sprocket = car LEFT, exhaust = car RIGHT):
+%   'engine'  origin on the countershaft axis in the engine mid-plane = car (1527, 0, 360) at the MR002E / MR002F
+%             skeleton pose, pitch 0. Posed exactly like the engine CAD (frameStations / partGeometry): X shift
+%             S.engineShift, pitch about the countershaft S.enginePose.th_deg (nose-up positive), then S.enginePose.dz.
+%   'car_ra'  origin at the rear-axle centreline on the ground (X + S.L): the frame-hung tailpipe, muffler and outlet.
+%
+%   E = ieEnvelopes(S)       E = ieEnvelopes(S, opts)
+%   opts.variant  filter 'B' (default: elbow after the throttle, filter rearward - rev A found variant A breaking the
+%                 surface envelope at |Y| ~ 450 on MR002F) | 'A' (straight outboard LEFT, with its CV 1.7.3 access line)
+%   opts.route    'R1' (default: tailpipe under the right half shaft, transverse muffler behind the rear frame) | 'R2'
+%   opts.step     surface sampling step, mm (default 10)
+%   opts.file     the CSV (default data/car/MR003/MR003_intake_exhaust_envelopes_revA.csv)
+%   E(k): .name .kind ('intake' | 'exhaust') .frame .corners (8 x 3, car frame) .P (n x 3 surface points incl. corners)
+%         .box (3 x 2 AABB) .clrStruct .clrFuel .clrCable .clrHeatShielded .clrHeatBare .governing (mm) .hard (logical)
+%         .surface (logical: must lie inside the FS T 1.1.18 surface envelope, CV 1.3.1) .mass_kg .cg (1 x 3, car)
+%         .status .note
+if nargin < 2 || isempty(opts), opts = struct(); end
+f = getfield_or(opts, 'file', fullfile(suiteRoot(), 'data', 'car', 'MR003', 'MR003_intake_exhaust_envelopes_revA.csv'));
+T = readCsv(f);
+variant = upper(getfield_or(opts, 'variant', 'B')); route = upper(getfield_or(opts, 'route', 'R1'));
+step = getfield_or(opts, 'step', 10);
+nm = T.name;
+use = startsWith(nm, 'INT_') | ismember(nm, {'EXH_FLANGES', 'EXH_PRIM_BENDS', 'EXH_MERGE_42', 'EXH_SEC_21', 'EXH_SLIPJOINT'});
+if strcmp(variant, 'A'), use = use & ~strcmp(nm, 'INT_FILTER_B');
+else, use = use & ~ismember(nm, {'INT_FILTER_A', 'INT_ACCESS_CV173'}); end
+if strcmp(route, 'R2'), use = use | strcmp(nm, 'EXH_MUFFLER_R2');
+else, use = use | ismember(nm, {'EXH_TAIL_RUN', 'EXH_MUFFLER_T', 'EXH_OUTLET'}); end
+% the pose (frameStations): countershaft after the X shift, pitch about it, then the height change
+if isfield(S, 'enginePose'), pv = S.enginePose.pivot_xz; th = S.enginePose.th_deg; dz = S.enginePose.dz;
+else, pv = [1527 + getfield_or(S, 'engineShift', 0), 360]; th = 0; dz = 0; end
+toCar = @(p, frame) poseCar(p, frame, pv, th, dz, S.L);
+E = struct('name', {}, 'kind', {}, 'frame', {}, 'corners', {}, 'P', {}, 'box', {}, 'clrStruct', {}, 'clrFuel', {}, ...
+    'clrCable', {}, 'clrHeatShielded', {}, 'clrHeatBare', {}, 'governing', {}, 'hard', {}, 'surface', {}, 'mass_kg', {}, ...
+    'cg', {}, 'status', {}, 'note', {});
+for k = find(use(:))'
+    lo = [T.xmin(k) T.ymin(k) T.zmin(k)]; hi = [T.xmax(k) T.ymax(k) T.zmax(k)];
+    [cx, cy, cz] = ndgrid([lo(1) hi(1)], [lo(2) hi(2)], [lo(3) hi(3)]);
+    C = [cx(:) cy(:) cz(:)];
+    P = boxSurface(lo, hi, step);
+    fr = T.frame{k};
+    Cc = toCar(C, fr); Pc = toCar([P; C], fr);
+    kind = 'exhaust'; if startsWith(nm{k}, 'INT_'), kind = 'intake'; end
+    E(end + 1) = struct('name', nm{k}, 'kind', kind, 'frame', fr, 'corners', Cc, 'P', Pc, ...
+        'box', [min(Cc); max(Cc)]', 'clrStruct', nz(T.clear_struct_mm(k)), 'clrFuel', nz(T.clear_fuel_mm(k)), ...
+        'clrCable', nz(T.clear_cable_mm(k)), 'clrHeatShielded', nz(T.clear_heat_shielded_mm(k)), ...
+        'clrHeatBare', nz(T.clear_heat_bare_mm(k)), 'governing', nz(T.governing_mm(k)), ...
+        'hard', strcmpi(T.clearance_kind{k}, 'hard'), 'surface', strcmpi(T.surface_envelope{k}, 'inside'), ...
+        'mass_kg', nz(T.mass_kg(k)), 'cg', toCar([T.cg_x(k) T.cg_y(k) T.cg_z(k)], fr), 'status', T.status{k}, 'note', T.note{k}); %#ok<AGROW>
+end
+end
+
+function Q = poseCar(p, frame, pv, th, dz, L)
+switch frame
+    case 'engine'
+        x = p(:, 1); z = p(:, 3); c = cosd(th); s = sind(th);
+        Q = [pv(1) + x * c + z * s, p(:, 2), pv(2) - x * s + z * c + dz];
+    case 'car_ra'
+        Q = [L + p(:, 1), p(:, 2), p(:, 3)];
+    otherwise
+        error('ieEnvelopes:frame', 'Unknown frame ''%s''.', frame);
+end
+end
+
+function P = boxSurface(lo, hi, step)
+% points on the six faces of an axis-aligned box, spacing <= step
+g = arrayfun(@(a, b) linspace(a, b, max(2, ceil((b - a) / step) + 1)), lo, hi, 'UniformOutput', false);
+P = zeros(0, 3);
+for ax = 1:3
+    o = setdiff(1:3, ax); [u, v] = ndgrid(g{o(1)}, g{o(2)});
+    for face = [lo(ax) hi(ax)]
+        Q = zeros(numel(u), 3); Q(:, ax) = face; Q(:, o(1)) = u(:); Q(:, o(2)) = v(:); P = [P; Q]; %#ok<AGROW>
+    end
+end
+end
+
+function v = nz(x)
+v = x; if ~isfinite(v), v = 0; end
+end
+
+function T = readCsv(f)
+% parsed once per file version (the search calls this thousands of times)
+persistent cache
+d = dir(f); if isempty(d), error('ieEnvelopes:file', 'Envelope file %s not found.', f); end
+key = sprintf('%s|%s', f, d.date);
+if isempty(cache) || ~strcmp(cache.key, key)
+    o = detectImportOptions(f, 'Delimiter', ',', 'TextType', 'char', 'VariableNamingRule', 'preserve');
+    num = {'xmin', 'xmax', 'ymin', 'ymax', 'zmin', 'zmax', 'clear_fuel_mm', 'clear_cable_mm', 'clear_heat_shielded_mm', ...
+        'clear_heat_bare_mm', 'clear_struct_mm', 'governing_mm', 'mass_kg', 'cg_x', 'cg_y', 'cg_z'};
+    o = setvartype(o, num, 'double');
+    o = setvartype(o, setdiff(o.VariableNames, num), 'char');
+    cache = struct('key', key, 'T', readtable(f, o));
+end
+T = cache.T;
+end
+
+[mrq d004: 0.2 s, finished 18-Nov-2026 13:36:11]

@@ -1,0 +1,76 @@
+{
+ "A": {
+  "tube_point": [
+   1721.75,
+   -140.0,
+   408.53
+  ],
+  "bolt": [
+   1754.63,
+   -140.0,
+   408.53
+  ],
+  "band_y": -158.0,
+  "band_attach": [
+   1793.85,
+   -158.0,
+   431.46
+  ],
+  "arm_mm": 45.4
+ },
+ "B": {
+  "tube_point": [
+   1721.75,
+   -175.0,
+   390.35
+  ],
+  "bolt": [
+   1754.63,
+   -175.0,
+   390.35
+  ],
+  "band_y": -193.0,
+  "band_attach": [
+   1798.56,
+   -193.0,
+   424.48
+  ],
+  "arm_mm": 55.6
+ },
+ "tail": {
+  "tube_point": [
+   1386.59,
+   -255.0,
+   481.0
+  ],
+  "band_centre": [
+   1420.0,
+   -339.05,
+   420.39
+  ],
+  "band_attach": [
+   1417.62,
+   -338.75,
+   447.18
+  ],
+  "arm_mm": 81.3,
+  "iso_centre_to_pipe_axis": 87.9
+ },
+ "mass_kg": {
+  "STRAP_A_tab_4130_3mm": 0.0197,
+  "STRAP_A_isolator_wiremesh_D25x15": 0.0184,
+  "STRAP_A_bracket_304_3x25": 0.0237,
+  "STRAP_A_band_304_1p5x25": 0.1192,
+  "STRAP_A_band_lug_304": 0.028,
+  "STRAP_B_tab_4130_3mm": 0.0197,
+  "STRAP_B_isolator_wiremesh_D25x15": 0.0184,
+  "STRAP_B_bracket_304_3x25": 0.0298,
+  "STRAP_B_band_304_1p5x25": 0.1192,
+  "STRAP_B_band_lug_304": 0.028,
+  "TAILHANGER_tab_4130_3mm": 0.0204,
+  "TAILHANGER_isolator_wiremesh_D25x15": 0.0184,
+  "TAILHANGER_bracket_304_3x25": 0.0488,
+  "TAILHANGER_band_304_1p5x25": 0.0493
+ },
+ "mass_total_kg": 0.561
+}

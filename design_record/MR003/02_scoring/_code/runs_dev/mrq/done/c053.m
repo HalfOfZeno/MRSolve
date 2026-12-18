@@ -1,0 +1,1 @@
+Q = r62.o.Q; disp(fieldnames(Q)'); ts = readlines(fullfile(F2, 'bfeGussetCredit.m')); fprintf('%d lines\n', numel(ts)); for j = 1:numel(ts), s2 = ts(j); if strlength(s2) > 300, s2 = extractBefore(s2, 300) + ' ...'; end, fprintf('G%2d: %s\n', j, s2); end

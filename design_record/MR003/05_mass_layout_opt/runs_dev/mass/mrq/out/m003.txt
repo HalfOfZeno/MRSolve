@@ -1,0 +1,72 @@
+alive 18-Nov-2026 13:37:26
+have Ms 1, o 1, B 1, I5 1
+BB [-567.596 184.1 174]  BT [-567.596 184.1 493.3]
+bulkhead overall: width 399.950 mm, height 351.050 mm (tube B OD 31.750)
+     <strong>pickup</strong>       <strong>node</strong>     <strong>nMembers</strong>    <strong>sideTriangulated</strong>    <strong>planAngleMax</strong>    <strong>pass</strong> 
+    <strong>_________</strong>    <strong>______</strong>    <strong>________</strong>    <strong>________________</strong>    <strong>____________</strong>    <strong>_____</strong>
+
+    {'FLFAI'}    {'PL'}       7             true              48.275       true 
+    {'FUFAI'}    {'PU'}       3             true               45.07       true 
+    {'FLRAI'}    {'F7'}       4             true                  90       true 
+    {'FURAI'}    {'F8'}       7             true              5.8262       false
+    {'RLFAI'}    {'CL'}       3             true              14.063       false
+    {'RUFAI'}    {'CU'}       6             true              16.277       false
+    {'RLRAI'}    {'PB'}       3             true              78.172       true 
+    {'RURAI'}    {'PM'}       4             true                  90       true 
+
+    {'EA-EC and EB-ED cross (1 mm apart) without a node'  }
+    {'EA-ELa and EB-ELb cross (2 mm apart) without a node'}
+    {'EC-ELb and ED-ELa cross (0 mm apart) without a node'}
+
+    FBHS: ''
+     SIS: ''
+    MHBS: ''
+
+    {'PMEC'}    {'PTEC'}    {'PTCU'}    {'RFR'}    {'CEEC'}    {'BXFT'}    {'F1x'}    {'cockpitFloorX'}    {'noFloorXbb'}    {'noBhDiag'}
+
+                         <strong>set</strong>                          <strong>fail</strong>      <strong>K</strong>       <strong>tube_kg</strong>    <strong>gusset_kg</strong>      <strong>pts</strong>      <strong>nGusset</strong>     <strong>worst</strong>     <strong>mech</strong>
+    <strong>______________________________________________</strong>    <strong>____</strong>    <strong>______</strong>    <strong>_______</strong>    <strong>_________</strong>    <strong>_______</strong>    <strong>_______</strong>    <strong>_______</strong>    <strong>____</strong>
+
+    {'PTCU+RFR+CEEC+F1x'                         }     0      1178.8    30.074       0.64        -35.85      11       0.85123     0  
+    {'PTCU+CEEC+F1x'                             }     0      1162.7     30.03       0.68       -35.931      12       0.85095     0  
+    {'PTCU+RFR+F1x'                              }     0      1164.6    29.981       0.76        -35.96      14       0.86351     0  
+    {'PTCU+RFR+CEEC'                             }     0      1177.6    29.919       0.88       -35.964      17       0.87792     0  
+    {'PTCU+F1x'                                  }     0      1149.5    29.937       0.76       -35.984      14       0.86323     0  
+    {'PTCU+RFR+CEEC+BXFT+F1x'                    }     0        1265    30.555       0.64       -36.005      11       0.85254     0  
+    {'PTEC+CEEC+F1x'                             }     0      1167.5    30.113       0.68        -36.01      12       0.85214     0  
+    {'PTCU+CEEC'                                 }     0      1161.5    29.875       0.92       -36.045      18       0.87762     0  
+    {'PMEC+PTCU+F1x'                             }     0      1167.6    30.186       0.64       -36.051      11       0.86285     0  
+    {'PMEC+PTCU+RFR+CEEC+F1x'                    }     0      1197.4    30.322       0.64       -36.067      11       0.85135     0  
+    {'PTEC+F1x'                                  }     0      1153.5     30.02       0.76       -36.069      14       0.86508     0  
+    {'PMEC+PTCU+RFR+F1x'                         }     0      1182.5    30.229       0.68       -36.079      12       0.86344     0  
+    {'PTCU+CEEC+BXFT+F1x'                        }     0      1247.1    30.511       0.68       -36.095      12       0.85224     0  
+    {'PMEC+PTCU+CEEC+F1x'                        }     0      1181.4    30.278       0.64       -36.096      11       0.85082     0  
+    {'PTCU+RFR+CEEC+BXFT+F1x+noFloorXbb+noBhDiag'}     0      1005.5    29.547       0.64         -36.1      11       0.87107     0  
+
+                         <strong>set</strong>                            <strong>K</strong>       <strong>tube_kg</strong>    <strong>gusset_kg</strong>      <strong>pts</strong>        <strong>m</strong>   
+    <strong>______________________________________________</strong>    <strong>______</strong>    <strong>_______</strong>    <strong>_________</strong>    <strong>_______</strong>    <strong>______</strong>
+
+    {'PTCU+F1x+noFloorXbb+noBhDiag'              }    881.06    28.929       0.76       -36.543    29.689
+    {'PTCU+CEEC+F1x+noFloorXbb+noBhDiag'         }    893.39    29.022       0.68       -36.451    29.702
+    {'PTCU+RFR+CEEC+F1x+noFloorXbb+noBhDiag'     }    904.58    29.066       0.64       -36.357    29.706
+    {'PTCU+RFR+F1x+noFloorXbb+noBhDiag'          }     891.3    28.973       0.76       -36.509    29.733
+    {'PTEC+F1x+noFloorXbb+noBhDiag'              }    883.35    29.012       0.76       -36.628    29.772
+    {'PTEC+CEEC+F1x+noFloorXbb+noBhDiag'         }    896.43    29.105       0.68       -36.529    29.785
+    {'PMEC+PTCU+F1x+noFloorXbb+noBhDiag'         }    892.14    29.178       0.64       -36.609    29.818
+    {'PMEC+PTCU+RFR+F1x+noFloorXbb+noBhDiag'     }    902.31    29.221       0.68       -36.626    29.901
+    {'PMEC+PTCU+CEEC+F1x+noFloorXbb+noBhDiag'    }    904.86     29.27       0.64       -36.615     29.91
+    {'PTEC+PTCU+F1x+noFloorXbb+noBhDiag'         }    884.45    29.199       0.72       -36.806    29.919
+    {'PTEC+RFR+F1x+noFloorXbb+noBhDiag'          }    904.86    29.362       0.56       -36.629    29.922
+    {'PTEC+PTCU+RFR+F1x+noFloorXbb+noBhDiag'     }    894.09    29.243       0.68       -36.726    29.923
+    {'PTEC+PTCU+CEEC+F1x+noFloorXbb+noBhDiag'    }    896.34    29.292       0.64       -36.717    29.932
+    {'PMEC+PTEC+F1x+noFloorXbb+noBhDiag'         }    892.14    29.261       0.68       -36.765    29.941
+    {'PMEC+PTCU+RFR+CEEC+F1x+noFloorXbb+noBhDiag'}    916.14    29.314       0.64       -36.571    29.954
+
+search2: 1024 sets, 1024 feasible, min mass 29.689
+        <strong>set</strong>         <strong>fail</strong>      <strong>K</strong>       <strong>tube_kg</strong>    <strong>gusset_kg</strong>      <strong>pts</strong>      <strong>nGusset</strong>     <strong>worst</strong>     <strong>mech</strong>
+    <strong>____________</strong>    <strong>____</strong>    <strong>______</strong>    <strong>_______</strong>    <strong>_________</strong>    <strong>_______</strong>    <strong>_______</strong>    <strong>_______</strong>    <strong>____</strong>
+
+    {'PTCU+F1x'}     0      1149.5    29.937       0.76       -35.984      14       0.86323     0  
+
+
+[mrq m003: 0.5 s, finished 18-Nov-2026 13:37:26]

@@ -1,0 +1,98 @@
+rep 1 hits 1
+rep 2 hits 1
+rep 3 hits 1
+rep 4 hits 1
+rep 5 hits 1
+rep 6 hits 1
+
+######## VARIANT optimistic doubler, r6.3b sizes
+r6.3b sizes: 2 rows PU-RK / RK-RK_ N -> C
+check: PU-RK in FR 25.4x1.2446, RK-RK_ 25.4x1.2446
+FLFAI A0    td 0.0: t 3 M8 e/D 2.0 | 0.38 0.66 0.62 0.43 0.52 0.53 | host 3.36 [BT-PL 3.31 / PL-F1 3.36] | rod-end tilt 3.7 deg (limit 14) | thrust 854 N (6 %) | dbl  0.000 kg | tear-out 1.63 / net 0.77 -> e/D 2.0; weld 1.36 / root 1.28 -> foot 40; host wall 4.10 -> foot 50; host wall 3.68 -> foot 60; 
+FLFAI A0    td 1.0: t 3 M8 e/D 2.0 | 0.38 0.66 0.62 0.43 0.51 0.51 | host 1.05 [BT-PL 1.04 / PL-F1 1.05] | rod-end tilt 3.7 deg (limit 14) | thrust 854 N (6 %) | dbl PL-F1+BT-PL 0.117 kg | tear-out 1.63 / net 0.77 -> e/D 2.0; weld 1.31 / root 1.23 -> foot 40; host wall 1.27 -> foot 50; host wall 1.15 -> foot 60; 
+FLFAI A0    td 1.5: t 3 M8 e/D 2.0 | 0.38 0.66 0.62 0.43 0.91 0.87 | host 0.86 [BT-PL 0.84 / PL-F1 0.86] | rod-end tilt 3.7 deg (limit 14) | thrust 854 N (6 %) | dbl PL-F1+BT-PL 0.139 kg | tear-out 1.63 / net 0.77 -> e/D 2.0; weld 1.28 / root 1.20 -> foot 40; 
+FLFAI A1    td 0.0: t 5 M8 e/D 2.0 | 0.33 0.35 0.33 0.23 0.57 0.77 | host 1.27 [PL-F1 1.27 / BB-PL 1.26] | rod-end tilt 28.7 deg (limit 14) | thrust 6823 N (47 %) | dbl  0.000 kg | tear-out 1.44 / net 0.68 -> e/D 2.0; weld 1.15 / root 2.13 -> t 4; weld 0.77 / root 1.20 -> t 5; 
+FLFAI A1    td 1.0: t 4 M8 e/D 2.0 | 0.33 0.44 0.41 0.29 0.67 0.98 | host 0.63 [PL-F1 0.63 / BB-PL 0.63] | rod-end tilt 28.7 deg (limit 14) | thrust 6823 N (47 %) | dbl BB-PL+PL-F1 0.075 kg | tear-out 1.44 / net 0.68 -> e/D 2.0; weld 0.99 / root 1.74 -> t 4; 
+FLRAI A0    td 0.0: t 4 M8 e/D 2.0 | 0.25 0.33 0.31 0.21 0.77 0.73 | host 1.02 [F7-F8 1.01 / F1-F7 1.02] | rod-end tilt 3.8 deg (limit 14) | thrust 821 N (9 %) | dbl  0.000 kg | tear-out 1.08 / net 0.51 -> e/D 2.0; weld 1.04 / root 1.04 -> t 4; 
+FLRAI A0    td 1.0: t 3 M8 e/D 2.0 | 0.25 0.44 0.41 0.29 0.90 0.90 | host 0.59 [F7-F8 0.58 / F1-F7 0.59] | rod-end tilt 3.8 deg (limit 14) | thrust 821 N (9 %) | dbl F1-F7+F7-F8 0.095 kg | tear-out 1.08 / net 0.51 -> e/D 2.0; 
+FLRAI A1    td 0.0: t 3 M8 e/D 1.5 | 0.23 0.40 0.98 0.46 0.41 0.95 | host 0.84 [F7-F8 0.84 / F7-F8 0.83] | rod-end tilt 26.3 deg (limit 14) | thrust 4102 N (43 %) | dbl  0.000 kg | weld 1.17 / root 2.52 -> foot 30; weld 0.90 / root 1.98 -> foot 40; weld 0.64 / root 1.46 -> foot 50; weld 0.50 / root 1.15 -> foot 60; 
+FUFAI A0    td 0.0: t 4 M8 e/D 1.5 | 0.14 0.19 0.46 0.22 0.99 0.92 | host 2.98 [PU-RK 1.24 / PL-PU 2.98] | rod-end tilt 4.0 deg (limit 14) | thrust 568 N (10 %) | dbl  0.000 kg | weld 1.33 / root 1.30 -> t 4; host wall 2.98 -> foot 30; host wall 2.98 -> foot 40; host wall 2.98 -> foot 50; host wall 2.98 -> foot 60; 
+FUFAI A0    td 1.0: t 4 M8 e/D 1.5 | 0.14 0.19 0.46 0.22 0.80 0.74 | host 1.13 [PU-RK 0.66 / PL-PU 1.13] | rod-end tilt 4.0 deg (limit 14) | thrust 568 N (10 %) | dbl PL-PU+PU-RK 0.060 kg | weld 1.08 / root 1.06 -> t 4; 
+FUFAI A0    td 1.5: t 3 M8 e/D 1.5 | 0.14 0.25 0.62 0.29 0.98 0.96 | host 0.81 [PU-RK 0.52 / PL-PU 0.81] | rod-end tilt 4.0 deg (limit 14) | thrust 568 N (10 %) | dbl PL-PU+PU-RK 0.093 kg | 
+FUFAI A1    td 0.0: t 3 M8 e/D 1.5 | 0.12 0.22 0.54 0.25 0.55 0.90 | host 2.00 [PU-RK 0.66 / PL-PU 2.00] | rod-end tilt 29.5 deg (limit 14) | thrust 2709 N (49 %) | dbl  0.000 kg | weld 0.86 / root 1.78 -> foot 30; weld 0.64 / root 1.38 -> foot 40; weld 0.55 / root 1.01 -> foot 50; host wall 2.19 -> foot 60; 
+FUFAI A1    td 1.0: t 3 M8 e/D 1.5 | 0.12 0.22 0.54 0.25 0.55 0.94 | host 0.66 [PU-RK 0.66 / PL-PU 0.56] | rod-end tilt 29.5 deg (limit 14) | thrust 2709 N (49 %) | dbl PL-PU 0.035 kg | weld 0.82 / root 1.66 -> foot 30; weld 0.61 / root 1.29 -> foot 40; 
+RLRAI A0    td 0.0: t 3 M8 e/D 1.5 | 0.16 0.27 0.67 0.32 0.59 0.51 | host 1.43 [PB-PM 0.96 / CL-PB 1.43] | rod-end tilt 4.4 deg (limit 14) | thrust 795 N (13 %) | dbl  0.000 kg | weld 1.30 / root 1.11 -> foot 30; host wall 2.16 -> foot 31.75; host wall 2.09 -> foot 40; host wall 1.82 -> foot 50; host wall 1.60 -> foot 60; 
+RLRAI A0    td 1.0: t 3 M8 e/D 1.5 | 0.16 0.27 0.67 0.32 0.77 0.67 | host 0.96 [PB-PM 0.96 / CL-PB 0.70] | rod-end tilt 4.4 deg (limit 14) | thrust 795 N (13 %) | dbl CL-PB 0.040 kg | weld 1.26 / root 1.08 -> foot 30; host wall 1.06 -> foot 31.75; 
+RLRAI A1    td 0.0: t 4 M8 e/D 1.5 | 0.13 0.17 0.41 0.19 0.38 0.86 | host 1.21 [PB-PM 1.21 / CL-PB 0.43] | rod-end tilt 38.6 deg (limit 14) | thrust 3448 N (58 %) | dbl  0.000 kg | weld 0.64 / root 1.67 -> foot 25.4; weld 0.60 / root 1.58 -> foot 30; weld 0.60 / root 1.58 -> foot 40; weld 0.60 / root 1.58 -> t 4; host wall 1.36 -> foot 50; host wall 1.28 -> foot 60; 
+RLRAI A1    td 1.0: t 4 M8 e/D 1.5 | 0.13 0.17 0.41 0.19 0.38 0.86 | host 0.43 [PB-PM 0.42 / CL-PB 0.43] | rod-end tilt 38.6 deg (limit 14) | thrust 3448 N (58 %) | dbl PB-PM 0.057 kg | weld 0.64 / root 1.67 -> foot 25.4; weld 0.60 / root 1.58 -> foot 30; weld 0.60 / root 1.58 -> foot 40; weld 0.60 / root 1.58 -> t 4; 
+tube mass change of the variant (both sides): +0.000 kg
+
+######## VARIANT PL-PU C
+r6.3b sizes: 2 rows PU-RK / RK-RK_ N -> C
+check: PU-RK in FR 25.4x1.2446, RK-RK_ 25.4x1.2446
+FUFAI A0    td 0.0: t 3 M8 e/D 1.5 | 0.14 0.25 0.62 0.29 0.71 0.70 | host 1.24 [PU-RK 1.24 / PL-PU 1.13] | rod-end tilt 4.0 deg (limit 14) | thrust 568 N (10 %) | dbl  0.000 kg | host wall 1.90 -> foot 25.4; host wall 1.85 -> foot 30; host wall 1.72 -> foot 40; host wall 1.51 -> foot 50; host wall 1.36 -> foot 60; 
+FUFAI A0    td 1.0: t 3 M8 e/D 1.5 | 0.14 0.25 0.62 0.29 0.60 0.59 | host 1.13 [PU-RK 1.00 / PL-PU 1.13] | rod-end tilt 4.0 deg (limit 14) | thrust 568 N (10 %) | dbl PL-PU+PU-RK 0.096 kg | host wall 1.31 -> foot 25.4; host wall 1.29 -> foot 30; host wall 1.24 -> foot 40; host wall 1.15 -> foot 50; host wall 1.13 -> foot 60; 
+FUFAI A1    td 0.0: t 3 M8 e/D 1.5 | 0.12 0.22 0.54 0.25 0.55 0.90 | host 1.13 [PU-RK 0.66 / PL-PU 1.13] | rod-end tilt 29.5 deg (limit 14) | thrust 2709 N (49 %) | dbl  0.000 kg | weld 0.68 / root 1.25 -> foot 30; host wall 1.48 -> foot 40; host wall 1.33 -> foot 50; host wall 1.22 -> foot 60; 
+FUFAI A1    td 1.0: t 3 M8 e/D 1.5 | 0.12 0.22 0.54 0.25 0.55 0.90 | host 0.99 [PU-RK 0.66 / PL-PU 0.99] | rod-end tilt 29.5 deg (limit 14) | thrust 2709 N (49 %) | dbl PL-PU 0.052 kg | weld 0.65 / root 1.14 -> foot 30; host wall 1.13 -> foot 40; host wall 1.05 -> foot 50; 
+tube mass change of the variant (both sides): +0.105 kg
+
+######## VARIANT PL-PU B
+r6.3b sizes: 2 rows PU-RK / RK-RK_ N -> C
+check: PU-RK in FR 25.4x1.2446, RK-RK_ 25.4x1.2446
+FUFAI A0    td 0.0: t 3 M8 e/D 1.5 | 0.14 0.25 0.62 0.29 0.43 0.41 | host 1.24 [PU-RK 1.24 / PL-PU 0.69] | rod-end tilt 4.0 deg (limit 14) | thrust 568 N (10 %) | dbl  0.000 kg | host wall 1.90 -> foot 30; host wall 1.72 -> foot 40; host wall 1.51 -> foot 50; host wall 1.36 -> foot 60; 
+FUFAI A0    td 1.0: t 3 M8 e/D 1.5 | 0.14 0.25 0.62 0.29 0.43 0.41 | host 1.00 [PU-RK 1.00 / PL-PU 0.69] | rod-end tilt 4.0 deg (limit 14) | thrust 568 N (10 %) | dbl PU-RK 0.059 kg | host wall 1.31 -> foot 30; host wall 1.24 -> foot 40; host wall 1.15 -> foot 50; host wall 1.07 -> foot 60; 
+FUFAI A1    td 0.0: t 3 M8 e/D 1.5 | 0.12 0.22 0.54 0.25 0.55 0.90 | host 1.20 [PU-RK 0.66 / PL-PU 1.20] | rod-end tilt 29.5 deg (limit 14) | thrust 2709 N (49 %) | dbl  0.000 kg | host wall 1.60 -> foot 30; host wall 1.50 -> foot 40; host wall 1.38 -> foot 50; host wall 1.28 -> foot 60; 
+FUFAI A1    td 1.0: t 3 M8 e/D 1.5 | 0.12 0.22 0.54 0.25 0.55 0.90 | host 1.02 [PU-RK 0.66 / PL-PU 1.02] | rod-end tilt 29.5 deg (limit 14) | thrust 2709 N (49 %) | dbl PL-PU 0.073 kg | host wall 1.25 -> foot 30; host wall 1.20 -> foot 40; host wall 1.13 -> foot 50; host wall 1.07 -> foot 60; 
+tube mass change of the variant (both sides): +0.164 kg
+
+######## VARIANT PL node tubes B
+r6.3b sizes: 2 rows PU-RK / RK-RK_ N -> C
+check: PU-RK in FR 25.4x1.2446, RK-RK_ 25.4x1.2446
+FLFAI A0    td 0.0: t 3 M8 e/D 2.0 | 0.38 0.66 0.62 0.43 0.46 0.44 | host 3.52 [BT-PL 3.48 / PL-F1 3.52] | rod-end tilt 3.7 deg (limit 14) | thrust 854 N (6 %) | dbl  0.000 kg | tear-out 1.63 / net 0.77 -> e/D 2.0; weld 1.16 / root 1.06 -> foot 40; host wall 4.16 -> foot 50; host wall 3.81 -> foot 60; 
+FLFAI A0    td 1.0: t 3 M8 e/D 2.0 | 0.38 0.66 0.62 0.43 0.45 0.42 | host 2.92 [BT-PL 2.90 / PL-F1 2.92] | rod-end tilt 3.7 deg (limit 14) | thrust 854 N (6 %) | dbl PL-F1+BT-PL 0.145 kg | tear-out 1.63 / net 0.77 -> e/D 2.0; weld 1.11 / root 1.00 -> foot 40; host wall 3.29 -> foot 50; host wall 3.10 -> foot 60; 
+FLFAI A1    td 0.0: t 4 M8 e/D 2.0 | 0.33 0.44 0.41 0.29 0.50 0.59 | host 1.01 [PL-F1 1.01 / BB-PL 1.01] | rod-end tilt 28.7 deg (limit 14) | thrust 6823 N (47 %) | dbl  0.000 kg | tear-out 1.44 / net 0.68 -> e/D 2.0; weld 0.72 / root 1.04 -> t 4; 
+FLFAI A1    td 1.0: t 3 M8 e/D 2.0 | 0.33 0.58 0.54 0.38 0.67 0.85 | host 1.01 [PL-F1 1.01 / BB-PL 1.01] | rod-end tilt 28.7 deg (limit 14) | thrust 6823 N (47 %) | dbl BB-PL+PL-F1 0.100 kg | tear-out 1.44 / net 0.68 -> e/D 2.0; 
+tube mass change of the variant (both sides): +0.628 kg
+
+######## VARIANT PL node tubes A
+r6.3b sizes: 2 rows PU-RK / RK-RK_ N -> C
+check: PU-RK in FR 25.4x1.2446, RK-RK_ 25.4x1.2446
+FLFAI A0    td 0.0: t 3 M8 e/D 2.0 | 0.38 0.66 0.62 0.43 0.46 0.44 | host 1.23 [BT-PL 1.21 / PL-F1 1.23] | rod-end tilt 3.7 deg (limit 14) | thrust 854 N (6 %) | dbl  0.000 kg | tear-out 1.63 / net 0.77 -> e/D 2.0; weld 1.16 / root 1.06 -> foot 40; host wall 1.45 -> foot 50; host wall 1.33 -> foot 60; 
+FLFAI A0    td 1.0: t 3 M8 e/D 2.0 | 0.38 0.66 0.62 0.43 0.45 0.42 | host 1.02 [BT-PL 1.01 / PL-F1 1.02] | rod-end tilt 3.7 deg (limit 14) | thrust 854 N (6 %) | dbl PL-F1+BT-PL 0.145 kg | tear-out 1.63 / net 0.77 -> e/D 2.0; weld 1.11 / root 1.00 -> foot 40; host wall 1.19 -> foot 50; host wall 1.09 -> foot 60; 
+FLFAI A0    td 2.0: t 3 M8 e/D 2.0 | 0.38 0.66 0.62 0.43 0.43 0.40 | host 1.02 [BT-PL 1.01 / PL-F1 1.02] | rod-end tilt 3.7 deg (limit 14) | thrust 854 N (6 %) | dbl PL-F1+BT-PL 0.300 kg | tear-out 1.63 / net 0.77 -> e/D 2.0; weld 1.06 / root 0.95 -> foot 40; host wall 1.15 -> foot 50; host wall 1.08 -> foot 60; 
+FLFAI A1    td 0.0: t 4 M8 e/D 2.0 | 0.33 0.44 0.41 0.29 0.50 0.59 | host 0.55 [PL-F1 0.55 / BB-PL 0.54] | rod-end tilt 28.7 deg (limit 14) | thrust 6823 N (47 %) | dbl  0.000 kg | tear-out 1.44 / net 0.68 -> e/D 2.0; weld 0.72 / root 1.04 -> t 4; 
+tube mass change of the variant (both sides): +2.579 kg
+
+######## VARIANT CL-PB B
+r6.3b sizes: 2 rows PU-RK / RK-RK_ N -> C
+check: PU-RK in FR 25.4x1.2446, RK-RK_ 25.4x1.2446
+RLRAI A0    td 0.0: t 3 M8 e/D 1.5 | 0.16 0.27 0.67 0.32 0.59 0.51 | host 1.48 [PB-PM 0.96 / CL-PB 1.48] | rod-end tilt 4.4 deg (limit 14) | thrust 795 N (13 %) | dbl  0.000 kg | weld 1.11 / root 0.95 -> foot 30; host wall 2.11 -> foot 31.75; host wall 2.05 -> foot 40; host wall 1.82 -> foot 50; host wall 1.63 -> foot 60; 
+RLRAI A0    td 1.0: t 3 M8 e/D 1.5 | 0.16 0.27 0.67 0.32 0.59 0.51 | host 1.20 [PB-PM 0.96 / CL-PB 1.20] | rod-end tilt 4.4 deg (limit 14) | thrust 795 N (13 %) | dbl CL-PB 0.073 kg | weld 1.07 / root 0.91 -> foot 30; host wall 1.48 -> foot 31.75; host wall 1.46 -> foot 40; host wall 1.37 -> foot 50; host wall 1.28 -> foot 60; 
+RLRAI A1    td 0.0: t 3 M8 e/D 1.5 | 0.13 0.22 0.55 0.26 0.40 0.94 | host 1.20 [PB-PM 1.20 / CL-PB 0.38] | rod-end tilt 38.6 deg (limit 14) | thrust 3448 N (58 %) | dbl  0.000 kg | weld 0.62 / root 1.58 -> foot 30; weld 0.49 / root 1.26 -> foot 40; host wall 1.36 -> foot 50; host wall 1.28 -> foot 60; 
+RLRAI A1    td 1.0: t 3 M8 e/D 1.5 | 0.13 0.22 0.55 0.26 0.40 0.94 | host 1.03 [PB-PM 1.03 / CL-PB 0.38] | rod-end tilt 38.6 deg (limit 14) | thrust 3448 N (58 %) | dbl PB-PM 0.073 kg | weld 0.58 / root 1.44 -> foot 30; weld 0.46 / root 1.15 -> foot 40; host wall 1.14 -> foot 50; host wall 1.09 -> foot 60; 
+RLFAI A0    td 0.0: t 3 M8 e/D 1.5 | 0.11 0.19 0.48 0.23 0.13 0.14 | host 1.10 [CL-PB 1.09 / CL-PB 1.10] | rod-end tilt 5.4 deg (limit 14) | thrust 674 N (16 %) | dbl  0.000 kg | host wall 1.52 -> foot 30; host wall 1.41 -> foot 40; host wall 1.28 -> foot 50; host wall 1.18 -> foot 60; 
+RLFAI A0    td 1.0: t 3 M8 e/D 1.5 | 0.11 0.19 0.48 0.23 0.16 0.17 | host 0.97 [CL-PB 0.97 / CL-PB 0.97] | rod-end tilt 5.4 deg (limit 14) | thrust 674 N (16 %) | dbl CL-PB 0.065 kg | host wall 1.14 -> foot 30; host wall 1.10 -> foot 40; host wall 1.03 -> foot 50; 
+RLFAI A1    td 0.0: t 3 M8 e/D 1.5 | 0.11 0.19 0.47 0.22 0.34 0.57 | host 0.48 [CL-PB 0.48 / M1-CL 0.41] | rod-end tilt 16.4 deg (limit 14) | thrust 1034 N (24 %) | dbl  0.000 kg | 
+tube mass change of the variant (both sides): +0.108 kg
+
+######## VARIANT CL-PB A
+r6.3b sizes: 2 rows PU-RK / RK-RK_ N -> C
+check: PU-RK in FR 25.4x1.2446, RK-RK_ 25.4x1.2446
+RLRAI A0    td 0.0: t 3 M8 e/D 1.5 | 0.16 0.27 0.67 0.32 0.68 0.59 | host 0.96 [PB-PM 0.96 / CL-PB 0.72] | rod-end tilt 4.4 deg (limit 14) | thrust 795 N (13 %) | dbl  0.000 kg | weld 1.11 / root 0.95 -> foot 30; host wall 1.06 -> foot 31.75; 
+RLRAI A1    td 0.0: t 3 M8 e/D 1.5 | 0.13 0.22 0.55 0.26 0.40 0.94 | host 1.20 [PB-PM 1.20 / CL-PB 0.19] | rod-end tilt 38.6 deg (limit 14) | thrust 3448 N (58 %) | dbl  0.000 kg | weld 0.62 / root 1.58 -> foot 30; weld 0.49 / root 1.26 -> foot 40; host wall 1.36 -> foot 50; host wall 1.28 -> foot 60; 
+RLRAI A1    td 1.0: t 3 M8 e/D 1.5 | 0.13 0.22 0.55 0.26 0.40 0.94 | host 1.03 [PB-PM 1.03 / CL-PB 0.19] | rod-end tilt 38.6 deg (limit 14) | thrust 3448 N (58 %) | dbl PB-PM 0.073 kg | weld 0.58 / root 1.44 -> foot 30; weld 0.46 / root 1.15 -> foot 40; host wall 1.14 -> foot 50; host wall 1.09 -> foot 60; 
+RLFAI A0    td 0.0: t 3 M8 e/D 1.5 | 0.11 0.19 0.48 0.23 0.48 0.46 | host 0.53 [CL-PB 0.52 / CL-PB 0.53] | rod-end tilt 5.4 deg (limit 14) | thrust 674 N (16 %) | dbl  0.000 kg | 
+RLFAI A1    td 0.0: t 3 M8 e/D 1.5 | 0.11 0.19 0.47 0.22 0.34 0.57 | host 0.41 [CL-PB 0.23 / M1-CL 0.41] | rod-end tilt 16.4 deg (limit 14) | thrust 1034 N (24 %) | dbl  0.000 kg | 
+tube mass change of the variant (both sides): +0.443 kg
+
+######## VARIANT PB-PM A
+r6.3b sizes: 2 rows PU-RK / RK-RK_ N -> C
+check: PU-RK in FR 25.4x1.2446, RK-RK_ 25.4x1.2446
+RLRAI A0    td 0.0: t 3 M8 e/D 1.5 | 0.16 0.27 0.67 0.32 0.59 0.51 | host 1.43 [PB-PM 0.57 / CL-PB 1.43] | rod-end tilt 4.4 deg (limit 14) | thrust 795 N (13 %) | dbl  0.000 kg | weld 1.30 / root 1.11 -> foot 30; host wall 2.16 -> foot 40; host wall 1.82 -> foot 50; host wall 1.60 -> foot 60; 
+RLRAI A0    td 1.0: t 3 M8 e/D 1.5 | 0.16 0.27 0.67 0.32 0.59 0.51 | host 1.12 [PB-PM 0.57 / CL-PB 1.12] | rod-end tilt 4.4 deg (limit 14) | thrust 795 N (13 %) | dbl CL-PB 0.059 kg | weld 1.26 / root 1.08 -> foot 30; host wall 1.43 -> foot 40; host wall 1.31 -> foot 50; host wall 1.20 -> foot 60; 
+RLRAI A1    td 0.0: t 4 M8 e/D 1.5 | 0.13 0.17 0.41 0.19 0.38 0.86 | host 0.47 [PB-PM 0.47 / CL-PB 0.43] | rod-end tilt 38.6 deg (limit 14) | thrust 3448 N (58 %) | dbl  0.000 kg | weld 0.64 / root 1.67 -> foot 25.4; weld 0.60 / root 1.58 -> foot 30; weld 0.60 / root 1.58 -> foot 40; weld 0.60 / root 1.58 -> t 4; 
+RURAI A0    td 0.0: t 3 M8 e/D 1.5 | 0.10 0.17 0.42 0.20 0.64 0.59 | host 0.92 [PM-PT 0.92 / PB-PM 0.61] | rod-end tilt 4.5 deg (limit 14) | thrust 243 N (7 %) | dbl  0.000 kg | host wall 1.38 -> foot 30; 
+RURAI A1    td 0.0: t 3 M8 e/D 1.5 | 0.07 0.12 0.29 0.14 0.30 0.88 | host 0.26 [PB-PM 0.26 / PB-PM 0.26] | rod-end tilt 45.5 deg (limit 14) | thrust 2665 N (71 %) | dbl  0.000 kg | weld 0.73 / root 1.92 -> foot 30; weld 0.55 / root 1.51 -> foot 40; weld 0.39 / root 1.12 -> foot 50; 
+tube mass change of the variant (both sides): +0.232 kg
+
+[mrq e011: 8.1 s, finished 20-Nov-2026 10:38:29]

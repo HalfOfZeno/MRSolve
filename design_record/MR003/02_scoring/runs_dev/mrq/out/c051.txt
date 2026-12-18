@@ -1,0 +1,19 @@
+1    26981  engine_diff_mounts.md -> 3_engine_diff 
+1    22281  engine_diff_points.csv -> 3_engine_diff 
+1   122499  carrier_plate_left.png -> 3_engine_diff 
+1   107645  carrier_plate_right.png -> 3_engine_diff 
+1    84143  front_tab_left.png -> 3_engine_diff 
+1    76510  front_tab_right.png -> 3_engine_diff 
+1    10496  ie_aero_reference.md -> 5_intake_exhaust_aero 
+1    15127  MR003_aero_reference_r6p1.csv -> 5_intake_exhaust_aero 
+1    51097  MR003_ie_capsules_revG.csv -> 5_intake_exhaust_aero 
+1    20760  MR003_diffuser_r2_rear.png -> 5_intake_exhaust_aero 
+1    70135  MR003_diffuser_r2_side.png -> 5_intake_exhaust_aero 
+1   111349  MR003_ie_revG_side.png -> 5_intake_exhaust_aero 
+1    95404  MR003_ie_revG_top.png -> 5_intake_exhaust_aero 
+1    19565  actuation_F04G_R05B.md -> 4_actuation 
+1     1180  actuation_points_F04G_R05B.csv -> 4_actuation 
+1      588  score_MR003A_r6p2_both.txt -> 1_frame 
+1     3631  MR003_frame_r6p2_members.csv -> 1_frame 
+
+[mrq c051: 0.3 s, finished 19-Nov-2026 14:01:46]

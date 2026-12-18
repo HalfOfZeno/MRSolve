@@ -1,0 +1,16 @@
+aeroMapPartsWB: 1 WB line(s) parameterised
+stretched nodes: 25 moved +60 (X > 780): M1 M8 M3 MB MT FL1 FL2 CL CU PB PM PT CT DLa DLb DHa DHb EA EB EC ED ELa ELb ME HR | RK / RS to X -284
+r6.3e FINAL: tubes 29.934 (+ hoop length 4894 mm in the hoop row) + gussets 2.00 (25 hot) = 31.934 kg | K 925.3 / 839.6 Nm/deg | FAIL 0 | worst 0.959 (F1_-FL1_) | buckling 0.332
+A2 stretched (estimate): tubes 30.367 (+ hoop length 4894 mm in the hoop row) + gussets 2.08 (26 hot) = 32.447 kg | K 849.8 / 775.8 Nm/deg | FAIL 1 | worst 1.163 (RK-RS) | buckling 0.334
+A2 - r6.3e: frame +0.513 kg (tubes +0.433, gussets +0.08), K -75.5 / -63.8 Nm/deg [ESTIMATE: hoop arc lengths unchanged; the hoop row mass in tube_kg is the r6.3b reference value]
+
+mass / CG: r6.3e (BA1 car) 313.87 kg, CG X 952.9 Z 298.7, front share 0.3852, Izz 97.38 kg m2 | A2 314.71 kg, CG X 999.8 Z 298.7, front share 0.3790, Izz 102.58 kg m2 (massProperties fields: total_kg driver_kg car_kg cg_mm frontFraction cgHeight_m sprung_kg sprungCg_mm Izz_kgm2 Ixx_kgm2 Iyy_kgm2 unsprung_kg)
+static aero: r6.3e ClA 7.0495 CdA 1.8190 CoP 0.3262 | A2 ClA 7.1094 CdA 1.8214 CoP 0.3314
+carToVp wheelbase 1550.0 -> 1610.0
+D.11.1.1.d hairpin: outer-wheel steer needed 21.77 (WB 1550) -> 22.62 deg (WB 1610); r6.3e outer lock 21.77 deg
+
+SCORE r6.3e (BA1 record): capped 574.746 uncapped 611.2783 FSG 417.8787 | times [3.836 4.768 68.931 66.671]
+SCORE A2: capped 570.603 uncapped 602.8515 FSG 411.9740 | times [3.915 4.774 69.097 66.819] (63 s)
+  delta: capped -4.143 uncapped -8.427 FSG -5.905 | per event capped [-4.143 0 0 0]
+
+[mrq e082: 70.1 s, finished 21-Nov-2026 12:16:09]

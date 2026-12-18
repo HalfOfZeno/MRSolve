@@ -1,0 +1,63 @@
+﻿id,source,item,rule,status,next_action,note
+RULES_004-R1b,closeout RULES_004 (22 Nov 15:17Z),Radiator frame upper-outboard corners + duct exit lips (L and R) vs pod skin,"bodywork fit, 5 mm rule (team)",OPEN,SolidWorks (after approval): in the native SLDPRTs offset the pod skin inner face 5 mm and trim the frame corner (chamfer) and the duct exit lip to it; fit a 5 mm EPDM seal at the lip,"frame corner 45 mm3, duct lip 31 mm3 overlap each side, unchanged in COL_005: OCCT Booleans fail on these BSPLINE / welded-frame solids and a rigid duct move would need 17.2 mm"
+RULES_004-B1b,closeout RULES_004 (22 Nov 15:17Z),Head flange bolt hole pattern,CV 1.3.3,OPEN,"Measure the stock insulator pattern (template), drill the 6061 flange, re-check e/D and the 7.5 mm flange-to-cam-cover gap",not in the data (stock PC37 insulator pattern)
+RULES_004-H1,closeout RULES_004 (22 Nov 15:17Z),SolidWorks computer-use approval,-,OPEN,Lead re-approves SOLIDWORKS 2025 for computer use; everything SolidWorks waits on it,lead action
+RULES_004-H2,closeout RULES_004 (22 Nov 15:17Z),FW r4 pick (fw.M vs fw.L),T 8 / T 2.1.4,"CLOSED (stale: lead picked FW r4 hole L, 22 Nov)",Lead picks after the r4 validation report,MR003-AER-FW-CAD-r04-L
+RULES_004-H3,closeout RULES_004 (22 Nov 15:17Z),"Measurements: NARRco rack, team pedal box, PC37 coolant ports, Lifeline QR drawing, clutch cable","T 2.8.3, T 3.20, T 6.1.10",OPEN,Measure per the seat-buck / rack sheets,physical measurement
+RULES_004-H4,closeout RULES_004 (22 Nov 15:17Z),"Rules questions to officials (T 4.2.3, T 3.8.7, tube fairings, bolted 7075 carrier plates as triangulation, LVMS height, T 2.8.9, T 5.4.4, T 4.7.3)",-,OPEN,Send the list to the FS rules desk,official ruling
+RULES_004-H5,closeout RULES_004 (22 Nov 15:17Z),Lap + anti-sub anchorage (FAIL in r3b),T 4.5.3 / T 4.5.4,"CLOSED (lead ADOPTED the FL1 sleeve; RULES_004 ""parked"" is wrong)",Lead un-parks and approves the sleeve,MR003-FRM-SLEEVEFL1-CAD-r03 CURRENT-ISSUED
+RULES_004-H6,closeout RULES_004 (22 Nov 15:17Z),Weld allowable basis,T 3.2.4,OPEN,Lead / official decision on the basis,weld basis 305 assumed; T 3.2.4 180 MPa open; 21 members > 1 on 180 (FRM_007)
+RULES_004-H7,closeout RULES_004 (22 Nov 15:17Z),Tube wall / mill certificates,T 3.2.1 / T 3.2.2,OPEN,Get mill certs; measure 30 x 2.0 and 31.75 x 1.245 walls,purchase documents
+RULES_004-H8,closeout RULES_004 (22 Nov 15:17Z),Noise,CV 3.2.1,OPEN,Design internals after OpenWAM; sound test,muffler internals + sound test
+RULES_004-H9,closeout RULES_004 (22 Nov 15:17Z),OpenWAM tail length / 4-2-1 vs 4-1,handoff 5A.7,OPEN,Team measures cam lift (dial + degree wheel),needs cam lift curves + port data
+RULES_004-H11,closeout RULES_004 (22 Nov 15:17Z),ARB,-,OPEN,ARB workstream; front rocker FE re-check when it lands,"no workable layout yet, no CAD (ARB workstream)"
+RULES_004-H18,closeout RULES_004 (22 Nov 15:17Z),Positive steering stops,T 2.8.3,OPEN,,"+-27.0 mm stops, r1d"
+RULES_004-H21,closeout RULES_004 (22 Nov 15:17Z),"Mentor deck, dashboard import, post-freeze refactor, git commit",-,OPEN,after the swap batch; commit only with the lead,need MATLAB runs / lead
+REG-01,register / coordinator,Front rocker bearing-seat 394 MPa point (voxel artefact): confirm with a SolidWorks tet FE,team FoS,OPEN (phase 2 if time),SW Simulation tet FE on ROCKF r02a,
+REG-02,register / coordinator,"MATLAB re-runs: checkcode on the 3 fixed files, e142, e062, then the d3 re-score",-,OPEN,one mhb queue on the laptop after SolidWorks closes,
+REG-03,register,Weld allowable basis 305 vs 180 MPa (21 members > 1 at 180),T 3.2.4,OPEN (lead),see RULES_004 H6,
+REG-04,structures,IA adhesive TDS >= 24 MPa (DP460-class),T 3.17.5 / 3.17.7,OPEN,buy + datasheet,
+REG-05,structures,CP r2 overrun bound case 15 [A] (M2 14 vs 12 mm),-,OPEN (lead),,
+REG-06,structures,S1 r2k +0.18 kg/neck accepted provisionally; 3D clearance to the wing LE and CT-CU,T 8.3,OPEN,,
+REG-07,structures,BT-FB / BT-F8 included angle 24.9 deg weld access (pre-existing),weld,OPEN,welder: sequence or fishmouth gusset,
+REG-08,steering,"NARRco clevis M8 pin vs HXAM-5T 5/16 bore, ball width 0.813 in",-,OPEN,measure the rack,
+REG-09,uprights r2,Upright FE + fillets + pocketing to 0.65/0.70 kg; hub FE; bearing s0 1.4-1.6 (LAT20); Keizer bore 57.1 vs 56.0 and offset (hub face 20 mm outboard: rim mounting face >= 20 mm); W55x2x26 spline [A],T 2.6,OPEN,uprights workstream,
+REG-10,ARB r01a,"Front clearances 0.14-4.3 mm (pickup 8-10 mm along the rocker axis, bar +5 Z, blade -5; or FDCP ~10 mm forward); rear blades fail fatigue (multi-hole lever arms); ARB vs steering at full lock; pillow blocks + hub torque interface; front rocker FE with the ARB pickup",-,OPEN,ARB workstream,
+REG-11,close-out,COL_005 partial: radiator frame corners + duct lips vs pod skin (R1b): trim natively in SolidWorks,team 5 mm,OPEN (phase 2),,
+REG-12,register C14,Tabs r6.3f FLFAI plates vs the r6.3g6 BB-PL / BT-PL tube move,-,CLOSED (tabs r6.3g7 re-landed; audit P13),,
+REG-13,register C21,Skeleton r6.3g6 still carries r6.3e steering rows (TRI/TRO/RS/RK/rack clamps: RULES_004 ST1 diff not applied) and R05B rear actuation rows (RR5 not applied); RK/RS are frame nodes (rack stub tubes 3.4 mm off the r1c rack),-,CLOSED (r6.3g7 applies ST1 + RR5),,
+REG-14,register C3,CarIssue.SLDASM saved 14:23Z with no log entry: list its components before any swap (backup DONE: 02_cad\archive\asm_backup_22nov_1500),-,OPEN (phase 2 step 0),lead asked,
+AUD-P01,CAD audit r01,"T 2.6.4: front tie rod to rim 4.45 mm with the rim at -3.03 deg static camber (exact B-rep, droop -25, rack -27)",T 2.6.4,CLOSED (steering r1e = STR-STEER r05: 6.04 mm exact),,
+AUD-P02/P03,CAD audit r01,FL1 sleeve r03 vs fuel tank r3 (262 mm3/side) and LV battery (249 mm3),packaging,CLOSED (tank r04 + LV battery r02: 0.000 mm3),close-out: fixes to 02_cad\wip,
+AUD-P04/P05,CAD audit r01,"Firewall reference r01 cuts through the 95M driver (65 cm3), shoulder belts (352 mm3), FL1 sleeves (66 mm3): firewall out of date",T 4 / firewall rules,OPEN,close-out,
+AUD-P06,CAD audit r01,Fuel rail + injectors vs coolant header hoses (plenum r1 1104 + 421 mm3; persists on plenum r2),packaging,OPEN,close-out / IE,
+AUD-P07,CAD audit r01,"Fuel lines r02 through the shifter air tank (13 bodies, up to 137 mm3)",packaging,OPEN,close-out,
+AUD-P08-P11,CAD audit r01,Duplicates to strip in the swap: PUSHF rocker/damper placeholders; DRV_002 CP r1 plates + CP tabs; F1 tab r3 in FWMNT,mass / clash,OPEN (phase 2),integrator,
+AUD-P12,CAD audit r01,TABS r6.3g7 tab 70 vs remote oil filter (84 mm3),packaging,OPEN,close-out,
+AUD-P14,CAD audit r01,Bodywork r2 to clear internals (bodywork A CONCEPT intersects 122 body pairs); insert hidden in a Bodywork display state,-,OPEN,bodywork,
+AUD-P15,CAD audit r01,Skeleton r6.3g7 FWA/FWS rows still at the F1 r2 stations (arm r3 bolts at X -576 / -516),-,CLOSED (r6.3g8),structures (r6.3g8),
+AUD-P16,CAD audit r01,"META,frame tag still r6.3e in r6.3g6/g7 (METAFIX copies made); check g8 before the m1k rebuild",-,OPEN,structures / integrator,
+AUD-G1,CAD audit r01,Rear upright r02a to the RR5 pushrod outer end 2.87 mm static: re-check at bump with WISHR r02,team 3 mm,OPEN,suspension,
+AUD-G2,CAD audit r01,Wheel r2 CAD at 0 deg camber vs the cambered hub bore; Keizer offset (hub face 20 mm outboard) and spigot 57.1 vs 56.0,T 2.6.4,OPEN,phase 2 mate + measure,
+G7-01,structures r6.3g7,TRI rack-clamp tabs (needs the clamp measurement),-,OPEN,,
+G7-02,structures r6.3g7,Re-wrap the PU-RK doublers; check the E1 saddle,-,OPEN,,
+G7-03,structures r6.3g7,RR5 ear-1 host utilization 1.16; FE with RR5 / r1d loads running,frame FE,OPEN,,
+G7-04,structures r6.3g7,Find the r6.3f tab generator for a full regeneration,-,OPEN,,
+SUS-01,suspension,Rear pushrod lug on the wishbone is single shear as drawn: T 10.2.5 needs double shear or a captured large washer,T 10.2.5,OPEN,,
+SUS-02,suspension,"Upright r02a rear toe-link outer clevis M8 / 18 mm gap: HXAM-4T needs 1.45 mm spacers + 6.5 mm re-drill (AN4), or a top-hat bush",-,OPEN,,
+SUS-03,suspension,ROCKR r03b clevis prong rim R13 -> R11 on the link side (drawing note),-,OPEN,,
+IE-01,plenum r2,Fuel rail 17.4 mm to the harness bar (target 18.2); filter element 160x216x30 (supplier); CV 1.8.3 airbox reading (officials); snorkel vs lower inlet (measure intake temp); intake 3.23 kg vs 2.4 kg budget,CV 1.8.3,OPEN,,
+FW-01,CAD audit r01,FW r4 rebuild note numbers wrong (skirt 57.0->46.6 / 73.1->66.4; +15.6 uniform): erratum sidecar written,-,CLOSED (erratum),aero\MR003_aero_wing_front_r4_rebuild_note_ERRATUM_22nov.md,
+FRM-01,coordinator,Frame SolidWorks rebuild waits for r6.3g8 (skeleton + tabs + ear check); set MR003_csv.txt to the g8 file (META checked),-,OPEN (phase 2),,
+G8-01,structures r6.3g8,Ear-2 L to rocker arm root 3.4 mm (rocker relief queued with suspension),-,OPEN,,
+G8-02,structures r6.3g8,Real tab-check run (the scaled check is approximate),-,OPEN,,
+G8-03,structures r6.3g8,Ear-1 weld 1.61 on the 180 MPa basis (weld-basis decision),T 3.2.4,OPEN (lead),,
+G8-04,structures r6.3g8,Gusset-credited node ends CU_L-PM_L 1.04 and PM_L-DHa 1.03,frame FE,OPEN,,
+PH2-01,integrator,Macro control MR003_csv.txt must point at MR003\02_cad\current\MR003-FRM-FRAME-SKEL-r6.3g8-METAFIX.csv; the write was refused by the permission system: lead / user to approve or edit by hand,-,OPEN (needs approval),00_admin\phase2\MR003_csv.txt.r6p3g8,
+PH2-02,integrator,Superseded r6.3g7 skeleton + tabs written by structures are still in 02_cad\current (moving them was refused): owner to move to archive,-,OPEN,,
+PH2-03,integrator,Right-hand corner assemblies (GP200 + disc) needed for the swap (only CornerAssy F/L and R/L exist),-,OPEN,uprights workstream,
+AUD-P17,CAD audit r03,Oil filter r03 body 3 touches exhaust H2a body 4 (exact 0.000 mm): hot-surface contact,CV / heat,OPEN,close-out,
+AUD-N1,CAD audit r03,"Fuel lines r03 bodies 4/5 overlap frame r6.3g8 F8-M1 lower side tubes (94 / 117 mm3, solid-OD tubes): P-clip or pass-through?",packaging,OPEN,close-out,
+AUD-N2,CAD audit r03,Coolant header r04 body 57 overlaps CT_L-CU_L (80 mm3); 2.0-2.9 mm to the shifter (7 bodies),packaging,OPEN,close-out,
+AUD-P06/P07/P12,CAD audit r03,Fuel rail vs coolant header / fuel lines vs shifter / tab 70 vs oil filter,packaging,CLOSED by swirl r04 / lines r03 / oil filter r03 (but see AUD-N1/N2/P17),,
+REG-15,register C5,Switch the macro control MR003_csv.txt (OneDrive ...\ctl\) to the r6.3g8 skeleton (META-checked) before the frame rebuild,-,OPEN (phase 2),,

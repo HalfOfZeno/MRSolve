@@ -1,0 +1,37 @@
+pr_setup: 26 tubes (incl. 4 FUFAI plate pseudo-tubes), 40 keep-out clouds, 2 boxes; keepOutClearance 17; footwell rows 41
+st_setup: TRI [-125.9712 144.75 308.0666] TRO [-112.9153 548.7564 337.8929] | rackTravel 67.68 mm | track 1250.0 wheelbase 1550.0 | hairpin outer >= 21.77 deg | 22 tubes, 41 keep-outs
+keep-out file: r6.3e cockpit MR003_footwell_keepout.csv (41 capsules)
+adopted, footwell >= 17: FEAS  Ack FL   9.8 % (mean  10.7) | bump RMS 0.260, toe@+30 -0.668 | tie 10.0 deg (off-axis 213 N) | clr  5.37 (PU_L-RK_L) | keep-out   17.0 | head r 149.8 ear r 160.1 | suite viol 0
+  TRI [-122.72 164.75 309.1408] TRO [-108.62238 554.93396 338.4351]
+adopted, footwell >= 10: FEAS  Ack FL   9.8 % (mean  10.7) | bump RMS 0.260, toe@+30 -0.668 | tie 10.0 deg (off-axis 213 N) | clr  5.37 (PU_L-RK_L) | keep-out   17.0 | head r 149.8 ear r 160.1 | suite viol 0
+  TRI [-122.72 164.75 309.1408] TRO [-108.62238 554.93396 338.4351]
+adopted, footwell >= 0: FEAS   Ack FL   9.8 % (mean  10.7) | bump RMS 0.260, toe@+30 -0.668 | tie 10.0 deg (off-axis 213 N) | clr  5.37 (PU_L-RK_L) | keep-out   17.0 | head r 149.8 ear r 160.1 | suite viol 0
+  TRI [-122.72 164.75 309.1408] TRO [-108.62238 554.93396 338.4351]
+r6.3e as issued                Ack FL   2.6 % (mean   3.3) | bump RMS 0.259, toe@+30 -0.682 | tie  9.5 deg (off-axis 203 N) | clr  3.17 (PU_L-RK_L) | keep-out   17.2 | head r 153.0 ear r 163.3 | suite viol 2
+  TRI [-125.97122 144.75 308.06664] TRO [-112.91531 548.75638 337.89291]
+VARIANT TRI Y 144.75 balanced: FEAS J 69.25 Ack FL  10.0 % (mean  10.9) | bump RMS 0.281, toe@+30 -0.748 | tie 10.0 deg (off-axis 213 N) | clr  3.11 (PU_L-RK_L) | keep-out   17.0 | head r 148.0 ear r 158.3 | suite viol 0
+  TRI [-122.72 144.75 309.1408] TRO [-104.81906 554.83373 340.32774]
+  variant - adopted: Ack +0.2 %, bump RMS +0.021 deg, tie +0.0 deg, frame clr -2.26 mm, keep-out +0.0 mm, J +4.28 (adopted J 64.98)
+  rocker / links clearance: adopted 9.42 (upper wishbone front leg), variant 7.88 (upper wishbone front leg)
+
+hpFront.tie: inner0 [-125.97122 144.75 308.06664] -> [-122.72 164.75 309.1408] | outer0 [-112.91531 548.75638 337.89291] -> [-108.62238 554.93396 338.4351] | rack shift [3.2512 0 1.0742] mm (RK / RS follow)
+moved FE nodes: RK RS
+r6.3e FINAL (as issued): tubes 29.934 + gussets 2.00 (25 hot) = 31.934 kg | K 925.3 / 839.6 | FAIL 0 | worst 0.959 (F1_-FL1_) | hot ends ungusseted 0
+  rack members: PU-RK 0.187 | PU_-RK_ 0.199 | RK-RS 0.283 | RS-RS_ 0.015 | RS_-RK_ 0.282
+r6.3e + adopted steering: tubes 29.939 + gussets 2.00 (25 hot) = 31.939 kg | K 925.3 / 839.6 | FAIL 0 | worst 0.959 (F1_-FL1_) | hot ends ungusseted 0
+  rack members: PU-RK 0.217 | PU_-RK_ 0.223 | RK-RS 0.327 | RS-RS_ 0.016 | RS_-RK_ 0.318
+pass rules (adopted steering): {"FAIL0":true,"allHotGusseted":true,"K_ge_r63d":true}
+
+cornerMemberForces output (first FL row, adopted): Fm.members.upperFront -150.1 ; Fm.members.upperRear -82.04 ; Fm.members.lowerFront 882.7 ; Fm.members.lowerRear 106.8 ; Fm.members.tieRod -54.85 ; Fm.members.pushrod -629.6 ; Fm.members.damper -306.8 ; Fm.members.lengths_mm.upperFront 357.5 ; Fm.members.lengths_mm.upperRear 350.3 ; Fm.members.lengths_mm.lowerFront 384.1 ; Fm.members.lengths_mm.lowerRear 375.7 ; Fm.members.lengths_mm.tieRod 391.5 ; Fm.members.lengths_mm.pushrod 401.6 ; Fm.members.lengths_mm.damper 186.1 ; Fm.pivots.upperFront [-69.998 -131.45 -19.074] ; Fm.pivots.upperRear [39.505 -71.768 -4.321] ; Fm.pivots.lowerFront [402.23 787.53 -27.553] ; Fm.pivots.lowerRear [-64.541 87.742 22.819] ; Fm.pivots.tieRodInner [-2.0351 -54.713 -3.2648] ; Fm.pivots.rockerPivot [-217.25 -181.31 226.47] ; Fm.pivots.damperChassis [-87.911 -287.08 63.06] ; Fm.pivotShear_N.upperFront 1.197e-11 ; Fm.pivotShear_N.upperRear 6.282e-12 ; Fm.pivotShear_N.lowerFront 60.5 ; Fm.pivotShear_N.lowerRear 31.34 ; Fm.ballJoints.upper [30.493 203.22 23.395] ; Fm.ballJoints.lower [-32.528 -406.89 -284.8] ; Fm.ballJoints.tieRodOuter [2.0351 54.713 3.2648] ; Fm.ballJoints.upper_N 206.8 ; Fm.ballJoints.lower_N 497.7 ; Fm.ballJoints.tieRodOuter_N 54.85 ; Fm.tyreForce [0 148.96 258.14] ; Fm.contactPatch [0.30734 625.31 -6.2186]
+70 upright rows, 14 cases | max |resid| 4.02e-10 N (statics closure)
+  CP   max design    4761 N (Combined braking + lateral (friction ellipse, 45 deg) (right turn)) ->    4761 N (Combined braking + lateral (friction ellipse, 45 deg) (right turn))
+  UBJ  max design    4658 N (Max braking (lap sim peak)) ->    4676 N (Max braking (lap sim peak))
+  LBJ  max design    8572 N (Max braking (lap sim peak)) ->    8571 N (Max braking (lap sim peak))
+  TRO  max design    1223 N (Combined braking + lateral (friction ellipse, 45 deg) (right turn)) ->    1283 N (Combined braking + lateral (friction ellipse, 45 deg) (right turn))
+  chassis TRI_L    max raw    815 ->    855 N
+  chassis FBCP_L   max raw   1999 ->   1997 N
+  chassis FLFAI_L  max raw   9793 ->   9784 N
+  chassis FUFAI_L  max raw   3671 ->   3689 N
+not issued (ST_ISSUE false): outputs in C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\steer\issue only
+
+[mrq e091: 15.6 s, finished 21-Nov-2026 12:46:39]

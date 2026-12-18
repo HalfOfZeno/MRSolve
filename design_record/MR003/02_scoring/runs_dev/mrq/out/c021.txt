@@ -1,0 +1,42 @@
+                 file: 'C:\Users\yoges\Documents\FSAE_SimSuite\runs\_dev\frame2\MR003_frame_r6p1_skeleton.csv'
+               points: 129
+              members: 77
+                hoops: 2
+                 tabs: 28
+                links: 44
+              gussets: 32
+    maxTabFootDist_mm: 60.8992
+
+HOOP,Front Hoop,hoop,H,30,2,F1_L:0;FH_CORNER_L:150;FH_CORNER_R:150;F1_R:0,0.451,,FS T 3.10 Front Hoop
+HOOP,Main Hoop,hoop,H,30,2,M1_L:0;MH_TAPER_L:100;MH_CORNER_L:150;MH_CORNER_R:150;MH_TAPER_R:100;M1_R:0,0.2435,,FS T 3.9 Main Hoop (one piece; lean 0.
+  B: 27 elements  12.24 m 11.460 kg
+  C: 35 elements  11.79 m  8.740 kg
+  H: 21 elements   4.97 m  6.862 kg
+  N: 14 elements   3.27 m  1.301 kg
+total tube 32.26 m; nodes BT [-567.6 184.1 492.25] BB [-567.6 184.1 174]; PU-RK kept 1, RK-RK_ kept 1
+S12:     [~, loc] = ismember(gt.member, F.lab(:)); tube = loc > 0; tube(tube) = ~isP(loc(tube));   % tubes only (no plates, no engine tie)
+S13:     fail = strcmp(gt.status, 'FAIL') & tube; gus = strcmp(gt.status, 'gusset') & tube;
+S14:     A = pi / 4 * (F.D.^2 - (F.D - 2 * F.t).^2); mt = sum(rho * A(~isP) .* F.L(~isP));
+S15:     hist(end + 1, :) = [pass, nnz(fail), nnz(gus), mt]; %#ok<AGROW>
+S16:     if ~any(fail), break, end
+S17:     ch = false; cen = M.centreNames;
+S18:     for e = find(fail)'
+S19:         p = strsplit(gt.member{e}, '-'); a = p{1}; b = p{2};
+S20:         r = find((strcmp(M.members.a, a) & strcmp(M.members.b, b)) | (strcmp(M.members.a, b) & strcmp(M.members.b, a)), 1);
+S21:         if isempty(r), a2 = fl(a, cen); b2 = fl(b, cen);
+S22:             r = find(strcmp(M.members.mirror, 'y') & ((strcmp(M.members.a, a2) & strcmp(M.members.b, b2)) | (strcmp(M.members.a, b2) & strcmp(M.members.b, a2))), 1); end
+S23:         if isempty(r), continue, end
+S24:         k = find(strcmp(ord, M.members.tube{r})); if isempty(k) || k == numel(ord), continue, end
+S25:         M.members.tube{r} = ord{k + 1}; ch = true;
+S26:     end
+S27:     if ~ch, break, end
+S28: end
+S29: out = struct('fail', nnz(fail), 'nGusset', nnz(gus), 'gusset_kg', 0.040 * sum(gt.hotEnds(gus)), 'tube_kg', mt, 'plate_m', sum(F.L(isP)) / 1000, 'worst', max([0; gt.utilG(tube)]), 'Q', Q, 'passes', size(hist, 1));
+S30: end
+S31: function s = fl(s, cen)
+S32: if any(strcmp(cen, s)), return, end
+S33: if endsWith(s, '_'), s = s(1:end - 1); else, s = [s '_']; end
+S34: end
+S35: 
+
+[mrq c021: 3.1 s, finished 19-Nov-2026 10:53:45]

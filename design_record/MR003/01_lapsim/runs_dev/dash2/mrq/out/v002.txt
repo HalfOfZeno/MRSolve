@@ -1,0 +1,116 @@
+ M app/MRSolve.m
+ M solveline/solvelineStages.m
+ M solveline/stageViews.m
+?? "Claude outputs/"
+?? app/pages/pageAero.m
+?? app/pages/pageIntakeExhaust.m
+?? data/car/MR003/MR003_aero_geometry_revA.csv
+?? data/car/MR003/MR003_ie_capsules_revD.csv
+?? proposals/
+?? reports/ranking/ranking_v2c.mat
+?? runs/20261116T043541_8398bd/
+?? runs/20261116T175511_48454f/
+?? runs/20261116T183209_60c1bb/
+?? runs/20261116T183231_8f5287/
+?? runs/20261116T183333_6c456d/
+?? runs/20261116T183347_7f4230/
+?? runs/20261116T184728_44fd59/
+?? runs/20261116T185418_4b975e/
+?? runs/20261116T190033_41483d/
+?? runs/20261116T194008_78206a/
+?? runs/20261116T194915_aab417/
+?? runs/20261116T195207_7bd130/
+?? runs/20261116T203404_929316/
+?? runs/20261116T211240_4d443d/
+?? runs/20261116T211240_7b1195/
+?? runs/20261116T222818_f067f2/
+?? runs/20261116T223158_9ca398/
+?? runs/20261116T231639_f7a19e/
+?? runs/20261117T001344_351310/
+?? runs/20261117T044836_737526/
+?? runs/20261117T044836_8d2b84/
+?? runs/20261117T074153_80442f/
+?? runs/20261117T080410_90985b/
+?? runs/20261117T080909_7c31b2/
+?? runs/20261117T081551_83d983/
+?? runs/20261117T084536_2c0b45/
+?? runs/20261117T084536_68f0fc/
+?? runs/20261117T084536_7506b0/
+?? runs/20261117T084536_99f82e/
+?? runs/20261117T092651_80f93c/
+?? runs/20261117T092651_93df28/
+?? runs/20261117T094515_a98f3c/
+?? runs/20261117T094515_de0b54/
+?? runs/20261117T094516_000a66/
+?? runs/20261117T094722_9bcb42/
+?? runs/20261117T122803_e5ad34/
+?? runs/20261117T133906_ee6002/
+?? runs/20261117T141155_cef7b0/
+?? runs/20261117T141729_5aca80/
+?? runs/20261117T145619_1b67a2/
+?? runs/20261118T085754_f600d8/
+?? runs/20261118T090547_2b23c7/
+?? runs/20261119T082614_95bf14/
+?? runs/20261119T083730_964ef8/
+?? runs/20261119T090739_5108be/
+?? solveline/stages/stageAeroPackage.m
+?? solveline/stages/stageIntakeExhaust.m
+?? solveline/views/viewAeroPackage.m
+?? solveline/views/viewIntakeExhaust.m
+?? viz/app/vizAeroConfigs.m
+?? viz/app/vizAeroMap.m
+?? viz/app/vizAeroSide.m
+?? viz/app/vizIeLayout.m
+?? viz/app/vizIeMargins.m
+
+16: %   solvelineName  'derive' | 'evaluate' | 'export' | 'visualize' (or a solveline of opts.registry)
+27: %     .registry      stage registry function name (default 'solvelineStages')
+66: rows = feval(o.registry, solvelineName);
+319: 'registry', 'solvelineStages', 'cache', 'use', 'stopOnGateFail', true, 'requireGit', false, ...
+332: for f = {'root', 'codeRoot', 'runId', 'registry', 'cache', 'specDir', 'cancelFile'}
+518: 'registry', o.registry, 'cache', o.cache, 'stopOnGateFail', o.stopOnGateFail, 'requireGit', o.requireGit, ...
+19: PAGES = {'Runs', 'Car', 'Corners', 'Setup', 'Mass', 'Aero', 'IntakeExhaust', 'Lap', 'Structure', 'Robustness', 'Revisions', 'Export'}
+23: IMPLEMENTED = {'Runs', 'Mass', 'Aero', 'IntakeExhaust', 'Lap', 'Robustness'}
+30: function app = MRSolve(store, runA, runB, opts)
+43: function delete(app)
+47: function show(app, key)
+53: if any(strcmp(MRSolve.IMPLEMENTED, key))
+77: function selectRuns(app, runA, runB)
+86: function refresh(app)
+97: function t = bannerText(app), t = app.banner.Text; end
+98: function t = statusText(app), t = app.statusLbl.Text; end
+102: function build(app, T, vis)
+125: function refreshBanner(app)
+146: function s = stampOf(app)
+151: function status(app, msg), app.statusLbl.Text = msg; end
+155: function ids = runIds(T)
+159: function v = pickItem(items, want)
+    {'.'}    {'..'}    {'pageAero.m'}    {'pageIntakeExhaus…'}    {'pageLap.m'}    {'pageMass.m'}    {'pagePending.m'}    {'pageRobustness.m'}    {'pageRuns.m'}
+  Columns 1 through 8
+    {'.'}    {'..'}    {'appShellFixture.m'}    {'test_app_design_…'}    {'test_app_shell.m'}    {'test_app_smoke.m'}    {'test_page_mass.m'}    {'test_runstore.m'}
+  Columns 9 through 10
+    {'test_viz_ranked.m'}    {'test_viz_readonl…'}
+  Columns 1 through 6
+    {'20261117T141729_…'}    {'20261117T145619_…'}    {'20261118T085754_…'}    {'20261118T090547_…'}    {'20261119T082614_…'}    {'20261119T083730_…'}
+  Columns 7 through 9
+    {'20261119T090739_…'}    {'_cache'}    {'_dev'}
+"Image Name","PID","Session Name","Session#","Mem Usage"
+"MATLAB.exe","8728","Console","2","77,068 K"
+"MATLAB.exe","15908","Console","2","492,944 K"
+"MATLAB.exe","22916","Console","2","129,160 K"
+"MATLAB.exe","12444","Console","2","510,972 K"
+"MATLAB.exe","1752","Console","2","504,120 K"
+"MATLAB.exe","17044","Console","2","488,904 K"
+"MATLAB.exe","32604","Console","2","398,204 K"
+"MATLAB.exe","21964","Console","2","381,516 K"
+"MATLAB.exe","20024","Console","2","256,088 K"
+"MATLAB.exe","23808","Console","2","346,128 K"
+"MATLAB.exe","7176","Console","2","89,444 K"
+"MATLAB.exe","34388","Console","2","1,098,692 K"
+"MATLAB.exe","11648","Console","2","562,296 K"
+"MATLAB.exe","15604","Console","2","394,920 K"
+"MATLAB.exe","32088","Console","2","1,022,580 K"
+"MATLAB.exe","8696","Console","2","1,061,144 K"
+
+
+[mrq v002: 2.9 s, finished 20-Nov-2026 02:03:00]

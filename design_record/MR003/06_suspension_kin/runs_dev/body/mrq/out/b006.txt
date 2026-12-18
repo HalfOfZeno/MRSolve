@@ -1,0 +1,36 @@
+VLM free-air CL 0.3848
+shape: kSpan 0.803 dxcp 0.685 xcpVlm 1.320 xcp1D 0.635 ClAvlm 1.290 (1.5 s)
+floor r2-like at 35/45: ClA 1.957 CdA 0.0399 xcp 1.320 zD 0.060
+  zone centre ClA 0.813 CdA 0.0104 Cpt -1.64 eta 0.715 kred 1.00 AR 3.58
+  zone tunnels ClA 1.144 CdA 0.0294 Cpt -1.85 eta 0.715 kred 1.00 AR 6.76
+floor grid (hF 15/35/55 x hR 25/45/65):
+    1.5924    0.8645    0.4504
+    1.1585    1.9568    1.3731
+    0.5872    1.6412    1.9742
+
+(0.15 s)
+cool V 10: Vf 1.57 Q 6.1 kW D 0.94 N CdA 0.0169 Vex 2.8 dP 54
+cool V 15: Vf 2.94 Q 9.9 kW D 2.40 N CdA 0.0192 Vex 5.2 dP 115
+cool V 20: Vf 4.53 Q 13.4 kW D 4.57 N CdA 0.0206 Vex 7.9 dP 195
+cool V 30: Vf 8.20 Q 19.1 kW D 10.96 N CdA 0.0220 Vex 13.9 dP 402
+core at 5 m/s face: Q 14.2 kW dP 220 Pa eps 0.64 j 0.0192 f 0.1577 Re 440
+design (1 x 0.30 x 0.25): Qavg 9.2 kW CdA 0.0206 mRad 2.05 kg pod 0.084
+                   <strong>component</strong>                     <strong>CdA_m2</strong>       <strong>z_m</strong>  
+    <strong>________________________________________</strong>    <strong>________</strong>    <strong>_______</strong>
+
+    {'wheels front (2)'                    }       0.145     0.2615
+    {'wheels rear (2)'                     }     0.12325     0.2615
+    {'body (nose, hatch, cockpit surround)'}      0.1308      0.391
+    {'sidepod L'                           }      0.0244       0.22
+    {'sidepod R'                           }      0.0252       0.22
+    {'driver helmet'                       }       0.027      0.916
+    {'main hoop + braces above the body'   }      0.0636          1
+    {'suspension links (exposed)'          }    0.089632     0.2674
+    {'engine bay / rear protrusions'       }        0.03       0.55
+    {'interference / excrescence'          }    0.032944    0.39613
+
+body CdA 0.6918 z 0.396 wheel share 0.39
+port check full: max |dClA| 0 |dCdA| 0 |dCoP| 0 |dzD| 0 |dClAF| 0
+port check wings: 0 0 0
+
+[mrq b006: 3.7 s, finished 21-Nov-2026 01:04:09]

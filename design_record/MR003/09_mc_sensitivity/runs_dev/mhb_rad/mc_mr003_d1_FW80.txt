@@ -1,0 +1,25 @@
+held: tyre grip held at nominal (tires.gripUncertainty.active = false): held at nominal until the TTC data arrive (user, 15 Nov 2026)
+factor CFD downforce factor     aero.cfdFactor set    truncnormal mean 0.800 sd 0.100 on [0.600 1.000]
+factor CdA factor               aero.CD        scale  truncnormal mean 1.000 sd 0.075 on [0.850 1.150]
+factor driver skill             driver.skill   set    truncnormal mean 0.950 sd 0.025 on [0.900 1.000]
+TEST CdA factor 0.850 vs 1.150: uncapped 594.1578 vs 588.5269 (endurance lap 67.249 vs 67.382 s)
+  design  1 [0.6 0.85 0.9]: capped 512.058 uncapped 515.803 (33 s)
+  design  2 [1 0.85 0.9]: capped 551.172 uncapped 563.393 (62 s)
+  design  3 [0.8 1 0.9]: capped 529.770 uncapped 537.246 (95 s)
+  design  4 [0.6 1.15 0.9]: capped 507.765 uncapped 510.979 (130 s)
+  design  5 [1 1.15 0.9]: capped 546.560 uncapped 557.934 (157 s)
+  design  6 [0.8 0.85 0.95]: capped 571.487 uncapped 594.158 (190 s)
+  design  7 [0.6 1 0.95]: capped 550.237 uncapped 566.135 (225 s)
+  design  8 [0.8 1 0.95]: capped 569.596 uncapped 591.388 (253 s)
+  design  9 [1 1 0.95]: capped 574.279 uncapped 616.207 (287 s)
+  design 10 [0.8 1.15 0.95]: capped 567.221 uncapped 588.527 (318 s)
+  design 11 [0.6 0.85 1]: capped 575.000 uncapped 620.113 (350 s)
+  design 12 [1 0.85 1]: capped 575.000 uncapped 673.450 (383 s)
+  design 13 [0.8 1 1]: capped 574.173 uncapped 644.059 (414 s)
+  design 14 [0.6 1.15 1]: capped 572.818 uncapped 614.548 (445 s)
+  design 15 [1 1.15 1]: capped 573.114 uncapped 667.070 (479 s)
+
+MC (20000 samples, seed 1): uncapped mean 591.19 sd 26.05 P10 556.66 P50 591.32 P90 625.53 | capped mean 563.87 sd 12.60 P10 544.15 P50 569.51 P90 574.50
+per event capped P10 [73.47 75 94.13 301] | P50 [74.18 75 100 320.4] | P90 [74.88 75 100 325]
+surrogate leave-one-out max |error| 0.17 pts uncapped (gate 3) -> true
+variance share (capped, main effects): CFD downforce factor 0.22, CdA factor 0.01, driver skill 0.78

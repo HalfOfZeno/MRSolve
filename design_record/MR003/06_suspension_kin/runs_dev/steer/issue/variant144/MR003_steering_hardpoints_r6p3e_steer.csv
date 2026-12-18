@@ -1,0 +1,8 @@
+# MR003 r6.3e steering geometry adopted 21 Nov 2026 (lead): e083 best feasible balanced, footwell >= 17, PROVISIONAL until the ergonomics r2 foot / shin capsules. Car axes X rearward from the front axle, Y left, Z up, mm. SolidWorks _rh copies: Y_sw = -Y.
+point,x,y,z,was_x,was_y,was_z
+TRI_L,-122.7200,144.7500,309.1408,-125.9712,144.7500,308.0666
+TRO_L,-104.8191,554.8337,340.3277,-112.9153,548.7564,337.8929
+TRI_R,-122.7200,-144.7500,309.1408,-125.9712,-144.7500,308.0666
+TRO_R,-104.8191,-554.8337,340.3277,-112.9153,-548.7564,337.8929
+RACK_AXIS_CENTRE,-122.7200,0,309.1408,-125.9712,0,308.0666
+RACK_SHIFT,3.2512,0,1.0742,0,0,0

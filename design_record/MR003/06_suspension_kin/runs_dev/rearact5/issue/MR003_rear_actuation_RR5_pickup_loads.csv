@@ -1,0 +1,201 @@
+# MR003 rear actuation RR5 (21 Nov 2026), lead-accepted point = queue job e128 (runs/_dev/rearact5/RR5p_seed.mat). Midnight Racing, FS 2027 v1.0.
+# ACCEPTED DEVIATIONS (lead, 21 Nov): usable travel 50.86 mm (limit 51.2); rod / damper out of plane 8.34 / 8.30 deg (limit 8); load line 18.34 mm from the bearing mid-point (limit 18); ~0.34 mm short on the remaining active rows (tab windows 23, axle to PB-PM 17.1, pickup clevis 28, rear-ear lever 45, keep-out / ride-length / body clearances).
+# MR 1.016, progression 1.108, min transmission 41.6 deg, pivot load ratio 2.978, bearing span 44.1 mm (HK1516 pair, raw s0 2.14), axis (unit, ear1 -> ear2) [-0.83275 -0.27275 0.4818].
+# frame FE r6.3e + RR5 (rr5_fe.m on RR5p_seed.mat): force magnitude the suspension applies ON the frame at each rear pickup, N; raw = unfactored, design = raw x factor (1.5 lap-sim ggv, 1.15 design cases)
+case_no,case,kind,factor,pickup,F_raw,F_design
+1,"Max lateral (lap sim peak, left turn)",ggv,1.50,RUFAI_L,1136.8,1705.2
+1,"Max lateral (lap sim peak, left turn)",ggv,1.50,RURAI_L,290.1,435.2
+1,"Max lateral (lap sim peak, left turn)",ggv,1.50,RLFAI_L,1127.7,1691.6
+1,"Max lateral (lap sim peak, left turn)",ggv,1.50,RLRAI_L,2091.3,3136.9
+1,"Max lateral (lap sim peak, left turn)",ggv,1.50,RTLI_L,409.5,614.3
+1,"Max lateral (lap sim peak, left turn)",ggv,1.50,RBCP_L,2545.8,3818.7
+1,"Max lateral (lap sim peak, left turn)",ggv,1.50,RDCP_L,873.9,1310.9
+1,"Max lateral (lap sim peak, left turn)",ggv,1.50,RUFAI_R,755.1,1132.6
+1,"Max lateral (lap sim peak, left turn)",ggv,1.50,RURAI_R,1670.7,2506.1
+1,"Max lateral (lap sim peak, left turn)",ggv,1.50,RLFAI_R,2687.2,4030.8
+1,"Max lateral (lap sim peak, left turn)",ggv,1.50,RLRAI_R,2733.8,4100.7
+1,"Max lateral (lap sim peak, left turn)",ggv,1.50,RTLI_R,733.7,1100.5
+1,"Max lateral (lap sim peak, left turn)",ggv,1.50,RBCP_R,6143.1,9214.7
+1,"Max lateral (lap sim peak, left turn)",ggv,1.50,RDCP_R,2035.8,3053.8
+2,"Max lateral (lap sim peak, right turn)",ggv,1.50,RUFAI_L,755.1,1132.6
+2,"Max lateral (lap sim peak, right turn)",ggv,1.50,RURAI_L,1670.7,2506.1
+2,"Max lateral (lap sim peak, right turn)",ggv,1.50,RLFAI_L,2687.2,4030.8
+2,"Max lateral (lap sim peak, right turn)",ggv,1.50,RLRAI_L,2733.8,4100.7
+2,"Max lateral (lap sim peak, right turn)",ggv,1.50,RTLI_L,733.7,1100.5
+2,"Max lateral (lap sim peak, right turn)",ggv,1.50,RBCP_L,6143.1,9214.7
+2,"Max lateral (lap sim peak, right turn)",ggv,1.50,RDCP_L,2035.8,3053.8
+2,"Max lateral (lap sim peak, right turn)",ggv,1.50,RUFAI_R,1136.8,1705.2
+2,"Max lateral (lap sim peak, right turn)",ggv,1.50,RURAI_R,290.1,435.2
+2,"Max lateral (lap sim peak, right turn)",ggv,1.50,RLFAI_R,1127.7,1691.6
+2,"Max lateral (lap sim peak, right turn)",ggv,1.50,RLRAI_R,2091.3,3136.9
+2,"Max lateral (lap sim peak, right turn)",ggv,1.50,RTLI_R,409.5,614.3
+2,"Max lateral (lap sim peak, right turn)",ggv,1.50,RBCP_R,2545.8,3818.7
+2,"Max lateral (lap sim peak, right turn)",ggv,1.50,RDCP_R,873.9,1310.9
+3,"Max braking (lap sim peak)",ggv,1.50,RUFAI_L,1221.1,1831.6
+3,"Max braking (lap sim peak)",ggv,1.50,RURAI_L,1252.7,1879.1
+3,"Max braking (lap sim peak)",ggv,1.50,RLFAI_L,2128.9,3193.3
+3,"Max braking (lap sim peak)",ggv,1.50,RLRAI_L,483.3,724.9
+3,"Max braking (lap sim peak)",ggv,1.50,RTLI_L,204.0,306.1
+3,"Max braking (lap sim peak)",ggv,1.50,RBCP_L,3026.8,4540.2
+3,"Max braking (lap sim peak)",ggv,1.50,RDCP_L,1040.7,1561.1
+3,"Max braking (lap sim peak)",ggv,1.50,RUFAI_R,1221.1,1831.6
+3,"Max braking (lap sim peak)",ggv,1.50,RURAI_R,1252.7,1879.1
+3,"Max braking (lap sim peak)",ggv,1.50,RLFAI_R,2128.9,3193.3
+3,"Max braking (lap sim peak)",ggv,1.50,RLRAI_R,483.3,724.9
+3,"Max braking (lap sim peak)",ggv,1.50,RTLI_R,204.0,306.1
+3,"Max braking (lap sim peak)",ggv,1.50,RBCP_R,3026.8,4540.2
+3,"Max braking (lap sim peak)",ggv,1.50,RDCP_R,1040.7,1561.1
+4,"Max traction (lap sim peak)",ggv,1.50,RUFAI_L,1197.4,1796.2
+4,"Max traction (lap sim peak)",ggv,1.50,RURAI_L,652.8,979.3
+4,"Max traction (lap sim peak)",ggv,1.50,RLFAI_L,1489.7,2234.5
+4,"Max traction (lap sim peak)",ggv,1.50,RLRAI_L,3175.9,4763.9
+4,"Max traction (lap sim peak)",ggv,1.50,RTLI_L,1094.1,1641.1
+4,"Max traction (lap sim peak)",ggv,1.50,RBCP_L,3411.7,5117.5
+4,"Max traction (lap sim peak)",ggv,1.50,RDCP_L,1160.3,1740.4
+4,"Max traction (lap sim peak)",ggv,1.50,RUFAI_R,1197.4,1796.2
+4,"Max traction (lap sim peak)",ggv,1.50,RURAI_R,652.8,979.3
+4,"Max traction (lap sim peak)",ggv,1.50,RLFAI_R,1489.7,2234.5
+4,"Max traction (lap sim peak)",ggv,1.50,RLRAI_R,3175.9,4763.9
+4,"Max traction (lap sim peak)",ggv,1.50,RTLI_R,1094.1,1641.1
+4,"Max traction (lap sim peak)",ggv,1.50,RBCP_R,3411.7,5117.5
+4,"Max traction (lap sim peak)",ggv,1.50,RDCP_R,1160.3,1740.4
+5,"Combined braking + lateral (friction ellipse, 45 deg)",ggv,1.50,RUFAI_L,919.5,1379.3
+5,"Combined braking + lateral (friction ellipse, 45 deg)",ggv,1.50,RURAI_L,95.8,143.8
+5,"Combined braking + lateral (friction ellipse, 45 deg)",ggv,1.50,RLFAI_L,1249.9,1874.9
+5,"Combined braking + lateral (friction ellipse, 45 deg)",ggv,1.50,RLRAI_L,809.7,1214.5
+5,"Combined braking + lateral (friction ellipse, 45 deg)",ggv,1.50,RTLI_L,204.5,306.8
+5,"Combined braking + lateral (friction ellipse, 45 deg)",ggv,1.50,RBCP_L,1734.9,2602.3
+5,"Combined braking + lateral (friction ellipse, 45 deg)",ggv,1.50,RDCP_L,598.4,897.6
+5,"Combined braking + lateral (friction ellipse, 45 deg)",ggv,1.50,RUFAI_R,298.3,447.5
+5,"Combined braking + lateral (friction ellipse, 45 deg)",ggv,1.50,RURAI_R,2478.7,3718.1
+5,"Combined braking + lateral (friction ellipse, 45 deg)",ggv,1.50,RLFAI_R,559.3,838.9
+5,"Combined braking + lateral (friction ellipse, 45 deg)",ggv,1.50,RLRAI_R,693.8,1040.7
+5,"Combined braking + lateral (friction ellipse, 45 deg)",ggv,1.50,RTLI_R,870.4,1305.5
+5,"Combined braking + lateral (friction ellipse, 45 deg)",ggv,1.50,RBCP_R,4965.3,7448.0
+5,"Combined braking + lateral (friction ellipse, 45 deg)",ggv,1.50,RDCP_R,1681.7,2522.5
+6,"Combined braking + lateral (friction ellipse, 45 deg) (right turn)",ggv,1.50,RUFAI_L,298.3,447.5
+6,"Combined braking + lateral (friction ellipse, 45 deg) (right turn)",ggv,1.50,RURAI_L,2478.7,3718.1
+6,"Combined braking + lateral (friction ellipse, 45 deg) (right turn)",ggv,1.50,RLFAI_L,559.3,838.9
+6,"Combined braking + lateral (friction ellipse, 45 deg) (right turn)",ggv,1.50,RLRAI_L,693.8,1040.7
+6,"Combined braking + lateral (friction ellipse, 45 deg) (right turn)",ggv,1.50,RTLI_L,870.4,1305.5
+6,"Combined braking + lateral (friction ellipse, 45 deg) (right turn)",ggv,1.50,RBCP_L,4965.3,7448.0
+6,"Combined braking + lateral (friction ellipse, 45 deg) (right turn)",ggv,1.50,RDCP_L,1681.7,2522.5
+6,"Combined braking + lateral (friction ellipse, 45 deg) (right turn)",ggv,1.50,RUFAI_R,919.5,1379.3
+6,"Combined braking + lateral (friction ellipse, 45 deg) (right turn)",ggv,1.50,RURAI_R,95.8,143.8
+6,"Combined braking + lateral (friction ellipse, 45 deg) (right turn)",ggv,1.50,RLFAI_R,1249.9,1874.9
+6,"Combined braking + lateral (friction ellipse, 45 deg) (right turn)",ggv,1.50,RLRAI_R,809.7,1214.5
+6,"Combined braking + lateral (friction ellipse, 45 deg) (right turn)",ggv,1.50,RTLI_R,204.5,306.8
+6,"Combined braking + lateral (friction ellipse, 45 deg) (right turn)",ggv,1.50,RBCP_R,1734.9,2602.3
+6,"Combined braking + lateral (friction ellipse, 45 deg) (right turn)",ggv,1.50,RDCP_R,598.4,897.6
+7,"Bump 3.0 g vertical (one wheel) - FL",design,1.15,RUFAI_L,455.8,524.1
+7,"Bump 3.0 g vertical (one wheel) - FL",design,1.15,RURAI_L,138.9,159.7
+7,"Bump 3.0 g vertical (one wheel) - FL",design,1.15,RLFAI_L,227.0,261.1
+7,"Bump 3.0 g vertical (one wheel) - FL",design,1.15,RLRAI_L,1532.6,1762.4
+7,"Bump 3.0 g vertical (one wheel) - FL",design,1.15,RTLI_L,59.6,68.5
+7,"Bump 3.0 g vertical (one wheel) - FL",design,1.15,RBCP_L,2358.2,2711.9
+7,"Bump 3.0 g vertical (one wheel) - FL",design,1.15,RDCP_L,809.5,931.0
+7,"Bump 3.0 g vertical (one wheel) - FL",design,1.15,RUFAI_R,455.8,524.1
+7,"Bump 3.0 g vertical (one wheel) - FL",design,1.15,RURAI_R,138.9,159.7
+7,"Bump 3.0 g vertical (one wheel) - FL",design,1.15,RLFAI_R,227.0,261.1
+7,"Bump 3.0 g vertical (one wheel) - FL",design,1.15,RLRAI_R,1532.6,1762.4
+7,"Bump 3.0 g vertical (one wheel) - FL",design,1.15,RTLI_R,59.6,68.5
+7,"Bump 3.0 g vertical (one wheel) - FL",design,1.15,RBCP_R,2358.2,2711.9
+7,"Bump 3.0 g vertical (one wheel) - FL",design,1.15,RDCP_R,809.5,931.0
+8,"Bump 3.0 g vertical (one wheel) - FR",design,1.15,RUFAI_L,455.8,524.1
+8,"Bump 3.0 g vertical (one wheel) - FR",design,1.15,RURAI_L,138.9,159.7
+8,"Bump 3.0 g vertical (one wheel) - FR",design,1.15,RLFAI_L,227.0,261.1
+8,"Bump 3.0 g vertical (one wheel) - FR",design,1.15,RLRAI_L,1532.6,1762.4
+8,"Bump 3.0 g vertical (one wheel) - FR",design,1.15,RTLI_L,59.6,68.5
+8,"Bump 3.0 g vertical (one wheel) - FR",design,1.15,RBCP_L,2358.2,2711.9
+8,"Bump 3.0 g vertical (one wheel) - FR",design,1.15,RDCP_L,809.5,931.0
+8,"Bump 3.0 g vertical (one wheel) - FR",design,1.15,RUFAI_R,455.8,524.1
+8,"Bump 3.0 g vertical (one wheel) - FR",design,1.15,RURAI_R,138.9,159.7
+8,"Bump 3.0 g vertical (one wheel) - FR",design,1.15,RLFAI_R,227.0,261.1
+8,"Bump 3.0 g vertical (one wheel) - FR",design,1.15,RLRAI_R,1532.6,1762.4
+8,"Bump 3.0 g vertical (one wheel) - FR",design,1.15,RTLI_R,59.6,68.5
+8,"Bump 3.0 g vertical (one wheel) - FR",design,1.15,RBCP_R,2358.2,2711.9
+8,"Bump 3.0 g vertical (one wheel) - FR",design,1.15,RDCP_R,809.5,931.0
+9,"Bump 3.0 g vertical (one wheel) - RL",design,1.15,RUFAI_L,1465.3,1685.1
+9,"Bump 3.0 g vertical (one wheel) - RL",design,1.15,RURAI_L,417.2,479.7
+9,"Bump 3.0 g vertical (one wheel) - RL",design,1.15,RLFAI_L,735.1,845.4
+9,"Bump 3.0 g vertical (one wheel) - RL",design,1.15,RLRAI_L,5147.4,5919.5
+9,"Bump 3.0 g vertical (one wheel) - RL",design,1.15,RTLI_L,160.4,184.5
+9,"Bump 3.0 g vertical (one wheel) - RL",design,1.15,RBCP_L,7335.4,8435.8
+9,"Bump 3.0 g vertical (one wheel) - RL",design,1.15,RDCP_L,2393.9,2753.0
+9,"Bump 3.0 g vertical (one wheel) - RL",design,1.15,RUFAI_R,455.8,524.1
+9,"Bump 3.0 g vertical (one wheel) - RL",design,1.15,RURAI_R,138.9,159.7
+9,"Bump 3.0 g vertical (one wheel) - RL",design,1.15,RLFAI_R,227.0,261.1
+9,"Bump 3.0 g vertical (one wheel) - RL",design,1.15,RLRAI_R,1532.6,1762.4
+9,"Bump 3.0 g vertical (one wheel) - RL",design,1.15,RTLI_R,59.6,68.5
+9,"Bump 3.0 g vertical (one wheel) - RL",design,1.15,RBCP_R,2358.2,2711.9
+9,"Bump 3.0 g vertical (one wheel) - RL",design,1.15,RDCP_R,809.5,931.0
+10,"Bump 3.0 g vertical (one wheel) - RR",design,1.15,RUFAI_L,455.8,524.1
+10,"Bump 3.0 g vertical (one wheel) - RR",design,1.15,RURAI_L,138.9,159.7
+10,"Bump 3.0 g vertical (one wheel) - RR",design,1.15,RLFAI_L,227.0,261.1
+10,"Bump 3.0 g vertical (one wheel) - RR",design,1.15,RLRAI_L,1532.6,1762.4
+10,"Bump 3.0 g vertical (one wheel) - RR",design,1.15,RTLI_L,59.6,68.5
+10,"Bump 3.0 g vertical (one wheel) - RR",design,1.15,RBCP_L,2358.2,2711.9
+10,"Bump 3.0 g vertical (one wheel) - RR",design,1.15,RDCP_L,809.5,931.0
+10,"Bump 3.0 g vertical (one wheel) - RR",design,1.15,RUFAI_R,1465.3,1685.1
+10,"Bump 3.0 g vertical (one wheel) - RR",design,1.15,RURAI_R,417.2,479.7
+10,"Bump 3.0 g vertical (one wheel) - RR",design,1.15,RLFAI_R,735.1,845.4
+10,"Bump 3.0 g vertical (one wheel) - RR",design,1.15,RLRAI_R,5147.4,5919.5
+10,"Bump 3.0 g vertical (one wheel) - RR",design,1.15,RTLI_R,160.4,184.5
+10,"Bump 3.0 g vertical (one wheel) - RR",design,1.15,RBCP_R,7335.4,8435.8
+10,"Bump 3.0 g vertical (one wheel) - RR",design,1.15,RDCP_R,2393.9,2753.0
+11,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FL",design,1.15,RUFAI_L,455.8,524.1
+11,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FL",design,1.15,RURAI_L,138.9,159.7
+11,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FL",design,1.15,RLFAI_L,227.0,261.1
+11,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FL",design,1.15,RLRAI_L,1532.6,1762.4
+11,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FL",design,1.15,RTLI_L,59.6,68.5
+11,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FL",design,1.15,RBCP_L,2358.2,2711.9
+11,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FL",design,1.15,RDCP_L,809.5,931.0
+11,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FL",design,1.15,RUFAI_R,455.8,524.1
+11,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FL",design,1.15,RURAI_R,138.9,159.7
+11,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FL",design,1.15,RLFAI_R,227.0,261.1
+11,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FL",design,1.15,RLRAI_R,1532.6,1762.4
+11,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FL",design,1.15,RTLI_R,59.6,68.5
+11,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FL",design,1.15,RBCP_R,2358.2,2711.9
+11,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FL",design,1.15,RDCP_R,809.5,931.0
+12,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FR",design,1.15,RUFAI_L,455.8,524.1
+12,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FR",design,1.15,RURAI_L,138.9,159.7
+12,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FR",design,1.15,RLFAI_L,227.0,261.1
+12,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FR",design,1.15,RLRAI_L,1532.6,1762.4
+12,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FR",design,1.15,RTLI_L,59.6,68.5
+12,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FR",design,1.15,RBCP_L,2358.2,2711.9
+12,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FR",design,1.15,RDCP_L,809.5,931.0
+12,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FR",design,1.15,RUFAI_R,455.8,524.1
+12,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FR",design,1.15,RURAI_R,138.9,159.7
+12,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FR",design,1.15,RLFAI_R,227.0,261.1
+12,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FR",design,1.15,RLRAI_R,1532.6,1762.4
+12,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FR",design,1.15,RTLI_R,59.6,68.5
+12,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FR",design,1.15,RBCP_R,2358.2,2711.9
+12,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - FR",design,1.15,RDCP_R,809.5,931.0
+13,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RL",design,1.15,RUFAI_L,226.9,260.9
+13,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RL",design,1.15,RURAI_L,1585.0,1822.7
+13,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RL",design,1.15,RLFAI_L,2286.4,2629.4
+13,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RL",design,1.15,RLRAI_L,3954.7,4547.9
+13,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RL",design,1.15,RTLI_L,549.2,631.5
+13,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RL",design,1.15,RBCP_L,7557.9,8691.6
+13,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RL",design,1.15,RDCP_L,2466.6,2836.5
+13,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RL",design,1.15,RUFAI_R,455.8,524.1
+13,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RL",design,1.15,RURAI_R,138.9,159.7
+13,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RL",design,1.15,RLFAI_R,227.0,261.1
+13,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RL",design,1.15,RLRAI_R,1532.6,1762.4
+13,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RL",design,1.15,RTLI_R,59.6,68.5
+13,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RL",design,1.15,RBCP_R,2358.2,2711.9
+13,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RL",design,1.15,RDCP_R,809.5,931.0
+14,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RR",design,1.15,RUFAI_L,455.8,524.1
+14,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RR",design,1.15,RURAI_L,138.9,159.7
+14,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RR",design,1.15,RLFAI_L,227.0,261.1
+14,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RR",design,1.15,RLRAI_L,1532.6,1762.4
+14,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RR",design,1.15,RTLI_L,59.6,68.5
+14,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RR",design,1.15,RBCP_L,2358.2,2711.9
+14,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RR",design,1.15,RDCP_L,809.5,931.0
+14,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RR",design,1.15,RUFAI_R,226.9,260.9
+14,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RR",design,1.15,RURAI_R,1585.0,1822.7
+14,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RR",design,1.15,RLFAI_R,2286.4,2629.4
+14,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RR",design,1.15,RLRAI_R,3954.7,4547.9
+14,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RR",design,1.15,RTLI_R,549.2,631.5
+14,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RR",design,1.15,RBCP_R,7557.9,8691.6
+14,"Curb strike 3.0 g vertical + 2.0 g lateral inboard (one wheel) - RR",design,1.15,RDCP_R,2466.6,2836.5
