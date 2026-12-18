@@ -1,0 +1,11 @@
+key,value,unit,note,source
+fw_te_x,-346,mm,front wing trailing edge X,"aero rev A map generator, MR003/aero/toolchain/mapgen.py"
+fw_span,1420,mm,front wing span,"aero rev A map generator, MR003/aero/toolchain/mapgen.py"
+fw_elements,2,-,front wing elements,"aero rev A map generator, MR003/aero/toolchain/mapgen.py"
+fw_chord,400,mm,front wing chord,"aero rev A map generator, MR003/aero/toolchain/mapgen.py"
+rw_le_x,1490.9,mm,rear wing leading edge X,"aero rev A map generator, MR003/aero/toolchain/mapgen.py"
+rw_low_z,760,mm,rear wing lowest point Z,"aero rev A map generator, MR003/aero/toolchain/mapgen.py"
+rw_elements,3,-,rear wing elements,"aero rev A map generator, MR003/aero/toolchain/mapgen.py"
+rw_chord,660,mm,rear wing total chord along the inclined chord line,"aero rev A map generator, MR003/aero/toolchain/mapgen.py"
+rw_te_x,2052,mm,rear wing trailing edge X (open item: 7 mm past the design line),"aero rev A map generator, MR003/aero/toolchain/mapgen.py"
+rw_design_line_x,2045,mm,rear wing design line X,"aero rev A map generator, MR003/aero/toolchain/mapgen.py"

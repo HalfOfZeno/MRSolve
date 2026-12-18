@@ -16,11 +16,11 @@ properties (SetAccess = private)
     pages = struct(); rendered = struct()
 end
 properties (Constant)
-    PAGES = {'Runs', 'Car', 'Corners', 'Setup', 'Mass', 'Aero', 'Lap', 'Structure', 'Robustness', 'Revisions', 'Export'}
-    TITLES = {'Runs / jobs', 'Car / spec', 'Corners & kinematics', 'Setup', 'Mass & layout', 'Aero map', ...
+    PAGES = {'Runs', 'Car', 'Corners', 'Setup', 'Mass', 'Aero', 'IntakeExhaust', 'Lap', 'Structure', 'Robustness', 'Revisions', 'Export'}
+    TITLES = {'Runs / jobs', 'Car / spec', 'Corners & kinematics', 'Setup', 'Mass & layout', 'Aero map', 'Intake & exhaust', ...
         'Lap & events', 'Structure', 'Robustness', 'Revisions', 'Export / CAD'}
-    MILESTONE = {'M1', 'M2', 'M3', 'M6', 'M5', 'M6', 'M1', 'M5', 'M2', 'M4', 'M3'}   % DESIGN.md section 9
-    IMPLEMENTED = {'Runs', 'Mass', 'Lap', 'Robustness'}
+    MILESTONE = {'M1', 'M2', 'M3', 'M6', 'M5', 'M6', 'M6', 'M1', 'M5', 'M2', 'M4', 'M3'}   % DESIGN.md section 9
+    IMPLEMENTED = {'Runs', 'Car', 'Corners', 'Mass', 'Aero', 'IntakeExhaust', 'Lap', 'Structure', 'Robustness', 'Export'}
 end
 properties (Access = private)
     grid; nav; host; banner; runDD; cmpDD; statusLbl

@@ -17,10 +17,19 @@ if ~isstruct(tracks) || ~isfield(tracks, 'autocross') || ~isfield(tracks, 'endur
     error('fsScoreCar:tracks', 'ctx.tracks must hold non-empty cells .autocross and .endurance (the scoring courses).');
 end
 % --- robustPoints lines 33-37 ---
+car0 = car;
 [veh, ggv, car] = fsQssVehicle(car);
 % --- robustPoints lines 43-46 via runEvent (qss, veh/ggv given, rule track, no racing line on these two events) ---
 ft = tracks_fsae(car.sim.mesh_m, veh);
 rA = lap_sim(ft.accel, veh, ggv, car.sim.n_loops);
+% --- launch floor = model B (lead decision 22 Nov 2026; MR003A_PERF_001, job e147) ---
+% Acceleration keeps the clutch-slip launch at launch_rpm (a real standing start). The rolling events run with the clutch
+% engaged: launch_rpm = min_usable_rpm + 1, so below the 1st-gear sync speed the engine runs at its natural rpm instead of
+% being held at peak torque by slip in every slow corner. car.sim.launchFloorAllEvents = true restores the old model A.
+if ~(isfield(car0, 'sim') && isfield(car0.sim, 'launchFloorAllEvents') && car0.sim.launchFloorAllEvents)
+    cB = car0; cB.powertrain.engine.launch_rpm_auto = false; cB.powertrain.engine.launch_rpm = veh.engine.min_usable_rpm + 1;
+    [veh, ggv] = fsQssVehicle(cB);
+end
 rS = lap_sim(ft.skidpad, veh, ggv, car.sim.n_loops);
 % --- robustPoints meanLap (lines 49 / 55, 68-72) ---
 [tAX, ~] = meanLap(tracks.autocross, veh, ggv);

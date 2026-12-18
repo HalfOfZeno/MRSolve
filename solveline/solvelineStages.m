@@ -53,7 +53,9 @@ switch which
              'clearance',     'Clearance report',                 'E',    '',           13
              'structure',     'Structure (designBasis checks)',   'E',    '',           13
              'monteCarlo',    'Monte Carlo (uncertainty -> P10/P50/P90)', 'E', 'stageMonteCarlo', 5
-             'sensitivities', 'Sensitivities dP/dx',              'E',    'stageSensitivities', 5}];
+             'sensitivities', 'Sensitivities dP/dx',              'E',    'stageSensitivities', 5
+             'aeroPackage',   'Aero package (map family, scored configurations)', 'E', 'stageAeroPackage', 16
+             'intakeExhaust', 'Intake + exhaust intent (capsules vs frame, rules)', 'E', 'stageIntakeExhaust', 16}];
     case 'export'
         T = [core(1:2, :)
             {'export',        'Export (CSV, SW equations)',       'X',    '',           14}];

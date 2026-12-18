@@ -14,7 +14,14 @@ function [fn, schema] = stageViews(stageName)
 reg = struct('score', {{@viewScore, 2}}, ...   % schema 2 (15 Nov 2026): per-course rows from the scorer's parallel vectors
     'monteCarlo', {{@viewMonteCarlo, 2}}, ...  % 15 Nov 2026: binned score distribution, factors, design points (2: .designText)
     'layoutMass', {{@viewLayoutMass, 1}}, ...  % 16 Nov 2026: stations, rules, half shafts, mass, the optimize proposal (M5)
-    'sensitivities', {{@viewSensitivities, 1}});   % 16 Nov 2026: the dP/dx tornado (Robustness page tab)
+    'sensitivities', {{@viewSensitivities, 1}}, ...   % 16 Nov 2026: the dP/dx tornado (Robustness page tab)
+    'aeroPackage', {{@viewAeroPackage, 1}}, ...        % 18 Nov 2026: map family, scored configurations, side sketch (Aero map page)
+    'intakeExhaust', {{@viewIntakeExhaust, 1}}, ...    % 18 Nov 2026: capsules vs frame and rules (Intake & exhaust page)
+    'frameStructure', {{@viewFrameStructure, 1}}, ...  % 20 Nov 2026: frame record import: elements, load cases, tabs, mounts (Structure page)
+    'cornersPack', {{@viewCornersPack, 1}}, ...        % 20 Nov 2026: corner record import: hardpoints, actuation, clearances (Corners page)
+    'cadPackage', {{@viewCadPackage, 1}}, ...          % 20 Nov 2026: CAD package manifest and flag list (Export / CAD page)
+    'lapTraces', {{@viewLapTraces, 1}}, ...            % 20 Nov 2026: the scorer's laps with telemetry (Lap & events page, telemetry tab)
+    'designRecords', {{@viewDesignRecords, 1}});       % 20 Nov 2026: design notes and lists, word for word (Car page)
 if nargin == 0, fn = fieldnames(reg)'; return, end
 name = char(stageName);
 if isfield(reg, name), fn = reg.(name){1}; schema = reg.(name){2}; else, fn = []; schema = 0; end

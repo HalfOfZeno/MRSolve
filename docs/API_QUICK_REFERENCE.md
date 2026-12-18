@@ -1,4 +1,4 @@
-# MRSolve (repo folder: FSAE_SimSuite)
+# MRSolve API quick reference (the function-level README, kept from Nov 2026)
 
 MRSolve is Midnight Racing's (RIT Dubai) Formula Student vehicle-simulation suite, refactored from FSAE_SimSuite in
 Nov 2026 (branch refactor/mrsolve; status: docs/refactor/STATUS.md). The legacy app below keeps its name until the

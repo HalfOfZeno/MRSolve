@@ -27,9 +27,11 @@ for w = 1:2
         nu = FM.loadNode.([nm 'U' sd{1}]); nl = FM.loadNode.([nm 'L' sd{1}]);
         Pu = FM.loadPoint.([nm 'U' sd{1}]); Pl = FM.loadPoint.([nm 'L' sd{1}]);
         W = [V.([nm '_CX']), Pu(2), V.([nm '_CZ'])];
-        % unknowns [ux uz lx lz]: ux + lx = fx, uz + lz = fz, My about Pl: (Pu - Pl) x Fu + (W - Pl) x f = 0 (y component)
+        % unknowns [ux uz lx lz] = mount forces ON THE FRAME: ux + lx = fx, uz + lz = fz, and their moment about Pl equals the
+        % wing load's: (Pu - Pl) x Fu = (W - Pl) x f (y component). Sign fixed 20 Nov 2026 (was -myW: the moment row treated
+        % Fu as the reaction on the wing while the force rows treat it as the load on the frame; FE check runs\_dev\amr e041 V1).
         du = Pu - Pl; dw = W - Pl; myW = dw(3) * f(1) - dw(1) * f(3);
-        A = [1 0 1 0; 0 1 0 1; du(3) -du(1) 0 0]; b = [f(1); f(3); -myW];
+        A = [1 0 1 0; 0 1 0 1; du(3) -du(1) 0 0]; b = [f(1); f(3); myW];
         x = pinv(A) * b;
         Fu = [x(1) 0 x(2)]; Fl = [x(3) 0 x(4)];
         armU = Pu - FM.X(nu, :); armL = Pl - FM.X(nl, :);
